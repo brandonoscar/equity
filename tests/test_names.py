@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from equity.matching.names import owner_name_variants
+from equity.matching.names import debtor_name_variants, owner_name_variants
 
 CASES = [
     ("SMITH JOHN A & JANE B", [("SMITH JOHN A", "joint"), ("SMITH JANE B", "joint")]),
@@ -70,3 +70,12 @@ def test_every_nickname_names_one_formal_name() -> None:
     assert not set(m) & set(GROUPS)  # no nickname is also a formal name
     for ambiguous in ("CHRIS", "PAT", "SAM", "ALEX", "TED", "HARRY", "AL"):
         assert ambiguous not in m
+
+
+def test_a_suffix_only_part_is_not_a_surname() -> None:
+    # 'JOHN & JR SR' has no surname to carry over: no variants, and no crash (the weekly
+    # AZ-COCHISE match run failed on such a name with an IndexError).
+    assert owner_name_variants("JOHN & JR SR") == []
+    assert debtor_name_variants("JOHN & JR SR") == []
+    assert owner_name_variants("JOHN A & JANE B SMITH JR") == [
+        ("JOHN A SMITH", "joint"), ("JANE B SMITH JR", "joint")]  # fmt: skip

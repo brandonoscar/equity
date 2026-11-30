@@ -497,7 +497,10 @@ def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: st
                 "'party_kind': 'VARCHAR', 'org_name_norm': 'VARCHAR'}")  # fmt: skip
         sql = (f"CREATE OR REPLACE TEMP TABLE {table} AS SELECT raw_name, variant, kind, "  # noqa: S608
                "party_kind, nullif(org_name_norm, '') AS org_name_norm "
-               f"FROM read_csv(?, header=true, columns={cols})")  # fmt: skip
+               # csv.writer doubles an embedded quote ('"CHRIS"' -> '""CHRIS""'): say so,
+               # rather than let the reader guess the escape from a sample of rows.
+               f"FROM read_csv(?, header=true, delim=',', quote='\"', escape='\"', "
+               f"columns={cols})")  # fmt: skip
         con.execute(sql, [str(path)])
 
 

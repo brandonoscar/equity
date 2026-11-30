@@ -84,7 +84,8 @@ def _joint(name: str) -> list[str]:
     if not _bare(first) and all(_bare(p) for p in parts[1:]):
         # LAST FIRST: 'SMITH JOHN A & JANE B' -> the surname is the first part's first word.
         out = [first] + [[first[0], *p] for p in parts[1:]]
-    elif not _bare(last) and all(_bare(p) for p in parts[:-1]):
+    elif (not _bare(last) and any(w not in SUFFIX for w in last)
+          and all(_bare(p) for p in parts[:-1])):  # fmt: skip
         # FIRST LAST: 'JOHN A & JANE B SMITH' -> the surname is the last part's last word.
         sur = [w for w in last if w not in SUFFIX][-1]
         out = [[*p, sur] for p in parts[:-1]] + [last]

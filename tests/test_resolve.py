@@ -1551,3 +1551,19 @@ def test_list_states_prints_the_given_keys_or_all_for_the_weekly_match(
     assert json.loads(capsys.readouterr().out) == sorted(STATES)
     with pytest.raises(SystemExit):
         main(["--list-states", "NOT-A-STATE"])
+
+
+def test_name_variants_survive_quotes_inside_a_name() -> None:
+    # A nickname in quotes ('FORTUNATO "CHRIS" JR') once broke the variant table read (the
+    # CA run, 2026-11-30): the reader guessed no escape for csv.writer's doubled quotes.
+    from equity.matching.resolve import name_variant_table
+
+    con = duckdb.connect()
+    # The reader guesses from the first rows, so the quoted name comes after 30,000 plain ones.
+    con.execute("CREATE TABLE n AS SELECT 'AAA' || lpad(i::VARCHAR, 6, '0') || ' JOHN & JANE' "
+                "AS raw FROM range(30000) t(i) UNION ALL SELECT 'SMITH JOHN & JANE' "
+                "UNION ALL SELECT 'DE ASIS CECILIA F AND FORTUNATO \"CHRIS\" JR'")  # fmt: skip
+    name_variant_table(con, "v", "SELECT raw FROM n")
+    got = con.execute("SELECT raw_name, variant FROM v ORDER BY 1, 2").fetchall()
+    assert ('DE ASIS CECILIA F AND FORTUNATO "CHRIS" JR', "DE ASIS CECILIA F") in got
+    assert ("SMITH JOHN & JANE", "SMITH JANE") in got
