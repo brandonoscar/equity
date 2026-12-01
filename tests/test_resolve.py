@@ -456,6 +456,81 @@ def test_court_judgments_match_businesses_by_county_for_review(tmp_path: Path) -
     assert result["debtor_parties"] == 2
 
 
+def test_docket_names_give_an_idb_judgment_its_full_debtor_name(tmp_path: Path) -> None:
+    """The IDB cuts names at ~30 characters; CourtListener's docket of the same court and
+    docket number has the full name, and its defendant owes the IDB judgment too."""
+    lk = tmp_path / "lake"
+    f, cl, o = lk / "us.fjc.idb.civil_judgments", lk / "us.courtlistener.dockets", lk / "zz.p"
+    _write(f / "party" / "0.parquet", [
+        {"party_id": "cut", "raw_name": "STEINER BROTHER PROPERT", "party_kind": "unknown",
+         "org_name_norm": None, "address_id": None},
+        {"party_id": "cut2", "raw_name": "OTHER DOCKET HOLDINGS CO", "party_kind": "org",
+         "org_name_norm": "OTHER DOCKET HOLDINGS", "address_id": None}])  # fmt: skip
+    _write(f / "case_party" / "0.parquet", [
+        {"case_uid": "fjc1", "party_id": "cut", "role": "debtor"},
+        {"case_uid": "fjc2", "party_id": "cut2", "role": "debtor"}])  # fmt: skip
+    _write(f / "court_case" / "0.parquet", [
+        {"case_uid": "fjc1", "source_id": "us.fjc.idb.civil_judgments", "court_id": "us.nysd",
+         "case_number_norm": "1:1801234"},
+        {"case_uid": "fjc2", "source_id": "us.fjc.idb.civil_judgments", "court_id": "us.nysd",
+         "case_number_norm": "1:1809999"}])  # fmt: skip
+    _write(f / "judgment" / "0.parquet", [
+        {"judgment_uid": "j1", "case_uid": "fjc1", "source_id": "us.fjc.idb.civil_judgments",
+         "entered_on": "2019-01-01", "principal": 5000.0, "jurisdiction": "36061",
+         "judgment_type": "money"},
+        {"judgment_uid": "j2", "case_uid": "fjc2", "source_id": "us.fjc.idb.civil_judgments",
+         "entered_on": "2019-01-01", "principal": 5.0, "jurisdiction": "36061",
+         "judgment_type": "money"}])  # fmt: skip
+    _write(f / "judgment_event" / "0.parquet", [{"judgment_uid": "none", "event": "satisfied"}])
+    _write(cl / "party" / "0.parquet", [
+        {"party_id": "full", "raw_name": "Steiner Brother Properties LLC", "party_kind": "org",
+         "org_name_norm": "STEINER BROTHER PROPERTIES", "address_id": None},
+        {"party_id": "plt", "raw_name": "Trustees of the Fund", "party_kind": "org",
+         "org_name_norm": "TRUSTEES OF THE FUND", "address_id": None},
+        {"party_id": "else", "raw_name": "Other Docket Holdings Company", "party_kind": "org",
+         "org_name_norm": "OTHER DOCKET HOLDINGS", "address_id": None}])  # fmt: skip
+    _write(cl / "case_party" / "0.parquet", [
+        {"case_uid": "courtlistener:7", "party_id": "full", "role": "defendant"},
+        {"case_uid": "courtlistener:7", "party_id": "plt", "role": "plaintiff"},
+        {"case_uid": "courtlistener:8", "party_id": "else", "role": "defendant"}])  # fmt: skip
+    _write(cl / "court_case" / "0.parquet", [
+        {"case_uid": "courtlistener:7", "source_id": "us.courtlistener.dockets",
+         "court_id": "us.nysd", "case_number_norm": "1:1801234"},
+        {"case_uid": "courtlistener:8", "source_id": "us.courtlistener.dockets",
+         "court_id": "us.nyed", "case_number_norm": "1:1809999"}])  # fmt: skip
+    _write(o / "party" / "0.parquet", [
+        {"party_id": "o1", "raw_name": "STEINER BROTHER PROPERTIES L.L.C.", "party_kind": "org",
+         "org_name_norm": "STEINER BROTHER PROPERTIES", "address_id": None},
+        {"party_id": "o2", "raw_name": "TRUSTEES OF THE FUND", "party_kind": "org",
+         "org_name_norm": "TRUSTEES OF THE FUND", "address_id": None},
+        {"party_id": "o3", "raw_name": "OTHER DOCKET HOLDINGS COMPANY", "party_kind": "org",
+         "org_name_norm": "OTHER DOCKET HOLDINGS", "address_id": None}])  # fmt: skip
+    _write(o / "owner_snapshot" / "0.parquet", [
+        {"parcel_uid": "36061-1", "party_id": "o1"}, {"parcel_uid": "36061-2", "party_id": "o2"},
+        {"parcel_uid": "36061-3", "party_id": "o3"}])  # fmt: skip
+    _write(o / "parcel" / "0.parquet", [
+        {"parcel_uid": f"36061-{n}", "situs_address_id": None} for n in (1, 2, 3)])  # fmt: skip
+    out = tmp_path / "out"
+    courts = ["us.fjc.idb.civil_judgments", "us.courtlistener.dockets"]
+    run(lk, out, ["zz.none"], ["zz.p"], court_sources=courts)
+    m = duckdb.connect().execute(
+        f"SELECT debtor_party_id, instrument_uid, owner_party_id, rule_id"
+        f" FROM '{out.as_posix()}/matches.parquet' ORDER BY 1").fetchall()  # fmt: skip
+    # The cut name matches nobody; the docket's defendant does, as the IDB judgment's debtor.
+    # Its plaintiff owes nothing; cut2 matches by its own (uncut) name, and the docket of
+    # another court with the same number lends it nothing.
+    assert m == [("cut2", "j2", "o3", "org_name_county"),
+                 ("full", "j1", "o1", "org_name_county")]  # fmt: skip
+    # Without the docket-name source in the run, only the IDB's own names are debtors.
+    run(lk, tmp_path / "out2", ["zz.none"], ["zz.p"], court_sources=courts[:1])
+    m2 = (
+        duckdb.connect()
+        .execute(f"SELECT debtor_party_id FROM '{(tmp_path / 'out2').as_posix()}/matches.parquet'")
+        .fetchall()
+    )
+    assert m2 == [("cut2",)]
+
+
 def test_garnishment_writs_make_their_defendants_judgment_debtors(
     lake: Path, tmp_path: Path
 ) -> None:

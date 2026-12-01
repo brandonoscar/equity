@@ -46,6 +46,9 @@ sources:
   us.fjc.idb.civil_judgments: court_judgment
   us.fjc.idb.direct.civil_judgments: court_judgment
   us.epa.echo.judicial_cases: court_judgment
+  # No debts of its own: full defendant names for the FJC judgments on the same docket
+  # (resolve.DOCKET_NAME_SOURCES); listed because it is one of every run's court sources.
+  us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments

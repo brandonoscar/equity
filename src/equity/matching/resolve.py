@@ -102,7 +102,10 @@ Any debtor whose lien or judgment names a county (and every run uses this rule):
                             -> review (no address to confirm it is the same business)
 With court_sources (court judgments: case_party debtors of a judgment, e.g. the federal IDB,
 whose parties carry a county but no address, and whose people are surnames only), their
-debtor parties join the debtors.
+debtor parties join the debtors. A docket-name source among them (DOCKET_NAME_SOURCES:
+CourtListener dockets, with the full case name of a docket the IDB names cut at about 30
+characters) has no judgments of its own: its defendants join the debtors of the judgment
+whose case has the same court_id and case_number_norm in another court source.
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
 With street_town (CT only, approved by the project owner 2026-11-22), also:
@@ -275,6 +278,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "owner_snapshot": {"parcel_uid": V, "party_id": V},
     "parcel": {"parcel_uid": V, "situs_address_id": V},
     "case_party": {"case_uid": V, "party_id": V, "role": V},
+    "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V},
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
     "judgment_event": {"judgment_uid": V, "event": V},
@@ -698,6 +702,34 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
         WHERE j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
            OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel);
     """)
+    names = sorted(set(sources) & set(DOCKET_NAME_SOURCES))
+    if not names:
+        return
+    _view(con, "c_case", lake, sources, "court_case")
+    # The same docket in a docket-name source: its defendants (full names) owe the judgment
+    # too. A district court's civil docket number (office, year, number) names one case, so
+    # court_id + case_number_norm is the join; the judgment's own parties stay as they are.
+    con.execute(f"""
+        INSERT INTO debtors
+        SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
+               j.judgment_uid, j.source_id, 'COURT_JUDGMENT', j.entered_on, j.principal,
+               EXISTS (SELECT 1 FROM c_event e WHERE e.judgment_uid = j.judgment_uid
+                       AND e.event = 'satisfied'),
+               name_key(p.raw_name), suffix_key(p.raw_name), a.addr_key, a.town_key, a.zip5,
+               j.jurisdiction
+        FROM c_judg j
+        JOIN c_case jc ON jc.case_uid = j.case_uid AND jc.source_id = j.source_id
+        JOIN c_case nc ON nc.court_id = jc.court_id
+         AND nc.case_number_norm = jc.case_number_norm
+         AND nc.source_id IN ({", ".join(_q(s) for s in names)})
+         AND nc.source_id <> j.source_id
+        JOIN c_cp cp ON cp.case_uid = nc.case_uid AND cp.role IN ('defendant', 'debtor')
+        JOIN c_party p ON p.party_id = cp.party_id
+        LEFT JOIN addr a ON a.address_id = p.address_id
+        WHERE j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
+          AND (j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
+               OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel));
+    """)  # noqa: S608 - source ids come from DOCKET_NAME_SOURCES, quoted
 
 
 def _writ_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
@@ -1642,10 +1674,14 @@ def run(
     return result
 
 
+# Docket sources with no judgments of their own, only the full party names of dockets a
+# judgment source names with cut names (see _court_debtors): CourtListener's docket file for
+# the FJC IDB judgments.
+DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 # Federal court money judgments (FJC IDB, its CourtListener copy, EPA judicial cases): every
-# run matches the ones in its owners' counties.
+# run matches the ones in its owners' counties, with the IDB dockets' full names.
 FEDERAL_COURTS = ["us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments",
-                  "us.epa.echo.judicial_cases"]  # fmt: skip
+                  "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]  # fmt: skip
 # National debt lists every run reads as debtors (they link only where a debtor matches one
 # of the run's owners): SBA 7(a)/504 and PPP loans charged off.
 FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]

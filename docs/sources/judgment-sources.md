@@ -120,6 +120,52 @@ Verdict key:
 | WI | None. WCCA REST interface is a paid subscription | — | NONE (paid) |
 | WY | None [UNVERIFIED] | — | NONE |
 
+## Federal: full party names for the FJC IDB judgments (CourtListener dockets)
+
+Checked 2026-12-01 [LIVE]. Built as `us.courtlistener.dockets`
+(`src/equity/adapters/federal/courtlistener_dockets.py`, config
+`config/courts_federal/us.courtlistener.dockets.yaml`).
+
+- **Licence (resolved):** the Bulk Legal Data page,
+  https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data (page dated
+  2026-12-01, read 2026-12-01), section "Copyright": "Our bulk data files are free of known
+  copyright restrictions", with the Creative Commons Public Domain Mark 1.0
+  (https://creativecommons.org/publicdomain/mark/1.0/). This settles the earlier CC BY-ND vs
+  Public Domain Mark question for the bulk files (the CC BY-ND footer covers site content
+  "except where" noted). www.courtlistener.com/terms/ still answers 403. wiki.free.law
+  robots.txt allows /c/; the S3 bucket's robots.txt answers 404.
+- **What the bulk bucket offers** (`bulk-data/` on com-courtlistener-storage, listed
+  2026-12-01; the 2026-09-30 load script names every exported table): dockets (5,144,011,100
+  bytes bz2, 72,998,758 rows), the FJC IDB copy (already loaded), opinions, clusters,
+  citations, oral arguments, courts, judges (people-db) and judges' financial disclosures.
+  **No party, attorney or judgment table is exported**: `people_db_party`,
+  `people_db_attorney` and the party-type tables exist only in the schema dump. One old
+  extra, `randoms/bankruptcy-dockets-2022-09-19.csv.bz2`, is not used. Judgments exist only
+  as the IDB's judgment, nature-of-judgment and amount fields.
+- **Dockets file:** one row per docket in every court, quarterly; `case_name` (PACER's case
+  title, e.g. "Acme Co. v. Doe Holdings, LLC"; people often by surname only, as PACER
+  titles them), `case_name_full` (rarely filled), `court_id`, `docket_number`
+  ("5:94-cv-00102"), `docket_number_core` (the IDB's DOCKET), `nature_of_suit`,
+  `date_filed`, `date_terminated`, `idb_data_id` (the IDB row CourtListener matched),
+  `source` (bitmask of origins; 8 = IDB only).
+- **Join, 2026-09-30 snapshots** (full streamed pass, 39 minutes here): of the 412,413 kept
+  IDB money-judgment rows (408,382 distinct court + office + docket keys), **345,145 rows
+  (83.7%) / 341,460 keys (83.6%) have a civil docket** in the dockets file with a non-IDB
+  origin; 341,698 dockets kept (204 keys have two dockets, 915 IDB-only dockets dropped).
+  Joining on `idb_data_id` instead finds about the same set (in a 1.27M-row sample, 3,872
+  of 4,123 key joins also join by id; most id-only joins are criminal or magistrate
+  numbers), but it cannot reach judgments only in the FJC's own file, so the key join is used.
+- **Name gain:** the defendant side of the case name is longer than the IDB's cut name for
+  **37,618 dockets (11.0%)**, mostly companies ("STEINER BROTHER PROPERT" ->
+  "Steiner Brother Properties LLC"); the same words for 275,059; different words for 26,734
+  (a different first-listed defendant, or abbreviations); 2,287 names have no " v. ".
+- **Wiring:** the dockets' defendants become debtors of the FJC judgment with the same
+  `court_id` and `case_number_norm` (resolve.py `DOCKET_NAME_SOURCES`, part of every run's
+  `FEDERAL_COURTS`). The IDB's own cut names stay as debtors too.
+- **Left for a workflow run:** the full lake load (the stream is 5.1 GB; partitions by
+  docket year). Judgments only in the FJC's own file (terminated after the IDB copy stops)
+  get names only where that manual file is present when the dockets source is built.
+
 ## Per-state notes
 
 Each free source lists:

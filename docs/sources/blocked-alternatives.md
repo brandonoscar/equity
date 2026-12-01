@@ -38,7 +38,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 
 | Item | Alternative found | Status | Notes |
 |---|---|---|---|
-| CourtListener bulk dockets | None with a clear licence; the courts' own RSS feeds are being built by another helper | not available | Licence still unresolved (CC BY-ND vs public domain mark) |
+| CourtListener bulk dockets | Licence resolved 2026-12-01: the Bulk Legal Data page (https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data, section Copyright) says "Our bulk data files are free of known copyright restrictions" under the Creative Commons Public Domain Mark 1.0 | built (`us.courtlistener.dockets`) | Full case names for the dockets of the FJC IDB money judgments (see judgment-sources.md). The CC BY-ND footer covers site content "except where" noted, and the bulk page notes the mark; www.courtlistener.com/terms/ still answers 403 |
 | Harris County TX Clerk foreclosure notices (FRCL_R.aspx) | None (no open-data or ArcGIS copy found) | not available | Existing `tx.harris.delinquent_taxes`, `tx.harris.tax_judgments` cover the tax side only |
 | Statewide public-notice sites (PNRC, FL 50.0211) | None | not available | Search portals, no bulk file |
 | Detroit DAH blight archive (629,962 tickets) | The current DAH layer on services2.arcgis.com already holds 915,638 tickets back to 2004 | built (`mi.detroit.blight_judgments`) | The opengis.detroitmi.gov archive service now answers 404 "Service not found" |
