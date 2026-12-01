@@ -57,7 +57,7 @@ Maricopa and Yavapai stay out unless we file their commercial-use statement and 
 | Chesapeake, VA | The city removes owner names from its own open-data release. |
 | Newport News, VA | Owner names are only in the permitting app's backend, not in a published dataset. |
 | Fairfax, Arlington, VA | No layer with owner names. |
-| Polk, IA | HTML search forms only. Getting the data would mean scraping. |
+| Polk, IA | Loaded 2026-12-01 as `ia.polk.parcels`: the Auditor's public FeatureServer (gis4.polkcountyiowa.gov, Public/Polk_County_Parcels) has owner, mailing, situs and value tables. |
 | Virginia Beach VA, Greene MO, Bernalillo NM | robots.txt unreachable, which counts as disallowed. |
 | St. Charles MO, Minnehaha SD | A bot challenge or firewall blocks access. We don't work around those. |
 | Shawnee, KS | No data service found. |
