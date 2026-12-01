@@ -21,7 +21,9 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
   bankruptcy_discharged   a flag with status 'discharged' (the debt may be wiped out)
   expiry_rule_missing     no confirmed time limit for this kind of debt in this state
                           (config/sol.yaml judgment_enforceable_years for court and recorded
-                          judgments; no table yet for other kinds)
+                          judgments; other kinds: equity.rules.expiry covers mechanics and
+                          state and federal tax liens, but the debt kinds do not yet say
+                          which tax lien a list holds, so they stay here)
   debt_date_unknown       a limit exists but the debt has no entry or recording date
   expired                 entry or recording date + the limit is before as_of (renewals are
                           not tracked, so a renewed judgment also shows here)
