@@ -30,6 +30,12 @@ sources:
   fl.hillsborough.civil.cases: court_judgment
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
+  # sheriff / constable sales under a writ of execution or order of sale (the judgment
+  # creditor levying on the debtor's property)
+  fl.duval.sheriff_writ_sales: court_judgment
+  fl.palm_beach.sheriff_writ_sales: court_judgment
+  tx.tarrant.constable3_writ_sales: court_judgment
+  tx.fort_bend.constable_sales: court_judgment
   # recorder indexes
   ny.nyc.acris.real: recorded_judgment_or_lien
   ny.nyc.acris.personal: recorded_judgment_or_lien
