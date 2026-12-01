@@ -1461,9 +1461,10 @@ STATES: dict[str, dict[str, Any]] = {
                    "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     # Colorado: federal tax and statutory (hospital, other) liens from the SOS UCC system;
     # UCC financing statements name debtors too but are not debts owed on a judgment or lien.
-    # Lake County's tax lien sale list names the owner and the parcel.
+    # Lake County's tax lien sale list names the owner and the parcel. Douglas County
+    # sheriff's sale notices name the judgment debtors (defendants) and the judgment amount.
     "CO": {"debtors": ["co.douglas.tax_lien_sale", "co.lake.tax_lien_sale",
-                       "co.saguache.tax_lien_sale", "co.sos.ucc"],
+                       "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales"],
            "debtor_doc_types": {"co.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "owners": ["co.statewide.parcels"], "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
@@ -1701,8 +1702,11 @@ STATES: dict[str, dict[str, Any]] = {
     "NM": {"debtors": [], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
                       "nm.grant.parcels", "nm.sandoval.parcels"]},
-    # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list.
-    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales"],
+    # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
+    # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
+    # co-obligors made personally liable).
+    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
+                       "ok.otc.top100_delinquencies"],
            "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"]},
     "OR": {"debtors": ["or.deschutes.sheriff_sales", "or.josephine.sheriff_sales"],
@@ -1800,10 +1804,12 @@ STATES: dict[str, dict[str, Any]] = {
     "AZ-MARICOPA": {"debtors": ["az.maricopa.unsold_tax_liens"],
                     "owners": ["az.maricopa.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS},
-    # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses.
+    # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses. Grant
+    # and Morgan County sheriff sale lists name the judgment defendants and the judgment.
     "IN": {"debtors": ["in.delaware.tax_sale", "in.delaware.tax_sale_results",
                        "in.st_joseph.tax_sale", "in.hammond.tax_sale_2027",
-                       "in.vanderburgh.tax_sale_2026"],
+                       "in.vanderburgh.tax_sale_2026", "in.grant.sheriff_sales",
+                       "in.morgan.sheriff_sales"],
            "owners": ["in.statewide.parcels", "in.marion.parcels", "in.vanderburgh.parcels",
                       "in.lake.parcels"],
            "parcel_on_lien": True,

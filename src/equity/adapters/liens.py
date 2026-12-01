@@ -19,9 +19,6 @@ Config keys:
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
                       two-line headers) and kept when each `require` column matches its regex)
-  join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
-                      fields (blank when any part is blank), e.g. a parcel key that is a SWIS
-                      code plus an SBL
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
@@ -34,6 +31,29 @@ Config keys:
                       rows or repeats the one before (at most max_pages, default 100)
   row_key             listing: fields joined with '-' into the field `row_key`, set only when
                       every one of them is filled (a uid that never falls back to a partial key)
+  join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
+                      fields (blank when any part is blank), e.g. a parcel key that is a SWIS
+                      code plus an SBL
+  pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
+                      file (a sheriff's sale notice), read as one row: each field is the
+                      regex's first group in the document text, whose runs are joined line by
+                      line with no space added inside a line (a word processor splits words
+                      across runs and prints its own spaces); a file missing a required field
+                      (a scan with no text layer) gives no row
+  html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
+                      with one value per <br>-separated line; a paragraph with exactly
+                      len(names) lines whose `require` columns match their regexes is a row
+  fill_down           file apis: fields printed only on the first row of a group (a sale date
+                      over the sales held that day): an empty cell takes the value above it
+  split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
+                      JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
+  skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
+                      line superseded by its reset line further down)
+  regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
+                      field, or the whole value when it does not match (a case key cut from a
+                      reference number that numbers each co-obligor)
+  text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
+                      into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
                       caption_plaintiff and caption_defendant for use in parties
   enrich              arcgis: {carto: SQL API url, table, key, field, columns} or {arcgis:
@@ -60,7 +80,8 @@ Config keys:
   address_split       {field, prefix, form}: form comma (default) splits
                       "line1, city, ST 12345", slash "line1 / CITY ST 12345", city_state_zip
                       "City, ST 12345", city_st_zip "CITY ST 12345" (no street),
-                      street_zip "1 Main St. 40210" (no city or state), into
+                      street_zip "1 Main St. 40210" (no city or state),
+                      street_city "line1, CITY" (no state or zip), into
                       <prefix>line1/city/state/zip (the whole text stays line1 when it does
                       not split that way)
   zip_member          file apis: the download is a zip; read this member (matched on its file
@@ -159,7 +180,7 @@ from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
-from equity.adapters.pdf_lists import pdf_rows
+from equity.adapters.pdf_lists import pdf_lines, pdf_rows
 from equity.adapters.pdf_table import pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.sale_listings import PARSERS, json_rows
@@ -453,6 +474,75 @@ class _TableParser(HTMLParser):
             self._cell.append(data)
 
 
+class _BlockParser(HTMLParser):
+    """Every <p> of a page as its <br>-separated lines of text."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[list[str]] = []
+        self._lines: list[list[str]] | None = None
+        self._skip = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in ("script", "style"):
+            self._skip += 1
+        elif tag == "p":
+            self._end()
+            self._lines = [[]]
+        elif tag == "br" and self._lines is not None:
+            self._lines.append([])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("script", "style"):
+            self._skip = max(0, self._skip - 1)
+        elif tag == "p":
+            self._end()
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip and self._lines is not None:
+            self._lines[-1].append(data)
+
+    def _end(self) -> None:
+        if self._lines is not None:
+            lines = [" ".join("".join(ln).split()) for ln in self._lines]
+            self.blocks.append([ln for ln in lines if ln])
+        self._lines = None
+
+
+def html_blocks(content: bytes, names: list[str],
+                require: Mapping[str, str] | None = None) -> list[list[str]]:  # fmt: skip
+    """A header row (`names`) and one row per <p> holding exactly len(names) non-blank
+    <br>-separated lines whose `require` columns match their regexes."""
+    p = _BlockParser()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    p._end()
+    want = {names.index(k): re.compile(v) for k, v in (require or {}).items()}
+    rows = [b for b in p.blocks if len(b) == len(names)
+            and all(rx.search(b[i]) for i, rx in want.items())]  # fmt: skip
+    return [list(names), *rows]
+
+
+def notice_text(pdf: bytes) -> str:
+    """A PDF's text line by line, the runs of a line joined with no space added: a word
+    processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
+    lines = ("".join(t.text for t in runs) for _, runs in pdf_lines(pdf))
+    return " ".join(" ".join(lines).split())
+
+
+def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """pdf_fields: a header row and the document's one row (none when a required field is
+    missing): each field is its regex's first group (case ignored) in notice_text."""
+    fields = {str(k): str(v) for k, v in spec["fields"].items()}
+    text = notice_text(pdf)
+    row = []
+    for rx in fields.values():
+        m = re.search(rx, text, re.IGNORECASE)
+        row.append(" ".join((m.group(1) if m else "").split()))
+    need = [list(fields).index(str(n)) for n in spec.get("require") or fields]
+    return [list(fields), row] if all(row[i] for i in need) else [list(fields)]
+
+
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
     """(tables, page text) of an HTML page, read with the standard library parser."""
     p = _TableParser()
@@ -540,6 +630,10 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         m = STREET_ZIP.match(full)
         if m:
             return {"line1": m["line1"], "city": None, "state": None, "zip": m["zip"]}
+    if form == "street_city" and full and "," in full:  # '1515 S FLORENCE, MARION'
+        line, city = full.rsplit(",", 1)
+        if line.strip() and city.strip():
+            return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
     if form == "city_state_zip" and full and "," in full:
         city, rest = full.rsplit(",", 1)
         m = ADDRESS_TAIL.match(rest.strip().upper())
@@ -881,9 +975,15 @@ class LienAdapter(Adapter):
             tables, banner = html_tables(content)
             idx = int(cfg.get("table", 0))
             table = tables[idx] if idx < len(tables) else []
+            blocks = cfg.get("html_blocks")
+            if blocks:
+                table = html_blocks(content, [str(n) for n in blocks["names"]],
+                                    blocks.get("require"))  # fmt: skip
         elif self.api == "pdf":
             cols = cfg.get("pdf_columns")
-            if cols:
+            if cfg.get("pdf_fields"):
+                table = pdf_field_rows(content, cfg["pdf_fields"])
+            elif cols:
                 names = [str(n) for n in cols["names"]]
                 found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
                                  str(cfg["header"]), require=cols.get("require"))  # fmt: skip
@@ -901,14 +1001,33 @@ class LienAdapter(Adapter):
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
         split = cfg.get("address_split")
+        above: dict[str, str] = {}
+        note = cfg.get("split_note")
+        skip = {str(k): re.compile(str(v)) for k, v in (cfg.get("skip_rows") or {}).items()}
         for row in table_rows(table):
             out: dict[str, Any] = dict(row)
+            for f in cfg.get("fill_down") or ():
+                out[f] = row.get(f) or above.get(f, "")
+                above[f] = out[f]
+            if note:
+                text = str(out.get(note["field"]) or "")
+                m = re.search(str(note["pattern"]), text)
+                out[note["field"]] = _text(text[: m.start()] + " " + text[m.end() :]) if m else text
+                out[note["into"]] = _text(m.group(0).strip(" -*")) if m else None
+            if any(rx.search(str(out.get(f) or "")) for f, rx in skip.items()):
+                continue
+            for name, spec in (cfg.get("regex_fields") or {}).items():
+                value = str(out.get(spec["field"]) or "")
+                m = re.search(str(spec["pattern"]), value)
+                out[name] = m.group(1) if m else value
+            for f in cfg.get("text_dates") or ():
+                out[f] = text_date(str(out.get(f) or ""))
             for f in cfg.get("excel_dates") or ():
-                out[f] = excel_date(row.get(f))
+                out[f] = excel_date(out.get(f))
             for f in cfg.get("us_dates") or ():
-                out[f] = us_date(row.get(f))
+                out[f] = us_date(out.get(f))
             if split:
-                parts = split_address(row.get(split["field"]), str(split.get("form", "comma")))
+                parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():
                     out[f"{split['prefix']}{k}"] = v
             if as_of:

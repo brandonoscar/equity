@@ -85,6 +85,7 @@ sources:
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: tax_warrant
   fl.dor.tax_warrants: tax_warrant
+  ok.otc.top100_delinquencies: tax_warrant        # a tax warrant is filed on each listed delinquency
   pa.allegheny.tax_liens: tax_lien
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
@@ -236,6 +237,9 @@ sources:
   ky.jefferson.commissioner_sale_results: foreclosure
   ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
   ia.johnson.sheriff_sales: foreclosure
+  in.grant.sheriff_sales: foreclosure               # sheriff sale under a judgment and decree of sale
+  in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
+  co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency

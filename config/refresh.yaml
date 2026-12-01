@@ -29,6 +29,11 @@ rules:
     every_hours: 24
     mode: listing
     listing_table: court_case
+  # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
+  # weekly in append mode so each judgment stays in the lake after its sale.
+  - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
+    every_hours: 168
+    mode: append
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,

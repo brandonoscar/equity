@@ -1,0 +1,191 @@
+"""PDF and HTML lists of judgments and tax warrants: sheriff sale lists (Grant and Morgan
+County IN), sheriff's sale notices (Douglas County CO) and the Oklahoma Tax Commission Top
+100, plus the PDF reading they need (the transformation matrix, Form XObjects)."""
+
+from __future__ import annotations
+
+import zlib
+from pathlib import Path
+from typing import Any
+
+from equity.adapters.base import FetchRequest
+from equity.adapters.liens import (
+    html_blocks,
+    lien_adapter_for,
+    load_lien_config,
+    notice_text,
+    split_address,
+)
+from equity.adapters.pdf_table import page_texts
+from tests.adapters.test_liens import _cfg, _client, _pdf, _rows_of
+
+
+def _stream(n: int, data: bytes, extra: bytes = b"") -> bytes:
+    body = zlib.compress(data)
+    return b"%d 0 obj <<%s/Filter/FlateDecode/Length %d>>stream\n%s\nendstream endobj" % (
+        n, extra, len(body), body)  # fmt: skip
+
+
+def test_text_is_placed_through_the_ctm_and_inside_form_xobjects() -> None:
+    """A spreadsheet export positions each cell with 'q ... cm' (its text matrix stays at the
+    origin), and a word processor pastes a table as a Form XObject drawn with Do whose font's
+    ToUnicode maps a range of codes to a list of characters."""
+    page = (b"q 1 0 0 1 100 200 cm BT 10 0 0 10 0 0 Tm /F1 1 Tf (HELLO) Tj ET Q "
+            b"q 1 0 0 1 300 0 cm /Fm1 Do Q")  # fmt: skip
+    form = b"BT /F2 1 Tf 10 0 0 10 5 7 Tm <0102> Tj ET"
+    cmap = b"begincmap 1 beginbfrange <01> <02> [<0041> <0042>] endbfrange endcmap"
+    objs = [
+        b"1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj",
+        b"2 0 obj <</Type/Pages/Kids[3 0 R]/Count 1>> endobj",
+        b"3 0 obj <</Type/Page/Resources<</Font<</F1 4 0 R>>/XObject<</Fm1 6 0 R>>>>"
+        b"/Contents 5 0 R>> endobj",
+        b"4 0 obj <</Type/Font/Subtype/TrueType>> endobj",
+        _stream(5, page),
+        _stream(
+            6,
+            form,
+            b"/Type/XObject/Subtype/Form/Matrix[2 0 0 2 0 0]/Resources<</Font<</F2 7 0 R>>>>",
+        ),
+        b"7 0 obj <</Type/Font/Subtype/TrueType/ToUnicode 8 0 R>> endobj",
+        _stream(8, cmap),
+    ]
+    pdf = b"%PDF-1.4\n" + b"\n".join(objs) + b"\n%%EOF"
+    assert [(t.x, t.y, t.text) for t in page_texts(pdf)] == [
+        (100.0, 200.0, "HELLO"), (310.0, 14.0, "AB")]  # fmt: skip
+
+
+def _list_cfg(tmp_path: Path, **over: Any) -> Path:
+    base: dict[str, Any] = {"portal": None, "dataset": None, "parcel": None,
+                            "released_on": None, "state": "IN", "county_fips": "18053"}  # fmt: skip
+    return _cfg(tmp_path, **{**base, **over})
+
+
+def test_grant_style_sheriff_sale_list(tmp_path: Path) -> None:
+    """The sale date prints on a day's first line only (fill_down); a status after the name
+    is cut into sale_note and a 'RESET TO' line is dropped; 'street, CITY' is split."""
+    cfg = _list_cfg(
+        tmp_path, api="pdf", url="https://g.test/list.pdf", header="DATE",
+        pdf_columns={"names": ["date", "name", "address", "judgment"], "cuts": [80, 200, 330],
+                     "require": {"name": r"\S", "judgment": r"^\$\s*[0-9,]+\.[0-9]{2}$"}},
+        fill_down=["date"], us_dates=["date"],
+        split_note={"field": "name", "pattern": r"\s*(-\s*(CANCELL?ED|RESET\b.*)|\*+)\s*$",
+                    "into": "sale_note"},
+        skip_rows={"sale_note": "^RESET"},
+        address_split={"field": "address", "prefix": "p_", "form": "street_city"},
+        date_field="date", uid=["name", "address"], amount="judgment", doc_type="EXECUTION",
+        parties=[{"role": "debtor", "name": "name",
+                  "address": {"line1": "p_line1", "city": "p_city", "state_const": "IN"}}],
+    )  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    pdf = _pdf([(36, 700, "DATE"), (90, 700, "NAME"), (210, 700, "ADDRESS  JUDGMENT"),
+                (36, 680, "9/2/2026"), (90, 680, "DOE, JANE-"), (150, 680, "CANCELLED"),
+                (210, 680, "1 MAIN ST, MARION"), (340, 680, "$1,000.00"),
+                (90, 668, "ROE, RICK-"), (150, 668, "RESET TO 9/30/2026"),
+                (210, 668, "2 ELM ST, MARION"), (340, 668, "$5.00"),
+                (36, 656, "9/30/2026"), (90, 656, "ROE, RICK"), (150, 656, "**"),
+                (210, 656, "2 ELM ST, MARION"), (335, 656, "$ 7,000.00"),
+                (36, 630, "** ROE SALE RESET, JUDGMENT CORRECTED**")])  # fmt: skip
+    out = _rows_of(cls, {"list.pdf": pdf})
+    inst = {r["instrument_number"]: r for t, r in out if t == "instrument"}
+    assert {k: (str(v["recorded_on"]), str(v["principal_amount"])) for k, v in inst.items()} == {
+        "DOE, JANE-1 MAIN ST, MARION": ("2026-09-02", "1000.00"),
+        "ROE, RICK-2 ELM ST, MARION": ("2026-09-30", "7000.00")}  # fmt: skip
+    assert {r["line1"]: r["city"] for t, r in out if t == "address"} == {
+        "1 MAIN ST": "MARION", "2 ELM ST": "MARION"}  # fmt: skip
+    assert split_address("NO COMMA HERE", "street_city")["line1"] == "NO COMMA HERE"
+
+
+MORGAN = b"""<html><body><main><p>NAME OF DEFENDANT<br />ADDRESS OF PROPERTY<br />DATE</p>
+<p>Ann Lee----------<strong>CANCELLED</strong><br />1 Big Bend Road<br />Martinsville<br />
+November 9, 2026<br />$107,563.33<br />Brock &amp; Scott<br />844-856-6646</p>
+<p>Acme Investments, Bo Ray&nbsp;<br />12 Lake Hart<br />Mooresville<br />January 25, 2027<br />
+$170,387.77<br />Hocker Law, LLC<br />317-505-0453</p>
+<p><strong>* All sales are held at 2:00 p.m.</strong><br />* Cashier's check only.</p>
+</main></body></html>"""
+
+
+def test_morgan_style_paragraph_list(tmp_path: Path) -> None:
+    names = ["name", "street", "city", "sale_date", "judgment", "attorney", "phone"]
+    need = {"sale_date": r"[0-9]{4}$", "judgment": r"^\$[0-9,]+\.[0-9]{2}$"}
+    assert len(html_blocks(MORGAN, names, need)) == 3  # the header row and two sales
+    cfg = _list_cfg(
+        tmp_path, api="html", url="https://m.test/sales", county_fips="18109",
+        html_blocks={"names": names, "require": need},
+        split_note={"field": "name", "pattern": r"\s*-+\s*CANCELL?ED\b.*$", "into": "note"},
+        text_dates=["sale_date"], date_field="sale_date", uid=["name", "street"],
+        amount="judgment", doc_type="EXECUTION",
+        parties=[{"role": "debtor", "name": "name", "split": ", ",
+                  "address": {"line1": "street", "city": "city", "state_const": "IN"}}],
+    )  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    out = _rows_of(cls, {"m.test/sales": MORGAN})
+    inst = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["instrument_number"])
+    assert [(str(r["recorded_on"]), str(r["principal_amount"])) for r in inst] == [
+        ("2027-01-25", "170387.77"), ("2026-11-09", "107563.33")]  # fmt: skip
+    assert sorted(r["raw_name"] for t, r in out if t == "party") == [
+        "Acme Investments", "Ann Lee", "Bo Ray"]  # fmt: skip
+
+
+def test_ok_style_warrants_group_co_obligors(tmp_path: Path) -> None:
+    """A reference number is a case key plus a party suffix: the co-obligors' lines (no
+    amount) and the export's repeated blocks merge into the taxpayer's one warrant."""
+    cfg = _list_cfg(
+        tmp_path, api="pdf", url="https://o.test/Top100.pdf", state="OK", county_fips="40",
+        header="REFERENCE NUMBER",
+        pdf_columns={"names": ["ref", "name", "tax_type", "amount"], "cuts": [150, 300, 400],
+                     "require": {"ref": "^[A-Z0-9]{5,}$", "tax_type": r"\S"}},
+        regex_fields={"key": {"field": "ref", "pattern": "^([A-Z]{3}[0-9]{10})[0-9]{2}$"}},
+        listed_on="listed", date_field="listed", uid="key", amount="amount",
+        doc_type="TAX_LIEN_STATE", parties=[{"role": "debtor", "name": "name"}],
+    )  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    rows = [("STS199600037000", "ACME INC", "Sales", "2620423.55"),
+            ("STS199600037001", "BO RAY", "Sales", ""), ("STS199600037000", "ACME INC", "Sales",
+            "2620423.55"), ("376045568", "OLD CO", "Withholding", "955069.12")]  # fmt: skip
+    lines = [(36, 720, "TOP 100"), (36, 700, "REFERENCE NUMBER"), (160, 700, "NAME")]
+    for i, row in enumerate(rows):
+        lines += [(x, 680 - 12 * i, v) for x, v in zip((36, 160, 310, 410), row, strict=True) if v]
+    out = _rows_of(cls, {"Top100.pdf": _pdf(lines)})
+    inst = {r["instrument_number"]: str(r["principal_amount"]) for t, r in out
+            if t == "instrument"}  # fmt: skip
+    assert inst == {"STS1996000370": "2620423.55", "376045568": "955069.12"}
+    assert sorted(r["raw_name"] for t, r in out if t == "party") == ["ACME INC", "BO RAY",
+                                                                       "OLD CO"]  # fmt: skip
+
+
+def test_douglas_style_notice_one_row_per_file(tmp_path: Path) -> None:
+    """A word processor splits words across runs and prints its own spaces, so a line's runs
+    join with no space added; a notice with no text layer (a scan) gives no row."""
+    page = (b'<a href="https://d.test/documents/sheriff-sale-26000170.pdf/">a</a>'
+            b'<a href="https://d.test/documents/26002185-notice-of-sheriff-sale.pdf/">b</a>'
+            b'<a href="https://d.test/documents/guidelines.pdf/">c</a>')  # fmt: skip
+    cfg = _list_cfg(
+        tmp_path, api="pdf", url="https://d.test/sales/", state="CO", county_fips="08035",
+        header="SHERIFF",
+        link_from={"page": "https://d.test/sales/", "all": True,
+                   "pattern": r"/documents/(?:[a-z-]*?)([0-9]{8})(?:-[a-z-]+)?\.pdf/?$"},
+        pdf_fields={"fields": {"sale_no": r"SALE NO\.?\s*([0-9]{6,})",
+                               "defendants": r"v\.\s+(.+?)\s+Defendant",
+                               "entered_on": r"entered on\s+([A-Za-z]+ [0-9]{1,2}, [0-9]{4})",
+                               "amount": r"amount of\s*(\$[0-9,]+\.[0-9]{2})"},
+                    "require": ["sale_no", "defendants", "entered_on"]},
+        text_dates=["entered_on"], date_field="entered_on", uid="sale_no", amount="amount",
+        doc_type="EXECUTION", parties=[{"role": "debtor", "name": "defendants", "split": ";"}],
+    )  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    notice = _pdf([(36, 700, "SHERIFF'S SALE NO. 26000170"), (36, 680, "Plain"),
+                   (60, 680, "tiff: v. ANN "), (110, 680, "LEE; BO RAY Defendant(s)"),
+                   (36, 660, "Decree enter"), (90, 660, "ed on December 11, 2025, the"),
+                   (36, 640, "amount of $423,251.60")])  # fmt: skip
+    assert "tiff: v. ANN LEE; BO RAY Defendant(s) Decree entered on" in notice_text(notice)
+    client = _client({"d.test/sales/": page, "sheriff-sale-26000170.pdf": notice,
+                      "26002185-notice": _pdf([])})  # fmt: skip
+    a = cls(client)
+    assert list(a.partitions()) == [{"file": "26000170"}, {"file": "26002185"}]
+    one = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest({"file": "26000170"})))]
+    (inst,) = [r for t, r in one if t == "instrument"]
+    assert (inst["instrument_number"], str(inst["recorded_on"]), str(inst["principal_amount"])) == (
+        "26000170", "2025-12-11", "423251.60")  # fmt: skip
+    assert sorted(r["raw_name"] for t, r in one if t == "party") == ["ANN LEE", "BO RAY"]
+    scan = a.fetch(FetchRequest({"file": "26002185"}))
+    assert list(a.normalize(scan)) == []

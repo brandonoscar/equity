@@ -1,0 +1,39 @@
+source_id: in.morgan.sheriff_sales
+state: IN
+county_fips: "18109"   # Morgan County IN (Martinsville)
+# Morgan County IN Sheriff's Office "Upcoming Sheriff's Sales" (in.gov/sheriffs/morgan): each
+# property set for sheriff's sale under a mortgage foreclosure judgment, printed as one
+# paragraph per sale with one value per line: defendant name(s), property street, city, sale
+# date, MORTGAGE JUDGEMENT amount, the plaintiff's attorney and phone (17 sales on
+# 2026-12-01: November 9, 2026 and January 25, 2027). A sale cancelled after listing shows
+# '----CANCELLED' after the name, cut into sale_note (the judgment still stands). No case
+# number, plaintiff or parcel is printed, so a sale is keyed by name and street and dated by
+# the sale date (the judgment date is not published). Names are 'First Last'; two named
+# parties are separated by ', ' ('Casa Ricca Investments, Jeffrey Rose'); 'Thomas & Cassandra
+# Tackett' stays one name (splitting at '&' would leave a bare first name). The page lists
+# upcoming sales only, so each poll is kept (append_polls). One EXECUTION per sale; debt kind
+# foreclosure (mostly mortgage foreclosures).
+api: html
+url: https://www.in.gov/sheriffs/morgan/services/sheriff-sales/
+html_blocks:
+  names: [name, street, city, sale_date, judgment, attorney, attorney_phone]
+  require: {sale_date: '^[A-Za-z]+ [0-9]{1,2}, [0-9]{4}$', judgment: '^\$[0-9,]+\.[0-9]{2}$'}
+split_note: {field: name, pattern: '\s*-+\s*CANCELL?ED\b.*$', into: sale_note}
+text_dates: [sale_date]
+append_polls: true
+date_field: sale_date
+uid: [name, street]
+doc_type: EXECUTION
+doc_type_raw: Morgan County IN sheriff sale (mortgage foreclosure judgment)
+amount: judgment
+parties:
+  - role: debtor
+    name: name
+    split: ", "
+    address: {line1: street, city: city, state_const: IN}   # the property
+terms:
+  url: https://www.in.gov/sheriffs/morgan/services/sheriff-sales/
+  summary: "Morgan County IN Sheriff's Office lists upcoming sheriff sales on a free in.gov page, no login, token, CAPTCHA or fee; the page says the listing is for information purposes only and all detail is subject to change. No license or reuse terms stated. www.in.gov/robots.txt has no Disallow rules."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
