@@ -18,6 +18,29 @@ kinds:
   housing_court_case: housing court litigation against an owner
   eviction: eviction executed by a city marshal
   charged_off_loan: federally guaranteed loan the lender charged off (a default, not a judgment)
+# What each kind is to the buyer (Trey, 2026-12-01). Totals never mix classes:
+#   claim       a debt held by a private creditor that could be bought
+#   lien_ahead  a lien that cuts the equity behind a claim (taxes, municipal liens)
+#   signal      tells something about a debtor without being a claim (loans, filings)
+#   pointer     a compiled list: a reason to look for the documents, never counted
+classes:
+  court_judgment: claim
+  recorded_judgment_or_lien: claim       # mixed index; each instrument's doc_type refines it
+  administrative_judgment: lien_ahead    # owed to a government body: not bought
+  administrative_order: signal
+  tax_warrant: lien_ahead
+  tax_lien: lien_ahead
+  tax_delinquency: pointer               # a list, not the lien itself
+  code_enforcement_charge: lien_ahead
+  code_enforcement_lien: lien_ahead
+  statutory_lien: lien_ahead             # a commercial mechanic's lien of $30K+ can be a claim
+  foreclosure: signal
+  housing_court_case: signal
+  eviction: signal
+  charged_off_loan: signal
+# Kinds kept off lead lists, letters and exports, shown only on a title report and in the
+# payment order (child support, medical). None of the loaded kinds is one yet.
+restricted_kinds: []
 sources:
   # courts
   us.fjc.idb.civil_judgments: court_judgment

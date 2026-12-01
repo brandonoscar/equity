@@ -121,6 +121,53 @@ FACT_TABLES: dict[str, FactTable] = {
             event_date="event_date",
             not_after_retrieval=("event_date",),
         ),
+        # V0023: claims, liens and clocks (Trey's answers, 2026-12-01).
+        FactTable(
+            "record_coverage",
+            ("county_fips", "record_class"),
+            not_after_retrieval=("refreshed_on",),
+        ),
+        FactTable("judgment_obligor", ("judgment_uid", "party_id")),
+        FactTable(
+            "judgment_lien_filing",
+            ("judgment_uid", "county_fips", "venue", "filing_kind", "filed_on"),
+            event_date="filed_on",
+            not_after_retrieval=("filed_on",),
+        ),
+        FactTable(
+            "clock_event",
+            ("judgment_uid", "event", "event_date"),
+            event_date="event_date",
+            not_after_retrieval=("event_date",),
+        ),
+        FactTable("claim_holder", ("claim_uid", "claim_kind", "holder_party_id")),
+        FactTable("judgment_detail", ("judgment_uid",)),
+        FactTable("instrument_terms", ("instrument_uid",)),
+        FactTable(
+            "title_vesting",
+            ("parcel_uid", "party_id", "valid_from"),
+            interval=True,
+            not_after_retrieval=("valid_from",),
+        ),
+        FactTable(
+            "value_estimate",
+            ("parcel_uid", "basis", "provider", "as_of"),
+            event_date="as_of",
+            not_after_retrieval=("as_of",),
+        ),
+        FactTable("forced_sale", ("sale_uid",)),
+        FactTable(
+            "surplus_claim",
+            ("sale_uid", "claimant_party_id", "filed_on"),
+            event_date="filed_on",
+            not_after_retrieval=("filed_on",),
+        ),
+        FactTable(
+            "bankruptcy_event",
+            ("case_uid", "event", "event_date"),
+            event_date="event_date",
+            not_after_retrieval=("event_date",),
+        ),
     )
 }
 
@@ -139,6 +186,11 @@ OTHER_TABLES: dict[str, str] = {
     "review_queue": "link_id",
     "rule_run": "run_id",
     "rule_output": "row_id",
+    # V0023 derived rows of a rule run, and the append-only match decision log.
+    "lien_status": "row_id",
+    "judgment_clock": "row_id",
+    "flag": "row_id",
+    "match_decision": "decision_id",
 }
 
 

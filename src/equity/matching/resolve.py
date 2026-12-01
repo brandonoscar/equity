@@ -161,6 +161,26 @@ def debt_kinds() -> dict[str, str]:
     return out
 
 
+RECORD_CLASSES = ("claim", "lien_ahead", "signal", "pointer")
+
+
+def record_classes() -> tuple[dict[str, str], frozenset[str]]:
+    """(kind -> record class, restricted kinds) from config/debt_kinds.yaml. Every kind has
+    exactly one class; a restricted kind never leaves the title report."""
+    data = yaml.safe_load(DEBT_KINDS.read_text())
+    kinds = set(data["kinds"])
+    classes = {str(k): str(v) for k, v in (data.get("classes") or {}).items()}
+    restricted = frozenset(str(k) for k in data.get("restricted_kinds") or [])
+    missing = sorted(kinds - set(classes))
+    unknown = sorted(set(classes) - kinds) + sorted(restricted - kinds)
+    bad = sorted(k for k, v in classes.items() if v not in RECORD_CLASSES)
+    if missing or unknown or bad:
+        raise ValueError(
+            f"debt_kinds.yaml classes: missing {missing}, unknown {unknown}, bad class {bad}"
+        )
+    return classes, restricted
+
+
 # Words that never identify a person: suffixes, conjunctions, "et al", trustee markers.
 STOP = ("JR", "SR", "II", "III", "IV", "AND", "OR", "ETAL", "ET", "AL", "TR", "TRUSTEE",
         "TTEE", "MR", "MRS", "MS", "DR", "THE", "OF", "C/O", "CO", "ATTN")  # fmt: skip
