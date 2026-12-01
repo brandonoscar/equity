@@ -25,6 +25,7 @@ CLEAN = Candidate(
     rule_ids=("person_name_address",), decision="auto", debt_kind="court_judgment",
     debt_date=dt.date(2020, 1, 1), last_verified_at=SEEN, bankruptcy_checked=True,
     equity_est=200_000.0, homestead=True, death_checked=True, suppression_checked=True,
+    terminators_covered=True,
 )
 
 
@@ -54,6 +55,9 @@ GOLDEN: list[tuple[str, dict[str, object], dict[str, object]]] = [
     ("expiry_rule_missing", {"debt_kind": "tax_lien"}, {}),
     ("debt_date_unknown", {"debt_date": None}, {}),
     ("expired", {"debt_date": dt.date(2016, 11, 30)}, {}),
+    ("released", {"release_basis": "docket"}, {}),
+    ("released", {"release_basis": "recorded", "terminators_covered": False}, {}),
+    ("release_unknown", {"terminators_covered": False}, {}),
     ("equity_unknown", {"equity_est": None}, {}),
     ("homestead_unknown", {"homestead": None}, {}),
     ("homestead_blocks_lien", {}, {"homestead_blocks_lien": True}),
@@ -90,6 +94,9 @@ def test_boundaries() -> None:
     # A dismissed case does not block; a non-homestead parcel needs no exemption.
     assert check(_with(bankruptcy_statuses=("dismissed",)), RULES_OK, AS_OF) == ()
     assert check(_with(homestead=False), _rules(exemption_kind=None), AS_OF) == ()
+    # A current delinquency list: being on it means unpaid, no terminator search needed.
+    assert check(_with(terminators_covered=False, debt_kind="tax_delinquency"),
+                 _rules(), AS_OF) == ("expiry_rule_missing",)  # fmt: skip
     # Redistribution and attribution tags concern sharing, not acting: they do not block.
     assert check(_with(tags=("attribution_required", "no_redistribution")), RULES_OK, AS_OF) == ()
     # A state with no homestead exemption against judgment creditors nets nothing off.
@@ -126,8 +133,8 @@ def test_unknowns_never_pass() -> None:
                       exemption_cap_usd=None)  # fmt: skip
     assert check(bare, undecided, AS_OF) == (
         "never_verified", "freshness_rule_missing", "bankruptcy_not_checked",
-        "expiry_rule_missing", "equity_unknown", "homestead_unknown", "death_not_checked",
-        "suppression_not_checked", "licensing_unknown",
+        "expiry_rule_missing", "release_unknown", "equity_unknown", "homestead_unknown",
+        "death_not_checked", "suppression_not_checked", "licensing_unknown",
     )  # fmt: skip
 
 
@@ -185,6 +192,10 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
         con.execute(f"""COPY (SELECT '{u}' AS {uid}, '{sid}' AS source_id,
             DATE '2020-05-01' AS {day}, TIMESTAMPTZ '2026-11-20 00:00:00+00' AS retrieved_at)
             TO '{(d / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
+    ev = lake / "xx.test.court" / "judgment_event"
+    ev.mkdir(parents=True)
+    con.execute(f"""COPY (SELECT 'j1' AS judgment_uid, 'satisfied' AS event)
+        TO '{(ev / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
     kinds = {"xx.test.liens": "tax_lien", "xx.test.court": "court_judgment"}
     con.execute(f"""COPY (SELECT * FROM (VALUES ('p2', 'DOE, JANE Q', 1000.0))
         t(debtor_party_id, debtor_name, equity_est))
@@ -208,6 +219,8 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
     _, c2 = by["p2"]
     assert c2.debt_kind == "court_judgment" and c2.bankruptcy_statuses == ("open",)
     assert c2.homestead is None and c2.equity_est == 1000.0
+    assert c2.release_basis == "docket" and c1.release_basis is None
+    assert not c1.terminators_covered
     # Tags carried from the debt source and the owner roll naming the parcel; the debtor's
     # name (middle initial dropped) is on a suppression list.
     assert c1.tags == ("no_mailing_list", "no_resale") and not c1.protected

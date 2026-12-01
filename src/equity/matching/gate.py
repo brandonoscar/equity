@@ -27,6 +27,15 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
   debt_date_unknown       a limit exists but the debt has no entry or recording date
   expired                 entry or recording date + the limit is before as_of (renewals are
                           not tracked, so a renewed judgment also shows here)
+  released                a terminator was seen: a docket satisfaction (judgment_event
+                          'satisfied') or a recorded release (an instrument citing it with
+                          ref 'releases', or a doc type marked satisfied); release_basis
+                          records which
+  release_unknown         no terminator seen, and the source is not known to publish them,
+                          so "not released" cannot be told from "release not loaded".
+                          Covered: lists of current amounts owed (CURRENT_KINDS: a paid
+                          delinquency drops off the list) and TERMINATOR_SOURCES (recorder
+                          indexes that carry every satisfaction)
   equity_unknown          the debtor's equity was not estimated (mortgages not checked)
   homestead_unknown       the parcel's roll carries no homestead flag
   homestead_blocks_lien   the state's confirmed rule: a judgment lien does not attach to a
@@ -117,10 +126,15 @@ CORROBORATION: dict[str, tuple[str, ...]] = {
 # Debt kinds whose time limit is the state's judgment limit (config/sol.yaml).
 JUDGMENT_KINDS = frozenset({"court_judgment", "recorded_judgment_or_lien"})
 LICENSING = frozenset({"not_required", "licensed", "required_unlicensed"})
+# Debt lists of amounts owed now: a paid debt drops off, so being listed means open.
+CURRENT_KINDS = frozenset({"tax_delinquency"})
+# Debt sources that carry every satisfaction or release of their own records.
+TERMINATOR_SOURCES = frozenset({"ny.nyc.acris.real", "ny.nyc.acris.personal"})
 BLOCKS = (
     "not_auto", "one_identifier", "never_verified", "freshness_rule_missing", "stale",
     "bankruptcy_not_checked", "bankruptcy_open", "bankruptcy_discharged",
-    "expiry_rule_missing", "debt_date_unknown", "expired", "equity_unknown",
+    "expiry_rule_missing", "debt_date_unknown", "expired", "released", "release_unknown",
+    "equity_unknown",
     "homestead_unknown", "homestead_blocks_lien", "exemption_unconfirmed", "no_equity",
     "death_not_checked", "deceased_flag", "suppression_not_checked", "protected_person",
     "use_restricted", "licensing_unknown", "licensing_required",
@@ -160,6 +174,8 @@ class Candidate:
     suppression_checked: bool = False
     protected: bool = False
     tags: tuple[str, ...] = ()  # use tags of the sources behind the row
+    release_basis: str | None = None  # 'docket' or 'recorded': the terminator seen
+    terminators_covered: bool = False  # the source publishes releases / drops paid debts
     extra_identifiers: tuple[str, ...] = field(default=())
 
 
@@ -210,6 +226,10 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
         out.append("debt_date_unknown")
     elif _add_years(c.debt_date, years) < as_of:
         out.append("expired")
+    if c.release_basis is not None:
+        out.append("released")
+    elif not c.terminators_covered and c.debt_kind not in CURRENT_KINDS:
+        out.append("release_unknown")
     net: float | None = c.equity_est
     if c.equity_est is None:
         out.append("equity_unknown")
@@ -338,6 +358,20 @@ def candidates(
                                     "recorded_on"),
                          _debt_part(lake, debt_sources, "judgment", "judgment_uid",
                                     "entered_on")) if p]  # fmt: skip
+    _view(con, "g_event", lake, debt_sources, "judgment_event")
+    _view(con, "g_ref", lake, debt_sources, "instrument_ref")
+    _view(con, "g_inst", lake, debt_sources, "instrument")
+    con.execute("""
+        CREATE TEMP TABLE g_term AS
+        SELECT uid, CASE WHEN bool_or(basis = 'docket') THEN 'docket' ELSE 'recorded' END
+               AS basis
+        FROM (SELECT judgment_uid AS uid, 'docket' AS basis FROM g_event
+              WHERE event = 'satisfied'
+              UNION ALL SELECT to_uid, 'recorded' FROM g_ref WHERE ref_type = 'releases'
+              UNION ALL SELECT instrument_uid, 'recorded' FROM g_inst
+              WHERE coalesce(doc_type_raw, '') LIKE '%(satisfied)')
+        GROUP BY uid
+    """)
     if parts:
         con.execute(DEBT_SQL.format(parts=" UNION ALL ".join(parts)))
     else:
@@ -379,8 +413,9 @@ def candidates(
     rows = con.execute("""
         SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, m.rule_ids, m.decision,
                m.corroborated_by, d.source_id, d.debt_date, d.retrieved_at, e.equity_est,
-               h.homestead, b.st, e.debtor_name, o.srcs
+               h.homestead, b.st, e.debtor_name, o.srcs, t.basis
         FROM g_m m LEFT JOIN g_debt d ON d.uid = m.instrument_uid
+        LEFT JOIN g_term t ON t.uid = m.instrument_uid
         LEFT JOIN g_osrc o USING (parcel_uid)
         LEFT JOIN g_eq e USING (debtor_party_id)
         LEFT JOIN g_home h USING (parcel_uid)
@@ -389,7 +424,7 @@ def candidates(
     """).fetchall()
     out = []
     for (debtor, inst, parcel, rules, decision, corr, sid, day, seen, equity, home,
-         st, name, osrcs) in rows:  # fmt: skip
+         st, name, osrcs, basis) in rows:  # fmt: skip
         row_tags = set(tags.get(sid, ())) if sid else set()
         for o in osrcs or ():
             row_tags |= tags.get(o, frozenset())
@@ -400,7 +435,8 @@ def candidates(
             debt_kind=kinds.get(sid) if sid else None, debt_date=day,
             last_verified_at=seen, bankruptcy_checked=bk_checked,
             bankruptcy_statuses=tuple(st or ()), equity_est=equity, homestead=home,
-            death_checked=death_checked, deceased=debtor in dead,
+            death_checked=death_checked, deceased=debtor in dead, release_basis=basis,
+            terminators_covered=sid in TERMINATOR_SOURCES,
             suppression_checked=suppression is not None,
             protected=bool(listed & name_keys(name)), tags=tuple(sorted(row_tags)),
         )))
@@ -425,15 +461,15 @@ def build(state: str, as_of: dt.date, derived_root: Path | None = None,
     con = duckdb.connect()
     con.execute("CREATE TEMP TABLE action_gate (debtor_party_id VARCHAR, instrument_uid "
                 "VARCHAR, parcel_uid VARCHAR, rule_ids VARCHAR[], decision VARCHAR, source_id "
-                "VARCHAR, identifiers VARCHAR[], tags VARCHAR[], blocks VARCHAR[], "
-                "eligible BOOLEAN, as_of DATE)")  # fmt: skip
+                "VARCHAR, release_basis VARCHAR, identifiers VARCHAR[], tags VARCHAR[], "
+                "blocks VARCHAR[], eligible BOOLEAN, as_of DATE)")  # fmt: skip
     checked = []
     for keys, cand in rows:
         blocks = check(cand, rules, as_of)
         checked.append(blocks)
-        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [keys["debtor_party_id"], keys["instrument_uid"], keys["parcel_uid"],
-                     keys["rule_ids"], keys["decision"], keys["source_id"],
+                     keys["rule_ids"], keys["decision"], keys["source_id"], cand.release_basis,
                      sorted(identifiers(cand)), list(cand.tags), list(blocks), not blocks,
                      as_of])  # fmt: skip
     derived.mkdir(parents=True, exist_ok=True)
