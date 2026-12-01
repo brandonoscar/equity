@@ -99,11 +99,12 @@ def listed_keys(sup: Suppression) -> frozenset[str]:
 
 def export_csv(
     con: duckdb.DuckDBPyConnection, select_sql: str, out: Path,
-    lists: bool | Suppression | None = True,
+    lists: bool | Suppression | None = True, purpose: str = "internal_review",
 ) -> dict[str, object]:  # fmt: skip
     """Write select_sql's rows to a CSV with header, without suppressed rows.
 
-    lists: True loads SUPPRESSION_DIR; None or False writes unfiltered (not checked)."""
+    lists: True loads SUPPRESSION_DIR; None or False writes unfiltered (not checked).
+    Every export is recorded in the action log (equity.security.log_action, counts only)."""
     sup = load() if lists is True else (lists or None)
     con.execute(f"CREATE OR REPLACE TEMP TABLE sup_export AS {select_sql}")
     suppressed = 0
@@ -125,6 +126,11 @@ def export_csv(
             con.execute(f"DELETE FROM sup_export WHERE {hit}")  # noqa: S608
     out.parent.mkdir(parents=True, exist_ok=True)
     con.execute(f"COPY sup_export TO '{out.as_posix()}' (HEADER)")
+    row = con.execute("SELECT count(*) FROM sup_export").fetchone()
+    from equity.security import log_action
+
+    log_action("csv_export", out, int(row[0]) if row else 0, suppressed, sup is not None,
+               purpose)  # fmt: skip
     return {"suppression_checked": sup is not None, "suppressed": suppressed}
 
 
