@@ -9,6 +9,7 @@ lien_doc_types:
   - JUDGMENT_LIEN
   - ABSTRACT_OF_JUDGMENT
   - MECHANICS_LIEN
+  - HOA_LIEN
   - STATUTORY_LIEN
   - TAX_LIEN_STATE
   - TAX_LIEN_FEDERAL
@@ -23,6 +24,7 @@ parcel_specific_doc_types:
   - DEED_OF_TRUST
   - MORTGAGE
   - MECHANICS_LIEN
+  - HOA_LIEN
   - LIS_PENDENS
 
 # General liens that attach to a debtor's real property rather than a named parcel. They reach a
