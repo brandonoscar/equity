@@ -23,3 +23,9 @@ it current, and the Monday match uses it.
 
 Not automatic: paid sources (PACER), sources that need a key or account not yet given, and
 anything held for an owner decision (docs/sources/blocked-alternatives.md).
+
+Blocked hosts: `nightly.yml` also runs `equity.recheck`, which probes each host in
+`config/rechecks.yaml` (proxy refusals, maintenance, unreachable robots.txt) under the robots
+rule and lists court RSS feeds with no entries, into `data/health/rechecks/<day>.json`. A host
+that answers is a prompt to add or refresh its source by hand; take it off the list once its
+source loads.
