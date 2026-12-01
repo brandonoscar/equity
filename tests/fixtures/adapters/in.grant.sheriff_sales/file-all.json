@@ -1,0 +1,181 @@
+{
+ "rows": [
+  {
+   "address": "382 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 59,576.56",
+   "name": "TESTOWNER 957266",
+   "prop_city": "GAS CITY",
+   "prop_line1": "TESTOWNER ABB1C9",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "8516 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 109,148.41",
+   "name": "TESTOWNER 0128FF",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 75917B",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "6139 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 108,718.57",
+   "name": "TESTOWNER 2B989A",
+   "prop_city": "GAS CITY",
+   "prop_line1": "TESTOWNER 1AEDCC",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "5094 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 149,353.00",
+   "name": "TESTOWNER E82D8B",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 511911",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "1677 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 100,916.72",
+   "name": "TESTOWNER 4432E1",
+   "prop_city": "JONESBORO",
+   "prop_line1": "TESTOWNER FC1B6E",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "955 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 52,331.94",
+   "name": "TESTOWNER BEB88E",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 57FB0C",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "2245 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 47,778.02",
+   "name": "TESTOWNER 8386C1",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 00C971",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "7939 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 18,502.71",
+   "name": "TESTOWNER 8D2CA3",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 18FA72",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "3216 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 86,483.43",
+   "name": "TESTOWNER 0E30D2",
+   "prop_city": "CONVERSE",
+   "prop_line1": "TESTOWNER 32BC52",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "1880 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 155,897.88",
+   "name": "TESTOWNER A7FE62",
+   "prop_city": "GAS CITY",
+   "prop_line1": "TESTOWNER D3B6E0",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "1910 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 123,175.10",
+   "name": "TESTOWNER E74368",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 6E73E6",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "3268 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 89,737.28",
+   "name": "TESTOWNER 94C0ED",
+   "prop_city": "UPLAND",
+   "prop_line1": "TESTOWNER D5914A",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "4748 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 86,695.98",
+   "name": "TESTOWNER 0A9B29",
+   "prop_city": "MARION",
+   "prop_line1": "TESTOWNER 1CE469",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "7488 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 117,101.40",
+   "name": "TESTOWNER 2B6D75",
+   "prop_city": "FAIRMOUNT",
+   "prop_line1": "TESTOWNER 28C2D2",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "4057 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 51,674.65",
+   "name": "TESTOWNER D21102",
+   "prop_city": "JONESBORO",
+   "prop_line1": "TESTOWNER E88D80",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  },
+  {
+   "address": "295 TEST ST",
+   "date": "2027-01-26",
+   "judgment": "$ 114,607.74",
+   "name": "TESTOWNER 3B6853",
+   "prop_city": "GAS CITY",
+   "prop_line1": "TESTOWNER 3BA29F",
+   "prop_state": null,
+   "prop_zip": null,
+   "sale_note": null
+  }
+ ],
+ "url": "https://www.in.gov/counties/grant/files/2027%20SHERIFF%20SALE%20LIST.pdf"
+}

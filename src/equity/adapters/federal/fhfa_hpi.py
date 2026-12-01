@@ -7,8 +7,9 @@ own base, a 1990 base and a 2000 base. robots.txt restricts only one named crawl
 
 An index value rolls an old assessed or sale value forward: value_now = value_then x
 HPI(zip, latest year) / HPI(zip, year of the value). This adapter only loads the index
-(house_price_index, geo_level 'zip5', period 0 = annual); using it in equity estimates is a
-separate, owner-approved step.
+(house_price_index, geo_level 'zip5', period 0 = annual). It is never applied to a value
+(decision 2026-12-01): values are shown as the source gives them, with their source and
+date, and not adjusted by rules of thumb. The index stays loaded as reference only.
 
 The workbook is read with the standard library (an .xlsx file is zipped XML): shared strings
 plus the first sheet, streamed. Columns are found by their header text, not position, so a

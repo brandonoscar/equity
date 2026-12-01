@@ -3,8 +3,9 @@
 Many rolls assess at a fraction of market value (a NY town at 45%, a CT town at 70%), so an
 assessed value is not a market value. State equalization agencies publish the ratio per
 municipality and year; value / (ratio / 100) estimates market value. These sources only load
-the ratios (table assessment_ratio). Applying them in equity is a separate step the project
-owner approves.
+the ratios (table assessment_ratio), as reference only. They are never applied (decision
+2026-12-01): an assessed value is shown as the county reports it, labelled assessed, and
+treated as a floor, not converted to a market value.
 
   ny.orpts.residential_assessment_ratios  NYS ORPTS 'Residential Assessment Ratios'
                                           (data.ny.gov bsmp-6um6, from 1982), per SWIS code
