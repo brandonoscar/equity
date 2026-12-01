@@ -147,6 +147,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
   person_of.parquet debtor party -> person (several rows for a party that names several people)
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
+  lien_status.parquet      each such mortgage: released, open or unknown (releases not
+                    covered), with reason, release and citations (see .lien_status)
   review_queue.parquet     evidence and labels for review-only matches (see .review)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
                     sets and the parcels each person reaches through chains (see .graph)
@@ -271,6 +273,9 @@ COLUMNS: dict[str, dict[str, str]] = {
     "instrument_ref": {"from_uid": V, "to_uid": V, "ref_type": V},
     "instrument_parcel": {"instrument_uid": V, "parcel_uid": V},
     "parcel_link": {"from_parcel_uid": V, "to_parcel_uid": V, "link_type": V},
+    "record_coverage": {"county_fips": V, "record_class": V, "covered_from": "DATE",
+                        "covered_to": "DATE", "complete": "BOOLEAN",
+                        "superseded_at": "TIMESTAMPTZ"},
     "party_identifier": {"party_id": V, "sos_id": V, "id_type": V, "id_value": V,
                          "issuer": V},
     "business": {"sos_id": V, "name": V, "status": V, "jurisdiction": V},
@@ -1629,7 +1634,15 @@ def run(
     state_fips: str | None = None,
     out_of_state: tuple[Path, str] | None = None,
 ) -> dict[str, object]:
-    from equity.matching import bankruptcy, entities, equity, graph, review, transfers
+    from equity.matching import (
+        bankruptcy,
+        entities,
+        equity,
+        graph,
+        lien_status,
+        review,
+        transfers,
+    )
 
     con = connect(lake, debtor_sources, owner_sources, parcel_on_lien, court_sources,
                   writ_sources, debtor_doc_types, record_owner_sources,
@@ -1648,7 +1661,9 @@ def run(
         tables.extend(transfers.TABLES)
     if mortgage_sources:
         equity.compute(con, lake, mortgage_sources, link_sources or [])
+        lien_status.compute(con, lake, mortgage_sources)
         tables.append("mortgage_status")
+        tables.extend(lien_status.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
     graph.compute(con, lake, sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
@@ -1669,6 +1684,7 @@ def run(
         result["transfers"] = transfers.summary(con)
     if mortgage_sources:
         result |= equity.summary(con)
+        result |= lien_status.summary(con)
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
     return result

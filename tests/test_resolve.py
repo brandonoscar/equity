@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import runpy
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -142,29 +143,31 @@ def test_cli_runs_a_state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 
 
 def _recorder(lake: Path) -> None:
-    """Mortgages on p1 (owned by the matched debtor d1, value 500,000)."""
+    """Mortgages on p1 (owned by the matched debtor d1, value 500,000), and one on p3 (owned
+    by d3's review match), whose county ('p3' here) has no recorded release."""
     r = lake / "zz.recorder"
-    docs = [  # uid, doc_type, recorded_on, amount
-        ("m_payoff", "MORTGAGE", "2010-01-01", 300000.0),  # released by s_same (same borrower)
-        ("m_open", "MORTGAGE", "2018-01-01", 200000.0),  # nothing closes it
-        ("m_sold", "MORTGAGE", "2005-01-01", 100000.0),  # lot sold to d1 in 2008: open, signal
-        ("m_ref", "MORTGAGE", "2019-01-01", 50000.0),  # a release cites it
-        ("m_self", "MORTGAGE", "2020-01-01", 70000.0),  # deed to self, other-name SAT
-        ("m_partial", "MORTGAGE", "2021-01-01", None),  # partial release only: open, no amount
-        ("s_same", "RELEASE", "2015-01-01", None),
-        ("s_other", "RELEASE", "2022-01-01", None),
-        ("s_cites", "RELEASE", "2023-01-01", None),
-        ("p_rel", "PARTIAL_RELEASE", "2022-06-01", None),
-        ("d_sale", "DEED", "2008-01-01", None),
-        ("d_self", "DEED", "2021-06-01", None),
+    docs = [  # uid, doc_type, recorded_on, amount, lot
+        ("m_payoff", "MORTGAGE", "2010-01-01", 300000.0, "p1"),  # released by s_same (borrower)
+        ("m_open", "MORTGAGE", "2018-01-01", 200000.0, "p1"),  # nothing closes it
+        ("m_sold", "MORTGAGE", "2005-01-01", 100000.0, "p1"),  # sold to d1 in 2008: open, signal
+        ("m_ref", "MORTGAGE", "2019-01-01", 50000.0, "p1"),  # a release cites it
+        ("m_self", "MORTGAGE", "2020-01-01", 70000.0, "p1"),  # deed to self, other-name SAT
+        ("m_partial", "MORTGAGE", "2021-01-01", None, "p1"),  # partial release only: open
+        ("m_far", "MORTGAGE", "2023-06-01", 60000.0, "p3"),  # no release in its county
+        ("s_same", "RELEASE", "2015-01-01", None, "p1"),
+        ("s_other", "RELEASE", "2022-01-01", None, "p1"),
+        ("s_cites", "RELEASE", "2023-01-01", None, "p1"),
+        ("p_rel", "PARTIAL_RELEASE", "2022-06-01", None, "p1"),
+        ("d_sale", "DEED", "2008-01-01", None, "p1"),
+        ("d_self", "DEED", "2021-06-01", None, "p1"),
     ]
     _write(r / "instrument" / "0.parquet", [
         {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
-         "principal_amount": a} for u, t, d, a in docs])  # fmt: skip
+         "principal_amount": a} for u, t, d, a, _ in docs])  # fmt: skip
     _write(r / "instrument_parcel" / "0.parquet",
-           [{"instrument_uid": u, "parcel_uid": "p1"} for u, *_ in docs])  # fmt: skip
+           [{"instrument_uid": u, "parcel_uid": lot} for u, *_, lot in docs])  # fmt: skip
     names = {"smith": "JOHN A SMITH", "smith2": "SMITH JOHN A", "old": "OLD OWNER CORP",
-             "doe": "JANE DOE"}  # fmt: skip
+             "doe": "JANE DOE", "jones": "MARY JONES"}  # fmt: skip
     _write(r / "party" / "0.parquet", [
         {"party_id": k, "raw_name": v, "party_kind": "unknown", "org_name_norm": None,
          "address_id": None} for k, v in names.items()])  # fmt: skip
@@ -173,7 +176,7 @@ def _recorder(lake: Path) -> None:
              ("m_self", "smith", "borrower"), ("m_partial", "smith", "borrower"),
              ("s_same", "smith2", "borrower"), ("s_other", "doe", "borrower"),
              ("p_rel", "smith", "borrower"), ("d_sale", "smith", "grantee"),
-             ("d_self", "smith2", "grantee")]  # fmt: skip
+             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower")]  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": p, "role": role} for u, p, role in roles],
@@ -191,7 +194,8 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
         f"SELECT instrument_uid, status FROM '{out.as_posix()}/mortgage_status.parquet'"
     ).fetchall())  # fmt: skip
     assert status == {"m_payoff": "released_parties", "m_open": "open", "m_sold": "open",
-                      "m_ref": "released_ref", "m_self": "open", "m_partial": "open"}  # fmt: skip
+                      "m_ref": "released_ref", "m_self": "open", "m_partial": "open",
+                      "m_far": "open"}  # fmt: skip
     signal = dict(con.execute(
         f"SELECT instrument_uid, signal FROM '{out.as_posix()}/mortgage_status.parquet' "
         "WHERE signal IS NOT NULL").fetchall())  # fmt: skip
@@ -208,10 +212,96 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
     ).fetchone()
     # p2's county has no recorded lot in the recorder sources: equity is unknown, not 90,000.
     assert d2 == (0, False, None)
-    assert result["mortgage_lots_by_status"] == {"open": 4, "released_parties": 1,
+    assert result["mortgage_lots_by_status"] == {"open": 5, "released_parties": 1,
                                                  "released_ref": 1}  # fmt: skip
     # d1 only: d2's county has no recorder data, d5's parcel has no assessment.
     assert result["debtors_auto_with_positive_equity"] == 1
+
+
+LIEN_COLS = ("lien_uid, parcel_uid, county_fips, status, reason, release_uid, release_problem, "
+             "record_class, restricted, CAST(amount AS DOUBLE), amount_basis, as_of, "
+             "CAST(citations AS VARCHAR)")  # fmt: skip
+
+
+def _lien_status(out: Path) -> dict[str, tuple[Any, ...]]:
+    con = duckdb.connect()
+    rows = con.execute(
+        f"SELECT {LIEN_COLS} FROM '{out.as_posix()}/lien_status.parquet' ORDER BY lien_uid"
+    ).fetchall()
+    return {r[0]: r[1:] for r in rows}
+
+
+def test_lien_status_of_recorded_mortgages(lake: Path, tmp_path: Path) -> None:
+    _recorder(lake)
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    on = date(2023, 6, 1)  # as_of: the latest recording in the recorder sources
+
+    def row(lot: str, status: str, reason: str, release: str | None, amount: float | None,
+            cites: list[str]) -> tuple[Any, ...]:  # fmt: skip
+        basis = "unknown" if amount is None else "actual"
+        return (lot, None, status, reason, release, False, "lien_ahead", False, amount, basis,
+                on, json.dumps(cites, separators=(",", ":")))  # fmt: skip
+
+    assert _lien_status(out) == {
+        # matched by a release naming the same borrower, and by a release citing it
+        "m_payoff": row("p1", "released", "release_matched", "s_same", 300000.0,
+                        ["m_payoff", "s_same"]),
+        "m_ref": row("p1", "released", "release_matched", "s_cites", 50000.0,
+                     ["m_ref", "s_cites"]),
+        # no release, and p1's county has releases recorded since 2015: open
+        "m_open": row("p1", "open", "no_release_found", None, 200000.0, ["m_open"]),
+        "m_self": row("p1", "open", "no_release_found", None, 70000.0, ["m_self"]),
+        "m_partial": row("p1", "open", "no_release_found", None, None, ["m_partial"]),
+        # recorded (2005) before the first release loaded for its county (2015): unknown
+        "m_sold": row("p1", "unknown", "releases_not_searched", None, 100000.0, ["m_sold"]),
+        # p3's county has no release at all: unknown, never open
+        "m_far": row("p3", "unknown", "releases_not_searched", None, 60000.0, ["m_far"]),
+    }  # fmt: skip
+    assert result["lien_status_by_status"] == {"open": 3, "released": 2, "unknown": 2}
+    assert result["lien_status_release_problems"] == 0
+    sql = f"SELECT DISTINCT run_id FROM '{out.as_posix()}/lien_status.parquet'"
+    run_ids = duckdb.connect().execute(sql).fetchall()
+    assert len(run_ids) == 1 and run_ids[0][0].startswith("lien_status.recorded_mortgage@1:")
+
+
+def test_lien_status_prefers_record_coverage_and_flags_early_releases(
+    lake: Path, tmp_path: Path
+) -> None:
+    _recorder(lake)
+    r = lake / "zz.recorder"
+    # A release citing a mortgage recorded after it: released, with a release problem.
+    _write(r / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
+         "principal_amount": a}
+        for u, t, d, a in (("m_late", "MORTGAGE", "2023-03-01", 10000.0),
+                           ("s_early", "RELEASE", "2023-02-01", None))])  # fmt: skip
+    _write(r / "instrument_parcel" / "1.parquet", [
+        {"instrument_uid": u, "parcel_uid": "p1"} for u in ("m_late", "s_early")])  # fmt: skip
+    _write(r / "instrument_ref" / "1.parquet", [
+        {"from_uid": "s_early", "to_uid": "m_late", "ref_type": "releases"}])  # fmt: skip
+    # Coverage rows win over the interim rule: p3's releases are complete since 2000, p1's
+    # only since 2019 (m_open, 2018, is no longer covered).
+    _write(r / "record_coverage" / "0.parquet", [
+        {"county_fips": c, "record_class": "release", "covered_from": f, "covered_to": None,
+         "complete": True, "superseded_at": None}
+        for c, f in (("p3", "2000-01-01"), ("p1", "2019-01-01"))])  # fmt: skip
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    got = {k: v[2:5] for k, v in _lien_status(out).items()}
+    assert got == {
+        "m_late": ("released", "release_matched", "s_early"),
+        "m_payoff": ("released", "release_matched", "s_same"),
+        "m_ref": ("released", "release_matched", "s_cites"),
+        "m_open": ("unknown", "releases_not_searched", None),
+        "m_sold": ("unknown", "releases_not_searched", None),
+        "m_self": ("open", "no_release_found", None),
+        "m_partial": ("open", "no_release_found", None),
+        "m_far": ("open", "no_release_found", None),
+    }  # fmt: skip
+    problems = {k for k, v in _lien_status(out).items() if v[5]}
+    assert problems == {"m_late"}
+    assert result["lien_status_release_problems"] == 1
 
 
 def test_condo_unit_mortgages_count_only_for_their_borrower(lake: Path, tmp_path: Path) -> None:

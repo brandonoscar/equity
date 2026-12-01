@@ -18,6 +18,7 @@ kinds:
   housing_court_case: housing court litigation against an owner
   eviction: eviction executed by a city marshal
   charged_off_loan: federally guaranteed loan the lender charged off (a default, not a judgment)
+  mortgage: recorded mortgage on a parcel (lien_status rows; no source is labeled with it)
 # What each kind is to the buyer (Trey, 2026-12-01). Totals never mix classes:
 #   claim       a debt held by a private creditor that could be bought
 #   lien_ahead  a lien that cuts the equity behind a claim (taxes, municipal liens)
@@ -38,6 +39,7 @@ classes:
   housing_court_case: signal
   eviction: signal
   charged_off_loan: signal
+  mortgage: lien_ahead                   # a recorded mortgage cuts the equity behind a claim
 # Kinds kept off lead lists, letters and exports, shown only on a title report and in the
 # payment order (child support, medical). None of the loaded kinds is one yet.
 restricted_kinds: []
