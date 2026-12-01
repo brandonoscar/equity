@@ -1,22 +1,20 @@
 """Lien status of recorded mortgages on matched lots: the first rule that fills `lien_status`
-(schema V0025, docs/ontology.md "Claims, liens and clocks"). Exact rules, no AI.
+(schema V0025 as reshaped by V0026; definitions in docs/definitions.md). Exact rules, no AI.
 
 Runs after equity.matching.equity has built `mortgage_status` (and its `cited` and
 `party_release` tables) on the same connection, and reuses its release matching: only a
 recorded release closes a mortgage. One row per mortgage and lot it names (a mortgage on
 several lots has a row per lot), with the lot as parcel_uid and the lot id's FIPS prefix as
-county_fips (NULL when the prefix is not five digits).
+county_fips (NULL when the prefix is not five digits). Statuses say only what was found:
 
-  released              a release matched to it (mortgage_status released_ref or
-                        released_parties); reason 'release_matched', release_uid the release
-  open                  no release found, and releases were covered in the lot's county for
-                        the mortgage's life; reason 'no_release_found'
-  unknown               no release found, but releases were not covered; reason
-                        'releases_not_searched'
-  expired_not_released  past a state time limit with no release. Not produced: the state rule
-                        tables are not filled, and a missing rule set ('rule_set_missing')
-                        never makes a lien expired. An open mortgage may still be past a
-                        limit; it stays open until those rules exist.
+  release_matched      a release matched to it (mortgage_status released_ref or
+                       released_parties); release_uid the release
+  no_release_found     no release matched, and releases were loaded in the lot's county for
+                       the mortgage's whole life
+  releases_not_loaded  no release matched, and releases were not loaded: nothing can be said
+
+No status says a lien is expired. statutory_deadline and deadline_rule_ref stay empty until
+owner-approved state rules are loaded; a search compares dates, the table states none.
 
 Coverage (whether "no release found" means anything). record_coverage rows are preferred:
 when the run's recorder sources have current (not superseded) record_coverage rows for
@@ -34,13 +32,11 @@ was matched by parties and names none of the mortgage's borrowers (the party rul
 shared borrower name, so this should not happen). False otherwise. When several releases
 match, a release without a problem is cited first, then the earliest.
 
-record_class and restricted come from config/debt_kinds.yaml (kind 'mortgage', class
-'lien_ahead') via equity.matching.resolve.record_classes(). amount is the principal amount
+legal_form, creditor, attaches_to and restricted come from config/debt_kinds.yaml (kind
+'mortgage') via equity.matching.resolve.kind_attributes(). amount is the principal amount
 secured when recorded (amount_basis 'actual'), or NULL ('unknown'). as_of is the latest
 recording date in the run's recorder instruments (the records are complete to then), so a
 re-run on the same lake gives the same rows. citations: the mortgage, then the release.
-
-The 'sold_since' signal stays on mortgage_status; it has no value in the flag table yet.
 
 Output: lien_status.parquet in the run's derived folder, rows of one run (run_id: rule,
 version, as_of and the recorder sources).
@@ -54,7 +50,7 @@ from pathlib import Path
 
 import duckdb
 
-from equity.matching.resolve import _view, record_classes
+from equity.matching.resolve import _view, kind_attributes
 
 RULE_ID = "lien_status.recorded_mortgage"
 RULE_VERSION = "1"
@@ -118,13 +114,13 @@ SELECT substr(sha256($run_id || '|' || instrument_uid || '|' || lot_uid), 1, 32)
     $run_id AS run_id, instrument_uid AS lien_uid, 'instrument' AS lien_kind,
     lot_uid AS parcel_uid,
     CASE WHEN regexp_full_match(county, '[0-9]{5}') THEN county END AS county_fips,
-    CASE WHEN status <> 'open' THEN 'released' WHEN covered THEN 'open' ELSE 'unknown'
-    END AS status,
     CASE WHEN status <> 'open' THEN 'release_matched' WHEN covered THEN 'no_release_found'
-         ELSE 'releases_not_searched' END AS reason,
-    release_uid, release_problem, $record_class AS record_class, $restricted AS restricted,
+         ELSE 'releases_not_loaded' END AS status,
+    release_uid, release_problem, $legal_form AS legal_form, $creditor AS creditor,
+    $attaches_to AS attaches_to, $restricted AS restricted,
     CAST(principal_amount AS DECIMAL(14, 2)) AS amount,
     CASE WHEN principal_amount IS NULL THEN 'unknown' ELSE 'actual' END AS amount_basis,
+    CAST(NULL AS DATE) AS statutory_deadline, CAST(NULL AS VARCHAR) AS deadline_rule_ref,
     CAST($as_of AS DATE) AS as_of,
     to_json(CASE WHEN release_uid IS NULL THEN [instrument_uid]
                  ELSE [instrument_uid, release_uid] END) AS citations
@@ -142,7 +138,7 @@ def run_id(as_of: dt.date | None, sources: list[str]) -> str:
 def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
     """Build `lien_status` from `mortgage_status` (equity.compute must have run)."""
     _view(con, "m_cov", lake, sources, "record_coverage")
-    classes, restricted = record_classes()
+    attrs, restricted = kind_attributes()
     row = con.execute("SELECT max(recorded_on) FROM m_inst").fetchone()
     as_of: dt.date | None = row[0] if row else None
     con.execute(PREP_SQL)
@@ -151,7 +147,9 @@ def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> N
         {
             "as_of": as_of,
             "run_id": run_id(as_of, sources),
-            "record_class": classes[KIND],
+            "legal_form": attrs[KIND]["legal_form"],
+            "creditor": attrs[KIND]["creditor"],
+            "attaches_to": attrs[KIND]["attaches_to"],
             "restricted": KIND in restricted,
         },
     )
