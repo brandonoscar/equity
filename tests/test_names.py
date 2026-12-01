@@ -100,3 +100,15 @@ def test_a_suffix_only_part_is_not_a_surname() -> None:
 )
 def test_tenancy_tag(raw: str | None, tag: str | None) -> None:
     assert tenancy_tag(raw) == tag
+
+
+def test_an_estate_names_its_deceased() -> None:
+    assert owner_name_variants("ESTATE OF JOHN SMITH") == [("JOHN SMITH", "estate")]
+    assert owner_name_variants("SMITH JOHN EST") == [("SMITH JOHN", "estate")]
+    assert owner_name_variants("JOHN SMITH DECEASED") == [("JOHN SMITH", "estate")]
+    assert owner_name_variants("HEIRS OF JOHN SMITH") == [("JOHN SMITH", "estate")]
+    assert owner_name_variants("ESTATE OF JOHN & MARY SMITH") == [
+        ("JOHN SMITH", "estate"), ("MARY SMITH", "estate")]  # fmt: skip
+    # A life estate is a tenancy; REAL ESTATE is a business word.
+    assert owner_name_variants("SMITH JOHN L/E") == []
+    assert owner_name_variants("SMITH REAL ESTATE") == []
