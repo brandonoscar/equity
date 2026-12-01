@@ -145,9 +145,9 @@ def _recorder(lake: Path) -> None:
     """Mortgages on p1 (owned by the matched debtor d1, value 500,000)."""
     r = lake / "zz.recorder"
     docs = [  # uid, doc_type, recorded_on, amount
-        ("m_payoff", "MORTGAGE", "2010-01-01", 300000.0),  # satisfied by s_same
+        ("m_payoff", "MORTGAGE", "2010-01-01", 300000.0),  # released by s_same (same borrower)
         ("m_open", "MORTGAGE", "2018-01-01", 200000.0),  # nothing closes it
-        ("m_sold", "MORTGAGE", "2005-01-01", 100000.0),  # lot sold to d1 in 2008
+        ("m_sold", "MORTGAGE", "2005-01-01", 100000.0),  # lot sold to d1 in 2008: open, signal
         ("m_ref", "MORTGAGE", "2019-01-01", 50000.0),  # a release cites it
         ("m_self", "MORTGAGE", "2020-01-01", 70000.0),  # deed to self, other-name SAT
         ("m_partial", "MORTGAGE", "2021-01-01", None),  # partial release only: open, no amount
@@ -190,22 +190,28 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
     status = dict(con.execute(
         f"SELECT instrument_uid, status FROM '{out.as_posix()}/mortgage_status.parquet'"
     ).fetchall())  # fmt: skip
-    assert status == {"m_payoff": "paid_payoff", "m_open": "open", "m_sold": "paid_sale",
-                      "m_ref": "paid_ref", "m_self": "open", "m_partial": "open"}  # fmt: skip
+    assert status == {"m_payoff": "released_parties", "m_open": "open", "m_sold": "open",
+                      "m_ref": "released_ref", "m_self": "open", "m_partial": "open"}  # fmt: skip
+    signal = dict(con.execute(
+        f"SELECT instrument_uid, signal FROM '{out.as_posix()}/mortgage_status.parquet' "
+        "WHERE signal IS NOT NULL").fetchall())  # fmt: skip
+    # A sale is a signal only: m_sold stays open until a release is found.
+    assert signal == {"m_sold": "sold_since"}
     row = con.execute(
         "SELECT open_mortgages, open_mortgage_amount, open_mortgages_no_amount, equity_est "
         f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
     ).fetchone()
-    assert row == (3, 270000.0, 1, 230000.0)
+    assert row == (4, 370000.0, 1, 130000.0)
     d2 = con.execute(
-        "SELECT open_mortgages, equity_est "
+        "SELECT open_mortgages, mortgages_checked, equity_est "
         f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd2'"
     ).fetchone()
-    assert d2 == (0, 90000.0)  # no recorded mortgages on p2
-    assert result["mortgage_lots_by_status"] == {"open": 3, "paid_payoff": 1, "paid_ref": 1,
-                                                 "paid_sale": 1}  # fmt: skip
-    # d1 and d2; d5's parcel has no assessment, so its equity is unknown, not positive.
-    assert result["debtors_auto_with_positive_equity"] == 2
+    # p2's county has no recorded lot in the recorder sources: equity is unknown, not 90,000.
+    assert d2 == (0, False, None)
+    assert result["mortgage_lots_by_status"] == {"open": 4, "released_parties": 1,
+                                                 "released_ref": 1}  # fmt: skip
+    # d1 only: d2's county has no recorder data, d5's parcel has no assessment.
+    assert result["debtors_auto_with_positive_equity"] == 1
 
 
 def test_condo_unit_mortgages_count_only_for_their_borrower(lake: Path, tmp_path: Path) -> None:
@@ -258,9 +264,9 @@ def test_condo_unit_mortgages_count_only_for_their_borrower(lake: Path, tmp_path
         "SELECT open_mortgages, open_mortgage_amount, equity_est "
         f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
     ).fetchone()
-    # The three open whole-lot mortgages (270,000) plus d1's own unit mortgage; the other
+    # The four open whole-lot mortgages (370,000) plus d1's own unit mortgage; the other
     # unit owner's 900,000 mortgage on the same building is not d1's debt.
-    assert row == (4, 310000.0, 190000.0)
+    assert row == (5, 410000.0, 90000.0)
 
 
 def test_street_town_rules_only_when_enabled(tmp_path: Path) -> None:
@@ -1567,3 +1573,17 @@ def test_name_variants_survive_quotes_inside_a_name() -> None:
     got = con.execute("SELECT raw_name, variant FROM v ORDER BY 1, 2").fetchall()
     assert ('DE ASIS CECILIA F AND FORTUNATO "CHRIS" JR', "DE ASIS CECILIA F") in got
     assert ("SMITH JOHN & JANE", "SMITH JANE") in got
+
+
+def test_tenancy_sql_agrees_with_python() -> None:
+    from equity.matching.names import tenancy_tag
+    from equity.matching.resolve import tenancy_sql
+
+    raws = ["SMITH JOHN & MARY TEN ENT", "SMITH JOHN & JANE JTWROS", "DOE JANE TEN COM",
+            "SMITH MARY L/E", "SMITH JOHN ET UX", "SMITH JOHN & MARY H/W TEN ENT",
+            "TICONDEROGA LLC", "JOHN SMITH COMMUNITY PROPERTY", "PLAIN OWNER"]  # fmt: skip
+    con = duckdb.connect()
+    con.execute("CREATE TABLE t (raw_name VARCHAR)")
+    con.executemany("INSERT INTO t VALUES (?)", [[r] for r in raws])
+    got = dict(con.execute(f"SELECT raw_name, {tenancy_sql('raw_name')} FROM t").fetchall())
+    assert got == {r: tenancy_tag(r) for r in raws}

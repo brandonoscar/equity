@@ -16,7 +16,10 @@ name's words, so "SMITH JOHN A & JANE B" (words A B JANE JOHN SMITH) never equal
           the settlor's (or trustee's) own name; "SMITH FAMILY TRUST" names no person.
 
 Tenancy and marital tags (ET UX, ET VIR, ET AL, JTWROS, JT TEN, TEN COM, H/W, L/E, LIFE
-ESTATE, C/O) are dropped first. A part keeps only if it has at least two words. Names that
+ESTATE, C/O) are dropped from the name first. They are kept, not lost: tenancy_tag reads the
+form of ownership a string states (TENANCY, strongest first) and matches carry it as
+owner_tenancy, so entireties, survivorship and life-estate parcels can be flagged.
+A part keeps only if it has at least two words. Names that
 split into nothing new give no variants. A business name (one that ends in an entity form
 such as LLC or INC, or carries an organization word other than a trust's) is never split:
 "SMITH & JONES LLC" names no person. Pure string rules, no lookup tables of people.
@@ -39,6 +42,29 @@ TAGS = re.compile(
     r"\b(ET\s*UX|ETUX|ET\s*VIR|ETVIR|ET\s*AL|ETAL|JTWROS|JT\s*TEN|JTRS|TEN\s*COM|TEN\s*ENT|"
     r"H/W|W/H|L/E|LIFE\s+ESTATE|LIFE\s+EST|C/O|ATTN|DECD|DEC'D|DECEASED|HEIRS)\b"
 )
+# Forms of ownership an owner string can state, strongest first: (tag, pattern). A string
+# that states several gets the first. 'spouses' says the owners are married without naming
+# the form (H/W, ET UX); entireties and community property depend on the state, so the tag is
+# what the record says, not a conclusion.
+TENANCY: tuple[tuple[str, str], ...] = (
+    ("entireties", r"\b(TEN\s*ENT|TBE|T/E|TENANTS?\s+BY\s+(THE\s+)?ENTIRET(Y|IES))\b"),
+    ("joint_survivorship", r"\b(JTWROS|JT\s*TEN|JTRS|JT\s*WROS|WROS|JOINT\s+TENANTS?|"
+                           r"RIGHT\s+OF\s+SURVIVORSHIP)\b"),
+    ("in_common", r"\b(TEN\s*COM|TIC|TENANTS?\s+IN\s+COMMON)\b"),
+    ("life_estate", r"\b(L/E|LIFE\s+ESTATE|LIFE\s+EST|LIFE\s+TENANT)\b"),
+    ("community", r"\b(COMMUNITY\s+PROPERTY|COMM\s+PROP)\b"),
+    ("spouses", r"\b(H/W|W/H|H&W|ET\s*UX|ETUX|ET\s*VIR|ETVIR|HUSBAND\s+(AND|&)\s+WIFE|"
+                r"HUSB\s*(AND|&)\s*WIFE|HIS\s+WIFE|HER\s+HUSBAND|MARRIED)\b"),
+)  # fmt: skip
+_TENANCY = [(tag, re.compile(pat)) for tag, pat in TENANCY]
+
+
+def tenancy_tag(raw: str | None) -> str | None:
+    """The form of ownership an owner string states, or None when it states none."""
+    s = (raw or "").upper()
+    return next((tag for tag, pat in _TENANCY if pat.search(s)), None)
+
+
 # Words that make a string a trust and are not part of the person's name.
 TRUST_WORDS = {
     "TRUST", "TR", "TRS", "TRST", "TRUSTEE", "TRUSTEES", "TTEE", "TTEES", "TRSTE",

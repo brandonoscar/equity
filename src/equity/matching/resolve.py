@@ -110,7 +110,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
-  mortgage_status.parquet  each mortgage on a matched lot: open or which rule marked it paid
+  mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
+                    and a signal (sold_since) that never closes it
   review_queue.parquet     evidence and labels for review-only matches (see .review)
 and a summary with counts only, printed and written to summary.json.
 """
@@ -464,6 +465,18 @@ VARIANT_MARK = r"&|\bAND\b|/|;|\bTR\b|\bTRS\b|TRUST|\bTTEES?\b|\bET ?UX\b|\bET ?
 ALIAS_MARK = (r"\bD ?/? ?B ?/? ?A\b|\b[AFN] ?/? ?K ?/? ?A\b|\bT ?/ ?A\b"
               r"|KNOWN AS|BUSINESS AS|TRADING AS")  # fmt: skip
 NAME_MARK = VARIANT_MARK + "|" + ALIAS_MARK
+
+
+def tenancy_sql(column: str) -> str:
+    """SQL for the form of ownership a name column states (equity.matching.names.tenancy_tag),
+    as a CASE over the same patterns, strongest first."""
+    from equity.matching.names import TENANCY
+
+    whens = " ".join(
+        f"WHEN regexp_matches(upper(coalesce({column}, '')), '{pat}') THEN '{tag}'"
+        for tag, pat in TENANCY
+    )
+    return f"(CASE {whens} END)"
 
 
 def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: str) -> None:
@@ -1108,6 +1121,7 @@ def match(
     con.execute(NAMELESS_SQL)
     con.execute(ORG_MAILING_SQL)
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
+    tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
     con.execute(f"""
         CREATE TEMP TABLE matches AS
@@ -1139,6 +1153,13 @@ def match(
           AND v.name_key = matches.key;
         UPDATE matches SET decision = 'review'
         WHERE decision = 'auto' AND owner_name_variant = 'trust';
+        -- The form of ownership the owner string states (equity.matching.names.TENANCY):
+        -- entireties, joint_survivorship, in_common, life_estate, community, spouses or NULL.
+        ALTER TABLE matches ADD COLUMN owner_tenancy VARCHAR;
+        UPDATE matches SET owner_tenancy = t.tenancy
+        FROM (SELECT party_id, parcel_uid, min({tenancy}) AS tenancy
+              FROM owners GROUP BY party_id, parcel_uid) t
+        WHERE t.party_id = matches.owner_party_id AND t.parcel_uid = matches.parcel_uid;
         -- The same for the debtor's name: NULL, 'alias' (a DBA/AKA name of the same debtor),
         -- 'joint' or 'trust'. A trust's debt is not its settlor's own: review only.
         ALTER TABLE matches ADD COLUMN debtor_name_variant VARCHAR;

@@ -20,10 +20,9 @@ transfer_flags:
     same_mailing_address: null  # TODO(Brandon)
     debtor_is_member_or_agent_of_grantee_llc: null  # TODO(Brandon)
 
-valuation:
-  # Assessed-to-appraised ratio per state, when a source publishes appraised only.
-  assessed_ratio:
-    WV: null  # TODO(Brandon): statute says 60%? confirm and cite
+# No valuation adjustments (decision 2026-12-01): assessed values are never converted with a
+# state or town ratio or rolled forward with a price index. Each value is shown as its source
+# gives it, labelled assessed or appraised, with its source and date.
 
 priority:
   # Ordering rule for the lien stack. Only 'recording_date' is planned for v1.
