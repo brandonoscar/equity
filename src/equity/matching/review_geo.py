@@ -41,6 +41,7 @@ import duckdb
 from equity.adapters.http import PoliteClient
 from equity.geocode import BATCH, Geocoded, batches, geocode_batch
 from equity.matching.resolve import DERIVED
+from equity.suppression import export_csv
 
 CACHE = "geocode_cache.parquet"
 UNIT = r"(^|\s)(APT|APARTMENT|UNIT|STE|SUITE|FL|FLOOR|RM|ROOM|PH|BSMT|#)\s*[0-9A-Z]"
@@ -167,12 +168,13 @@ def label(derived: Path, state: str) -> dict[str, Any]:
     con.execute(f"COPY review_geo TO '{(out / 'review_geo.parquet').as_posix()}' (FORMAT parquet)")
     cols = ("category, debtor_name, debtor_line1, debtor_zip, owner_name, mail_line1, "
             "mail_zip, situs_line1, situs_zip, debtor_std, debtor_std_zip, multi_unit")  # fmt: skip
-    con.execute(
-        f"COPY (SELECT * FROM (SELECT {cols} FROM review_geo WHERE same_segment AND NOT multi_unit "  # noqa: S608
+    export_csv(
+        con,
+        f"SELECT * FROM (SELECT {cols} FROM review_geo WHERE same_segment AND NOT multi_unit "  # noqa: S608
         "ORDER BY debtor_party_id, owner_party_id LIMIT 25) UNION ALL "
         f"SELECT * FROM (SELECT {cols} FROM review_geo WHERE same_segment AND multi_unit "
-        "ORDER BY debtor_party_id, owner_party_id LIMIT 10)) "
-        f"TO '{(out / 'review_geo_sample.csv').as_posix()}' (HEADER)"
+        "ORDER BY debtor_party_id, owner_party_id LIMIT 10)",
+        out / "review_geo_sample.csv",
     )
     (out / "review_geo_summary.json").write_text(json.dumps(summary, indent=2))
     return summary

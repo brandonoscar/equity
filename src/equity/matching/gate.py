@@ -34,7 +34,12 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
   death_not_checked       no death-record check ran on the debtor
   deceased_flag           the debtor is flagged as possibly deceased
   suppression_not_checked no protected-person list was applied
-  protected_person        the debtor is on the protected-person or do-not-contact list
+  protected_person        the debtor is on a suppression list (protected person, do not
+                          contact, deletion request: equity.suppression)
+  use_restricted          a source behind the row (the debt's, or an owner roll naming the
+                          parcel) carries a use tag that bars acting on it
+                          (equity.suppression.ACTION_TAGS: not for collection, research only,
+                          no mailing or commercial name lists, voter or motor vehicle data)
   licensing_unknown       config licensing for the state is null (an owner decision)
   licensing_required      licensing says a licence is required and not held
 
@@ -64,6 +69,7 @@ import duckdb
 import yaml
 
 from equity.config import CONFIG_DIR
+from equity.suppression import ACTION_TAGS, Suppression, listed_keys, name_keys
 
 GATE_CONFIG = CONFIG_DIR / "action_gate.yaml"
 
@@ -115,7 +121,7 @@ BLOCKS = (
     "expiry_rule_missing", "debt_date_unknown", "expired", "equity_unknown",
     "homestead_unknown", "homestead_blocks_lien", "exemption_unconfirmed", "no_equity",
     "death_not_checked", "deceased_flag", "suppression_not_checked", "protected_person",
-    "licensing_unknown", "licensing_required",
+    "use_restricted", "licensing_unknown", "licensing_required",
 )  # fmt: skip
 
 
@@ -151,6 +157,7 @@ class Candidate:
     deceased: bool = False
     suppression_checked: bool = False
     protected: bool = False
+    tags: tuple[str, ...] = ()  # use tags of the sources behind the row
     extra_identifiers: tuple[str, ...] = field(default=())
 
 
@@ -226,6 +233,8 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
         out.append("suppression_not_checked")
     if c.protected:
         out.append("protected_person")
+    if ACTION_TAGS & set(c.tags):
+        out.append("use_restricted")
     if r.licensing is None:
         out.append("licensing_unknown")
     elif r.licensing == "required_unlicensed":
@@ -301,10 +310,16 @@ def _debt_part(lake: Path, sources: list[str], table: str, uid: str, day: str) -
 
 def candidates(
     derived: Path, lake: Path, debt_sources: list[str], owner_sources: list[str],
-    kinds: Mapping[str, str],
+    kinds: Mapping[str, str], tags: Mapping[str, frozenset[str]] | None = None,
+    suppression: Suppression | None = None,
 ) -> list[tuple[dict[str, Any], Candidate]]:  # fmt: skip
-    """One Candidate per distinct match row, with the row's keys."""
-    from equity.matching.resolve import _view
+    """One Candidate per distinct match row, with the row's keys. tags: source_id -> use
+    tags (the row carries its debt source's and those of every owner roll naming its parcel);
+    suppression: the lists checked against the debtor's name (None: not checked)."""
+    from equity.matching.resolve import _glob, _view
+
+    tags = tags or {}
+    listed = listed_keys(suppression) if suppression is not None else frozenset()
 
     con = duckdb.connect()
     mpath = derived / "matches.parquet"
@@ -329,11 +344,12 @@ def candidates(
     spath = derived / "debtor_summary.parquet"
     eq = "equity_est" in _cols(con, spath) if spath.exists() else False
     con.execute(
-        "CREATE TEMP TABLE g_eq AS SELECT debtor_party_id, "  # noqa: S608
-        f"{'equity_est' if eq else 'NULL::DOUBLE'} AS equity_est "
-        f"FROM read_parquet('{spath.as_posix()}')"
+        "CREATE TEMP TABLE g_eq AS SELECT debtor_party_id, any_value(debtor_name) AS "  # noqa: S608
+        f"debtor_name, any_value({'equity_est' if eq else 'NULL::DOUBLE'}) AS equity_est "
+        f"FROM read_parquet('{spath.as_posix()}') GROUP BY 1"
         if spath.exists() else
-        "CREATE TEMP TABLE g_eq (debtor_party_id VARCHAR, equity_est DOUBLE)"
+        "CREATE TEMP TABLE g_eq (debtor_party_id VARCHAR, debtor_name VARCHAR, "
+        "equity_est DOUBLE)"
     )  # fmt: skip
     bpath = derived / "bankruptcy_flags.parquet"
     bk_checked = bpath.exists()
@@ -346,11 +362,19 @@ def candidates(
     con.execute("CREATE TEMP TABLE g_home AS SELECT parcel_uid, "
                 "arg_max(homestead, tax_year) AS homestead FROM g_assess "
                 "WHERE homestead IS NOT NULL GROUP BY 1")  # fmt: skip
+    snaps = _glob(lake, owner_sources, "owner_snapshot")
+    con.execute(
+        "CREATE TEMP TABLE g_osrc AS SELECT TRY_CAST(parcel_uid AS VARCHAR) AS parcel_uid, "  # noqa: S608
+        "list(DISTINCT regexp_extract(filename, '([^/\\\\]+)[/\\\\]owner_snapshot[/\\\\]', 1)) "
+        f"AS srcs FROM read_parquet({snaps}, union_by_name=true, filename=true) GROUP BY 1"
+        if snaps else "CREATE TEMP TABLE g_osrc (parcel_uid VARCHAR, srcs VARCHAR[])"
+    )
     rows = con.execute("""
         SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, m.rule_ids, m.decision,
                m.corroborated_by, d.source_id, d.debt_date, d.retrieved_at, e.equity_est,
-               h.homestead, b.st
+               h.homestead, b.st, e.debtor_name, o.srcs
         FROM g_m m LEFT JOIN g_debt d ON d.uid = m.instrument_uid
+        LEFT JOIN g_osrc o USING (parcel_uid)
         LEFT JOIN g_eq e USING (debtor_party_id)
         LEFT JOIN g_home h USING (parcel_uid)
         LEFT JOIN g_bk b USING (debtor_party_id)
@@ -358,7 +382,10 @@ def candidates(
     """).fetchall()
     out = []
     for (debtor, inst, parcel, rules, decision, corr, sid, day, seen, equity, home,
-         st) in rows:  # fmt: skip
+         st, name, osrcs) in rows:  # fmt: skip
+        row_tags = set(tags.get(sid, ())) if sid else set()
+        for o in osrcs or ():
+            row_tags |= tags.get(o, frozenset())
         keys = {"debtor_party_id": debtor, "instrument_uid": inst, "parcel_uid": parcel,
                 "rule_ids": list(rules), "decision": decision, "source_id": sid}  # fmt: skip
         out.append((keys, Candidate(
@@ -366,6 +393,8 @@ def candidates(
             debt_kind=kinds.get(sid) if sid else None, debt_date=day,
             last_verified_at=seen, bankruptcy_checked=bk_checked,
             bankruptcy_statuses=tuple(st or ()), equity_est=equity, homestead=home,
+            suppression_checked=suppression is not None,
+            protected=bool(listed & name_keys(name)), tags=tuple(sorted(row_tags)),
         )))
     return out
 
@@ -379,20 +408,26 @@ def build(state: str, as_of: dt.date, derived_root: Path | None = None,
     derived = (derived_root or DERIVED) / state.lower()
     sources = sorted({*spec["debtors"], *(spec.get("courts") or [])})
     rules = load_rules(state.split("-", 1)[0])
-    rows = candidates(derived, lake or LAKE, sources, list(spec["owners"]), debt_kinds())
+    from equity.adapters.registry import REGISTRY
+    from equity.suppression import load, source_tags
+
+    tags = source_tags(source_ids=[c.source_id for c in REGISTRY])
+    rows = candidates(derived, lake or LAKE, sources, list(spec["owners"]), debt_kinds(),
+                      tags, load())  # fmt: skip
     con = duckdb.connect()
     con.execute("CREATE TEMP TABLE action_gate (debtor_party_id VARCHAR, instrument_uid "
                 "VARCHAR, parcel_uid VARCHAR, rule_ids VARCHAR[], decision VARCHAR, source_id "
-                "VARCHAR, identifiers VARCHAR[], blocks VARCHAR[], eligible BOOLEAN, "
-                "as_of DATE)")  # fmt: skip
+                "VARCHAR, identifiers VARCHAR[], tags VARCHAR[], blocks VARCHAR[], "
+                "eligible BOOLEAN, as_of DATE)")  # fmt: skip
     checked = []
     for keys, cand in rows:
         blocks = check(cand, rules, as_of)
         checked.append(blocks)
-        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [keys["debtor_party_id"], keys["instrument_uid"], keys["parcel_uid"],
                      keys["rule_ids"], keys["decision"], keys["source_id"],
-                     sorted(identifiers(cand)), list(blocks), not blocks, as_of])  # fmt: skip
+                     sorted(identifiers(cand)), list(cand.tags), list(blocks), not blocks,
+                     as_of])  # fmt: skip
     derived.mkdir(parents=True, exist_ok=True)
     con.execute(f"COPY action_gate TO '{(derived / 'action_gate.parquet').as_posix()}' "
                 "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip

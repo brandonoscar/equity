@@ -13,6 +13,7 @@ from equity.config import CONFIG_DIR
 from equity.matching import gate
 from equity.matching.gate import BLOCKS, Candidate, Rules, check, identifiers
 from equity.matching.resolve import EVIDENCE_KIND, RULES
+from equity.suppression import Suppression
 
 AS_OF = dt.date(2026, 12, 1)
 SEEN = dt.datetime(2026, 11, 20, tzinfo=dt.UTC)
@@ -64,6 +65,7 @@ GOLDEN: list[tuple[str, dict[str, object], dict[str, object]]] = [
     ("deceased_flag", {"deceased": True}, {}),
     ("suppression_not_checked", {"suppression_checked": False}, {}),
     ("protected_person", {"protected": True}, {}),
+    ("use_restricted", {"tags": ("no_redistribution", "not_for_collection_or_enforcement")}, {}),
     ("licensing_unknown", {}, {"licensing": None}),
     ("licensing_required", {}, {"licensing": "required_unlicensed"}),
 ]
@@ -88,6 +90,8 @@ def test_boundaries() -> None:
     # A dismissed case does not block; a non-homestead parcel needs no exemption.
     assert check(_with(bankruptcy_statuses=("dismissed",)), RULES_OK, AS_OF) == ()
     assert check(_with(homestead=False), _rules(exemption_kind=None), AS_OF) == ()
+    # Redistribution and attribution tags concern sharing, not acting: they do not block.
+    assert check(_with(tags=("attribution_required", "no_redistribution")), RULES_OK, AS_OF) == ()
     # A state with no homestead exemption against judgment creditors nets nothing off.
     assert check(_with(equity_est=10.0), _rules(exemption_kind="none"), AS_OF) == ()
 
@@ -182,7 +186,19 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
             DATE '2020-05-01' AS {day}, TIMESTAMPTZ '2026-11-20 00:00:00+00' AS retrieved_at)
             TO '{(d / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
     kinds = {"xx.test.liens": "tax_lien", "xx.test.court": "court_judgment"}
-    rows = gate.candidates(derived, lake, ["xx.test.court", "xx.test.liens"], [], kinds)
+    con.execute(f"""COPY (SELECT * FROM (VALUES ('p2', 'DOE, JANE Q', 1000.0))
+        t(debtor_party_id, debtor_name, equity_est))
+        TO '{(derived / "debtor_summary.parquet").as_posix()}' (FORMAT PARQUET)""")
+    snap = lake / "xx.test.parcels" / "owner_snapshot"
+    snap.mkdir(parents=True)
+    con.execute(f"""COPY (SELECT '36001000001' AS parcel_uid, 'o1' AS party_id)
+        TO '{(snap / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
+    tags = {"xx.test.liens": frozenset({"no_resale"}),
+            "xx.test.parcels": frozenset({"no_mailing_list"})}
+    sup = Suppression({"protected_person": ("Jane Doe",), "do_not_contact": (),
+                       "deletion_request": ()})
+    rows = gate.candidates(derived, lake, ["xx.test.court", "xx.test.liens"],
+                           ["xx.test.parcels"], kinds, tags, sup)
     by = {k["debtor_party_id"]: (k, c) for k, c in rows}
     k1, c1 = by["p1"]
     assert c1.rule_ids == ("lien_names_parcel", "person_name_zip") and c1.decision == "auto"
@@ -191,4 +207,10 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
     assert c1.last_verified_at is not None and c1.bankruptcy_checked
     _, c2 = by["p2"]
     assert c2.debt_kind == "court_judgment" and c2.bankruptcy_statuses == ("open",)
-    assert c2.homestead is None and c2.equity_est is None
+    assert c2.homestead is None and c2.equity_est == 1000.0
+    # Tags carried from the debt source and the owner roll naming the parcel; the debtor's
+    # name (middle initial dropped) is on a suppression list.
+    assert c1.tags == ("no_mailing_list", "no_resale") and not c1.protected
+    assert c2.tags == () and c2.protected and c1.suppression_checked
+    assert "use_restricted" in check(c1, RULES_OK, AS_OF)
+    assert "protected_person" in check(c2, RULES_OK, AS_OF)

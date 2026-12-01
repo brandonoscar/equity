@@ -31,6 +31,7 @@ from typing import Any
 import duckdb
 
 from equity.matching.resolve import DERIVED, LAKE, STATES
+from equity.suppression import export_csv
 
 KIND_SQL = r"""
 CREATE MACRO land_kind(code, descr) AS CASE
@@ -118,11 +119,12 @@ def build(lake: Path, derived: Path, state: str) -> dict[str, Any]:
                            summary=(out / "debtor_summary.parquet").as_posix()))  # fmt: skip
     con.execute(f"COPY commercial_leads TO '{(out / 'commercial_leads.parquet').as_posix()}' "
                 "(FORMAT parquet)")  # fmt: skip
-    con.execute(
-        "COPY (SELECT owner_name, parcel_count, array_to_string(kinds, '; ') AS kinds, "  # noqa: S608
+    export_csv(
+        con,
+        "SELECT owner_name, parcel_count, array_to_string(kinds, '; ') AS kinds, "
         "array_to_string(property_addresses, ' | ') AS property_addresses, debts_linked, liens, "
-        "open_amount, example_debtor_name FROM commercial_leads) "
-        f"TO '{(out / 'commercial_leads.csv').as_posix()}' (HEADER)"
+        "open_amount, example_debtor_name FROM commercial_leads",
+        out / "commercial_leads.csv",
     )
 
     def one(sql_: str) -> Any:
