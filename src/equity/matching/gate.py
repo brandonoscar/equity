@@ -1,0 +1,417 @@
+"""Action-eligibility gate: may anything be done about one debt and one parcel? Exact rules.
+
+A match says a debt's debtor owns a parcel. Acting on it (buying the judgment, contacting
+anyone, filing anything) needs more than a match. This gate lists every reason not to act yet
+on one (debtor, debt, parcel) row. A row with no block is eligible; nothing here acts, and an
+eligible row is still only a candidate for the owner. Every check whose input or rule is
+missing blocks: an unknown is never read as a pass. The checks, in order:
+
+  not_auto                the match is review-only (decision 'review')
+  one_identifier          fewer than config min_identifiers independent identifiers tie the
+                          debtor to the parcel, across every rule that linked them
+                          (IDENTIFIERS: an exact name, an address, the parcel number on the
+                          lien; a ZIP or county is an area, not an identifier, and a fuzzy
+                          name does not count as the name). A tax lien that only names its
+                          parcel has one identifier and stays blocked.
+  never_verified          no retrieval time for the debt record
+  freshness_rule_missing  config freshness.max_age_days is null (an owner decision)
+  stale                   the debt record was last retrieved more than max_age_days before as_of
+  bankruptcy_not_checked  the run has no bankruptcy screen (no feed for the state)
+  bankruptcy_open         a bankruptcy flag on the debtor with status 'open' (automatic stay)
+  bankruptcy_discharged   a flag with status 'discharged' (the debt may be wiped out)
+  expiry_rule_missing     no confirmed time limit for this kind of debt in this state
+                          (config/sol.yaml judgment_enforceable_years for court and recorded
+                          judgments; no table yet for other kinds)
+  debt_date_unknown       a limit exists but the debt has no entry or recording date
+  expired                 entry or recording date + the limit is before as_of (renewals are
+                          not tracked, so a renewed judgment also shows here)
+  equity_unknown          the debtor's equity was not estimated (mortgages not checked)
+  homestead_unknown       the parcel's roll carries no homestead flag
+  homestead_blocks_lien   the state's confirmed rule: a judgment lien does not attach to a
+                          homestead, or the homestead exemption has no dollar cap
+  exemption_unconfirmed   a homestead parcel in a state whose exemption is not confirmed
+  no_equity               equity after the confirmed homestead exemption is zero or less
+  death_not_checked       no death-record check ran on the debtor
+  deceased_flag           the debtor is flagged as possibly deceased
+  suppression_not_checked no protected-person list was applied
+  protected_person        the debtor is on the protected-person or do-not-contact list
+  licensing_unknown       config licensing for the state is null (an owner decision)
+  licensing_required      licensing says a licence is required and not held
+
+Inputs are fixed files: config/action_gate.yaml (owner decisions, null until filled),
+config/sol.yaml (judgment limits and homestead_blocks_lien, confirmed values only) and
+config/exemptions_proposed.yaml (only states marked verified: true). The proposal files'
+unverified values are never used.
+
+    uv run python -m equity.matching.gate --state NY [--as-of 2026-12-01]
+
+Output action_gate.parquet in the state's derived folder (git-ignored: it names people), and
+counts by block in summary.json under "action_gate" (no names).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from collections import Counter
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import yaml
+
+from equity.config import CONFIG_DIR
+
+GATE_CONFIG = CONFIG_DIR / "action_gate.yaml"
+
+# Identifiers each match rule uses (resolve.RULES). Counted: name (the exact name key or
+# org name), address (street line with ZIP, town or city, or a known former address), parcel
+# (the parcel number on the lien). Not counted: area (ZIP, county), fuzzy_name.
+IDENTIFIERS: dict[str, tuple[str, ...]] = {
+    "lien_names_parcel": ("parcel",),
+    "person_name_address": ("name", "address"),
+    "org_name_address": ("name", "address"),
+    "person_name_address_unit": ("name", "address"),
+    "org_name_address_unit": ("name", "address"),
+    "org_name_zip": ("name", "area"),
+    "person_name_zip": ("name", "area"),
+    "person_name_street_town": ("name", "address"),
+    "org_name_street_town": ("name", "address"),
+    "org_name_county": ("name", "area"),
+    "person_name_initial_address": ("fuzzy_name", "address"),
+    "person_nickname_address": ("fuzzy_name", "address"),
+    "person_name_typo_address": ("fuzzy_name", "address"),
+    "person_middle_name_address": ("fuzzy_name", "address"),
+    "person_name_spacing_address": ("fuzzy_name", "address"),
+    "person_at_owner_occupied_property": ("address",),
+    "person_at_property": ("address",),
+    "person_at_org_owner_mailing": ("address",),
+    "org_name_loose_address": ("fuzzy_name", "address"),
+    "org_name_loose_zip": ("fuzzy_name", "area"),
+    "person_name_street_city": ("name", "address"),
+    "org_name_street_city": ("name", "address"),
+    "person_name_former_address": ("name", "address"),
+    "person_loose_name_address": ("fuzzy_name", "address"),
+    "person_name_change_address": ("fuzzy_name", "address"),
+    "person_owned_at_lien_address": ("name", "address"),
+    "person_owned_at_lien_zip": ("name", "area"),
+}
+COUNTED = frozenset({"name", "address", "parcel"})
+# Corroborating evidence kinds on a match (resolve.EVIDENCE_KIND): what each adds.
+CORROBORATION: dict[str, tuple[str, ...]] = {
+    "place": (),
+    "former_address": ("address",),
+    "company_mailing": ("address",),
+}
+# Debt kinds whose time limit is the state's judgment limit (config/sol.yaml).
+JUDGMENT_KINDS = frozenset({"court_judgment", "recorded_judgment_or_lien"})
+LICENSING = frozenset({"not_required", "licensed", "required_unlicensed"})
+BLOCKS = (
+    "not_auto", "one_identifier", "never_verified", "freshness_rule_missing", "stale",
+    "bankruptcy_not_checked", "bankruptcy_open", "bankruptcy_discharged",
+    "expiry_rule_missing", "debt_date_unknown", "expired", "equity_unknown",
+    "homestead_unknown", "homestead_blocks_lien", "exemption_unconfirmed", "no_equity",
+    "death_not_checked", "deceased_flag", "suppression_not_checked", "protected_person",
+    "licensing_unknown", "licensing_required",
+)  # fmt: skip
+
+
+@dataclass(frozen=True)
+class Rules:
+    """Confirmed inputs for one state. None means not decided or not confirmed."""
+
+    min_identifiers: int
+    max_age_days: int | None
+    licensing: str | None
+    judgment_years: int | None
+    homestead_blocks_lien: bool | None
+    exemption_kind: str | None  # capped / unlimited / none, from a verified entry only
+    exemption_cap_usd: float | None
+
+
+@dataclass(frozen=True)
+class Candidate:
+    """One (debtor, debt, parcel) row and what is known about it: every match rule that
+    linked the three (rule_ids), and 'auto' if any of those matches is automatic."""
+
+    rule_ids: tuple[str, ...]
+    decision: str
+    corroborated_by: tuple[str, ...] = ()
+    debt_kind: str | None = None
+    debt_date: dt.date | None = None
+    last_verified_at: dt.datetime | None = None
+    bankruptcy_checked: bool = False
+    bankruptcy_statuses: tuple[str, ...] = ()
+    equity_est: float | None = None
+    homestead: bool | None = None
+    death_checked: bool = False
+    deceased: bool = False
+    suppression_checked: bool = False
+    protected: bool = False
+    extra_identifiers: tuple[str, ...] = field(default=())
+
+
+def identifiers(c: Candidate) -> frozenset[str]:
+    """The counted identifiers behind a row: its rules', its corroboration's and extras."""
+    found = set(c.extra_identifiers)
+    for rule in c.rule_ids:
+        if rule not in IDENTIFIERS:
+            raise ValueError(f"no identifier entry for match rule {rule!r}")
+        found |= set(IDENTIFIERS[rule])
+    for kind in c.corroborated_by:
+        found |= set(CORROBORATION[kind])
+    return frozenset(found & COUNTED)
+
+
+def _add_years(day: dt.date, years: int) -> dt.date:
+    try:
+        return day.replace(year=day.year + years)
+    except ValueError:  # 29 February
+        return day.replace(year=day.year + years, day=28)
+
+
+def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
+    """Every block on a row, in BLOCKS order; empty when nothing blocks."""
+    out: list[str] = []
+    if c.decision != "auto":
+        out.append("not_auto")
+    if len(identifiers(c)) < r.min_identifiers:
+        out.append("one_identifier")
+    if c.last_verified_at is None:
+        out.append("never_verified")
+    if r.max_age_days is None:
+        out.append("freshness_rule_missing")
+    elif c.last_verified_at is not None and (
+        as_of - c.last_verified_at.date()
+    ).days > r.max_age_days:
+        out.append("stale")
+    if not c.bankruptcy_checked:
+        out.append("bankruptcy_not_checked")
+    if "open" in c.bankruptcy_statuses:
+        out.append("bankruptcy_open")
+    if "discharged" in c.bankruptcy_statuses:
+        out.append("bankruptcy_discharged")
+    years = r.judgment_years if c.debt_kind in JUDGMENT_KINDS else None
+    if years is None:
+        out.append("expiry_rule_missing")
+    elif c.debt_date is None:
+        out.append("debt_date_unknown")
+    elif _add_years(c.debt_date, years) < as_of:
+        out.append("expired")
+    net: float | None = c.equity_est
+    if c.equity_est is None:
+        out.append("equity_unknown")
+    if c.homestead is None:
+        out.append("homestead_unknown")
+        net = None
+    elif c.homestead:
+        if r.homestead_blocks_lien or r.exemption_kind == "unlimited":
+            out.append("homestead_blocks_lien")
+            net = None
+        elif r.exemption_kind == "capped" and r.exemption_cap_usd is not None:
+            net = None if net is None else net - r.exemption_cap_usd
+        elif r.exemption_kind != "none":
+            out.append("exemption_unconfirmed")
+            net = None
+    if net is not None and net <= 0:
+        out.append("no_equity")
+    if not c.death_checked:
+        out.append("death_not_checked")
+    if c.deceased:
+        out.append("deceased_flag")
+    if not c.suppression_checked:
+        out.append("suppression_not_checked")
+    if c.protected:
+        out.append("protected_person")
+    if r.licensing is None:
+        out.append("licensing_unknown")
+    elif r.licensing == "required_unlicensed":
+        out.append("licensing_required")
+    return tuple(out)
+
+
+def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
+    """The confirmed inputs for a two-letter state, from the three config files."""
+    st = state.upper()
+    gate = yaml.safe_load((config_dir / "action_gate.yaml").read_text())
+    sol = yaml.safe_load((config_dir / "sol.yaml").read_text())["states"].get(st) or {}
+    ex = yaml.safe_load((config_dir / "exemptions_proposed.yaml").read_text())["states"]
+    ex_st = ex.get(st) or {}
+    lic = (gate.get("licensing") or {}).get(st)
+    if lic is not None and lic not in LICENSING:
+        raise ValueError(f"action_gate.yaml: licensing for {st} must be one of {sorted(LICENSING)}")
+    min_ids = gate["min_identifiers"]
+    if not isinstance(min_ids, int) or min_ids < 1:
+        raise ValueError("action_gate.yaml: min_identifiers must be a positive integer")
+    age = (gate.get("freshness") or {}).get("max_age_days")
+    if age is not None and (not isinstance(age, int) or age < 0):
+        raise ValueError("action_gate.yaml: freshness.max_age_days must be a whole number")
+    # A judgment limit counts only with its citation and confirmer (as tests/test_config.py
+    # requires of sol.yaml).
+    confirmed = bool(sol.get("statute") and sol.get("confirmed_by"))
+    verified = ex_st.get("verified") is True
+    return Rules(
+        min_identifiers=min_ids,
+        max_age_days=age,
+        licensing=lic,
+        judgment_years=sol.get("judgment_enforceable_years") if confirmed else None,
+        homestead_blocks_lien=sol.get("homestead_blocks_lien") if confirmed else None,
+        exemption_kind=ex_st.get("kind") if verified else None,
+        exemption_cap_usd=ex_st.get("cap_usd") if verified else None,
+    )
+
+
+def summarize(blocks: Iterable[tuple[str, ...]]) -> dict[str, Any]:
+    """Counts only: rows, eligible rows, and rows per block."""
+    rows = list(blocks)
+    per = Counter(b for bs in rows for b in bs)
+    return {"rows": len(rows), "eligible": sum(1 for bs in rows if not bs),
+            "blocked_by": {b: per[b] for b in BLOCKS if per[b]}}  # fmt: skip
+
+
+# --- reading a run's outputs -------------------------------------------------------------
+
+def _cols(con: duckdb.DuckDBPyConnection, path: Path) -> set[str]:
+    rows = con.execute(f"DESCRIBE SELECT * FROM read_parquet('{path.as_posix()}')").fetchall()  # noqa: S608
+    return {r[0] for r in rows}
+
+
+DEBT_SQL = """
+CREATE TEMP TABLE g_debt AS
+SELECT uid, any_value(source_id) AS source_id, min(debt_date) AS debt_date,
+       max(retrieved_at) AS retrieved_at
+FROM ({parts}) GROUP BY uid
+"""
+
+
+def _debt_part(lake: Path, sources: list[str], table: str, uid: str, day: str) -> str | None:
+    from equity.matching.resolve import _glob
+
+    files = _glob(lake, sources, table)
+    if files is None:
+        return None
+    return (f"SELECT TRY_CAST({uid} AS VARCHAR) AS uid, TRY_CAST(source_id AS VARCHAR) AS "  # noqa: S608
+            f"source_id, TRY_CAST({day} AS DATE) AS debt_date, "
+            f"TRY_CAST(retrieved_at AS TIMESTAMPTZ) AS retrieved_at "
+            f"FROM read_parquet({files}, union_by_name=true)")  # fmt: skip
+
+
+def candidates(
+    derived: Path, lake: Path, debt_sources: list[str], owner_sources: list[str],
+    kinds: Mapping[str, str],
+) -> list[tuple[dict[str, Any], Candidate]]:  # fmt: skip
+    """One Candidate per distinct match row, with the row's keys."""
+    from equity.matching.resolve import _view
+
+    con = duckdb.connect()
+    mpath = derived / "matches.parquet"
+    corro = "corroborated_by" in _cols(con, mpath)
+    corr_sql = ("list_sort(list_distinct(flatten(list(coalesce(corroborated_by, [])))))"
+                if corro else "NULL::VARCHAR[]")  # fmt: skip
+    con.execute(
+        "CREATE TEMP TABLE g_m AS SELECT debtor_party_id, instrument_uid, parcel_uid, "  # noqa: S608
+        "list_sort(list(DISTINCT rule_id)) AS rule_ids, "
+        "CASE WHEN bool_or(decision = 'auto') THEN 'auto' ELSE 'review' END AS decision, "
+        f"{corr_sql} AS corroborated_by FROM read_parquet('{mpath.as_posix()}') GROUP BY ALL"
+    )
+    parts = [p for p in (_debt_part(lake, debt_sources, "instrument", "instrument_uid",
+                                    "recorded_on"),
+                         _debt_part(lake, debt_sources, "judgment", "judgment_uid",
+                                    "entered_on")) if p]  # fmt: skip
+    if parts:
+        con.execute(DEBT_SQL.format(parts=" UNION ALL ".join(parts)))
+    else:
+        con.execute("CREATE TEMP TABLE g_debt (uid VARCHAR, source_id VARCHAR, "
+                    "debt_date DATE, retrieved_at TIMESTAMPTZ)")  # fmt: skip
+    spath = derived / "debtor_summary.parquet"
+    eq = "equity_est" in _cols(con, spath) if spath.exists() else False
+    con.execute(
+        "CREATE TEMP TABLE g_eq AS SELECT debtor_party_id, "  # noqa: S608
+        f"{'equity_est' if eq else 'NULL::DOUBLE'} AS equity_est "
+        f"FROM read_parquet('{spath.as_posix()}')"
+        if spath.exists() else
+        "CREATE TEMP TABLE g_eq (debtor_party_id VARCHAR, equity_est DOUBLE)"
+    )  # fmt: skip
+    bpath = derived / "bankruptcy_flags.parquet"
+    bk_checked = bpath.exists()
+    con.execute(
+        "CREATE TEMP TABLE g_bk AS SELECT debtor_party_id, list(DISTINCT status) AS st "  # noqa: S608
+        f"FROM read_parquet('{bpath.as_posix()}') GROUP BY 1"
+        if bk_checked else "CREATE TEMP TABLE g_bk (debtor_party_id VARCHAR, st VARCHAR[])"
+    )
+    _view(con, "g_assess", lake, owner_sources, "parcel_assessment")
+    con.execute("CREATE TEMP TABLE g_home AS SELECT parcel_uid, "
+                "arg_max(homestead, tax_year) AS homestead FROM g_assess "
+                "WHERE homestead IS NOT NULL GROUP BY 1")  # fmt: skip
+    rows = con.execute("""
+        SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, m.rule_ids, m.decision,
+               m.corroborated_by, d.source_id, d.debt_date, d.retrieved_at, e.equity_est,
+               h.homestead, b.st
+        FROM g_m m LEFT JOIN g_debt d ON d.uid = m.instrument_uid
+        LEFT JOIN g_eq e USING (debtor_party_id)
+        LEFT JOIN g_home h USING (parcel_uid)
+        LEFT JOIN g_bk b USING (debtor_party_id)
+        ORDER BY m.debtor_party_id, m.instrument_uid, m.parcel_uid
+    """).fetchall()
+    out = []
+    for (debtor, inst, parcel, rules, decision, corr, sid, day, seen, equity, home,
+         st) in rows:  # fmt: skip
+        keys = {"debtor_party_id": debtor, "instrument_uid": inst, "parcel_uid": parcel,
+                "rule_ids": list(rules), "decision": decision, "source_id": sid}  # fmt: skip
+        out.append((keys, Candidate(
+            rule_ids=tuple(rules), decision=decision, corroborated_by=tuple(corr or ()),
+            debt_kind=kinds.get(sid) if sid else None, debt_date=day,
+            last_verified_at=seen, bankruptcy_checked=bk_checked,
+            bankruptcy_statuses=tuple(st or ()), equity_est=equity, homestead=home,
+        )))
+    return out
+
+
+def build(state: str, as_of: dt.date, derived_root: Path | None = None,
+          lake: Path | None = None) -> dict[str, Any]:  # fmt: skip
+    """Gate every match of one run; write action_gate.parquet and its counts."""
+    from equity.matching.resolve import DERIVED, LAKE, STATES, debt_kinds
+
+    spec = STATES[state.upper()]
+    derived = (derived_root or DERIVED) / state.lower()
+    sources = sorted({*spec["debtors"], *(spec.get("courts") or [])})
+    rules = load_rules(state.split("-", 1)[0])
+    rows = candidates(derived, lake or LAKE, sources, list(spec["owners"]), debt_kinds())
+    con = duckdb.connect()
+    con.execute("CREATE TEMP TABLE action_gate (debtor_party_id VARCHAR, instrument_uid "
+                "VARCHAR, parcel_uid VARCHAR, rule_ids VARCHAR[], decision VARCHAR, source_id "
+                "VARCHAR, identifiers VARCHAR[], blocks VARCHAR[], eligible BOOLEAN, "
+                "as_of DATE)")  # fmt: skip
+    checked = []
+    for keys, cand in rows:
+        blocks = check(cand, rules, as_of)
+        checked.append(blocks)
+        con.execute("INSERT INTO action_gate VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    [keys["debtor_party_id"], keys["instrument_uid"], keys["parcel_uid"],
+                     keys["rule_ids"], keys["decision"], keys["source_id"],
+                     sorted(identifiers(cand)), list(blocks), not blocks, as_of])  # fmt: skip
+    derived.mkdir(parents=True, exist_ok=True)
+    con.execute(f"COPY action_gate TO '{(derived / 'action_gate.parquet').as_posix()}' "
+                "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+    result = summarize(checked)
+    spath = derived / "summary.json"
+    data = json.loads(spath.read_text()) if spath.exists() else {}
+    data["action_gate"] = result | {"as_of": as_of.isoformat()}
+    spath.write_text(json.dumps(data, indent=2, default=str))
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="equity.matching.gate")
+    ap.add_argument("--state", required=True, help="a run name (resolve.STATES), e.g. NY")
+    ap.add_argument("--as-of", type=dt.date.fromisoformat, default=dt.datetime.now(dt.UTC).date())
+    args = ap.parse_args(argv)
+    print(json.dumps(build(args.state, args.as_of), indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
