@@ -289,3 +289,36 @@ sources:
   il.cook.recorder_foreclosures_2012: foreclosure
   il.chicago.building_scofflaws: housing_court_case
   oh.cleveland.civil_tickets: code_enforcement_charge
+
+  # wired into match runs 2026-12-01 (sheriff sales, adjudicated / delinquent lists, NYC HPD charges)
+  de.new_castle.sheriff_sales: foreclosure
+  de.sussex.sheriff_sales: foreclosure
+  ks.linn.tax_sale: tax_delinquency
+  la.ebr.adjudicated_parcels: tax_delinquency
+  la.shreveport.adjudicated_property: tax_delinquency
+  nj.atlantic.sheriff_sales: foreclosure
+  nj.bergen.sheriff_sales: foreclosure
+  nj.burlington.sheriff_sales: foreclosure
+  nj.camden.sheriff_sales: foreclosure
+  nj.cape_may.sheriff_sales: foreclosure
+  nj.cumberland.sheriff_sales: foreclosure
+  nj.essex.sheriff_sales: foreclosure
+  nj.gloucester.sheriff_sales: foreclosure
+  nj.hudson.sheriff_sales: foreclosure
+  nj.hunterdon.sheriff_sales: foreclosure
+  nj.middlesex.sheriff_sales: foreclosure
+  nj.monmouth.sheriff_sales: foreclosure
+  nj.morris.sheriff_sales: foreclosure
+  nj.passaic.sheriff_sales: foreclosure
+  nj.salem.sheriff_sales: foreclosure
+  nj.union.sheriff_sales: foreclosure
+  nm.valencia.tax_auction: tax_delinquency
+  nv.las_vegas.foreclosure_notices_2020: foreclosure
+  ny.nyc.hpd_hwo_charges: code_enforcement_charge
+  ny.nyc.hpd_omo_charges: code_enforcement_charge
+  pa.allegheny.sheriff_sales: foreclosure
+  pa.lehigh.sheriff_sales: foreclosure
+  pa.montgomery.sheriff_sales: foreclosure
+  pa.philadelphia.sheriff_sales: foreclosure
+  va.norfolk.tax_delinquent: tax_delinquency
+  wa.king.tax_foreclosure_parcels: tax_delinquency
