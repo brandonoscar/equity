@@ -36,8 +36,8 @@ from equity.adapters.rows import canonical_json
 AT = datetime(2026, 12, 1, tzinfo=UTC)
 FIX = Path(__file__).parents[1] / "fixtures" / "adapters" / "us.courtlistener.dockets"
 BUCKET = "https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/"
-KEY = "bulk-data/dockets-2026-09-30.csv.bz2"
-IDB_KEY = "bulk-data/fjc-integrated-database-2026-09-30.csv.bz2"
+DOCKETS_OBJECT = "bulk-data/dockets-2026-09-30.csv.bz2"
+IDB_OBJECT = "bulk-data/fjc-integrated-database-2026-09-30.csv.bz2"
 COLUMNS = ["id", "source", "court_id", "docket_number", "docket_number_core", "case_name",
            "case_name_full", "nature_of_suit", "date_filed", "date_terminated",
            "idb_data_id"]  # fmt: skip
@@ -66,8 +66,8 @@ def csv_text(rows: list[dict[str, str]]) -> str:
 
 
 def norm(rows: list[dict[str, str]]) -> list[tuple[str, dict[str, Any]]]:
-    body = canonical_json({"key": KEY, "year": 2018, "rows": rows})
-    f = Fetched(CourtListenerDockets.source_id, BUCKET + KEY, AT, 200, body, "")
+    body = canonical_json({"key": DOCKETS_OBJECT, "year": 2018, "rows": rows})
+    f = Fetched(CourtListenerDockets.source_id, BUCKET + DOCKETS_OBJECT, AT, 200, body, "")
     return [(r.table, dict(r.row)) for r in CourtListenerDockets().normalize(f)]
 
 
@@ -100,7 +100,7 @@ def test_helpers() -> None:
     assert split_caption("Vivian v. Avis") == ("Vivian", "Avis")  # no split inside words
     assert nature_code("350 Motor vehicle personal injury") == "350"
     assert nature_code("Other") == "Other" and nature_code("") is None
-    assert snapshot_date(KEY) == date(2026, 9, 30)
+    assert snapshot_date(DOCKETS_OBJECT) == date(2026, 9, 30)
     with pytest.raises(ValueError, match="snapshot"):
         snapshot_date("bulk-data/randoms/bankruptcy-dockets-2022-09-19.csv.bz2")
 
@@ -149,8 +149,8 @@ def test_stream_lines_reads_ranges_of_a_multistream_bz2() -> None:
     text = csv_text([row(id="1"), row(id="2", case_name='TESTOWNER "Q" v. TESTOWNER\nTWO')])
     half = len(text) // 2
     data = bz2.compress(text[:half].encode()) + bz2.compress(text[half:].encode())
-    s3 = FakeS3({KEY: data})
-    lines = list(stream_lines(s3, BUCKET + KEY, len(data), 7))  # type: ignore[arg-type]
+    s3 = FakeS3({DOCKETS_OBJECT: data})
+    lines = list(stream_lines(s3, BUCKET + DOCKETS_OBJECT, len(data), 7))  # type: ignore[arg-type]
     assert "".join(lines) == text
     got = list(read_rows(iter(lines)))
     assert [r["id"] for r in got if r] == ["1", "2"]
@@ -158,7 +158,7 @@ def test_stream_lines_reads_ranges_of_a_multistream_bz2() -> None:
     assert len([c for c in s3.calls if "bytes=" in c]) == -(-len(data) // 7)
     s3.short = True
     with pytest.raises(ValueError, match="status"):
-        list(stream_lines(s3, BUCKET + KEY, len(data), 7))  # type: ignore[arg-type]
+        list(stream_lines(s3, BUCKET + DOCKETS_OBJECT, len(data), 7))  # type: ignore[arg-type]
 
 
 class FakeS3:
@@ -207,26 +207,26 @@ def test_extract_keeps_dockets_of_fjc_money_judgments(tmp_path: Path) -> None:
             row(id="6", docket_number="1:94-cv-00102", docket_number_core="9400102",
                 date_filed="1994-03-01")]  # fmt: skip
     objs = {
-        KEY: bz2.compress(csv_text(rows).encode()),
+        DOCKETS_OBJECT: bz2.compress(csv_text(rows).encode()),
         "bulk-data/dockets-2024-03-01.csv.bz2": b"",
     }  # an empty object is skipped
     a = adapter(objs, tmp_path, frozenset({"us.nysd:1:1801234", "us.nysd:1:9400102"}))
     parts = list(a.partitions())
-    assert {p["key"] for p in parts} == {KEY}
+    assert {p["key"] for p in parts} == {DOCKETS_OBJECT}
     assert parts[0]["year"] == "1960" and parts[-1]["year"] == "2026"
-    got = a.fetch(FetchRequest({"key": KEY, "year": "2018"}))  # size looked up
+    got = a.fetch(FetchRequest({"key": DOCKETS_OBJECT, "year": "2018"}))  # size looked up
     body = json.loads(got.content)
     assert [r["id"] for r in body["rows"]] == ["1"] and body["judgment_keys"] == "fjc-test"
-    assert got.request == BUCKET + KEY + "#docket_year=2018" and got.retrieved_at == AT
+    assert got.request == BUCKET + DOCKETS_OBJECT + "#docket_year=2018" and got.retrieved_at == AT
     man = json.loads((tmp_path / "dockets-2026-09-30" / "_manifest.json").read_text())
     assert (man["rows"], man["case_type"], man["joined"], man["idb_only"], man["kept"]) == (
         6, 5, 3, 1, 2)  # fmt: skip
     assert (man["judgment_keys_total"], man["judgment_keys_matched"]) == (2, 2)
-    size = str(len(objs[KEY]))
-    old = a.fetch(FetchRequest({"key": KEY, "size": size, "year": "1994", "limit": "3"}))
+    size = str(len(objs[DOCKETS_OBJECT]))
+    old = a.fetch(FetchRequest({"key": DOCKETS_OBJECT, "size": size, "year": "1994", "limit": "3"}))
     assert [r["id"] for r in json.loads(old.content)["rows"]] == ["6"]
     assert not [c for c in a.client.calls if c.endswith(".bz2")]  # type: ignore[attr-defined]
-    a.fetch(FetchRequest({"key": KEY, "size": size, "year": "2026"}))
+    a.fetch(FetchRequest({"key": DOCKETS_OBJECT, "size": size, "year": "2026"}))
     assert not (tmp_path / "dockets-2026-09-30").exists()  # last partition: extract deleted
     h = a.health()
     assert h.ok and h.shape == ("dockets-2026-09-30.csv.bz2",)
@@ -242,7 +242,7 @@ def test_idb_keys_come_from_the_latest_idb_snapshot(
 
     idb = idb_csv([idb_row(id="1"), idb_row(id="2", judgment="2", docket_number="8900002"),
                    idb_row(id="3", office="", docket_number="8900003")])  # fmt: skip
-    s3 = FakeS3({IDB_KEY: bz2.compress(idb.encode())})
+    s3 = FakeS3({IDB_OBJECT: bz2.compress(idb.encode())})
     name, keys = idb_judgment_keys(s3)  # type: ignore[arg-type]
     assert name == "us.fjc.idb.civil_judgments:fjc-integrated-database-2026-09-30.csv.bz2"
     assert keys == {"us.paed:2:8907217", "us.paed:-:8900003"}
