@@ -91,3 +91,14 @@ def test_exemptions_proposed_covers_every_state_and_is_unverified() -> None:
             assert isinstance(f["cap_usd"], int) and f["cap_usd"] > 0, state
         else:
             assert f["cap_usd"] in (None, 0), state
+
+
+def test_config_text_follows_the_robots_rule() -> None:
+    """A 4xx robots.txt answer means no rules (docs/ops/robots_policy.md); no config may say
+    it disallows, as config/states/ut.yaml once did."""
+    import re
+
+    claim = re.compile(r"robots\.txt[^.\n]*\b4\d\d\b[^.\n]*disallow", re.IGNORECASE)
+    bad = [str(p.relative_to(CONFIG_DIR)) for p in sorted(CONFIG_DIR.rglob("*.yaml"))
+           if claim.search(p.read_text(encoding="utf-8"))]  # fmt: skip
+    assert bad == []
