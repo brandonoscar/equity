@@ -20,7 +20,7 @@ named only us.district, under the state of the county given).
 | MI | 1 | 587,954 | 2005 | 25,307 |
 | NJ | 2 | 1,725 | 2022 | 17,861 |
 | NY | 3 | 4,543,886 | 1982 | 48,189 |
-| TX | 5 | 1,506,369 | 1984 | 28,851 |
+| TX | 5 | 1,506,385 | 1984 | 28,851 |
 
 ## States with no state or local judgment source (43)
 
@@ -430,19 +430,19 @@ AK, AL, AR, AZ, CA, CO, DC, DE, GA, HI, IA, ID, IN, KS, KY, MA, MD, ME, MN, MO, 
 | TX | Harris County | 48201 | tx.harris.district.civil_judgments | tx.harris.district.80 | court_judgment | claim | 1,094 | 2007-06-29 | 2026-10-28 | 0% | 0% | 2026-11-27 | from 2015 |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.1-1 | court_judgment | claim | 45,328 | 2016-12-02 | 2026-11-24 | 91% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.1-2 | court_judgment | claim | 35,157 | 2016-12-05 | 2026-11-30 | 96% | 0% | 2026-12-01 | start not stated (partial) |
-| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.2-1 | court_judgment | claim | 23,669 | 2016-12-06 | 2026-11-30 | 92% | 0% | 2026-12-01 | start not stated (partial) |
+| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.2-1 | court_judgment | claim | 23,670 | 2016-12-06 | 2026-11-30 | 92% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.2-2 | court_judgment | claim | 21,408 | 2016-12-13 | 2026-11-30 | 97% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.3-1 | court_judgment | claim | 39,647 | 2016-12-01 | 2026-11-30 | 93% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.3-2 | court_judgment | claim | 15,505 | 2016-12-07 | 2026-11-30 | 99% | 0% | 2026-12-01 | start not stated (partial) |
-| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.4-1 | court_judgment | claim | 100,638 | 2016-12-06 | 2026-11-30 | 98% | 0% | 2026-12-01 | start not stated (partial) |
+| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.4-1 | court_judgment | claim | 100,637 | 2016-12-06 | 2026-11-30 | 98% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.4-2 | court_judgment | claim | 48,790 | 2016-12-02 | 2026-11-30 | 97% | 0% | 2026-12-01 | start not stated (partial) |
-| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.5-1 | court_judgment | claim | 89,053 | 2016-12-01 | 2026-11-30 | 97% | 0% | 2026-12-01 | start not stated (partial) |
-| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.5-2 | court_judgment | claim | 88,653 | 2016-12-05 | 2026-11-30 | 97% | 0% | 2026-12-01 | start not stated (partial) |
-| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.6-1 | court_judgment | claim | 9,442 | 2016-12-13 | 2026-11-23 | 86% | 0% | 2026-12-01 | start not stated (partial) |
+| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.5-1 | court_judgment | claim | 89,054 | 2016-12-01 | 2026-11-30 | 97% | 0% | 2026-12-01 | start not stated (partial) |
+| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.5-2 | court_judgment | claim | 88,657 | 2016-12-05 | 2026-11-30 | 97% | 0% | 2026-12-01 | start not stated (partial) |
+| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.6-1 | court_judgment | claim | 9,446 | 2016-12-13 | 2026-11-30 | 86% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.6-2 | court_judgment | claim | 6,019 | 2016-12-05 | 2026-11-24 | 93% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.7-1 | court_judgment | claim | 29,867 | 2016-12-01 | 2026-11-24 | 92% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.7-2 | court_judgment | claim | 28,574 | 2016-12-06 | 2026-11-24 | 74% | 0% | 2026-12-01 | start not stated (partial) |
-| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.8-1 | court_judgment | claim | 35,434 | 2016-12-01 | 2026-11-30 | 95% | 0% | 2026-12-01 | start not stated (partial) |
+| TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.8-1 | court_judgment | claim | 35,441 | 2016-12-01 | 2026-11-30 | 95% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.civil_judgments | tx.harris.jp.8-2 | court_judgment | claim | 6,667 | 2016-12-05 | 2026-11-23 | 95% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.jp.judgments | tx.harris.jp.judgments | court_judgment | claim | 854,675 | 2010-01-01 | 2026-12-01 | 100% | 0% | 2026-12-01 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.tax_judgments | tx.harris.tax_judgments | court_judgment | claim | 1,934 | 2006-08-30 | 2026-04-17 | 100% | 5% | 2026-11-27 | from 2000 |
@@ -517,8 +517,11 @@ rows were found in storage (not built yet, or built under another name).
 - fl.duval.sheriff_writ_sales
 - fl.hillsborough.garnishment
 - fl.palm_beach.sheriff_writ_sales
+- ia.polk.sheriff_writs
+- ok.otc.top100_delinquencies
 - tx.fort_bend.constable_sales
 - tx.tarrant.constable3_writ_sales
+- us.courtlistener.dockets
 
 ## Left out: dated after retrieval
 
@@ -530,4 +533,4 @@ scheduled, or a bad date). They are not counted above.
 
 ## Every judgment source
 
-ct.sots.liens, fl.citrus.civil, fl.dor.tax_warrants, fl.duval.sheriff_writ_sales, fl.hernando.or, fl.hillsborough.civil.cases, fl.hillsborough.garnishment, fl.hillsborough.or, fl.miami_dade.waste_judgments, fl.palm_beach.sheriff_writ_sales, fl.putnam.or, il.chicago.doah_judgments, il.chicago.doe_judgments, il.chicago.vacant_building_judgments, la.nola.code_hearing_judgments, mi.detroit.blight_judgments, nj.dol.wage_watchlist, nj.dol.wall, ny.dtf.child_support_warrants, ny.dtf.tax_warrants, ny.nyc.acris.personal, ny.nyc.acris.real, ny.nyc.oath.judgments, tx.fort_bend.constable_sales, tx.harris.district.civil_judgments, tx.harris.jp.civil_judgments, tx.harris.jp.judgments, tx.harris.tax_judgments, tx.tarrant.constable3_writ_sales, tx.tceq.civil_judgments, us.epa.echo.judicial_cases, us.fjc.idb.civil_judgments, us.fjc.idb.direct.civil_judgments
+ct.sots.liens, fl.citrus.civil, fl.dor.tax_warrants, fl.duval.sheriff_writ_sales, fl.hernando.or, fl.hillsborough.civil.cases, fl.hillsborough.garnishment, fl.hillsborough.or, fl.miami_dade.waste_judgments, fl.palm_beach.sheriff_writ_sales, fl.putnam.or, ia.polk.sheriff_writs, il.chicago.doah_judgments, il.chicago.doe_judgments, il.chicago.vacant_building_judgments, la.nola.code_hearing_judgments, mi.detroit.blight_judgments, nj.dol.wage_watchlist, nj.dol.wall, ny.dtf.child_support_warrants, ny.dtf.tax_warrants, ny.nyc.acris.personal, ny.nyc.acris.real, ny.nyc.oath.judgments, ok.otc.top100_delinquencies, tx.fort_bend.constable_sales, tx.harris.district.civil_judgments, tx.harris.jp.civil_judgments, tx.harris.jp.judgments, tx.harris.tax_judgments, tx.tarrant.constable3_writ_sales, tx.tceq.civil_judgments, us.courtlistener.dockets, us.epa.echo.judicial_cases, us.fjc.idb.civil_judgments, us.fjc.idb.direct.civil_judgments
