@@ -209,9 +209,9 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
         out.append("never_verified")
     if r.max_age_days is None:
         out.append("freshness_rule_missing")
-    elif c.last_verified_at is not None and (
-        as_of - c.last_verified_at.date()
-    ).days > r.max_age_days:
+    elif (
+        c.last_verified_at is not None and (as_of - c.last_verified_at.date()).days > r.max_age_days
+    ):
         out.append("stale")
     if not c.bankruptcy_checked:
         out.append("bankruptcy_not_checked")
@@ -305,6 +305,7 @@ def summarize(blocks: Iterable[tuple[str, ...]]) -> dict[str, Any]:
 
 # --- reading a run's outputs -------------------------------------------------------------
 
+
 def _cols(con: duckdb.DuckDBPyConnection, path: Path) -> set[str]:
     rows = con.execute(f"DESCRIBE SELECT * FROM read_parquet('{path.as_posix()}')").fetchall()  # noqa: S608
     return {r[0] for r in rows}
@@ -392,7 +393,8 @@ def candidates(
     con.execute(
         "CREATE TEMP TABLE g_bk AS SELECT debtor_party_id, list(DISTINCT status) AS st "  # noqa: S608
         f"FROM read_parquet('{bpath.as_posix()}') GROUP BY 1"
-        if bk_checked else "CREATE TEMP TABLE g_bk (debtor_party_id VARCHAR, st VARCHAR[])"
+        if bk_checked
+        else "CREATE TEMP TABLE g_bk (debtor_party_id VARCHAR, st VARCHAR[])"
     )
     _view(con, "g_assess", lake, owner_sources, "parcel_assessment")
     con.execute("CREATE TEMP TABLE g_home AS SELECT parcel_uid, "
@@ -408,7 +410,8 @@ def candidates(
         "CREATE TEMP TABLE g_osrc AS SELECT TRY_CAST(parcel_uid AS VARCHAR) AS parcel_uid, "  # noqa: S608
         "list(DISTINCT regexp_extract(filename, '([^/\\\\]+)[/\\\\]owner_snapshot[/\\\\]', 1)) "
         f"AS srcs FROM read_parquet({snaps}, union_by_name=true, filename=true) GROUP BY 1"
-        if snaps else "CREATE TEMP TABLE g_osrc (parcel_uid VARCHAR, srcs VARCHAR[])"
+        if snaps
+        else "CREATE TEMP TABLE g_osrc (parcel_uid VARCHAR, srcs VARCHAR[])"
     )
     rows = con.execute("""
         SELECT m.debtor_party_id, m.instrument_uid, m.parcel_uid, m.rule_ids, m.decision,
@@ -430,16 +433,30 @@ def candidates(
             row_tags |= tags.get(o, frozenset())
         keys = {"debtor_party_id": debtor, "instrument_uid": inst, "parcel_uid": parcel,
                 "rule_ids": list(rules), "decision": decision, "source_id": sid}  # fmt: skip
-        out.append((keys, Candidate(
-            rule_ids=tuple(rules), decision=decision, corroborated_by=tuple(corr or ()),
-            debt_kind=kinds.get(sid) if sid else None, debt_date=day,
-            last_verified_at=seen, bankruptcy_checked=bk_checked,
-            bankruptcy_statuses=tuple(st or ()), equity_est=equity, homestead=home,
-            death_checked=death_checked, deceased=debtor in dead, release_basis=basis,
-            terminators_covered=sid in TERMINATOR_SOURCES,
-            suppression_checked=suppression is not None,
-            protected=bool(listed & name_keys(name)), tags=tuple(sorted(row_tags)),
-        )))
+        out.append(
+            (
+                keys,
+                Candidate(
+                    rule_ids=tuple(rules),
+                    decision=decision,
+                    corroborated_by=tuple(corr or ()),
+                    debt_kind=kinds.get(sid) if sid else None,
+                    debt_date=day,
+                    last_verified_at=seen,
+                    bankruptcy_checked=bk_checked,
+                    bankruptcy_statuses=tuple(st or ()),
+                    equity_est=equity,
+                    homestead=home,
+                    death_checked=death_checked,
+                    deceased=debtor in dead,
+                    release_basis=basis,
+                    terminators_covered=sid in TERMINATOR_SOURCES,
+                    suppression_checked=suppression is not None,
+                    protected=bool(listed & name_keys(name)),
+                    tags=tuple(sorted(row_tags)),
+                ),
+            )
+        )
     return out
 
 

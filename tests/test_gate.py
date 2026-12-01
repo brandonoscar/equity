@@ -22,9 +22,16 @@ RULES_OK = Rules(min_identifiers=2, max_age_days=30, licensing="licensed", judgm
                  homestead_blocks_lien=False, exemption_kind="capped",
                  exemption_cap_usd=50_000.0)  # fmt: skip
 CLEAN = Candidate(
-    rule_ids=("person_name_address",), decision="auto", debt_kind="court_judgment",
-    debt_date=dt.date(2020, 1, 1), last_verified_at=SEEN, bankruptcy_checked=True,
-    equity_est=200_000.0, homestead=True, death_checked=True, suppression_checked=True,
+    rule_ids=("person_name_address",),
+    decision="auto",
+    debt_kind="court_judgment",
+    debt_date=dt.date(2020, 1, 1),
+    last_verified_at=SEEN,
+    bankruptcy_checked=True,
+    equity_est=200_000.0,
+    homestead=True,
+    death_checked=True,
+    suppression_checked=True,
     terminators_covered=True,
 )
 
@@ -153,14 +160,32 @@ def test_shipped_config_is_undecided_and_unverified_values_are_ignored() -> None
 
 def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:
     (tmp_path / "action_gate.yaml").write_text(
-        "min_identifiers: 2\nfreshness: {max_age_days: 45}\nlicensing: {NY: licensed}\n")
-    (tmp_path / "sol.yaml").write_text(yaml.safe_dump({"states": {
-        "NY": {"judgment_enforceable_years": 20, "statute": "CPLR 211(b)",
-               "confirmed_by": "test 2026-12-01"},
-        "TX": {"judgment_enforceable_years": 10, "statute": None, "confirmed_by": None}}}))
-    (tmp_path / "exemptions_proposed.yaml").write_text(yaml.safe_dump({"states": {
-        "NY": {"kind": "capped", "cap_usd": 1000, "verified": True},
-        "TX": {"kind": "unlimited", "cap_usd": None, "verified": False}}}))
+        "min_identifiers: 2\nfreshness: {max_age_days: 45}\nlicensing: {NY: licensed}\n"
+    )
+    (tmp_path / "sol.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "states": {
+                    "NY": {
+                        "judgment_enforceable_years": 20,
+                        "statute": "CPLR 211(b)",
+                        "confirmed_by": "test 2026-12-01",
+                    },
+                    "TX": {"judgment_enforceable_years": 10, "statute": None, "confirmed_by": None},
+                }
+            }
+        )
+    )
+    (tmp_path / "exemptions_proposed.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "states": {
+                    "NY": {"kind": "capped", "cap_usd": 1000, "verified": True},
+                    "TX": {"kind": "unlimited", "cap_usd": None, "verified": False},
+                }
+            }
+        )
+    )
     ny = gate.load_rules("NY", tmp_path)
     assert (ny.judgment_years, ny.exemption_kind, ny.exemption_cap_usd) == (20, "capped", 1000)
     assert (ny.max_age_days, ny.licensing) == (45, "licensed")
@@ -184,8 +209,10 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
         TO '{(derived / "matches.parquet").as_posix()}' (FORMAT PARQUET)""")
     con.execute(f"""COPY (SELECT 'p2' AS debtor_party_id, 'open' AS status)
         TO '{(derived / "bankruptcy_flags.parquet").as_posix()}' (FORMAT PARQUET)""")
-    for sid, table, uid, day in (("xx.test.liens", "instrument", "instrument_uid", "recorded_on"),
-                                 ("xx.test.court", "judgment", "judgment_uid", "entered_on")):
+    for sid, table, uid, day in (
+        ("xx.test.liens", "instrument", "instrument_uid", "recorded_on"),
+        ("xx.test.court", "judgment", "judgment_uid", "entered_on"),
+    ):
         d = lake / sid / table
         d.mkdir(parents=True)
         u = "i1" if table == "instrument" else "j1"
@@ -204,17 +231,24 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
     snap.mkdir(parents=True)
     con.execute(f"""COPY (SELECT '36001000001' AS parcel_uid, 'o1' AS party_id)
         TO '{(snap / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
-    tags = {"xx.test.liens": frozenset({"no_resale"}),
-            "xx.test.parcels": frozenset({"no_mailing_list"})}
-    sup = Suppression({"protected_person": ("Jane Doe",), "do_not_contact": (),
-                       "deletion_request": ()})
-    rows = gate.candidates(derived, lake, ["xx.test.court", "xx.test.liens"],
-                           ["xx.test.parcels"], kinds, tags, sup)
+    tags = {
+        "xx.test.liens": frozenset({"no_resale"}),
+        "xx.test.parcels": frozenset({"no_mailing_list"}),
+    }
+    sup = Suppression(
+        {"protected_person": ("Jane Doe",), "do_not_contact": (), "deletion_request": ()}
+    )
+    rows = gate.candidates(
+        derived, lake, ["xx.test.court", "xx.test.liens"], ["xx.test.parcels"], kinds, tags, sup
+    )
     by = {k["debtor_party_id"]: (k, c) for k, c in rows}
     k1, c1 = by["p1"]
     assert c1.rule_ids == ("lien_names_parcel", "person_name_zip") and c1.decision == "auto"
     assert (c1.debt_kind, c1.debt_date, k1["source_id"]) == (
-        "tax_lien", dt.date(2020, 5, 1), "xx.test.liens")
+        "tax_lien",
+        dt.date(2020, 5, 1),
+        "xx.test.liens",
+    )
     assert c1.last_verified_at is not None and c1.bankruptcy_checked
     _, c2 = by["p2"]
     assert c2.debt_kind == "court_judgment" and c2.bankruptcy_statuses == ("open",)

@@ -128,11 +128,14 @@ def test_shipped_expiry_config_is_undecided_and_complete() -> None:
     for st, rule in cfg["states"].items():
         assert all(v is None for v in rule.values()), st
     assert expiry.status("federal_tax_lien", "TX", D(2000, 1, 1), AS_OF, cfg) == (
-        "unknown", "rule_missing")
+        "unknown",
+        "rule_missing",
+    )
 
 
 def test_priority_config_rejects_bad_tiebreak(tmp_path: Path) -> None:
     (tmp_path / "rules.yaml").write_text(
-        "priority: {method: recording_date, same_day_tiebreak: coin_flip}\n")
+        "priority: {method: recording_date, same_day_tiebreak: coin_flip}\n"
+    )
     with pytest.raises(ValueError, match="same_day_tiebreak"):
         priority.load(tmp_path)

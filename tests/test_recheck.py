@@ -56,6 +56,7 @@ def test_shipped_host_list_is_well_formed(tmp_path: Path) -> None:
     listed = recheck.hosts()
     assert {h.blocked for h in listed} <= set(recheck.BLOCKED) and listed
     (tmp_path / "rechecks.yaml").write_text(
-        "hosts:\n  - {id: a, url: 'http://a.test/', blocked: proxy, since: 2026-12-01, for: x}\n")
+        "hosts:\n  - {id: a, url: 'http://a.test/', blocked: proxy, since: 2026-12-01, for: x}\n"
+    )
     with pytest.raises(ValueError, match="https"):
         recheck.hosts(tmp_path)

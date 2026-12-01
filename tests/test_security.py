@@ -66,7 +66,9 @@ def test_retention_refuses_under_null_rules(tmp_path: Path) -> None:
         security.log_action("csv_export", new, 1, 0, True, "t", log, NOW - timedelta(days=days))
     undecided = {"exports_days": None, "action_log_days": None}
     assert security.prune(NOW, undecided, derived, log) == {
-        "exports": "kept: exports_days is null", "action_log": "kept: action_log_days is null"}
+        "exports": "kept: exports_days is null",
+        "action_log": "kept: action_log_days is null",
+    }
     assert old.exists() and len(log.read_text().splitlines()) == 2
     got = security.prune(NOW, {"exports_days": 30, "action_log_days": 30}, derived, log)
     assert got == {"exports": 1, "action_log": 1}

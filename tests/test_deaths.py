@@ -23,12 +23,14 @@ def _death(
 def test_flags_match_full_names_in_any_order() -> None:
     debtors = [("p1", "JOHN SMITH", D(2024, 5, 1)), ("p2", "John A Smith", D(2020, 1, 1)),
                ("p3", "MARY JONES", None), ("p4", "", None)]  # fmt: skip
-    records = [_death("ME-1", "SMITH, JOHN", D(2022, 3, 1)),
-               _death("ME-2", "DOE, JANE", D(2021, 1, 1), alt=["MARY ANN JONES", "MARY JONES"])]
+    records = [
+        _death("ME-1", "SMITH, JOHN", D(2022, 3, 1)),
+        _death("ME-2", "DOE, JANE", D(2021, 1, 1), alt=["MARY ANN JONES", "MARY JONES"]),
+    ]
     rows = deaths.flags(debtors, records)
     assert [(r[0], r[3], r[2], r[9]) for r in rows] == [
-        ("p1", "ME-1", 2, True),     # judgment entered after the death date
-        ("p3", "ME-2", 2, None),     # an alternate name; no debt date known
+        ("p1", "ME-1", 2, True),  # judgment entered after the death date
+        ("p3", "ME-2", 2, None),  # an alternate name; no debt date known
     ]  # p2 has a middle initial the record lacks: not the same name
 
 
@@ -46,8 +48,10 @@ def test_gate_reads_death_flags(tmp_path: Path) -> None:
     rows = gate.candidates(tmp_path, tmp_path / "lake", [], [], {})
     assert all(not c.death_checked and not c.deceased for _, c in rows)
     con.execute(f"CREATE TABLE f ({deaths.COLUMNS})")
-    con.execute("INSERT INTO f VALUES ('p1', 'JOHN SMITH', 2, 'ME-1', 'unclaimed', NULL, NULL, "
-                "'il.cook.me_burials', NULL, NULL)")
+    con.execute(
+        "INSERT INTO f VALUES ('p1', 'JOHN SMITH', 2, 'ME-1', 'unclaimed', NULL, NULL, "
+        "'il.cook.me_burials', NULL, NULL)"
+    )
     con.execute(f"COPY f TO '{(tmp_path / 'death_flags.parquet').as_posix()}' (FORMAT PARQUET)")
     by = {k["debtor_party_id"]: c for k, c in gate.candidates(tmp_path, tmp_path / "lake", [],
                                                                 [], {})}  # fmt: skip

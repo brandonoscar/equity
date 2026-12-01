@@ -58,12 +58,16 @@ def test_export_drops_listed_names_from_every_name_column(tmp_path: Path) -> Non
                        "deletion_request": ()})  # fmt: skip
     out = tmp_path / "x.csv"
     assert export_csv(con, "SELECT * FROM t", out, sup) == {
-        "suppression_checked": True, "suppressed": 2}
+        "suppression_checked": True,
+        "suppressed": 2,
+    }
     with out.open() as fh:
         assert [r["n"] for r in csv.DictReader(fh)] == ["3"]
     # Not checked: written as is.
     assert export_csv(con, "SELECT * FROM t", out, None) == {
-        "suppression_checked": False, "suppressed": 0}
+        "suppression_checked": False,
+        "suppressed": 0,
+    }
     with out.open() as fh:
         assert len(list(csv.DictReader(fh))) == 3
 
@@ -79,7 +83,8 @@ def test_export_reads_the_private_folder(tmp_path: Path, monkeypatch: pytest.Mon
 
 def test_source_tags(tmp_path: Path) -> None:
     (tmp_path / "a.yaml").write_text(
-        "source_id: xx.a.list\nterms: {use_restrictions: [no_mailing_list]}\n")
+        "source_id: xx.a.list\nterms: {use_restrictions: [no_mailing_list]}\n"
+    )
     (tmp_path / "b.yaml").write_text("source_id: xx.b.list\nuse_restrictions: [no_resale]\n")
     (tmp_path / "c.yaml").write_text("source_id: xx.c.list\n")
     (tmp_path / "private").mkdir()

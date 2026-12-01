@@ -121,7 +121,8 @@ def build(state: str, derived_root: Path | None = None, lake: Path | None = None
         cur = con.execute(
             "SELECT case_number, record_kind, raw_name, name_norm, alternate_names, "  # noqa: S608
             "death_date, listed_on, source_id FROM read_parquet("
-            f"{files}, union_by_name=true) WHERE superseded_at IS NULL")
+            f"{files}, union_by_name=true) WHERE superseded_at IS NULL"
+        )
         cols = [c[0] for c in cur.description]
         deaths = [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
     rows = flags([(str(p), str(n or ""), d) for p, n, d in debtors], deaths)
