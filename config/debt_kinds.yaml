@@ -46,6 +46,9 @@ sources:
   us.fjc.idb.civil_judgments: court_judgment
   us.fjc.idb.direct.civil_judgments: court_judgment
   us.epa.echo.judicial_cases: court_judgment
+  # No debts of its own: full defendant names for the FJC judgments on the same docket
+  # (resolve.DOCKET_NAME_SOURCES); listed because it is one of every run's court sources.
+  us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
@@ -59,6 +62,7 @@ sources:
   fl.palm_beach.sheriff_writ_sales: court_judgment
   tx.tarrant.constable3_writ_sales: court_judgment
   tx.fort_bend.constable_sales: court_judgment
+  ia.polk.sheriff_writs: court_judgment            # every writ the sheriff received (executions, sales)
   # recorder indexes
   ny.nyc.acris.real: recorded_judgment_or_lien
   ny.nyc.acris.personal: recorded_judgment_or_lien
@@ -85,6 +89,7 @@ sources:
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: tax_warrant
   fl.dor.tax_warrants: tax_warrant
+  ok.otc.top100_delinquencies: tax_warrant        # a tax warrant is filed on each listed delinquency
   pa.allegheny.tax_liens: tax_lien
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
@@ -229,6 +234,16 @@ sources:
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
+  # sheriff and commissioner sales naming the judgment's parties (2026-12-01)
+  ok.okcounties.sheriff_sales: foreclosure          # 26 OKCounties.org county sites
+  ok.bryan.sheriff_sales: foreclosure
+  ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
+  ky.jefferson.commissioner_sale_results: foreclosure
+  ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
+  ia.johnson.sheriff_sales: foreclosure
+  in.grant.sheriff_sales: foreclosure               # sheriff sale under a judgment and decree of sale
+  in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
+  co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency

@@ -15,7 +15,7 @@ REF_TYPES: tuple[str, ...] = (
     "substitutes_trustee", "corrects", "re_records", "satisfies_judgment",
 )  # fmt: skip
 
-# V0023 vocabularies, by (table, column). tests/test_enums.py checks each against SQL.
+# V0025 vocabularies, by (table, column). tests/test_enums.py checks each against SQL.
 VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
     ("record_coverage", "record_class"): (
         "deed",

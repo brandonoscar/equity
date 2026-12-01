@@ -2,11 +2,12 @@
 
 Enough of PDF for a report printed straight to PDF (a state agency's list): the page content
 streams are decoded (ASCII85Decode, as Oracle Reports writes them) and inflated (FlateDecode),
-text-showing operators (Tj, TJ, ', ") are placed with the text matrix (Tm, Td, TD, T*, TL),
-and glyph codes are mapped through each font's ToUnicode
-CMap when it has one (Latin-1 otherwise). Text is then grouped into lines by baseline and into
-columns by the x positions of a header line. No OCR, no layout inference beyond that: a
-scanned or unusual PDF yields nothing, and the caller treats it as an empty list.
+text-showing operators (Tj, TJ, ', ") are placed with the text matrix (Tm, Td, TD, T*, TL)
+and the current transformation matrix (q, Q, cm), text drawn inside a Form XObject (Do) is
+read in place, and glyph codes are mapped through each font's ToUnicode CMap when it has one
+(Latin-1 otherwise). Text is then grouped into lines by baseline and into columns by the x
+positions of a header line. No OCR, no layout inference beyond that: a scanned or unusual PDF
+yields nothing, and the caller treats it as an empty list.
 
 Downloaded PDFs are untrusted: nothing is executed, streams are inflated with a size cap, and
 only literal parsing is done.
@@ -131,6 +132,10 @@ def _cmap(data: bytes) -> dict[int, str]:
             start = int(dst, 16)
             for i, code in enumerate(range(int(lo, 16), min(int(hi, 16), int(lo, 16) + 65535) + 1)):
                 out[code] = chr(start + i) if start + i < 0x110000 else ""
+        # '<lo> <hi> [<dst> <dst> ...]': one destination per code in the range
+        for lo, dsts in re.findall(rb"<([0-9A-Fa-f]+)>\s*<[0-9A-Fa-f]+>\s*\[([^\]]*)\]", block):
+            for i, dst in enumerate(re.findall(rb"<([0-9A-Fa-f]*)>", dsts)):
+                out[int(lo, 16) + i] = uni(dst)
     return out
 
 
@@ -214,6 +219,80 @@ def _widths(fobj: bytes, objs: dict[int, bytes]) -> dict[int, float] | None:
     return {int(first[1]) + i: w for i, w in enumerate(nums)}
 
 
+Matrix = tuple[float, float, float, float, float, float]
+Fonts = dict[str, tuple[dict[int, str] | None, bool]]
+Widths = dict[str, dict[int, float] | None]
+IDENTITY: Matrix = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+MAX_FORM_DEPTH = 4  # Form XObjects nested deeper than this are not read (no loops)
+
+
+def _mul(m: Matrix, n: Matrix) -> Matrix:
+    """m x n: the transformation m applied first, then n (PDF row-vector convention)."""
+    a, b, c, d, e, f = m
+    a2, b2, c2, d2, e2, f2 = n
+    return (a * a2 + b * c2, a * b2 + b * d2, c * a2 + d * c2, c * b2 + d * d2,
+            e * a2 + f * c2 + e2, e * b2 + f * d2 + f2)  # fmt: skip
+
+
+def _sub_dict(res: bytes, key: bytes, objs: dict[int, bytes]) -> bytes:
+    """The /Font or /XObject dictionary of a resources dictionary (inline or a reference)."""
+    m = re.search(re.escape(key) + rb"\s*(<<.*?>>|\d+\s+\d+\s+R)", res, re.S)
+    if m is None:
+        return b""
+    found = m[1]
+    return objs.get(int(found.split()[0]), b"") if found.endswith(b"R") else found
+
+
+def _fonts(res: bytes, objs: dict[int, bytes]) -> tuple[Fonts, Widths]:
+    """Each font's (ToUnicode map, two-byte codes) and its glyph widths, by resource name."""
+    fonts: Fonts = {}
+    widths: Widths = {}
+    for name, num, _ in re.findall(rb"/([^\s/<>]+)\s+(\d+)\s+(\d+)\s+R",
+                                   _sub_dict(res, b"/Font", objs)):  # fmt: skip
+        fobj = objs.get(int(num), b"")
+        two = b"/Type0" in fobj or b"Identity-H" in fobj
+        tref = _ref(fobj, b"/ToUnicode")
+        cmap = None
+        if tref is not None and tref in objs:
+            _, data = _split_stream(objs[tref])
+            cmap = _cmap(data) if data else None
+        fonts[name.decode("latin-1")] = (cmap, two)
+        widths[name.decode("latin-1")] = None if two else _widths(fobj, objs)
+    return fonts, widths
+
+
+@dataclass(frozen=True)
+class _Resources:
+    """A content stream's fonts (with their glyph widths) and its Form XObjects (by name), for
+    the Do operator: a page can draw its table inside a form (a pasted spreadsheet printed
+    from a word processor)."""
+
+    fonts: Fonts
+    widths: Widths
+    forms: dict[str, int]
+    objs: dict[int, bytes]
+
+    @classmethod
+    def of(cls, res: bytes, objs: dict[int, bytes]) -> _Resources:
+        forms = {name.decode("latin-1"): int(num) for name, num, _ in re.findall(
+            rb"/([^\s/<>]+)\s+(\d+)\s+(\d+)\s+R", _sub_dict(res, b"/XObject", objs))}  # fmt: skip
+        fonts, widths = _fonts(res, objs)
+        return cls(fonts, widths, forms, objs)
+
+    def form(self, name: str) -> tuple[bytes, _Resources, Matrix] | None:
+        """(content, resources, /Matrix) of the named Form XObject; None for an image."""
+        body = self.objs.get(self.forms.get(name, -1), b"")
+        dic, data = _split_stream(body)
+        if data is None or not re.search(rb"/Subtype\s*/Form", dic):
+            return None
+        rref = _ref(dic, b"/Resources")
+        res = self.objs.get(rref, b"") if rref is not None else dic
+        mm = re.search(rb"/Matrix\s*\[([^\]]*)\]", dic)
+        nums = [float(v) for v in re.findall(rb"[+-]?(?:\d+\.?\d*|\.\d+)", mm[1])] if mm else []
+        matrix: Matrix = tuple(nums) if len(nums) == 6 else IDENTITY  # type: ignore[assignment]
+        return data, _Resources.of(res, self.objs), matrix
+
+
 def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     """Every text run on every page, with its starting position in user space.
 
@@ -227,44 +306,30 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]
     for page_no, n in enumerate(pages):
         body = objs[n]
-        fonts: dict[str, tuple[dict[int, str] | None, bool]] = {}
-        widths: dict[str, dict[int, float] | None] = {}
         res = body
         rref = _ref(body, b"/Resources")
         if rref is not None and rref in objs:
             res = objs[rref]
-        fm = re.search(rb"/Font\s*(<<.*?>>|\d+\s+\d+\s+R)", res, re.S)
-        if fm:
-            fdict = fm[1]
-            if fdict.endswith(b"R"):
-                fdict = objs.get(int(fdict.split()[0]), b"")
-            for name, num, _ in re.findall(rb"/([^\s/<>]+)\s+(\d+)\s+(\d+)\s+R", fdict):
-                fobj = objs.get(int(num), b"")
-                two = b"/Type0" in fobj or b"Identity-H" in fobj
-                tref = _ref(fobj, b"/ToUnicode")
-                cmap = None
-                if tref is not None and tref in objs:
-                    _, data = _split_stream(objs[tref])
-                    cmap = _cmap(data) if data else None
-                fonts[name.decode("latin-1")] = (cmap, two)
-                widths[name.decode("latin-1")] = None if two else _widths(fobj, objs)
         contents: list[int] = []
         cm = re.search(rb"/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)", body)
         if cm:
             contents = [int(r[0]) for r in REF.findall(cm[1])]
         data = b"\n".join(_split_stream(objs.get(c, b""))[1] or b"" for c in contents)
-        out += _run(_tokens(data), fonts, page_no, widths if advance else None)
+        out += _run(_tokens(data), _Resources.of(res, objs), page_no, advance=advance)
     return out
 
 
-def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] | None, bool]],
-         page: int,
-         widths: dict[str, dict[int, float] | None] | None = None) -> list[Text]:  # fmt: skip
+def _run(toks: list[tuple[str, object]], res: _Resources, page: int, ctm: Matrix = IDENTITY,
+         depth: int = 0, advance: bool = False) -> list[Text]:  # fmt: skip
+    """Text runs of one content stream. Positions are the text matrix's origin mapped through
+    the current transformation matrix (q, Q, cm) into user space; a Form XObject drawn with Do
+    is read in place, through its /Matrix. With advance, runs are measured (see page_texts)."""
     out: list[Text] = []
     glyphs: dict[int, float] | None = None
     size = char_sp = word_sp = 0.0
     stack: list[object] = []
-    tm = lm = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+    tm = lm = IDENTITY
+    saved: list[Matrix] = []
     leading = 0.0
     font: tuple[dict[int, str] | None, bool] = (None, False)
     arr: list[object] | None = None
@@ -289,13 +354,19 @@ def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] |
                     total += word_sp if code == 32 else 0.0
         return total
 
+    def user(x: float, y: float) -> tuple[float, float]:
+        """A text-space point mapped through the current transformation matrix."""
+        a, b, c, d, e, f = ctm
+        return a * x + c * y + e, b * x + d * y + f
+
     def show(parts: list[object]) -> None:
         nonlocal tm
         text = "".join(_decode(p, *font) for p in parts if isinstance(p, bytes))
-        adv = advance_of(parts) if widths is not None else None
-        end = None if adv is None else round(tm[4] + adv * tm[0], 2)
+        adv = advance_of(parts) if advance else None
+        end = None if adv is None else round(user(tm[4] + adv * tm[0], tm[5] + adv * tm[1])[0], 2)
         if text.strip():
-            out.append(Text(round(tm[4], 2), round(tm[5], 2), text, page, end))
+            x, y = user(tm[4], tm[5])
+            out.append(Text(round(x, 2), round(y, 2), text, page, end))
         if adv is not None:
             a, b, c, d, e, f = tm
             tm = (a, b, c, d, e + adv * a, f + adv * b)
@@ -316,8 +387,19 @@ def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] |
             continue
         op = str(val)
         nums = [v for v in stack if isinstance(v, float)]
-        if op == "BT":
-            tm = lm = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+        if op == "q":
+            saved.append(ctm)
+        elif op == "Q":
+            ctm = saved.pop() if saved else ctm
+        elif op == "cm" and len(nums) >= 6:
+            ctm = _mul(tuple(nums[-6:]), ctm)  # type: ignore[arg-type]
+        elif op == "Do" and stack and isinstance(stack[-1], str) and depth < MAX_FORM_DEPTH:
+            form = res.form(str(stack[-1]).lstrip("/"))
+            if form is not None:
+                data, sub, matrix = form
+                out += _run(_tokens(data), sub, page, _mul(matrix, ctm), depth + 1, advance)
+        elif op == "BT":
+            tm = lm = IDENTITY
         elif op == "Tm" and len(nums) >= 6:
             tm = lm = tuple(nums[-6:])  # type: ignore[assignment]
         elif op in ("Td", "TD") and len(nums) >= 2:
@@ -329,8 +411,8 @@ def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] |
         elif op == "T*":
             move(0, -leading)
         elif op == "Tf" and len(stack) >= 2 and isinstance(stack[-2], str):
-            font = fonts.get(str(stack[-2]).lstrip("/"), (None, False))
-            glyphs = (widths or {}).get(str(stack[-2]).lstrip("/"))
+            font = res.fonts.get(str(stack[-2]).lstrip("/"), (None, False))
+            glyphs = res.widths.get(str(stack[-2]).lstrip("/"))
             size = nums[-1] if nums else size
         elif op == "Tc" and nums:
             char_sp = nums[-1]

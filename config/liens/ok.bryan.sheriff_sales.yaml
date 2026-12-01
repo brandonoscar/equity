@@ -1,0 +1,34 @@
+source_id: ok.bryan.sheriff_sales
+state: OK
+county_fips: "40013"   # Bryan County (Durant)
+# Bryan County Sheriff's Office sheriff sales (bryancountyso.com/sheriff-sales): the page draws
+# its list from a public JSON endpoint (dmxConnect/api/SheriffSales/Read.php, 11 sales on
+# 2026-12-01), one item per sale with the date, status, district court case number (CJ-),
+# property address, appraisal, plaintiff ('plantiff'), defendant, attorney and a details text
+# that states the amount owed ('OWED $174,748.60'). Bryan's OKCounties.org site lists none
+# (see ok.okcounties.sheriff_sales). One EXECUTION instrument per case (a sheriff's sale under
+# the district court's judgment, mostly mortgage foreclosures), dated by the sale date, with
+# the amount owed as its amount. Current sales only: refreshed whole. Debt kind: foreclosure.
+api: listing
+parser: json
+rows_key: allSales
+url: https://bryancountyso.com/dmxConnect/api/SheriffSales/Read.php
+date_field: date
+uid: case
+doc_type: EXECUTION
+doc_type_raw: {field: status}
+amount: details
+amount_in_text: true
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: address, city: city, state_const: OK, zip: zip}
+  - role: creditor
+    name: plantiff
+extra_pii: [address, attorney]
+terms:
+  url: https://bryancountyso.com/sheriff-sales
+  summary: "Bryan County, OK Sheriff's Office website, public sheriff-sale list (JSON behind the page), no login, token, CAPTCHA or fee; the page says the list is a courtesy, not an official description. No license or reuse terms posted; internal use only, not redistributed. bryancountyso.com/robots.txt disallows only login, booking-result and similar pages, not /sheriff-sales or /dmxConnect."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

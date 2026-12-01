@@ -39,6 +39,7 @@ FACT_TABLES: dict[str, FactTable] = {
     t.name: t
     for t in (
         FactTable("party", ("party_id",)),
+        FactTable("party_identifier", ("party_id", "sos_id", "id_type", "id_value")),
         FactTable("data_issue", ("record_key", "issue_code")),
         FactTable("business", ("sos_id", "valid_from"), interval=True),
         FactTable("business_role", ("sos_id", "party_id", "role", "valid_from"), interval=True),
@@ -121,7 +122,7 @@ FACT_TABLES: dict[str, FactTable] = {
             event_date="event_date",
             not_after_retrieval=("event_date",),
         ),
-        # V0023: claims, liens and clocks (Trey's answers, 2026-12-01).
+        # V0025: claims, liens and clocks (Trey's answers, 2026-12-01).
         FactTable(
             "record_coverage",
             ("county_fips", "record_class"),
@@ -186,7 +187,7 @@ OTHER_TABLES: dict[str, str] = {
     "review_queue": "link_id",
     "rule_run": "run_id",
     "rule_output": "row_id",
-    # V0023 derived rows of a rule run, and the append-only match decision log.
+    # V0025 derived rows of a rule run, and the append-only match decision log.
     "lien_status": "row_id",
     "judgment_clock": "row_id",
     "flag": "row_id",

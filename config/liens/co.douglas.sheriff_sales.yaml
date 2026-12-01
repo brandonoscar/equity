@@ -1,0 +1,55 @@
+source_id: co.douglas.sheriff_sales
+state: CO
+county_fips: "08035"   # Douglas County CO (Castle Rock)
+# Douglas County CO Sheriff's Office civil sales (dcsheriff.net "Sheriff's Civil Sales"): the
+# notice of each sheriff's sale of real property under a writ of execution or a judgment and
+# decree of foreclosure, one PDF per sale linked from the page (4 notices on 2026-12-01, all
+# decrees of foreclosure). Each notice is read as one row (pdf_fields): the sheriff's sale
+# number, the district court civil action number, plaintiff, defendants (';'-separated: the
+# owners and other parties with an interest), the property address, the judgment or decree
+# and the date it was entered (the instrument date) and the amount of the judgment
+# ("Recorded Transcripts of Judgement are in the amount of"). Notices printed from a word
+# processor have a text layer; scanned notices (2 of the 4 on 2026-12-01, made by a document
+# scanner) do not, and give no row: they are not OCR'd. One file per sale (link_from all,
+# keyed by the sale number); each poll is kept (append_polls), since a notice drops off
+# the page after its sale. dcsheriff.net/robots.txt asks a 30 s crawl delay, which the
+# client obeys between requests. One EXECUTION per sale; debt kind foreclosure.
+api: pdf
+url: https://dcsheriff.net/sheriffs-office/divisions/civil-and-warrants/sheriffs-civil-sales/
+link_from:
+  page: https://dcsheriff.net/sheriffs-office/divisions/civil-and-warrants/sheriffs-civil-sales/
+  pattern: '/documents/(?:[a-z-]*?)([0-9]{8})(?:-[a-z-]+)?\.pdf/?$'
+  all: true
+header: SHERIFF
+pdf_fields:
+  fields:
+    sale_no: 'SHERIFF.S SALE NO\.?\s*([0-9]{6,})'
+    case_no: 'CIVIL ACTION NO\.?\s*([0-9]{2,4}\s*C[VW]\s*[0-9]+)'
+    plaintiff: 'OF REAL PROPERTY\s+(.+?)\s*,?\s*Plaintiff'
+    defendants: 'Plaintiff\s*:?\s*v\.?\s+(.+?)\s+Defendant'
+    property: 'also known as\s*:?\s*(.+?)\s*\(the'
+    judgment_kind: 'Under an?\s+(.+?)\s+entered on'
+    entered_on: 'entered on\s+([A-Za-z]+\s+[0-9]{1,2},\s*[0-9]{4})'
+    amount: 'in the amount of\s*(\$\s*[0-9][0-9,]*\.[0-9]{2})'
+  require: [sale_no, defendants, entered_on]
+text_dates: [entered_on]
+address_split: {field: property, prefix: prop_, form: slash}
+append_polls: true
+date_field: entered_on
+uid: sale_no
+extra_pii: [property]   # the property street as printed (address_split reads it)
+doc_type: EXECUTION
+doc_type_raw: {field: judgment_kind}
+amount: amount
+parties:
+  - role: debtor
+    name: defendants
+    split: ";"
+    address: {line1: prop_line1, city: prop_city, state: prop_state, zip: prop_zip}   # the property
+  - {role: creditor, name: plaintiff}
+terms:
+  url: https://dcsheriff.net/sheriffs-office/divisions/civil-and-warrants/sheriffs-civil-sales/
+  summary: "Douglas County CO Sheriff's Office posts each sheriff's sale notice as a free PDF on dcsheriff.net, no login, token, CAPTCHA or fee (the notices are also published in the Douglas County News-Press). No license or reuse terms stated. dcsheriff.net/robots.txt allows all with Crawl-delay: 30, obeyed."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

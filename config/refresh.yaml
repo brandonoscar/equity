@@ -21,6 +21,12 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 24
     mode: append
+  # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
+  # resumed part by part across runs); then a daily poll re-reads the sale lists and the
+  # newest writs (ia/polk_sheriff.py), rows already stored dropped.
+  - match: [ia.polk.sheriff_writs]
+    every_hours: 24
+    mode: append
   # Sheriff and constable sales under a writ (court judgments being enforced): open notices
   # only, so the cases are snapshotted daily. Before the generic "*.constable_sales" rule,
   # whose listings are instruments.
@@ -29,6 +35,11 @@ rules:
     every_hours: 24
     mode: listing
     listing_table: court_case
+  # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
+  # weekly in append mode so each judgment stays in the lake after its sale.
+  - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
+    every_hours: 168
+    mode: append
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
@@ -59,10 +70,17 @@ rules:
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
             md.baltimore_city.vacant_building_notices, ny.syracuse.rental_registry,
             ny.syracuse.vacant_properties, fl.orange.tax_deed_sales, oh.stark.civil_sales,
-            ar.cosl.unsold_tax_parcels]
+            ar.cosl.unsold_tax_parcels,
+            # sheriff and commissioner sale pages naming the judgment's parties
+            ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
+            ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
+  - match: [ky.jefferson.commissioner_sale_results]
+    every_hours: 168
+    mode: rebuild
   # Fulton Superior Court pending civil cases: a case drops out when it closes, so the list is
   # snapshotted daily and the day it drops out is kept (equity.refresh listings).
   - match: [ga.fulton.superior_pending_civil]

@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "ci/.secrets.baseline"
 # Content hashes in lockfiles and fixtures are not secrets.
+# Paths per detect-secrets call (Windows caps a command line at 32,767 characters).
+BATCH = 200
 EXCLUDE = re.compile(r"^(uv\.lock|tests/fixtures/.*\.jsonl|ci/\.secrets\.baseline)$")
 
 
@@ -19,8 +21,13 @@ def main() -> int:
         cwd=ROOT, check=True, capture_output=True,
     ).stdout.decode()  # fmt: skip
     files = [f for f in listed.split("\0") if f and not EXCLUDE.match(f)]
-    cmd = [sys.executable, "-m", "detect_secrets.pre_commit_hook", "--baseline", BASELINE, *files]
-    return subprocess.run(cmd, cwd=ROOT, check=False).returncode  # noqa: S603
+    base = [sys.executable, "-m", "detect_secrets.pre_commit_hook", "--baseline", BASELINE]
+    # In batches: one command line holding every tracked path is too long for Windows.
+    worst = 0
+    for i in range(0, len(files), BATCH):
+        cmd = [*base, *files[i : i + BATCH]]
+        worst = max(worst, subprocess.run(cmd, cwd=ROOT, check=False).returncode)  # noqa: S603
+    return worst
 
 
 if __name__ == "__main__":

@@ -1,0 +1,175 @@
+{
+ "rows": [
+  {
+   "attorney": "Brock & Scott",
+   "attorney_phone": "844-856-6646",
+   "city": "Martinsville",
+   "judgment": "$107,563.33",
+   "name": "TESTOWNER EC1D19",
+   "sale_date": "2026-11-09",
+   "sale_note": "CANCELLED",
+   "street": "TESTOWNER 85E35A"
+  },
+  {
+   "attorney": "Hocker Law, LLC",
+   "attorney_phone": "317-505-0453",
+   "city": "Mooresville",
+   "judgment": "$170,387.77",
+   "name": "TESTOWNER 13BBFE",
+   "sale_date": "2026-11-09",
+   "sale_note": null,
+   "street": "TESTOWNER 77C393"
+  },
+  {
+   "attorney": "Lender Legal",
+   "attorney_phone": "407-730-4644",
+   "city": "Camby",
+   "judgment": "$155,611.11",
+   "name": "TESTOWNER 0C6F17",
+   "sale_date": "2026-11-09",
+   "sale_note": null,
+   "street": "TESTOWNER E05D46"
+  },
+  {
+   "attorney": "Padgett Law Group",
+   "attorney_phone": "850-422-2520",
+   "city": "Martinsville",
+   "judgment": "$109,898.32",
+   "name": "TESTOWNER 3C17B4",
+   "sale_date": "2026-11-09",
+   "sale_note": null,
+   "street": "TESTOWNER E2FFC3"
+  },
+  {
+   "attorney": "Doyle & foutty",
+   "attorney_phone": "317-264-5000",
+   "city": "Monrovia",
+   "judgment": "$89,566.48",
+   "name": "TESTOWNER E19691",
+   "sale_date": "2026-11-09",
+   "sale_note": "CANCELLED",
+   "street": "TESTOWNER A27831"
+  },
+  {
+   "attorney": "Reisenfeld & Associates",
+   "attorney_phone": "513-322-7000",
+   "city": "Monrovia",
+   "judgment": "$146,689.85",
+   "name": "TESTOWNER 3E20A1",
+   "sale_date": "2026-11-09",
+   "sale_note": "CANCELLED",
+   "street": "TESTOWNER 75CAC2"
+  },
+  {
+   "attorney": "Feiwell & Hannoy",
+   "attorney_phone": "317-237-2727",
+   "city": "Monrovia",
+   "judgment": "$309,758.87",
+   "name": "TESTOWNER 4165F5",
+   "sale_date": "2026-11-09",
+   "sale_note": "CANCELLED",
+   "street": "TESTOWNER 6BA0FC"
+  },
+  {
+   "attorney": "Sottile & Barile",
+   "attorney_phone": "513-444-4100",
+   "city": "Camby",
+   "judgment": "$146,412.47",
+   "name": "TESTOWNER 9AC557",
+   "sale_date": "2026-11-09",
+   "sale_note": "CANCELLED",
+   "street": "TESTOWNER ED4F87"
+  },
+  {
+   "attorney": "Codilis Law",
+   "attorney_phone": "219-736-5579",
+   "city": "Mooresville",
+   "judgment": "$217,005.77",
+   "name": "TESTOWNER C34509",
+   "sale_date": "2026-11-09",
+   "sale_note": null,
+   "street": "TESTOWNER 230ACB"
+  },
+  {
+   "attorney": "Thrasher Buschman & Voelkel",
+   "attorney_phone": "317-686-4773",
+   "city": "Camby",
+   "judgment": "$4,196.45",
+   "name": "TESTOWNER 60CADA",
+   "sale_date": "2027-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 86A6E9"
+  },
+  {
+   "attorney": "Nelson & Frankenberger",
+   "attorney_phone": "317-844-0106",
+   "city": "Martinsville",
+   "judgment": "$44,356.44",
+   "name": "TESTOWNER 81C7DC",
+   "sale_date": "2027-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 520A6D"
+  },
+  {
+   "attorney": "Philip Norman, P.C.",
+   "attorney_phone": "219-462-5104",
+   "city": "Mooresville",
+   "judgment": "$104,318.80",
+   "name": "TESTOWNER 978154",
+   "sale_date": "2027-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 689D81"
+  },
+  {
+   "attorney": "Phillip Norman, P.C.",
+   "attorney_phone": "219-462-5104",
+   "city": "Martinsville",
+   "judgment": "$155,664.81",
+   "name": "TESTOWNER B48F3F",
+   "sale_date": "2027-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER D7CE8C"
+  },
+  {
+   "attorney": "Phillip Norman, P.C.",
+   "attorney_phone": "219-462-5104",
+   "city": "Mooresville",
+   "judgment": "$191,637.30",
+   "name": "TESTOWNER 6C07D5",
+   "sale_date": "2027-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 778757"
+  },
+  {
+   "attorney": "Feiwell & Hannoy",
+   "attorney_phone": "317-237-2727",
+   "city": "Camby",
+   "judgment": "$397,183.26",
+   "name": "TESTOWNER BA3766",
+   "sale_date": "2027-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 2A3CF8"
+  },
+  {
+   "attorney": "Philip Norman, P.C.",
+   "attorney_phone": "219-462-5104",
+   "city": "Martinsville",
+   "judgment": "$66,884.02",
+   "name": "TESTOWNER 5487F3",
+   "sale_date": "2026-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 0162E8"
+  },
+  {
+   "attorney": "Doyle & Foutty",
+   "attorney_phone": "317-264-5000",
+   "city": "Mooresville",
+   "judgment": "$102,087.81",
+   "name": "TESTOWNER 20A353",
+   "sale_date": "2026-01-25",
+   "sale_note": null,
+   "street": "TESTOWNER 908147"
+  }
+ ],
+ "url": "https://www.in.gov/sheriffs/morgan/services/sheriff-sales/"
+}

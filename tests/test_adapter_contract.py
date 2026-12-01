@@ -76,6 +76,14 @@ def test_registered_adapters(empty_db) -> None:  # type: ignore[no-untyped-def]
         check_contract(cls, files, empty_db)
 
 
+def test_courtlistener_dockets_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
+    """The CourtListener docket-name source on its own (also covered by the loop above)."""
+    from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
+
+    files = sorted((ADAPTER_FIXTURES / CourtListenerDockets.source_id).glob("*"))
+    check_contract(CourtListenerDockets, files, empty_db)
+
+
 def test_every_fixture_dir_has_an_adapter() -> None:
     registered = {c.source_id for c in REGISTRY}
     dirs = (

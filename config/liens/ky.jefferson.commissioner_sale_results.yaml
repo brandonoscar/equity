@@ -1,0 +1,42 @@
+source_id: ky.jefferson.commissioner_sale_results
+state: KY
+county_fips: "21111"   # Jefferson County (Louisville)
+# Jefferson Circuit Court Master Commissioner 'Past Auction Results' (jeffcomm.org/past-Results
+# .php): one workbook per year (2016-2025) or quarter (2026), each row a property offered at a
+# commissioner's sale: sale date, docket, count, circuit court case number, plaintiff,
+# defendant ('DOE, JANE, ET AL.'), address, purchaser (or WITHDRAWN / POSTPONED / CANCELLED),
+# winning bid and case style. Older years (2011-2015) carry no parties (2011-2013 are .xls) and
+# the latest sale dates are posted as RTF until merged into a quarter: neither is read.
+# One EXECUTION instrument per case (all its counts and sale dates), dated by its first sale
+# date, the plaintiff as creditor, the defendant (', ET AL.' cut) as debtor at the property, the
+# purchaser (other) and the winning bid as consideration. One partition per workbook.
+# Debt kind: foreclosure (judicial sale under a circuit court judgment).
+api: xlsx
+url: https://www.jeffcomm.org/past-Results.php
+link_from:
+  page: https://www.jeffcomm.org/past-Results.php
+  pattern: "docs/results/(20(?:1[6-9]|2[0-9])[^/]*Sales Results\\.xlsx)$"
+  all: true
+us_dates: [sale_date]
+address_split: {field: address, prefix: prop_, form: street_zip}
+date_field: sale_date
+uid: [case_number, case]   # 'Case' in 2016, 'Case Number' after
+doc_type: EXECUTION
+doc_type_raw: Jefferson Circuit Court Master Commissioner sale result
+consideration: winning_bid
+parties:
+  - role: debtor
+    name: defendant
+    cut_at: ", ET AL"
+    address: {line1: prop_line1, city_const: LOUISVILLE, state_const: KY, zip: prop_zip}
+  - role: creditor
+    name: plaintiff
+  - {role: other, name: purchaser}
+skip_names: [WITHDRAWN, POSTPONED, CANCELLED, CANCELED, BANKRUPTCY, BANKRUPT, NO SALE, "STAYED"]
+extra_pii: [address, case_style]
+terms:
+  url: https://www.jeffcomm.org/past-Results.php
+  summary: "Jefferson Circuit Court Master Commissioner (Louisville, KY) public website: past auction result workbooks, free, no login, token, CAPTCHA or fee. No license or reuse terms posted; internal use only, not redistributed. www.jeffcomm.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

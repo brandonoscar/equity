@@ -38,7 +38,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 
 | Item | Alternative found | Status | Notes |
 |---|---|---|---|
-| CourtListener bulk dockets | None with a clear licence; the courts' own RSS feeds are being built by another helper | not available | Licence still unresolved (CC BY-ND vs public domain mark) |
+| CourtListener bulk dockets | Licence resolved 2026-12-01: the Bulk Legal Data page (https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data, section Copyright) says "Our bulk data files are free of known copyright restrictions" under the Creative Commons Public Domain Mark 1.0 | built (`us.courtlistener.dockets`) | Full case names for the dockets of the FJC IDB money judgments (see judgment-sources.md). The CC BY-ND footer covers site content "except where" noted, and the bulk page notes the mark; www.courtlistener.com/terms/ still answers 403 |
 | Harris County TX Clerk foreclosure notices (FRCL_R.aspx) | None (no open-data or ArcGIS copy found) | not available | Existing `tx.harris.delinquent_taxes`, `tx.harris.tax_judgments` cover the tax side only |
 | Statewide public-notice sites (PNRC, FL 50.0211) | None | not available | Search portals, no bulk file |
 | Detroit DAH blight archive (629,962 tickets) | The current DAH layer on services2.arcgis.com already holds 915,638 tickets back to 2004 | built (`mi.detroit.blight_judgments`) | The opengis.detroitmi.gov archive service now answers 404 "Service not found" |
@@ -295,7 +295,23 @@ The owner approved four held sources (API keys stay on hold):
 | Source | Result |
 |---|---|
 | Jacksonville Sheriff (Duval FL) public auction notices | **Built:** `fl.duval.sheriff_writ_sales`. Only open notices are linked (1 on 2026-12-01); taken-down notice pages answer 404 (search-engine URLs from 2023-2025 all gone), so history accrues from the daily snapshot only. |
-| PBSO (Palm Beach FL) sheriff's sale list and notice PDFs | **Built:** `fl.palm_beach.sheriff_writ_sales`: 33 notices (26 cases, about 18 months) from Word PDFs with a text layer, read by the in-house PDF reader (`flow_text`). PBSO terms allow viewing and copying for informational use; reproduction or distribution needs permission, so read internally only. |
+| PBSO (Palm Beach FL) sheriff's sale list and notice PDFs | **Built:** `fl.palm_beach.sheriff_writ_sales`: 33 notices (26 cases, about 18 months) from Word PDFs with a text layer, read by the in-house PDF reader (`flow_text`). PBSO terms allow viewing and copying for informational use; reproduction or distribution needs permission, so read internally only (owner approved internal use, 2026-12-01). |
 | Tarrant County Constable Pct. 3 monthly listings, "Writs of Execution" | **Built:** `tx.tarrant.constable3_writ_sales`: 25 writs over 5 monthly pages (Sep 2026 to Jan 2027), cause, plaintiff vs. defendant, property address. Crawl-delay 30 honored; the directory URL answers 403, the `.html` page serves. No judgment or writ date printed. Other precincts not checked. |
 | Fort Bend County Constables Pcts. 1 and 3 property-sale notices | **Built:** `tx.fort_bend.constable_sales`: 9 of 15 linked notices have a text layer (judgment date, amount, rate); the other 6 are scans and are skipped. |
 | Fort Bend County Constable Pct. 2 property-sale PDFs | Not read: scanned images with no text layer (no OCR). |
+
+### Sheriff and commissioner sale pages naming the parties (2026-12-01)
+
+Added: `ok.okcounties.sheriff_sales` (26 OKCounties.org county sites, current and archived
+pages), `ok.bryan.sheriff_sales`, `ky.jefferson.commissioner_sales` and
+`ky.jefferson.commissioner_sale_results`, `ia.county_sites.sheriff_sales` (Boone, Cedar,
+Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson.sheriff_sales`.
+
+| Lead | Status |
+|---|---|
+| Muskogee OK sheriff sales | Its OKCounties.org pages list none (the archive's pager counts 0 events) and no other sheriff list was found; kept in the OKCounties config so a posting is read. |
+| Bryan OK on OKCounties.org | Empty there too; the sheriff posts the list on bryancountyso.com (now `ok.bryan.sheriff_sales`). |
+| 14 other OKCounties.org counties (Coal, Grant, Greer, Jefferson, Johnston, Kingfisher, Latimer, McCurtain, Osage, Sequoyah, Texas, Tillman, Woodward; Marshall has one 2018 sale) | No sales posted on 2026-12-01; kept in the config. |
+| Humboldt IA | humboldtcounty.iowa.gov has no sheriff-sales page (the module path answers "not found"). |
+| Jefferson KY commissioner results 2011-2015, and the newest sale dates | 2011-2015 workbooks name no parties (2011-2013 are .xls); the latest sale dates are posted as RTF until merged into a quarterly workbook. Neither is read. |
+| Iowa County IA and Chickasaw IA | Iowa County's notice files are numbered only and its page has no caption; Chickasaw shows no case or parties: their sales load with no parties (property address only). |

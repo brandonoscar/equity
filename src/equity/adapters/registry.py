@@ -27,6 +27,7 @@ from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
 from equity.adapters.federal.cms_open_payments import CMSOpenPayments
+from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
@@ -67,6 +68,7 @@ from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
+from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.licenses import all_license_adapters
@@ -188,6 +190,7 @@ _ALL: tuple[type[Adapter], ...] = (
     PutnamOfficialRecords,
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
+    CourtListenerDockets,
     EPAJudicialCases,
     HudFhaReo,
     FederalRegisterRealty,
@@ -234,6 +237,7 @@ _ALL: tuple[type[Adapter], ...] = (
     PalmBeachSheriffWritSales,
     TarrantConstable3Writs,
     FortBendConstableSales,
+    PolkSheriffWrits,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),

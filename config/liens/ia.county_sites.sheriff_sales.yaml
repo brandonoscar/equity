@@ -1,0 +1,64 @@
+source_id: ia.county_sites.sheriff_sales
+state: IA
+county_fips: "19"   # several counties; each row's county comes from its site
+# Sheriff's sales on the Iowa county websites built on one vendor's template, whose sheriff
+# page (/sheriff/sheriff_sales) lists 'Upcoming Sales' and 'Past' or 'Recent Sales' (read
+# 2026-12-01): Boone, Cedar, Chickasaw, Des Moines (/sheriff/sheriffs_sales/), Iowa, Jones
+# (jonescountyiowa.gov), Keokuk, Poweshiek (poweshiekcountyiowa.gov) and Woodbury
+# (woodburycountyiowa.gov). Each sale shows the sale date (a struck date is the old one), the
+# property address, the judgment amount ('71,942.76 plus interest, costs & fees') and a link
+# to the sheriff's notice PDF; counties add the case number (Cedar, Iowa, Jones, Keokuk), the
+# caption 'PLAINTIFF VS DEFENDANTS' (Cedar, Jones, Keokuk), the parcel (property link: Boone,
+# Des Moines, Jones), 'Sold to X for $Y' or the result. Where the page shows no caption it is
+# read from the notice's file name, which the module builds from it
+# ('freedom_mortgage_corporation_vs_wilczak_et_al_57331.pdf' -> 'FREEDOM MORTGAGE CORPORATION
+# VS WILCZAK ET AL'; lower case and punctuation lost, long ones cut; caption_source says which).
+# Iowa County's files are numbered only and Chickasaw shows no parties: those rows have no
+# parties. Humboldt's site has no sales page; Johnson County is ia.johnson.sheriff_sales.
+# A sheriff's sale here follows a district court foreclosure judgment: one EXECUTION
+# instrument per county and case number (else notice file, else date and address), dated by
+# the sale, with the judgment amount, the plaintiff as creditor, the defendants as debtors at
+# the property and the buyer (other) with the price. Debt kind: foreclosure. One partition per
+# county site.
+api: listing
+parser: county_sales
+url: https://boonecounty.iowa.gov/sheriff/sheriff_sales
+site_urls: ["https://{site}county.iowa.gov/sheriff/sheriff_sales"]
+sites:
+  boone: Boone
+  cedar: Cedar
+  chickasaw: Chickasaw
+  desmoines: {county: Des Moines, urls: ["https://desmoinescounty.iowa.gov/sheriff/sheriffs_sales/"]}
+  iowa: Iowa
+  jones: {county: Jones, urls: ["https://www.jonescountyiowa.gov/sheriff/sheriff_sales/"]}
+  keokuk: Keokuk
+  poweshiek: {county: Poweshiek, urls: ["https://poweshiekcountyiowa.gov/sheriff/sheriff_sales/"]}
+  woodbury: {county: Woodbury, urls: ["https://www.woodburycountyiowa.gov/sheriff/sheriff_sales/"]}
+row_key: [county, sale_key]
+address_split: {field: address, prefix: prop_}   # '628 W 5th St., Boone, IA 50036'
+caption_field: caption
+county_name_field: county
+date_field: sale_date
+uid: row_key
+doc_type: EXECUTION
+doc_type_raw: Iowa sheriff's sale (county website listing)
+amount: judgment_amount
+consideration: price
+parties:
+  - role: debtor
+    name: caption_defendant
+    split: "; "
+    address: {line1: prop_line1, city: prop_city, state_const: IA, zip: prop_zip}
+  - role: creditor
+    name: caption_plaintiff
+  - {role: other, name: buyer}
+skip_names: [PARTIES IN POSSESSION, Parties In Possession, Parties in Possession,
+             Persons In Possession, UNKNOWN PARTIES IN POSSESSION]
+parcel: {kind: pin, field: parcel, strip: "-"}   # county from the row (county_name_field)
+extra_pii: [address, caption, notice_url, status, sale_key, row_key]
+terms:
+  url: https://boonecounty.iowa.gov/sheriff/sheriff_sales
+  summary: "Iowa county government websites (Boone, Cedar, Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury), public sheriff-sale pages, no login, token, CAPTCHA or fee. No license or reuse terms posted; internal use only, not redistributed. robots.txt answers 404 on every one of these hosts (no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
