@@ -1641,7 +1641,10 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.gwinnett.parcels", "ga.forsyth.parcels", "ga.cherokee.parcels",
                       "ga.clarke.parcels", "ga.bibb.parcels", "ga.richmond.parcels",
                       "ga.bartow.parcels", "ga.lowndes.parcels"]},
-    "IA": {"debtors": ["ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales"],
+    # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
+    # foreclosure judgments' debtors at the sold property.
+    "IA": {"debtors": ["ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
+                       "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales"],
            "courts": FEDERAL_COURTS, "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
                       "ia.linn.parcels", "ia.pottawattamie.parcels", "ia.scott.parcels",
@@ -1655,9 +1658,11 @@ STATES: dict[str, dict[str, Any]] = {
     "KS": {"debtors": ["ks.shawnee.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.shawnee.parcels",
                       "ks.wyandotte.parcels"]},
-    # Louisville's delinquent bills meet owners in the Northern Kentucky layers (no Jefferson
-    # County owner layer is loaded).
-    "KY": {"debtors": ["ky.jefferson.delinquent_tax_bills"], "courts": FEDERAL_COURTS,
+    # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
+    # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
+    "KY": {"debtors": ["ky.jefferson.delinquent_tax_bills",
+                       "ky.jefferson.commissioner_sale_results",
+                       "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",
                       "ky.pendleton.parcels"]},
     "LA-EBR": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.eastbatonrouge.parcels"]},
@@ -1696,7 +1701,9 @@ STATES: dict[str, dict[str, Any]] = {
     "NM": {"debtors": [], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
                       "nm.grant.parcels", "nm.sandoval.parcels"]},
-    "OK": {"debtors": [], "courts": FEDERAL_COURTS,
+    # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list.
+    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales"],
+           "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"]},
     "OR": {"debtors": ["or.deschutes.sheriff_sales", "or.josephine.sheriff_sales"],
            "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],

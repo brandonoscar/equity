@@ -299,3 +299,19 @@ The owner approved four held sources (API keys stay on hold):
 | Tarrant County Constable Pct. 3 monthly listings, "Writs of Execution" | **Built:** `tx.tarrant.constable3_writ_sales`: 25 writs over 5 monthly pages (Sep 2026 to Jan 2027), cause, plaintiff vs. defendant, property address. Crawl-delay 30 honored; the directory URL answers 403, the `.html` page serves. No judgment or writ date printed. Other precincts not checked. |
 | Fort Bend County Constables Pcts. 1 and 3 property-sale notices | **Built:** `tx.fort_bend.constable_sales`: 9 of 15 linked notices have a text layer (judgment date, amount, rate); the other 6 are scans and are skipped. |
 | Fort Bend County Constable Pct. 2 property-sale PDFs | Not read: scanned images with no text layer (no OCR). |
+
+### Sheriff and commissioner sale pages naming the parties (2026-12-01)
+
+Added: `ok.okcounties.sheriff_sales` (26 OKCounties.org county sites, current and archived
+pages), `ok.bryan.sheriff_sales`, `ky.jefferson.commissioner_sales` and
+`ky.jefferson.commissioner_sale_results`, `ia.county_sites.sheriff_sales` (Boone, Cedar,
+Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson.sheriff_sales`.
+
+| Lead | Status |
+|---|---|
+| Muskogee OK sheriff sales | Its OKCounties.org pages list none (the archive's pager counts 0 events) and no other sheriff list was found; kept in the OKCounties config so a posting is read. |
+| Bryan OK on OKCounties.org | Empty there too; the sheriff posts the list on bryancountyso.com (now `ok.bryan.sheriff_sales`). |
+| 14 other OKCounties.org counties (Coal, Grant, Greer, Jefferson, Johnston, Kingfisher, Latimer, McCurtain, Osage, Sequoyah, Texas, Tillman, Woodward; Marshall has one 2018 sale) | No sales posted on 2026-12-01; kept in the config. |
+| Humboldt IA | humboldtcounty.iowa.gov has no sheriff-sales page (the module path answers "not found"). |
+| Jefferson KY commissioner results 2011-2015, and the newest sale dates | 2011-2015 workbooks name no parties (2011-2013 are .xls); the latest sale dates are posted as RTF until merged into a quarterly workbook. Neither is read. |
+| Iowa County IA and Chickasaw IA | Iowa County's notice files are numbered only and its page has no caption; Chickasaw shows no case or parties: their sales load with no parties (property address only). |

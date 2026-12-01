@@ -229,6 +229,13 @@ sources:
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
+  # sheriff and commissioner sales naming the judgment's parties (2026-12-01)
+  ok.okcounties.sheriff_sales: foreclosure          # 26 OKCounties.org county sites
+  ok.bryan.sheriff_sales: foreclosure
+  ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
+  ky.jefferson.commissioner_sale_results: foreclosure
+  ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
+  ia.johnson.sheriff_sales: foreclosure
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency

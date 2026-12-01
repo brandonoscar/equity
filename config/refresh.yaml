@@ -59,10 +59,17 @@ rules:
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
             md.baltimore_city.vacant_building_notices, ny.syracuse.rental_registry,
             ny.syracuse.vacant_properties, fl.orange.tax_deed_sales, oh.stark.civil_sales,
-            ar.cosl.unsold_tax_parcels]
+            ar.cosl.unsold_tax_parcels,
+            # sheriff and commissioner sale pages naming the judgment's parties
+            ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
+            ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Jefferson County KY commissioner sale results: a workbook per year or quarter, read weekly.
+  - match: [ky.jefferson.commissioner_sale_results]
+    every_hours: 168
+    mode: rebuild
   # Fulton Superior Court pending civil cases: a case drops out when it closes, so the list is
   # snapshotted daily and the day it drops out is kept (equity.refresh listings).
   - match: [ga.fulton.superior_pending_civil]

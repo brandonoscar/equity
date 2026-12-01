@@ -1,0 +1,41 @@
+source_id: ia.johnson.sheriff_sales
+state: IA
+county_fips: "19103"   # Johnson County (Iowa City)
+# Johnson County, IA Sheriff 'Sheriff Sale Listing' (the 'Current Sheriff Sales' link on
+# johnsoncountyiowa.gov/sheriff/civil-division, a report printed to PDF with a text layer, no
+# OCR; 13 sales on the 2026-11-30 printing): per sale the sale date, plaintiff, each defendant
+# on its own line, property location, attorney, original sale date, judgment amount,
+# redemption, status (CANCELLED, POSTPONED), and once sold the buyer and price. No case number
+# is printed. Defendant lines that hold an address or ZIP (the report mixes those in) are
+# dropped. One EXECUTION instrument per original sale date and property (a district court
+# foreclosure judgment's sale), dated by the current sale date, with the judgment amount, the
+# plaintiff as creditor, the defendants as debtors at the property and the buyer (other) with
+# the price. Current list only: refreshed whole. Debt kind: foreclosure.
+api: listing
+parser: jcso_pdf
+url: https://johnsoncountyiowa.gov/sites/default/files/2021-12/Sheriff_Sale_Update.pdf
+row_key: [original_sale_date, property_location]
+address_split: {field: property_location, prefix: prop_}   # '124 N 1ST AVE, IOWA CITY, IA 52245'
+date_field: sale_date
+uid: row_key
+doc_type: EXECUTION
+doc_type_raw: {field: status}
+amount: judgment_amount
+consideration: price
+parties:
+  - role: debtor
+    name: defendants
+    split: " | "
+    cut_at: " AKA "
+    address: {line1: prop_line1, city: prop_city, state_const: IA, zip: prop_zip}
+  - role: creditor
+    name: plaintiff
+  - {role: other, name: sold_to}
+skip_names: [PARTIES IN POSSESSION]
+extra_pii: [property_location, attorney, row_key]
+terms:
+  url: https://johnsoncountyiowa.gov/sheriff/civil-division
+  summary: "Johnson County, IA Sheriff's Office public 'Sheriff Sale Listing' PDF linked from the county website, no login, token, CAPTCHA or fee. No license or reuse terms posted; internal use only, not redistributed. johnsoncountyiowa.gov/robots.txt (Drupal default) disallows only admin, search, user and core paths, not /sites/default/files."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
