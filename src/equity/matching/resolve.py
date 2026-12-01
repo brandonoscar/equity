@@ -1974,14 +1974,14 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.bartow.parcels", "ga.lowndes.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
-    # (executions on small-claims and law judgments) match once a Polk owner layer joins.
+    # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
     "IA": {"debtors": ["ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
                        "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales"],
            "courts": ["ia.polk.sheriff_writs", *FEDERAL_COURTS],
            "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
-                      "ia.linn.parcels", "ia.pottawattamie.parcels", "ia.scott.parcels",
-                      "ia.story.parcels", "ia.woodbury.parcels"]},
+                      "ia.linn.parcels", "ia.polk.parcels", "ia.pottawattamie.parcels",
+                      "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels"]},
     "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},

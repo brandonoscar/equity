@@ -68,6 +68,7 @@ from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
+from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
@@ -145,6 +146,7 @@ _ALL: tuple[type[Adapter], ...] = (
     DouglasTaxLiens,
     TexasStratMapParcels,
     CookCountyParcels,
+    PolkCountyParcels,
     AcrisRealProperty,
     NycCondoUnits,
     NYCPastDueCharges,
