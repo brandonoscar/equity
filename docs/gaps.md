@@ -31,7 +31,7 @@ Federal sources (FJC civil judgments, EPA judicial cases, SBA charge-offs, HUD R
 | CT | statewide | owner, address, value, land use, zoning | — | recorded_judgment_or_lien (1) | `us.ctb.rss` | `ct.sos.business` | `CT` | 1 local layers | — |
 | DC | statewide | owner, value, homestead, land use | — | tax_delinquency (1) | `us.dcb.rss` | `dc.dlcp.business` | `DC` | none | — |
 | DE | statewide | owner, address, land use | — | tax_delinquency (2) | `us.deb.rss` | — | `DE` | 1 local layers | — |
-| FL | statewide | owner, address, value, homestead, land use | `fl.hernando.or`<br>`fl.hillsborough.or`<br>`fl.putnam.or` | administrative_judgment (1)<br>code_enforcement_lien (4)<br>court_judgment (3)<br>recorded_judgment_or_lien (3)<br>tax_lien (1)<br>tax_warrant (1) | `us.flmb.rss`<br>`us.flmd.rss`<br>`us.flnb.rss`<br>`us.flsb.rss`<br>`us.flsd.rss` | — | `FL` | 44 local layers | — |
+| FL | statewide | owner, address, value, homestead, land use | `fl.hernando.or`<br>`fl.hillsborough.or`<br>`fl.putnam.or` | administrative_judgment (1)<br>code_enforcement_lien (4)<br>court_judgment (5)<br>recorded_judgment_or_lien (3)<br>tax_lien (1)<br>tax_warrant (1) | `us.flmb.rss`<br>`us.flmd.rss`<br>`us.flnb.rss`<br>`us.flsb.rss`<br>`us.flsd.rss` | — | `FL` | 44 local layers | — |
 | GA | 14 of 159 counties | owner, address, value, land use, zoning | — | tax_delinquency (5) | `us.gamb.rss`<br>`us.gamd.rss`<br>`us.ganb.rss`<br>`us.gasb.rss` | — | `GA` | 4 local layers | — |
 | HI | statewide | zoning | — | — | `us.hib.rss` | — | — | none | — |
 | IA | 8 of 99 counties | owner, address, value, homestead, land use, zoning | — | foreclosure (2)<br>tax_lien (1) | `us.ianb.rss`<br>`us.iasb.rss` | `ia.sos.business` | `IA` | 1 local layers | — |
@@ -65,7 +65,7 @@ Federal sources (FJC civil judgments, EPA judicial cases, SBA charge-offs, HUD R
 | SC | 13 of 46 counties | owner, address, value, homestead, land use, zoning | — | tax_delinquency (3) | `us.scb.rss` | — | `SC` | 3 local layers | — |
 | SD | 6 of 66 counties | owner, address, value, homestead, land use | — | tax_lien (1) | `us.sdb.rss` | — | `SD` | none | — |
 | TN | statewide | owner, address, value, land use, zoning | — | tax_delinquency (2) | `us.tneb.rss`<br>`us.tnmb.rss`<br>`us.tnwb.rss` | — | `TN` | 4 local layers | — |
-| TX | statewide | owner, address, value, land use | — | administrative_order (2)<br>court_judgment (5)<br>foreclosure (1)<br>tax_delinquency (13) | `us.txeb.rss`<br>`us.txed.rss`<br>`us.txnb.rss`<br>`us.txsd.rss`<br>`us.txwb.rss`<br>`us.txwd.rss` | — | `TX-COLLIN`<br>`TX-COUNTIES`<br>`TX-DALLAS`<br>`TX-DENTON`<br>`TX-HARRIS`<br>`TX-TARRANT`<br>`TX-TRAVIS` | 11 local layers | — |
+| TX | statewide | owner, address, value, land use | — | administrative_order (2)<br>court_judgment (7)<br>foreclosure (1)<br>tax_delinquency (13) | `us.txeb.rss`<br>`us.txed.rss`<br>`us.txnb.rss`<br>`us.txsd.rss`<br>`us.txwb.rss`<br>`us.txwd.rss` | — | `TX-COLLIN`<br>`TX-COUNTIES`<br>`TX-DALLAS`<br>`TX-DENTON`<br>`TX-HARRIS`<br>`TX-TARRANT`<br>`TX-TRAVIS` | 11 local layers | — |
 | UT | statewide | owner, address, value, land use | — | tax_delinquency (1) | — | — | `UT` | 2 local layers | — |
 | VA | 22 of 133 counties | owner, address, value, land use, zoning | — | tax_delinquency (3) | `us.vaeb.rss`<br>`us.vawb.rss` | — | `VA-COUNTIES`<br>`VA-RICHMOND` | 16 local layers | — |
 | VT | statewide | owner, address, value, land use | — | tax_delinquency (2) | `us.vtb.rss` | — | `VT` | statewide + 8 local | — |
