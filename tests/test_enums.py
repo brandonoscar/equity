@@ -35,5 +35,5 @@ def test_ref_types_match_sql(empty_db) -> None:  # type: ignore[no-untyped-def]
 
 
 @pytest.mark.parametrize(("table", "column"), sorted(VOCABULARIES))
-def test_v0023_vocabularies_match_sql(empty_db, table: str, column: str) -> None:  # type: ignore[no-untyped-def]
+def test_v0025_vocabularies_match_sql(empty_db, table: str, column: str) -> None:  # type: ignore[no-untyped-def]
     assert _check_values(empty_db, table, column) == set(VOCABULARIES[(table, column)])
