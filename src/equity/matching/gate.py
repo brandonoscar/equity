@@ -80,7 +80,7 @@ import duckdb
 import yaml
 
 from equity.config import CONFIG_DIR
-from equity.suppression import ACTION_TAGS, Suppression, listed_keys, name_keys
+from equity.suppression import ACTION_TAGS, Suppression, listed_keys, name_keys, tags_for
 
 GATE_CONFIG = CONFIG_DIR / "action_gate.yaml"
 
@@ -428,9 +428,9 @@ def candidates(
     out = []
     for (debtor, inst, parcel, rules, decision, corr, sid, day, seen, equity, home,
          st, name, osrcs, basis) in rows:  # fmt: skip
-        row_tags = set(tags.get(sid, ())) if sid else set()
+        row_tags = set(tags_for(sid, tags)) if sid else set()
         for o in osrcs or ():
-            row_tags |= tags.get(o, frozenset())
+            row_tags |= tags_for(o, tags)
         keys = {"debtor_party_id": debtor, "instrument_uid": inst, "parcel_uid": parcel,
                 "rule_ids": list(rules), "decision": decision, "source_id": sid}  # fmt: skip
         out.append(

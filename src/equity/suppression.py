@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import csv
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -170,3 +170,11 @@ def source_tags(
         if sid.endswith(".voter_file"):
             out.setdefault(sid, set()).add("voter_derived")
     return {k: frozenset(v) for k, v in out.items()}
+
+
+def tags_for(source_id: str, tags: Mapping[str, frozenset[str]]) -> frozenset[str]:
+    """A source's use tags; any voter file is voter_derived, registered or delivered."""
+    found = set(tags.get(source_id, frozenset()))
+    if source_id.endswith(".voter_file"):
+        found.add("voter_derived")
+    return frozenset(found)

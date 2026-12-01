@@ -101,3 +101,21 @@ def test_shipped_tags_include_action_tags() -> None:
     """Some loaded sources carry tags that bar action; the gate must see them."""
     tags = source_tags()
     assert any(t & suppression.ACTION_TAGS for t in tags.values())
+
+
+def test_every_registered_voter_file_is_voter_derived_and_blocks_action() -> None:
+    """Voter files (to-do item 19) carry voter_derived wherever their records go; the gate
+    treats that tag as barring action (use_restricted)."""
+    import re
+
+    import equity.adapters.voter_files as vf
+    from equity.adapters.registry import REGISTRY
+
+    # Every voter adapter class, registered (downloads) or not (deliveries read from disk).
+    text = Path(vf.__file__).read_text(encoding="utf-8")
+    voter = re.findall(r'source_id: ClassVar\[str\] = "([a-z0-9_.]+)"', text)
+    assert len(voter) >= 11 and all(s.endswith(".voter_file") for s in voter)
+    tags = source_tags(source_ids=[*voter, *(c.source_id for c in REGISTRY)])
+    assert all("voter_derived" in tags[s] for s in voter)
+    assert "voter_derived" in suppression.ACTION_TAGS
+    assert suppression.tags_for("wi.wec.voter_file", {}) == {"voter_derived"}
