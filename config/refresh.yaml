@@ -21,6 +21,14 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 24
     mode: append
+  # Sheriff and constable sales under a writ (court judgments being enforced): open notices
+  # only, so the cases are snapshotted daily. Before the generic "*.constable_sales" rule,
+  # whose listings are instruments.
+  - match: [fl.duval.sheriff_writ_sales, fl.palm_beach.sheriff_writ_sales,
+            tx.tarrant.constable3_writ_sales, tx.fort_bend.constable_sales]
+    every_hours: 24
+    mode: listing
+    listing_table: court_case
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,

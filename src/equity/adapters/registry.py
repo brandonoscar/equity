@@ -55,6 +55,7 @@ from equity.adapters.federal.sec_submissions import SECSubmissions
 from equity.adapters.federal.senate_lda import LDAClients, LDALobbyists, LDARegistrants
 from equity.adapters.federal.usaspending import USASpendingRecipients
 from equity.adapters.fl.citrus_civil import CitrusCivil
+from equity.adapters.fl.duval_sheriff_sales import DuvalSheriffWritSales
 from equity.adapters.fl.hernando_civil import HernandoCivilFilings
 from equity.adapters.fl.hernando_or import HernandoOfficialRecords
 from equity.adapters.fl.hillsborough_civil import (
@@ -63,6 +64,7 @@ from equity.adapters.fl.hillsborough_civil import (
     HillsboroughGarnishment,
 )
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
+from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
 from equity.adapters.il.cook_parcels import CookCountyParcels
@@ -100,10 +102,12 @@ from equity.adapters.tx.denton_taxroll import (
     DentonPersonalPropertyDelinquent,
     DentonTaxRollDelinquent,
 )
+from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
 from equity.adapters.tx.stratmap import TexasStratMapParcels
+from equity.adapters.tx.tarrant_constable_writs import TarrantConstable3Writs
 from equity.adapters.tx.tarrant_taxroll import (
     TarrantMineralTaxDelinquent,
     TarrantPersonalPropertyDelinquent,
@@ -225,6 +229,11 @@ _ALL: tuple[type[Adapter], ...] = (
     NYNameHistory,
     HarrisJPCivilJudgments,
     HarrisDistrictCivilJudgments,
+    # Sheriff / constable sales under a writ of execution (court judgments being enforced)
+    DuvalSheriffWritSales,
+    PalmBeachSheriffWritSales,
+    TarrantConstable3Writs,
+    FortBendConstableSales,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),

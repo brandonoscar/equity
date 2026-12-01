@@ -37,6 +37,9 @@ class Text:
     y: float
     text: str
     page: int
+    # Where the run ends (x after its last glyph), when page_texts(advance=True) could
+    # measure it from the font's /Widths; None otherwise.
+    end: float | None = None
 
 
 def _inflate(data: bytes) -> bytes:
@@ -197,14 +200,35 @@ def _decode(s: bytes, cmap: dict[int, str] | None, two_byte: bool) -> str:
     return bytes(c & 0xFF for c in codes).decode("latin-1")
 
 
-def page_texts(pdf: bytes) -> list[Text]:
-    """Every text run on every page, with its starting position in user space."""
+def _widths(fobj: bytes, objs: dict[int, bytes]) -> dict[int, float] | None:
+    """A simple font's glyph widths (code -> width in 1/1000 em), from /FirstChar and
+    /Widths; None for a font without them (a composite Type0 font keeps its widths in /W)."""
+    first = re.search(rb"/FirstChar\s+(\d+)", fobj)
+    arr = re.search(rb"/Widths\s*(\[[^\]]*\]|\d+\s+\d+\s+R)", fobj)
+    if first is None or arr is None:
+        return None
+    body = arr[1]
+    if body.endswith(b"R"):
+        body = objs.get(int(body.split()[0]), b"")
+    nums = [float(n) for n in re.findall(rb"[+-]?(?:\d+\.?\d*|\.\d+)", body)]
+    return {int(first[1]) + i: w for i, w in enumerate(nums)}
+
+
+def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
+    """Every text run on every page, with its starting position in user space.
+
+    advance=True also measures each run with its font's glyph widths (size, character and
+    word spacing, TJ adjustments): the run's `end` is set and the text position moves past
+    it, as a viewer does, so a second run shown without a new position starts where the
+    first ended. Off by default: callers that read columns by x keep the start positions
+    they were written against."""
     objs = _objects(pdf)
     out: list[Text] = []
     pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]
     for page_no, n in enumerate(pages):
         body = objs[n]
         fonts: dict[str, tuple[dict[int, str] | None, bool]] = {}
+        widths: dict[str, dict[int, float] | None] = {}
         res = body
         rref = _ref(body, b"/Resources")
         if rref is not None and rref in objs:
@@ -223,18 +247,22 @@ def page_texts(pdf: bytes) -> list[Text]:
                     _, data = _split_stream(objs[tref])
                     cmap = _cmap(data) if data else None
                 fonts[name.decode("latin-1")] = (cmap, two)
+                widths[name.decode("latin-1")] = None if two else _widths(fobj, objs)
         contents: list[int] = []
         cm = re.search(rb"/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)", body)
         if cm:
             contents = [int(r[0]) for r in REF.findall(cm[1])]
         data = b"\n".join(_split_stream(objs.get(c, b""))[1] or b"" for c in contents)
-        out += _run(_tokens(data), fonts, page_no)
+        out += _run(_tokens(data), fonts, page_no, widths if advance else None)
     return out
 
 
 def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] | None, bool]],
-         page: int) -> list[Text]:  # fmt: skip
+         page: int,
+         widths: dict[str, dict[int, float] | None] | None = None) -> list[Text]:  # fmt: skip
     out: list[Text] = []
+    glyphs: dict[int, float] | None = None
+    size = char_sp = word_sp = 0.0
     stack: list[object] = []
     tm = lm = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
     leading = 0.0
@@ -247,10 +275,30 @@ def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] |
         lm = (a, b, c, d, e + tx * a + ty * c, f + tx * b + ty * d)
         tm = lm
 
+    def advance_of(parts: list[object]) -> float | None:
+        """Horizontal advance of a run in text space (None: the font has no widths)."""
+        if glyphs is None:
+            return None
+        total = 0.0
+        for p in parts:
+            if isinstance(p, float):
+                total -= p / 1000 * size
+            elif isinstance(p, bytes):
+                for code in p:
+                    total += glyphs.get(code, 0.0) / 1000 * size + char_sp
+                    total += word_sp if code == 32 else 0.0
+        return total
+
     def show(parts: list[object]) -> None:
+        nonlocal tm
         text = "".join(_decode(p, *font) for p in parts if isinstance(p, bytes))
+        adv = advance_of(parts) if widths is not None else None
+        end = None if adv is None else round(tm[4] + adv * tm[0], 2)
         if text.strip():
-            out.append(Text(round(tm[4], 2), round(tm[5], 2), text, page))
+            out.append(Text(round(tm[4], 2), round(tm[5], 2), text, page, end))
+        if adv is not None:
+            a, b, c, d, e, f = tm
+            tm = (a, b, c, d, e + adv * a, f + adv * b)
 
     for kind, val in toks:
         if arr is not None:
@@ -282,6 +330,12 @@ def _run(toks: list[tuple[str, object]], fonts: dict[str, tuple[dict[int, str] |
             move(0, -leading)
         elif op == "Tf" and len(stack) >= 2 and isinstance(stack[-2], str):
             font = fonts.get(str(stack[-2]).lstrip("/"), (None, False))
+            glyphs = (widths or {}).get(str(stack[-2]).lstrip("/"))
+            size = nums[-1] if nums else size
+        elif op == "Tc" and nums:
+            char_sp = nums[-1]
+        elif op == "Tw" and nums:
+            word_sp = nums[-1]
         elif op == "Tj" and stack and isinstance(stack[-1], bytes):
             show([stack[-1]])
         elif op == "TJ" and stack and isinstance(stack[-1], list):
@@ -325,6 +379,38 @@ def pdf_table(pdf: bytes, header: str, tolerance: float = 2.0) -> list[list[str]
             cells[col] = (cells[col] + " " + t.text.strip()).strip()
         rows.append(cells)
     return rows
+
+
+def flow_text(pdf: bytes, tolerance: float = 2.0, gap: float = 1.0, slack: float = 0.0) -> str:
+    """A word-processor PDF's text as lines, with words rebuilt. Word processors split words
+    into runs (for kerning) and position each run on its own, so runs on one baseline are
+    joined with no separator unless the next one starts more than `gap` points past where
+    the previous one ends, allowing `slack` (a fraction of the previous run's width) for
+    the measuring error that grows along a run (Word lays runs out with its own metrics, so
+    some documents drift by a few percent: PBSO's notices need gap 0.3, slack 0.035). No
+    space goes before a run that starts with , . ; : ) or -; a run whose previous run's end
+    is unknown gets a space. Lines are joined by newlines, top to bottom, page by page."""
+    lines: list[list[Text]] = []
+    for t in sorted(page_texts(pdf, advance=True), key=lambda t: (t.page, -t.y, t.x)):
+        if lines and lines[-1][0].page == t.page and abs(lines[-1][0].y - t.y) <= tolerance:
+            lines[-1].append(t)
+        else:
+            lines.append([t])
+    out: list[str] = []
+    for line in lines:
+        parts: list[str] = []
+        prev: Text | None = None
+        for t in sorted(line, key=lambda t: t.x):
+            if (
+                prev is not None
+                and not t.text.startswith((",", ".", ";", ":", ")", "-"))
+                and (prev.end is None or t.x - prev.end > gap + slack * (prev.end - prev.x))
+            ):
+                parts.append(" ")
+            parts.append(t.text)
+            prev = t
+        out.append(" ".join("".join(parts).split()))
+    return "\n".join(x for x in out if x)
 
 
 def pdf_text(pdf: bytes) -> str:

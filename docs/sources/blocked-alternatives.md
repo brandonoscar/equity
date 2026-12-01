@@ -289,3 +289,13 @@ The owner approved four held sources (API keys stay on hold):
 | Alabama Department of Revenue transcripts of tax-delinquent land held by the State | **Built:** `al.dor.state_held_tax_land`: one weekly PDF per DOR county code (68), 15,992 State-held certificates of sale in 40 counties, $7.84M bid at tax sale, sold to the State 1983-2026; parcel-linked to the 16 county layers (exact ids checked live: 12/12 in most counties, 8/12 Mobile), in the AL run. The in-house PDF reader now decodes ASCII85 streams (Oracle Reports). |
 | Jefferson County KY (Louisville) Clerk delinquent property listing | **Built:** `ky.jefferson.delinquent_tax_bills`: the real estate bills eligible for the July 2026 certificate-of-delinquency sale (3,568 bills, tax year 2025, $9.64M), in the KY run. No Jefferson County owner layer is loaded (LOJIC's services answered "maintenance" on 2026-11-28; the PVA's owner data is not offered free), so they meet owners in the Northern Kentucky layers only. The tangible-property .xlsx (367 business accounts, bill number and name in one cell) is not read. |
 | Oklahoma County Treasurer active resale list | The 2026 resale is complete ("See You Next Year"); the list is empty until the next resale. Revisit in May. |
+
+### Sales under writs of execution (2026-12-01)
+
+| Source | Result |
+|---|---|
+| Jacksonville Sheriff (Duval FL) public auction notices | **Built:** `fl.duval.sheriff_writ_sales`. Only open notices are linked (1 on 2026-12-01); taken-down notice pages answer 404 (search-engine URLs from 2023-2025 all gone), so history accrues from the daily snapshot only. |
+| PBSO (Palm Beach FL) sheriff's sale list and notice PDFs | **Built:** `fl.palm_beach.sheriff_writ_sales`: 33 notices (26 cases, about 18 months) from Word PDFs with a text layer, read by the in-house PDF reader (`flow_text`). PBSO terms allow viewing and copying for informational use; reproduction or distribution needs permission, so read internally only. |
+| Tarrant County Constable Pct. 3 monthly listings, "Writs of Execution" | **Built:** `tx.tarrant.constable3_writ_sales`: 25 writs over 5 monthly pages (Sep 2026 to Jan 2027), cause, plaintiff vs. defendant, property address. Crawl-delay 30 honored; the directory URL answers 403, the `.html` page serves. No judgment or writ date printed. Other precincts not checked. |
+| Fort Bend County Constables Pcts. 1 and 3 property-sale notices | **Built:** `tx.fort_bend.constable_sales`: 9 of 15 linked notices have a text layer (judgment date, amount, rate); the other 6 are scans and are skipped. |
+| Fort Bend County Constable Pct. 2 property-sale PDFs | Not read: scanned images with no text layer (no OCR). |
