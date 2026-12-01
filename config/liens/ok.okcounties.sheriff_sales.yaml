@@ -1,0 +1,80 @@
+source_id: ok.okcounties.sheriff_sales
+state: OK
+county_fips: "40"   # 26 counties; each row's county comes from its site (county_name_field)
+# Sheriff's sales on OKCounties.org, the county website platform (KellPro) that 26 Oklahoma
+# counties use: each county's site has /sheriff-sales (upcoming) and /sheriff-sales/archived
+# (past sales, 10 per page, ?page=N). Each sale names the plaintiff, the defendant(s), the
+# district court case number (CJ-/CS-, linked to ODCR with the county's court code), the
+# scheduled date, the property location, the appraisal and opening bid, and once sold the price
+# and the purchaser; some counties add the parcel number ('CJ-2015-43 0000-27-016-013-0-002-01')
+# or a parcel in Account #. Read 2026-12-01: 12 of the 26 counties list sales (Beckham, Custer
+# and Pittsburg back to 2017-2019); the other 14 show "No event found" on both pages, including
+# Muskogee and Bryan (their archive's pager counts 0 events: the archived path is right, the
+# counties do not post sales here; Bryan posts its own list, ok.bryan.sheriff_sales). They are
+# kept so new postings are read.
+# A sheriff's sale is ordered by a district court judgment (mostly mortgage foreclosures): one
+# EXECUTION instrument per county and case (a case sold or rescheduled more than once is one
+# instrument with all its rows), dated by the scheduled sale, the plaintiff as creditor, the
+# defendant(s) as debtor at the property, the purchaser (other) and the price paid as
+# consideration. The appraisal and opening bid are not the debt and stay in the source record.
+# Debt kind: foreclosure. One partition per county site.
+api: listing
+parser: okcounties
+url: https://www.okcounties.org/
+site_urls:
+  - https://{site}.okcounties.org/sheriff-sales
+  - https://{site}.okcounties.org/sheriff-sales/archived?page={page}
+max_pages: 200
+sites:   # subdomain: county
+  alfalfa: Alfalfa
+  beckham: Beckham
+  blaine: Blaine
+  bryan: Bryan
+  cherokee: Cherokee
+  coal: Coal
+  custer: Custer
+  delaware: Delaware
+  grant: Grant
+  greer: Greer
+  jefferson: Jefferson
+  johnston: Johnston
+  kingfisher: Kingfisher
+  latimer: Latimer
+  marshall: Marshall
+  mayes: Mayes
+  mccurtain: McCurtain
+  mcintosh: McIntosh
+  muskogee: Muskogee
+  osage: Osage
+  pittsburg: Pittsburg
+  pontotoc: Pontotoc
+  sequoyah: Sequoyah
+  texas: Texas
+  tillman: Tillman
+  woodward: Woodward
+row_key: [county, case_number]
+address_split: {field: location, prefix: prop_}   # '1820 Linwood, Weatherford, Ok 73096'
+county_name_field: county
+date_field: sale_date
+uid: row_key
+doc_type: EXECUTION
+doc_type_raw: Oklahoma sheriff's sale (OKCounties.org listing)
+consideration: price_paid
+parties:
+  - role: debtor
+    name: defendant
+    split: "; "
+    cut_at: " Aka "
+    address: {line1: prop_line1, city: prop_city, state_const: OK, zip: prop_zip}
+  - role: creditor
+    name: plaintiff
+  - {role: other, name: purchased_by}
+skip_names: [Plaintiff, Plaintiff., "N/A", "-"]   # 'Purchased by: Plaintiff' names the plaintiff
+parcel: {kind: pin, field: parcel}   # county from the row (county_name_field)
+extra_pii: [location, notes, case_parcel, account]
+terms:
+  url: https://www.okcounties.org/
+  summary: "OKCounties.org county websites (KellPro), public sheriff-sale pages, no login, token, CAPTCHA or fee. No license or reuse terms posted; internal use only, not redistributed. <county>.okcounties.org/robots.txt: 'User-agent: * / Disallow:' (everything allowed)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

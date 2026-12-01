@@ -18,11 +18,37 @@ kinds:
   housing_court_case: housing court litigation against an owner
   eviction: eviction executed by a city marshal
   charged_off_loan: federally guaranteed loan the lender charged off (a default, not a judgment)
+# What each kind is to the buyer (Trey, 2026-12-01). Totals never mix classes:
+#   claim       a debt held by a private creditor that could be bought
+#   lien_ahead  a lien that cuts the equity behind a claim (taxes, municipal liens)
+#   signal      tells something about a debtor without being a claim (loans, filings)
+#   pointer     a compiled list: a reason to look for the documents, never counted
+classes:
+  court_judgment: claim
+  recorded_judgment_or_lien: claim       # mixed index; each instrument's doc_type refines it
+  administrative_judgment: lien_ahead    # owed to a government body: not bought
+  administrative_order: signal
+  tax_warrant: lien_ahead
+  tax_lien: lien_ahead
+  tax_delinquency: pointer               # a list, not the lien itself
+  code_enforcement_charge: lien_ahead
+  code_enforcement_lien: lien_ahead
+  statutory_lien: lien_ahead             # a commercial mechanic's lien of $30K+ can be a claim
+  foreclosure: signal
+  housing_court_case: signal
+  eviction: signal
+  charged_off_loan: signal
+# Kinds kept off lead lists, letters and exports, shown only on a title report and in the
+# payment order (child support, medical). None of the loaded kinds is one yet.
+restricted_kinds: []
 sources:
   # courts
   us.fjc.idb.civil_judgments: court_judgment
   us.fjc.idb.direct.civil_judgments: court_judgment
   us.epa.echo.judicial_cases: court_judgment
+  # No debts of its own: full defendant names for the FJC judgments on the same docket
+  # (resolve.DOCKET_NAME_SOURCES); listed because it is one of every run's court sources.
+  us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
@@ -30,6 +56,13 @@ sources:
   fl.hillsborough.civil.cases: court_judgment
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
+  # sheriff / constable sales under a writ of execution or order of sale (the judgment
+  # creditor levying on the debtor's property)
+  fl.duval.sheriff_writ_sales: court_judgment
+  fl.palm_beach.sheriff_writ_sales: court_judgment
+  tx.tarrant.constable3_writ_sales: court_judgment
+  tx.fort_bend.constable_sales: court_judgment
+  ia.polk.sheriff_writs: court_judgment            # every writ the sheriff received (executions, sales)
   # recorder indexes
   ny.nyc.acris.real: recorded_judgment_or_lien
   ny.nyc.acris.personal: recorded_judgment_or_lien
@@ -56,6 +89,7 @@ sources:
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: tax_warrant
   fl.dor.tax_warrants: tax_warrant
+  ok.otc.top100_delinquencies: tax_warrant        # a tax warrant is filed on each listed delinquency
   pa.allegheny.tax_liens: tax_lien
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
@@ -103,6 +137,47 @@ sources:
   ga.richmond.delinquent_taxes: tax_delinquency
   tx.dallas.tax_roll_delinquent: tax_delinquency
   tx.tarrant.tax_roll_delinquent: tax_delinquency
+  tx.collin.tax_roll_delinquent: tax_delinquency
+  tx.collin.personal_property_delinquent: tax_delinquency
+  tx.dallas.personal_property_delinquent: tax_delinquency
+  tx.tarrant.personal_property_delinquent: tax_delinquency
+  tx.denton.tax_roll_delinquent: tax_delinquency
+  tx.denton.personal_property_delinquent: tax_delinquency
+  tx.tarrant.mineral_tax_delinquent: tax_delinquency
+  tx.denton.mineral_tax_delinquent: tax_delinquency
+  tx.dallas.mineral_tax_delinquent: tax_delinquency
+  tn.hamilton.delinquent_taxes: tax_delinquency
+  tn.hamilton.personal_property_taxes: tax_delinquency
+  ar.cosl.unsold_tax_parcels: tax_delinquency        # certified to the State, still redeemable
+  al.dor.state_held_tax_land: tax_delinquency       # bid in to the State at tax sale
+  ky.jefferson.delinquent_tax_bills: tax_delinquency
+  nv.clark.delinquent_taxes_fy2026: tax_delinquency
+  ny.albany.delinquent_parcels: tax_delinquency
+  in.hammond.tax_sale_2027: tax_delinquency
+  in.vanderburgh.tax_sale_2026: tax_delinquency
+  nc.guilford.tax_foreclosures: tax_delinquency
+  nc.orange.tax_liens_2025: tax_delinquency
+  nc.forsyth.tax_liens_2025: tax_delinquency
+  nc.randolph.tax_liens_2025: tax_delinquency
+  ga.cobb.delinquent_taxes: tax_delinquency
+  ny.nassau.delinquent_general_taxes: tax_delinquency
+  ny.nassau.delinquent_school_taxes: tax_delinquency
+  il.lake.sheriff_sales: foreclosure
+  mn.stearns.sheriff_sales: foreclosure
+  mn.st_louis.sheriff_sales: foreclosure
+  oh.lorain.sheriff_sales: foreclosure
+  oh.medina.sheriff_sales: foreclosure
+  oh.allen.sheriff_sales: foreclosure
+  ia.pottawattamie.sheriff_sales: foreclosure
+  ia.story.sheriff_sales: foreclosure
+  ks.shawnee.sheriff_sales: foreclosure
+  or.deschutes.sheriff_sales: foreclosure
+  or.josephine.sheriff_sales: foreclosure
+  wa.snohomish.sheriff_sales: foreclosure
+  tx.guadalupe.constable_sales: foreclosure
+  id.canyon.sheriff_sales: foreclosure
+  la.orleans.sheriff_sales: foreclosure
+  la.ascension.sheriff_sales: foreclosure
   nc.buncombe.unpaid_bills: tax_delinquency
   nc.charlotte.municipal_liens: code_enforcement_lien
   oh.clermont.tax_delinquent: tax_delinquency
@@ -143,6 +218,7 @@ sources:
   oh.lorain.delinquent_taxes: tax_delinquency
   oh.lorain.forfeited_land_sale: tax_delinquency
   oh.medina.delinquent_taxes: tax_delinquency
+  oh.summit.delinquent_taxes: tax_delinquency
   oh.stark.delinquent_taxes: tax_delinquency
   oh.stark.civil_sales: foreclosure
   oh.stark.foreclosures: foreclosure
@@ -158,6 +234,16 @@ sources:
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
+  # sheriff and commissioner sales naming the judgment's parties (2026-12-01)
+  ok.okcounties.sheriff_sales: foreclosure          # 26 OKCounties.org county sites
+  ok.bryan.sheriff_sales: foreclosure
+  ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
+  ky.jefferson.commissioner_sale_results: foreclosure
+  ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
+  ia.johnson.sheriff_sales: foreclosure
+  in.grant.sheriff_sales: foreclosure               # sheriff sale under a judgment and decree of sale
+  in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
+  co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency

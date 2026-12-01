@@ -1,0 +1,19 @@
+{
+ "rows": [
+  {
+   "amount": "$423,251.60",
+   "case_no": "2025CV030121",
+   "defendants": "TESTOWNER 94C777",
+   "entered_on": "2025-12-11",
+   "judgment_kind": "Judgement and Decree of Foreclosure",
+   "plaintiff": "TESTOWNER A363DF LLC",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER E81D0D",
+   "prop_state": "CO",
+   "prop_zip": "80125",
+   "property": "TESTOWNER 504ECA",
+   "sale_no": "26000170"
+  }
+ ],
+ "url": "https://dcsheriff.net/documents/sheriff-sale-26000170.pdf/"
+}

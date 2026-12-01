@@ -102,7 +102,10 @@ Any debtor whose lien or judgment names a county (and every run uses this rule):
                             -> review (no address to confirm it is the same business)
 With court_sources (court judgments: case_party debtors of a judgment, e.g. the federal IDB,
 whose parties carry a county but no address, and whose people are surnames only), their
-debtor parties join the debtors.
+debtor parties join the debtors. A docket-name source among them (DOCKET_NAME_SOURCES:
+CourtListener dockets, with the full case name of a docket the IDB names cut at about 30
+characters) has no judgments of its own: its defendants join the debtors of the judgment
+whose case has the same court_id and case_number_norm in another court source.
 With writ_sources (e.g. Hillsborough garnishment), defendants of cases whose docket shows an
 enforcement writ join the debtors as judgment debtors (amount unpublished).
 With street_town (CT only, approved by the project owner 2026-11-22), also:
@@ -142,7 +145,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
-  mortgage_status.parquet  each mortgage on a matched lot: open or which rule marked it paid
+  mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
+                    and a signal (sold_since) that never closes it
   review_queue.parquet     evidence and labels for review-only matches (see .review)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
                     sets and the parcels each person reaches through chains (see .graph)
@@ -192,6 +196,26 @@ def debt_kinds() -> dict[str, str]:
     if bad:
         raise ValueError(f"debt_kinds.yaml: unknown kind for {bad}")
     return out
+
+
+RECORD_CLASSES = ("claim", "lien_ahead", "signal", "pointer")
+
+
+def record_classes() -> tuple[dict[str, str], frozenset[str]]:
+    """(kind -> record class, restricted kinds) from config/debt_kinds.yaml. Every kind has
+    exactly one class; a restricted kind never leaves the title report."""
+    data = yaml.safe_load(DEBT_KINDS.read_text())
+    kinds = set(data["kinds"])
+    classes = {str(k): str(v) for k, v in (data.get("classes") or {}).items()}
+    restricted = frozenset(str(k) for k in data.get("restricted_kinds") or [])
+    missing = sorted(kinds - set(classes))
+    unknown = sorted(set(classes) - kinds) + sorted(restricted - kinds)
+    bad = sorted(k for k, v in classes.items() if v not in RECORD_CLASSES)
+    if missing or unknown or bad:
+        raise ValueError(
+            f"debt_kinds.yaml classes: missing {missing}, unknown {unknown}, bad class {bad}"
+        )
+    return classes, restricted
 
 
 # Words that never identify a person: suffixes, conjunctions, "et al", trustee markers.
@@ -254,6 +278,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "owner_snapshot": {"parcel_uid": V, "party_id": V},
     "parcel": {"parcel_uid": V, "situs_address_id": V},
     "case_party": {"case_uid": V, "party_id": V, "role": V},
+    "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V},
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
     "judgment_event": {"judgment_uid": V, "event": V},
@@ -549,6 +574,18 @@ ALIAS_MARK = (r"\bD ?/? ?B ?/? ?A\b|\b[AFN] ?/? ?K ?/? ?A\b|\bT ?/ ?A\b"
 NAME_MARK = VARIANT_MARK + "|" + ALIAS_MARK
 
 
+def tenancy_sql(column: str) -> str:
+    """SQL for the form of ownership a name column states (equity.matching.names.tenancy_tag),
+    as a CASE over the same patterns, strongest first."""
+    from equity.matching.names import TENANCY
+
+    whens = " ".join(
+        f"WHEN regexp_matches(upper(coalesce({column}, '')), '{pat}') THEN '{tag}'"
+        for tag, pat in TENANCY
+    )
+    return f"(CASE {whens} END)"
+
+
 def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: str) -> None:
     """CREATE TEMP TABLE <table> (raw_name, variant, kind, party_kind, org_name_norm): every
     name inside each string names_sql returns that carries a joint, trust or alias marker
@@ -580,7 +617,10 @@ def name_variant_table(con: duckdb.DuckDBPyConnection, table: str, names_sql: st
                 "'party_kind': 'VARCHAR', 'org_name_norm': 'VARCHAR'}")  # fmt: skip
         sql = (f"CREATE OR REPLACE TEMP TABLE {table} AS SELECT raw_name, variant, kind, "  # noqa: S608
                "party_kind, nullif(org_name_norm, '') AS org_name_norm "
-               f"FROM read_csv(?, header=true, columns={cols})")  # fmt: skip
+               # csv.writer doubles an embedded quote ('"CHRIS"' -> '""CHRIS""'): say so,
+               # rather than let the reader guess the escape from a sample of rows.
+               f"FROM read_csv(?, header=true, delim=',', quote='\"', escape='\"', "
+               f"columns={cols})")  # fmt: skip
         con.execute(sql, [str(path)])
 
 
@@ -662,6 +702,34 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
         WHERE j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
            OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel);
     """)
+    names = sorted(set(sources) & set(DOCKET_NAME_SOURCES))
+    if not names:
+        return
+    _view(con, "c_case", lake, sources, "court_case")
+    # The same docket in a docket-name source: its defendants (full names) owe the judgment
+    # too. A district court's civil docket number (office, year, number) names one case, so
+    # court_id + case_number_norm is the join; the judgment's own parties stay as they are.
+    con.execute(f"""
+        INSERT INTO debtors
+        SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
+               j.judgment_uid, j.source_id, 'COURT_JUDGMENT', j.entered_on, j.principal,
+               EXISTS (SELECT 1 FROM c_event e WHERE e.judgment_uid = j.judgment_uid
+                       AND e.event = 'satisfied'),
+               name_key(p.raw_name), suffix_key(p.raw_name), a.addr_key, a.town_key, a.zip5,
+               j.jurisdiction
+        FROM c_judg j
+        JOIN c_case jc ON jc.case_uid = j.case_uid AND jc.source_id = j.source_id
+        JOIN c_case nc ON nc.court_id = jc.court_id
+         AND nc.case_number_norm = jc.case_number_norm
+         AND nc.source_id IN ({", ".join(_q(s) for s in names)})
+         AND nc.source_id <> j.source_id
+        JOIN c_cp cp ON cp.case_uid = nc.case_uid AND cp.role IN ('defendant', 'debtor')
+        JOIN c_party p ON p.party_id = cp.party_id
+        LEFT JOIN addr a ON a.address_id = p.address_id
+        WHERE j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
+          AND (j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 5) FROM o_parcel)
+               OR j.jurisdiction IN (SELECT DISTINCT left(parcel_uid, 2) FROM o_parcel));
+    """)  # noqa: S608 - source ids come from DOCKET_NAME_SOURCES, quoted
 
 
 def _writ_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
@@ -1346,6 +1414,7 @@ def match(
     con.execute(NAMELESS_SQL)
     con.execute(ORG_MAILING_SQL)
     ranks = " ".join(f"WHEN '{r}' THEN {n}" for r, _, n in RULES)
+    tenancy = tenancy_sql("raw_name")
     decisions = " ".join(f"WHEN '{r}' THEN '{d}'" for r, d, _ in RULES)
     evidence = " ".join(f"WHEN '{r}' THEN '{k}'" for k, rules in EVIDENCE_KIND.items()
                         for r in rules)  # fmt: skip
@@ -1382,6 +1451,13 @@ def match(
           AND v.name_key = matches.key;
         UPDATE matches SET decision = 'review'
         WHERE decision = 'auto' AND owner_name_variant IN ('trust', 'estate');
+        -- The form of ownership the owner string states (equity.matching.names.TENANCY):
+        -- entireties, joint_survivorship, in_common, life_estate, community, spouses or NULL.
+        ALTER TABLE matches ADD COLUMN owner_tenancy VARCHAR;
+        UPDATE matches SET owner_tenancy = t.tenancy
+        FROM (SELECT party_id, parcel_uid, min({tenancy}) AS tenancy
+              FROM owners GROUP BY party_id, parcel_uid) t
+        WHERE t.party_id = matches.owner_party_id AND t.parcel_uid = matches.parcel_uid;
         -- The same for the debtor's name: NULL, 'alias' (a DBA/AKA name of the same debtor),
         -- 'joint' or 'trust'. A trust's debt is not its settlor's own: review only.
         ALTER TABLE matches ADD COLUMN debtor_name_variant VARCHAR;
@@ -1598,10 +1674,14 @@ def run(
     return result
 
 
+# Docket sources with no judgments of their own, only the full party names of dockets a
+# judgment source names with cut names (see _court_debtors): CourtListener's docket file for
+# the FJC IDB judgments.
+DOCKET_NAME_SOURCES = ["us.courtlistener.dockets"]
 # Federal court money judgments (FJC IDB, its CourtListener copy, EPA judicial cases): every
-# run matches the ones in its owners' counties.
+# run matches the ones in its owners' counties, with the IDB dockets' full names.
 FEDERAL_COURTS = ["us.fjc.idb.civil_judgments", "us.fjc.idb.direct.civil_judgments",
-                  "us.epa.echo.judicial_cases"]  # fmt: skip
+                  "us.epa.echo.judicial_cases", *DOCKET_NAME_SOURCES]  # fmt: skip
 # National debt lists every run reads as debtors (they link only where a debtor matches one
 # of the run's owners): SBA 7(a)/504 and PPP loans charged off.
 FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]
@@ -1609,7 +1689,8 @@ STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.dtf.child_support_warrants", "ny.dtf.tax_warrants", "ny.nyc.acris.real",
                     "ny.nyc.hpd_litigation", "ny.nyc.oath.judgments",
-                    "ny.tompkins.foreclosure_parcels"],
+                    "ny.tompkins.foreclosure_parcels", "ny.albany.delinquent_parcels",
+                    "ny.nassau.delinquent_general_taxes", "ny.nassau.delinquent_school_taxes"],
         "owners": ["ny.local_rolls.parcels", "ny.statewide.parcels", "ny.nyc.parcels"],
         "mortgages": ["ny.nyc.acris.real"],
         "links": ["ny.nyc.dof.condo_units"],
@@ -1645,13 +1726,28 @@ STATES: dict[str, dict[str, Any]] = {
     # Travis: delinquent property tax accounts and tax-suit judgments, by owner name.
     # Dallas County Tax Office TRW roll: delinquent accounts by Dallas CAD account, the key of
     # the city's copy of the certified roll (Dallas and a one-mile buffer).
-    "TX-DALLAS": {"debtors": ["tx.dallas.tax_roll_delinquent"],
+    "TX-DALLAS": {"debtors": ["tx.dallas.tax_roll_delinquent",
+                              "tx.dallas.personal_property_delinquent",
+                              "tx.dallas.mineral_tax_delinquent"],
                   "owners": ["tx.dallas_city.parcels"], "parcel_on_lien": True,
                   "courts": FEDERAL_COURTS},
     # Tarrant County Tax Office roll: delinquent accounts with owners and mailing addresses
     # (no parcel id in the statewide form), matched by name and address, as for Travis.
-    "TX-TARRANT": {"debtors": ["tx.tarrant.tax_roll_delinquent"],
-                   "owners": ["tx.statewide.parcels"], "courts": FEDERAL_COURTS},
+    "TX-TARRANT": {"debtors": ["tx.tarrant.tax_roll_delinquent",
+                               "tx.tarrant.personal_property_delinquent",
+                               "tx.tarrant.mineral_tax_delinquent"],
+                   "owners": ["tx.statewide.parcels", "tx.tarrant.mineral_interests"],
+                   "parcel_on_lien": True,
+                   "courts": ["tx.tarrant.constable3_writ_sales", *FEDERAL_COURTS]},
+    "TX-COLLIN": {"debtors": ["tx.collin.tax_roll_delinquent",
+                              "tx.collin.personal_property_delinquent"],
+                  "owners": ["tx.statewide.parcels"],
+                  "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+    "TX-DENTON": {"debtors": ["tx.denton.tax_roll_delinquent",
+                              "tx.denton.personal_property_delinquent",
+                              "tx.denton.mineral_tax_delinquent"],
+                  "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
+                  "courts": FEDERAL_COURTS},
     "TX-TRAVIS": {"debtors": ["tx.travis.tax_delinquent"], "owners": ["tx.statewide.parcels"],
                   "courts": FEDERAL_COURTS},
     # Omaha: tax sale certificates (named taxpayers) and county-held liens (PIN only).
@@ -1669,9 +1765,10 @@ STATES: dict[str, dict[str, Any]] = {
                    "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     # Colorado: federal tax and statutory (hospital, other) liens from the SOS UCC system;
     # UCC financing statements name debtors too but are not debts owed on a judgment or lien.
-    # Lake County's tax lien sale list names the owner and the parcel.
+    # Lake County's tax lien sale list names the owner and the parcel. Douglas County
+    # sheriff's sale notices name the judgment debtors (defendants) and the judgment amount.
     "CO": {"debtors": ["co.douglas.tax_lien_sale", "co.lake.tax_lien_sale",
-                       "co.saguache.tax_lien_sale", "co.sos.ucc"],
+                       "co.saguache.tax_lien_sale", "co.sos.ucc", "co.douglas.sheriff_sales"],
            "debtor_doc_types": {"co.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "owners": ["co.statewide.parcels"], "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
@@ -1690,7 +1787,7 @@ STATES: dict[str, dict[str, Any]] = {
                               "tx.tceq.administrative_orders", "tx.harris.delinquent_taxes"],
                   "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
                   "courts": ["tx.harris.jp.civil_judgments", "tx.harris.district.civil_judgments",
-                             *FEDERAL_COURTS]},
+                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS]},
     # Hillsborough: recorded judgments and liens (Official Records index), civil judgments,
     # and judgment debtors under a writ of garnishment (with their address).
     "FL": {"debtors": ["fl.hillsborough.or", "fl.dor.tax_warrants", "fl.hernando.or",
@@ -1698,7 +1795,9 @@ STATES: dict[str, dict[str, Any]] = {
                        "fl.miami_dade.code_liens", "fl.miami_dade.code_collections",
                        "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens"],
            "owners": ["fl.statewide.parcels"],
-           "courts": ["fl.hillsborough.civil.cases", "fl.citrus.civil", *FEDERAL_COURTS],
+           "courts": ["fl.hillsborough.civil.cases", "fl.citrus.civil",
+                      "fl.duval.sheriff_writ_sales", "fl.palm_beach.sheriff_writ_sales",
+                      *FEDERAL_COURTS],
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
            "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
@@ -1734,7 +1833,8 @@ STATES: dict[str, dict[str, Any]] = {
                 "deeds": ["il.cook.sales", "il.ptax.transfers"],
                 "courts": FEDERAL_COURTS, "street_town": True},
     # New Orleans code judgments name the parcel (GeoPIN), not the owner.
-    "LA-NOLA": {"debtors": ["la.nola.code_hearing_judgments"], "owners": ["la.orleans.parcels"],
+    "LA-NOLA": {"debtors": ["la.orleans.sheriff_sales", "la.nola.code_hearing_judgments"],
+                "owners": ["la.orleans.parcels"],
                 "courts": FEDERAL_COURTS, "parcel_on_lien": True,
                 "record_owners": ["la.nola.permits"]},
     # Cincinnati lot abatement cites the property's address only: its parcel is found by
@@ -1754,8 +1854,10 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["va.richmond_city.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS},
     # North Carolina: Guilford and Buncombe unpaid property taxes, Charlotte municipal liens.
-    "NC": {"debtors": ["nc.guilford.tax_delinquent", "nc.buncombe.unpaid_bills",
-                       "nc.charlotte.municipal_liens", "nc.pitt.delinquent_taxes"],
+    "NC": {"debtors": ["nc.guilford.tax_foreclosures", "nc.guilford.tax_delinquent",
+                       "nc.buncombe.unpaid_bills", "nc.charlotte.municipal_liens",
+                       "nc.pitt.delinquent_taxes", "nc.orange.tax_liens_2025",
+                       "nc.forsyth.tax_liens_2025", "nc.randolph.tax_liens_2025"],
                     "owners": ["nc.statewide.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS,
            "record_owners": ["nc.raleigh.building_permits"]},
@@ -1786,14 +1888,17 @@ STATES: dict[str, dict[str, Any]] = {
     # States and counties whose parcel layers carry owner names and that have no county debt
     # list yet: federal court judgments and the national debt lists (SBA) against their owners.
     "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
-    "ID": {"debtors": [], "owners": ["id.statewide.parcels"], "courts": FEDERAL_COURTS},
-    # Pulaski adds the owner mailing addresses the statewide layer lacks.
-    "AR": {"debtors": [], "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
+    "ID": {"debtors": ["id.canyon.sheriff_sales"], "owners": ["id.statewide.parcels"],
            "courts": FEDERAL_COURTS},
+    # Pulaski adds the owner mailing addresses the statewide layer lacks.
+    "AR": {"debtors": ["ar.cosl.unsold_tax_parcels"],
+           "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
+           "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},
     "WY": {"debtors": [], "owners": ["wy.statewide.parcels"], "courts": FEDERAL_COURTS},
     "ME": {"debtors": [], "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
-    "MN": {"debtors": ["mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
+    "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
+                       "mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
                        "mn.mille_lacs.tax_forfeited_land", "mn.wright.tax_forfeited_land"],
            "owners": ["mn.statewide.parcels", "mn.metro.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
@@ -1801,7 +1906,8 @@ STATES: dict[str, dict[str, Any]] = {
     "MA": {"debtors": [], "owners": ["ma.statewide.parcels"], "courts": FEDERAL_COURTS},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only).
-    "NV-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
+    "NV-COUNTIES": {"debtors": ["nv.clark.delinquent_taxes_fy2026"], "courts": FEDERAL_COURTS,
+                    "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list
@@ -1812,7 +1918,8 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ak.anchorage.parcels", "ak.fairbanks_north_star.parcels",
                       "ak.juneau.parcels", "ak.kenai_peninsula.parcels",
                       "ak.matanuska_susitna.parcels"]},
-    "AL": {"debtors": [], "courts": FEDERAL_COURTS,
+    "AL": {"debtors": ["al.dor.state_held_tax_land"], "courts": FEDERAL_COURTS,
+           "parcel_on_lien": True,
            "owners": ["al.blount.parcels", "al.cullman.parcels", "al.dekalb.parcels",
                       "al.houston.parcels", "al.jefferson.parcels", "al.lauderdale.parcels",
                       "al.madison.parcels", "al.marshall.parcels", "al.mobile.parcels",
@@ -1829,8 +1936,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "az.gila.parcels", "az.graham.parcels", "az.greenlee.parcels",
                                "az.la_paz.parcels", "az.navajo.parcels",
                                "az.santa_cruz.parcels"]},
-    "GA": {"debtors": ["ga.albany.delinquent_taxes", "ga.gwinnett.delinquent_taxes",
-                       "ga.dekalb.delinquent_taxes", "ga.richmond.delinquent_taxes"],
+    "GA": {"debtors": ["ga.cobb.delinquent_taxes", "ga.albany.delinquent_taxes",
+                       "ga.gwinnett.delinquent_taxes", "ga.dekalb.delinquent_taxes",
+                       "ga.richmond.delinquent_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["ga.chatham.parcels", "ga.clayton.parcels", "ga.cobb.parcels",
@@ -1838,25 +1946,35 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.gwinnett.parcels", "ga.forsyth.parcels", "ga.cherokee.parcels",
                       "ga.clarke.parcels", "ga.bibb.parcels", "ga.richmond.parcels",
                       "ga.bartow.parcels", "ga.lowndes.parcels"]},
-    "IA": {"debtors": [], "courts": FEDERAL_COURTS, "registries": ["ia.sos.business"],
+    # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
+    # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
+    # (executions on small-claims and law judgments) match once a Polk owner layer joins.
+    "IA": {"debtors": ["ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
+                       "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales"],
+           "courts": ["ia.polk.sheriff_writs", *FEDERAL_COURTS],
+           "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
                       "ia.linn.parcels", "ia.pottawattamie.parcels", "ia.scott.parcels",
                       "ia.story.parcels", "ia.woodbury.parcels"]},
-    "IL-COLLAR": {"debtors": [], "courts": FEDERAL_COURTS,
+    "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},
     "IL-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
                     "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
                                "il.whiteside.parcels", "il.winnebago.parcels"]},
-    "KS": {"debtors": [], "courts": FEDERAL_COURTS,
+    "KS": {"debtors": ["ks.shawnee.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.shawnee.parcels",
                       "ks.wyandotte.parcels"]},
-    "KY": {"debtors": [], "courts": FEDERAL_COURTS,
+    # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
+    # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
+    "KY": {"debtors": ["ky.jefferson.delinquent_tax_bills",
+                       "ky.jefferson.commissioner_sale_results",
+                       "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",
                       "ky.pendleton.parcels"]},
     "LA-EBR": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.eastbatonrouge.parcels"]},
     "LA-LAFAYETTE": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.lafayette.parcels"]},
-    "LA-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
+    "LA-COUNTIES": {"debtors": ["la.ascension.sheriff_sales"], "courts": FEDERAL_COURTS,
                     "owners": ["la.ascension.parcels", "la.livingston.parcels",
                                "la.st_bernard.parcels", "la.tangipahoa.parcels"]},
     # California: the state's top-500 delinquent taxpayer lists (FTB personal and corporate,
@@ -1890,9 +2008,15 @@ STATES: dict[str, dict[str, Any]] = {
     "NM": {"debtors": [], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
                       "nm.grant.parcels", "nm.sandoval.parcels"]},
-    "OK": {"debtors": [], "courts": FEDERAL_COURTS,
+    # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
+    # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
+    # co-obligors made personally liable).
+    "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
+                       "ok.otc.top100_delinquencies"],
+           "courts": FEDERAL_COURTS,
            "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"]},
-    "OR": {"debtors": [], "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],
+    "OR": {"debtors": ["or.deschutes.sheriff_sales", "or.josephine.sheriff_sales"],
+           "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",
                       "or.multnomah.parcels", "or.josephine.parcels", "or.yamhill.parcels",
                       "or.klamath.parcels", "or.umatilla.parcels"]},
@@ -1909,13 +2033,15 @@ STATES: dict[str, dict[str, Any]] = {
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
                       "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
-    "TN": {"debtors": [], "courts": FEDERAL_COURTS,
+    "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
+           "courts": FEDERAL_COURTS,
+           "parcel_on_lien": True,
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
            "deeds": ["tn.rutherford.last_sale"]},
     "UT": {"debtors": ["ut.box_elder.tax_sale"], "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels"]},
-    "WA": {"debtors": [], "courts": FEDERAL_COURTS,
+    "WA": {"debtors": ["wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels"]},
@@ -1936,12 +2062,14 @@ STATES: dict[str, dict[str, Any]] = {
                     "record_owners": ["va.lynchburg.building_permits",
                                       "va.lynchburg.code_violations"]},
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.
-    "OH-COUNTIES": {"debtors": ["oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
+    "OH-COUNTIES": {"debtors": ["oh.lorain.sheriff_sales", "oh.medina.sheriff_sales",
+                                "oh.allen.sheriff_sales",
+                                "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
                                 "oh.franklin.tax_lien_sale", "oh.franklin.delinquent_taxes",
                                 "oh.greene.delinquent_taxes",
                                 "oh.lorain.delinquent_taxes", "oh.lorain.forfeited_land_sale",
                                 "oh.stark.delinquent_taxes", "oh.stark.foreclosures",
-                                "oh.stark.civil_sales"],
+                                "oh.stark.civil_sales", "oh.summit.delinquent_taxes"],
                     "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["oh.clermont.parcels", "oh.cuyahoga.parcels",
@@ -1953,7 +2081,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "oh.union.parcels"],
                     "deeds": ["oh.cuyahoga.last_transfer"],
                     "record_owners": ["oh.franklin.rental_contacts"]},
-    "TX-COUNTIES": {"debtors": ["tx.tabc.credit_law_delinquent"], "courts": FEDERAL_COURTS,
+    "TX-COUNTIES": {"debtors": ["tx.guadalupe.constable_sales", "tx.tabc.credit_law_delinquent"],
+                    "courts": FEDERAL_COURTS,
                     "owners": ["tx.collin.parcels", "tx.dallas_city.parcels",
                                "tx.montgomery.parcels", "tx.williamson.parcels",
                                "tx.travis.parcels"],
@@ -1981,9 +2110,12 @@ STATES: dict[str, dict[str, Any]] = {
     "AZ-MARICOPA": {"debtors": ["az.maricopa.unsold_tax_liens"],
                     "owners": ["az.maricopa.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS},
-    # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses.
+    # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses. Grant
+    # and Morgan County sheriff sale lists name the judgment defendants and the judgment.
     "IN": {"debtors": ["in.delaware.tax_sale", "in.delaware.tax_sale_results",
-                       "in.st_joseph.tax_sale"],
+                       "in.st_joseph.tax_sale", "in.hammond.tax_sale_2027",
+                       "in.vanderburgh.tax_sale_2026", "in.grant.sheriff_sales",
+                       "in.morgan.sheriff_sales"],
            "owners": ["in.statewide.parcels", "in.marion.parcels", "in.vanderburgh.parcels",
                       "in.lake.parcels"],
            "parcel_on_lien": True,
@@ -2060,7 +2192,10 @@ def missing_sources(state: str, lake: Path = LAKE) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="equity.matching.resolve")
-    ap.add_argument("--state", required=True, choices=sorted(STATES))
+    ap.add_argument("--state", choices=sorted(STATES))
+    ap.add_argument("--list-states", nargs="*", metavar="STATE",
+                    help="print the given STATES keys (all when none are given) as a JSON list "
+                         "for the weekly match workflow, then stop")  # fmt: skip
     ap.add_argument("--list-sources", action="store_true",
                     help="print the sources and tables this state reads, then stop")  # fmt: skip
     ap.add_argument("--lake", type=Path, default=LAKE)
@@ -2071,6 +2206,14 @@ def main(argv: list[str] | None = None) -> int:
         help="refuse to run if a source the state reads is not in the lake",
     )
     args = ap.parse_args(argv)
+    if args.list_states is not None:
+        unknown = sorted(set(args.list_states) - set(STATES))
+        if unknown:
+            ap.error(f"not STATES keys: {', '.join(unknown)}")
+        print(json.dumps(sorted(set(args.list_states)) or sorted(STATES)))
+        return 0
+    if args.state is None:
+        ap.error("--state is required")
     if args.list_sources:
         print(json.dumps({"sources": state_sources(args.state), "tables": list(TABLES_READ),
                           "optional_sources": optional_registries(args.state)}))  # fmt: skip

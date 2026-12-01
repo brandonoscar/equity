@@ -101,11 +101,13 @@ def test_query_filters_validation_and_cli(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     where = {"min_parcel_value": 1, "debt_kinds_any": ["tax_lien"],
-             "exclude_bankruptcy": True, "max_transfers_after_debt": 0}  # fmt: skip
+             "max_transfers_after_debt": 0}  # fmt: skip
     sql = queries.where_sql(where)
     assert "parcel_value >= 1.0" in sql
     assert "list_has_any(debt_kinds, ['tax_lien'])" in sql
-    assert "bankruptcy_open = 0" in sql and "transfers_after_debt <= 0.0" in sql
+    assert "bankruptcy" not in sql and "transfers_after_debt <= 0.0" in sql
+    with pytest.raises(ValueError, match="unknown filters"):
+        queries.where_sql({"exclude_bankruptcy": True})
     for bad, msg in (({"min_open_amount": "10"}, "must be a number"),
                      ({"min_open_amount": True}, "must be a number"),
                      ({"debt_kinds_any": ["x'; --"]}, "debt kind names")):  # fmt: skip

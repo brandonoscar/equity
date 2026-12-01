@@ -17,9 +17,12 @@ class FakeBucket:
     def __init__(self) -> None:
         self.objects: dict[str, bytes] = {}
         self.calls: list[tuple[str, str, dict[str, str]]] = []
+        self.streamed: list[str] = []  # keys whose body came as a file path, not bytes
         self.fail_next = 0
 
-    def __call__(self, method: str, url: str, data: bytes | None, headers: dict[str, str]) -> bytes:
+    def __call__(
+        self, method: str, url: str, data: lake_sync.Body, headers: dict[str, str]
+    ) -> bytes:
         self.calls.append((method, url, headers))
         if self.fail_next:
             self.fail_next -= 1
@@ -42,6 +45,9 @@ class FakeBucket:
         key = url.split("/object/lake/", 1)[1]
         if method == "POST":
             assert data is not None
+            if isinstance(data, Path):
+                self.streamed.append(key)
+                data = data.read_bytes()
             self.objects[key] = data
             return b"{}"
         return self.objects[key]
@@ -279,3 +285,55 @@ def test_pull_snapshots_downloads_daily_counts_and_listing_copies(tmp_path: Path
     got = fresh / "aa.parcels" / "_snapshots" / "2026-11-22" / "instrument.parquet"
     assert got.read_bytes() == b"I"
     assert pull_snapshots(make_store(bucket), fresh, ["aa.parcels"]) == 0
+
+
+def test_storage_limit_is_the_5_gb_standard_upload_cap() -> None:
+    """The bucket inherits the project's 5 GB (5,368,709,120 byte) global limit, the most a
+    standard upload takes; push keeps a margin below it."""
+    assert lake_sync.MAX_BYTES == 4_900_000_000 < 5_368_709_120
+
+
+def test_push_streams_files_from_disk_instead_of_reading_them_whole(tmp_path: Path) -> None:
+    bucket = FakeBucket()
+    lake = lake_with(tmp_path)
+    push(make_store(bucket), lake)
+    assert "aa.parcels/parcel/00000.parquet" in bucket.streamed
+    assert set(bucket.streamed) == set(bucket.objects) - {"aa.parcels/_offloaded"}
+
+
+def test_streamed_upload_is_resent_whole_after_a_failure(tmp_path: Path) -> None:
+    bucket = FakeBucket()
+    bucket.fail_next = 1
+    big = tmp_path / "big.parquet"
+    big.write_bytes(b"x" * 10_000)
+    make_store(bucket).upload("src/t/big.parquet", big)
+    assert bucket.objects["src/t/big.parquet"] == b"x" * 10_000
+
+
+def test_urllib_transport_streams_a_path_with_its_length(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: dict[str, object] = {}
+
+    class Resp:
+        def __enter__(self) -> Resp:
+            return self
+
+        def __exit__(self, *a: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return b"{}"
+
+    def urlopen(req, timeout: int) -> Resp:  # type: ignore[no-untyped-def]
+        if req.data is not None:
+            seen["length"] = req.get_header("Content-length")
+            seen["body"] = req.data.read()  # a file object, read here as http.client would
+        return Resp()
+
+    monkeypatch.setattr(lake_sync.urllib.request, "urlopen", urlopen)
+    f = tmp_path / "part.parquet"
+    f.write_bytes(b"PARQUET-BYTES")
+    assert lake_sync.urllib_transport("POST", "https://s.test/o", f, {"x-upsert": "true"}) == b"{}"
+    assert seen == {"length": "13", "body": b"PARQUET-BYTES"}
+    assert lake_sync.urllib_transport("GET", "https://s.test/o", None, {}) == b"{}"

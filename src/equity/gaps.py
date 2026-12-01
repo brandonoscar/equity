@@ -68,7 +68,8 @@ class StateGaps:
 def _state_of(source_id: str) -> str:
     head = source_id.split(".")
     if head[0] == "us" and len(head) > 1:
-        return head[1][:2].upper()  # us.flmb.rss -> FL
+        # A court feed names its court (us.flmb.rss -> FL); other federal sources are national.
+        return head[1][:2].upper() if head[-1] == "rss" else "US"
     return head[0].upper()
 
 

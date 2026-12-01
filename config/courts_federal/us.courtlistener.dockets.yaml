@@ -1,0 +1,53 @@
+# CourtListener (Free Law Project) docket bulk file: full party names for the federal civil
+# money judgments loaded from the FJC Integrated Database (us.fjc.idb.civil_judgments and
+# us.fjc.idb.direct.civil_judgments), whose plaintiff and defendant names stop at about 30
+# characters ("STEINER BROTHER PROPERT"). Read by src/equity/adapters/federal/courtlistener_dockets.py.
+#
+# CourtListener posts a quarterly snapshot as bulk-data/dockets-<YYYY-MM-DD>.csv.bz2 on the
+# same public S3 bucket as the IDB copy; the adapter lists the prefix and takes the latest.
+# dockets-2026-09-30.csv.bz2 is 5,144,011,100 bytes (Last-Modified 2026-09-30), one row per
+# docket in every court CourtListener holds, rows in no particular order. PostgreSQL COPY CSV:
+# every text field quoted, quotes escaped with a backslash, as in the IDB file.
+# Columns used: id, source, court_id, docket_number ("5:94-cv-00102"), docket_number_core
+# ("9400102", the IDB's DOCKET), case_name, case_name_full, nature_of_suit, date_filed,
+# date_terminated, idb_data_id. The bulk files hold no party, attorney or judgment tables
+# (the schema dump defines people_db_party / people_db_attorney, but they are not exported).
+#
+# Kept: civil dockets (case type in case_types, read from the docket number) of a district
+# court whose court + office + docket core is the docket of a kept FJC money judgment (the
+# FJC sources' filter: judgment for the plaintiff, monetary award, amount > 0), and whose
+# CourtListener record has an origin other than the IDB itself (source has a bit other than
+# idb_source_bit: an IDB-only docket's case name is built from the same cut IDB names).
+# The judgment keys come from the latest IDB snapshot on the bucket, plus the FJC's own
+# cumulative file when its manual copy is present (judgments terminated after 2022).
+#
+# 2026-09-30 snapshots (live pass 2026-12-01, 72,998,758 rows, 11,574,675 civil-numbered):
+# 341,460 of 408,382 IDB judgment keys (83.6%; 345,145 of 412,413 kept IDB rows) have a
+# docket; 341,698 dockets kept, 915 IDB-only dropped. The defendant name is longer than the
+# IDB's for 37,618 of them. Details: docs/sources/judgment-sources.md (CourtListener dockets).
+#
+# Model: one court_case per docket (case_uid courtlistener:<docket id>), court_id us.<court>
+# and case_number_norm <office>:<docket core>, the same as the FJC sources' court_case rows;
+# the case name split once at the first " v. " into a plaintiff and a defendant party (ET AL
+# markers stripped for the party identity, raw name kept). No judgment rows: the judgment is
+# the FJC record's. equity.matching.resolve (DOCKET_NAME_SOURCES) makes these defendants
+# debtors of the FJC judgment on the same court_id + case_number_norm.
+source_id: us.courtlistener.dockets
+bucket: https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/
+prefix: bulk-data/dockets-
+# Lake partitions: one per docket-number year ("94" in 5:94-cv-00102 -> 1994), from
+# first_year to the snapshot's year; a two-digit year after the snapshot's is 19xx.
+first_year: 1960
+case_types: ["cv"]
+# CourtListener Docket.source is a bitmask of origins (cl/search/docket_sources.py:
+# RECAP 1, SCRAPER 2, COLUMBIA 4, IDB 8, HARVARD 16, DIRECT_INPUT 32 ...).
+idb_source_bit: 8
+# The bz2 file is read in byte ranges of this size and decompressed as it arrives; it is
+# never written to disk.
+chunk_bytes: 16777216
+terms:
+  url: https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data
+  summary: "CourtListener bulk data (Free Law Project): 'Our bulk data files are free of known copyright restrictions', marked with the Creative Commons Public Domain Mark 1.0 (section Copyright, page dated 2026-12-01). Public S3 bucket com-courtlistener-storage, no login, free; bucket robots.txt answers 404 (no restrictions). The underlying docket data is from PACER and court websites (public records)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
