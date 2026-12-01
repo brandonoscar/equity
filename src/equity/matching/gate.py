@@ -31,8 +31,8 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
                           homestead, or the homestead exemption has no dollar cap
   exemption_unconfirmed   a homestead parcel in a state whose exemption is not confirmed
   no_equity               equity after the confirmed homestead exemption is zero or less
-  death_not_checked       no death-record check ran on the debtor
-  deceased_flag           the debtor is flagged as possibly deceased
+  death_not_checked       no death list covers the run (equity.matching.deaths.COVERAGE)
+  deceased_flag           the debtor's name is on a death list (death_flags.parquet)
   suppression_not_checked no protected-person list was applied
   protected_person        the debtor is on a suppression list (protected person, do not
                           contact, deletion request: equity.suppression)
@@ -362,6 +362,11 @@ def candidates(
     con.execute("CREATE TEMP TABLE g_home AS SELECT parcel_uid, "
                 "arg_max(homestead, tax_year) AS homestead FROM g_assess "
                 "WHERE homestead IS NOT NULL GROUP BY 1")  # fmt: skip
+    dpath = derived / "death_flags.parquet"  # equity.matching.deaths; absent: not checked
+    death_checked = dpath.exists()
+    dead = {r[0] for r in con.execute(
+        f"SELECT DISTINCT debtor_party_id FROM read_parquet('{dpath.as_posix()}')"  # noqa: S608
+    ).fetchall()} if death_checked else set()  # fmt: skip
     snaps = _glob(lake, owner_sources, "owner_snapshot")
     con.execute(
         "CREATE TEMP TABLE g_osrc AS SELECT TRY_CAST(parcel_uid AS VARCHAR) AS parcel_uid, "  # noqa: S608
@@ -393,6 +398,7 @@ def candidates(
             debt_kind=kinds.get(sid) if sid else None, debt_date=day,
             last_verified_at=seen, bankruptcy_checked=bk_checked,
             bankruptcy_statuses=tuple(st or ()), equity_est=equity, homestead=home,
+            death_checked=death_checked, deceased=debtor in dead,
             suppression_checked=suppression is not None,
             protected=bool(listed & name_keys(name)), tags=tuple(sorted(row_tags)),
         )))
