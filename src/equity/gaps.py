@@ -78,7 +78,11 @@ def build(
     local_zoning: Path = LOCAL_ZONING,
     kinds: dict[str, str] | None = None,
     runs: Iterable[str] = (),
+    instrument_ids: Iterable[str] = (),
 ) -> list[StateGaps]:
+    """instrument_ids: deed and mortgage sources the match runs read (resolve.STATES "deeds"
+    and "mortgages"), counted as deeds / mortgages besides the INSTRUMENT_SOURCES prefixes."""
+    read_instruments = set(instrument_ids)
     ids = sorted(set(source_ids))
     debt_kind = kinds or {}
     run_names = sorted(set(runs))
@@ -109,9 +113,13 @@ def build(
         else:
             parcels = "none"
         mapped: set[str] = set()
-        for sid in parcel_ids:
+        # Owner tables that are not parcel layers (hi.honolulu.owners) carry owners too.
+        owner_ids = parcel_ids + [s for s in mine if s.endswith(".owners")]
+        for sid in owner_ids:
             cfg = configs.get(sid)
-            names = set(cfg.fields) if cfg else {"owner1", "total_value"}  # hand-written: WV, TX
+            names = (
+                set(cfg.fields) if cfg else {"owner1", "total_value"}
+            )  # hand-written: WV, TX, HI
             mapped |= {flag for flag, keys in FIELD_FLAGS if names & set(keys)}
         zone_state = [s for s in mine if s.endswith(".zoning")]
         n_local = local.get(fips_of.get(st, ""), 0)
@@ -125,7 +133,8 @@ def build(
             state=st,
             parcels=parcels,
             fields=tuple(f for f, _ in FIELD_FLAGS if f in mapped),
-            instruments=tuple(s for s in mine if s.startswith(INSTRUMENT_SOURCES)),
+            instruments=tuple(s for s in mine
+                              if s.startswith(INSTRUMENT_SOURCES) or s in read_instruments),
             debts=tuple(sorted(Counter(debt_kind[s] for s in mine if s in debt_kind).items())),
             bankruptcy=tuple(s for s in mine if s.startswith("us.") and s.endswith(".rss")),
             entities=tuple(s for s in mine if s.endswith(ENTITY_SUFFIX)),
@@ -176,9 +185,9 @@ def render(rows: list[StateGaps]) -> str:
         f"{count(lambda r: r.zoning.startswith('statewide'))} |",
         f"| Ordinance links | {count(lambda r: r.ordinances)} | {count(lambda r: r.ordinances)} |",
         "",
-        "Federal sources (FJC civil judgments, EPA judicial cases, SBA charge-offs, HUD REO, "
-        "Federal Register notices) are national and read by every match run; they are not "
-        "counted per state.",
+        "Federal sources (FJC civil judgments, EPA judicial cases, SBA 7(a)/504 and PPP "
+        "charge-offs) are national and read by every match run; they are not counted per "
+        "state. HUD REO (us.hud.fha_reo) is loaded but no match run reads it.",
         "",
         "| State | Parcels | Fields mapped | Deeds / mortgages | Debts by kind | Bankruptcy | "
         "Business registry | Match runs | Zoning maps | Ordinances |",
@@ -199,7 +208,9 @@ def main() -> int:
     from equity.matching.resolve import debt_kinds
 
     ids = [c.source_id for c in REGISTRY]
-    sys.stdout.write(render(build(ids, kinds=debt_kinds(), runs=RUNS)))
+    deeds = {s for spec in RUNS.values() for key in ("deeds", "mortgages")
+             for s in spec.get(key) or []}  # fmt: skip
+    sys.stdout.write(render(build(ids, kinds=debt_kinds(), runs=RUNS, instrument_ids=deeds)))
     return 0
 
 
