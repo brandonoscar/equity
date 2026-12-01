@@ -68,6 +68,7 @@ from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
 from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
+from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.licenses import all_license_adapters
@@ -236,6 +237,7 @@ _ALL: tuple[type[Adapter], ...] = (
     PalmBeachSheriffWritSales,
     TarrantConstable3Writs,
     FortBendConstableSales,
+    PolkSheriffWrits,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),

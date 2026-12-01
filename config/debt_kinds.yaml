@@ -62,6 +62,7 @@ sources:
   fl.palm_beach.sheriff_writ_sales: court_judgment
   tx.tarrant.constable3_writ_sales: court_judgment
   tx.fort_bend.constable_sales: court_judgment
+  ia.polk.sheriff_writs: court_judgment            # every writ the sheriff received (executions, sales)
   # recorder indexes
   ny.nyc.acris.real: recorded_judgment_or_lien
   ny.nyc.acris.personal: recorded_judgment_or_lien
