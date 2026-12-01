@@ -41,7 +41,7 @@ PRIORITY = ("wv.", "fl.", "nc.", "oh.", "pa.", "ga.", "al.", "la.", "sc.", "mi."
             "in.", "tx.", "ca.", "nj.")  # fmt: skip
 
 
-# Object storage takes files up to lake_sync.MAX_BYTES (45 MB). A table file bigger than
+# Object storage takes files up to lake_sync.MAX_BYTES (4.9 GB). A table file bigger than
 # SPLIT_BYTES is rewritten as several files of about CHUNK_BYTES: <part>.parquet,
 # <part>_1.parquet, ... Readers glob */<table>/*.parquet, so the split is invisible to them.
 SPLIT_BYTES = 40_000_000
