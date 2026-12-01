@@ -43,4 +43,4 @@ hosts:
     url: https://geo.vbgov.com/mapservices/rest/services?f=json
     blocked: robots_unreachable
     since: 2026-11-20
-    for: Virginia Beach parcel owners (docs/sources/gap-states.md)
+    for: Virginia Beach city GIS layers (parcel sales load from ArcGIS Online instead)

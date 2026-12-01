@@ -1,0 +1,50 @@
+# Polk County (IA, Des Moines) parcels: the Auditor's public 'Polk_County_Parcels' service.
+# Read by src/equity/adapters/ia/polk_parcels.py, which joins four non-spatial tables of the
+# FeatureServer on ParcelNumber (the 12-digit GP number, '792426357007' = 7924.26.357.007);
+# the spatial layers (0 points, 1 polygons) carry no owner or value fields. It sits in
+# config/bulk/ like il.cook.parcels, so coverage and gaps read it while the ArcGIS config
+# loader (config/states/, config/counties/) does not build a second adapter for it.
+#   table 5 'Owners Mail'   566,293 rows: one per owner (OwnerType Deed, Contract, Trustee,
+#                           Life Estate) plus one 'Mail To' row with the tax mailing address
+#   table 3 'Situs Address' 186,194 rows (IsPrimary 1 on 183,690)
+#   table 4 'Value'         223,142 rows: one per parcel per class / tax district portion
+#   table 2 'Parcel'        220,002 rows: Year, legal, last deed book/page
+# Counts read 2026-12-01; table 5 covers all 220,002 parcels. A full fetch the same day gave
+# 220,002 parcels, 216,856 (98.6%) with a named owner (342,576 owner rows; the rest have only
+# empty Name rows), 216,796 with a mailing address, 190,303 with a non-zero assessment.
+source_id: ia.polk.parcels
+state: IA
+layer_url: https://gis4.polkcountyiowa.gov/server/rest/services/Public/Polk_County_Parcels/FeatureServer/5
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "153"}
+fields:
+  parcel_id: ParcelNumber
+  owner1: Name             # every non-'Mail To' owner row, in OwnerType order (see adapter)
+  owner_type: OwnerType
+  mail_line1: Line1        # from the parcel's 'Mail To' row
+  mail_line2: Line2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: [StreetNumber, HouseFraction, PreDirection, StreetName, StreetType,
+                PostDirection, UnitType, Unit]
+  situs_city: CityName
+  situs_state: StateName
+  situs_zip: PostalCode
+  land_value: FullLandValue
+  total_value: FullTotalValue
+  assessed_value: AssessedTotalValue
+  tax_year: Year
+  deed_book: LastDeededBook
+  deed_page: LastDeededPage
+  land_use_code: ClassCode
+  land_use_desc: ClassDescription
+value_basis: "Value table (4), one row per class / tax-district portion of a parcel. A parcel with one row (about 98.6%): FullLandValue / FullTotalValue = Assessor's full (100%) value, appraised_bldg = FullBuildingValue + FullDwellingValue, AssessedTotalValue = assessed value (full less exemptions). A parcel with several rows: the rows' full values overlap (a TIF or school-only portion repeats part of the dwelling), so no appraised value is stored and assessed_value is the sum of the rows' AssessedTotalValue; ClassCode is the row with the largest assessed value. Taxable values (after the state rollback) are not mapped. tax_year = Parcel table Year (2025 on every row, 2026-12-01). No homestead field."
+terms:
+  url: https://gis4.polkcountyiowa.gov/server/rest/services/Public/Polk_County_Parcels/FeatureServer
+  summary: "Polk County Auditor's ArcGIS Enterprise server gis4.polkcountyiowa.gov, folder 'Public', FeatureServer 'Polk_County_Parcels' (copyrightText \"Auditor's Office, Polk County, Iowa\"), no login, token or fee. Service description (read 2026-12-01): compiled 'for government purposes only'; no warranty; 'Polk County is not responsible for any use of this information for any non-governmental purpose'. A disclaimer of responsibility, not a prohibition: no license, resale, redistribution or mailing-list clause. gis4.polkcountyiowa.gov/robots.txt answers 404 (no rules, allowed)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

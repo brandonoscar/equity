@@ -200,24 +200,34 @@ def debt_kinds() -> dict[str, str]:
     return out
 
 
-RECORD_CLASSES = ("claim", "lien_ahead", "signal", "pointer")
+LEGAL_FORMS = ("court_judgment", "administrative_finding", "administrative_order", "tax_warrant",
+               "recorded_lien", "recorded_mortgage", "municipal_charge", "compiled_list",
+               "court_case", "loan_record")  # fmt: skip
+CREDITORS = ("private", "government", "any")
+ATTACHES_TO = ("person", "property", "both")
 
 
-def record_classes() -> tuple[dict[str, str], frozenset[str]]:
-    """(kind -> record class, restricted kinds) from config/debt_kinds.yaml. Every kind has
-    exactly one class; a restricted kind never leaves the title report."""
+def kind_attributes() -> tuple[dict[str, dict[str, str]], frozenset[str]]:
+    """(kind -> {legal_form, creditor, attaches_to}, restricted kinds) from
+    config/debt_kinds.yaml (docs/definitions.md "Debt kinds"). Every kind has all three
+    attributes; a restricted kind is a privacy category, never exported."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
     kinds = set(data["kinds"])
-    classes = {str(k): str(v) for k, v in (data.get("classes") or {}).items()}
+    attrs = {str(k): {str(a): str(v) for a, v in (vals or {}).items()}
+             for k, vals in (data.get("attributes") or {}).items()}  # fmt: skip
     restricted = frozenset(str(k) for k in data.get("restricted_kinds") or [])
-    missing = sorted(kinds - set(classes))
-    unknown = sorted(set(classes) - kinds) + sorted(restricted - kinds)
-    bad = sorted(k for k, v in classes.items() if v not in RECORD_CLASSES)
+    allowed = {"legal_form": LEGAL_FORMS, "creditor": CREDITORS, "attaches_to": ATTACHES_TO}
+    missing = sorted(kinds - set(attrs))
+    unknown = sorted(set(attrs) - kinds) + sorted(restricted - kinds)
+    bad = sorted(
+        k for k, v in attrs.items()
+        if set(v) != set(allowed) or any(v[a] not in ok for a, ok in allowed.items())
+    )  # fmt: skip
     if missing or unknown or bad:
         raise ValueError(
-            f"debt_kinds.yaml classes: missing {missing}, unknown {unknown}, bad class {bad}"
+            f"debt_kinds.yaml attributes: missing {missing}, unknown {unknown}, bad {bad}"
         )
-    return classes, restricted
+    return attrs, restricted
 
 
 # Words that never identify a person: suffixes, conjunctions, "et al", trustee markers.
@@ -1974,15 +1984,15 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.bartow.parcels", "ga.lowndes.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
-    # (executions on small-claims and law judgments) match once a Polk owner layer joins.
+    # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
     "IA": {"debtors": ["ia.linn.tax_sale_certificates",
-                    "ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
+                       "ia.pottawattamie.sheriff_sales", "ia.story.sheriff_sales",
                        "ia.county_sites.sheriff_sales", "ia.johnson.sheriff_sales"],
            "courts": ["ia.polk.sheriff_writs", *FEDERAL_COURTS],
            "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
-                      "ia.linn.parcels", "ia.pottawattamie.parcels", "ia.scott.parcels",
-                      "ia.story.parcels", "ia.woodbury.parcels"]},
+                      "ia.linn.parcels", "ia.polk.parcels", "ia.pottawattamie.parcels",
+                      "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels"]},
     "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},

@@ -218,9 +218,9 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
     assert result["debtors_auto_with_positive_equity"] == 1
 
 
-LIEN_COLS = ("lien_uid, parcel_uid, county_fips, status, reason, release_uid, release_problem, "
-             "record_class, restricted, CAST(amount AS DOUBLE), amount_basis, as_of, "
-             "CAST(citations AS VARCHAR)")  # fmt: skip
+LIEN_COLS = ("lien_uid, parcel_uid, county_fips, status, release_uid, release_problem, "
+             "legal_form, creditor, attaches_to, restricted, CAST(amount AS DOUBLE), "
+             "amount_basis, statutory_deadline, as_of, CAST(citations AS VARCHAR)")  # fmt: skip
 
 
 def _lien_status(out: Path) -> dict[str, tuple[Any, ...]]:
@@ -237,28 +237,33 @@ def test_lien_status_of_recorded_mortgages(lake: Path, tmp_path: Path) -> None:
     result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
     on = date(2023, 6, 1)  # as_of: the latest recording in the recorder sources
 
-    def row(lot: str, status: str, reason: str, release: str | None, amount: float | None,
+    def row(lot: str, status: str, release: str | None, amount: float | None,
             cites: list[str]) -> tuple[Any, ...]:  # fmt: skip
         basis = "unknown" if amount is None else "actual"
-        return (lot, None, status, reason, release, False, "lien_ahead", False, amount, basis,
-                on, json.dumps(cites, separators=(",", ":")))  # fmt: skip
+        cited = json.dumps(cites, separators=(",", ":"))
+        return (lot, None, status, release, False, "recorded_mortgage", "any", "property",
+                False, amount, basis, None, on, cited)  # fmt: skip
 
     assert _lien_status(out) == {
         # matched by a release naming the same borrower, and by a release citing it
-        "m_payoff": row("p1", "released", "release_matched", "s_same", 300000.0,
+        "m_payoff": row("p1", "release_matched", "s_same", 300000.0,
                         ["m_payoff", "s_same"]),
-        "m_ref": row("p1", "released", "release_matched", "s_cites", 50000.0,
+        "m_ref": row("p1", "release_matched", "s_cites", 50000.0,
                      ["m_ref", "s_cites"]),
-        # no release, and p1's county has releases recorded since 2015: open
-        "m_open": row("p1", "open", "no_release_found", None, 200000.0, ["m_open"]),
-        "m_self": row("p1", "open", "no_release_found", None, 70000.0, ["m_self"]),
-        "m_partial": row("p1", "open", "no_release_found", None, None, ["m_partial"]),
-        # recorded (2005) before the first release loaded for its county (2015): unknown
-        "m_sold": row("p1", "unknown", "releases_not_searched", None, 100000.0, ["m_sold"]),
-        # p3's county has no release at all: unknown, never open
-        "m_far": row("p3", "unknown", "releases_not_searched", None, 60000.0, ["m_far"]),
+        # no release, and p1's county has releases recorded since 2015: no release found
+        "m_open": row("p1", "no_release_found", None, 200000.0, ["m_open"]),
+        "m_self": row("p1", "no_release_found", None, 70000.0, ["m_self"]),
+        "m_partial": row("p1", "no_release_found", None, None, ["m_partial"]),
+        # recorded (2005) before the first release loaded for its county (2015): not loaded
+        "m_sold": row("p1", "releases_not_loaded", None, 100000.0, ["m_sold"]),
+        # p3's county has no release at all: releases not loaded, never "no release found"
+        "m_far": row("p3", "releases_not_loaded", None, 60000.0, ["m_far"]),
     }  # fmt: skip
-    assert result["lien_status_by_status"] == {"open": 3, "released": 2, "unknown": 2}
+    assert result["lien_status_by_status"] == {
+        "no_release_found": 3,
+        "release_matched": 2,
+        "releases_not_loaded": 2,
+    }
     assert result["lien_status_release_problems"] == 0
     sql = f"SELECT DISTINCT run_id FROM '{out.as_posix()}/lien_status.parquet'"
     run_ids = duckdb.connect().execute(sql).fetchall()
@@ -288,18 +293,18 @@ def test_lien_status_prefers_record_coverage_and_flags_early_releases(
         for c, f in (("p3", "2000-01-01"), ("p1", "2019-01-01"))])  # fmt: skip
     out = tmp_path / "out"
     result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
-    got = {k: v[2:5] for k, v in _lien_status(out).items()}
+    got = {k: v[2:4] for k, v in _lien_status(out).items()}
     assert got == {
-        "m_late": ("released", "release_matched", "s_early"),
-        "m_payoff": ("released", "release_matched", "s_same"),
-        "m_ref": ("released", "release_matched", "s_cites"),
-        "m_open": ("unknown", "releases_not_searched", None),
-        "m_sold": ("unknown", "releases_not_searched", None),
-        "m_self": ("open", "no_release_found", None),
-        "m_partial": ("open", "no_release_found", None),
-        "m_far": ("open", "no_release_found", None),
+        "m_late": ("release_matched", "s_early"),
+        "m_payoff": ("release_matched", "s_same"),
+        "m_ref": ("release_matched", "s_cites"),
+        "m_open": ("releases_not_loaded", None),
+        "m_sold": ("releases_not_loaded", None),
+        "m_self": ("no_release_found", None),
+        "m_partial": ("no_release_found", None),
+        "m_far": ("no_release_found", None),
     }  # fmt: skip
-    problems = {k for k, v in _lien_status(out).items() if v[5]}
+    problems = {k for k, v in _lien_status(out).items() if v[4]}
     assert problems == {"m_late"}
     assert result["lien_status_release_problems"] == 1
 
