@@ -1669,6 +1669,36 @@ LEFT JOIN _j_sol sol ON sol.state = l.state
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
 
 
+# Stored views, built a chunk at a time (a state, or a two-digit state FIPS prefix): computed
+# for the whole country at once, their joins spill more than the disk has free.
+STORED_VIEWS = {
+    "debtor_owner_candidates": ("v_debtor_owner_candidates", "state", "state, name_key",
+                                "SELECT DISTINCT state FROM sources"),
+    "parcel_equity": ("v_parcel_equity", "left(parcel_uid, 2)", "parcel_uid",
+                      "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
+}  # fmt: skip
+
+
+def store_view(con: duckdb.DuckDBPyConnection, table: str, log: Any = lambda _m: None) -> int:
+    """(Re)build a stored view (STORED_VIEWS) one chunk at a time into a new table swapped in
+    at the end, sorted by its lookup key: a failed run leaves the old table in place."""
+    view, chunk, order, chunks_sql = STORED_VIEWS[table]
+    chunks = sorted(str(r[0]) for r in con.execute(chunks_sql).fetchall() if r[0] is not None)
+    new = f"_{table}_new"
+    con.execute(f"DROP TABLE IF EXISTS {new}")
+    con.execute(f"CREATE TABLE {new} AS SELECT * FROM {view} LIMIT 0")  # noqa: S608
+    for c in chunks:
+        con.execute(f"INSERT INTO {new} SELECT * FROM {view} WHERE {chunk} = ? "  # noqa: S608
+                    f"ORDER BY {order}", [c])  # fmt: skip
+        con.execute("CHECKPOINT")
+        log(f"{table} {c}")
+    con.execute(f"DROP TABLE IF EXISTS {table}")
+    con.execute(f"ALTER TABLE {new} RENAME TO {table}")
+    con.execute("CHECKPOINT")
+    row = con.execute(f"SELECT count(*) FROM {table}").fetchone()  # noqa: S608
+    return int(row[0]) if row else 0
+
+
 def build_doc_parties(con: duckdb.DuckDBPyConnection) -> int:
     """doc_parties: instrument_parties again, sorted by document (the catalog copy is sorted
     by party), so "who else is on this document" (creditors, grantees, a parcel's document
@@ -1805,11 +1835,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "party_names":
                 build_party_names(con)
                 continue
-            if table in ("debtor_owner_candidates", "parcel_equity"):
-                order = "state, name_key" if table == "debtor_owner_candidates" else "parcel_uid"
-                con.execute(f"CREATE OR REPLACE TABLE {table} AS "  # noqa: S608
-                            f"SELECT * FROM v_{table} ORDER BY {order}")  # fmt: skip
-                con.execute("CHECKPOINT")
+            if table in STORED_VIEWS:
+                store_view(con, table, log=print)
                 continue
             sort_table(con, table, keys[table], _sort_work(con))
         return
@@ -1823,11 +1850,8 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     fill_word_edits(con)
     build_docket_fts(con)
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
-    con.execute("CREATE OR REPLACE TABLE debtor_owner_candidates AS "
-                "SELECT * FROM v_debtor_owner_candidates ORDER BY state, name_key")  # fmt: skip
-    con.execute("CREATE OR REPLACE TABLE parcel_equity AS "
-                "SELECT * FROM v_parcel_equity ORDER BY parcel_uid")  # fmt: skip
-    con.execute("CHECKPOINT")
+    store_view(con, "debtor_owner_candidates")
+    store_view(con, "parcel_equity")
     store_leads(con)
     build_doc_parties(con)
     store_judgments(con)
@@ -1895,10 +1919,8 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
         log(f"pulled {t}: {len(files)} parts")
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
     shutil.rmtree(work, ignore_errors=True)
-    for table, view in (("debtor_owner_candidates", "v_debtor_owner_candidates"),
-                        ("parcel_equity", "v_parcel_equity")):  # fmt: skip
-        con.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM {view}")  # noqa: S608
-    con.execute("CHECKPOINT")
+    for table in STORED_VIEWS:
+        store_view(con, table)
     store_leads(con)
     store_judgments(con)
     con.close()
