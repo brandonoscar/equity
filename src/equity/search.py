@@ -153,6 +153,28 @@ def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     return bool(row.fetchone()[0])  # type: ignore[index]
 
 
+def _doc_table(con: duckdb.DuckDBPyConnection) -> str:
+    """The parties-by-document table: doc_parties (sorted by instrument_uid) when the index
+    has it, else instrument_parties (sorted by party: a lookup by document scans it)."""
+    return "doc_parties" if _has(con, "doc_parties") else "instrument_parties"
+
+
+def _named(con: duckdb.DuckDBPyConnection, pairs: Iterable[tuple[str, str]],
+           cols: str = "*") -> list[dict[str, Any]]:  # fmt: skip
+    """names rows for these (source_id, party_id) pairs: from party_names (sorted by party,
+    the parties leads and judgments refer to) first, the rest from names (a scan)."""
+    want = {(str(s), str(p)) for s, p in pairs}
+    rows: list[dict[str, Any]] = []
+    if want and _has(con, "party_names"):
+        sql = f"SELECT {cols} FROM party_names WHERE party_id IN {_in(p for _s, p in want)}"  # noqa: S608
+        rows = [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in want]
+    missing = want - {(r["source_id"], r["party_id"]) for r in rows}
+    if missing:
+        sql = f"SELECT {cols} FROM names WHERE party_id IN {_in(p for _s, p in missing)}"  # noqa: S608
+        rows += [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in missing]
+    return rows
+
+
 def _in(values: Iterable[str]) -> str:
     """A literal SQL list. Literal lists (not joins) let DuckDB prune row groups by their
     min/max on the sorted catalog tables, so a lookup reads a few blocks, not the table."""
@@ -587,8 +609,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     if restricted_ref(ref):  # a restricted debt kind: a parcel's lien list only
         return None
     source_id, _, party_id = ref.partition(":")
-    head = _rows(con, "SELECT * FROM names WHERE source_id = ? AND party_id = ? LIMIT 1",
-                 [source_id, party_id])  # fmt: skip
+    head = _named(con, [(source_id, party_id)])[:1]
     if not head:
         return None
     n = head[0]
@@ -765,7 +786,7 @@ def show_parcel(
     released = {(str(a), str(b)) for a, b, t in con.execute(rsql).fetchall()
                 if t in ("releases", "satisfies_judgment")} if iids else set()  # fmt: skip
     roles = _rows(con, f"""
-        SELECT source_id, instrument_uid, party_id, role FROM instrument_parties
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
         WHERE instrument_uid IN {_in(iids)}""", []) if iids else []  # noqa: S608  # fmt: skip
     who = names_by_party(con, [(r["source_id"], r["party_id"]) for r in owner_rows + roles])
     owners = sorted(({"parcel_uid": o["parcel_uid"], "source_id": o["source_id"],
@@ -991,10 +1012,8 @@ def network(
             break
         seen |= frontier
         pids = {p for _s, p in frontier}
-        me = [r for r in _rows(con, f"""
-            SELECT source_id, party_id, raw_name, party_kind, name_key, address_id
-            FROM names WHERE party_id IN {_in(pids)}""", [])  # noqa: S608
-            if (r["source_id"], r["party_id"]) in frontier]  # fmt: skip
+        me = _named(con, frontier,
+                    "source_id, party_id, raw_name, party_kind, name_key, address_id")  # fmt: skip
         nxt: set[tuple[str, str]] = set()
         for r in me:
             nodes[f"party:{r['source_id']}:{r['party_id']}"] = {
@@ -1032,7 +1051,8 @@ def network(
                 nodes.setdefault(n, {"kind": label, "label": r["k"]})
                 edges.add((pnode[(r["source_id"], r["party_id"])], n, f"{kind}:{r['role']}"))
             ks = {r["k"] for r in mine}
-            for r in _rows(con, f"SELECT source_id, party_id, {key} AS k, role FROM {table} "  # noqa: S608
+            by_key = _doc_table(con) if table == "instrument_parties" else table
+            for r in _rows(con, f"SELECT source_id, party_id, {key} AS k, role FROM {by_key} "  # noqa: S608
                                 f"WHERE {key} IN {_in(ks)}", []) if ks else []:  # fmt: skip
                 if r["role"] not in HUB_ROLES:  # a county treasurer is on every lien
                     nxt.add((r["source_id"], r["party_id"]))
@@ -1235,14 +1255,9 @@ def docket_search(
 
 def names_by_party(con: duckdb.DuckDBPyConnection, records: Iterable[tuple[str, str]]
                    ) -> dict[tuple[str, str], str]:  # fmt: skip
-    """Printed names of (source_id, party_id) records, by a literal party_id list (no join)."""
-    wanted = set(records)
-    if not wanted:
-        return {}
-    ids = _in(p for _s, p in wanted)
-    sql = f"SELECT source_id, party_id, raw_name FROM names WHERE party_id IN {ids}"  # noqa: S608
-    return {(str(a), str(b)): str(c) for a, b, c in con.execute(sql).fetchall()
-            if (str(a), str(b)) in wanted}  # fmt: skip
+    """Printed names of (source_id, party_id) records (_named: party_names first)."""
+    return {(r["source_id"], r["party_id"]): str(r["raw_name"])
+            for r in _named(con, records, "source_id, party_id, raw_name")}  # fmt: skip
 
 
 def addresses_by_id(con: duckdb.DuckDBPyConnection, ids: Iterable[str | None]
@@ -1263,11 +1278,9 @@ def pair_names(con: duckdb.DuckDBPyConnection, refs: Iterable[str]
                ) -> dict[tuple[str, str], dict[str, Any]]:  # fmt: skip
     """The name rows grade_pair reads, for many records in one pass over names (which is
     sorted by name_key, not party_id: each lookup by party scans it)."""
-    pairs = {tuple(r.partition(":")[::2]) for r in refs}
-    ids = _in(p for _s, p in pairs)
+    pairs = {(a, b) for a, _, b in (r.partition(":") for r in refs)}
     cols = "source_id, party_id, name_key, name_flag, address_id, name_suffix(raw_name) AS suffix"
-    sql = f"SELECT {cols} FROM names WHERE party_id IN {ids}"  # noqa: S608
-    rows = [r for r in _rows(con, sql, []) if (r["source_id"], r["party_id"]) in pairs]
+    rows = _named(con, pairs, cols)
     addr = addresses_by_id(con, (r["address_id"] for r in rows))
     for r in rows:
         r["zip5"] = addr.get(r["address_id"], {}).get("zip5")

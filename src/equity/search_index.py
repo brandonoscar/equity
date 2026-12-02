@@ -1669,6 +1669,47 @@ LEFT JOIN _j_sol sol ON sol.state = l.state
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
 
 
+def build_doc_parties(con: duckdb.DuckDBPyConnection) -> int:
+    """doc_parties: instrument_parties again, sorted by document (the catalog copy is sorted
+    by party), so "who else is on this document" (creditors, grantees, a parcel's document
+    chain) reads a few blocks instead of the whole table. Written as sorted Parquet a key
+    range at a time and loaded back (sort_table), so the peak extra disk is one copy."""
+    cols = "source_id, instrument_uid, party_id, role"
+    con.execute(f"CREATE OR REPLACE TABLE doc_parties AS SELECT {cols} FROM instrument_parties")  # noqa: S608
+    sort_table(con, "doc_parties", "instrument_uid", _sort_work(con))
+    row = con.execute("SELECT count(*) FROM doc_parties").fetchone()
+    return int(row[0]) if row else 0
+
+
+def build_party_names(con: duckdb.DuckDBPyConnection) -> int:
+    """party_names: the names rows of every party a lead or a stored judgment refers to
+    (debtor and owner records, the judgments' other parties), sorted by party_id. names is
+    sorted by name_key, so a lookup by party scans it; this small copy answers the dossier,
+    grading and judgment lookups in a few blocks (a full copy would not fit on disk)."""
+    have = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    # judgment_ref is source_id:instrument_uid, and an instrument_uid may hold ':' itself
+    other = ("UNION SELECT dp.source_id, dp.party_id FROM judgments_ranked j "
+             "JOIN doc_parties dp ON dp.source_id = j.source_id "
+             "AND dp.instrument_uid = j.judgment_ref[length(j.source_id) + 2:]"
+             if {"judgments_ranked", "doc_parties"} <= have else "")  # fmt: skip
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE _pn_refs AS
+        SELECT DISTINCT split_part(r, ':', 1) AS source_id,
+               r[length(split_part(r, ':', 1)) + 2:] AS party_id
+        FROM (SELECT unnest(debtor_refs || owner_refs) AS r FROM leads)
+        {other}""")  # noqa: S608
+    con.execute("""
+        CREATE OR REPLACE TABLE party_names AS
+        SELECT n.* FROM names n
+        WHERE n.party_id IN (SELECT party_id FROM _pn_refs)
+          AND (n.source_id, n.party_id) IN (SELECT (source_id, party_id) FROM _pn_refs)
+        ORDER BY n.party_id""")
+    con.execute("DROP TABLE _pn_refs")
+    con.execute("CHECKPOINT")
+    row = con.execute("SELECT count(*) FROM party_names").fetchone()
+    return int(row[0]) if row else 0
+
+
 def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
     """Confirmed judgment enforcement periods (config/sol.yaml: a statute and a confirmer)."""
     from equity.config import _load
@@ -1758,6 +1799,12 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "judgments_ranked":
                 store_judgments(con, log=print)
                 continue
+            if table == "doc_parties":
+                build_doc_parties(con)
+                continue
+            if table == "party_names":
+                build_party_names(con)
+                continue
             if table in ("debtor_owner_candidates", "parcel_equity"):
                 order = "state, name_key" if table == "debtor_owner_candidates" else "parcel_uid"
                 con.execute(f"CREATE OR REPLACE TABLE {table} AS "  # noqa: S608
@@ -1782,7 +1829,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 "SELECT * FROM v_parcel_equity ORDER BY parcel_uid")  # fmt: skip
     con.execute("CHECKPOINT")
     store_leads(con)
+    build_doc_parties(con)
     store_judgments(con)
+    build_party_names(con)
 
 
 SHARE_PREFIX = "_search_index"

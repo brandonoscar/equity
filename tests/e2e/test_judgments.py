@@ -97,3 +97,15 @@ def test_no_table_says_so(tmp_path: Path) -> None:
 
     with pytest.raises(LookupError, match="judgments_ranked"):
         search.judgments(connect(tmp_path / "e.duckdb"), "OH")
+
+
+def test_lookup_tables(con: Any) -> None:
+    """compact builds doc_parties (every instrument_parties row, sorted by document) and
+    party_names (the names rows of the leads' and judgments' parties, sorted by party)."""
+    n = con.execute("SELECT count(*) FROM instrument_parties").fetchone()[0]
+    assert con.execute("SELECT count(*) FROM doc_parties").fetchone()[0] == n
+    uids = [r[0] for r in con.execute("SELECT instrument_uid FROM doc_parties").fetchall()]
+    assert uids == sorted(uids)
+    got = {(s, p) for s, p in con.execute("SELECT source_id, party_id FROM party_names").fetchall()}
+    assert {(LIENS, "d1"), ("oh.testcounty.parcels", "o1"), (LIENS, "c1")} <= got
+    assert search.names_by_party(con, [(LIENS, "c1")]) == {(LIENS, "c1"): "TESTOWNER CREDIT LLC"}

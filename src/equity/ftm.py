@@ -47,7 +47,9 @@ import duckdb
 
 from equity.search import (
     DEBT_TYPES,
+    _doc_table,
     _in,
+    _named,
     _rows,
     show,
     show_parcel,
@@ -107,13 +109,11 @@ def _creditors(con: duckdb.DuckDBPyConnection, src: str, uids: Iterable[str]
     if not uids:
         return {}
     rows = _rows(con, f"""
-        SELECT instrument_uid, party_id, role FROM instrument_parties
+        SELECT instrument_uid, party_id, role FROM {_doc_table(con)}
         WHERE source_id = ? AND instrument_uid IN {_in(uids)}
           AND role NOT IN ('debtor', 'borrower', 'grantor')""", [src])  # noqa: S608  # fmt: skip
-    pids = {r["party_id"] for r in rows}
-    names = {r["party_id"]: r for r in _rows(con, f"""
-        SELECT party_id, raw_name, party_kind FROM names
-        WHERE party_id IN {_in(pids)} AND source_id = ?""", [src])} if pids else {}  # noqa: S608  # fmt: skip
+    cols = "source_id, party_id, raw_name, party_kind"
+    names = {r["party_id"]: r for r in _named(con, {(src, r["party_id"]) for r in rows}, cols)}
     out: dict[str, list[dict[str, Any]]] = {}
     for r in rows:
         n = names.get(r["party_id"])

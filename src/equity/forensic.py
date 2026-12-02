@@ -68,7 +68,15 @@ from typing import Any
 import duckdb
 
 from equity.config import _load
-from equity.search import DEBT_TYPES, _in, _rows, addresses_by_id
+from equity.search import (
+    DEBT_TYPES,
+    _doc_table,
+    _in,
+    _named,
+    _rows,
+    addresses_by_id,
+    names_by_party,
+)
 from equity.search_index import (
     DEFAULT_DB,
     connect,
@@ -204,15 +212,24 @@ def priority_stack(
                i.amount,
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
-                       AND r.ref_type IN ('releases', 'satisfies_judgment')) AS released,
-               (SELECT list(n.raw_name || ' (' || ip.role || ')' ORDER BY ip.role, n.raw_name)
-                  FROM instrument_parties ip JOIN names n USING (source_id, party_id)
-                 WHERE ip.source_id = i.source_id AND ip.instrument_uid = i.instrument_uid)
-                 AS parties
+                       AND r.ref_type IN ('releases', 'satisfies_judgment')) AS released
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
         WHERE x.parcel_uid = ? AND i.doc_type IN {_in(ENCUMBRANCES)}
         ORDER BY i.recorded_on NULLS LAST, i.instrument_uid
     """, [parcel])  # noqa: S608  # fmt: skip
+    # Each document's parties: keyed lookups (doc_parties, party_names), not a join to names.
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE instrument_uid IN {_in(d["instrument_uid"] for d in docs)}""", [])  # noqa: S608  # fmt: skip
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in roles})
+    for d in docs:
+        d["parties"] = sorted(
+            (f"{who[(r['source_id'], r['party_id'])]} ({r['role']})", r["role"])
+            for r in roles
+            if (r["source_id"], r["instrument_uid"]) == (d["source_id"], d["instrument_uid"])
+            and (r["source_id"], r["party_id"]) in who
+        )
+        d["parties"] = [p for p, _role in sorted(d["parties"], key=lambda x: (x[1], x[0]))]
     value = con.execute("""
         SELECT max(coalesce(appraised_total, assessed_value)), max(tax_year)
         FROM parcel_values WHERE parcel_uid = ?""", [parcel]).fetchone()  # fmt: skip
@@ -287,11 +304,12 @@ def transfer_badges(
     words = {w for w in p["name_key"].split(" ") if len(w) >= 3}
     deeds = []
     for d in out_deeds:
-        grantees = _rows(con, """
-            SELECT n.raw_name, n.name_key, n.party_kind, n.address_id
-            FROM instrument_parties ip JOIN names n USING (source_id, party_id)
-            WHERE ip.source_id = ? AND ip.instrument_uid = ? AND ip.role = 'grantee'
-        """, [d["source_id"], d["instrument_uid"]])  # fmt: skip
+        ge = con.execute(f"""
+            SELECT party_id FROM {_doc_table(con)}
+            WHERE source_id = ? AND instrument_uid = ? AND role = 'grantee'""",  # noqa: S608
+            [d["source_id"], d["instrument_uid"]]).fetchall()  # fmt: skip
+        gcols = "source_id, party_id, raw_name, name_key, party_kind, address_id"
+        grantees = _named(con, {(d["source_id"], str(g[0])) for g in ge}, gcols)
         gaddr = addresses_by_id(con, (g["address_id"] for g in grantees))
         for g in grantees:
             a = gaddr.get(g["address_id"], {})
