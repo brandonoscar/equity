@@ -999,3 +999,27 @@ def test_refresh_builds_compacts_and_exports_only_when_changed(lake: Path, tmp_p
     assert store.objects == {}  # nothing changed: no compact, no export
     assert refresh(db, min_free_gb=10**9, log=logs.append, source=FileSource(lake)) == 1
     assert "refresh stopped before build" in logs[-1]
+
+
+def test_org_key_drops_written_out_legal_forms() -> None:
+    """Written-out legal forms (fingerprints' company-type table, MIT) compare equal to their
+    abbreviations; "unlimited" stays a name word."""
+    con = connect(":memory:")
+    key = lambda n: con.execute("SELECT org_key(?)", [n]).fetchone()[0]  # noqa: E731
+    assert key("Testowner Holdings Limited Liability Company") == key("TESTOWNER HOLDINGS, L.L.C.")
+    assert key("Testowner Bank, National Association") == key("TESTOWNER BANK NA")
+    assert key("Testowner Partners Limited Partnership") == key("TESTOWNER PARTNERS, L.P.")
+    assert key("Testowner Ltd. Co.") == key("TESTOWNER")
+    assert key("Unlimited Testowner Sales Inc") == "SALES TESTOWNER UNLIMITED"
+    # a form inside a longer word is not a form
+    assert key("Testowner Coastal Inc") == "COASTAL TESTOWNER"
+
+
+def test_company_forms_ship_with_their_license() -> None:
+    from equity.search_index import COMPANY_FORMS, company_forms
+
+    words, phrases = company_forms()
+    assert "LLC" in words and "LIMITED LIABILITY COMPANY" in phrases
+    assert list(phrases) == sorted(phrases, key=lambda f: (-len(f), f))
+    lic = COMPANY_FORMS.parent / "licenses" / "fingerprints-LICENSE.txt"
+    assert "MIT License" in lic.read_text() and "fingerprints" in COMPANY_FORMS.read_text()

@@ -493,6 +493,24 @@ LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "addres
 # Legal-form words org_key drops (with STOP), so a registry name and a deed party compare.
 ORG_FORMS = ("LLC", "L", "C", "INC", "CORP", "CORPORATION", "INCORPORATED", "CO", "COMPANY",
              "LTD", "LIMITED", "LP", "LLP", "PLLC", "PC", "PA", "LC", "THE")  # fmt: skip
+COMPANY_FORMS = Path(__file__).parent / "data" / "company_forms.yml"
+
+
+def _org_form_words(text: str) -> str:
+    """A form as org_key sees it: upper case, periods and apostrophes dropped, other
+    punctuation a space."""
+    return " ".join(re.sub(r"[^A-Z0-9]+", " ", re.sub(r"[.']", "", text.upper())).split())
+
+
+def company_forms(path: Path = COMPANY_FORMS) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """(single-word forms, multi-word forms longest first) from company_forms.yml (the
+    English legal forms of fingerprints' company-type table, MIT: data/README.md)."""
+    data = yaml.safe_load(path.read_text())
+    forms = {_org_form_words(f) for t in data["types"] for f in [t["main"], *t["forms"]]}
+    forms.discard("")
+    words = tuple(sorted({f for f in forms if " " not in f} | set(ORG_FORMS)))
+    phrases = tuple(sorted((f for f in forms if " " in f), key=lambda f: (-len(f), f)))
+    return words, phrases
 
 
 # Restricted debt kinds (docs/definitions.md): privacy categories such as child support or
@@ -614,13 +632,18 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
             list_distinct(regexp_extract_all(regexp_replace(upper(coalesce(sf_n, '')),
                 '[^A-Z0-9]+', ' ', 'g'), '\\b(JR|SR|II|III|IV)\\b'))), ' '), '');
     """)
-    forms = ", ".join(f"'{w}'" for w in (*STOP, *ORG_FORMS))
+    single, phrases = company_forms()
+    forms = ", ".join(f"'{w}'" for w in (*STOP, *single))
+    phrase_re = "\\b(" + "|".join(phrases) + ")\\b"
     con.execute(f"""
         -- An organization's name without punctuation or its legal form, so "Acme Holdings,
-        -- L.L.C." and "ACME HOLDINGS LLC" compare equal (name_key splits L.L.C. into letters).
+        -- L.L.C.", "ACME HOLDINGS LLC" and "Acme Holdings Limited Liability Company" compare
+        -- equal (name_key splits L.L.C. into letters). Written-out forms go first, longest
+        -- first, then single form words (company_forms).
         CREATE OR REPLACE {kind} org_key(ok_n) AS array_to_string(list_sort(list_distinct(
-            list_filter(string_split(trim(regexp_replace(regexp_replace(upper(coalesce(ok_n, '')),
-                '[.'']', '', 'g'), '[^A-Z0-9]+', ' ', 'g')), ' '),
+            list_filter(string_split(trim(regexp_replace(' ' || regexp_replace(regexp_replace(
+                upper(coalesce(ok_n, '')), '[.'']', '', 'g'), '[^A-Z0-9]+', ' ', 'g') || ' ',
+                '{phrase_re}', ' ', 'g')), ' '),
             lambda ok_w: length(ok_w) >= 1 AND ok_w NOT IN ({forms})))), ' ');
     """)
     con.execute(f"""

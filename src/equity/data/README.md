@@ -10,3 +10,10 @@ prefix e6a4e5a55ca5b47a). License: Apache-2.0 as declared in that project's
 LICENSE file. The list was first mined from the Center for African American Research
 genealogy page (caagri.org/nicknames.html). Used by `equity.search_index` for nickname
 expansion at query time (deterministic lookup, no model).
+
+`company_forms.yml`: legal forms of companies (LLC = "limited liability company", NA =
+"national association", ...), the English forms of 11 types selected from the company-type
+table of fingerprints 1.3.1 (https://github.com/opensanctions/fingerprints), MIT License,
+copyright OpenSanctions Datenbanken GmbH, Journalism Development Network, Inc. and Friedrich
+Lindenberg; license text in `licenses/fingerprints-LICENSE.txt`. Used by `org_key` in
+`equity.search_index` (fixed phrase removal, no model).

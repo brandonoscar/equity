@@ -308,6 +308,8 @@ search only read).
 
 ## Licenses of what this uses
 
-Only permissive, redistributable licenses: DuckDB and its `httpfs` extension (MIT) and
-mcp-server-motherduck (MIT). Nothing copyleft and nothing on `ci/blocklist.toml` (no ML
+Only permissive, redistributable licenses: DuckDB and its `httpfs` extension (MIT),
+mcp-server-motherduck (MIT), and data files with their notices in `src/equity/data/README.md`
+(the nickname list, Apache-2.0 as declared; the English legal forms of fingerprints'
+company-type table, MIT, used by `org_key`). Nothing copyleft and nothing on `ci/blocklist.toml` (no ML
 matching libraries). Before adding DuckDB's `spatial` extension, note it bundles GEOS (LGPL).
