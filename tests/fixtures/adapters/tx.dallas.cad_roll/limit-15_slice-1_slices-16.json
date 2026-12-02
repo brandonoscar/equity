@@ -1,0 +1,495 @@
+{
+ "export": "https://www.dallascad.org/ViewPDFs.aspx?type=3&id=%5C%5CDCAD.ORG%5CWEB%5CWEBDATA%5CWEBFORMS%5Cdata%20products%5CDCAD2027_CURRENT.zip",
+ "file_date": "2026-11-09",
+ "rows": [
+  {
+   "account": "00000281146000000",
+   "assessed": null,
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "63360",
+   "mail_address1": "8273 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752161823",
+   "market": "63360",
+   "owners": [
+    {
+     "name": "TESTOWNER 6E1DA0",
+     "seq": 1
+    }
+   ],
+   "situs_address": "3754 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161823",
+   "state_class": "C12",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281149000000",
+   "assessed": null,
+   "deeds": [],
+   "homestead": false,
+   "improvement": "1690",
+   "land": "63360",
+   "mail_address1": "8273 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752161823",
+   "market": "65050",
+   "owners": [
+    {
+     "name": "TESTOWNER 1E0B51",
+     "seq": 1
+    }
+   ],
+   "situs_address": "4997 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161823",
+   "state_class": "F10",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281152000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2017-07-13",
+     "number": "201700204576",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "204700",
+   "land": "100000",
+   "mail_address1": "2559 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752112746",
+   "market": "304700",
+   "owners": [
+    {
+     "name": "TESTOWNER 36C2AC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "7335 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161823",
+   "state_class": "A11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281155000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-09-22",
+     "number": "202100289615",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "100000",
+   "mail_address1": "2880 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752161937",
+   "market": "100000",
+   "owners": [
+    {
+     "name": "TESTOWNER E19AC2 INC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "2374 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161821",
+   "state_class": "C11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281158000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-09-22",
+     "number": "202100289005",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "100000",
+   "mail_address1": "2880 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752161937",
+   "market": "100000",
+   "owners": [
+    {
+     "name": "TESTOWNER E19AC2 INC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "7828 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161821",
+   "state_class": "C11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281161000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-09-22",
+     "number": "202100289206",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "4000",
+   "land": "100000",
+   "mail_address1": "2880 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752161937",
+   "market": "104000",
+   "owners": [
+    {
+     "name": "TESTOWNER E19AC2 INC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "8272 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161821",
+   "state_class": "A11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281170000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": "2002055",
+     "date": "2002-03-15",
+     "number": null,
+     "page": "3751"
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "60000",
+   "mail_address1": "9083 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752411520",
+   "market": "60000",
+   "owners": [
+    {
+     "name": "TESTOWNER C8A7E4",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5394 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752242212",
+   "state_class": "C12",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281173000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": "2002055",
+     "date": "2002-03-15",
+     "number": null,
+     "page": "3751"
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "63000",
+   "mail_address1": "9083 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752411520",
+   "market": "63000",
+   "owners": [
+    {
+     "name": "TESTOWNER C8A7E4",
+     "seq": 1
+    }
+   ],
+   "situs_address": "7384 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161824",
+   "state_class": "C12",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281176000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2023-10-25",
+     "number": "202300218974",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "85000",
+   "mail_address1": "7261 TEST ST",
+   "mail_address2": "",
+   "mail_city": "RED OAK",
+   "mail_state": "TX",
+   "mail_zip": "751549233",
+   "market": "85000",
+   "owners": [
+    {
+     "name": "TESTOWNER D7A827 LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "2142 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161824",
+   "state_class": "C11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281179000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2023-10-25",
+     "number": "202300218974",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "85000",
+   "mail_address1": "7261 TEST ST",
+   "mail_address2": "",
+   "mail_city": "RED OAK",
+   "mail_state": "TX",
+   "mail_zip": "751549233",
+   "market": "85000",
+   "owners": [
+    {
+     "name": "TESTOWNER D7A827 LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "6366 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161824",
+   "state_class": "C11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281182000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2023-10-25",
+     "number": "202300218974",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "85000",
+   "mail_address1": "7261 TEST ST",
+   "mail_address2": "",
+   "mail_city": "RED OAK",
+   "mail_state": "TX",
+   "mail_zip": "751549233",
+   "market": "85000",
+   "owners": [
+    {
+     "name": "TESTOWNER D7A827 LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5344 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161824",
+   "state_class": "C11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281185000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2023-10-25",
+     "number": "202300218974",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "85000",
+   "mail_address1": "7261 TEST ST",
+   "mail_address2": "",
+   "mail_city": "RED OAK",
+   "mail_state": "TX",
+   "mail_zip": "751549233",
+   "market": "85000",
+   "owners": [
+    {
+     "name": "TESTOWNER D7A827 LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "2482 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752161824",
+   "state_class": "C11",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281190000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": "2004103",
+     "date": "2004-05-26",
+     "number": null,
+     "page": "1368"
+    }
+   ],
+   "homestead": false,
+   "improvement": "3510",
+   "land": "58000",
+   "mail_address1": "9064 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DUNCANVILLE",
+   "mail_state": "TX",
+   "mail_zip": "751164407",
+   "market": "61510",
+   "owners": [
+    {
+     "name": "TESTOWNER 676454",
+     "seq": 1
+    }
+   ],
+   "situs_address": "6285 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752242212",
+   "state_class": "F10",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281191000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2025-09-16",
+     "number": "202500200646",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "58900",
+   "mail_address1": "6912 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752080000",
+   "market": "58900",
+   "owners": [
+    {
+     "name": "TESTOWNER FD249C",
+     "seq": 1
+    }
+   ],
+   "situs_address": "4284 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752242212",
+   "state_class": "C13",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "00000281194000000",
+   "assessed": null,
+   "deeds": [
+    {
+     "book": null,
+     "date": "2005-11-16",
+     "number": "200503598954",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "38990",
+   "land": "60370",
+   "mail_address1": "4283 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "752167414",
+   "market": "99360",
+   "owners": [
+    {
+     "name": "TESTOWNER ADF98D",
+     "seq": 1
+    },
+    {
+     "name": "TESTOWNER 1FF4BC",
+     "seq": 2
+    }
+   ],
+   "situs_address": "229 TEST ST",
+   "situs_city": "DALLAS",
+   "situs_zip": "752242212",
+   "state_class": "F10",
+   "tax_year": 2026,
+   "withheld": false
+  }
+ ],
+ "slice": [
+  1,
+  16
+ ]
+}

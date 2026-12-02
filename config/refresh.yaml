@@ -148,7 +148,8 @@ rules:
   # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
   # board; DOR keeps only the current version, so a monthly rebuild catches each one.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
-            fl.dor.nap, ca.alameda.latest_document, ny.dtf.top100_individuals,
+            fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
+            tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720

@@ -93,6 +93,7 @@ from equity.adapters.tn.hamilton_delinquent import (
     HamiltonTNDelinquentTaxes,
     HamiltonTNPersonalPropertyTaxes,
 )
+from equity.adapters.tx.cad_roll_sources import CAD_ROLLS
 from equity.adapters.tx.collin_taxroll import (
     CollinPersonalPropertyDelinquent,
     CollinTaxRollDelinquent,
@@ -147,6 +148,7 @@ _ALL: tuple[type[Adapter], ...] = (
     BaltimoreCitationLiens,
     DouglasTaxLiens,
     TexasStratMapParcels,
+    *CAD_ROLLS,  # Dallas, Harris and Travis appraisal district roll exports
     CookCountyParcels,
     PolkCountyParcels,
     AcrisRealProperty,

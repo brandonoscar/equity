@@ -1761,7 +1761,8 @@ STATES: dict[str, dict[str, Any]] = {
     "TX-DALLAS": {"debtors": ["tx.dallas.tax_roll_delinquent",
                               "tx.dallas.personal_property_delinquent",
                               "tx.dallas.mineral_tax_delinquent"],
-                  "owners": ["tx.dallas_city.parcels"], "parcel_on_lien": True,
+                  "owners": ["tx.dallas_city.parcels", "tx.dallas.cad_roll"],
+                  "parcel_on_lien": True,
                   "courts": FEDERAL_COURTS},
     # Tarrant County Tax Office roll: delinquent accounts with owners and mailing addresses
     # (no parcel id in the statewide form), matched by name and address, as for Travis.
@@ -1780,7 +1781,8 @@ STATES: dict[str, dict[str, Any]] = {
                               "tx.denton.mineral_tax_delinquent"],
                   "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
                   "courts": FEDERAL_COURTS},
-    "TX-TRAVIS": {"debtors": ["tx.travis.tax_delinquent"], "owners": ["tx.statewide.parcels"],
+    "TX-TRAVIS": {"debtors": ["tx.travis.tax_delinquent"],
+                  "owners": ["tx.statewide.parcels", "tx.travis.cad_roll"],
                   "courts": FEDERAL_COURTS},
     # Omaha: tax sale certificates (named taxpayers) and county-held liens (PIN only).
     # Plus Nebraska's statewide delinquent-taxpayer list (named, with address) and Sarpy's
@@ -1822,7 +1824,8 @@ STATES: dict[str, dict[str, Any]] = {
                  "courts": FEDERAL_COURTS},
     "TX-HARRIS": {"debtors": ["tx.harris.tax_judgments", "tx.tceq.civil_judgments",
                               "tx.tceq.administrative_orders", "tx.harris.delinquent_taxes"],
-                  "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
+                  "owners": ["tx.statewide.parcels", "tx.harris.cad_roll"],
+                  "parcel_on_lien": True,
                   "courts": ["tx.harris.jp.civil_judgments", "tx.harris.district.civil_judgments",
                              "tx.fort_bend.constable_sales", *FEDERAL_COURTS]},
     # Hillsborough: recorded judgments and liens (Official Records index), civil judgments,
