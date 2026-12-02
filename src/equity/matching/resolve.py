@@ -1716,6 +1716,8 @@ STATES: dict[str, dict[str, Any]] = {
         "debtors": ["ny.nyc.acris.personal", "ny.nyc.evictions", "ny.nyc.hpd_hwo_charges",
                     "ny.nyc.hpd_omo_charges",
                     "ny.dtf.child_support_warrants", "ny.dtf.tax_warrants", "ny.nyc.acris.real",
+                    # DTF top-100 pages: warrants older than the open data (newer ones skipped)
+                    "ny.dtf.top100_individuals", "ny.dtf.top100_businesses",
                     "ny.nyc.hpd_litigation", "ny.nyc.oath.judgments",
                     "ny.tompkins.foreclosure_parcels", "ny.albany.delinquent_parcels",
                     "ny.nassau.delinquent_general_taxes", "ny.nassau.delinquent_school_taxes"],
@@ -1952,7 +1954,8 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["mn.statewide.parcels", "mn.metro.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales"]},
-    "MA": {"debtors": [], "owners": ["ma.statewide.parcels"], "courts": FEDERAL_COURTS},
+    "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
+           "courts": FEDERAL_COURTS},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only).
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
@@ -2020,7 +2023,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
     # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
-                    "ky.jefferson.delinquent_tax_bills",
+                    "ky.jefferson.delinquent_tax_bills", "ky.jefferson.delinquent_tangible_bills",
                        "ky.jefferson.commissioner_sale_results",
                        "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",
@@ -2061,7 +2064,9 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
                       "mo.jefferson.parcels", "mo.st_charles.parcels"]},
     "NH": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["nh.nrpc.parcels"]},
-    "NM": {"debtors": ["nm.valencia.tax_auction"], "courts": FEDERAL_COURTS,
+    # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
+    # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
+    "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
                       "nm.grant.parcels", "nm.sandoval.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and

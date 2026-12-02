@@ -1,0 +1,62 @@
+source_id: ma.boston.tax_takings
+state: MA
+county_fips: "25025"   # Suffolk County (Boston)
+# City of Boston Collector of Taxes, Notices of Tax Taking for unpaid fiscal-year 2025 real
+# estate taxes (G.L. c. 60, s. 53; Massachusetts DOR form STF 6053), one PDF per parcel (834 on
+# the "FY25 - Notice of Tax Taking" page on 2026-12-02, dated October 6, 2026, taking set for
+# Tuesday October 27, 2026 at City Hall). Page 2, "List of parcels to be taken", names the
+# FY2025 assessed owners ("all owners known to the collector", one per line), the location,
+# the assessor's ward and parcel, the FY2025 tax billed, the tax unpaid and the total balance
+# due (tax, interest and fees to the taking date), which is the amount here; the date is the
+# taking date printed on page 1. Once the Instrument of Taking is recorded the City holds a tax
+# title lien on the parcel, redeemable until the Land Court forecloses (c. 60, s. 65). Parcels
+# owned by the City itself ('CITY OF BOSTON BY FCL', already foreclosed) are dropped. The
+# ward + parcel ('15', '01313-000') is the MassGIS PROP_ID '1501313000' of Boston (TOWN_ID 35)
+# in ma.statewide.parcels. A file without the owner, parcel or balance (a scan) gives no row.
+# One file per parcel (link_from all, keyed by part number); each poll is kept (append_polls),
+# since the City replaces the page each year. The files are large (~670 KB each, ~560 MB for
+# the set), so this is an annual fetch. Debt kind: tax_lien.
+api: pdf
+url: https://www.boston.gov/node/16629636
+link_from:
+  page: https://www.boston.gov/node/16629636
+  pattern: '/sites/default/files/file/[0-9]{4}/[0-9]{2}/([0-9]{4}_6053_[A-Za-z_]+_Part[0-9]+)\.pdf$'
+  all: true
+header: OWNER
+pdf_blocks:
+  start: 'ASSESSED OWNER\(S\):'
+  run_sep: "|"
+  line_sep: " // "
+  fields:
+    owner: 'OWNER\(S\):\s*\|\s*(.+?)\s*//\s*Location:'
+    location: 'Location:\s*\|\s*(.+?)\s*\|\s*[0-9,.]+\s*square feet'
+    ward_parcel: "Assessor's\\s*\\|\\s*WARD\\s*([0-9]{2})\\s*\\|\\s*Parcel\\s*\\|\\s*([0-9]{5}-[0-9]{3})\\b"
+    fiscal_year: '([0-9]{4})\s*\|\s*Real Estate Tax Billed:'
+    tax_unpaid: 'Real Estate Tax Unpaid:\s*\|\s*(\$[0-9,]+\.[0-9]{2})'
+    balance_due: 'Total Balance Due:\s*\|\s*(\$[0-9,]+\.[0-9]{2})'
+  doc_fields:
+    # 'NOTIFIED THAT ON |Tuesday| (day), |October| (Month) // 27th| (date), |2026| (year)'
+    taking_date: 'NOTIFIED THAT ON\s*\|\s*[A-Za-z]+\s*\|\s*\(day\),\s*\|\s*([A-Za-z]+)\s*\|\s*\(Month\)\s*//\s*([0-9]{1,2})(?:st|nd|rd|th)?\s*\|\s*\(date\),\s*\|\s*([0-9]{4})\s*\|\s*\(year\)'
+  require: [owner, ward_parcel, balance_due, taking_date]
+skip_rows: {owner: '^CITY OF BOSTON\b'}
+text_dates: [taking_date]
+append_polls: true
+date_field: taking_date
+uid: ward_parcel
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Boston notice of tax taking (G.L. c. 60 s. 53), FY2025 real estate tax
+amount: balance_due
+parties:
+  - role: debtor
+    name: owner
+    split: " // "
+    address: {line1: location, city_const: BOSTON, state_const: MA}   # the parcel
+  - {role: creditor, const: City of Boston Collector of Taxes, person_names: false}
+parcel: {kind: pin, field: ward_parcel, county_fips: "25025", strip: " -", rewrite: {pattern: '^', replace: '35-'}}
+extra_pii: [location]
+terms:
+  url: https://www.boston.gov/departments/tax-collection
+  summary: "City of Boston Collector of Taxes statutory notices of tax taking (G.L. c. 60 s. 53), free PDFs linked from boston.gov's FY25 Notice of Tax Taking page, no login, CAPTCHA or fee; no license or reuse restriction stated. boston.gov/robots.txt allows these paths (it disallows only admin, search and similar Drupal paths)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free
