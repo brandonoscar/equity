@@ -1,0 +1,31 @@
+source_id: ny.dtf.top_delinquent_individuals
+state: NY
+county_fips: "36001"            # fallback when the county name does not match
+county_name_field: county
+# NYS Department of Taxation and Finance "Top 100 delinquent taxpayers" (individuals), the page
+# the Department publishes under Tax Law 1700-a / 171-v (updated July 1, 2026: 530 warrants, 100 individuals, $279.1M filed): one row
+# per filed tax warrant with the rank, taxpayer, tax type, warrant ID, filed amount, the
+# taxpayer's total filed balance, the filing date and county. A filed warrant has the effect of
+# a docketed judgment against the debtor's real and personal property in the county (Tax Law
+# 692(h)), the same instrument as ny.dtf.tax_warrants; this page adds warrants filed before
+# 2025-07-01 that the open-data set lacks. The page prints rank and name once for several
+# warrants (rowspan), which the HTML reader repeats down. Debt kind: tax_warrant.
+api: html
+url: https://www.tax.ny.gov/enforcement/delinquent-taxpayers-individuals.htm
+table: 0
+text_dates: [filed_date]
+date_field: filed_date
+uid: warrant_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: NYS tax warrant (Top 100 delinquent individuals)
+amount: filed_amount
+skip_names: ["AND/OR", "AND", "OR", "&"]
+parties:
+  - {role: debtor, name: taxpayer_name, split: " AND/OR "}
+  - {role: creditor, const: "NEW YORK STATE DEPARTMENT OF TAXATION AND FINANCE", person_names: false}
+terms:
+  url: https://www.tax.ny.gov/enforcement/delinquent-taxpayers-individuals.htm
+  summary: "NYS Department of Taxation and Finance public list of the top 100 delinquent individuals, free web page, no login; published by law to collect, no use restriction stated. tax.ny.gov/robots.txt disallows only internal folders (/config/, /e-services/, /r/ and similar), not /enforcement/."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

@@ -1343,6 +1343,7 @@ FEDERAL_DEBTS = ["us.sba.chargeoffs", "us.sba.ppp_chargeoffs"]
 STATES: dict[str, dict[str, Any]] = {
     "NY": {
         "debtors": ["ny.dtf.child_support_warrants", "ny.dtf.tax_warrants", "ny.nyc.acris.real",
+                    "ny.dtf.top_delinquent_individuals", "ny.dtf.top_delinquent_businesses",
                     "ny.nyc.hpd_litigation", "ny.nyc.oath.judgments",
                     "ny.tompkins.foreclosure_parcels", "ny.albany.delinquent_parcels",
                     "ny.nassau.delinquent_general_taxes", "ny.nassau.delinquent_school_taxes"],
@@ -1359,6 +1360,7 @@ STATES: dict[str, dict[str, Any]] = {
     # CT parcel data has no owner ZIP (Mailing_Zip is empty statewide): street + town instead.
     # Allegheny's parcel layer has no owner names, but its liens name the parcel (PIN).
     "PA-ALLEGHENY": {"debtors": ["pa.allegheny.delinquent_real_estate_taxes",
+                                 "pa.allegheny.conservatorship_filings",
                                  "pa.allegheny.foreclosures", "pa.allegheny.tax_liens",
                                  "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales"],
                      "owners": ["pa.allegheny.parcels", "pa.allegheny.assessments"],
@@ -1457,6 +1459,7 @@ STATES: dict[str, dict[str, Any]] = {
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
     "PA": {"debtors": ["pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",
+                       "pa.pike.judicial_sale",
                        "pa.dli.bllc_noncompliance", "pa.dli.bwc_noncompliance",
                        "pa.dli.uc_liens", "pa.montgomery.judicial_sale",
                        "pa.montgomery.upset_sale", "pa.philadelphia.li_fines",

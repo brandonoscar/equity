@@ -1,0 +1,33 @@
+source_id: pa.pike.judicial_sale
+state: PA
+county_fips: "42103"   # Pike County (Milford)
+# Pike County PA Tax Claim Bureau 2026 judicial sale list (public ArcGIS layer
+# Judicial_Sale_2026: 7 parcels, changed 2026-05-21): properties on the judicial tax sale (the
+# court-ordered sale, free of liens, of parcels unsold at the upset sale) with the owner of
+# record and full mailing address, the assessed land and improvement value, the deed reference
+# and the sale number. Unpaid taxes on these parcels are a lien (72 P.S. 5860.101 et seq.); no
+# amount is published, so TAX_LIEN_STATE with no principal, dated the day the list was read.
+# Tax_Map__ is the county's tax map number. Debt kind: tax_delinquency.
+api: arcgis
+layer_url: https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Judicial_Sale_2026/FeatureServer/0
+single_partition: true
+order_by: [FID]
+select: [FID, SALE__, Tax_Map__, Name, Addr1, Addr2, City, State, Zipcode, MUNICIPALI, Descriptio, AssLand, AssImpr]
+listed_on: listed_on
+date_field: listed_on
+uid: SALE__
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Pike County PA judicial tax sale 2026
+parties:
+  - role: debtor
+    name: Name
+    address: {line1: Addr2, city: City, state: State, zip: Zipcode}
+  - {role: creditor, const: Pike County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: Tax_Map__, county_fips: "42103"}
+extra_pii: [Addr1, Addr2]
+terms:
+  url: https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Judicial_Sale_2026/FeatureServer
+  summary: "Pike County PA public ArcGIS Online layer Judicial_Sale_2026, free, no login; no licenseInfo or use restriction found. services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

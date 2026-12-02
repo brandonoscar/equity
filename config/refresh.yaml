@@ -51,7 +51,7 @@ rules:
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
             md.baltimore_city.vacant_building_notices, ny.syracuse.rental_registry,
             ny.syracuse.vacant_properties, fl.orange.tax_deed_sales, oh.stark.civil_sales,
-            ar.cosl.unsold_tax_parcels]
+            ar.cosl.unsold_tax_parcels, pa.pike.judicial_sale]
     every_hours: 24
     mode: listing
     listing_table: instrument
@@ -68,7 +68,7 @@ rules:
   # Current debt lists whose names the patterns below miss: weekly, as the other debt lists.
   - match: [fl.miami_dade.code_collections, tn.hamilton.personal_property_taxes,
             tx.tarrant.mineral_interests, fl.palm_beach.county_held_certificates,
-            fl.sarasota.county_held_certificates]
+            fl.sarasota.county_held_certificates, pa.allegheny.conservatorship_filings]
     every_hours: 168
     mode: rebuild
   # FHFA ZIP5 house price index: a new year is published once a year; check monthly.

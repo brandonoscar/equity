@@ -1386,3 +1386,30 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
     assert sorted(r["raw_name"] for t, r in out if t == "party") == ["ACME LLC", "ANN LEE"]
     assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
+
+
+def test_html_rowspan_repeats_down_and_text_dates_read_months(tmp_path: Path) -> None:
+    from equity.adapters.liens import html_tables, text_date
+
+    page = (b"<table><tr><th>Rank</th><th>Taxpayer name</th><th>Warrant ID</th>"
+            b"<th>Filed date</th></tr>"
+            b"<tr><td rowspan='2'>1</td><td>ANN LEE AND/OR BOB LEE</td><td>W1</td>"
+            b"<td>Sep 30, 2021</td></tr>"
+            b"<tr><td>BOB LEE</td><td>W2</td><td>Sept. 3, 2020</td></tr>"
+            b"<tr><td>2</td><td>ACME INC</td><td>W3</td><td>March 2, 2016</td></tr>"
+            b"</table>")  # fmt: skip
+    (table,), _ = html_tables(page)
+    assert table[1:] == [["1", "ANN LEE AND/OR BOB LEE", "W1", "Sep 30, 2021"],
+                         ["1", "BOB LEE", "W2", "Sept. 3, 2020"],
+                         ["2", "ACME INC", "W3", "March 2, 2016"]]  # fmt: skip
+    assert [text_date(r[3]) for r in table[1:]] == ["2021-09-30", "2020-09-03", "2016-03-02"]
+    assert text_date("Decimal 5, 2020") is None
+    cfg = _cfg(tmp_path, api="html", url="https://t.test/top.htm", portal=None, dataset=None,
+               county_fips="36001", state="NY", released_on=None, text_dates=["filed_date"],
+               date_field="filed_date", uid="warrant_id",
+               parties=[{"role": "debtor", "name": "taxpayer_name",
+                         "split": " AND/OR "}])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"top.htm": page})
+    inst = {r["instrument_number"]: str(r["recorded_on"]) for t, r in out if t == "instrument"}
+    assert inst == {"W1": "2021-09-30", "W2": "2020-09-03", "W3": "2016-03-02"}
+    assert {r["raw_name"] for t, r in out if t == "party"} >= {"ANN LEE", "BOB LEE", "ACME INC"}

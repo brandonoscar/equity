@@ -36,6 +36,7 @@ Config keys:
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
+  text_dates          file apis: fields holding a date as M/D/YYYY or 'Sep 30, 2021' text
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   listed_on           a field name: set to the fetch date on every row (a current list with no
                       per-row date); use it as date_field
@@ -169,8 +170,11 @@ FILE_APIS = ("xlsx", "csv", "html", "pdf")
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk"}
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
+# Abbreviated months ('Sep 30, 2021', 'Sept. 30, 2021') name the same month.
+MONTHS |= {m[:3]: i for m, i in list(MONTHS.items())} | {"sept": 9}
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
-LONG_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})\b", re.IGNORECASE)
+LONG_DATE = re.compile(r"\b(" + "|".join(sorted(MONTHS, key=len, reverse=True))
+                       + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b", re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 EXCEL_EPOCH = date(1899, 12, 30)
@@ -400,7 +404,9 @@ def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
 
 
 class _TableParser(HTMLParser):
-    """Every <table> on a page as rows of cell text (th and td), plus the page's text."""
+    """Every <table> on a page as rows of cell text (th and td), plus the page's text. A cell
+    with rowspan="N" is repeated in the same column of the next N-1 rows (a ranked list that
+    prints the rank and name once for several warrants)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -408,17 +414,37 @@ class _TableParser(HTMLParser):
         self.text: list[str] = []
         self._row: list[str] | None = None
         self._cell: list[str] | None = None
+        self._span = 1
+        self._spans: list[dict[int, list[object]]] = []  # per table: column -> [rows left, text]
         self._skip = 0
+
+    def _fill_spans(self) -> None:
+        """Copy cells spanning down from earlier rows into the row at its current column."""
+        if self._row is None or not self._spans:
+            return
+        spans = self._spans[-1]
+        while len(self._row) in spans:
+            col = len(self._row)
+            left, text = spans[col]
+            self._row.append(str(text))
+            if int(str(left)) <= 1:
+                del spans[col]
+            else:
+                spans[col] = [int(str(left)) - 1, text]
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in ("script", "style"):
             self._skip += 1
         elif tag == "table":
             self.tables.append([])
+            self._spans.append({})
         elif tag == "tr" and self.tables:
             self._row = []
         elif tag in ("td", "th") and self._row is not None:
+            self._fill_spans()
             self._cell = []
+            span = dict(attrs).get("rowspan") or "1"
+            self._span = int(span) if span.strip().isdigit() else 1
         elif tag == "br" and self._cell is not None:
             self._cell.append(" ")
 
@@ -426,9 +452,14 @@ class _TableParser(HTMLParser):
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
-            self._row.append(" ".join("".join(self._cell).split()))
+            text = " ".join("".join(self._cell).split())
+            if self._span > 1 and self._spans:
+                self._spans[-1][len(self._row)] = [self._span - 1, text]
+            self._row.append(text)
             self._cell = None
+            self._span = 1
         elif tag == "tr" and self._row is not None:
+            self._fill_spans()
             self.tables[-1].append(self._row)
             self._row = None
 
@@ -886,6 +917,8 @@ class LienAdapter(Adapter):
                 out[f] = excel_date(row.get(f))
             for f in cfg.get("us_dates") or ():
                 out[f] = us_date(row.get(f))
+            for f in cfg.get("text_dates") or ():
+                out[f] = text_date(row.get(f))
             if split:
                 parts = split_address(row.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():
