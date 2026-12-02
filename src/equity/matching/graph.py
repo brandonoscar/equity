@@ -55,9 +55,6 @@ HUB_MAX_DEGREE = 50
 # a placeholder like 000000000) identifies no one: its records are not joined by it.
 # TODO(Brandon): confirm 20.
 ID_MAX_SHARED = 20
-# Label propagation stops when nothing changes; this caps the passes (a chain longer than
-# this is cut, and the summary says the cap was reached).
-MAX_PASSES = 200
 
 
 def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
@@ -286,10 +283,10 @@ FROM n JOIN deg USING (node);
 """
 
 
-def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col: str) -> int:
+def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col: str) -> None:
     """Label every node with the smallest node id it reaches over edges whose decision is in
     `decisions` and that touch no hub and no parcel. A parcel ends a chain: two co-owners of
-    one house are not one owner, so the house joins nothing. Returns the passes taken."""
+    one house are not one owner, so the house joins nothing."""
     allowed = ", ".join(f"'{d}'" for d in decisions)
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE g_adj AS
@@ -301,25 +298,26 @@ def _components(con: duckdb.DuckDBPyConnection, decisions: tuple[str, ...], col:
         SELECT src AS a, dst AS b FROM e UNION SELECT dst, src FROM e;
         CREATE OR REPLACE TEMP TABLE g_lab AS SELECT node, node AS comp FROM graph_nodes;
     """)  # noqa: S608 - decisions are constants
-    passes = 0
-    while passes < MAX_PASSES:
-        passes += 1
-        con.execute("""
-            CREATE OR REPLACE TEMP TABLE g_next AS
-            SELECT l.node, least(l.comp, coalesce(min(n.comp), l.comp)) AS comp
-            FROM g_lab l LEFT JOIN g_adj e ON e.a = l.node LEFT JOIN g_lab n ON n.node = e.b
-            GROUP BY l.node, l.comp;
-        """)
-        row = con.execute(
-            "SELECT count(*) FROM g_next x JOIN g_lab l USING (node) WHERE x.comp <> l.comp"
-        ).fetchone()
-        con.execute("CREATE OR REPLACE TEMP TABLE g_lab AS SELECT * FROM g_next")
-        if not row or row[0] == 0:
-            break
+    # Minimum-label propagation as one recursive query: USING KEY keeps one row per node,
+    # and each round revisits only the nodes whose label just fell (recurring.g_cc is the
+    # whole table so far), so it ends when no label changes. Same result as the old
+    # pass-by-pass loop (tests/test_graph.py checks both on random graphs), with no cap.
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE g_lab AS
+        WITH RECURSIVE g_cc(node, comp) USING KEY (node) AS (
+            SELECT node, node FROM graph_nodes
+            UNION
+            (SELECT e.b AS node, min(c.comp) AS comp
+             FROM g_cc c JOIN g_adj e ON e.a = c.node
+             JOIN recurring.g_cc r ON r.node = e.b
+             WHERE c.comp < r.comp
+             GROUP BY e.b)
+        )
+        SELECT node, comp FROM g_cc;
+    """)
     con.execute(f"ALTER TABLE graph_nodes ADD COLUMN {col} VARCHAR")
     con.execute(f"UPDATE graph_nodes SET {col} = l.comp FROM g_lab l "  # noqa: S608
                 "WHERE l.node = graph_nodes.node")  # fmt: skip
-    return passes
 
 
 # A person reaches every parcel linked to a node of their set: 'auto' when the person's
@@ -376,13 +374,9 @@ def compute(
                     "owner_name_key VARCHAR, addr_key VARCHAR, surname VARCHAR)")  # fmt: skip
     con.execute(OWNS_SQL)
     con.execute(NODES_SQL.format(hub_max=int(HUB_MAX_DEGREE)))
-    passes_auto = _components(con, ("auto",), "comp_auto")
-    passes_any = _components(con, ("auto", "review"), "comp_any")
+    _components(con, ("auto",), "comp_auto")
+    _components(con, ("auto", "review"), "comp_any")
     con.execute(REACH_SQL)
-    con.execute(
-        "CREATE OR REPLACE TEMP TABLE graph_passes AS SELECT ? AS auto_passes, ? AS any_passes",
-        [passes_auto, passes_any],
-    )
 
 
 TABLES = ("graph_edges", "graph_nodes", "person_reach", "households")
@@ -414,6 +408,4 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "household_links": one("SELECT count(*) FROM households"),
         "parcels_reached_review": one(
             "SELECT count(*) FROM person_reach WHERE strength = 'review'"),
-        "passes_cap_reached": one(
-            "SELECT greatest(auto_passes, any_passes) >= ? FROM graph_passes", MAX_PASSES),
     }  # fmt: skip

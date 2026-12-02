@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import itertools
 from pathlib import Path
 
 import duckdb
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from equity.matching import graph
 from equity.matching.resolve import run
@@ -406,3 +409,66 @@ def test_an_identifier_joins_records_whatever_their_names(
     assert reach[(person["d2"], "p2")] == "review"
     assert not any(pid == person["d3"] for pid, _ in reach)
     assert reach[(person["d4"], "p6")] == "auto"
+
+
+def _reference_components(nodes: list[str], edges: list[tuple[str, str]]) -> dict[str, str]:
+    """The pass-by-pass minimum-label propagation graph.py used before the recursive query."""
+    label = {n: n for n in nodes}
+    adj: dict[str, set[str]] = {n: set() for n in nodes}
+    for a, b in edges:
+        adj[a].add(b)
+        adj[b].add(a)
+    changed = True
+    while changed:
+        nxt = {n: min([label[n], *(label[m] for m in adj[n])]) for n in nodes}
+        changed = nxt != label
+        label = nxt
+    return label
+
+
+@settings(max_examples=60, deadline=None)
+@given(st.data())
+def test_recursive_components_match_label_propagation(data: st.DataObject) -> None:
+    n = data.draw(st.integers(min_value=1, max_value=25))
+    nodes = [f"n{i:02d}" for i in range(n)]
+    pairs = data.draw(st.lists(st.tuples(st.sampled_from(nodes), st.sampled_from(nodes)),
+                               max_size=40))  # fmt: skip
+    kinds = data.draw(st.lists(st.sampled_from(["person", "person", "parcel"]),
+                               min_size=n, max_size=n))  # fmt: skip
+    hubs = data.draw(st.lists(st.booleans(), min_size=n, max_size=n))
+    decisions = data.draw(st.lists(st.sampled_from(["auto", "review"]), min_size=len(pairs),
+                                   max_size=len(pairs)))  # fmt: skip
+    con = duckdb.connect()
+    con.execute("CREATE TEMP TABLE graph_nodes (node VARCHAR, kind VARCHAR, hub BOOLEAN)")
+    con.executemany("INSERT INTO graph_nodes VALUES (?, ?, ?)",
+                    list(zip(nodes, kinds, hubs, strict=True)))  # fmt: skip
+    con.execute("CREATE TEMP TABLE graph_edges (src VARCHAR, dst VARCHAR, decision VARCHAR)")
+    if pairs:
+        rows = [(a, b, d) for (a, b), d in zip(pairs, decisions, strict=True)]
+        con.executemany("INSERT INTO graph_edges VALUES (?, ?, ?)", rows)
+    graph._components(con, ("auto",), "comp_auto")
+    graph._components(con, ("auto", "review"), "comp_any")
+    got = {r[0]: (r[1], r[2]) for r in con.execute(
+        "SELECT node, comp_auto, comp_any FROM graph_nodes").fetchall()}  # fmt: skip
+    blocked = {nd for nd, k, h in zip(nodes, kinds, hubs, strict=True) if h or k == "parcel"}
+    for col, allowed in ((0, {"auto"}), (1, {"auto", "review"})):
+        edges = [(a, b) for (a, b), d in zip(pairs, decisions, strict=True)
+                 if d in allowed and a not in blocked and b not in blocked]  # fmt: skip
+        want = _reference_components(nodes, edges)
+        assert {nd: got[nd][col] for nd in nodes} == want
+
+
+def test_long_chains_have_no_cap() -> None:
+    """A chain far longer than the old 200-pass cap still ends in one set."""
+    con = duckdb.connect()
+    nodes = [f"n{i:04d}" for i in range(500)]
+    con.execute("CREATE TEMP TABLE graph_nodes (node VARCHAR, kind VARCHAR, hub BOOLEAN)")
+    con.executemany("INSERT INTO graph_nodes VALUES (?, 'person', false)", [[x] for x in nodes])
+    con.execute("CREATE TEMP TABLE graph_edges (src VARCHAR, dst VARCHAR, decision VARCHAR)")
+    con.executemany("INSERT INTO graph_edges VALUES (?, ?, 'auto')",
+                    list(itertools.pairwise(nodes)))  # fmt: skip
+    graph._components(con, ("auto",), "comp_auto")
+    row = con.execute(
+        "SELECT count(DISTINCT comp_auto), min(comp_auto) FROM graph_nodes"
+    ).fetchone()
+    assert row == (1, "n0000")
