@@ -158,6 +158,12 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   hit then shows `matcher: auto lien_names_parcel` (decision and rule), its merged person and
   any bankruptcy flag; `--show` lists the links, the debtor summary (open amount, equity when
   the state's recorder data allows) and transfer flags. Name-only leads are still name-only.
+  The action gate (`action_gate.parquet`, `equity.matching.gate`) and death list flags
+  (`death_flags.parquet`, `equity.matching.deaths`) load the same way: a debtor's hit shows
+  `gate eligible` or `gate blocked: <reasons>` and `DECEASED FLAG`, `--show` lists the
+  gated rows and death records, and leads carry `gate_eligible`, `gate_blocks`,
+  `deceased_flag` and `death_date`. Death lists run per county run (`IL-COOK`), not per
+  state, so they load only where a state folder holds `death_flags.parquet`.
 - **Name flags.** Each printed name gets `name_flag`: `placeholder` (no real word: Ohio's
   statewide `39005 | <parcel id>`), `withheld`, `continued` (`... (CONT'D #1 OF #4)`),
   `government` (cities, counties, treasurers: usually the creditor) or `one_word`. Flagged

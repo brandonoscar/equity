@@ -15,6 +15,7 @@ description: Shortlist debtors who own property in a state from the stored, rank
           first_debt_on, last_debt_age_days, owned_parcels, parcel_value, value_tax_year,
           parcels_with_net_equity, net_equity_known, open_mortgage_principal, homestead_any,
           deeds_after_debt, matcher_bankruptcy, same_name_bankruptcies,
+          gate_eligible, gate_blocks, deceased_flag, death_date,
           debtor_refs, owner_refs, parcel_uids
    FROM leads
    WHERE state = 'OH' AND grade IN ('A', 'B')
@@ -36,7 +37,11 @@ description: Shortlist debtors who own property in a state from the stored, rank
    unknown, not zero. `deeds_after_debt` > 0 means a deed was recorded against an owned parcel
    after the first debt: check it (`--parcel`) before counting the equity.
    `same_name_bankruptcies` is the same name on a bankruptcy case in the state: a lead to
-   check, not a match. If `leads` is missing, run `uv run python -m equity.search_index
+   check, not a match. `gate_eligible` / `gate_blocks` are the action gate's verdict
+   (`equity.matching.gate`; NULL when no gate has run for the state): blocks list every
+   reason not to act yet, and an unknown blocks. Report them; never drop a block by
+   judgment. `deceased_flag` means a debtor record's name is on a death list (a name match
+   from `equity.matching.deaths`, not a confirmed identity): say so on the lead. If `leads` is missing, run `uv run python -m equity.search_index
    compact` (or `compact --only leads`). Buyer criteria live in `config/private/queries/`
    when the owner has set them; use them.
 2. **Drop rejects before verifying:** governments and agencies (CITY OF, COUNTY, STATE OF,

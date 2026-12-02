@@ -94,6 +94,8 @@ class Hit:
     matcher: str | None = None  # the matcher's strongest link for this party: decision rule
     person_id: str | None = None  # the matcher's merged person (people.parquet)
     bankruptcy: bool = False  # the matcher flagged a bankruptcy case for this party
+    gate: str | None = None  # equity.matching.gate: "eligible", or "blocked: <reasons>"
+    deceased: bool = False  # equity.matching.deaths: the name is on a death list
 
     @property
     def ref(self) -> str:
@@ -124,6 +126,12 @@ def _rows(con: duckdb.DuckDBPyConnection, sql: str, params: list[Any]) -> list[d
     cur = con.execute(sql, params)
     cols = [d[0] for d in cur.description]
     return [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
+
+
+def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
+    """Whether the index has this table (one built by an older version may lack it)."""
+    row = con.execute("SELECT count(*) FROM duckdb_tables() WHERE table_name = ?", [table])
+    return bool(row.fetchone()[0])  # type: ignore[index]
 
 
 def _in(values: Iterable[str]) -> str:
@@ -500,11 +508,26 @@ def _annotate_matcher(con: duckdb.DuckDBPyConnection, hits: list[Hit]) -> None:
     bk = {str(r[0]) for r in con.execute(
         "SELECT debtor_party_id FROM m_bankruptcy_flags "  # noqa: S608
         f"WHERE debtor_party_id IN {_in(ids)}").fetchall()}  # fmt: skip
+    gate: dict[str, tuple[bool, set[str]]] = {}
+    dead: set[str] = set()
+    if _has(con, "m_action_gate"):  # absent in an index built before the gate was loaded
+        sql = ("SELECT debtor_party_id, eligible, blocks FROM m_action_gate "  # noqa: S608
+               f"WHERE debtor_party_id IN {_in(ids)}")  # fmt: skip
+        for pid, eligible, blocks in con.execute(sql).fetchall():
+            ok, why = gate.get(str(pid), (False, set()))
+            gate[str(pid)] = (ok or bool(eligible), why | set(blocks or []))
+    if _has(con, "m_death_flags"):
+        sql = f"SELECT debtor_party_id FROM m_death_flags WHERE debtor_party_id IN {_in(ids)}"  # noqa: S608
+        dead = {str(r[0]) for r in con.execute(sql).fetchall()}
     for h in hits:
         if h.party_id in links:
             h.matcher = " ".join(links[h.party_id])
         h.person_id = person.get(h.party_id)
         h.bankruptcy = h.party_id in bk
+        if h.party_id in gate:
+            ok, why = gate[h.party_id]
+            h.gate = "eligible" if ok else "blocked: " + ", ".join(sorted(why))
+        h.deceased = h.party_id in dead
 
 
 def _addr_text(r: dict[str, Any]) -> str:
@@ -622,6 +645,14 @@ def matcher_view(con: duckdb.DuckDBPyConnection, party_id: str) -> dict[str, Any
     key = next((c for c in ("debtor_party_id", "party_id") if c in cols), None)
     out["transfers"] = _rows(con, f"SELECT * FROM m_transfer_flags WHERE {key} = ?",  # noqa: S608
                              [party_id]) if key else []  # fmt: skip
+    if _has(con, "m_action_gate"):  # absent in an index built before the gate was loaded
+        out["gate"] = _rows(con, "SELECT state, instrument_uid, parcel_uid, eligible, blocks, "
+                                 "as_of FROM m_action_gate WHERE debtor_party_id = ? "
+                                 "ORDER BY eligible DESC, parcel_uid, instrument_uid",
+                            [party_id])  # fmt: skip
+    if _has(con, "m_death_flags"):
+        out["deaths"] = _rows(con, "SELECT * FROM m_death_flags WHERE debtor_party_id = ?",
+                              [party_id])  # fmt: skip
     return {k: v for k, v in out.items() if v}
 
 
@@ -1229,6 +1260,12 @@ def _print_hits(hits: list[Hit]) -> None:
         links = "; ".join(b for b in bits if b) or "no links"
         print(f"{h.score:.2f} {h.rule:9} {h.raw_name}  [{h.state}] {h.address or ''}")
         print(f"     {links}  -> --show {h.ref}")
+        marks = [f"matcher {h.matcher}" if h.matcher else "",
+                 "bankruptcy flag" if h.bankruptcy else "",
+                 f"gate {h.gate}" if h.gate else "",
+                 "DECEASED FLAG (death list)" if h.deceased else ""]  # fmt: skip
+        if any(marks):
+            print("     " + "; ".join(m for m in marks if m))
 
 
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import re
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -98,6 +99,10 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
                 if r in refs]  # fmt: skip
         if "count" in x and len(hits) != x["count"]:
             out.append(f"search {x['query']!r}: {len(hits)} hits, want {x['count']}")
+        for ref, want in x.get("hits", {}).items():  # fields of one hit, by ref
+            hit = next((asdict(h) for h in hits if h.ref == ref), None)
+            out += ([f"search {x['query']!r}: no hit {ref}"] if hit is None
+                    else _check_fields(f"hit {ref}", hit, want))  # fmt: skip
         return out
     if kind == "grade":
         g = search.grade_pair(con, x["debtor"], x["owner"])

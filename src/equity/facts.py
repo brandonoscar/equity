@@ -74,6 +74,8 @@ def fact_sheet(
     if lead is None:
         return None
     gaps: list[str] = []
+    if lead.get("gate_eligible") is None:
+        gaps.append("action gate not run on these debtor records (equity.matching.gate)")
     debtors = list(lead["debtor_refs"] or [])
     owners = list(lead["owner_refs"] or [])
     names = pair_names(con, debtors[:MAX_PAIRS] + owners[:MAX_PAIRS])

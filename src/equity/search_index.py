@@ -128,6 +128,13 @@ CREATE TABLE IF NOT EXISTS m_bankruptcy_flags (state VARCHAR, person_id VARCHAR,
     status VARCHAR, decision VARCHAR);
 CREATE TABLE IF NOT EXISTS m_transfer_flags (state VARCHAR);
 CREATE TABLE IF NOT EXISTS m_mortgage_status (state VARCHAR);
+-- equity.matching.gate (every reason not to act yet on a debtor, debt and parcel; an
+-- unknown blocks) and equity.matching.deaths (the debtor's name on a death list).
+CREATE TABLE IF NOT EXISTS m_action_gate (state VARCHAR, debtor_party_id VARCHAR,
+    instrument_uid VARCHAR, parcel_uid VARCHAR, blocks VARCHAR[], eligible BOOLEAN,
+    as_of DATE);
+CREATE TABLE IF NOT EXISTS m_death_flags (state VARCHAR, debtor_party_id VARCHAR,
+    death_date DATE, source_id VARCHAR, debt_after_death BOOLEAN);
 CREATE TABLE IF NOT EXISTS nicknames (word VARCHAR, alt VARCHAR);
 -- Supplements: lake tables (or columns) the core tables leave out, loaded per source by
 -- index_supplements under their own version, so adding one never re-indexes the core.
@@ -923,7 +930,7 @@ def index_supplements(
 
 
 MATCHER = ("matches", "debtor_summary", "people", "person_of", "bankruptcy_flags",
-           "transfer_flags", "mortgage_status")  # fmt: skip
+           "transfer_flags", "mortgage_status", "action_gate", "death_flags")  # fmt: skip
 
 
 def index_matcher(
@@ -1394,6 +1401,15 @@ WITH c AS (  -- one state at a time ($state); lead ids are global (numbered over
     SELECT dp.lead_id, list(DISTINCT b.chapter || ' ' || coalesce(b.status, '')) AS flags
     FROM dp JOIN m_bankruptcy_flags b ON b.debtor_party_id = dp.pid
     GROUP BY dp.lead_id
+), gate AS (  -- equity.matching.gate on the debtor records: eligible rows, else why not
+    SELECT dp.lead_id, bool_or(g.eligible) AS gate_eligible,
+           list_sort(list_distinct(flatten(list(g.blocks)))) AS gate_blocks
+    FROM dp JOIN m_action_gate g ON g.debtor_party_id = dp.pid
+    GROUP BY dp.lead_id
+), dead AS (  -- equity.matching.deaths: a debtor record's name on a death list
+    SELECT dp.lead_id, min(f.death_date) AS death_date
+    FROM dp JOIN m_death_flags f ON f.debtor_party_id = dp.pid
+    GROUP BY dp.lead_id
 ), bkname AS (  -- the same name on a bankruptcy case in the state (a lead, not a match)
     SELECT c.lead_id, count(DISTINCT bc.case_uid) AS cases,
            max(bc.petition_on) AS last_petition_on,
@@ -1426,13 +1442,16 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        bk.flags AS matcher_bankruptcy, coalesce(bkname.cases, 0) AS same_name_bankruptcies,
        bkname.last_petition_on AS same_name_last_petition_on,
        bkname.any_discharge AS same_name_any_discharge,
-       c.matcher_auto_debtors, c.matcher_rules, c.debtor_refs, c.owner_refs, c.parcel_uids
+       gate.gate_eligible, gate.gate_blocks, dead.lead_id IS NOT NULL AS deceased_flag,
+       dead.death_date, c.matcher_auto_debtors, c.matcher_rules, c.debtor_refs,
+       c.owner_refs, c.parcel_uids
 FROM c
 LEFT JOIN lien USING (lead_id) LEFT JOIN mm USING (lead_id) LEFT JOIN addr USING (lead_id)
 LEFT JOIN zip USING (lead_id) LEFT JOIN eq USING (lead_id) LEFT JOIN hv USING (lead_id)
 LEFT JOIN xfer USING (lead_id)
 LEFT JOIN bk USING (lead_id) LEFT JOIN bkname USING (lead_id) LEFT JOIN behind USING (lead_id)
 LEFT JOIN occ USING (lead_id) LEFT JOIN dopen USING (lead_id)
+LEFT JOIN gate USING (lead_id) LEFT JOIN dead USING (lead_id)
 ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS LAST,
          debt_amount DESC NULLS LAST
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))

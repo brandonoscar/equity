@@ -152,10 +152,17 @@ def write_derived(lake: Path, derived: dict[str, dict[str, list[dict[str, Any]]]
         d.mkdir(parents=True, exist_ok=True)
         for stem, rows in files.items():
             cols = sorted({k for r in rows for k in r})
+            # a list is VARCHAR[] and a bool BOOLEAN (the gate's blocks, eligible); the rest
+            # text, cast by the index on load
+            kinds = {c: next((type(r[c]) for r in rows if r.get(c) is not None), str)
+                     for c in cols}  # fmt: skip
+            sql = {list: "VARCHAR[]", bool: "BOOLEAN"}
             con.execute("CREATE OR REPLACE TABLE t (" + ", ".join(
-                f'"{c}" VARCHAR' for c in cols) + ")")  # fmt: skip
+                f'"{c}" {sql.get(kinds[c], "VARCHAR")}' for c in cols) + ")")  # fmt: skip
             con.executemany(f"INSERT INTO t VALUES ({', '.join('?' for _ in cols)})",
-                            [[None if r.get(c) is None else str(r[c]) for c in cols]
+                            [[None if r.get(c) is None
+                              else [str(x) for x in r[c]] if kinds[c] is list
+                              else r[c] if kinds[c] is bool else str(r[c]) for c in cols]
                              for r in rows])  # fmt: skip
             con.execute(f"COPY t TO '{d / f'{stem}.parquet'}' (FORMAT parquet)")
     con.close()
