@@ -814,7 +814,9 @@ def show_parcel(
             {
                 "parcel_uid": x["parcel_uid"],
                 **d,
-                "released": key in released,
+                # a recorded release, or the record itself marked paid ("... (satisfied)")
+                "released": key in released
+                or str(d.get("doc_type_raw") or "").endswith("(satisfied)"),
                 "parties": [] if d["source_id"] in hidden else parties.get(key, []),
                 "restricted": d["source_id"] in hidden,
             }

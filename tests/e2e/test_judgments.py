@@ -43,15 +43,18 @@ WORLD: dict[str, dict[str, list[dict[str, Any]]]] = {
             {"instrument_uid": "r2", "doc_type": "RELEASE", "recorded_on": "2023-06-01"},
             {"instrument_uid": "i3", "doc_type": "ABSTRACT_OF_JUDGMENT",
              "recorded_on": "2024-03-01", "principal_amount": 7000},
-            {"instrument_uid": "i4", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-02-01"}],
+            {"instrument_uid": "i4", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-02-01"},
+            {"instrument_uid": "i5", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-02-02",
+             "doc_type_raw": "TEST BLIGHT JUDGMENT (satisfied)", "principal_amount": 500}],
         "instrument_party": [
             {"instrument_uid": "i1", "party_id": "d1", "role": "debtor"},
             {"instrument_uid": "i1", "party_id": "c1", "role": "creditor"},
             {"instrument_uid": "i2", "party_id": "d1", "role": "debtor"},
             {"instrument_uid": "i3", "party_id": "d1", "role": "debtor"},
-            {"instrument_uid": "i4", "party_id": "d1", "role": "debtor"}],
+            {"instrument_uid": "i4", "party_id": "d1", "role": "debtor"},
+            {"instrument_uid": "i5", "party_id": "d1", "role": "debtor"}],
         "instrument_parcel": [{"instrument_uid": u, "parcel_uid": "39001-0001"}
-                              for u in ("m1", "i1", "m2", "i2", "i4")],
+                              for u in ("m1", "i1", "m2", "i2", "i4", "i5")],
         "instrument_ref": [{"from_uid": "r2", "to_uid": "i2", "ref_type": "releases"}],
         "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", **ADDR},
                     {"address_id": "a2", "line1": "9 ELM TEST ST", **ADDR}],
@@ -67,7 +70,10 @@ def con(tmp_path: Path) -> Any:
 
 def test_judgment_rows(con: Any) -> None:
     rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
-    assert set(rows) == {f"{LIENS}:i1", f"{LIENS}:i3", f"{LIENS}:i4"}  # i2 is released
+    # i2 is released by a recorded release, i5 is marked paid in its own record
+    assert set(rows) == {f"{LIENS}:i1", f"{LIENS}:i3", f"{LIENS}:i4"}
+    docs = {d["instrument_uid"]: d for d in search.show_parcel(con, "39001-0001")[0]["documents"]}
+    assert docs["i5"]["released"] and docs["i2"]["released"] and not docs["i1"]["released"]
     # no amount recorded: equity behind it known, recoverable unknown (never the equity)
     nil = rows[f"{LIENS}:i4"]
     assert nil["equity_behind_lien"] is not None and nil["recoverable"] is None

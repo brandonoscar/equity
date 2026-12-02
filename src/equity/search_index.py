@@ -1387,6 +1387,7 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                       AND r.to_uid = i.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
 ), senior AS (  -- open encumbrances ahead of it: recorded earlier, or a tax lien
     SELECT ld.lead_id, ld.parcel_uid, ld.instrument_uid, sum(m.amount) AS known,
            count(*) FILTER (WHERE m.amount IS NULL) AS unknown
@@ -1400,6 +1401,7 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = m.source_id
                       AND r.to_uid = m.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
     GROUP BY ALL
 ), behind AS (  -- the best lien's equity behind it, net of only what is senior
     SELECT ld.lead_id, count(DISTINCT ld.instrument_uid) AS liens_on_owned_parcels,
@@ -1420,7 +1422,8 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     WHERE i.doc_type IN (__DEBT__)
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                       AND r.to_uid = i.instrument_uid
-                      AND r.ref_type IN ('releases', 'satisfies_judgment')))
+                      AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)')  -- marked paid
     GROUP BY lead_id
 ), mm AS (
     SELECT dp.lead_id, bool_or(m.decision = 'auto') AS auto, bool_or(m.decision <> 'auto') AS review
@@ -1575,6 +1578,7 @@ dp AS (
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                       AND r.to_uid = i.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
 ), jd AS (  -- one row per document (a document naming two of a lead's records once)
     SELECT lead_id, source_id, instrument_uid, any_value(doc_type) AS doc_type,
            any_value(doc_type_raw) AS doc_type_raw, any_value(recorded_on) AS recorded_on,
@@ -1604,6 +1608,7 @@ dp AS (
       AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = m.source_id
                       AND r.to_uid = m.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+      AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
     GROUP BY ALL
 ), pv AS (  -- the parcel's latest value: appraised, else assessed, with its year
     SELECT parcel_uid,

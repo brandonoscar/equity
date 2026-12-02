@@ -212,7 +212,8 @@ def priority_stack(
                i.amount,
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
-                       AND r.ref_type IN ('releases', 'satisfies_judgment')) AS released
+                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released
         FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
         WHERE x.parcel_uid = ? AND i.doc_type IN {_in(ENCUMBRANCES)}
         ORDER BY i.recorded_on NULLS LAST, i.instrument_uid
@@ -605,6 +606,7 @@ def creditor_portfolios(
               AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                               AND r.to_uid = i.instrument_uid
                               AND r.ref_type IN ('releases', 'satisfies_judgment'))
+              AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
         ), creditors AS (
             SELECT d.*, n.name_key AS creditor_key, n.raw_name AS creditor, n.name_flag
             FROM debts d

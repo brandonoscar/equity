@@ -110,7 +110,8 @@ def fact_sheet(
                i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount,
                EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
                        AND r.to_uid = i.instrument_uid
-                       AND r.ref_type IN ('releases', 'satisfies_judgment')) AS released,
+                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
+               OR coalesce(i.doc_type_raw, '') LIKE '%(satisfied)' AS released,
                (SELECT list(x.parcel_uid) FROM instrument_parcels x
                  WHERE x.source_id = i.source_id AND x.instrument_uid = i.instrument_uid)
                  AS recorded_against
