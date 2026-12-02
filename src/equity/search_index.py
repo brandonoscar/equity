@@ -337,8 +337,8 @@ INDEXED: dict[str, tuple[str, dict[str, str], bool]] = {
             "source_id": "source_id",
             "parcel_uid": "parcel_uid",
             "tax_year": "tax_year",
-            "appraised_total": "appraised_total",
-            "assessed_value": "assessed_value",
+            "appraised_total": "value_or_null(appraised_total)",
+            "assessed_value": "value_or_null(assessed_value)",
             "valid_from": "valid_from",
         },
         True,
@@ -589,6 +589,17 @@ def load_fts(con: duckdb.DuckDBPyConnection) -> None:
         con.execute("LOAD fts")
 
 
+def null_zero_values(con: duckdb.DuckDBPyConnection) -> int:
+    """Turn stored parcel values of 0 or less into NULL (unknown) in an index built before
+    the loader did so (value_or_null). Returns the rows changed; 0 once done."""
+    n = 0
+    for table in ("parcel_values", "value_history"):
+        for col in ("appraised_total", "assessed_value"):
+            row = con.execute(f"UPDATE {table} SET {col} = NULL WHERE {col} <= 0").fetchone()  # noqa: S608
+            n += int(row[0]) if row else 0
+    return n
+
+
 def build_docket_fts(con: duckdb.DuckDBPyConnection) -> int:
     """Full-text index (DuckDB's MIT `fts` extension: BM25, English stemming) over docket
     entry text, so a search can find cases whose docket says "final judgment", "writ of
@@ -672,6 +683,9 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
             {PHON_SQL}
             ELSE ph_w END;
         CREATE OR REPLACE {kind} sound_key(sk_w) AS soundex(phon_initial(sk_w));
+        -- A parcel value of 0 or less is a missing value (whole counties come through as 0),
+        -- never a $0 property: NULL, so equity reads unknown, not zero.
+        CREATE OR REPLACE {kind} value_or_null(vn_x) AS CASE WHEN vn_x > 0 THEN vn_x END;
     """)
     con.execute(f"""
         -- Generational suffixes a printed name carries (name_key drops them): 'JR', 'SR II'...
@@ -1069,7 +1083,7 @@ def _expr(sql: str, have: set[str]) -> str:
         args = [a.strip() for a in sql[len("coalesce(") : -1].split(",")]
         kept = [a for a in args if a in have]
         return f"coalesce({', '.join(kept)})" if kept else "NULL"
-    m = re.fullmatch(r"(name_key|name_flag)\((\w+)\)", sql)
+    m = re.fullmatch(r"(name_key|name_flag|value_or_null)\((\w+)\)", sql)
     col = m.group(2) if m else sql
     return sql if col in have else "NULL"
 
@@ -1103,7 +1117,8 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         where = "WHERE superseded_at IS NULL" if "superseded_at" in have else ""
         con.execute(f"""
             INSERT INTO parcel_values
-            SELECT source_id, parcel_uid, tax_year, appraised_total, assessed_value, {home}
+            SELECT source_id, parcel_uid, tax_year, value_or_null(appraised_total),
+                   value_or_null(assessed_value), {home}
             FROM read_parquet(?, union_by_name = true) {where}
             QUALIFY row_number() OVER (PARTITION BY parcel_uid
                                        ORDER BY tax_year DESC, valid_from DESC) = 1
@@ -1553,6 +1568,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
     tables (and skips the rest of the work)."""
     sync_restricted(con)  # the candidates view reads it: today's restricted_kinds
+    null_zero_values(con)
     if only is not None:
         keys = dict(SORT_KEYS)
         for table in only:
