@@ -1102,6 +1102,43 @@ def address_search(
     return {"parcels": parcels, "parties": parties}
 
 
+def docket_search(
+    con: duckdb.DuckDBPyConnection, query: str, state: str | None = None, limit: int = 25
+) -> list[dict[str, Any]]:
+    """Docket entries whose text matches the words (BM25 over docket_text, English stemming:
+    "garnishment" finds "garnishments"), best first, with the case and its parties. Raises
+    LookupError when the index has no docket text index (search_index compact builds it)."""
+    from equity.search_index import load_fts
+
+    if not _has(con, "docket_text"):
+        raise LookupError("no docket text index: run `search_index compact --only docket_fts`")
+    load_fts(con)
+    hide = not_restricted("t.source_id")
+    st = "AND s.state = ?" if state else ""
+    rows = _rows(con, f"""
+        SELECT score, t.source_id, t.case_uid, t.entry_no, t.entry_date, t.text, s.state
+        FROM (SELECT *, fts_main_docket_text.match_bm25(doc_id, ?) AS score FROM docket_text) t
+        JOIN sources s USING (source_id)
+        WHERE score IS NOT NULL {hide} {st}
+        ORDER BY score DESC, t.source_id, t.case_uid, t.entry_no LIMIT ?
+    """, [query, *([state.upper()] if state else []), limit])  # noqa: S608  # fmt: skip
+    cases = {r["case_uid"] for r in rows}
+    meta = {(r["source_id"], r["case_uid"]): r for r in _rows(con, f"""
+        SELECT source_id, case_uid, case_number, court_id, nature_of_suit, filed_on, status
+        FROM cases WHERE case_uid IN {_in(cases)}""", [])} if cases else {}  # noqa: S608  # fmt: skip
+    parties = _rows(con, f"""
+        SELECT source_id, case_uid, party_id, role FROM case_parties
+        WHERE case_uid IN {_in(cases)}""", []) if cases else []  # noqa: S608  # fmt: skip
+    who = names_by_party(con, [(p["source_id"], p["party_id"]) for p in parties])
+    for r in rows:
+        r.update(meta.get((r["source_id"], r["case_uid"]), {}))
+        r["parties"] = [f"{who.get((p['source_id'], p['party_id']))} ({p['role']})"
+                        for p in parties if (p["source_id"], p["case_uid"])
+                        == (r["source_id"], r["case_uid"])]  # fmt: skip
+        r["case_ref"] = f"{r['source_id']}:{r['case_uid']}"
+    return rows
+
+
 def names_by_party(con: duckdb.DuckDBPyConnection, records: Iterable[tuple[str, str]]
                    ) -> dict[tuple[str, str], str]:  # fmt: skip
     """Printed names of (source_id, party_id) records, by a literal party_id list (no join)."""
@@ -1293,6 +1330,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--kind", choices=("person", "org", "unknown", "business"))
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--address")
+    ap.add_argument("--docket", metavar="WORDS", help="full-text search of docket entries")
     ap.add_argument("--zip")
     ap.add_argument("--city")
     ap.add_argument("--show", help="source_id:party_id from a search hit")
@@ -1328,6 +1366,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         out = asdict(out)
     elif args.address:
         out = address_search(con, args.address, args.zip, args.city, args.limit)
+    elif args.docket:
+        try:
+            out = docket_search(con, args.docket, args.state, args.limit)
+        except LookupError as e:
+            print(e, file=sys.stderr)
+            return 1
     elif args.name:
         hits = search(con, args.name, args.state, args.kind, args.limit)
         if not args.json:

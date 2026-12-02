@@ -87,6 +87,8 @@ COLUMNS: dict[str, dict[str, str]] = {
                                  "certificate_no": "VARCHAR", "status_raw": "VARCHAR",
                                  "times_listed": "INTEGER", "observed_on": "DATE",
                                  "superseded_at": "TIMESTAMPTZ"},
+    "docket_entry": {"source_id": "VARCHAR", "case_uid": "VARCHAR", "entry_no": "INTEGER",
+                     "entry_date": "DATE", "text": "VARCHAR", "superseded_at": "TIMESTAMPTZ"},
     "house_price_index": {"source_id": "VARCHAR", "geo_level": "VARCHAR", "geo_id": "VARCHAR",
                           "year": "INTEGER", "period": "INTEGER", "index_value": "DOUBLE",
                           "annual_change_pct": "DOUBLE", "superseded_at": "TIMESTAMPTZ"},

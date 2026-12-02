@@ -236,6 +236,18 @@ value minus only what is senior to it) and ranks on it where known. The `forensi
 skill and the `asset-trace` workflow (gather, investigate, a skeptic per finding, dossier
 under `data/derived/forensic/`) build on these; the `equity-tools` MCP server exposes them.
 
+## Docket text search
+
+`uv run python -m equity.search --docket "final judgment" [--state FL] [--json]` searches the
+text of docket entries (273k entries today, mostly Citrus County civil, Hillsborough
+garnishments and bankruptcy court feeds) with DuckDB's full-text extension (`fts`, MIT): BM25
+ranking with English stemming, so "garnishment" also finds "garnishments". Each hit carries
+the case (number, court, filing date), its parties with their roles, and `case_ref`. Use it
+to find judgments, writs and satisfactions that the structured tables lack (many courts
+publish a judgment only as a docket line). `compact` builds the text index
+(`compact --only docket_fts` rebuilds just it, in seconds); without network on first use the
+extension cannot install and the build skips it. Restricted debt kinds are left out.
+
 ## FollowTheMoney export (OpenAleph and other FtM tools)
 
 `uv run python -m equity.ftm --ref <source_id:party_id>` or `--lead <lead_id>` writes what the
@@ -325,7 +337,7 @@ search only read).
 
 ## Licenses of what this uses
 
-Only permissive, redistributable licenses: DuckDB and its `httpfs` extension (MIT),
+Only permissive, redistributable licenses: DuckDB and its `httpfs` and `fts` extensions (MIT),
 mcp-server-motherduck (MIT), and data files with their notices in `src/equity/data/README.md`
 (the nickname list, Apache-2.0 as declared; the English legal forms of fingerprints'
 company-type table, MIT, used by `org_key`). Nothing copyleft and nothing on `ci/blocklist.toml` (no ML

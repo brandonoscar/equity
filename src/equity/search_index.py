@@ -572,6 +572,38 @@ def sync_restricted(con: duckdb.DuckDBPyConnection) -> None:
         con.executemany("INSERT INTO restricted_sources VALUES (?)", [[s] for s in rs])
 
 
+def load_fts(con: duckdb.DuckDBPyConnection) -> None:
+    """Load DuckDB's full-text search extension (MIT), installing it on first use."""
+    try:
+        con.execute("LOAD fts")
+    except duckdb.Error:
+        con.execute("INSTALL fts")
+        con.execute("LOAD fts")
+
+
+def build_docket_fts(con: duckdb.DuckDBPyConnection) -> int:
+    """Full-text index (DuckDB's MIT `fts` extension: BM25, English stemming) over docket
+    entry text, so a search can find cases whose docket says "final judgment", "writ of
+    garnishment" or "satisfaction" where the structured tables carry no such row. Rebuilt
+    from docket_entries (small: one row per entry). Returns the rows indexed, or -1 when the
+    extension cannot be installed (offline, first use): the rest of the index is unaffected
+    and the docket search says so."""
+    try:
+        load_fts(con)
+    except duckdb.Error:
+        return -1
+    con.execute("""
+        CREATE OR REPLACE TABLE docket_text AS
+        SELECT source_id || '|' || case_uid || '|' || coalesce(entry_no::VARCHAR, '')
+                 || '|' || row_number() OVER () AS doc_id,
+               source_id, case_uid, entry_no, entry_date, text
+        FROM docket_entries WHERE text IS NOT NULL AND trim(text) <> ''""")
+    con.execute("PRAGMA create_fts_index('docket_text', 'doc_id', 'text', "
+                "stemmer = 'english', overwrite = 1)")  # fmt: skip
+    row = con.execute("SELECT count(*) FROM docket_text").fetchone()
+    return int(row[0]) if row else 0
+
+
 def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.DuckDBPyConnection:
     """Open the catalog with the name and street macros the tables are keyed by."""
     if not read_only and isinstance(db, Path):
@@ -1511,6 +1543,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "word_edits":
                 fill_word_edits(con)
                 continue
+            if table == "docket_fts":
+                build_docket_fts(con)
+                continue
             if table == "leads":
                 store_leads(con, log=print)
                 continue
@@ -1530,6 +1565,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     con.execute("DROP TABLE word_sounds")
     con.execute("ALTER TABLE _ws RENAME TO word_sounds")
     fill_word_edits(con)
+    build_docket_fts(con)
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     con.execute("CREATE OR REPLACE TABLE debtor_owner_candidates AS "
                 "SELECT * FROM v_debtor_owner_candidates ORDER BY state, name_key")  # fmt: skip
