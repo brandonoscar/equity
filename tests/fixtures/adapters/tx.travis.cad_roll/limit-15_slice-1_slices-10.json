@@ -1,0 +1,580 @@
+{
+ "export": "https://traviscad.org/wp-content/largefiles/travis_SUPP%20336_2026_WEBSITE%20EXPORT_Renamed.zip",
+ "file_date": "2026-11-06",
+ "rows": [
+  {
+   "account": "144177",
+   "assessed": "1370000",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2026-02-06",
+     "number": "2026013300",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "1152486",
+   "land": "217514",
+   "mail_address1": "1352 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "1370000",
+   "owners": [
+    {
+     "mail_address1": "1352 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 635315",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5477 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144178",
+   "assessed": "1150000",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2025-05-23",
+     "number": "2025057937",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "918169",
+   "land": "231831",
+   "mail_address1": "6312 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "1150000",
+   "owners": [
+    {
+     "mail_address1": "6312 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 68F0D1",
+     "seq": 1
+    }
+   ],
+   "situs_address": "566 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144179",
+   "assessed": "976222",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2019-04-19",
+     "number": "2019056207",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "703058",
+   "land": "273164",
+   "mail_address1": "7000 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "976222",
+   "owners": [
+    {
+     "mail_address1": "7000 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER EDD772",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5295 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144180",
+   "assessed": "1212306",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2014-08-01",
+     "number": "2014114838TR",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "939863",
+   "land": "272443",
+   "mail_address1": "6496 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "1212306",
+   "owners": [
+    {
+     "mail_address1": "6496 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 44AFD5",
+     "seq": 1
+    }
+   ],
+   "situs_address": "4936 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144181",
+   "assessed": "1058251",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2024-02-16",
+     "number": "2024048290",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "781645",
+   "land": "276606",
+   "mail_address1": "212 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "1058251",
+   "owners": [
+    {
+     "mail_address1": "212 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER BFCB3E",
+     "seq": 1
+    }
+   ],
+   "situs_address": "7969 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144182",
+   "assessed": "782813",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2022-05-31",
+     "number": "2022098539",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "392733",
+   "land": "390080",
+   "mail_address1": "5837 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "782813",
+   "owners": [
+    {
+     "mail_address1": "5837 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER E13820",
+     "seq": 1
+    }
+   ],
+   "situs_address": "7954 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144183",
+   "assessed": "821094",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2020-01-30",
+     "number": "2020016835",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "438664",
+   "land": "382430",
+   "mail_address1": "2101 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "821094",
+   "owners": [
+    {
+     "mail_address1": "2101 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 098D20",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5097 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144184",
+   "assessed": "762186",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2009-10-23",
+     "number": "2009181159TR",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "391018",
+   "land": "371168",
+   "mail_address1": "2487 TEST ST",
+   "mail_address2": "",
+   "mail_city": "HOUSTON",
+   "mail_state": "TX",
+   "mail_zip": "77024",
+   "market": "762186",
+   "owners": [
+    {
+     "mail_address1": "2487 TEST ST",
+     "mail_address2": "",
+     "mail_city": "HOUSTON",
+     "mail_state": "TX",
+     "mail_zip": "77024",
+     "name": "TESTOWNER D98BBC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "8822 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144185",
+   "assessed": "667137",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2014-11-07",
+     "number": "2014168801TR",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "295062",
+   "land": "372075",
+   "mail_address1": "7090 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "667137",
+   "owners": [
+    {
+     "mail_address1": "7090 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 123A69",
+     "seq": 1
+    }
+   ],
+   "situs_address": "2115 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144186",
+   "assessed": "775692",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2020-09-22",
+     "number": "2020177031",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "403544",
+   "land": "372148",
+   "mail_address1": "4963 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "775692",
+   "owners": [
+    {
+     "mail_address1": "4963 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER BCA102",
+     "seq": 1
+    }
+   ],
+   "situs_address": "1642 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144187",
+   "assessed": "236819",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2016-08-01",
+     "number": "2016126684",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "236819",
+   "mail_address1": "813 TEST ST",
+   "mail_address2": "",
+   "mail_city": "AUSTIN",
+   "mail_state": "TX",
+   "mail_zip": "78741",
+   "market": "236819",
+   "owners": [
+    {
+     "mail_address1": "813 TEST ST",
+     "mail_address2": "",
+     "mail_city": "AUSTIN",
+     "mail_state": "TX",
+     "mail_zip": "78741",
+     "name": "TESTOWNER B5760A LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "3711 TEST ST",
+   "situs_city": "",
+   "situs_zip": "78734",
+   "state_class": "C1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144189",
+   "assessed": "574693",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2026-05-27",
+     "number": "2026065702",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "318926",
+   "land": "255767",
+   "mail_address1": "2818 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "574693",
+   "owners": [
+    {
+     "mail_address1": "2818 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 623DEC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "8183 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144190",
+   "assessed": "817780",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2012-07-20",
+     "number": "2012118266TR",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "568418",
+   "land": "252582",
+   "mail_address1": "2204 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "821000",
+   "owners": [
+    {
+     "mail_address1": "2204 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 2BD8D8",
+     "seq": 1
+    }
+   ],
+   "situs_address": "8246 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144191",
+   "assessed": "623591",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2009-10-14",
+     "number": "2009174892TR",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "376164",
+   "land": "247427",
+   "mail_address1": "3826 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "623591",
+   "owners": [
+    {
+     "mail_address1": "3826 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER FE42C8",
+     "seq": 1
+    }
+   ],
+   "situs_address": "608 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "144192",
+   "assessed": "581995",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2023-12-05",
+     "number": "2023136542",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "344395",
+   "land": "237600",
+   "mail_address1": "4847 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LAKEWAY",
+   "mail_state": "TX",
+   "mail_zip": "78734",
+   "market": "581995",
+   "owners": [
+    {
+     "mail_address1": "4847 TEST ST",
+     "mail_address2": "",
+     "mail_city": "LAKEWAY",
+     "mail_state": "TX",
+     "mail_zip": "78734",
+     "name": "TESTOWNER 51196D",
+     "seq": 1
+    }
+   ],
+   "situs_address": "1076 TEST ST",
+   "situs_city": "LAKEWAY",
+   "situs_zip": "78734",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  }
+ ],
+ "slice": [
+  1,
+  10
+ ]
+}

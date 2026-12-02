@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 068247",
+   "filed_amount": "327,616.88",
+   "filed_date": "2021-09-30",
+   "rank": "1",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 1B01B9",
+   "total_filed_balance_amount": "17,657,251.74",
+   "warrant_id": "E002887146W006"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 912B57",
+   "filed_amount": "3,795,672.70",
+   "filed_date": "2019-09-12",
+   "rank": "1",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 7C5FAB",
+   "total_filed_balance_amount": "17,657,251.74",
+   "warrant_id": "E300911274W001"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 068247",
+   "filed_amount": "13,419,511.26",
+   "filed_date": "2024-05-23",
+   "rank": "1",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 1B01B9",
+   "total_filed_balance_amount": "17,657,251.74",
+   "warrant_id": "E002887146W013"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 912B57",
+   "filed_amount": "3,795,672.70",
+   "filed_date": "2019-09-12",
+   "rank": "2",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 7C5FAB",
+   "total_filed_balance_amount": "17,598,093.28",
+   "warrant_id": "E300911274W001"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 068247",
+   "filed_amount": "13,419,511.26",
+   "filed_date": "2024-05-23",
+   "rank": "2",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 1B01B9",
+   "total_filed_balance_amount": "17,598,093.28",
+   "warrant_id": "E002887146W013"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 068247",
+   "filed_amount": "327,616.88",
+   "filed_date": "2021-09-30",
+   "rank": "2",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 1B01B9",
+   "total_filed_balance_amount": "17,598,093.28",
+   "warrant_id": "E002887146W006"
+  },
+  {
+   "county": "NASSAU",
+   "debtor": "TESTOWNER 27608B",
+   "filed_amount": "27,409.42",
+   "filed_date": "2023-12-13",
+   "rank": "4",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 2FBCE2",
+   "total_filed_balance_amount": "8,833,370.81",
+   "warrant_id": "E020258629W039"
+  },
+  {
+   "county": "NASSAU",
+   "debtor": "TESTOWNER 27608B",
+   "filed_amount": "11,920.55",
+   "filed_date": "2017-03-30",
+   "rank": "4",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 2FBCE2",
+   "total_filed_balance_amount": "8,833,370.81",
+   "warrant_id": "E020258629W022"
+  },
+  {
+   "county": "NASSAU",
+   "debtor": "TESTOWNER 27608B",
+   "filed_amount": "15,898.32",
+   "filed_date": "2015-07-06",
+   "rank": "4",
+   "tax_type": "Personal Income",
+   "taxpayer_name": "TESTOWNER 2FBCE2",
+   "total_filed_balance_amount": "8,833,370.81",
+   "warrant_id": "E020258629W021"
+  },
+  {
+   "county": "NASSAU",
+   "debtor": "TESTOWNER 27608B",
+   "filed_amount": "2,619,296.42",
+   "filed_date": "2017-06-08",
+   "rank": "4",
+   "tax_type": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 590536 LLC",
+   "total_filed_balance_amount": "8,833,370.81",
+   "warrant_id": "E020258629W025"
+  },
+  {
+   "county": "NASSAU",
+   "debtor": "TESTOWNER 27608B",
+   "filed_amount": "6,158,043.84",
+   "filed_date": "2017-03-30",
+   "rank": "4",
+   "tax_type": "Sales and Use",
+   "taxpayer_name": "TESTOWNER ABBDAE LLC",
+   "total_filed_balance_amount": "8,833,370.81",
+   "warrant_id": "E020258629W023"
+  },
+  {
+   "county": "WESTCHESTER",
+   "debtor": "TESTOWNER C9CEBF",
+   "filed_amount": "1,255,134.13",
+   "filed_date": "2023-11-29",
+   "rank": "8",
+   "tax_type": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 6EA257 INC",
+   "total_filed_balance_amount": "5,697,579.48",
+   "warrant_id": "E030147970W007"
+  },
+  {
+   "county": "WESTCHESTER",
+   "debtor": "TESTOWNER C9CEBF",
+   "filed_amount": "448,559.03",
+   "filed_date": "2023-04-12",
+   "rank": "8",
+   "tax_type": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 6EA257 INC",
+   "total_filed_balance_amount": "5,697,579.48",
+   "warrant_id": "E030147970W006"
+  },
+  {
+   "county": "WESTCHESTER",
+   "debtor": "TESTOWNER C9CEBF",
+   "filed_amount": "702,117.58",
+   "filed_date": "2023-02-15",
+   "rank": "8",
+   "tax_type": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 6EA257 INC",
+   "total_filed_balance_amount": "5,697,579.48",
+   "warrant_id": "E030147970W005"
+  },
+  {
+   "county": "WESTCHESTER",
+   "debtor": "TESTOWNER C9CEBF",
+   "filed_amount": "581,747.91",
+   "filed_date": "2023-01-25",
+   "rank": "8",
+   "tax_type": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 6EA257 INC",
+   "total_filed_balance_amount": "5,697,579.48",
+   "warrant_id": "E030147970W004"
+  }
+ ],
+ "url": "https://www.tax.ny.gov/enforcement/delinquent-taxpayers-individuals.htm"
+}

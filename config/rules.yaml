@@ -20,12 +20,23 @@ transfer_flags:
     same_mailing_address: null  # TODO(Brandon)
     debtor_is_member_or_agent_of_grantee_llc: null  # TODO(Brandon)
 
-valuation:
-  # Assessed-to-appraised ratio per state, when a source publishes appraised only.
-  assessed_ratio:
-    WV: null  # TODO(Brandon): statute says 60%? confirm and cite
+# No valuation adjustments (decision 2026-12-01): assessed values are never converted with a
+# state or town ratio or rolled forward with a price index. Each value is shown as its source
+# gives it, labelled assessed or appraised, with its source and date.
 
 priority:
   # Ordering rule for the lien stack. Only 'recording_date' is planned for v1.
   method: recording_date
   same_day_tiebreak: null  # TODO(Brandon): recorded_seq (book/page order) or instrument number?
+  # Classes that do not simply take their recording date's place (equity.rules.priority).
+  # A null here makes the ordering 'unknown' whenever a lien of that class is in the stack.
+  property_tax_first: null  # TODO(Brandon): true if unpaid property tax outranks every lien
+  # A purchase-money mortgage (recorded with the deed that bought the parcel) outranks
+  # judgment liens against the buyer recorded earlier.
+  purchase_money_over_prior_judgments: null  # TODO(Brandon): true/false
+  # Per state: months of HOA assessments that outrank the first mortgage (0 or a number);
+  # null: not decided. Only states listed here are known.
+  hoa_superpriority_months: {}  # TODO(Brandon), e.g. {NV: ..., CO: ...}
+  # Per state: true if a mechanics lien dates from the first work on the site (relation
+  # back), false if from its recording; null or absent: not decided.
+  mechanics_relation_back: {}  # TODO(Brandon)

@@ -1,0 +1,38 @@
+source_id: ri.warwick.parcels
+state: RI
+# City of Warwick (RI, Kent County) 'PiledParcels' (layer 20 of the city's AxisGISDataSync
+# service, published on the city's ArcGIS Online account by its GIS vendor CAI Technologies;
+# 'Parcel boundaries are piled up with all property addresses coming from the CAMA system',
+# refreshed periodically from AxisGIS; data edited 2026-11-30). 41,381 rows on 2026-12-02, one
+# per CAMA account and polygon (557 accounts have several polygons: the lowest OBJECTID1 is
+# kept); owner and co-owner, owner mailing address and property address on 40,313 rows. No values,
+# sale or tax-year fields. Homeowner_Side_Portion_* is the water service line material (lead
+# service line inventory), not an exemption, and is not mapped.
+layer_url: https://services.arcgis.com/FULpfKXdE8WhHh1Y/arcgis/rest/services/AxisGISDataSync/FeatureServer/20
+order_by: OBJECTID1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "003"}
+# CamaFullNumber is map-lot-unit ('212-0009-0000'), unique only within Warwick: the 'WK ' town
+# code (as RIDEM's PlatLot uses) keeps it apart from other Kent County towns. It does NOT match
+# RIDEM's Warwick PlatLot ('WK 212 5', no zero padding or unit), so these parcels do not join
+# to ri.statewide.parcels.
+parcel_id_prefix: "WK "
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OwnerName        # 'LAST, FIRST MIDDLE' for people
+  owner2: CoOwnerName      # filled on 13,937 rows
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  situs_line1: PropertyAddress   # '600 POTOWOMUT RD' (no city or ZIP; Potowomut addresses are postal East Greenwich)
+  situs_state: {const: RI}
+value_basis: "No value fields: the layer carries owners, mailing and property addresses, map sheet and parcel numbers only, so no assessment rows are written. Values are in Warwick's assessor database (not public as a layer)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1307d87ba0954b5da41f406db1bee077
+  summary: "City of Warwick ArcGIS Online account (user cai_Warwick, the city's AxisGIS deployment by CAI Technologies) public hosted feature service 'AxisGISDataSync' ('Parcels with AxisGIS derived attributes'; accessInformation and copyright 'CAI Technologies'), free, no login, token or fee; item modified 2026-05-15, data 2026-11-30. No licenseInfo and no use, resale, redistribution, commercial-use or mailing-list clause on the item or service (read 2026-12-02). The public viewer axisgis.com is NOT used: its robots.txt (200) allows only Googlebot, Bingbot and DuckDuckBot and disallows all other agents, so its own terms page was not read. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

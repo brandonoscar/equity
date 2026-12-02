@@ -159,6 +159,29 @@ def test_year_of_and_pii(tmp_path: Path) -> None:
     assert years == [2026]
 
 
+def test_parcel_id_prefix_makes_town_ids_county_unique(tmp_path: Path) -> None:
+    # A Rhode Island town's plat-lot ("22-94-0") is unique only within the town: the prefix
+    # gives the statewide PlatLot form ("CR 22-94-0" -> "CR22-94-0").
+    cls = adapter_for(load_config(_cfg(tmp_path, parcel_id_prefix="CR ")))
+    out = _rows(cls, [{"OID": 1, "PID": "22-94-0", "CO": "061", "TV": 5}])
+    uids = [r["parcel_uid"] for t, r in out if t == "parcel"]
+    assert uids == ["54061-CR22-94-0"]
+
+
+def test_present_code_is_a_yes_and_blank_is_unknown(tmp_path: Path) -> None:
+    # Pierce's senior exemption column: a code ('SA', 'PDLA') on exempt parcels, blank on the
+    # rest, which says nothing about owner occupancy.
+    fields = {"parcel_id": "PID", "total_value": "TV", "tax_year": {"const": 2026},
+              "homestead": {"present": "SR"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert "SR" in cls.fields
+    out = _rows(cls, [{"OID": 1, "PID": "1", "CO": "061", "TV": 5, "SR": "SA"},
+                      {"OID": 2, "PID": "2", "CO": "061", "TV": 5, "SR": " "},
+                      {"OID": 3, "PID": "3", "CO": "061", "TV": 5, "SR": None}])  # fmt: skip
+    flags = [r["homestead"] for t, r in out if t == "parcel_assessment"]
+    assert flags == [True, None, None]
+
+
 # --- every real state config ------------------------------------------------------------
 
 CONFIGS = config_paths()

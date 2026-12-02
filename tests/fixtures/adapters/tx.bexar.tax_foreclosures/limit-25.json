@@ -1,0 +1,215 @@
+{
+ "layer": "https://maps.bexar.org/arcgis/rest/services/CC/ForeclosuresProd/MapServer/1",
+ "rows": [
+  {
+   "ADDRESS": "1788 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2009TA102145",
+   "MONTH": 12,
+   "OBJECTID": 33222,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78223"
+  },
+  {
+   "ADDRESS": "6254 TEST ST",
+   "CITY": "HELOTES",
+   "DOC_NUMBER": "2017TA101463",
+   "MONTH": 12,
+   "OBJECTID": 33223,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78023"
+  },
+  {
+   "ADDRESS": "6915 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2018TA100097",
+   "MONTH": 12,
+   "OBJECTID": 33224,
+   "SCHOOL_DIST": "Harlandale ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78214"
+  },
+  {
+   "ADDRESS": "2652 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2019TA101864",
+   "MONTH": 12,
+   "OBJECTID": 33225,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78210"
+  },
+  {
+   "ADDRESS": "8144 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2020TA100418",
+   "MONTH": 12,
+   "OBJECTID": 33226,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78204"
+  },
+  {
+   "ADDRESS": "7140 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2020TA102023",
+   "MONTH": 12,
+   "OBJECTID": 33227,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78210"
+  },
+  {
+   "ADDRESS": "298 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2021TA101044",
+   "MONTH": 12,
+   "OBJECTID": 33228,
+   "SCHOOL_DIST": "Harlandale ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78211"
+  },
+  {
+   "ADDRESS": "1062 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2021TA101579",
+   "MONTH": 12,
+   "OBJECTID": 33229,
+   "SCHOOL_DIST": "Edgewood ISD (Bexar)",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78237"
+  },
+  {
+   "ADDRESS": "1133 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2023TA100774",
+   "MONTH": 12,
+   "OBJECTID": 33230,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78202"
+  },
+  {
+   "ADDRESS": "5259 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2023TA100829",
+   "MONTH": 12,
+   "OBJECTID": 33231,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78250"
+  },
+  {
+   "ADDRESS": "5544 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2023TA101590",
+   "MONTH": 12,
+   "OBJECTID": 33232,
+   "SCHOOL_DIST": "Harlandale ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78214"
+  },
+  {
+   "ADDRESS": "5015 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2024TA100001",
+   "MONTH": 12,
+   "OBJECTID": 33233,
+   "SCHOOL_DIST": "South San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78211"
+  },
+  {
+   "ADDRESS": "8260 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2024TA100512",
+   "MONTH": 12,
+   "OBJECTID": 33234,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78207"
+  },
+  {
+   "ADDRESS": "7344 TEST ST",
+   "CITY": "LEON VALLEY",
+   "DOC_NUMBER": "2025TA100655",
+   "MONTH": 12,
+   "OBJECTID": 33235,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78238"
+  },
+  {
+   "ADDRESS": "7271 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2025TA101578",
+   "MONTH": 12,
+   "OBJECTID": 33236,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78201"
+  },
+  {
+   "ADDRESS": "3199 TEST ST",
+   "CITY": "HELOTES",
+   "DOC_NUMBER": "2017TA101463",
+   "MONTH": 12,
+   "OBJECTID": 33237,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78023"
+  },
+  {
+   "ADDRESS": "4081 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2010TA103007",
+   "MONTH": 12,
+   "OBJECTID": 33238,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78201"
+  },
+  {
+   "ADDRESS": "3964 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2015TA103097",
+   "MONTH": 12,
+   "OBJECTID": 33239,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78201"
+  },
+  {
+   "ADDRESS": "3030 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "2016TA101576",
+   "MONTH": 12,
+   "OBJECTID": 33240,
+   "SCHOOL_DIST": "Harlandale ISD",
+   "TYPE": "TAX",
+   "YEAR": 2026,
+   "ZIP": "78221"
+  }
+ ],
+ "where": "1=1"
+}

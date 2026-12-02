@@ -1,0 +1,26 @@
+# Missouri Division of Alcohol and Tobacco Control, "Missouri Alcohol Licenses Not Renewed
+# for the New License Year" (data.mo.gov mtgj-bnbx): the alcohol licenses not yet renewed for
+# the license year beginning July 1, regenerated nightly from April to July and empty the
+# rest of the year (1 row on 2026-12-01). Same columns as mo.atc.renewed_licenses.
+# TODO(Brandon): the named person's role is not stated: a CONTACT.
+source_id: mo.atc.not_renewed_licenses
+state: MO
+jurisdiction: "29"
+portal: https://data.mo.gov
+dataset: mtgj-bnbx
+key: license_number
+id_prefix: "MO-ATC-NOT-RENEWED:"
+terms_url: https://data.mo.gov/Regulatory/Missouri-Alcohol-Licenses-Not-Renewed-for-the-New-/mtgj-bnbx
+terms_summary: "Missouri open data portal (Socrata, data.mo.gov), published by the Division of Alcohol and Tobacco Control, public, no login; no license text on the dataset (read 2026-12-01). data.mo.gov/robots.txt answers 200 and blocks only /browse? query variants (Crawl-delay: 1)."
+checked_on: 2026-12-01
+license:
+  name: [dba_name, licensee_name]
+  number: license_number
+  type: license_type
+  status_value: Not Renewed
+  address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}
+holders:
+  - {role: other, title: LICENSEE, name: licensee_name, address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}}
+  - {role: other, title: CONTACT, parts: {first: first_name, last: last_name}}
+pii_fields: [licensee_name, dba_name, first_name, last_name, street_number, street_name,
+             business_phone]

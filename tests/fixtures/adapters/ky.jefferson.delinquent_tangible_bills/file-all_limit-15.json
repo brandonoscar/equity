@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "account_balance": "13645.92",
+   "bill": "2025000000505",
+   "bill_number_name": "TESTOWNER F06414",
+   "parcel_id": "1513092",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER F65F88"
+  },
+  {
+   "account_balance": "810.73",
+   "bill": "2025000000506",
+   "bill_number_name": "TESTOWNER 683B7A INC",
+   "parcel_id": "9510275",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 8206E1 INC"
+  },
+  {
+   "account_balance": "5398.46",
+   "bill": "2025000000508",
+   "bill_number_name": "TESTOWNER D61F40 LLC",
+   "parcel_id": "1506693",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 8DD03D LLC"
+  },
+  {
+   "account_balance": "9.35",
+   "bill": "2025000000009",
+   "bill_number_name": "TESTOWNER 9D238D LLC",
+   "parcel_id": "6500774",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 688765 LLC"
+  },
+  {
+   "account_balance": "294.76",
+   "bill": "2025000000010",
+   "bill_number_name": "TESTOWNER 653BEF LLC",
+   "parcel_id": "9505802",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 84E4F7 LLC"
+  },
+  {
+   "account_balance": "101.61",
+   "bill": "2025000000011",
+   "bill_number_name": "TESTOWNER 5069D8 INC",
+   "parcel_id": "6500762",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 9185CA INC"
+  },
+  {
+   "account_balance": "1932.57",
+   "bill": "2025000000012",
+   "bill_number_name": "TESTOWNER AB2F94",
+   "parcel_id": "26505399",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER ED7F2C"
+  },
+  {
+   "account_balance": "384.96",
+   "bill": "2025000000013",
+   "bill_number_name": "TESTOWNER 36B146 LLC",
+   "parcel_id": "20507700",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 8575CB LLC"
+  },
+  {
+   "account_balance": "257.89",
+   "bill": "2025000000014",
+   "bill_number_name": "TESTOWNER E18637 PLLC",
+   "parcel_id": "23504868",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 2A4A89 PLLC"
+  },
+  {
+   "account_balance": "636.77",
+   "bill": "2025000000017",
+   "bill_number_name": "TESTOWNER 6CFD1E LLC",
+   "parcel_id": "15510309",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 791B9F LLC"
+  },
+  {
+   "account_balance": "2356.88",
+   "bill": "2025000000018",
+   "bill_number_name": "TESTOWNER FC267B CO",
+   "parcel_id": "24512280",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 18EA3D CO"
+  },
+  {
+   "account_balance": "164.46",
+   "bill": "2025000000021",
+   "bill_number_name": "TESTOWNER A9C4FE",
+   "parcel_id": "20515062",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 1F27C3"
+  },
+  {
+   "account_balance": "76.36",
+   "bill": "2025000000020",
+   "bill_number_name": "TESTOWNER DBA319",
+   "parcel_id": "6515055",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 1F27C3"
+  },
+  {
+   "account_balance": "1440.54",
+   "bill": "2025000000022",
+   "bill_number_name": "TESTOWNER 508971 LLC",
+   "parcel_id": "9501040",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 4E4BFE LLC"
+  },
+  {
+   "account_balance": "3592.08",
+   "bill": "2025000000023",
+   "bill_number_name": "TESTOWNER D5B4EA INC",
+   "parcel_id": "9506886",
+   "tax_year": "2025",
+   "taxpayer": "TESTOWNER 52CBF1 INC"
+  }
+ ],
+ "url": "https://www.jeffersoncountyclerk.org/files/assets/clerk/v/2/legal-records/documents/jefferson-tax-sale-eligible-bills-tangible.xlsx"
+}

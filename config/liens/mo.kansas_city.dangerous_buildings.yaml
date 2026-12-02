@@ -1,0 +1,33 @@
+source_id: mo.kansas_city.dangerous_buildings
+state: MO
+county_fips: "29095"
+# City of Kansas City, Missouri Neighborhoods and Housing Services "Dangerous Buildings List"
+# (data.kcmo.org ax3m-jhxx, 375 open cases opened 2006-03 to 2026-06 on 2026-12-01, updated
+# daily): buildings evaluated as candidates for demolition, with the case number, the date
+# the case was opened, its status (Ongoing Case, Pre-Bid Process Ongoing, Notice to Proceed
+# Issued...) and the address. The owner is given time to repair or demolish before the City
+# acts (summons, fines, demolition by City contractors, whose cost is billed to the owner);
+# the list is not a debt. No owner is named and the pin is the City's internal parcel
+# number, not a county parcel id: OTHER instruments in Jackson County, the property found by
+# its address (CITED PROPERTY), in no match run. A current list: read whole each time.
+portal: https://data.kcmo.org
+dataset: ax3m-jhxx
+order_by: [casenumber]
+select: [casenumber, address, zip_code, case_opened, statusofcase, pin, council_district,
+         neighborhood]
+date_field: case_opened
+single_partition: true
+uid: casenumber
+doc_type: OTHER
+doc_type_raw: {field: statusofcase}
+parties:
+  - role: other                 # the dangerous building; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city_const: KANSAS CITY, state_const: MO, zip: zip_code}
+extra_pii: [address]
+terms:
+  url: https://data.kcmo.org/d/ax3m-jhxx
+  summary: "City of Kansas City, Missouri Open Data (Socrata, data.kcmo.org), Neighborhoods and Housing Services, public, no login; dataset license Public Domain (read 2026-12-01). data.kcmo.org/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

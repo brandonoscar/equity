@@ -1,0 +1,36 @@
+source_id: wa.clark.taxlot_sales
+state: WA
+county_fips: "53011"
+# Clark County WA GIS 'Taxlots for Public Use' (ClarkWaGIS, ArcGIS Online, updated weekly;
+# 196,562 taxlots on 2026-12-01, 178,779 with a SaleDate, 176,356 with a SaleExcise): each
+# taxlot's latest sale date, sale amount and real estate excise tax (REET) affidavit number,
+# plus values, situs and MainOwnerID (an opaque owner key; the layer has every owner-related
+# field removed). Real property accounts only (AcctTypeDesc 'Real'; the 5,466 'Mobile Home'
+# accounts are stacked on the land parcel and left out). One DEED instrument per excise
+# affidavit number, linked to every taxlot that names it (a sale of several taxlots is one
+# instrument; the amount is read from its first row), with no parties and the sale amount as
+# consideration (0 = none). Rows with a sale date but no affidavit number (2,423) give no
+# instrument. Prop_id is the parcel number wa.statewide.parcels calls ORIG_PARCEL_ID
+# ('6000', '4010000'), so the lots are 53011-<Prop_id>.
+# TODO(Brandon): confirm the excise affidavit is a deed (REET affidavits also cover real
+# estate contracts and other transfers); loaded as DEED, the type is not published.
+api: arcgis
+layer_url: https://services2.arcgis.com/ylxwjFBdCPBzP16d/arcgis/rest/services/TaxlotsforPublicUse/FeatureServer/0
+where: "AcctTypeDesc = 'Real'"
+order_by: [OBJECTID]
+select: [OBJECTID, Prop_id, AcctTypeDesc, SaleDate, SaleAmount, SaleExcise]
+date_field: SaleDate
+partition: year
+first_year: 1957                 # earliest SaleDate on 2026-12-01; pre-1970 dates are negative
+uid: SaleExcise
+doc_type: DEED
+doc_type_raw: Clark County WA taxlot latest sale (REET excise affidavit)
+consideration: SaleAmount
+parties: []   # owner fields are removed from the public layer
+parcel: {kind: pin, field: Prop_id, county_fips: "53011"}   # = wa.statewide.parcels ORIG_PARCEL_ID
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d8c5df2e3c4540bea23a9b2f04493a89
+  summary: "Clark County WA GIS (ClarkWaGIS) public ArcGIS Online layer 'Taxlots for Public Use', free, no login, token or fee; updated weekly per the item. Item description (read 2026-12-01): 'All property owner-related information has been removed to ensure compliance with Washington State Law, RCW 46.52.070(8) [sic; the public records list rule is RCW 42.56.070(8)], and Washington State Office of the Attorney General opinion AGO 2019 No. 3'; owner names are released only on an email request to the Treasurer (not used). licenseInfo is a disclaimer only (no warranty of accuracy, reliability or timeliness; no liability); no license grant, resale or redistribution clause. No names are read. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

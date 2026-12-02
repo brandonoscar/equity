@@ -1,0 +1,46 @@
+# Hosts that were blocked when a source was researched, for a scheduled recheck
+# (equity.recheck). Some blocks are local to the build environment (a proxy refusal) or
+# temporary (maintenance), so a host listed here is probed again, politely, under the same
+# robots.txt rule as every fetch (docs/ops/robots_policy.md): robots.txt first, then one GET
+# of the probe URL only if robots allows it. Nothing is loaded; a host that answers is a
+# prompt to add or refresh its source by hand.
+#
+# blocked: proxy (refused by this environment's network proxy), maintenance (the host said
+#   it was down), robots_unreachable (robots.txt gave 5xx or no connection: disallowed)
+schema_version: 1
+hosts:
+  - id: sc.dor.mydorway
+    url: https://mydorway.dor.sc.gov/
+    blocked: proxy
+    since: 2026-12-01
+    for: SC DOR state tax lien listings
+  - id: tx.collin.open_data
+    url: https://data.collincountytx.gov/
+    blocked: proxy
+    since: 2026-12-01
+    for: Collin County TX building permits
+  - id: md.geodata
+    url: https://geodata.md.gov/imap/rest/services/PlanningCadastre/MD_PropertyData/MapServer?f=json
+    blocked: maintenance
+    since: 2026-11-20
+    for: Maryland statewide parcel layer (mirror mdgeodata.md.gov also listed in coverage notes)
+  - id: oh.sos.business_reports
+    url: https://www.ohiosos.gov/businesses/business-reports/
+    blocked: maintenance
+    since: 2026-12-01
+    for: Ohio business registry reports (every ohiosos.gov host was down)
+  - id: wi.milwaukee.open_data
+    url: https://data.milwaukee.gov/dataset/mprop
+    blocked: maintenance
+    since: 2026-12-01
+    for: Milwaukee MPROP and delinquent tax accounts
+  - id: hi.opendata
+    url: https://opendata.hawaii.gov/
+    blocked: maintenance
+    since: 2026-12-01
+    for: Hawaii state open data portal
+  - id: va.virginia_beach.gis
+    url: https://geo.vbgov.com/mapservices/rest/services?f=json
+    blocked: robots_unreachable
+    since: 2026-11-20
+    for: Virginia Beach city GIS layers (parcel sales load from ArcGIS Online instead)

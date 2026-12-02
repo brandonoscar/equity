@@ -26,6 +26,11 @@ jobs:
           set +e
           uv run --locked python -m equity.adapters.health > health.json
           echo "rc=$?" >> "$GITHUB_OUTPUT"
+      - name: recheck blocked hosts
+        # Hosts blocked when their sources were researched (config/rechecks.yaml), probed under
+        # the robots rule, and empty court RSS feeds; written to data/health/rechecks/<day>.json,
+        # which the next step stores with the health history. Never fails the job.
+        run: uv run --locked python -m equity.recheck || true
       - id: history
         # Row counts and fields per source, day by day (equity.health_history), kept in object
         # storage under health/. Compared with the previous day and with recent lake refreshes.

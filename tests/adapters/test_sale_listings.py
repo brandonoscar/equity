@@ -1,0 +1,303 @@
+"""Sheriff and commissioner sale listings read by the lien config `api: listing`: the
+OKCounties.org sale cards, the Iowa county-site module, Johnson County's PDF listing, a JSON
+list; sites with pages, row keys and the instruments they become."""
+
+from __future__ import annotations
+
+import json
+import zlib
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+from equity.adapters.base import FetchRequest
+from equity.adapters.liens import (
+    LienConfigError,
+    lien_adapter_for,
+    load_lien_config,
+    split_address,
+)
+from equity.adapters.sale_listings import (
+    caption_from_file,
+    county_sales,
+    first_date,
+    jcso_pdf,
+    json_rows,
+    okcounties,
+)
+
+CARD = """
+<tr class="cell-header"><td class="cell-title"><div>Plaintiff:</div><div>Defendant:</div></td>
+<td class="cell-title-data" colspan="3"><div>{plaintiff}</div><div>{defendant}</div></td></tr>
+<tr><td class="cell-title">Scheduled:</td><td>{when}</td>
+<td class="cell-title">Location:</td><td>{where}</td></tr>
+<tr><td class="cell-title">{case_label}</td><td><div>
+<a href="http://www1.odcr.com/search?court_code=021-&amp;case_number={case}">{case}</a></div></td>
+<td class="cell-title">Account #</td><td><a href="{account}">{account}</a></td></tr>
+<tr><td class="cell-title">Appraisal:</td><td>$40,000.00</td>
+<td class="cell-title">Bid Start:</td><td></td></tr>
+<tr><td class="cell-title">Purchased:</td><td>{paid}</td>
+<td class="cell-title">Purchased by:</td><td>{buyer}</td></tr>
+<tr class="cell-last"><td colspan="6"></td></tr>
+"""
+
+
+def _ok_page(*cards: Mapping[str, str]) -> bytes:
+    rows = "".join(CARD.format(**c) for c in cards)
+    body = f'<table class="table sale-table"><tbody>{rows}</tbody></table>' if cards else (
+        '<div class="text-center">No event found.</div>')  # fmt: skip
+    return f"<html><body><table><tr><td>menu</td></tr></table>{body}</body></html>".encode()
+
+
+CARD_A = {"plaintiff": "Acme Bank", "defendant": "Ann Roe Aka Ann B Roe; Bo Roe",
+          "when": "12/07/2026 10:00 AM", "where": "1 A St, Grove, Ok 74344",
+          "case_label": "Case #", "case": "CJ 15-147", "account": "0435-00-002-003-0-002-00",
+          "paid": "$90,000.00", "buyer": "Plaintiff"}  # fmt: skip
+CARD_B = {"plaintiff": "Zed Loans, Llc", "defendant": "Cy Poe", "when": "01/11/2027 10:00 AM",
+          "where": "", "case_label": "Case # / Parcel #",
+          "case": "CJ-2024-00087 0000-27-016-013-0-002-01", "account": "CJ-2024-00087",
+          "paid": "$", "buyer": ""}  # fmt: skip
+
+
+def test_okcounties_cards() -> None:
+    rows = okcounties(_ok_page(CARD_A, CARD_B))
+    assert [(r["plaintiff"], r["defendant"], r["sale_date"], r["case_number"], r["parcel"],
+             r["price_paid"], r["court_code"]) for r in rows] == [
+        ("Acme Bank", "Ann Roe Aka Ann B Roe; Bo Roe", "2026-12-07", "CJ-2015-147",
+         "0435-00-002-003-0-002-00", "$90,000.00", "021-"),
+        ("Zed Loans, Llc", "Cy Poe", "2027-01-11", "CJ-2024-87", "0000-27-016-013-0-002-01",
+         None, "021-")]  # fmt: skip
+    assert rows[0]["purchased_by"] == "Plaintiff" and rows[0]["appraisal"] == "$40,000.00"
+    assert okcounties(_ok_page()) == []
+
+
+SALES_PAGE = b"""<html><body><h2>Upcoming Sales</h2><div id="sheriffSales">
+<div class="sheriffSalesRow header"><div class="salesDate">Sale Date</div>
+<div class="salesAmount">Judgment Amount</div></div>
+<div class="sheriffSalesRow"><div class="salesDate"><strike>11/17/26</strike> <br>
+<b>1/12/27 &middot; 10:00am</b><br><img src="x.png">
+<a href="/files/sheriff_sales/acme_bank_vs_ann_roe_and_bo_roe_99200.pdf">Notice</a></div>
+<div class="salesAddress">1 A ST<br> SIOUX CITY , IA 51106 <br>
+<a href="https://g.test/app?parcelid=16-08-186-016">Property Details<i class="x"></i></a></div>
+<div class="salesAmount"><span class="salesLabel">Judgment Amount: </span>$143,921.09</div>
+</div></div>
+<h3>Recent Sales</h3><div id="sheriffSales">
+<div class="sheriffSalesRow alt"><div class="salesCase"> EQCV025283 <br>
+<a href="/files/sheriff_sales/_13744.pdf"><b>Notice</b></a></div>
+<div class="salesDate"> 11/4/26</strike> <br>9:00am </div>
+<div class="salesAddress">2 B Trail<br> Parnell, IA 52325 <br>
+<span>Sold to Zed Loans LLC for $45,000.00</span></div>
+<div class="salesAmount">$49,646.99</div></div>
+<div class="sheriffSalesRow"><div class="salesNumber">EQCV037368</div>
+<div class="salesName">ZED LOANS LLC VS CY POE ET AL</div>
+<div class="salesDate"><strike>3/26/26<br>1:00pm</strike><br><b>Cancelled</b></div>
+<div class="salesAddress">3 C ST<br> TIPTON, IA 52772 <br><b>SALE CANCELED</b></div>
+<div class="salesAmount">70,220.14 PLUS INTEREST</div></div>
+</div>
+<h2 id="sales">Upcoming Sales</h2><div id="sheriffSales"><div class="sheriffSale">
+<h3>December 1, 2026</strike> &middot; 10:00am</h3>
+<p><b>EQEQ041627</b><br> Pilot Bank vs Dee Fox; Eve Fox; Persons In Possession <br>
+ 4 D Ave, Ollie, IA 52576 </p>
+<p><a href="/files/sheriff_sales/pilot_bank_vs_dee_fox_18250.pdf">Sheriff Sale Details</a></p>
+</div></div></body></html>"""
+
+
+def test_county_sales_module_layouts() -> None:
+    rows = county_sales(SALES_PAGE)
+    got = [(r["section"], r["sale_date"], r["case_number"], r["caption"], r["caption_source"],
+            r["address"], r["judgment_amount"], r["buyer"], r["price"], r["status"], r["parcel"],
+            r["sale_key"]) for r in rows]  # fmt: skip
+    assert got == [
+        ("Upcoming Sales", "2027-01-12", None, "ACME BANK VS ANN ROE AND BO ROE", "file_name",
+         "1 A ST, SIOUX CITY , IA 51106", "143921.09", None, None, None, "16-08-186-016",
+         "acme_bank_vs_ann_roe_and_bo_roe_99200.pdf"),
+        ("Recent Sales", "2026-11-04", "EQCV025283", None, None, "2 B Trail, Parnell, IA 52325",
+         "49646.99", "Zed Loans LLC", "45,000.00", None, None, "EQCV025283"),
+        ("Recent Sales", "2026-03-26", "EQCV037368", "ZED LOANS LLC VS CY POE ET AL", "page",
+         "3 C ST, TIPTON, IA 52772", "70220.14", None, None, "cancelled", None, "EQCV037368"),
+        ("Upcoming Sales", "2026-12-01", "EQEQ041627",
+         "Pilot Bank vs Dee Fox; Eve Fox; Persons In Possession", "page",
+         "4 D Ave, Ollie, IA 52576", None, None, None, None, None, "EQEQ041627"),
+    ]  # fmt: skip
+
+
+def test_small_helpers() -> None:
+    assert caption_from_file("/files/sheriff_sales/a_bank_vs_doe_et_al_56372.pdf") == (
+        "A BANK VS DOE ET AL")  # fmt: skip
+    assert caption_from_file("/files/sheriff_sales/_47451.pdf") is None
+    assert caption_from_file(None) is None
+    assert first_date("1/5/27 10:00am") == "2027-01-05"
+    assert first_date("January 12, 2027") == "2027-01-12"
+    assert first_date("2/30/26") is None and first_date("soon") is None
+    assert json_rows(b'{"allSales": [{"case": "CJ-1"}, 3]}', "allSales") == [{"case": "CJ-1"}]
+    assert json_rows(b'[{"a": 1}]') == [{"a": 1}]
+    assert split_address("1831 Hale Ave. 40210", "street_zip") == {
+        "line1": "1831 Hale Ave.", "city": None, "state": None, "zip": "40210"}  # fmt: skip
+    assert split_address("No zip here", "street_zip")["line1"] == "No zip here"
+
+
+def _pdf(lines: list[list[tuple[float, float, str]]]) -> bytes:
+    """A one-page PDF placing each (x, y, text) run with Tm, compressed (FlateDecode)."""
+    ops = []
+    for line in lines:
+        for x, y, text in line:
+            esc = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+            ops.append(f"BT /F1 8 Tf 1 0 0 1 {x} {y} Tm ({esc}) Tj ET")
+    stream = zlib.compress("\n".join(ops).encode("latin-1"))
+    return (b"%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
+            b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n"
+            b"3 0 obj << /Type /Page /Parent 2 0 R /Contents 4 0 R "
+            b"/Resources << /Font << /F1 5 0 R >> >> >> endobj\n"
+            b"4 0 obj << /Length " + str(len(stream)).encode() + b" /Filter /FlateDecode >>\n"
+            b"stream\n" + stream + b"\nendstream endobj\n"
+            b"5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n"
+            b"trailer << /Root 1 0 R >>\n%%EOF\n")  # fmt: skip
+
+
+JCSO = _pdf([
+    [(333, 562, "Sheriff Sale Listing")],
+    [(42, 539, "11/10/2026"), (100, 539, "9:30 am"), (219, 540, "Case"),
+     (244, 541, "ZED TRUST NOT IN ITS INDIVIDUAL CAPACITY BUT SOLELY AS OWNER TRUSTEE")],
+    [(244, 530, "FOR ZED ACQUISITION TRUST")],
+    [(244, 520, "--VS--")],
+    [(244, 510, "ANN ROE AKA ANN B ROE")],
+    [(244, 500, "PARTIES IN POSSESSION OF 5 A LANE NORTH LIBERTY IA 52317 9 B AVE ")],
+    [(244, 490, "IOWA CITY IA 52241")],
+    [(244, 480, "BO ROE")],
+    [(168, 470, "Property Location"), (244, 470, "5 A LANE, NORTH LIBERTY, IOWA 52317")],
+    [(206, 460, "Attorney"), (244, 460, "DOE, JO (319) 555-0100"),
+     (619, 460, "Original Sale Date"), (701, 460, "10/27/2026")],
+    [(166, 450, "Judgment Amount"), (244, 450, "$1,094,563.80"), (356, 450, "Redemption"),
+     (409, 450, "NONE"), (616, 450, "Status"), (647, 450, "POSTPONED")],
+    [(208, 440, "Sold To"), (244, 440, "CY POE"), (621, 440, "Price"), (699, 440, "$276,000.00")],
+    [(37, 42, "Printed: Monday, November 30,2026"), (714, 42, "Page 1 of 1")],
+])  # fmt: skip
+
+
+def test_jcso_pdf_listing() -> None:
+    assert jcso_pdf(JCSO) == [{
+        "sale_date": "2026-11-10",
+        "plaintiff": ("ZED TRUST NOT IN ITS INDIVIDUAL CAPACITY BUT SOLELY AS OWNER TRUSTEE "
+                      "FOR ZED ACQUISITION TRUST"),
+        "defendants": "ANN ROE AKA ANN B ROE | BO ROE",
+        "property_location": "5 A LANE, NORTH LIBERTY, IA 52317",
+        "attorney": "DOE, JO (319) 555-0100", "original_sale_date": "2026-10-27",
+        "judgment_amount": "$1,094,563.80", "redemption": "NONE", "status": "POSTPONED",
+        "sold_to": "CY POE", "price": "$276,000.00",
+    }]  # fmt: skip
+    assert jcso_pdf(_pdf([[(10, 10, "nothing here")]])) == []
+
+
+def _cfg(tmp_path: Path, **over: Any) -> Path:
+    base: dict[str, Any] = {
+        "source_id": "zz.test.sales", "state": "OK", "county_fips": "40", "api": "listing",
+        "parser": "okcounties", "url": "https://www.sites.test/",
+        "site_urls": ["https://{site}.sites.test/sales",
+                      "https://{site}.sites.test/sales/archived?page={page}"],
+        "sites": {"delaware": "Delaware", "mccurtain": {"county": "McCurtain"}},
+        "row_key": ["county", "case_number"], "county_name_field": "county",
+        "address_split": {"field": "location", "prefix": "prop_"},
+        "date_field": "sale_date", "uid": "row_key", "doc_type": "EXECUTION",
+        "doc_type_raw": "sale", "consideration": "price_paid",
+        "parties": [
+            {"role": "debtor", "name": "defendant", "split": "; ", "cut_at": " Aka ",
+             "address": {"line1": "prop_line1", "city": "prop_city", "state_const": "OK",
+                         "zip": "prop_zip"}},
+            {"role": "creditor", "name": "plaintiff"},
+            {"role": "other", "name": "purchased_by"}],
+        "skip_names": ["Plaintiff"],
+        "parcel": {"kind": "pin", "field": "parcel"},
+        "terms": {"summary": "s", "checked_on": "2026-12-01", "cost_model": "free"},
+    }  # fmt: skip
+    base.update(over)
+    path = tmp_path / "z.yaml"
+    path.write_text(yaml.safe_dump(base))
+    return path
+
+
+def _client(routes: Mapping[str, bytes], seen: list[str] | None = None) -> Any:
+    from equity.adapters.http import PoliteClient
+
+    def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("robots.txt"):
+            return 404, b"", ""
+        if seen is not None:
+            seen.append(url)
+        return (200, routes[url], "") if url in routes else (404, b"", "")
+
+    return PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+
+
+def test_listing_sites_pages_and_instruments(tmp_path: Path) -> None:
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path)))
+    assert list(cls().partitions()) == [{"site": "delaware"}, {"site": "mccurtain"}]
+    page2 = _ok_page({**CARD_B, "case": "CJ-2023-9", "case_label": "Case #", "account": ""})
+    routes = {
+        "https://delaware.sites.test/sales": _ok_page(CARD_A),
+        "https://delaware.sites.test/sales/archived?page=1": _ok_page(CARD_B),
+        "https://delaware.sites.test/sales/archived?page=2": page2,
+        "https://delaware.sites.test/sales/archived?page=3": page2,  # repeats: the end
+        "https://mccurtain.sites.test/sales": _ok_page(),
+        "https://mccurtain.sites.test/sales/archived?page=1": _ok_page(),
+    }  # fmt: skip
+    seen: list[str] = []
+    a = cls(_client(routes, seen))
+    fetched = a.fetch(FetchRequest({"site": "delaware"}))
+    assert seen == [u for u in routes if u.startswith("https://delaware")]
+    body = json.loads(fetched.content)
+    assert [r["row_key"] for r in body["rows"]] == [
+        "Delaware-CJ-2015-147",
+        "Delaware-CJ-2024-87",
+        "Delaware-CJ-2023-9",
+    ]
+    assert body["rows"][0]["listing_url"] == "https://delaware.sites.test/sales"
+    assert body["rows"][0]["prop_city"] == "Grove"
+    out = [(r.table, dict(r.row)) for r in a.normalize(fetched)]
+    inst = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["instrument_number"])
+    assert [(r["instrument_number"], r["jurisdiction"], str(r["recorded_on"]),
+             r["consideration"]) for r in inst] == [
+        ("Delaware-CJ-2015-147", "40041", "2026-12-07", 90000),
+        ("Delaware-CJ-2023-9", "40041", "2027-01-11", None),
+        ("Delaware-CJ-2024-87", "40041", "2027-01-11", None)]  # fmt: skip
+    names = {(r["raw_name"]) for t, r in out if t == "party"}
+    assert names == {"Acme Bank", "Ann Roe", "Bo Roe", "Zed Loans, Llc", "Cy Poe"}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert lots == {"40041-0000-27-016-013-0-002-01", "40041-0435-00-002-003-0-002-00"}
+    empty = a.fetch(FetchRequest({"site": "mccurtain"}))
+    assert json.loads(empty.content)["rows"] == [] and list(a.normalize(empty)) == []
+    health = cls(_client(routes)).health()
+    assert health.ok and "row_key" in health.shape
+    quiet = {u: _ok_page() for u in routes}
+    assert cls(_client(quiet)).health().detail == "no rows"
+    with pytest.raises(LienConfigError, match="no site"):
+        a.fetch(FetchRequest({"site": "nowhere"}))
+
+
+def test_listing_single_url_json_and_errors(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, parser="json", rows_key="allSales", url="https://j.test/Read.php",
+               sites=None, site_urls=None, row_key=None, county_name_field=None,
+               county_fips="40013", uid="case", date_field="date", consideration=None,
+               amount="details", amount_in_text=True, address_split=None, parcel=None,
+               parties=[{"role": "debtor", "name": "defendant"},
+                        {"role": "creditor", "name": "plantiff"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    assert list(cls().partitions()) == [{"site": "all"}]
+    doc = {"allSales": [{"case": "CJ-2026-68", "date": "2026-12-04", "plantiff": "Acme Bank",
+                         "defendant": "Ann Roe", "details": "OWED $174,748.60"}]}  # fmt: skip
+    a = cls(_client({"https://j.test/Read.php": json.dumps(doc).encode()}))
+    out = [(r.table, dict(r.row)) for r in a.normalize(a.fetch(FetchRequest({"site": "all"})))]
+    inst = [r for t, r in out if t == "instrument"]
+    assert [(r["instrument_number"], str(r["principal_amount"])) for r in inst] == [
+        ("CJ-2026-68", "174748.60")
+    ]
+    assert cls().source_row()["access_method"] == "html"
+    with pytest.raises(LienConfigError, match="HTTP 404"):
+        cls(_client({})).fetch(FetchRequest({"site": "all"}))
+    bad = lien_adapter_for(load_lien_config(_cfg(tmp_path, parser="nope")))
+    with pytest.raises(LienConfigError, match="unknown listing parser"):
+        bad(_client({"https://delaware.sites.test/sales": b"x"})).fetch(
+            FetchRequest({"site": "delaware"})
+        )

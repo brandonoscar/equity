@@ -1,6 +1,6 @@
 # Proposal: a "check before acting" flag from the Cook County death lists
 
-Status: **proposal for the owner**. Nothing is matched; `death_record` is only loaded. Counts
+Status: **built as a warning (2026-12-01), display choices open for the owner.** `equity.matching.deaths` writes `death_flags.parquet` for runs a death list covers (IL-COOK): every person debtor whose name has the same words as a death record, with `name_words` and `debt_after_death` so either limit below is a filter. The action gate blocks any flagged debtor until someone checks probate; nothing is removed from matches or amounts. Counts
 measured 2026-11-27 against the IL-COOK debtor sources loaded locally:
 `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`.
 

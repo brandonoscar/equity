@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import re
 
-from equity.schema.enums import DOC_TYPES, REF_TYPES
+import pytest
+
+from equity.schema.enums import DOC_TYPES, REF_TYPES, VOCABULARIES
 
 
 def _check_values(con, table: str, column: str) -> set[str]:  # type: ignore[no-untyped-def]
@@ -17,7 +19,8 @@ def _check_values(con, table: str, column: str) -> set[str]:  # type: ignore[no-
         ).fetchall()
     ]
     for text in texts:
-        m = re.search(rf"\b{column}\s+IN\s*\((.*?)\)\)?$", text, flags=re.S)
+        # DuckDB quotes column names that are keywords ("level", "event", "role").
+        m = re.search(rf"(?<!\w){column}\"?\s+IN\s*\((.*?)\)\)?$", text, flags=re.S)
         if m:
             return set(re.findall(r"'([^']+)'", m.group(1)))
     raise AssertionError(f"no IN-list CHECK on {table}.{column}: {texts}")
@@ -29,3 +32,8 @@ def test_doc_types_match_sql(empty_db) -> None:  # type: ignore[no-untyped-def]
 
 def test_ref_types_match_sql(empty_db) -> None:  # type: ignore[no-untyped-def]
     assert _check_values(empty_db, "instrument_ref", "ref_type") == set(REF_TYPES)
+
+
+@pytest.mark.parametrize(("table", "column"), sorted(VOCABULARIES))
+def test_v0025_vocabularies_match_sql(empty_db, table: str, column: str) -> None:  # type: ignore[no-untyped-def]
+    assert _check_values(empty_db, table, column) == set(VOCABULARIES[(table, column)])

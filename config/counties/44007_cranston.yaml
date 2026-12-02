@@ -1,0 +1,44 @@
+source_id: ri.cranston.parcels
+state: RI
+# City of Cranston (RI, Providence County) 'Parcels_RIGIS' on the city's own ArcGIS Server
+# (layer 54 of Parcels/FeatureServer; ArcGIS Online item 'Cranston Parcels (RIGIS Format)'):
+# parcel polygons in the RIGIS parcel schema joined to the Assessor's CAMA extract, one row per
+# assessment account (condominium units stacked). 36,632 rows on 2026-12-02; 33,355 with a CAMA
+# account (CAMAExtract_PropID), all with owner 1 and TaxRollYear 2026; the 3,277 rights of way,
+# water and paper streets without one are skipped. Owners 1-2, owner mailing address, property
+# address, land and total assessed value, last deed book and page, state and municipal use
+# codes. The city's tax assessor page links its GIS tax map and posts the 2026 roll as PDF.
+layer_url: https://arcgisserver.cranstonri.org/arcgis/rest/services/Parcels/FeatureServer/54
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 8000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "007"}
+# PropID is plat-lot-unit ('22-94-0'), unique only within Cranston; with the town code it is
+# the statewide PlatLot ('CR 22-94-0', 1 match each for the samples checked on 2026-12-02), so
+# Cranston and ri.statewide.parcels both give 44007-CR22-94-0.
+parcel_id_prefix: "CR "
+fields:
+  parcel_id: CAMAExtract_PropID
+  owner1: CAMAExtract_Owner1
+  owner2: CAMAExtract_Owner2       # second owner line, e.g. 'MIKHAIL KOLKER JT'
+  mail_line1: CAMAExtract_OwnerAddress
+  mail_city: CAMAExtract_OwnerCity
+  mail_state: CAMAExtract_OwnerState
+  mail_zip: CAMAExtract_OwnerZip   # ' 02921' or '02921-3606'
+  situs_line1: CAMAExtract_ParcAddress   # '44 GLENHAM ROAD' (no city or ZIP in the layer)
+  situs_city: {const: CRANSTON}
+  situs_state: {const: RI}
+  land_value: CAMAExtract_AssessedValueLand
+  total_value: CAMAExtract_AssessedValueTotal
+  deed_book: CAMAExtract_LastBook   # filled on 20,612 rows
+  deed_page: CAMAExtract_LastPage
+  land_use_code: CAMAExtract_MuniUseCode    # '1010'
+  land_use_desc: CAMAExtract_MuniUseCodeDesc   # 'SINGLE FAM MDL01'
+  tax_year: CAMAExtract_TaxRollYear
+value_basis: "CAMAExtract_AssessedValueTotal / CAMAExtract_AssessedValueLand = the Cranston Tax Assessor's total and land assessed values on the tax roll of CAMAExtract_TaxRollYear (2026 on every CAMA row; Rhode Island assesses at full and fair cash value, R.I.G.L. 44-5-12, as of December 31 of the prior year). CAMAExtract_AssessedValueBuildi is empty on every row (building value = total - land). Last sale date and price, building characteristics and areas are not mapped. No exemption or homestead field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6644bd27394f4ae5a7dd59294d409293
+  summary: "City of Cranston ArcGIS Server arcgisserver.cranstonri.org, public FeatureServer 'Parcels' layer 54 'Parcels_RIGIS' (ArcGIS Online item 'Cranston Parcels (RIGIS Format)', owner mgiarrusso, modified 2026-01-16), free, no login, token or fee. Neither the item (no licenseInfo, accessInformation or description) nor the service (empty description, copyright and documentInfo) carries a license, disclaimer or use clause (read 2026-12-02); no resale, redistribution, commercial-use or mailing-list clause found. The city's Tax Assessor page links the GIS tax map and the 2026 real estate tax roll. arcgisserver.cranstonri.org/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

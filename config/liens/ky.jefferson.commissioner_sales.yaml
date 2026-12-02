@@ -1,0 +1,37 @@
+source_id: ky.jefferson.commissioner_sales
+state: KY
+county_fips: "21111"   # Jefferson County (Louisville)
+# Jefferson Circuit Court Master Commissioner, upcoming judicial sales (jeffcomm.org, the
+# 'Upcoming Sales' page's download docs/webPush.csv; 90 rows for the 2026-12-11 and 2027-01-08
+# sales on 2026-12-01). Each row: circuit court case number (26CI400113), division, the caption
+# 'PLAINTIFF vs. DEFENDANT, ET AL.', the plaintiff's attorney, sale date, docket number, the
+# property address ('1831 Hale Ave. 40210') and WITHDRAWN when the sale is off. In Kentucky a
+# commissioner's sale is ordered by a circuit court judgment (mortgage foreclosures, and
+# delinquent-tax and code-lien foreclosures brought by the Commonwealth and Louisville Metro).
+# One EXECUTION instrument per case (a case with several counts is one instrument), dated by the
+# sale, the plaintiff as creditor and the first named defendant (', ET AL.' cut) as debtor at
+# the property. Past results with prices and purchasers: ky.jefferson.commissioner_sale_results.
+# The list is replaced before each sale: refreshed whole and snapshotted. Debt kind: foreclosure.
+api: csv
+url: https://www.jeffcomm.org/docs/webPush.csv
+us_dates: [expr1]
+caption_field: expr5
+address_split: {field: exp4, prefix: prop_, form: street_zip}
+date_field: expr1
+uid: case
+doc_type: EXECUTION
+doc_type_raw: Jefferson Circuit Court Master Commissioner sale
+parties:
+  - role: debtor
+    name: caption_defendant
+    cut_at: ", ET AL"
+    address: {line1: prop_line1, city_const: LOUISVILLE, state_const: KY, zip: prop_zip}
+  - role: creditor
+    name: caption_plaintiff
+extra_pii: [expr5, exp4, attorney]
+terms:
+  url: https://www.jeffcomm.org/upcoming-sales.php
+  summary: "Jefferson Circuit Court Master Commissioner (Louisville, KY) public website: upcoming-sales CSV and past auction results, free, no login, token, CAPTCHA or fee. No license or reuse terms posted; internal use only, not redistributed. www.jeffcomm.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
