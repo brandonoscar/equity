@@ -1,4 +1,5 @@
-"""Text and simple tables from machine-generated PDFs, with the standard library only.
+"""Text and simple tables from machine-generated PDFs, with the standard library only (or,
+for a source whose config sets pdf_engine: pdfminer, with pdfminer.six: see pdf_engine).
 
 Enough of PDF for a report printed straight to PDF (a state agency's list): the page content
 streams are decoded (ASCII85Decode, as Oracle Reports writes them) and inflated (FlateDecode),
@@ -16,9 +17,14 @@ only literal parsing is done.
 from __future__ import annotations
 
 import base64
+import io
 import re
 import zlib
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
+from typing import Any
 
 MAX_STREAM = 50_000_000  # bytes after inflating one stream
 OBJ = re.compile(rb"(?<![0-9])(\d+)\s+(\d+)\s+obj\b(.*?)\bendobj", re.S)
@@ -299,6 +305,71 @@ class _Resources:
         return data, _Resources.of(res, self.objs), matrix
 
 
+ENGINES = ("builtin", "pdfminer")
+_ENGINE: ContextVar[str] = ContextVar("pdf_engine", default="builtin")
+
+
+@contextmanager
+def pdf_engine(name: str) -> Iterator[None]:
+    """Read PDFs with `name` inside the block: 'builtin' (this module's reader, the default)
+    or 'pdfminer' (pdfminer.six, for fonts and encodings the built-in reader cannot decode).
+    A source picks one with the `pdf_engine` config key; every function here follows it."""
+    if name not in ENGINES:
+        raise ValueError(f"pdf_engine must be one of {ENGINES}, not {name!r}")
+    token = _ENGINE.set(name)
+    try:
+        yield
+    finally:
+        _ENGINE.reset(token)
+
+
+def _pdfminer_texts(pdf: bytes, gap: float = 1.0, space: float = 0.25) -> list[Text]:
+    """Text runs read with pdfminer.six (no layout analysis): glyphs in drawing order, one
+    run while each glyph sits on the same baseline and starts within `gap` x the font size
+    of the previous glyph's end; a space is put in a run where the step is over `space` x
+    the size and the file drew no space glyph. A run's x and y are its first glyph's origin
+    (the text position, as the built-in reader gives) and its end is the last glyph's right
+    edge."""
+    from pdfminer.high_level import extract_pages
+    from pdfminer.layout import LTChar, LTContainer, LTItem
+
+    out: list[Text] = []
+
+    def glyphs(item: LTItem) -> Iterator[LTChar]:
+        if isinstance(item, LTChar):
+            yield item
+        elif isinstance(item, LTContainer):
+            for child in item:
+                yield from glyphs(child)
+
+    for page_no, page in enumerate(extract_pages(io.BytesIO(pdf), laparams=None)):
+        run: list[LTChar] = []
+        for ch in glyphs(page):
+            if run:
+                last = run[-1]
+                same_line = abs(ch.matrix[5] - last.matrix[5]) <= 0.5
+                step = ch.matrix[4] - last.x1
+                if not same_line or step > gap * max(last.size, 1.0) or step < -1.0:
+                    out.append(_glyph_run(run, page_no, space))
+                    run = []
+            run.append(ch)
+        if run:
+            out.append(_glyph_run(run, page_no, space))
+    return out
+
+
+def _glyph_run(run: list[Any], page: int, space: float) -> Text:
+    """One run of pdfminer glyphs as a Text (see _pdfminer_texts)."""
+    parts: list[str] = []
+    for prev, ch in zip([None, *run[:-1]], run, strict=True):
+        if (prev is not None and ch.get_text() != " " and prev.get_text() != " "
+                and ch.matrix[4] - prev.x1 > space * max(prev.size, 1.0)):  # fmt: skip
+            parts.append(" ")
+        parts.append(ch.get_text())
+    return Text(float(run[0].matrix[4]), float(run[0].matrix[5]), "".join(parts), page,
+                float(run[-1].x1))  # fmt: skip
+
+
 def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     """Every text run on every page, with its starting position in user space.
 
@@ -306,7 +377,10 @@ def page_texts(pdf: bytes, advance: bool = False) -> list[Text]:
     word spacing, TJ adjustments): the run's `end` is set and the text position moves past
     it, as a viewer does, so a second run shown without a new position starts where the
     first ended. Off by default: callers that read columns by x keep the start positions
-    they were written against."""
+    they were written against. Under pdf_engine('pdfminer') the runs come from pdfminer.six
+    and always carry their end."""
+    if _ENGINE.get() == "pdfminer":
+        return _pdfminer_texts(pdf)
     objs = _objects(pdf)
     out: list[Text] = []
     pages = [n for n, b in sorted(objs.items()) if re.search(rb"/Type\s*/Page(?![a-z])", b)]

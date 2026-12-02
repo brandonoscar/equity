@@ -1454,3 +1454,64 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
     assert sorted(r["raw_name"] for t, r in out if t == "party") == ["ACME LLC", "ANN LEE"]
     assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
+
+
+def _trailed(pdf: bytes) -> bytes:
+    """The test PDF with the trailer every real file has (pdfminer needs its /Root)."""
+    return pdf.replace(b"\n%%EOF", b"\ntrailer <</Root 1 0 R/Size 8>>\n%%EOF")
+
+
+def test_pdfminer_engine_reads_the_same_table() -> None:
+    from equity.adapters.pdf_table import page_texts, pdf_engine, pdf_table
+
+    lines = [(36, 680, "Taxpayer Name"), (200, 680, "Address"), (400, 680, "Liability"),
+             (36, 668, "ACME \\(DE\\) LLC \\001"), (200, 668.5, "1 MAIN ST"),
+             (410, 668, "$1,000.00"), (36, 656, "BEE INC"), (420, 656, "$5.00")]  # fmt: skip
+    for packed in (False, True):
+        pdf = _trailed(_pdf(lines, objstm=packed))
+        with pdf_engine("pdfminer"):
+            mined = pdf_table(pdf, "Taxpayer Name")
+            runs = page_texts(pdf)
+        assert mined == pdf_table(pdf, "Taxpayer Name") == [
+            ["Taxpayer Name", "Address", "Liability"],
+            ["ACME (DE) LLC Z", "1 MAIN ST", "$1,000.00"],
+            ["BEE INC", "", "$5.00"]]  # fmt: skip
+        assert all(t.end is not None for t in runs)
+    with pytest.raises(ValueError, match="pdf_engine"), pdf_engine("ocr"):
+        pass
+
+
+def test_glyph_runs_split_at_gaps_and_add_spaces() -> None:
+    from types import SimpleNamespace
+
+    from equity.adapters.pdf_table import _glyph_run
+
+    def g(ch: str, x: float, w: float = 5.0) -> SimpleNamespace:
+        return SimpleNamespace(get_text=lambda: ch, matrix=(1, 0, 0, 1, x, 100.0),
+                               x1=x + w, size=10.0)  # fmt: skip
+
+    # O-W-N-E-R drawn touching, then a 4-point step: one run, a space put in the step.
+    run = [g("O", 0), g("W", 5), g("N", 10), g("E", 15), g("R", 20), g("X", 29)]
+    t = _glyph_run(run, 2, 0.25)
+    assert (t.text, t.x, t.y, t.page, t.end) == ("OWNER X", 0.0, 100.0, 2, 34.0)
+    # A drawn space glyph is kept as it is, with no extra space.
+    assert _glyph_run([g("A", 0), g(" ", 5), g("B", 12)], 0, 0.25).text == "A B"
+
+
+def test_lien_config_chooses_the_pdf_engine(tmp_path: Path) -> None:
+    pdf = _trailed(_pdf([(300, 700, "Balance as of 09/30/2026"), (36, 680, "Taxpayer Name"),
+                         (200, 680, "Address"), (400, 680, "Liability"), (36, 668, "ACME LLC"),
+                         (200, 668, "1 MAIN ST"), (410, 668, "$1,000.00")]))  # fmt: skip
+    out = {}
+    for engine in ("builtin", "pdfminer"):
+        cfg = _cfg(tmp_path, api="pdf", url="https://d.test/list.pdf", header="Taxpayer Name",
+                   portal=None, dataset=None, parcel=None, county_fips="10", state="DE",
+                   released_on=None, as_of={"field": "as_of", "after": "Balance as of"},
+                   date_field="as_of", uid="taxpayer_name", amount="liability",
+                   pdf_engine=engine,
+                   parties=[{"role": "debtor", "name": "taxpayer_name",
+                             "address": {"line1": "address"}}])  # fmt: skip
+        rows = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"list.pdf": pdf})
+        (inst,) = [r for t, r in rows if t == "instrument"]
+        out[engine] = (str(inst["recorded_on"]), str(inst["principal_amount"]))
+    assert out["builtin"] == out["pdfminer"] == ("2026-09-30", "1000.00")

@@ -35,6 +35,10 @@ Config keys:
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
+  pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
+                      (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
+                      the two can split text into runs differently, so a source switches only
+                      after its rows are checked
   pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
                       file (a sheriff's sale notice), read as one row: each field is the
                       regex's first group in the document text, whose runs are joined line by
@@ -194,7 +198,7 @@ from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
 from equity.adapters.pdf_lists import pdf_lines, pdf_rows
-from equity.adapters.pdf_table import pdf_table, pdf_text
+from equity.adapters.pdf_table import pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.sale_listings import PARSERS, json_rows
 from equity.adapters.socrata import SocrataQuery, fetch_all
@@ -1061,19 +1065,8 @@ class LienAdapter(Adapter):
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
                                     blocks.get("require"))  # fmt: skip
         elif self.api == "pdf":
-            cols = cfg.get("pdf_columns")
-            if cfg.get("pdf_fields"):
-                table = pdf_field_rows(content, cfg["pdf_fields"])
-            elif cfg.get("pdf_blocks"):
-                table = pdf_block_rows(content, cfg["pdf_blocks"])
-            elif cols:
-                names = [str(n) for n in cols["names"]]
-                found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                                 str(cfg["header"]), require=cols.get("require"))  # fmt: skip
-                table = [names, *([r[n] for n in names] for r in found)]
-            else:
-                table = pdf_table(content, str(cfg["header"]))
-            banner = pdf_text(content)
+            with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
+                table, banner = self._pdf_table(content)
         elif self.api == "csv":
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
@@ -1421,6 +1414,24 @@ class LienAdapter(Adapter):
         if len(parts) != 2:
             return row
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
+
+    def _pdf_table(self, content: bytes) -> tuple[list[list[str]], str]:
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_columns or header) and
+        its whole text, read with the config's pdf_engine."""
+        cfg = self.config
+        cols = cfg.get("pdf_columns")
+        if cfg.get("pdf_fields"):
+            table = pdf_field_rows(content, cfg["pdf_fields"])
+        elif cfg.get("pdf_blocks"):
+            table = pdf_block_rows(content, cfg["pdf_blocks"])
+        elif cols:
+            names = [str(n) for n in cols["names"]]
+            found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
+                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+            table = [names, *([r[n] for n in names] for r in found)]
+        else:
+            table = pdf_table(content, str(cfg["header"]))
+        return table, pdf_text(content)
 
     def _row_amount(self, row: Mapping[str, Any]) -> Decimal | None:
         """The row's amount field, or the sum of a list of fields (None if all are blank)."""
