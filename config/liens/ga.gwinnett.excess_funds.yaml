@@ -1,0 +1,58 @@
+source_id: ga.gwinnett.excess_funds
+state: GA
+county_fips: "13135"   # Gwinnett County
+# Gwinnett County Tax Commissioner, tax sale excess funds list ('Excess Funds', 'Updated
+# 11/23/2026', one page, 57 rows on 2026-12-02): money left over from each tax sale and held
+# for the record owner at the time of the sale, security deed holders and other recorded
+# interests (O.C.G.A. 48-4-5, as the Tax Commissioner's page cites it), by name of buyer, parcel
+# number, owner, situs, excess funds and tax sale month/year (August 2021 to October 2026).
+# No doc type holds money owed back to an owner, so each row is OTHER (amount = the excess),
+# as ga.dekalb.excess_funds; the owner is named with role 'other' (a possible claimant, not a
+# debtor) and the buyer is kept as a field. The page says highlighted parcels have a pending
+# claim; the highlight is not in the PDF's text, so it is not read. Real parcel numbers
+# ('R3003 683') are ga.gwinnett.parcels TAXPIN; a mobile home account ('H5174M011') names no
+# parcel. The date is the list's 'Updated' date. One file at a fixed address, replaced in
+# place.
+api: pdf
+url: https://www.gwinnetttaxcommissioner.com/documents/d/egov/excess-funds-all-years
+header: PARCEL NUMBER
+pdf_blocks:
+  # one line a row: 'BUYER|PARCEL|OWNER|SITUS|$AMOUNT|Month YYYY', read by column position
+  start: '\$[0-9,]+\.[0-9]{2}'
+  run_sep: "|"
+  line_sep: " // "
+  regions:
+    buyer: [50, 310]
+    parcel: [310, 362]
+    owner: [362, 580]
+    situs: [580, 700]
+    amount: [700, 730]
+    sale: [730, 9999]
+  fields:
+    buyer: {region: buyer, pattern: '^(.+)$'}
+    parcel_number: {region: parcel, pattern: '^(.+)$'}
+    owner: {region: owner, pattern: '^(.+)$'}
+    situs: {region: situs, pattern: '^(.+)$'}
+    excess_funds: {region: amount, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+    sale_month: {region: sale, pattern: '([A-Z][a-z]+ [0-9]{4})'}
+  doc_fields:
+    updated: 'Updated ([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'
+  require: [parcel_number, excess_funds, updated]
+text_dates: [updated]
+date_field: updated
+uid: [parcel_number, sale_month]
+doc_type: OTHER
+doc_type_raw: Gwinnett County tax sale excess funds
+amount: excess_funds
+parties:
+  - role: other
+    name: owner
+  - {role: other, const: Gwinnett County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "13135"}
+extra_pii: [buyer, owner, situs]
+terms:
+  url: https://www.gwinnetttaxcommissioner.com/property-tax/tax-sale-excess-funds
+  summary: "Gwinnett County GA Tax Commissioner's tax sale excess funds list, a free PDF linked ('Download List Here') from the Tax Sale Excess Funds page on gwinnetttaxcommissioner.com, no login, CAPTCHA or fee; no license or reuse restriction stated on the page. robots.txt: 'User-Agent: * / Disallow:' (all allowed)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

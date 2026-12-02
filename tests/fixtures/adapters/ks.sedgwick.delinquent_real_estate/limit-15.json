@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "amount_due": "$539.18",
+   "bill_number": "251360268",
+   "control_number": "00160196",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER BF068F",
+   "property_address": "3230 TEST ST"
+  },
+  {
+   "amount_due": "$9,358.33",
+   "bill_number": "251379738",
+   "control_number": "00181704",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "4618 TEST ST"
+  },
+  {
+   "amount_due": "$1,023.38",
+   "bill_number": "251358972",
+   "control_number": "00159542",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "2896 TEST ST"
+  },
+  {
+   "amount_due": "$309.95",
+   "bill_number": "251349042",
+   "control_number": "00139106",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "7236 TEST ST"
+  },
+  {
+   "amount_due": "$500.81",
+   "bill_number": "251337007",
+   "control_number": "00124421",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": ""
+  },
+  {
+   "amount_due": "$1,389.99",
+   "bill_number": "251409684",
+   "control_number": "00218580",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "2311 TEST ST"
+  },
+  {
+   "amount_due": "$300.91",
+   "bill_number": "251404072",
+   "control_number": "00212781",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "1458 TEST ST"
+  },
+  {
+   "amount_due": "$830.88",
+   "bill_number": "251400393",
+   "control_number": "00209843",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "2451 TEST ST"
+  },
+  {
+   "amount_due": "$1,510.83",
+   "bill_number": "251395669",
+   "control_number": "00203343",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "8764 TEST ST"
+  },
+  {
+   "amount_due": "$686.51",
+   "bill_number": "251395740",
+   "control_number": "00203344",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "4214 TEST ST"
+  },
+  {
+   "amount_due": "$732.67",
+   "bill_number": "251394882",
+   "control_number": "00202283",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "7990 TEST ST"
+  },
+  {
+   "amount_due": "$631.77",
+   "bill_number": "251494118",
+   "control_number": "00484148",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "417 TEST ST"
+  },
+  {
+   "amount_due": "$761.32",
+   "bill_number": "251492100",
+   "control_number": "00478809",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": ""
+  },
+  {
+   "amount_due": "$993.24",
+   "bill_number": "251480827",
+   "control_number": "00346941",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "2469 TEST ST"
+  },
+  {
+   "amount_due": "$351.29",
+   "bill_number": "251469917",
+   "control_number": "00308888",
+   "list_date": "2026-08-13",
+   "owner": "TESTOWNER 71CC81 LLC",
+   "property_address": "4530 TEST ST"
+  }
+ ],
+ "url": "https://www.sedgwick.gov/media/71629/web-advertisinglist_2033_aod.pdf"
+}

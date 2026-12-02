@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "buyer": "TESTOWNER 22E4F5",
+   "excess_funds": "$3,603.94",
+   "owner": "TESTOWNER 1D830A LLC",
+   "parcel_number": "R3003 683",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 7EC951",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER A2DA20 LLC",
+   "excess_funds": "$5,157.61",
+   "owner": "TESTOWNER CFEA3C",
+   "parcel_number": "R4348A061",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER DEA1C0",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER A2DA20 LLC",
+   "excess_funds": "$7,557.61",
+   "owner": "TESTOWNER CFEA3C",
+   "parcel_number": "R4348A062",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER DEA1C0",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 13FD91",
+   "excess_funds": "$3,862.92",
+   "owner": "TESTOWNER E72118 INC",
+   "parcel_number": "R5063 244",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 17EB83",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 673F9C LLC",
+   "excess_funds": "$11.62",
+   "owner": "TESTOWNER 847262 INC",
+   "parcel_number": "R5071 272",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 269CFF",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 8FEA8D",
+   "excess_funds": "$1,038.60",
+   "owner": "TESTOWNER 847262 INC",
+   "parcel_number": "R5071 299",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 269CFF",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER F252AA LLC",
+   "excess_funds": "$1,129.27",
+   "owner": "TESTOWNER 9BDB80 INC",
+   "parcel_number": "R5160 258",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 3EF0C8",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER BF12D7",
+   "excess_funds": "$403.94",
+   "owner": "TESTOWNER 5759E6",
+   "parcel_number": "R5297 084",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER B364DB",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 3B9777 LLC",
+   "excess_funds": "$254.10",
+   "owner": "TESTOWNER AD2B0F",
+   "parcel_number": "R6004 138",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 4C3EF2",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 3B9777 LLC",
+   "excess_funds": "$308.15",
+   "owner": "TESTOWNER FCE0D0 INC",
+   "parcel_number": "R6028 317",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER E36628",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 8FEA8D",
+   "excess_funds": "$548.60",
+   "owner": "TESTOWNER DA8F64",
+   "parcel_number": "R6122 122",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER EC13F5",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 22E4F5",
+   "excess_funds": "$5,803.94",
+   "owner": "TESTOWNER 792361 INC",
+   "parcel_number": "R6128 123",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 1A14AE",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 22E4F5",
+   "excess_funds": "$23,823.94",
+   "owner": "TESTOWNER C1C08F",
+   "parcel_number": "R6154 562",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER FB5A5A",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER 8FEA8D",
+   "excess_funds": "$3,823.94",
+   "owner": "TESTOWNER C1C08F",
+   "parcel_number": "R6154 569",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER FB5A5A",
+   "updated": "2026-11-23"
+  },
+  {
+   "buyer": "TESTOWNER FBDA6C",
+   "excess_funds": "$3,823.94",
+   "owner": "TESTOWNER BD8E45",
+   "parcel_number": "R6183 166",
+   "sale_month": "August 2021",
+   "situs": "TESTOWNER 3CED25",
+   "updated": "2026-11-23"
+  }
+ ],
+ "url": "https://www.gwinnetttaxcommissioner.com/documents/d/egov/excess-funds-all-years"
+}

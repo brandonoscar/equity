@@ -194,3 +194,129 @@ def test_jefferson_tangible_bills_split_the_bill_number_from_the_name() -> None:
     debtors = [r for t, r in out if t == "party" and r["raw_name"].startswith("TESTOWNER")]
     assert len(debtors) == 15
     assert not [r for t, r in out if t == "instrument_parcel"]  # a tangible account, no lot
+
+
+def test_pdf_blocks_read_newspaper_columns_with_carried_headings() -> None:
+    """columns: each 'Prop No.' heading starts a column read top to bottom before the next;
+    a carried heading line ('City of ... Ward 01') sets a field for the blocks under it;
+    dropped lines are skipped; a line ending in a space runs on into the next (join_wrapped)."""
+    lines = [(40, 720, "Prop No. Address"), (300, 720, "Prop No. Address"),
+             (40, 710, "City of ALPHA Ward 01"),
+             (40, 700, "01000001."), (40, 690, "12 MAIN"), (40, 680, "DOE JANE "),
+             (40, 670, "MARIE"), (40, 660, "ROE JOHN"), (40, 650, "Page 1A"),
+             (300, 700, "Township of BETA"), (300, 690, "30000000000001"), (300, 680, "5 OAK"),
+             (300, 670, "ACME LLC")]  # fmt: skip
+    spec = {
+        "columns": r"^Prop No\.",
+        "start": r"^(?:[0-9]{8}\.|[0-9]{14})$",
+        "carry": {"municipality": r"^((?:City|Township) of [A-Z ]+?(?: Ward [0-9]+)?)$"},
+        "drop": r"^Prop No\.|^Page [0-9]+A$",
+        "run_sep": " ",
+        "line_sep": " // ",
+        "join_wrapped": True,
+        "fields": {
+            "pid": r"^(\S+)",
+            "address": r"^\S+ // (.+?) // ",
+            "parties": r"^\S+ // .+? // (.+)$",
+        },
+    }
+    rows = pdf_block_rows(_pdf(lines), spec)
+    assert rows[0] == ["pid", "address", "parties", "municipality"]
+    assert rows[1:] == [
+        ["01000001.", "12 MAIN", "DOE JANE MARIE // ROE JOHN", "City of ALPHA Ward 01"],
+        ["30000000000001", "5 OAK", "ACME LLC", "Township of BETA"],
+    ]
+
+
+def test_pdf_blocks_read_fields_from_regions_and_glyph_runs() -> None:
+    """regions: a field read from the runs between two x positions only; doc_run_sep: the
+    document text joins runs with its own separator (a scanned cover, one run per glyph)."""
+    lines = [(40, 750, "D"), (46, 750, "A"), (52, 750, "TED"),
+             (40, 700, "SERIAL 000001"), (300, 700, "DOE JANE"), (40, 690, "12 MAIN ST"),
+             (300, 690, "ROE JOHN"), (500, 690, "$10.00")]  # fmt: skip
+    spec = {
+        "start": r"^SERIAL",
+        "run_sep": "|",
+        "doc_run_sep": "",
+        "line_sep": " // ",
+        "regions": {"owner": [250, 450], "amounts": [450, 9999]},
+        "fields": {
+            "serial": r"SERIAL ([0-9]+)",
+            "owner": {"region": "owner", "pattern": r"^(.+)$"},
+            "total": {"region": "amounts", "pattern": r"(\$[0-9.,]+)"},
+        },
+        "doc_fields": {"word": r"(DATED)"},
+    }
+    rows = pdf_block_rows(_pdf(lines), spec)
+    assert rows[1:] == [["000001", "DOE JANE // ROE JOHN", "$10.00", "DATED"]]
+
+
+def test_pdf_blocks_read_a_sideways_fixed_width_report() -> None:
+    """rotate: a page printed sideways is turned back (each x is a line); keep_spaces: the
+    report's own spacing is kept, so fields can be read by column position."""
+    lines = [(100, 500, "  1  DOE  12 MAIN"), (110, 500, "  2  ROE  5 OAK")]
+    spec = {
+        "rotate": True,
+        "keep_spaces": True,
+        "start": r"^\s+[0-9]+\s",
+        "fields": {"n": r"^\s+([0-9]+)", "owner": r"^.{5}(\S+)", "where": r"^.{10}(.+)$"},
+    }
+    rows = pdf_block_rows(_pdf(lines), spec)
+    assert rows[1:] == [["1", "DOE", "12 MAIN"], ["2", "ROE", "5 OAK"]]
+
+
+def test_erie_in_rem_fixture_links_parcels_by_swis_sbl() -> None:
+    out = _fixture_rows("ny.erie.in_rem_delinquent_taxes")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-05-05"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert {r["instrument_number"] for r in inst} >= {"174-000001", "174-000002"}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "36029-14020010021000020200000000" in lots  # SWIS + SBL + '0000'
+    roles = sorted(r["role"] for t, r in out if t == "instrument_party")
+    assert roles == ["creditor"] * 15 + ["debtor"] * 15
+    assert {r["zip5"] for t, r in out if t == "address"} >= {"14213"}
+
+
+def test_sedgwick_delinquent_lists_fixtures() -> None:
+    re_out = _fixture_rows("ks.sedgwick.delinquent_real_estate")
+    inst = [r for t, r in re_out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-08-13"}
+    assert all(len(r["instrument_number"]) == 9 for r in inst)  # the tax bill number
+    assert not [r for t, r in re_out if t == "instrument_parcel"]  # PIN, not the roll's AIN
+    pp_out = _fixture_rows("ks.sedgwick.delinquent_personal_property")
+    inst = [r for t, r in pp_out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2026-10-08"}
+    zips = [r["zip5"] for t, r in pp_out if t == "address"]
+    assert len(zips) == 15 and all(z and len(z) == 5 for z in zips)  # ZIP+4 cut to 5
+
+
+def test_north_bergen_tax_sale_fixture() -> None:
+    out = _fixture_rows("nj.north_bergen.tax_sale")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2025-11-06"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert "10-61-" in {r["instrument_number"] for r in inst}  # block-lot-(no qualifier)
+    assert {r["city"] for t, r in out if t == "address"} == {"NORTH BERGEN"}
+
+
+def test_wayne_forfeited_property_fixture_names_parties_not_debtors() -> None:
+    out = _fixture_rows("mi.wayne.forfeited_property")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {str(r["recorded_on"]) for r in inst} == {"2025-12-09"}
+    assert {r["principal_amount"] for r in inst} == {None}  # the notice prints no amount
+    roles = sorted(r["role"] for t, r in out if t == "instrument_party")
+    assert roles == ["creditor"] * 15 + ["other"] * 15
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "26163-30003020031000" in lots and len(lots) == 15
+
+
+def test_gwinnett_excess_funds_fixture_reads_columns_by_position() -> None:
+    out = _fixture_rows("ga.gwinnett.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-11-23"}
+    assert "R3003 683-August 2021" in {r["instrument_number"] for r in inst}
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "13135-R3003683" in lots  # ga.gwinnett.parcels TAXPIN 'R3003 683'
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}

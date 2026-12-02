@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "address": "595 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER E94609",
+   "property_number": "30003020031000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "6525 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER AEEC60",
+   "property_number": "30003020152000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "4853 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 970FB8",
+   "property_number": "30004020888000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "6970 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 1E3466",
+   "property_number": "30004020935000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "3349 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER FC2859",
+   "property_number": "30004020981000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "3862 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER FC2859",
+   "property_number": "30004020982000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "7185 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 430D95",
+   "property_number": "30005010279000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "1323 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 242A70",
+   "property_number": "30005010343300",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "7384 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 694BEA",
+   "property_number": "30007010058000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "6804 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 23982C",
+   "property_number": "30007020012002",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "5072 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 9F7D6F",
+   "property_number": "30007020200002",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "1063 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER D36B83",
+   "property_number": "30007020278000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "5346 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 305332",
+   "property_number": "30008010283000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "4914 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 81616E",
+   "property_number": "30008010310000",
+   "published": "2025-12-09"
+  },
+  {
+   "address": "2967 TEST ST",
+   "city": "ALLEN PARK",
+   "municipality": "City of ALLEN PARK",
+   "parties": "TESTOWNER 3E0262",
+   "property_number": "30008020132000",
+   "published": "2025-12-09"
+  }
+ ],
+ "url": "https://www.waynecountymi.gov/files/assets/mainsite/v/1/treasurer/property-amp-taxes/documents/2026_wayne_county_delinquent_tax_liens.pdf"
+}

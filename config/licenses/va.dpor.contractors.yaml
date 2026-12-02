@@ -1,0 +1,47 @@
+# Virginia Department of Professional and Occupational Regulation (DPOR) regulant lists
+# (www.dpor.virginia.gov/RegulantLists, page updated 2026-11-30): one tab-delimited text file
+# per board and occupation, all in one layout with a header row: board and occupation codes,
+# certificate number, individual name (first middle last, one column) or business name,
+# mailing address (two lines, P O box, city, state, ZIP and extension, province, country,
+# postal code), expiration and certification (first issue) dates, license rank (SALP, BRKR,
+# FIRM, A/B/C...), specialty and an e-mail address (not mapped; scrubbed from fixtures).
+# A license is (board, occupation, certificate #); no certificate repeats within or across
+# the files read on 2026-12-02. No status column is published (the file a row is in is its
+# status), so status is left empty; the inactive lists (0225 *_inact, 4001 *_inact) are not
+# read. One partition per file.
+# Board for Contractors lists (rows on 2026-12-02): Class A contractors 2701 (3,713) and
+# 2705 A (30,805), temporary contractors (1), Class B (8,381) and Class C (11,294)
+# contractors, residential tradesmen (19) and tradesmen (30,518). The rank is the class (A,
+# B, C) or TRAD; the specialty column (e.g. 'CBC H/H', 'MPLB') is not mapped.
+source_id: va.dpor.contractors
+state: VA
+jurisdiction: "51"
+urls:
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2701__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2703__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2705a__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2705b__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2705c__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2709__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2710__crnt.txt
+key: "CERTIFICATE #"
+record_key: [BOARD, OCCUPATION, "CERTIFICATE #"]
+id_prefix: "VA-DPOR-CON:"
+terms_url: https://www.dpor.virginia.gov/RegulantLists
+terms_summary: "DPOR Regulant Lists page: 'Regulant lists are provided free of charge in electronic format' (ASCII tab-delimited .txt, phone numbers not included, refreshed every 5 business days, usually Mondays), to be opened in any spreadsheet and 'manipulate[d] however you choose'; no login, fee or agreement. The DPOR Web Policy sets no reuse restriction. www.dpor.virginia.gov/robots.txt disallows only /core/, /profiles/ and Drupal paths, not /sites/default/files/."
+checked_on: 2026-12-02
+robots_checked_on: 2026-12-02
+fetch: csv
+delimiter: "\t"
+encoding: utf-8
+# About 30 rows in 150K have a tab typed inside the business name ('MOMENTUM REALTY<tab>LLC'),
+# one cell too many: the surplus cell is joined back into the name.
+overflow: {into: BUSINESS NAME, sep: " "}
+license:
+  name: [BUSINESS NAME, INDIVIDUAL NAME]
+  type: LICENSE RANK
+  issued_on: CERTIFICATION DATE
+  address: {street: [FIRST LINE ADDRESS, SECOND LINE ADDRESS, "P O BOX #"], city: CITY, state: STATE, zip: FIVE DIGIT ZIP CODE}
+holders:
+  - {role: other, title: LICENSEE, name: [BUSINESS NAME, INDIVIDUAL NAME], address: {street: [FIRST LINE ADDRESS, SECOND LINE ADDRESS, "P O BOX #"], city: CITY, state: STATE, zip: FIVE DIGIT ZIP CODE}}
+pii_fields: [INDIVIDUAL NAME, BUSINESS NAME, FIRST LINE ADDRESS, SECOND LINE ADDRESS, "P O BOX #", EMAILADDRESS]

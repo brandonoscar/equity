@@ -1731,7 +1731,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "ny.dtf.top100_individuals", "ny.dtf.top100_businesses",
                     "ny.nyc.hpd_litigation", "ny.nyc.oath.judgments",
                     "ny.tompkins.foreclosure_parcels", "ny.albany.delinquent_parcels",
-                    "ny.nassau.delinquent_general_taxes", "ny.nassau.delinquent_school_taxes"],
+                    "ny.nassau.delinquent_general_taxes", "ny.nassau.delinquent_school_taxes",
+                    "ny.erie.in_rem_delinquent_taxes"],
         "owners": ["ny.local_rolls.parcels", "ny.statewide.parcels", "ny.nyc.parcels"],
         "mortgages": ["ny.nyc.acris.real"],
         "links": ["ny.nyc.dof.condo_units"],
@@ -1821,9 +1822,12 @@ STATES: dict[str, dict[str, Any]] = {
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
                      "co.douglas.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
-    # the Detroit assessor layer); Harris tax-suit judgments name the HCAD account; Washington
+    # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
+    # parties are interested parties, not debtors, so each parcel's owner stands in for the
+    # debt); Harris tax-suit judgments name the HCAD account; Washington
     # County sheriff sales list every parcel sold.
-    "MI-DETROIT": {"debtors": ["mi.detroit.blight_judgments"], "owners": ["mi.wayne.parcels"],
+    "MI-DETROIT": {"debtors": ["mi.detroit.blight_judgments", "mi.wayne.forfeited_property"],
+                   "owners": ["mi.wayne.parcels"],
                    "parcel_on_lien": True, "courts": FEDERAL_COURTS,
                    "deeds": ["mi.detroit.property_sales"],
                    "record_owners": ["mi.detroit.demolition_permits",
@@ -1859,7 +1863,7 @@ STATES: dict[str, dict[str, Any]] = {
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
     "PA": {"debtors": ["pa.lehigh.sheriff_sales", "pa.montgomery.sheriff_sales",
-                       "pa.pike.judicial_sale",
+                       "pa.pike.judicial_sale", "pa.carbon.judicial_sale",
                        "pa.philadelphia.sheriff_sales",
                     "pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",
                        "pa.dli.bllc_noncompliance", "pa.dli.bwc_noncompliance",
@@ -2036,7 +2040,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
                                "il.whiteside.parcels", "il.winnebago.parcels"]},
     "KS": {"debtors": ["ks.linn.tax_sale", "ks.wyandotte.tax_sale",
-                    "ks.shawnee.sheriff_sales"], "courts": FEDERAL_COURTS,
+                    "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
+                    "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",
                       "ks.shawnee.parcels", "ks.wyandotte.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
@@ -2202,7 +2207,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "nj.middlesex.sheriff_sales", "nj.monmouth.sheriff_sales",
                        "nj.morris.sheriff_sales", "nj.passaic.sheriff_sales",
                        "nj.salem.sheriff_sales", "nj.union.sheriff_sales",
-                   "nj.dol.wage_watchlist", "nj.dol.wall"],
+                   "nj.dol.wage_watchlist", "nj.dol.wall", "nj.north_bergen.tax_sale"],
            "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS},
     "NJ-MONMOUTH": {"debtors": ["nj.dol.wage_watchlist", "nj.dol.wall"], "courts": FEDERAL_COURTS,
                     "owners": ["nj.monmouth.parcels"]},
