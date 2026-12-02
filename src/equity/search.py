@@ -1131,6 +1131,71 @@ def address_search(
     return {"parcels": parcels, "parties": parties}
 
 
+def judgments(
+    con: duckdb.DuckDBPyConnection,
+    state: str | None = None,
+    min_amount: float | None = None,
+    creditor_type: str | None = None,
+    grades: Iterable[str] = ("A",),
+    on_parcel_only: bool = False,
+    limit: int = 25,
+) -> list[dict[str, Any]]:
+    """The stored judgments table (search_index.store_judgments): open judgment documents of
+    graded leads, best recoverable first (the smaller of the amount and the equity behind
+    the lien on the debtor's own parcel), with creditor and its type, age and years left,
+    senior debt itemized, value basis and year, homestead, transfers, bankruptcy, gate and
+    death flags, and refs. Restricted kinds and names on a suppression list are left out.
+    Raises LookupError when the index has no judgments table (compact builds it)."""
+    if not _has(con, "judgments_ranked"):
+        raise LookupError("no judgments table: run `search_index compact --only judgments_ranked`")
+    conds, params = [f"grade IN {_in(grades)}"], list[Any]()
+    if state:
+        conds.append("state = ?")
+        params.append(state.upper())
+    if min_amount is not None:
+        conds.append("amount >= ?")
+        params.append(min_amount)
+    if creditor_type:
+        conds.append("creditor_type = ?")
+        params.append(creditor_type)
+    if on_parcel_only:
+        conds.append("parcel_uid IS NOT NULL")
+    where = " AND ".join(conds) + not_restricted("source_id")
+    keys = suppression_keys()
+    cur = con.execute(f"""
+        SELECT * FROM judgments_ranked WHERE {where}
+        ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
+    cols = [d[0] for d in cur.description]
+    out: list[dict[str, Any]] = []
+    while len(out) < limit and (rows := cur.fetchmany(500)):
+        out += [r for r in (dict(zip(cols, row, strict=True)) for row in rows)
+                if not suppressed(r["debtor_name"], keys)]  # fmt: skip
+    return out[:limit]
+
+
+def _print_judgments(rows: list[dict[str, Any]]) -> None:
+    for r in rows:
+        seniors = len(r["senior_items"] or [])
+        print(
+            f"{_money(r['recoverable']) or 'unknown':>10} recoverable  {r['grade']} "
+            f"{r['grade_rule']}  {r['debtor_name']}  [{r['state']}]"
+        )
+        print(
+            f"     {r['doc_type']} {r['recorded_on']} {_money(r['amount'])} "
+            f"held by {', '.join(r['creditors'] or ['?'])} ({r['creditor_type']}); "
+            f"{r['years_left'] if r['years_left'] is not None else '?'} yrs left"
+        )
+        print(
+            f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
+            f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "
+            f"({_money(r['senior_known']) or '$0'}"
+            f"{', ' + str(r['senior_unknown']) + ' unknown' if r['senior_unknown'] else ''}); "
+            f"homestead {r['homestead']}; deeds after {r['deeds_after_debt']}; "
+            f"name records {r['name_records_in_state']}"
+        )
+        print(f"     -> {r['judgment_ref']}  debtor {r['debtor_ref']}")
+
+
 def docket_search(
     con: duckdb.DuckDBPyConnection, query: str, state: str | None = None, limit: int = 25
 ) -> list[dict[str, Any]]:
@@ -1360,6 +1425,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--limit", type=int, default=25)
     ap.add_argument("--address")
     ap.add_argument("--docket", metavar="WORDS", help="full-text search of docket entries")
+    ap.add_argument("--judgments", metavar="STATE", help="ranked open judgments (ALL: any state)")
+    ap.add_argument("--min-amount", type=float)
+    ap.add_argument("--creditor-type", choices=("government", "private", "unknown"))
     ap.add_argument("--zip")
     ap.add_argument("--city")
     ap.add_argument("--show", help="source_id:party_id from a search hit")
@@ -1395,6 +1463,17 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         out = asdict(out)
     elif args.address:
         out = address_search(con, args.address, args.zip, args.city, args.limit)
+    elif args.judgments:
+        try:
+            rows = judgments(con, None if args.judgments.upper() == "ALL" else args.judgments,
+                             args.min_amount, args.creditor_type, limit=args.limit)  # fmt: skip
+        except LookupError as e:
+            print(e, file=sys.stderr)
+            return 1
+        if not args.json:
+            _print_judgments(rows)
+            return 0
+        out = rows
     elif args.docket:
         try:
             out = docket_search(con, args.docket, args.state, args.limit)

@@ -57,6 +57,14 @@ TOOLS: list[dict[str, Any]] = [
          "state": _STR, "grades": {"type": "array", "items": _STR}, "min_debt": {"type": "number"},
          "min_value": {"type": "number"}, "max_parcels": _INT, "exclude_homestead": {
              "type": "boolean"}, "limit": _INT}}},
+    {"name": "judgments", "description": "Open judgments backed by the debtor's property, best "
+     "recoverable first: creditor and its type, age and years left to enforce, identity grade "
+     "and evidence, senior debt itemized, value basis and year, equity behind the lien, "
+     "homestead, transfers, bankruptcy, gate. Grade A by default.",
+     "inputSchema": {"type": "object", "properties": {
+         "state": _STR, "min_amount": {"type": "number"}, "creditor_type": _STR,
+         "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
+         "limit": _INT}}},
     {"name": "facts", "description": "The deterministic fact sheet for one lead (lead_id from "
      "leads), for scoring with the score-rubric skill.",
      "inputSchema": {"type": "object", "required": ["lead_id"], "properties": {"lead_id": _INT}}},
@@ -137,6 +145,10 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return s.network(con, str(a["ref"]), int(a.get("hops") or 2))
         if name == "leads":
             return leads(con, a)
+        if name == "judgments":
+            return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
+                               a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
+                               min(int(a.get("limit") or 25), 200))  # fmt: skip
         if name == "facts":
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":

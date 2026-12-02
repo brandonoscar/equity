@@ -1,0 +1,99 @@
+"""The stored judgments table (search_index.store_judgments) and its search: one row per open
+judgment of a graded lead, A where it is recorded against the debtor's own parcel, with the
+creditor, senior debt itemized (an earlier mortgage counts, a later one does not), value
+basis and year, equity behind the lien and the recoverable amount; released judgments are
+left out, and a judgment on no parcel keeps the lead's grade with equity unknown."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from equity import mcp_server, search
+from equity.search_index import _sol_years
+from tests.e2e.test_scenarios import _index
+from tests.e2e.world import write_sources
+
+LIENS = "oh.testcounty.liens"
+ADDR = {"city": "TESTVILLE", "state": "OH", "zip5": "43001"}
+WORLD: dict[str, dict[str, list[dict[str, Any]]]] = {
+    "oh.testcounty.parcels": {
+        "party": [{"party_id": "o1", "raw_name": "TESTOWNER ALPHA SMITH", "address_id": "a1"}],
+        "owner_snapshot": [{"party_id": "o1", "parcel_uid": "39001-0001"}],
+        "parcel": [{"parcel_uid": "39001-0001", "jurisdiction": "39001",
+                    "situs_address_id": "a1"}],
+        "parcel_assessment": [{"parcel_uid": "39001-0001", "tax_year": 2025,
+                               "appraised_total": 200000}],
+        "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", **ADDR}],
+    },
+    LIENS: {
+        "party": [{"party_id": "d1", "raw_name": "TESTOWNER ALPHA SMITH", "address_id": "a1"},
+                  {"party_id": "c1", "raw_name": "TESTOWNER CREDIT LLC", "address_id": "a2"}],
+        "instrument": [
+            {"instrument_uid": "m1", "doc_type": "MORTGAGE", "recorded_on": "2018-05-01",
+             "principal_amount": 50000},
+            {"instrument_uid": "i1", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-01-15",
+             "principal_amount": 25000},
+            {"instrument_uid": "m2", "doc_type": "MORTGAGE", "recorded_on": "2025-06-01",
+             "principal_amount": 10000},
+            {"instrument_uid": "i2", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2023-01-15",
+             "principal_amount": 9000},
+            {"instrument_uid": "r2", "doc_type": "RELEASE", "recorded_on": "2023-06-01"},
+            {"instrument_uid": "i3", "doc_type": "ABSTRACT_OF_JUDGMENT",
+             "recorded_on": "2024-03-01", "principal_amount": 7000}],
+        "instrument_party": [
+            {"instrument_uid": "i1", "party_id": "d1", "role": "debtor"},
+            {"instrument_uid": "i1", "party_id": "c1", "role": "creditor"},
+            {"instrument_uid": "i2", "party_id": "d1", "role": "debtor"},
+            {"instrument_uid": "i3", "party_id": "d1", "role": "debtor"}],
+        "instrument_parcel": [{"instrument_uid": u, "parcel_uid": "39001-0001"}
+                              for u in ("m1", "i1", "m2", "i2")],
+        "instrument_ref": [{"from_uid": "r2", "to_uid": "i2", "ref_type": "releases"}],
+        "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", **ADDR},
+                    {"address_id": "a2", "line1": "9 ELM TEST ST", **ADDR}],
+    },
+}  # fmt: skip
+
+
+@pytest.fixture
+def con(tmp_path: Path) -> Any:
+    write_sources(tmp_path / "lake", WORLD)
+    return _index(tmp_path / "lake", tmp_path / "i.duckdb")
+
+
+def test_judgment_rows(con: Any) -> None:
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
+    assert set(rows) == {f"{LIENS}:i1", f"{LIENS}:i3"}  # i2 is released
+    j = rows[f"{LIENS}:i1"]
+    assert (j["grade"], j["grade_rule"], j["parcel_uid"]) == ("A", "lien_names_parcel",
+                                                               "39001-0001")  # fmt: skip
+    assert j["creditors"] == ["TESTOWNER CREDIT LLC"]
+    assert [s["ref"] for s in j["senior_items"]] == [f"{LIENS}:m1"]  # m2 is junior
+    assert j["senior_known"] == 50000 and j["senior_unknown"] == 0
+    assert (j["parcel_value"], j["value_basis"], j["value_tax_year"]) == (200000, "appraised",
+                                                                          2025)  # fmt: skip
+    assert j["equity_behind_lien"] == 150000 and j["recoverable"] == 25000
+    assert j["name_records_in_state"] == 2  # the owner and the debtor records
+    years = _sol_years().get("OH")
+    assert j["enforceable_years"] == years
+    assert (j["years_left"] is None) == (years is None)
+    off = rows[f"{LIENS}:i3"]  # on no parcel, but the same debtor record's lien is: A
+    assert off["parcel_uid"] is None and off["recoverable"] is None
+    assert (off["grade"], off["grade_rule"]) == ("A", "same_record_lien_on_parcel")
+    # best recoverable first; filters; the MCP tool gives the same rows
+    assert search.judgments(con, "OH")[0]["judgment_ref"] == f"{LIENS}:i1"
+    assert [r["judgment_ref"] for r in search.judgments(con, "OH", min_amount=10000)] == [
+        f"{LIENS}:i1"
+    ]
+    assert search.judgments(con, "OH", on_parcel_only=True)[0]["recoverable"] == 25000
+    assert search.judgments(con, "TX") == []
+    assert mcp_server.TOOLS and any(t["name"] == "judgments" for t in mcp_server.TOOLS)
+
+
+def test_no_table_says_so(tmp_path: Path) -> None:
+    from equity.search_index import connect
+
+    with pytest.raises(LookupError, match="judgments_ranked"):
+        search.judgments(connect(tmp_path / "e.duckdb"), "OH")

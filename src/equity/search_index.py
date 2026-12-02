@@ -1543,6 +1543,180 @@ ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
 
 
+# One row per open judgment document of a graded (A/B) lead, with what a buyer asks: who holds
+# it and of what kind, how old and how long it stays enforceable (confirmed sol.yaml limits
+# only), whether it is recorded against a parcel the debtor owns, what is senior to it on
+# that parcel (itemized), the value behind it and its basis and year, the equity behind it,
+# and the lead's homestead, transfer, bankruptcy, gate and death facts. Built per state from
+# leads ($state); _j_kinds (source_id -> kind, creditor class) and _j_sol (state -> years)
+# are filled by store_judgments. Restricted kinds and released judgments are left out.
+JUDGMENTS_SQL = """
+WITH l AS (SELECT * FROM leads WHERE state = $state AND grade IN ('A', 'B')),
+dp AS (
+    SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
+    FROM (SELECT lead_id, unnest(debtor_refs) AS r FROM l)
+), op AS (
+    SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
+    FROM (SELECT lead_id, unnest(owner_refs) AS r FROM l)
+), owned AS (
+    SELECT DISTINCT op.lead_id, o.parcel_uid
+    FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
+), j AS (  -- the debtor records' open judgment documents
+    SELECT DISTINCT dp.lead_id, dp.src || ':' || dp.pid AS debtor_ref, i.source_id,
+           i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount
+    FROM dp
+    JOIN instrument_parties ip ON ip.source_id = dp.src AND ip.party_id = dp.pid
+         AND ip.role IN ('debtor', 'borrower', 'grantor')
+    JOIN instruments i ON i.source_id = ip.source_id AND i.instrument_uid = ip.instrument_uid
+    WHERE i.doc_type IN ('JUDGMENT_LIEN', 'ABSTRACT_OF_JUDGMENT', 'EXECUTION')
+      AND i.source_id NOT IN (SELECT source_id FROM restricted_sources)
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                      AND r.to_uid = i.instrument_uid
+                      AND r.ref_type IN ('releases', 'satisfies_judgment'))
+), jd AS (  -- one row per document (a document naming two of a lead's records once)
+    SELECT lead_id, source_id, instrument_uid, any_value(doc_type) AS doc_type,
+           any_value(doc_type_raw) AS doc_type_raw, any_value(recorded_on) AS recorded_on,
+           any_value(amount) AS amount, min(debtor_ref) AS debtor_ref
+    FROM j GROUP BY lead_id, source_id, instrument_uid
+), on_parcel AS (  -- the owned parcel the judgment is recorded against (grade A for it)
+    SELECT jd.lead_id, jd.instrument_uid, min(x.parcel_uid) AS parcel_uid
+    FROM jd JOIN instrument_parcels x
+      ON x.source_id = jd.source_id AND x.instrument_uid = jd.instrument_uid
+    JOIN owned ON owned.lead_id = jd.lead_id AND owned.parcel_uid = x.parcel_uid
+    GROUP BY ALL
+), rec_on_parcel AS (  -- debtor records with some judgment on an owned parcel
+    SELECT DISTINCT jd.lead_id, jd.debtor_ref FROM jd JOIN on_parcel USING (lead_id, instrument_uid)
+), senior AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
+    SELECT p.lead_id, p.instrument_uid,
+           list({'ref': m.source_id || ':' || m.instrument_uid, 'doc_type': m.doc_type,
+                 'recorded_on': m.recorded_on, 'amount': m.amount}
+                ORDER BY m.recorded_on, m.instrument_uid) AS items,
+           sum(m.amount) AS known, count(*) FILTER (WHERE m.amount IS NULL) AS unknown
+    FROM on_parcel p JOIN jd USING (lead_id, instrument_uid)
+    JOIN instrument_parcels mx ON mx.parcel_uid = p.parcel_uid
+    JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
+    WHERE m.instrument_uid <> p.instrument_uid
+      AND ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
+            AND m.recorded_on <= jd.recorded_on)
+           OR m.doc_type = 'TAX_LIEN_STATE')
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = m.source_id
+                      AND r.to_uid = m.instrument_uid
+                      AND r.ref_type IN ('releases', 'satisfies_judgment'))
+    GROUP BY ALL
+), pv AS (  -- the parcel's latest value: appraised, else assessed, with its year
+    SELECT parcel_uid,
+           arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value,
+           arg_max(CASE WHEN appraised_total IS NOT NULL THEN 'appraised'
+                        WHEN assessed_value IS NOT NULL THEN 'assessed' END, tax_year)
+             AS value_basis,
+           max(tax_year) AS value_tax_year, bool_or(homestead) AS homestead
+    FROM parcel_values WHERE parcel_uid IN (SELECT parcel_uid FROM on_parcel)
+    GROUP BY parcel_uid
+), cred AS (  -- the other parties on the document: creditor, plaintiff
+    SELECT jd.lead_id, jd.instrument_uid,
+           list(DISTINCT n.raw_name ORDER BY n.raw_name) AS creditors,
+           bool_or(n.name_flag = 'government') AS creditor_named_government
+    FROM jd JOIN instrument_parties ip
+      ON ip.source_id = jd.source_id AND ip.instrument_uid = jd.instrument_uid
+         AND ip.role NOT IN ('debtor', 'borrower', 'grantor')
+    JOIN names n ON n.source_id = ip.source_id AND n.party_id = ip.party_id
+    GROUP BY ALL
+), nf AS (  -- how many records in the state hold the debtor's exact name
+    SELECT n.name_key, count(*) AS name_records_in_state
+    FROM names n JOIN sources s ON s.source_id = n.source_id AND s.state = $state
+    WHERE n.name_key IN (SELECT name_key FROM l)
+    GROUP BY n.name_key
+)
+SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead_id,
+       jd.source_id, k.kind AS debt_kind, jd.doc_type, jd.doc_type_raw, jd.recorded_on,
+       date_diff('day', jd.recorded_on, current_date) AS age_days, jd.amount,
+       c.creditors,
+       CASE WHEN c.creditor_named_government OR k.creditor = 'government' THEN 'government'
+            WHEN k.creditor = 'private' THEN 'private' ELSE 'unknown' END AS creditor_type,
+       jd.debtor_ref, l.debtor_name, l.name_key, nf.name_records_in_state,
+       -- on the debtor's own parcel: A for this judgment; another judgment of the same debtor
+       -- record on an owned parcel: A by that record; else the lead's (name-level) grade
+       CASE WHEN p.parcel_uid IS NOT NULL OR rp.debtor_ref IS NOT NULL THEN 'A'
+            ELSE l.grade END AS grade,
+       CASE WHEN p.parcel_uid IS NOT NULL THEN 'lien_names_parcel'
+            WHEN rp.debtor_ref IS NOT NULL THEN 'same_record_lien_on_parcel'
+            ELSE 'lead_' || l.grade_rule END AS grade_rule,
+       p.parcel_uid, pv.value AS parcel_value, pv.value_basis, pv.value_tax_year,
+       pv.homestead, coalesce(s.items, []) AS senior_items, coalesce(s.known, 0) AS senior_known,
+       coalesce(s.unknown, 0) AS senior_unknown,
+       CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
+            THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
+       sol.years AS enforceable_years,
+       round(sol.years - date_diff('day', jd.recorded_on, current_date) / 365.25, 2)
+         AS years_left,
+       CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
+                 AND pv.value IS NOT NULL
+            THEN greatest(least(jd.amount, pv.value - coalesce(s.known, 0)), 0) END
+         AS recoverable,
+       l.owned_parcels, l.parcel_value AS lead_parcel_value, l.net_equity_known,
+       l.homestead_any, l.owner_occupied_any, l.deeds_after_debt, l.last_deed_on,
+       l.matcher_bankruptcy, l.same_name_bankruptcies, l.gate_eligible, l.gate_blocks,
+       l.deceased_flag, l.owner_refs
+FROM jd JOIN l USING (lead_id)
+LEFT JOIN on_parcel p USING (lead_id, instrument_uid)
+LEFT JOIN rec_on_parcel rp ON rp.lead_id = jd.lead_id AND rp.debtor_ref = jd.debtor_ref
+LEFT JOIN senior s USING (lead_id, instrument_uid)
+LEFT JOIN pv ON pv.parcel_uid = p.parcel_uid
+LEFT JOIN cred c USING (lead_id, instrument_uid)
+LEFT JOIN nf ON nf.name_key = l.name_key
+LEFT JOIN _j_kinds k ON k.source_id = jd.source_id
+LEFT JOIN _j_sol sol ON sol.state = l.state
+""".replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
+
+
+def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
+    """Confirmed judgment enforcement periods (config/sol.yaml: a statute and a confirmer)."""
+    from equity.config import _load
+
+    out = {}
+    for st, e in (_load("sol.yaml", config_dir).get("states") or {}).items():
+        e = e or {}
+        if e.get("statute") and e.get("confirmed_by") and e.get("judgment_enforceable_years"):
+            out[str(st)] = float(e["judgment_enforceable_years"])
+    return out
+
+
+def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
+                    config_dir: Path | None = None) -> int:  # fmt: skip
+    """(Re)build the stored judgments table (JUDGMENTS_SQL) one state at a time into a new
+    table swapped in at the end. Reads leads (store_leads first). Returns the rows stored."""
+    from equity.matching.resolve import debt_kinds, kind_attributes
+
+    attrs, _restricted = kind_attributes()
+    kinds = debt_kinds()
+    con.execute("CREATE OR REPLACE TEMP TABLE _j_kinds (source_id VARCHAR, kind VARCHAR, "
+                "creditor VARCHAR)")  # fmt: skip
+    rows = [[s, k, attrs.get(k, {}).get("creditor")] for s, k in sorted(kinds.items())]
+    if rows:
+        con.executemany("INSERT INTO _j_kinds VALUES (?, ?, ?)", rows)
+    con.execute("CREATE OR REPLACE TEMP TABLE _j_sol (state VARCHAR, years DOUBLE)")
+    sol = sorted(_sol_years(config_dir).items())
+    if sol:
+        con.executemany("INSERT INTO _j_sol VALUES (?, ?)", [list(r) for r in sol])
+    sql = "SELECT DISTINCT state FROM leads WHERE grade IN ('A', 'B') ORDER BY state"
+    states = [str(r[0]) for r in con.execute(sql).fetchall()]
+    con.execute("DROP TABLE IF EXISTS _judgments_new")
+    for i, state in enumerate(states):
+        head = "CREATE TABLE _judgments_new AS " if i == 0 else "INSERT INTO _judgments_new "
+        con.execute(head + JUDGMENTS_SQL, {"state": state})
+        con.execute("CHECKPOINT")
+        log(f"judgments {state}")
+    if not states:
+        con.execute("CREATE TABLE _judgments_new AS " + JUDGMENTS_SQL, {"state": ""})
+    con.execute("DROP TABLE IF EXISTS judgments_ranked")
+    con.execute("CREATE TABLE judgments_ranked AS SELECT * FROM _judgments_new "
+                "ORDER BY state, recoverable DESC NULLS LAST, amount DESC NULLS LAST")  # fmt: skip
+    con.execute("DROP TABLE _judgments_new")
+    con.execute("CHECKPOINT")
+    row = con.execute("SELECT count(*) FROM judgments_ranked").fetchone()
+    return int(row[0]) if row else 0
+
+
 def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> None:
     """(Re)build the stored leads table (LEADS_SQL) one state at a time, so no state's joins
     spill much to disk, into a new table swapped in at the end: a failed run leaves the old
@@ -1581,6 +1755,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "leads":
                 store_leads(con, log=print)
                 continue
+            if table == "judgments_ranked":
+                store_judgments(con, log=print)
+                continue
             if table in ("debtor_owner_candidates", "parcel_equity"):
                 order = "state, name_key" if table == "debtor_owner_candidates" else "parcel_uid"
                 con.execute(f"CREATE OR REPLACE TABLE {table} AS "  # noqa: S608
@@ -1605,6 +1782,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 "SELECT * FROM v_parcel_equity ORDER BY parcel_uid")  # fmt: skip
     con.execute("CHECKPOINT")
     store_leads(con)
+    store_judgments(con)
 
 
 SHARE_PREFIX = "_search_index"
@@ -1673,6 +1851,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
         con.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM {view}")  # noqa: S608
     con.execute("CHECKPOINT")
     store_leads(con)
+    store_judgments(con)
     con.close()
     tmp.replace(db)
     shutil.rmtree(work, ignore_errors=True)
