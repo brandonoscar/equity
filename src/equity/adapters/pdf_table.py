@@ -52,11 +52,14 @@ def _inflate(data: bytes) -> bytes:
 
 
 def _objects(pdf: bytes) -> dict[int, bytes]:
-    """Every 'n 0 obj ... endobj', including those packed in object streams (/ObjStm)."""
-    objs: dict[int, bytes] = {}
+    """Every 'n 0 obj ... endobj', including those packed in object streams (/ObjStm). An
+    object defined more than once (a file saved with incremental updates: an edited page or
+    a mark added in Acrobat is appended as a new revision) takes its last definition in file
+    order, an object stream's members counting at the stream's own place."""
+    found: list[tuple[int, int, int, bytes]] = []  # (file position, member index, number, body)
     for m in OBJ.finditer(pdf):
-        objs[int(m[1])] = m[3]
-    for body in list(objs.values()):
+        found.append((m.start(), -1, int(m[1]), m[3]))
+    for pos, _, _, body in list(found):
         if b"/ObjStm" not in body:
             continue
         dic, data = _split_stream(body)
@@ -72,7 +75,10 @@ def _objects(pdf: bytes) -> dict[int, bytes]:
         ]
         for i, (num, off) in enumerate(offs):
             end = offs[i + 1][1] if i + 1 < len(offs) else len(data) - int(first[1])
-            objs.setdefault(num, data[int(first[1]) + off : int(first[1]) + end])
+            found.append((pos, i, num, data[int(first[1]) + off : int(first[1]) + end]))
+    objs: dict[int, bytes] = {}
+    for _, _, num, body in sorted(found, key=lambda t: (t[0], t[1])):
+        objs[num] = body
     return objs
 
 

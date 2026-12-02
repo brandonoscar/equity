@@ -40,6 +40,17 @@ Config keys:
                       line with no space added inside a line (a word processor splits words
                       across runs and prints its own spaces); a file missing a required field
                       (a scan with no text layer) gives no row
+  pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
+                      printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
+                      record per block: a block begins at each line matching `start` and runs
+                      to the next; its lines' runs at x >= min_x (default all) are joined with
+                      run_sep (default none, as pdf_fields: the producer prints its own spaces),
+                      its lines with line_sep (default ' '; e.g. ' // ' keeps one owner per
+                      line apart), and each field is its regex's groups (those that matched,
+                      space-joined) in that text; doc_fields are read the same way once from
+                      the whole document text (the county or sale date of a notice) and put
+                      on every row; a block missing a `require` field (default all fields)
+                      is dropped
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -204,7 +215,11 @@ ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pd
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
-LONG_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})\b", re.IGNORECASE)
+# 'Sep 30, 2021' and 'Sept. 30, 2021' as well as 'September 30, 2021'
+MONTH_ABBR = {**{m[:3]: i for m, i in MONTHS.items()}, "sept": 9}
+MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
+LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER) + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+                       re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 EXCEL_EPOCH = date(1899, 12, 30)
@@ -434,14 +449,18 @@ def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
 
 
 class _TableParser(HTMLParser):
-    """Every <table> on a page as rows of cell text (th and td), plus the page's text."""
+    """Every <table> on a page as rows of cell text (th and td), plus the page's text. A cell
+    with rowspan=N is repeated in its column on the N - 1 rows below it (a list that prints a
+    taxpayer's rank and total once over that taxpayer's warrants)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.tables: list[list[list[str]]] = []
         self.text: list[str] = []
-        self._row: list[str] | None = None
+        self._row: list[tuple[str, int]] | None = None
         self._cell: list[str] | None = None
+        self._span = 1
+        self._down: dict[int, tuple[int, str]] = {}  # column -> (rows still to fill, text)
         self._skip = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -449,10 +468,13 @@ class _TableParser(HTMLParser):
             self._skip += 1
         elif tag == "table":
             self.tables.append([])
+            self._down = {}
         elif tag == "tr" and self.tables:
             self._row = []
         elif tag in ("td", "th") and self._row is not None:
             self._cell = []
+            span = dict(attrs).get("rowspan") or "1"
+            self._span = min(int(span), 1000) if span.strip().isdigit() else 1
         elif tag == "br" and self._cell is not None:
             self._cell.append(" ")
 
@@ -460,11 +482,33 @@ class _TableParser(HTMLParser):
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
-            self._row.append(" ".join("".join(self._cell).split()))
+            self._row.append((" ".join("".join(self._cell).split()), self._span))
             self._cell = None
         elif tag == "tr" and self._row is not None:
-            self.tables[-1].append(self._row)
+            self.tables[-1].append(self._place(self._row))
             self._row = None
+
+    def _place(self, cells: list[tuple[str, int]]) -> list[str]:
+        """The row's cells with the cells spanning down from rows above put in their columns."""
+        row: list[str] = []
+        todo = list(cells)
+        while todo or any(c >= len(row) for c in self._down):
+            col = len(row)
+            if col in self._down:
+                left, text = self._down[col]
+                row.append(text)
+                if left > 1:
+                    self._down[col] = (left - 1, text)
+                else:
+                    del self._down[col]
+            elif todo:
+                text, span = todo.pop(0)
+                row.append(text)
+                if span > 1:
+                    self._down[col] = (span - 1, text)
+            else:
+                row.append("")
+        return row
 
     def handle_data(self, data: str) -> None:
         if self._skip:
@@ -543,6 +587,43 @@ def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return [list(fields), row] if all(row[i] for i in need) else [list(fields)]
 
 
+def _groups(m: re.Match[str] | None) -> str:
+    """A match's groups (those that matched) joined with spaces, whitespace collapsed."""
+    return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
+
+
+def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
+    fields = {str(k): re.compile(str(v), re.IGNORECASE) for k, v in spec["fields"].items()}
+    docs = {str(k): re.compile(str(v), re.IGNORECASE)
+            for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
+    start = re.compile(str(spec["start"]))
+    min_x = float(spec.get("min_x", float("-inf")))
+    run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
+    lines = pdf_lines(pdf)
+
+    def text_of(chunk: list[str]) -> str:
+        return " ".join(line_sep.join(" ".join(ln.split()) for ln in chunk if ln.strip()).split())
+
+    whole = text_of([run_sep.join(t.text for t in runs) for _, runs in lines])
+    on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
+    blocks: list[list[str]] = []
+    for _, runs in lines:
+        if start.search("".join(t.text for t in runs)):
+            blocks.append([])
+        if blocks:
+            blocks[-1].append(run_sep.join(t.text for t in runs if t.x >= min_x))
+    names = [*fields, *docs]
+    need = [names.index(str(n)) for n in spec.get("require") or fields]
+    out = [names]
+    for block in blocks:
+        text = text_of(block)
+        row = [_groups(rx.search(text)) for rx in fields.values()] + on_doc
+        if all(row[i] for i in need):
+            out.append(row)
+    return out
+
+
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
     """(tables, page text) of an HTML page, read with the standard library parser."""
     p = _TableParser()
@@ -564,7 +645,7 @@ def text_date(text: str | None, after: str = "") -> str | None:
         if us and (long is None or us.start() < long.start()):
             return date(int(us[3]), int(us[1]), int(us[2])).isoformat()
         if long:
-            return date(int(long[3]), MONTHS[long[1].lower()], int(long[2])).isoformat()
+            return date(int(long[3]), MONTH_NUMBER[long[1].lower()], int(long[2])).isoformat()
     except ValueError:
         return None
     return None
@@ -983,6 +1064,8 @@ class LienAdapter(Adapter):
             cols = cfg.get("pdf_columns")
             if cfg.get("pdf_fields"):
                 table = pdf_field_rows(content, cfg["pdf_fields"])
+            elif cfg.get("pdf_blocks"):
+                table = pdf_block_rows(content, cfg["pdf_blocks"])
             elif cols:
                 names = [str(n) for n in cols["names"]]
                 found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],

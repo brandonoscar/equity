@@ -36,11 +36,29 @@ The state gap report found two facts the layout needs and neither file holds:
   docketing is a lien on land in every county; Connecticut, Vermont and Rhode Island record liens
   by town. A matcher must not assume one county-by-county rule.
 - `homestead_blocks_lien`: `true` where the judgment lien does not attach to the homestead at all
-  (TX, FL, IA, SD, ND and SC; AZ and OR likely; OK, KS, MN and AR to confirm), `false` where the
-  exemption only limits a forced sale, unset when unknown. Equity math then subtracts the
-  homestead only where the lien still attaches.
+  (TX, FL, IA, SD, ND and SC; researched 2026-12-02: OR, MN, KS and AR), `false` where the
+  exemption only limits a forced sale (researched 2026-12-02: AZ and OK), unset when unknown.
+  Equity math then subtracts the homestead only where the lien still attaches.
 
 The proposed values are in `config/sol_proposed.yaml`, unconfirmed.
+
+Sources for the 2026-12-02 values (all unverified by the owner):
+
+| State | Value | Key source | Read |
+|---|---|---|---|
+| AZ | `false` | A.R.S. [33-964](https://www.azleg.gov/ars/33/00964.htm) (B), (C), (G), (H); [33-1103](https://www.azleg.gov/ars/33/01103.htm)(A)(4) | statute text |
+| OK | `false` | 12 O.S. 706(B)(2), [Senate compilation](https://oksenate.gov/sites/default/files/2019-12/os12.pdf) (2019; OSCN blocked automated reads); Toma v. Toma, 2007 OK 52 | statute text |
+| OR | `true` | ORS [18.395](https://www.oregonlegislature.gov/bills_laws/ors/ors018.html)(1), 18.412; Mendenhall v. NW Credit Adjusters, 263 Or 104 (1972) ([ORS annotations](https://www.oregonlegislature.gov/bills_laws/ors/ano018.html)) | statute text |
+| MN | `true` | Minn. Stat. [510.01, 510.08](https://www.revisor.mn.gov/statutes/cite/510/full); Eustice v. Jewison, 413 N.W.2d 114 (Minn. 1987), as quoted in [Rum River v. LaLonde](https://www.mn.gov/web/prod/static/lawlib/live/archive/ctapun/1312/opa130852-120913.pdf) (Minn. App. 2013, unpublished) | case law |
+| KS | `true` | Kan. Const. [art. 15 § 9](https://www.ksrevisor.gov/kanconst/093_015_0009.html); K.S.A. [60-2301](https://www.ksrevisor.gov/statutes/chapters/ch60/060_023_0001.html); Deutsche Bank v. Rooney (Kan. App. 2008) and Morris v. Ward, 5 Kan. 239 (1869), as cited in [In re Carlin](https://www.ksb.uscourts.gov/sites/ksb/files/opinions/REN_07-11590-67.pdf) (Bankr. D. Kan. 2008) | case law |
+| AR | `true` | Ark. Const. [art. 9 § 3](https://law.justia.com/constitution/arkansas/article-9/section-3/), as quoted in [In re Long](https://www.areb.uscourts.gov/sites/arb/files/opinions/LONG-20200904.pdf) (Bankr. W.D. Ark. 2020) | constitution text |
+
+Two cautions for the owner. AZ was "likely `true`" here before: that was the law until
+2021, and 33-964(G)-(H) now make judgment liens attach to the homestead for sales, transfers
+and refinances from 2022-01-01. In OR and MN, as in ND and SC, the protection stops at a dollar
+cap: the lien (OR) or a levy (MN 510.08(b)) reaches value above it, so `true` there means "the
+lien does not reach equity up to the exemption", which in equity math is the same as `false`.
+The schema may need a third value for capped states.
 
 ## Proposed layout
 

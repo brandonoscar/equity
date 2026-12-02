@@ -42,7 +42,7 @@ rules:
     mode: append
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
-            tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures,
+            tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
             us.hud.fha_reo, az.cochise.tax_deed_auction, oh.lucas.land_bank,
@@ -134,6 +134,11 @@ rules:
             pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
     every_hours: 168
     mode: rebuild
+  # Yearly lists: Boston tax takings (one ~670 KB PDF per parcel), the DC tax lien sale
+  # (July-August) and Jefferson KY delinquent tangible bills (June).
+  - match: [ma.boston.tax_takings, dc.otr.tax_lien_sale, ky.jefferson.delinquent_tangible_bills]
+    every_hours: 8760
+    mode: rebuild
   # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.
   - match: [us.courtlistener.bankruptcy_dockets]
     every_hours: 2208
@@ -143,7 +148,8 @@ rules:
   # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
   # board; DOR keeps only the current version, so a monthly rebuild catches each one.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
-            fl.dor.nap, ca.alameda.latest_document,
+            fl.dor.nap, ca.alameda.latest_document, ny.dtf.top100_individuals,
+            ny.dtf.top100_businesses,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild

@@ -331,3 +331,10 @@ sources:
   tx.bexar.mortgage_foreclosures: foreclosure
   tx.bexar.tax_foreclosures: tax_delinquency
   wa.king.rp_tax_receivables: tax_delinquency
+  # Tax and sale lists parsed from PDF and HTML (to-do item 5)
+  nm.ptd.tax_auctions: tax_delinquency
+  ny.dtf.top100_individuals: tax_warrant
+  ny.dtf.top100_businesses: tax_warrant
+  ma.boston.tax_takings: tax_lien
+  dc.otr.tax_lien_sale: tax_lien
+  ky.jefferson.delinquent_tangible_bills: tax_delinquency

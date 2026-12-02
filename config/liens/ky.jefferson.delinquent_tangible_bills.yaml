@@ -1,0 +1,36 @@
+source_id: ky.jefferson.delinquent_tangible_bills
+state: KY
+county_fips: "21111"   # Jefferson County (Louisville Metro)
+# Jefferson County Clerk "Jefferson County Delinquent Property Listing" (Legal Records), the
+# tangible (business personal property) half: the tangible tax bills eligible for the Clerk's
+# July 17, 2026 certificate-of-delinquency sale (KRS 134.128), an .xlsx beside the real estate
+# PDF (ky.jefferson.delinquent_tax_bills): 367 bills for tax year 2025 on 2026-12-02, each with
+# the PVA tangible account number ('Parcel ID'), one cell holding the 13-digit bill number and
+# the taxpayer's name ('2025000000505 1 VISION'), the tax year and the account balance. A row
+# whose second cell is not a bill number and a name is dropped. The account number is a PVA
+# tangible account, not a real property parcel, so no parcel link is made. Kentucky property
+# tax is a lien from the January 1 assessment date (KRS 134.420), so that is the date. The
+# Clerk replaces the file each June. Debt kind: tax_delinquency.
+api: xlsx
+url: https://www.jeffersoncountyclerk.org/files/assets/clerk/v/2/legal-records/documents/jefferson-tax-sale-eligible-bills-tangible.xlsx
+skip_rows: {bill_number_name: '^(?![0-9]{13} +\S)'}
+regex_fields:
+  bill: {field: bill_number_name, pattern: '^([0-9]{13}) '}
+  taxpayer: {field: bill_number_name, pattern: '^[0-9]{13} +(.+)$'}
+year_dates: [tax_year]
+date_field: tax_year
+uid: bill
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Jefferson County KY delinquent tangible personal property tax bill (certificate of delinquency sale list)
+amount: account_balance
+positive_amount: true
+parties:
+  - {role: debtor, name: taxpayer}
+  - {role: creditor, const: Jefferson County Clerk (delinquent property tax), person_names: false}
+extra_pii: [bill_number_name]
+terms:
+  url: https://www.jeffersoncountyclerk.org/Legal-Records/Jefferson-County-Delinquent-Property-Listing
+  summary: "Jefferson County KY Clerk's published delinquent property listing (required notice, KRS 424.130), free .xlsx, no login; no license or use restriction stated. robots.txt disallows only a few draft and press-release pages, not this one."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free
