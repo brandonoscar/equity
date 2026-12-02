@@ -1,0 +1,30 @@
+# Trey's "expired but never released" screen (docs/definitions.md "Searches"): a recorded
+# mortgage with no release found where releases are loaded for its whole life, that is past
+# its printed maturity date, or older than a set age when no maturity date is printed.
+# No statutory deadline is loaded yet (lien_status.statutory_deadline is empty), so the dates
+# alone decide; whether the lien is legally expired is not stored anywhere.
+# The thresholds are search settings, not facts: placeholders for the owner to set.
+name: expired_not_released
+description: Mortgages with no release found, past maturity or older than a set age
+requires: [lien_status, derived_fact]
+params:
+  min_days_past_maturity: 0     # more than this many days past the printed maturity date
+  min_lien_age_days: 10957      # placeholder: 30 years since recording
+sql: |
+  WITH age AS (
+      SELECT subject_id, value_num FROM derived_fact
+      WHERE fact = 'lien_age_days' AND subject_kind = 'instrument'
+  ), maturity AS (
+      SELECT subject_id, value_num FROM derived_fact
+      WHERE fact = 'days_past_maturity' AND subject_kind = 'instrument'
+  )
+  SELECT l.lien_uid, l.parcel_uid, l.county_fips, l.status, l.legal_form, l.creditor,
+         CAST(l.amount AS DOUBLE) AS amount, l.amount_basis,
+         a.value_num AS lien_age_days, m.value_num AS days_past_maturity, l.as_of
+  FROM lien_status l
+  LEFT JOIN age a ON a.subject_id = l.lien_uid
+  LEFT JOIN maturity m ON m.subject_id = l.lien_uid
+  WHERE l.status = 'no_release_found' AND NOT l.restricted
+    AND (m.value_num > $min_days_past_maturity
+         OR (m.value_num IS NULL AND a.value_num > $min_lien_age_days))
+  ORDER BY coalesce(m.value_num, a.value_num) DESC, l.lien_uid, l.parcel_uid
