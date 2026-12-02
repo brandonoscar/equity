@@ -1664,7 +1664,7 @@ def run(
         entities.compute(con, lake, registry_sources, state_fips)
         tables.extend(entities.TABLES)
     if bankruptcy_sources:
-        bankruptcy.compute(con, lake, bankruptcy_sources)
+        bankruptcy.compute(con, lake, bankruptcy_sources, state_fips)
         tables.extend(bankruptcy.TABLES)
     if deed_sources:  # after entities: the nominee check reads company_people
         transfers.compute(con, lake, deed_sources)

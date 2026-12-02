@@ -1,0 +1,60 @@
+# CourtListener (Free Law Project) docket bulk file: the national history of named bankruptcy
+# debtors, for the bankruptcy screen (equity.matching.bankruptcy). Read by
+# src/equity/adapters/federal/courtlistener_bankruptcy.py.
+#
+# Why: the CM/ECF RSS feeds (config/courts.yaml) hold about a day of entries, so the screen
+# saw only cases with an entry since polling began, and areb, arwb, mdb, nmb and utb have no
+# feed it may read (robots.txt on those ecf hosts disallows rss_outside.pl). This file is not
+# read from those hosts: it is CourtListener's own export on its public S3 bucket.
+#
+# The same quarterly snapshot as us.courtlistener.dockets (bulk-data/dockets-<YYYY-MM-DD>.csv
+# .bz2, 5,144,011,100 bytes on 2026-09-30), streamed in byte ranges and decompressed as it
+# arrives; one pass writes the kept dockets, split by docket year and shard, to a small local
+# extract. Columns checked 2026-12-02 on the live file (header of the first 8 MB, 54 columns,
+# the same set as search_docket in bulk-data/schema-2026-09-30.sql). Columns used: id,
+# court_id, docket_number ("25-21909", "4:26-bk-10866"), case_name (the debtor:
+# "Randall Dean Adkins and Tina Ruth Adkins"; no "In re"), case_name_full (when case_name is
+# blank), date_filed, date_terminated. In that 8 MB sample 35,664 of 104,042 rows were
+# bankruptcy-court dockets: 33,884 cases, 1,219 adversary proceedings ("A v. B"), 506 numbers
+# in no CM/ECF form ("91-BHL-7"); nature_of_suit is blank on cases, cause and
+# jurisdiction_type are always blank.
+#
+# Not in the file: the chapter, the discharge date and the dismissal. CourtListener keeps them
+# in search_bankruptcyinformation (chapter, date_debtor_dismissed, date_converted), which the
+# schema defines but the bulk export does not include (no such object in bulk-data/, listed
+# 2026-12-02). So a docket gives filed / terminated only, and the screen calls a terminated
+# case 'closed', never 'discharged' or 'dismissed'.
+#
+# Model: one court_case per bankruptcy case (case_type 'bk', court_id the PACER court id used
+# in config/courts.yaml), case_uid <court>:<office>:<yy>-bk-<number>, the same uid the RSS
+# adapter (ecf_rss.py) gives the same case, so a case seen in both is one case. The caption
+# split on " and " / ";" into debtor parties as ecf_rss.caption_parties does; aliases (AKA,
+# DBA) are split at match time (equity.matching.resolve.name_variant_table).
+source_id: us.courtlistener.bankruptcy_dockets
+bucket: https://com-courtlistener-storage.s3-us-west-2.amazonaws.com/
+prefix: bulk-data/dockets-
+# Lake partitions: docket year (the two-digit year in the docket number) from first_year to
+# the snapshot's year, times `shards` (a stable hash of the case number), so a partition holds
+# about 100,000 cases and every copy of one case lands in the same partition. Cases numbered
+# before first_year are not kept: a judgment that old has usually expired.
+first_year: 2000
+shards: 8
+chunk_bytes: 16777216
+# CourtListener's bankruptcy courts: jurisdiction 'FB' in bulk-data/courts-2026-09-30.csv.bz2
+# (95 courts), less tennesseeb (D. Tennessee, closed in 1801). Most ids are PACER's; where they
+# differ, `aliases` maps CourtListener's id to PACER's (arb is D. Arizona, PACER azb;
+# nebraskab is D. Nebraska, PACER neb; CourtListener's 'neb' is the Nebraska Supreme Court).
+courts: [akb, almb, alnb, alsb, arb, areb, arwb, cacb, caeb, canb, casb, cob, ctb, dcb, deb,
+         flmb, flnb, flsb, gamb, ganb, gasb, gub, hib, ianb, iasb, idb, ilcb, ilnb, ilsb, innb,
+         insb, ksb, kyeb, kywb, laeb, lamb, lawb, mab, mdb, meb, mieb, miwb, mnb, moeb, mowb,
+         msnb, mssb, mtb, nceb, ncmb, ncwb, ndb, nebraskab, nhb, njb, nmb, nmib, nvb, nyeb,
+         nynb, nysb, nywb, ohnb, ohsb, okeb, oknb, okwb, orb, paeb, pamb, pawb, prb, rib, scb,
+         sdb, tneb, tnmb, tnwb, txeb, txnb, txsb, txwb, utb, vaeb, vawb, vib, vtb, waeb, wawb,
+         wieb, wiwb, wvnb, wvsb, wyb]
+aliases: {arb: azb, nebraskab: neb}
+terms:
+  url: https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data
+  summary: "CourtListener bulk data (Free Law Project): 'Our bulk data files are free of known copyright restrictions', marked with the Creative Commons Public Domain Mark 1.0 (section Copyright, read 2026-12-02); regenerated quarterly on the last day of March, June, September and December (section Generation Schedule). Public S3 bucket com-courtlistener-storage, no login, free; bucket robots.txt answers 404 (no restrictions, checked 2026-12-02). The docket data is from PACER and court websites (public records)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

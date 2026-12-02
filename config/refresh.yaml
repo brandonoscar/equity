@@ -134,6 +134,10 @@ rules:
             pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
     every_hours: 168
     mode: rebuild
+  # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.
+  - match: [us.courtlistener.bankruptcy_dockets]
+    every_hours: 2208
+    mode: rebuild
   # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
   # added each year): monthly.
   # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
