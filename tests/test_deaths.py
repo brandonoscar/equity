@@ -6,6 +6,7 @@ import datetime as dt
 from pathlib import Path
 
 import duckdb
+import pytest
 
 from equity.matching import deaths, gate
 
@@ -57,3 +58,69 @@ def test_gate_reads_death_flags(tmp_path: Path) -> None:
                                                                 [], {})}  # fmt: skip
     assert by["p1"].death_checked and by["p1"].deceased
     assert by["p2"].death_checked and not by["p2"].deceased
+
+
+def test_build_flags_a_covered_run(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from equity.matching import resolve
+
+    derived, lake = tmp_path / "derived", tmp_path / "lake"
+    run = derived / "il-cook"
+    run.mkdir(parents=True)
+    con = duckdb.connect()
+
+    def put(path: Path, sql: str) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        con.execute(f"COPY ({sql}) TO '{path.as_posix()}' (FORMAT PARQUET)")
+
+    put(
+        run / "matches.parquet",
+        "SELECT * FROM (VALUES ('p1', 'j1'), ('p2', 'j2'), "
+        "('c1', 'j3')) t(debtor_party_id, instrument_uid)",
+    )
+    put(
+        run / "debtor_summary.parquet",
+        "SELECT * FROM (VALUES ('p1', 'JOHN SMITH'), "
+        "('p2', 'MARY JONES'), ('c1', 'SMITH JOHN LLC')) t(debtor_party_id, debtor_name)",
+    )
+    put(
+        lake / "xx.court" / "party" / "a.parquet",
+        "SELECT * FROM (VALUES "
+        "('p1', 'person'), ('p2', 'person'), ('c1', 'org')) t(party_id, party_kind)",
+    )
+    put(
+        lake / "xx.court" / "judgment" / "a.parquet",
+        "SELECT * FROM (VALUES "
+        "('j1', 'xx.court', DATE '2024-01-02', TIMESTAMPTZ '2026-11-01 00:00:00+00'), "
+        "('j2', 'xx.court', DATE '2019-01-02', TIMESTAMPTZ '2026-11-01 00:00:00+00')) "
+        "t(judgment_uid, source_id, entered_on, retrieved_at)",
+    )
+    put(
+        lake / "il.cook.me_burials" / "death_record" / "a.parquet",
+        "SELECT * FROM (VALUES "
+        "('ME-1', 'county_burial', 'SMITH, JOHN', 'SMITH JOHN', NULL::VARCHAR[], "
+        "DATE '2022-03-01', NULL::DATE, 'il.cook.me_burials', NULL::TIMESTAMPTZ)) "
+        "t(case_number, record_kind, raw_name, name_norm, alternate_names, death_date, "
+        "listed_on, source_id, superseded_at)",
+    )
+    monkeypatch.setitem(
+        resolve.STATES, "IL-COOK", {"debtors": [], "courts": ["xx.court"], "owners": []}
+    )
+    monkeypatch.setattr(resolve, "DERIVED", derived)
+    monkeypatch.setattr(resolve, "LAKE", lake)
+    res = deaths.build("IL-COOK")
+    assert res == {
+        "death_records": 1,
+        "debtors_checked": 2,
+        "debtors_flagged": 1,
+        "flagged_three_or_more_words": 0,
+        "flagged_debt_after_death": 1,
+    }
+    rows = duckdb.sql(
+        f"SELECT debtor_party_id, debt_after_death FROM "
+        f"'{(run / 'death_flags.parquet').as_posix()}'"
+    ).fetchall()
+    assert rows == [("p1", True)]
+    assert deaths.main(["--state", "IL-COOK"]) == 0
+    assert '"debtors_flagged": 1' in capsys.readouterr().out

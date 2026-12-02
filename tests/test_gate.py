@@ -261,3 +261,56 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
     assert c2.tags == () and c2.protected and c1.suppression_checked
     assert "use_restricted" in check(c1, RULES_OK, AS_OF)
     assert "protected_person" in check(c2, RULES_OK, AS_OF)
+
+
+def test_load_rules_rejects_bad_numbers(tmp_path: Path) -> None:
+    for name in ("sol.yaml", "exemptions_proposed.yaml"):
+        (tmp_path / name).write_text("states: {}\n")
+    (tmp_path / "action_gate.yaml").write_text("min_identifiers: 0\n")
+    with pytest.raises(ValueError, match="min_identifiers"):
+        gate.load_rules("NY", tmp_path)
+    (tmp_path / "action_gate.yaml").write_text(
+        "min_identifiers: 2\nfreshness: {max_age_days: -1}\n"
+    )
+    with pytest.raises(ValueError, match="max_age_days"):
+        gate.load_rules("NY", tmp_path)
+
+
+def test_build_and_main_write_the_gate_table(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from equity.matching import resolve
+
+    derived, lake = tmp_path / "derived", tmp_path / "lake"
+    (derived / "xx").mkdir(parents=True)
+    (derived / "xx" / "summary.json").write_text('{"matches": 2}')
+    con = duckdb.connect()
+    con.execute(f"""COPY (SELECT * FROM (VALUES
+        ('p1', 'i1', 'o1', '36001000001', 'person_name_address', 'auto', 'K'),
+        ('p2', 'i2', 'o2', '36001000002', 'person_name_zip', 'review', 'K'))
+        t(debtor_party_id, instrument_uid, owner_party_id, parcel_uid, rule_id, decision, key))
+        TO '{(derived / "xx" / "matches.parquet").as_posix()}' (FORMAT PARQUET)""")
+    monkeypatch.setitem(resolve.STATES, "XX", {"debtors": ["xx.test.liens"], "owners": []})
+    monkeypatch.setattr(resolve, "DERIVED", derived)
+    monkeypatch.setattr(resolve, "LAKE", lake)
+    res = gate.build("XX", AS_OF)
+    assert res["rows"] == 2 and res["eligible"] == 0
+    assert res["blocked_by"]["not_auto"] == 1 and res["blocked_by"]["licensing_unknown"] == 2
+    out = duckdb.sql(f"SELECT debtor_party_id, eligible, list_contains(blocks, 'one_identifier') "
+                     f"FROM '{(derived / 'xx' / 'action_gate.parquet').as_posix()}' "
+                     "ORDER BY 1").fetchall()  # fmt: skip
+    assert out == [("p1", False, False), ("p2", False, True)]
+    import json
+
+    summary = json.loads((derived / "xx" / "summary.json").read_text())
+    assert summary["matches"] == 2 and summary["action_gate"]["as_of"] == "2026-12-01"
+    assert gate.main(["--state", "XX", "--as-of", "2026-12-01"]) == 0
+    assert '"rows": 2' in capsys.readouterr().out
+
+
+def test_summarize_counts_only() -> None:
+    assert gate.summarize([(), ("not_auto",), ("not_auto", "stale")]) == {
+        "rows": 3,
+        "eligible": 1,
+        "blocked_by": {"not_auto": 2, "stale": 1},
+    }

@@ -139,3 +139,44 @@ def test_priority_config_rejects_bad_tiebreak(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="same_day_tiebreak"):
         priority.load(tmp_path)
+
+
+def test_expiry_edges() -> None:
+    with pytest.raises(ValueError, match="lien kind"):
+        expiry.status("boat_lien", "NV", D(2020, 1, 1), AS_OF, EXPIRY)
+    assert expiry.status("federal_tax_lien", "NV", None, AS_OF, EXPIRY) == (
+        "unknown",
+        "date_unknown",
+    )
+    cited = {
+        "states": {
+            "NV": {
+                "statute": "x",
+                "confirmed_by": "y",
+                "mechanics_lien_enforce_months": None,
+                "state_tax_lien_years": None,
+                "state_tax_lien_renewable": None,
+            }
+        }
+    }
+    assert expiry.status("state_tax_lien", "NV", D(2020, 1, 1), AS_OF, cited) == (
+        "unknown",
+        "rule_missing",
+    )
+    assert expiry.status("mechanics_lien", "NV", D(2020, 1, 1), AS_OF, cited) == (
+        "unknown",
+        "rule_missing",
+    )
+    assert expiry._plus_months(D(2023, 3, 31), 11) == D(2024, 2, 29)
+
+
+def test_instrument_number_tiebreak_and_method_check(tmp_path: Path) -> None:
+    liens = [
+        Lien("b", "judgment", D(2020, 1, 1), instrument_number="2020-9"),
+        Lien("a", "judgment", D(2020, 1, 1), instrument_number="2020-1"),
+    ]
+    got = order(liens, _cfg(same_day_tiebreak="instrument_number"), "NY")
+    assert got == priority.Ordering("ordered", ("a", "b"))
+    (tmp_path / "rules.yaml").write_text("priority: {method: lottery}\n")
+    with pytest.raises(ValueError, match="method"):
+        priority.load(tmp_path)

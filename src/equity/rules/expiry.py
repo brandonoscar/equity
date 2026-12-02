@@ -19,6 +19,7 @@ only with its statute and confirmer, as for sol.yaml; otherwise the answer is 'u
 
 from __future__ import annotations
 
+import calendar
 import datetime as dt
 from collections.abc import Mapping
 from pathlib import Path
@@ -37,14 +38,10 @@ def load(config_dir: Path = CONFIG_DIR) -> Mapping[str, Any]:
 
 
 def _plus_months(day: dt.date, months: int) -> dt.date:
+    """The same day `months` later, or that month's last day if it is shorter."""
     y, m = divmod(day.month - 1 + months, 12)
     year, month = day.year + y, m + 1
-    for d in (day.day, 30, 29, 28):
-        try:
-            return dt.date(year, month, d)
-        except ValueError:
-            continue
-    raise AssertionError("unreachable")
+    return dt.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
 
 
 def status(
