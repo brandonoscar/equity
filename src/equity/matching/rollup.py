@@ -26,6 +26,7 @@ from typing import Any
 import duckdb
 
 from equity.matching.resolve import DERIVED
+from equity.suppression import export_csv
 
 CATEGORIES = ("middle_initial", "spelling_only", "same_number", "po_box", "different")
 ORDER = "state, category, owners_with_name_in_zip, debtor_name, debtor_party_id, owner_party_id"
@@ -92,9 +93,8 @@ def rollup(derived: Path) -> list[dict[str, Any]]:
     everything = (derived / "review_queue_all.parquet").as_posix()
     con.execute(f"COPY (SELECT * FROM q ORDER BY {ORDER}) TO '{everything}' (FORMAT parquet)")  # noqa: S608
     for s, _ in queues:
-        out = (derived / s / "review_queue.csv").as_posix()
-        con.execute(f"COPY (SELECT * EXCLUDE (state) FROM q WHERE state = '{s}' ORDER BY {ORDER}) "  # noqa: S608
-                    f"TO '{out}' (HEADER)")  # fmt: skip
+        export_csv(con, f"SELECT * EXCLUDE (state) FROM q WHERE state = '{s}' ORDER BY {ORDER}",  # noqa: S608
+                   derived / s / "review_queue.csv")  # fmt: skip
     return rows
 
 

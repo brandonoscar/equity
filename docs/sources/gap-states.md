@@ -2,6 +2,14 @@
 
 Checked 2026-11-18. Coverage by state is generated in `docs/coverage.md`.
 
+> **Superseded in part (2026-12-01).** This page is a snapshot. Several layers it lists as held
+> or left out have since been registered and are read by match runs: `az.maricopa.parcels`,
+> `az.yavapai.parcels`, `nv.clark.parcels`, `nv.washoe.parcels`, `nm.bernalillo.parcels`,
+> `mo.greene.parcels`, `mo.st_charles.parcels`, `ks.shawnee.parcels`, `sd.minnehaha.parcels`,
+> `sd.pennington.parcels`, `va.virginia_beach_city.parcels` and `ia.polk.parcels`. Sedgwick KS
+> is still not loaded. The adapter registry and `docs/gaps.md` / `docs/coverage.md` are authoritative;
+> the legal questions these layers raise stay open in `reports/Legal reads needed.md`.
+
 ## Added
 
 - **Texas, statewide** (`tx.statewide.parcels`): TxGIO StratMap 2026 Land Parcels, one zip per

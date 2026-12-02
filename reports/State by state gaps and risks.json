@@ -1,0 +1,3318 @@
+{
+  "states": [
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "5 of 30 boroughs with owners (Anchorage, Fairbanks North Star, Juneau, Kenai redacted view, Mat-Su); no statewide layer",
+        "debts_loaded": "Fairbanks North Star tax foreclosures (in run); Kenai land sale (in no run)",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none",
+        "bankruptcy": "us.akb.rss",
+        "match_run": "AK"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Alaska CFEC permit database",
+          "url": "https://cfec.state.ak.us",
+          "category": "licences",
+          "format": "web database",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Public permit database; whether it carries names and addresses in bulk was not confirmed"
+        }
+      ],
+      "blockers": [
+        "Statewide DNR Recorder's Office sells data under 11 AAC 05.200, no fee waiver",
+        "commerce.alaska.gov (corporations, licences) behind a DataDome CAPTCHA",
+        "Court bulk released only at the administrative director's discretion (Admin R. 37.8)",
+        "Ketchikan parcel layer has shifted columns (to do)",
+        "Voter adapter ak.doe.voter_file written, awaiting a requested file",
+        "Unclaimed property needs request or fee"
+      ],
+      "legal_limits": [
+        "Mat-Su parcel licence: internal use only, no transfer to third parties",
+        "Kenai owner fields partly removed at landowners' request",
+        "Voter file: allowed with no use restriction"
+      ],
+      "lien_law": {
+        "attachment": "R: certified copy or abstract recorded in the recording district (AS 09.30.010); unverified",
+        "duration": "Recorded lien up to 10 years; writ after 5 years needs a motion; unverified",
+        "homestead": "$72,900; forced-sale exemption only (default reading)",
+        "releases": "Court plus recording office"
+      },
+      "priority": "low",
+      "summary": "Five boroughs of owners and one small tax-foreclosure list; the recorder, courts and business registry are all paid, discretionary or behind a CAPTCHA. No new free debt source was found."
+    },
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "16 of 67 counties with owners",
+        "debts_loaded": "none (no debt list of any kind)",
+        "judgments": "none",
+        "recorder": "last-deed tables for Houston, Lauderdale, Madison",
+        "business_registry": "none (forms and RA PDF only)",
+        "bankruptcy": "us.almb, us.alnb, us.alsb (alnd district feed empty)",
+        "match_run": "AL (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "ALDOR state-inventory tax-delinquent transcripts",
+          "url": "https://www.revenue.alabama.gov/property-tax/tax-delinquent-property-and-land-sales/",
+          "category": "tax sale",
+          "format": "PDF per county, weekly",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "No street address; the two transcripts sampled 2026-12-01 were header-only; name search exists separately"
+        }
+      ],
+      "blockers": [
+        "Records requests require Alabama domicile (recorder-request score 1)",
+        "Local acts let probate judges sell the recording index",
+        "Business registry has no bulk file"
+      ],
+      "legal_limits": [
+        "Residency requirement for public-records requests",
+        "Voter file closed to commercial use (Act 2026-570); ban reaches data already held",
+        "2023 doxxing law protecting officials (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "R: certificate of judgment recorded in county probate office (6-9-210/211); unverified",
+        "duration": "Judgment 10 years; revivable, never after 20 (6-9-190/191); state tax lien has no fixed term (ALDOR)",
+        "homestead": "$18,800 ($20,475 from 2027-04-01); forced-sale only",
+        "releases": "Court plus probate office; condo HOA 6-month priority"
+      },
+      "priority": "low",
+      "summary": "Owners in 16 counties and no debt list; the only new free item is near-empty ALDOR transcript PDFs, and the residency rule blocks records requests."
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "statewide CAMP owners (no mailing; Pulaski adds it)",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (paid Tyler portal)",
+        "bankruptcy": "none (areb and arwb robots disallow)",
+        "match_run": "AR (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Commissioner of State Lands auction catalog and post-sale results",
+          "url": "https://cosl.org/Home/Contents",
+          "category": "tax sale",
+          "format": "HTML tables per county",
+          "names_people": null,
+          "status": "buildable",
+          "note": "robots.txt 404 (allow); sold table shows parcel, amount, bidder last name; owner on pre-sale catalog unverified; repo had held it as a vendor map app"
+        }
+      ],
+      "blockers": [
+        "No bankruptcy RSS: robots.txt disallows areb and arwb",
+        "FOIA is for citizens only (recorder-request score 1)",
+        "SOS corporations and UCC bulk through a Tyler/INA account and fee ($20 per 200 records)",
+        "Benton County server resets connections",
+        "Voter adapter ar.sos.voter_file written, awaiting delivered file"
+      ],
+      "legal_limits": [
+        "FOIA citizens-only bars a non-resident requester",
+        "COSL parcels sold since 2023-07-01 cannot be redeemed",
+        "Voter file: allowed with no use restriction"
+      ],
+      "lien_law": {
+        "attachment": "D: automatic in county of circuit or federal court; other counties by filing (16-65-117); unverified",
+        "duration": "Act within 10 years; revive by scire facias (16-65-501); unverified",
+        "homestead": "Unlimited (acreage); attachment effect unclear",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners but no debt list and no bankruptcy feed; the COSL auction tables are the one free statewide debt source to build."
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "15 of 15 counties with owners (ADWR copies no_redistribution)",
+        "debts_loaded": "8 tax-lien/tax-sale lists (Cochise, Coconino, Maricopa x2, Mohave, Navajo, Yavapai) plus Tucson code liens; Maricopa delinquent parcels and Mohave excess proceeds in no run",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (no bulk)",
+        "bankruptcy": "us.azb.rss",
+        "match_run": "AZ-COCHISE, AZ-COUNTIES, AZ-MARICOPA, AZ-PIMA"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Registrar of Contractors posting list (active contractors, new licences, disciplinary actions)",
+          "url": "https://roc.az.gov/posting-list",
+          "category": "licences",
+          "format": "CSV downloads",
+          "names_people": null,
+          "status": "blocked",
+          "note": "HTTP 403 from this environment (bot wall)"
+        }
+      ],
+      "blockers": [
+        "Maricopa Recorder bulk $250/day; Pima recorder subscriptions",
+        "Maricopa Justice Courts $28 per monthly bulk release plus Rule 123 dissemination contract; Pima Justice Court $3,000/yr",
+        "Corporation Commission (Arizona Business Connect since 2026-01-12) has no bulk; custom data may be denied",
+        "Recorder-request score 1 (commercial-purpose statement and fee)"
+      ],
+      "legal_limits": [
+        "A.R.S. 39-121.03 commercial-purpose statement; SB 1372 (2025) affirmation with treble damages",
+        "A.R.S. 11-483/11-484 redaction for about 25 classes, broadened by HB 2327 (2026)",
+        "Maricopa assessor licence: internal use, written authorization, sublicence for commercial use",
+        "Yavapai licence non-commercial",
+        "Voter file closed (felony penalties)"
+      ],
+      "lien_law": {
+        "attachment": "R: certified copy plus information statement recorded with county recorder; no lien without both (33-961, 33-967); verified",
+        "duration": "Entered on or after 2013-08-03: 10 years; renew by affidavit or action (12-1612); verified",
+        "homestead": "$425,200 (CPI); may block the lien under 33-964(B) (unverified)",
+        "releases": "Court plus each county recorder"
+      },
+      "priority": "medium",
+      "summary": "Full parcel coverage and good county tax-lien lists, but no judgments or recorder data and the strictest commercial-purpose and redaction regime in the West."
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "5 of 58 counties; owner names redacted in every county checked (values yes)",
+        "debts_loaded": "FTB and CDTFA top-500 lists, LA defaulted tax, LA registered foreclosures; Sonoma defaulted tax in no run",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (bizfile bulk paid)",
+        "bankruptcy": "us.cacb, us.caeb, us.casb (canb robots disallow)",
+        "match_run": "CA"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Alameda County Parcels (mailing address, homeowner exemption, latest recorded document)",
+          "url": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0",
+          "category": "parcels",
+          "format": "ArcGIS",
+          "names_people": false,
+          "status": "buildable",
+          "note": "489,727 rows; no owner name; no licence in iteminfo"
+        },
+        {
+          "name": "San Diego parcel docnmbr/docdate fields",
+          "url": null,
+          "category": "recorder pointer",
+          "format": "ArcGIS (already loaded layer)",
+          "names_people": false,
+          "status": "buildable",
+          "note": "Fields exist in the loaded layer but are not mapped"
+        },
+        {
+          "name": "LA County 2026C Tax Defaulted Parcels",
+          "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/2026C_Tax_Defaulted_Parcels/FeatureServer/0",
+          "category": "tax sale",
+          "format": "ArcGIS",
+          "names_people": false,
+          "status": "buildable",
+          "note": "164 rows; address, no names"
+        },
+        {
+          "name": "CA DRE Licensee List (CurrList.zip and others)",
+          "url": "https://dre.ca.gov/Licensees/ExamineeLicenseeListDataFiles.html",
+          "category": "licences",
+          "format": "bulk XLS/ZIP, daily",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Free; robots on secure.dre.ca.gov not checked; Civil Code 1798.61(b) limits use of the examinee list"
+        },
+        {
+          "name": "DIR List of Port Trucking Companies with Outstanding Judgments",
+          "url": "https://dir.ca.gov/DLSE/List_Port_Trucking_Companies_Outstanding_Judgments.html",
+          "category": "judgments",
+          "format": "HTML, monthly",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Business debtors; table not in static HTML, file not located"
+        },
+        {
+          "name": "DIR Judgments Referred to the Judgment Enforcement Unit",
+          "url": "https://www.dir.ca.gov/dlse/Judgments-Referred-to-JEU.html",
+          "category": "judgments",
+          "format": "HTML",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Content not machine-readable from static HTML; unverified"
+        },
+        {
+          "name": "San Diego County OLSE wage theft judgment dashboard",
+          "url": "https://www.sandiegocounty.gov/content/sdc/OLSE/wage-claim-judgments.html",
+          "category": "judgments",
+          "format": "Power BI",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Employer names; dashboard only, no bulk"
+        },
+        {
+          "name": "CSLB licence master, personnel and workers' comp files",
+          "url": null,
+          "category": "licences",
+          "format": "portal download",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Free, but an F5 WAF rejects scripted postbacks; hand download only"
+        }
+      ],
+      "blockers": [
+        "County secured rolls with owner names are sold (LA $50, most under $500)",
+        "SOS JL1 judgment liens are a paid bulk order; no court bulk",
+        "Recorder copy fees board-set (Gov. Code 27366)",
+        "Santa Clara civil index needs a fee request",
+        "SCO unclaimed property host behind Cloudflare"
+      ],
+      "legal_limits": [
+        "Owner names labelled 'Protected Per CA Gov Code 7928.205' (unverified basis)",
+        "Debt Collection Licensing Act: licence for debt buyers collecting from CA residents",
+        "Delete Act DROP and CCPA apply if any data or output is sold",
+        "Voter file closed (purpose-restricted)"
+      ],
+      "lien_law": {
+        "attachment": "R: abstract of judgment recorded with county recorder (CCP 697.310); SoS JL1 for personal property; unverified",
+        "duration": "10 years from entry; renewal (683.110), limited for some medical and personal debt since 2023; unverified",
+        "homestead": "County-median formula, about $361k floor to $746k cap (sources conflict); forced-sale only",
+        "releases": "EJ-100 filed with court and recorded in each county where an abstract was recorded (CCP 724.030-.060)"
+      },
+      "priority": "medium",
+      "summary": "Tax-list debts exist but owner names are redacted everywhere, so matching depends on name-free substitutes (mailing address, exemption flag, last recorded document) and permit and licence names."
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "statewide with owners (attribution, no_resale)",
+        "debts_loaded": "Douglas, Lake, Saguache tax-lien sales; co.sos.ucc federal tax and statutory liens",
+        "judgments": "none",
+        "recorder": "property-sales files for Adams, Denver, Douglas, Weld",
+        "business_registry": "co.sos.business (registered agent only)",
+        "bankruptcy": "us.cob.rss",
+        "match_run": "CO"
+      },
+      "missing_free_sources": [
+        {
+          "name": "CO DOR delinquent taxpayer list (C.R.S. 24-35-117, over $20,000)",
+          "url": "https://tax.colorado.gov/delinquent-taxpayer-list",
+          "category": "state tax liens",
+          "format": "web list",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Name, address, tax types, distraint warrant month and amount; Cloudflare managed challenge (HTTP 403)"
+        },
+        {
+          "name": "Adams County Public Trustee New Foreclosure Report PDFs",
+          "url": "https://apps.adcogov.org/PTForeclosureSearch/",
+          "category": "foreclosure",
+          "format": "PDF",
+          "names_people": null,
+          "status": "blocked",
+          "note": "HTTP 403 from this environment"
+        }
+      ],
+      "blockers": [
+        "County recorder bulk is a paid statutory product ($500-$1,000/month)",
+        "Douglas investor and county-held liens (1,395) carry account numbers only, not linkable; layer empties between sales",
+        "CORA: first hour free, then $41.37/hour",
+        "Statewide voter adapter written, awaiting delivered file"
+      ],
+      "legal_limits": [
+        "Parcel licence: attribution required, no resale",
+        "Voter file: allowed with no use restriction",
+        "2022 internet-removal law for at-risk persons (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "R: transcript with county clerk and recorder (13-52-102); unverified",
+        "duration": "Lien 6 years unless revived; judgment revivable within 20; unverified",
+        "homestead": "$250,000 ($350,000 if 60+ or disabled); forced-sale only",
+        "releases": "Court plus county recorder; HOA 6-month super-priority"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners, UCC federal liens and a few county tax-lien sales; the statutory DOR list sits behind Cloudflare and recorder bulk is paid."
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "ct.sots.liens (UCC plus SOTS state tax, IRS and judgment lien filings)",
+        "judgments": "SOTS judgment liens (personal property only)",
+        "recorder": "ct.cama.sales (sales file)",
+        "business_registry": "ct.sos.business with principals",
+        "bankruptcy": "us.ctb.rss",
+        "match_run": "CT"
+      },
+      "missing_free_sources": [
+        {
+          "name": "CT DRS 90-Day Delinquency List (C.G.S. 12-7a)",
+          "url": "https://portal.ct.gov/DRS/DRS-Commissioner/90-Day-Delinquency-List/90-Day-Delinquency-List",
+          "category": "state tax liens",
+          "format": "electronic file by email to DRS@ct.gov",
+          "names_people": true,
+          "status": "request",
+          "note": "Statewide, names, addresses, tax type and amount; free; whether DRS sends it to non-resident or commercial requesters untested"
+        }
+      ],
+      "blockers": [
+        "Land records held by 169 town clerks; no free bulk (recorder-request score 4, pilot list)",
+        "Judicial Branch bulk civil data only to authorized third parties under agreement",
+        "54 probate courts, no bulk",
+        "CT real estate sales 5mzw-sjtu has no names"
+      ],
+      "legal_limits": [
+        "C.G.S. 12-7a makes the DRS list public (favourable)",
+        "Voter file closed in 2026; ban reaches data already held",
+        "FOIA cost cap (C.G.S. 1-212)"
+      ],
+      "lien_law": {
+        "attachment": "R: judgment lien certificate on town land records (52-380a); SOTS filing reaches personal property only (52-355a); unverified",
+        "duration": "Lien 20 years; foreclose to enforce; unverified",
+        "homestead": "$250,000; forced-sale only",
+        "releases": "Court plus town clerk; HOA super-priority 6 months (9 per one source)"
+      },
+      "priority": "high",
+      "summary": "Strong registry and UCC coverage, but the loaded SOTS liens do not reach real estate; the free DRS 90-day list is the best statewide named tax-debt file found anywhere in the Northeast."
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners, homestead mapped",
+        "debts_loaded": "dc.otr.delinquent_taxes (ITS balance layer)",
+        "judgments": "none",
+        "recorder": "dc.otr.property_sales (sales file)",
+        "business_registry": "dc.dlcp.business (beneficial owners)",
+        "bankruptcy": "us.dcb.rss",
+        "match_run": "DC"
+      },
+      "missing_free_sources": [
+        {
+          "name": "OTR annual and discount Tax Lien Sale Lists 2021-2026",
+          "url": "https://otr.cfo.dc.gov/page/real-property-tax-lien-sale-and-resources",
+          "category": "tax sale",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "SSL and address; owner names not confirmed; robots permits"
+        },
+        {
+          "name": "DC GIS Business Licensing and Grants layers (ABCA liquor, notaries, home occupancy, certificates of occupancy)",
+          "url": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Business_Licensing_and_Grants_WebMercator/MapServer",
+          "category": "licences",
+          "format": "ArcGIS",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Whether layers carry person names was not checked"
+        }
+      ],
+      "blockers": [
+        "Recorder of Deeds is vendor search only, no bulk",
+        "Superior Court search only",
+        "Voter adapter dc.boe.voter_file written, awaiting delivered file"
+      ],
+      "legal_limits": [
+        "Layers carry CC BY 4.0 (attribution)",
+        "DC FOIA: commercial users pay search, review and duplication (D.C. Code 2-532)",
+        "Voter file: allowed with no use restriction"
+      ],
+      "lien_law": {
+        "attachment": "R: filed and recorded with the Recorder of Deeds (15-102); verified; single-office jurisdiction",
+        "duration": "12 years; revival adds 12 (15-101, 15-103); verified",
+        "homestead": "Unlimited; effect unclear",
+        "releases": "Court plus Recorder of Deeds; condo 6-month priority; mechanics deadlines unsourced"
+      },
+      "priority": "medium",
+      "summary": "A single-office jurisdiction with owners, sales and a balance layer; the OTR tax lien sale PDFs are the main free addition, pending an owner-name check."
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners (no values)",
+        "debts_loaded": "DE Revenue top delinquent personal and business lists; New Castle and Sussex sheriff sales (in no run)",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (no bulk; data mining prohibited)",
+        "bankruptcy": "us.deb.rss",
+        "match_run": "DE"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "FOIA is for citizens only (recorder-request score 1)",
+        "Division of Corporations has no bulk product and prohibits data mining",
+        "Sheriff-sale lists loaded but not wired to the DE run"
+      ],
+      "legal_limits": [
+        "FOIA citizens-only; a resident requester needs owner and counsel sign-off",
+        "Voter file closed (non-commercial statement)"
+      ],
+      "lien_law": {
+        "attachment": "D: entry on the Superior Court docket, county (10 Del. C. 4702)",
+        "duration": "Lien 10 years from entry; extend by scire facias for 10 more (4711); verified",
+        "homestead": "$500 wildcard only (no homestead protection)",
+        "releases": "Court docket; HOA 6-month priority"
+      },
+      "priority": "low",
+      "summary": "Two state delinquency lists and owners statewide; no new free source was found, and the only quick win is wiring the two sheriff-sale lists into the run."
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners, homestead mapped",
+        "debts_loaded": "DOR tax warrants ($100k+), Broward tax certificates, Miami-Dade code/building/waste liens, Lee nuisance liens, OR-index liens; Lee surplus and Orange tax deeds in no run",
+        "judgments": "Private judgments: Hillsborough civil cases and garnishments, Citrus civil, Hernando civil, recorded JUD/CCJ in Hillsborough, Hernando, Putnam",
+        "recorder": "Daily official-records indexes for Hillsborough, Hernando, Putnam (deeds, mortgages, satisfactions)",
+        "business_registry": "none (Sunbiz behind a published shared SFTP login)",
+        "bankruptcy": "us.flmb, us.flnb, us.flsb (flnd empty)",
+        "match_run": "FL"
+      },
+      "missing_free_sources": [
+        {
+          "name": "FL DOR NAL, SDF and NAP tax-roll files",
+          "url": "https://floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx",
+          "category": "parcels and sales",
+          "format": "CSV per county",
+          "names_people": true,
+          "status": "buildable",
+          "note": "No fee, no login; page says no use restrictions; 119.071-exempt owners removed; columns not opened"
+        },
+        {
+          "name": "Hillsborough Money in Escrow surplus PDF and tax-deed claim workbook",
+          "url": null,
+          "category": "tax sale surplus",
+          "format": "PDF and workbook",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Listed in the repo as not built"
+        },
+        {
+          "name": "Sunbiz quarterly and daily corporate files (officers and RA)",
+          "url": "https://dos.fl.gov/sunbiz/other-services/data-downloads/",
+          "category": "business registry",
+          "format": "SFTP bulk",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Free but behind a shared published SFTP password; legal read pending; dos.fl.gov answered 403"
+        },
+        {
+          "name": "Florida statewide public-notice site (Fla. Stat. 50.0211)",
+          "url": null,
+          "category": "probate and notices",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Searchable by party name, no bulk file"
+        }
+      ],
+      "blockers": [
+        "Clerk bulk is paid: Miami-Dade OR FTP $420/month, Lake $275-$850/yr, Broward FTP and Pasco subscriptions; Palm Beach EDIS 403",
+        "Pinellas, Orange and Duval clerks need Chapter 119 requests",
+        "RealAuction (all FL tax deed and lien auctions) answers 403",
+        "Mechanics liens are not separable from the generic LN document type",
+        "Voter adapter fl.dos.voter_file written, awaiting file"
+      ],
+      "legal_limits": [
+        "Fla. Stat. 119.071 exempt owners stripped from DOR rolls; prior-year rolls by request only",
+        "Voter file allowed; extract excludes Address Confidentiality Program participants (do not re-identify)",
+        "Chapter 119 special service charge for extensive IT use"
+      ],
+      "lien_law": {
+        "attachment": "R: certified copy plus address affidavit recorded in county Official Records (55.10); Department of State certificate for personal property; unverified",
+        "duration": "Lien 10 years, re-record to a maximum of 20 from entry; action on judgment 20 years; unverified",
+        "homestead": "Unlimited (acreage); judgment lien never attaches to homestead (Const. art. X s. 4)",
+        "releases": "Satisfaction must be recorded within 60 days of payment (701.04); court plus Official Records; HOA cap 12 months or 1%"
+      },
+      "priority": "high",
+      "summary": "The deepest state in the repo, with one of only two sets of private judgments; the free DOR NAL/SDF/NAP files would add statewide sales and business owners, while other clerks remain paid or request-only."
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "14 of 159 counties with owners",
+        "debts_loaded": "Albany, DeKalb, Gwinnett, Richmond delinquent taxes; DeKalb excess funds and surplus in no run",
+        "judgments": "Fulton superior pending civil (lead feed, no amounts, in no run)",
+        "recorder": "none",
+        "business_registry": "none ($1,000 plus monthly fee and agreement)",
+        "bankruptcy": "us.gamb, us.ganb, us.gasb (gand, gasd district empty)",
+        "match_run": "GA"
+      },
+      "missing_free_sources": [
+        {
+          "name": "DeKalb County Code_Enforcement_Cases MapServer",
+          "url": "https://gis.dekalbcountyga.gov/arcgis/rest/services/Applications/Code_Enforcement_Cases/MapServer/layers",
+          "category": "code enforcement",
+          "format": "ArcGIS",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Field query failed to parse; owner names unknown"
+        },
+        {
+          "name": "Gwinnett excess-funds PDF",
+          "url": null,
+          "category": "tax sale surplus",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Listed in the repo as not built"
+        }
+      ],
+      "blockers": [
+        "GSCCCA statewide lien, deed, UCC and PT-61 indexes are paid; free only on clerk-office terminals",
+        "Business registry bulk $1,000 plus monthly fee and signed agreement",
+        "Fulton 'Tax Deed Activity' is a work queue, not a debt list"
+      ],
+      "legal_limits": [
+        "O.C.G.A. 50-18-71 requires flat-file export via existing programs (records-request hook; score 4)",
+        "Voter file closed (commercial ban)"
+      ],
+      "lien_law": {
+        "attachment": "D/R: fi.fa. entered on the clerk's General Execution Docket in each county (9-12-81/86); unverified",
+        "duration": "Dormant 7 years after rendition unless renewal entries; revival (9-12-60/61); state tax lien 10 years from recording, no renewal (GA DOR)",
+        "homestead": "$21,500; forced-sale only",
+        "releases": "GED cancellation entry"
+      },
+      "priority": "medium",
+      "summary": "Fourteen counties of owners and four delinquency lists; statewide liens and judgments exist only in the paid GSCCCA index, so a clerk records request under 50-18-71 is the route."
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "statewide TMK and zoning only; Honolulu owners via hi.honolulu.owners (in no run)",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (2016 copy stale, not loaded)",
+        "bankruptcy": "us.hib.rss",
+        "match_run": "none"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Honolulu HOLIS OWNMLT and OWNINFO tables",
+          "url": "https://services.arcgis.com/tNJpAOha4mODLkXz/arcgis/rest/services/OWNINFO/FeatureServer/0",
+          "category": "parcels",
+          "format": "ArcGIS tables, weekly",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Owner names, tax-bill address, marital status and title (tenancy); licence is a disclaimer only"
+        }
+      ],
+      "blockers": [
+        "No match run in resolve.STATES",
+        "Bureau of Conveyances bulk only by contacting staff",
+        "Judiciary bulk at the administrative director's discretion (Rule 10.17)",
+        "Hawaii, Maui and Kauai counties have no owner layer; hawaiipropertytax.com 403; opendata.hawaii.gov redirected to an OpenGov status page"
+      ],
+      "legal_limits": [
+        "Voter file closed",
+        "2024 official-privacy law (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "R: Bureau of Conveyances or Land Court, single statewide office (HRS 636-3); unverified",
+        "duration": "Presumed paid after 10 years; extend by motion to 20 (657-5); unverified",
+        "homestead": "$30,000 / $20,000; forced-sale only",
+        "releases": "Court plus Bureau of Conveyances"
+      },
+      "priority": "high",
+      "summary": "Honolulu owners are already loaded but no run reads them; adding an HI run and the OWNINFO tables is cheap, while debts need the single statewide Bureau of Conveyances."
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "8 of 99 counties with owners",
+        "debts_loaded": "Linn tax sale certificates (in no run)",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "ia.sos.business (registered agent only)",
+        "bankruptcy": "us.ianb, us.iasb",
+        "match_run": "IA (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "County tax-sale publication PDFs (e.g. Johnson 2026 Gazette proof, Wright)",
+          "url": "https://www.johnsoncountyiowa.gov/sites/default/files/2026-06/Gazette%20Proof%202026%20Johnson%20Co%20Delinquent%20Taxes.pdf",
+          "category": "tax sale",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Annual sale third Monday in June (Iowa Code 446)"
+        },
+        {
+          "name": "Iowa DNR UST lien PDF",
+          "url": null,
+          "category": "statutory lien",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "3 liens; not built"
+        },
+        {
+          "name": "Iowa Land Records statewide recorded-document search",
+          "url": "https://iowalandrecords.org/",
+          "category": "recorder",
+          "format": "web search",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Free account required; HF 1031 text bars batch access (enactment unconfirmed)"
+        },
+        {
+          "name": "Iowa Mechanics' Notice and Lien Registry (MNLR)",
+          "url": null,
+          "category": "mechanics liens",
+          "format": "web search",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Central SOS registry, search only"
+        }
+      ],
+      "blockers": [
+        "Polk County (largest) publishes parcels only as HTML search forms",
+        "Iowa DOR may publish a debtor list but none was found"
+      ],
+      "legal_limits": [
+        "Voter file closed (commercial ban)",
+        "Parcel layers tagged no_resale"
+      ],
+      "lien_law": {
+        "attachment": "D: district or federal judgment is a lien in the county; transcript elsewhere",
+        "duration": "Lien 10 years from judgment; judgment 20 years (624.23); verified; state tax lien 10 years (422.26)",
+        "homestead": "Unlimited; judgment lien does not attach to homestead (624.23)",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "Thin owner coverage and one tax-sale list outside any run; Iowa is the one state with a central mechanics-lien registry, but it is search-only."
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "statewide layer with owners in 13 of 44 counties (Ada included), tagged no_mailing_list",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($30 plus per-file; UCC $125/file)",
+        "bankruptcy": "us.idb.rss",
+        "match_run": "ID (owners only)"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "SOS business and UCC bulk paid",
+        "No published state tax delinquency list found"
+      ],
+      "legal_limits": [
+        "Idaho Code 74-120: county lists of persons may not be used as mailing or telephone lists",
+        "Voter file allowed with conditions (no solicitation)"
+      ],
+      "lien_law": {
+        "attachment": "R: transcript or abstract recorded with county recorder; lien from recording, not before (10-1110); verified",
+        "duration": "10 years from recording; renewal order adds 10, recorded (10-1111); verified",
+        "homestead": "$175,000; forced-sale only",
+        "releases": "Court plus county recorder"
+      },
+      "priority": "low",
+      "summary": "Owners only and no debt source of any kind; nothing free and new was found, so Idaho depends on national debts and future records requests."
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "10 of 102 counties with owners (Cook assessor; internal use, no redistribution)",
+        "debts_loaded": "Chicago DOAH, DOE and vacant-building judgments (IL-COOK); Cook annual and scavenger tax sales, recorder foreclosures, scofflaws in no run",
+        "judgments": "Chicago administrative judgments only",
+        "recorder": "Cook recorder archives 2011-2015, Cook sales, PTAX transfers",
+        "business_registry": "none",
+        "bankruptcy": "us.ilcb, us.ilsb (ilnb robots disallow)",
+        "match_run": "IL-COOK, IL-COLLAR, IL-COUNTIES"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Illinois State Tax Lien Registry (35 ILCS 750)",
+          "url": "https://tax.illinois.gov/programs/taxlienregistry.html",
+          "category": "state tax liens",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Free name search; liens and releases since 2018; bulk sold by subscription"
+        },
+        {
+          "name": "Chicago Building Violations 22u3-xenr",
+          "url": "https://data.cityofchicago.org/resource/22u3-xenr.json",
+          "category": "code enforcement",
+          "format": "Socrata API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "2,038,596 rows, daily; address only"
+        },
+        {
+          "name": "Cook Assessor Tax-Exempt Parcels vgzx-68gb and Commercial Valuation csik-bsws",
+          "url": "https://datacatalog.cookcountyil.gov/resource/vgzx-68gb.json",
+          "category": "parcels",
+          "format": "Socrata API",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Owner name and PIN side tables"
+        },
+        {
+          "name": "Cook County Clerk recordings search",
+          "url": "https://cookcountyclerkil.gov/recordings/how-to-check-your-deed",
+          "category": "recorder",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Free summaries back to 1985; images cost a fee"
+        }
+      ],
+      "blockers": [
+        "Cook Clerk transfer data licence $400/yr",
+        "Cook Circuit Court bulk needs Chief Judge approval (GAO 02-03)",
+        "Unclaimed property: no bulk, finders licensed",
+        "Business registry blocked"
+      ],
+      "legal_limits": [
+        "Illinois Judicial Privacy Act (removal and posting limits)",
+        "Collection Agency Act (205 ILCS 740) covers debt buyers",
+        "Voter file closed (felony penalties)",
+        "Cook parcel licence: internal use only, no redistribution"
+      ],
+      "lien_law": {
+        "attachment": "R: memorandum of judgment recorded with county recorder (735 ILCS 5/12-101)",
+        "duration": "Lien 7 years, revive before 20; consumer-debt judgments entered from 2026-01-01 last 15 years with no revival (P.A. 104-0120); verified",
+        "homestead": "$50,000 ($100,000 for two or more owners) from 2026-01-01; forced-sale only",
+        "releases": "Court plus county recorder; condo 6-month priority"
+      },
+      "priority": "medium",
+      "summary": "Cook County is rich but seven loaded debt lists sit outside any run; the state tax lien registry is free to search but sold in bulk."
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "statewide with owners (tagged no_commercial_name_address_lists)",
+        "debts_loaded": "Delaware and St. Joseph tax sales",
+        "judgments": "none",
+        "recorder": "SDF sales disclosures, St. Joseph transfer history",
+        "business_registry": "none (INBiz $9,500 plus $500/month)",
+        "bankruptcy": "us.innb, us.insb",
+        "match_run": "IN, IN-STJOSEPH"
+      },
+      "missing_free_sources": [
+        {
+          "name": "IN DOR delinquent retail merchants list (IC 6-8.1-3-16)",
+          "url": "https://www.in.gov/dor/i-am-a/business-corp/delinquent-businesses/",
+          "category": "state tax liens",
+          "format": "web list",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Name, address, county; full warrant list not published"
+        },
+        {
+          "name": "County tax-sale advertisement PDFs and SRI county lists",
+          "url": "https://www.in.gov/counties/harrison/files/Harrison-County-2026-Tax-Sale-Ad.pdf",
+          "category": "tax sale",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Held for the IC 5-14-3-3(f) owner decision; SRI warns pre-auction lists are preliminary"
+        },
+        {
+          "name": "Muncie, Hammond and Evansville tax-sale layers",
+          "url": null,
+          "category": "tax sale",
+          "format": "ArcGIS",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Held for the IC 5-14-3-3(f) owner decision"
+        }
+      ],
+      "blockers": [
+        "IOCS court bulk needs a licence",
+        "Recorder bulk by contract, with a 2026 automated-request surcharge (score 1)",
+        "INBiz bulk $9,500 plus $500 per month"
+      ],
+      "legal_limits": [
+        "IC 5-14-3-3(f) limits commercial use of name and address lists",
+        "Voter file: county copies only, with conditions",
+        "2026 official-privacy law (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "D: entry in the circuit clerk's judgment docket, county (34-55-9-2); unverified",
+        "duration": "Lien 10 years; presumed satisfied at 20; unverified",
+        "homestead": "$22,750; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners and sales, but debt lists are held behind the IC 5-14-3-3(f) owner decision; resolving that decision unlocks several tax-sale lists at once."
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "4 of 105 counties with owners (internal use, no mailing list)",
+        "debts_loaded": "Linn and Wyandotte tax sales (in no run)",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($150 INK request)",
+        "bankruptcy": "us.ksb.rss",
+        "match_run": "KS (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "KDOR Warrants on the Web tax-delinquency list",
+          "url": "https://www.kdor.ks.gov/Apps/Misc/Miscellaneous/WarrantsOnWebDefault",
+          "category": "state tax liens",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Partial list, daily; search URL returned 404 on 2026-12-01"
+        },
+        {
+          "name": "Sedgwick County delinquent personal property and real estate advertising lists",
+          "url": "https://www.sedgwickcounty.org/media/69669/delinquent-personal-property-tax-list2023.pdf",
+          "category": "tax sale",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "2023 sample"
+        }
+      ],
+      "blockers": [
+        "Johnson County owner data needs a KORA form or subscription; Sedgwick firewall; Shawnee no service",
+        "District Court portal requires an account",
+        "Wyandotte Tax_Delinquent layer answers 403"
+      ],
+      "legal_limits": [
+        "K.S.A. 45-230 bars selling or using public name/address lists for commercial solicitation",
+        "K.S.A. 20-3071(k) bars extra fees for electronic court access",
+        "Voter file closed (commercial ban)"
+      ],
+      "lien_law": {
+        "attachment": "D: lien in county of rendition, relating back to petition filing up to 4 months (60-2202); verified",
+        "duration": "Dormant after 5 years without renewal affidavit or execution (60-2403); verified",
+        "homestead": "Unlimited (acreage); whether the lien attaches is unclear",
+        "releases": "Court docket"
+      },
+      "priority": "low",
+      "summary": "Four counties of owners, two unwired tax-sale lists, a short 5-year dormancy rule, and a name-list statute that limits outreach."
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "4 of 120 counties with owners (Boone, Campbell, Kenton, Pendleton)",
+        "debts_loaded": "Louisville code final orders and metro foreclosures (in no run)",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (free non-commercial with agreement; $2,000/month commercial)",
+        "bankruptcy": "us.kywb.rss (kyeb robots disallow)",
+        "match_run": "KY (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Jefferson County Clerk delinquent property listing and TDDP XLSX",
+          "url": "https://www.jeffersoncountyclerk.org/Legal-Records/Delinquent-Taxes",
+          "category": "tax sale",
+          "format": "XLSX/HTML; bulk FTP by purchase",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Bill, parcel, address, amount; FTP price unseen"
+        },
+        {
+          "name": "Other county clerk certificate-of-delinquency lists (e.g. Anderson, Woodford)",
+          "url": "https://andersoncountyclerk.ky.gov/Pages/Delinquent-Taxes.aspx",
+          "category": "tax sale",
+          "format": "PDF or XLSX",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Small; posted before sales"
+        }
+      ],
+      "blockers": [
+        "Statewide parcel layer is for state agencies only; LOJIC and Lexington layers lack owners",
+        "Records requests limited to residents (score 1; curable by registering a foreign entity)"
+      ],
+      "legal_limits": [
+        "Residents-only records requests",
+        "Commercial-purpose certification (KRS 61.874, unverified)",
+        "Voter file closed (commercial ban)"
+      ],
+      "lien_law": {
+        "attachment": "R: certified judgment lien notice with county clerk (KRS 426.720); unverified",
+        "duration": "Action within 15 years of last execution (413.090); unverified",
+        "homestead": "$5,000; forced-sale only",
+        "releases": "Court plus county clerk"
+      },
+      "priority": "medium",
+      "summary": "Owners in four small counties, two unwired Louisville debt lists, and a free Jefferson County delinquency file that also needs a Louisville owner source."
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "7 of 64 parishes with owners (internal use)",
+        "debts_loaded": "NOLA code-hearing judgments (LA-NOLA); EBR and Shreveport adjudicated property in no run",
+        "judgments": "NOLA administrative judgments only",
+        "recorder": "none",
+        "business_registry": "none (API $500/yr)",
+        "bankruptcy": "us.laeb, us.lamb, us.lawb",
+        "match_run": "LA-COUNTIES, LA-EBR, LA-LAFAYETTE, LA-NOLA"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "Parish recorder images by LCRAA subscription ($50-$100/month)",
+        "SOS data transfer $2,500 initial (2017 rule)",
+        "NOLA sheriff-sale lien foreclosure file stale since 2018",
+        "Jefferson Parish has no owners; St. Tammany resets; CivicSource unreachable"
+      ],
+      "legal_limits": [
+        "Parcel layers internal_use_only",
+        "Voter file closed (non-commercial)"
+      ],
+      "lien_law": {
+        "attachment": "R: certified judgment recorded in parish mortgage records as a judicial mortgage (CC 3300); unverified",
+        "duration": "10 years; revive by motion for 10 more; unverified",
+        "homestead": "$35,000; forced-sale only",
+        "releases": "Court plus parish cancellation"
+      },
+      "priority": "low",
+      "summary": "Seven parishes and NOLA code judgments; no new free source was found and parish records are monetized."
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none",
+        "bankruptcy": "us.mab.rss",
+        "match_run": "MA (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Boston Notices of Tax Taking (G.L. c. 60 s. 53)",
+          "url": "https://www.boston.gov/sites/default/files/file/2026/10/2025_6053_Constable_All_Parcels_LIVE_Part523.pdf",
+          "category": "municipal tax liens",
+          "format": "text PDF, one per parcel",
+          "names_people": true,
+          "status": "pdf_only",
+          "note": "Parcel ID, address and owners on page 2; no index page, URLs must be enumerated"
+        },
+        {
+          "name": "Cambridge Housing Code Violations f8su-kv88",
+          "url": null,
+          "category": "code enforcement",
+          "format": "Socrata",
+          "names_people": false,
+          "status": "buildable",
+          "note": "Parcel and address, no owner"
+        },
+        {
+          "name": "MA DOR public disclosure tax-delinquent list (over $25,000)",
+          "url": "https://web.dor.state.ma.us/dorportal/TaxDelinquents",
+          "category": "state tax liens",
+          "format": "search form",
+          "names_people": true,
+          "status": "blocked",
+          "note": "POST form with anti-forgery token"
+        }
+      ],
+      "blockers": [
+        "Analyze Boston redirects to an OpenGov status page",
+        "21 state-run registries of deeds; no free bulk",
+        "Business registry and UCC paid or none"
+      ],
+      "legal_limits": [
+        "Voter file is not a public record",
+        "Tax-taking notices are statutory public notices"
+      ],
+      "lien_law": {
+        "attachment": "X: no general judgment lien; attachment or execution recorded in the registry of deeds; unverified",
+        "duration": "Presumed paid after 20 years; state tax lien refile ends no later than 20 years after assessment",
+        "homestead": "$125,000 automatic, $500,000 declared (sol_proposed says $1,000,000: conflict)",
+        "releases": "Registry of deeds; condo 6-month priority"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners but no debt list at all; Boston tax-taking PDFs are the first free named debt source, and the state tax list sits behind a token form."
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "Baltimore City citation liens and tax-sale lists, St. Mary's tax sale, Prince George's foreclosures; MHIC awards in no run",
+        "judgments": "MHIC guaranty fund awards (government creditor)",
+        "recorder": "SDAT transfers",
+        "business_registry": "none",
+        "bankruptcy": "none (mdb robots disallow)",
+        "match_run": "MD-BALTIMORE, MD-COUNTIES, MD-PRINCE-GEORGES"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Register of Wills Estate Search",
+          "url": "https://registers.maryland.gov/RowNetWeb/Estates/frmEstateSearch2.aspx",
+          "category": "probate",
+          "format": "HTML search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Decedent, date of death, personal representative; 500-result cap, no bulk"
+        },
+        {
+          "name": "Baltimore County tax sale property listing (Excel)",
+          "url": "https://www.baltimorecountymd.gov/taxsale",
+          "category": "tax sale",
+          "format": "Excel",
+          "names_people": null,
+          "status": "blocked",
+          "note": "403 to fetch tools"
+        },
+        {
+          "name": "Howard County tax sale list",
+          "url": "https://howardcountymd.gov/finance/tax-sale",
+          "category": "tax sale",
+          "format": "Excel",
+          "names_people": null,
+          "status": "request",
+          "note": "Emailed only to registered bidders"
+        },
+        {
+          "name": "Montgomery Housing Code Violations k9nj-z35d and OCA Code Enforcement qdey-wt67",
+          "url": null,
+          "category": "code enforcement",
+          "format": "Socrata",
+          "names_people": false,
+          "status": "buildable",
+          "note": "No owner; low value"
+        }
+      ],
+      "blockers": [
+        "No bankruptcy RSS (robots disallow mdb)",
+        "District Court civil judgments sold for $2,775 plus updates (DCA-107)",
+        "Case Search behind CAPTCHA (403)",
+        "geodata.md.gov in maintenance; SDAT CAMA sold via SpecPrint",
+        "Baltimore 2025 tax sale held (no redemption shown)"
+      ],
+      "legal_limits": [
+        "Judge Andrew F. Wilkinson Judicial Security Act",
+        "Voter file: Maryland voters only",
+        "Homestead: wildcard only"
+      ],
+      "lien_law": {
+        "attachment": "D: indexed and recorded in the circuit court of the county; District Court judgments recorded there (CJP 11-402); verified",
+        "duration": "12 years from entry or renewal; renew by notice; a one-renewal rule is pending; verified",
+        "homestead": "$6,000 wildcard only",
+        "releases": "Court docket; HOA 4-month priority"
+      },
+      "priority": "medium",
+      "summary": "Good Baltimore and Prince George's coverage, but no bankruptcy feed, paid court judgments and a CAPTCHA'd case search; estate data exists only as capped search."
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners (no values)",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (InforME $600/month)",
+        "bankruptcy": "us.meb.rss",
+        "match_run": "ME (owners only)"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "re:SearchMaine requires registration for remote access",
+        "Bulk registry downloads only where a county agrees in writing (33 M.R.S. 751, 2026)",
+        "Maine Revenue Services publishes no delinquent list"
+      ],
+      "legal_limits": [
+        "33 M.R.S. 751 voluntary-only bulk recorder data",
+        "Voter file closed to commerce"
+      ],
+      "lien_law": {
+        "attachment": "E: execution or attested copy filed in the registry within 3 years of issuance; SoS for personal property (14 MRSA 4651-A); verified creation",
+        "duration": "Lien duration not confirmed (repo draft says 20 years)",
+        "homestead": "$94,300 / $188,550 (NCLC) versus $80,000 / $160,000 (other source): conflict",
+        "releases": "Registry of deeds"
+      },
+      "priority": "low",
+      "summary": "Owners only; no free named lien, judgment or delinquency source was found, and bulk recorder data now needs county consent."
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "12 of 83 counties with owners",
+        "debts_loaded": "Detroit blight judgments; Kalamazoo, Eaton, Lenawee delinquent and forfeited lists; DLBA auction sales and Genesee land bank in no run",
+        "judgments": "Detroit DAH blight judgments (administrative)",
+        "recorder": "Detroit property sales, DLBA sales",
+        "business_registry": "none (LARA counts only)",
+        "bankruptcy": "us.mieb.rss (miwb empty)",
+        "match_run": "MI-COUNTIES, MI-DETROIT"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Wayne County forfeited property list with interested parties (2017-2026)",
+          "url": "https://www.waynecountymi.gov/Government/Elected-Officials/Treasurer/Property-Tax-Information/Forfeited-Property-List-with-Interested-Parties",
+          "category": "tax sale",
+          "format": "PDF per year",
+          "names_people": true,
+          "status": "pdf_only",
+          "note": "Robots allow; 2026 contents not opened"
+        }
+      ],
+      "blockers": [
+        "michigan.gov answers Akamai 403 (EGLE environmental liens, Treasury)",
+        "State tax liens filed with county registers of deeds; no statewide list",
+        "Voter adapter mi.sos.voter_file written, awaiting delivered file"
+      ],
+      "legal_limits": [
+        "Genesee owner layer: 'not to sell, loan or otherwise convey' (legal read)",
+        "Voter file: allowed with no use restriction"
+      ],
+      "lien_law": {
+        "attachment": "R: notice of judgment lien recorded with register of deeds (600.2803); verified",
+        "duration": "Judgment 10 years; lien 5 years from recording, re-record once at least 120 days before expiry (600.2809); verified",
+        "homestead": "$3,500; forced-sale only",
+        "releases": "Court plus register of deeds"
+      },
+      "priority": "medium",
+      "summary": "Detroit and several county tax lists are loaded; Wayne County's interested-party PDFs are the largest free addition, and the 5-year recorded lien term makes renewal tracking essential."
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "statewide with owners, homestead mapped",
+        "debts_loaded": "Dakota sheriff sales; Carlton, Mille Lacs, Wright tax-forfeited land",
+        "judgments": "none",
+        "recorder": "Minneapolis property sales; Grant, Isanti, Polk parcel sales",
+        "business_registry": "none",
+        "bankruptcy": "us.mnb.rss",
+        "match_run": "MN"
+      },
+      "missing_free_sources": [
+        {
+          "name": "MN DOR liquor-delinquency, revoked permit and petroleum lists",
+          "url": "https://www.revenue.state.mn.us/mndor-pp/20416?type=html",
+          "category": "state tax liens",
+          "format": "web list, monthly",
+          "names_people": null,
+          "status": "search_only",
+          "note": "Business names and amounts, no addresses"
+        },
+        {
+          "name": "Hennepin County foreclosure-sale extracts",
+          "url": "https://www.hennepin.us/-/media/hennepinus/residents/property/foreclosure-maps/Foreclosures2025_JAN_JUN.pdf",
+          "category": "foreclosure",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Latest found Jan-Jun 2025, 207 records"
+        },
+        {
+          "name": "Hennepin tax-forfeited land inventory",
+          "url": "https://www.hennepincounty.gov/services/property/tax-forfeited-land",
+          "category": "tax sale",
+          "format": "HTML",
+          "names_people": null,
+          "status": "search_only",
+          "note": ""
+        },
+        {
+          "name": "MN eCRV public data",
+          "url": "https://revenue.state.mn.us/electronic-certificate-real-estate-value-ecrv",
+          "category": "recorder",
+          "format": "download (per DOR)",
+          "names_people": null,
+          "status": "blocked",
+          "note": "Host did not answer; buyer/seller identifiers are private data"
+        }
+      ],
+      "blockers": [
+        "Court bulk extracts need a paid subscription and data use agreement; MCRO is search only",
+        "Ramsey County Socrata robots disallow /resource/",
+        "SOS business bulk free only non-commercial with an account; SOS lien bulk paid"
+      ],
+      "legal_limits": [
+        "eCRV SSN/TIN are private data",
+        "Voter file: Minnesota voters only",
+        "2026 candidate-address law (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "D: docketing, county; Torrens land only if also recorded (548.09); verified",
+        "duration": "10 years after entry; no renewal except child support; verified",
+        "homestead": "$540,000 ($1,350,000 agricultural) from 2026-07-01; may bar attachment (510.01), unverified",
+        "releases": "Court docket plus Torrens registrar; HOA 6-month priority"
+      },
+      "priority": "low",
+      "summary": "Statewide owners and a handful of county sale lists; the remaining free items are small PDFs and HTML lists, and court bulk is paid."
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "5 of 115 counties with owners",
+        "debts_loaded": "St. Louis County post-third sale; Kansas City land bank in no run",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none",
+        "bankruptcy": "us.moeb, us.mowb (mob host does not answer)",
+        "match_run": "MO"
+      },
+      "missing_free_sources": [
+        {
+          "name": "KCMO EG NPD Violations vq3e-m9ge",
+          "url": "https://data.kcmo.org/resource/vq3e-m9ge.json",
+          "category": "code enforcement",
+          "format": "Socrata API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "174,999 rows; PIN and address"
+        },
+        {
+          "name": "KCMO Dangerous Buildings ax3m-jhxx",
+          "url": "https://data.kcmo.org/resource/ax3m-jhxx.json",
+          "category": "code enforcement",
+          "format": "Socrata API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "375 rows; demolition candidates"
+        },
+        {
+          "name": "data.mo.gov County Clerk License Information hbmv-rqk9 and alcohol licence tables",
+          "url": "https://data.mo.gov/resource/hbmv-rqk9.json",
+          "category": "licences",
+          "format": "Socrata API",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Licensee names, phones, mailing addresses; rolling 3 weeks"
+        },
+        {
+          "name": "data.mo.gov Asbestos Abatement Project Notifications 6kbj-tfd9",
+          "url": "https://data.mo.gov/resource/6kbj-tfd9.json",
+          "category": "permits",
+          "format": "Socrata API",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Owner name and address"
+        },
+        {
+          "name": "MO DOR Find Tax Liens",
+          "url": "https://mytax.mo.gov/rptp/portal/home/findtaxliens",
+          "category": "state tax liens",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Certificates are filed with recorders or circuit courts"
+        }
+      ],
+      "blockers": [
+        "Case.net: Court Operating Rule 2.02 bans scrapers; bulk only with committee approval and never for commercial gain",
+        "St. Louis City robots.txt answers 500 (treated as disallow); St. Charles bot challenge",
+        "Child Support Lien List 7t5a-79ri carries vehicles only, no names"
+      ],
+      "legal_limits": [
+        "COR 2.02 scraping ban applies even to internal use",
+        "Voter file closed (monetary-gain ban)"
+      ],
+      "lien_law": {
+        "attachment": "D: circuit, federal and appellate judgments are county liens; associate, small-claims and municipal divisions are not automatically (511.350); verified",
+        "duration": "Presumed paid 10 years after rendition or revival (516.350); state tax lien certificate 10 years, one refiling (143.902)",
+        "homestead": "$15,000; forced-sale only",
+        "releases": "Court docket; condo dues priority limited to refinancing"
+      },
+      "priority": "medium",
+      "summary": "Five counties and one wired tax list; Kansas City and data.mo.gov tables are config-only adds, while court data is off-limits by court rule."
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "Harrison County tax-sale lists only",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (search export only)",
+        "bankruptcy": "us.msnb, us.mssb",
+        "match_run": "MS-HARRISON only"
+      },
+      "missing_free_sources": [
+        {
+          "name": "MS DOR State Tax Lien Registry",
+          "url": "https://www.dor.ms.gov/news/state-tax-lien-registry",
+          "category": "state tax liens",
+          "format": "web search (liens.ms.gov)",
+          "names_people": true,
+          "status": "search_only",
+          "note": "All state tax liens since 2015; no parcel link; cancelled liens hidden; batch use needs a records request"
+        },
+        {
+          "name": "MS SOS tax-forfeited inventory",
+          "url": "https://sos.ms.gov/node/70",
+          "category": "tax sale",
+          "format": "map and search",
+          "names_people": null,
+          "status": "search_only",
+          "note": "About 6,960 parcels statewide; county lists by phone"
+        }
+      ],
+      "blockers": [
+        "No statewide match run (only MS-HARRISON)",
+        "Public Records Act lets fees reflect commercial value",
+        "Voter adapter ms.sos.voter_file written, awaiting file"
+      ],
+      "legal_limits": [
+        "Voter file: allowed with no use restriction"
+      ],
+      "lien_law": {
+        "attachment": "D: enrolment on the circuit clerk's judgment roll (11-7-191); unverified",
+        "duration": "Action within 7 years (15-1-43); renewal; unverified",
+        "homestead": "$75,000; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners but only a Harrison County run; the complete DOR lien registry is search-only and needs a records request for batch matching."
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "statewide with owners (AGOL copy; no_mailing_list)",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none (sold under MCA 2-15-403)",
+        "bankruptcy": "us.mtb.rss",
+        "match_run": "MT (owners only)"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "State GIS host robots disallow /arcgis/*; only the State Library copy is usable",
+        "SOS and UCC bulk sold"
+      ],
+      "legal_limits": [
+        "MCA 2-6-1017 bars agencies from distributing or selling distribution lists",
+        "Voter file closed (non-commercial only)"
+      ],
+      "lien_law": {
+        "attachment": "D: docketing, county; abstract elsewhere (25-9-301); unverified",
+        "duration": "Action within 10 years (27-2-201); unverified",
+        "homestead": "About $425,829, declaration required; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "low",
+      "summary": "Owners statewide and nothing else; no free debt source was found."
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "Charlotte municipal liens; Buncombe, Guilford, Pitt delinquent taxes",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($750 plus $2,000/yr)",
+        "bankruptcy": "us.ncmb, us.ncwb (nceb empty)",
+        "match_run": "NC; nc.sbe.voter_file registered"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Charlotte HNS CodeEnforcementCasesAll MapServer",
+          "url": "https://gis.charlottenc.gov/arcgis/rest/services/HNS/CodeEnforcementCasesAll/MapServer/info/iteminfo?f=pjson",
+          "category": "code enforcement",
+          "format": "ArcGIS",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Overlap with nc.charlotte.municipal_liens and owner fields unchecked"
+        }
+      ],
+      "blockers": [
+        "AOC court data only under a paid RPA licence ($495 setup, $5,000 bond, $0.21 per transaction)",
+        "Wake County real estate data file answers 403",
+        "NC AOC unclaimed PDFs 403"
+      ],
+      "legal_limits": [
+        "AOC database is outside the Public Records Act (G.S. 7A-109(d); LexisNexis v. NC AOC)",
+        "Voter file: allowed with no use restriction",
+        "Mechanics claims filed with the clerk of superior court, not the register of deeds"
+      ],
+      "lien_law": {
+        "attachment": "D: clerk indexes the county judgment docket; transcript elsewhere (1-234); verified",
+        "duration": "Lien 10 years from entry in each docketed county; new action on judgment (1-47)",
+        "homestead": "$35,000; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners, a registered voter file and four local debt lists; every judgment and lien index is behind the AOC licence."
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($40 per list with NDLogin)",
+        "bankruptcy": "us.ndb.rss",
+        "match_run": "ND (owners only)"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "NDCIS state and federal tax lien reports $40/month each; credit bureau report $70"
+      ],
+      "legal_limits": [
+        "No voter registration; lists to candidates only"
+      ],
+      "lien_law": {
+        "attachment": "D: judgment docket, county; transcript elsewhere; homestead excluded (28-20-13); verified",
+        "duration": "Docketed from 2021-08-01: 20 years, no renewal; earlier 10, or 20 if renewed; verified",
+        "homestead": "$150,000; judgment lien does not attach to homestead",
+        "releases": "Court docket"
+      },
+      "priority": "low",
+      "summary": "Owners only; the central NDCIS lien index (state and federal tax liens) is paid, so cheap monthly reports are the only route."
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "statewide layer (no owner names in it) plus 5 county layers with owners; internal use, no redistribution",
+        "debts_loaded": "NE DOR delinquent taxpayers and delinquent real property; Douglas tax liens",
+        "judgments": "none",
+        "recorder": "Lancaster property sales 2013-2018",
+        "business_registry": "none ($15 per 1,000 records)",
+        "bankruptcy": "us.neb.rss",
+        "match_run": "NE-COUNTIES, NE-DOUGLAS"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "SOS batches paid via Nebraska.gov (new system due end of 2026)",
+        "Douglas and Lancaster treasurer lists not researched"
+      ],
+      "legal_limits": [
+        "Voter file closed (commercial ban)",
+        "Parcel layers internal_use_only, no_redistribution"
+      ],
+      "lien_law": {
+        "attachment": "D: entry in district court, county; transcript elsewhere",
+        "duration": "Dormant if no execution in 5 years (25-1515, verified); revive within 10",
+        "homestead": "$120,000; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "low",
+      "summary": "A rare state with a statewide DOR delinquent list already loaded; no further free source was found."
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners (no values, no mailing)",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none",
+        "bankruptcy": "us.nhb.rss",
+        "match_run": "NH (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "nhdeeds.org multi-county registry search",
+          "url": null,
+          "category": "recorder",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Free search, no bulk product"
+        }
+      ],
+      "blockers": [
+        "QuickStart business registry has no bulk",
+        "Registries of deeds have no bulk"
+      ],
+      "legal_limits": [
+        "RSA 91-A 'citizens' wording ambiguous for non-residents",
+        "Voter file closed (town clerks; commercial definition)"
+      ],
+      "lien_law": {
+        "attachment": "X: attachment or levy recorded in the registry of deeds (RSA 511); unverified",
+        "duration": "Action within 20 years (508:5); unverified",
+        "homestead": "$400,000 from 2026-01-01; forced-sale only",
+        "releases": "Registry of deeds; condo 6-month priority"
+      },
+      "priority": "low",
+      "summary": "Owners only, with no general judgment lien and no free named debt source."
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide layer with owner names blank (Daniel's Law); Monmouth with owners",
+        "debts_loaded": "16 county sheriff-sale lists (in no run); NJ DOL wage-theft lists",
+        "judgments": "NJ DOL wage judgments (government creditor)",
+        "recorder": "none (SR-1A documented, no config id)",
+        "business_registry": "none",
+        "bankruptcy": "us.njb.rss",
+        "match_run": "NJ-MONMOUTH only"
+      },
+      "missing_free_sources": [
+        {
+          "name": "NJ Judiciary statewide Judgment Search (1984 to present)",
+          "url": "https://portal.njcourts.gov/webe40/JudgmentWeb/jsp/judgmentSearchResult.faces",
+          "category": "judgments",
+          "format": "web search",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Login page with an injected bot script; bulk is the paid Electronic Access Program"
+        },
+        {
+          "name": "Municipal tax sale lists (e.g. Bayonne, Camden, North Bergen)",
+          "url": "https://www.northbergen.org/_Content/pdf/Advertised-Tax-Sale-List-2025.pdf",
+          "category": "tax sale",
+          "format": "PDF per municipality",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "564 municipalities, no aggregate"
+        },
+        {
+          "name": "NJ SR-1A deed file",
+          "url": null,
+          "category": "recorder",
+          "format": "annual statewide file",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Grantor and grantee names; documented in docs/sources/recorder-sources.md, no config id; grantee blank for covered persons"
+        }
+      ],
+      "blockers": [
+        "Civil docket bulk is sold; Lawyers' Fund payouts behind Imperva",
+        "Taxation Top Debtors PDFs retired (2019-20)",
+        "Sheriff-sale hosting for Mercer, Ocean, Somerset, Sussex, Warren not researched"
+      ],
+      "legal_limits": [
+        "Daniel's Law: owner names blank at source; 10-business-day takedown; no mental-state requirement for actual damages (NJ Supreme Court, Aug 2026)",
+        "OPRA (P.L. 2024, c. 16): commercial requesters must certify",
+        "Voter file allowed with conditions (covered persons omitted)",
+        "No homestead protection against judgment creditors"
+      ],
+      "lien_law": {
+        "attachment": "D: docketed in the Superior Court Civil Judgment and Order Docket, creating a statewide lien (2A:16-1); unverified",
+        "duration": "20 years (2A:14-5); revival by action",
+        "homestead": "None",
+        "releases": "Superior Court docket (cancellation after bankruptcy discharge, 2A:16-49.1); condo 6-month priority"
+      },
+      "priority": "high",
+      "summary": "The only statewide judgment-lien state, but the judgment index is login-walled and owner names are redacted; 16 loaded sheriff-sale lists only need a statewide run."
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "5 of 33 counties with owners",
+        "debts_loaded": "Valencia tax auction (no debt kind, in no run)",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none",
+        "bankruptcy": "none (nmb robots disallow)",
+        "match_run": "NM (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "NM Property Tax Division delinquent property tax auction PDFs (all counties)",
+          "url": "https://www.tax.newmexico.gov/businesses/property-tax-overview/delinquent-property-tax-auctions",
+          "category": "tax sale",
+          "format": "PDF per sale",
+          "names_people": true,
+          "status": "pdf_only",
+          "note": "Account, UPC and 'Delinquent Owner' names; no address; robots allow"
+        }
+      ],
+      "blockers": [
+        "No bankruptcy RSS (robots disallow nmb)",
+        "Statewide parcel services need a token; Santa Fe robots disallow all",
+        "County clerk databases sold with royalties and use limits (IPRA 14-3-15.1, 14-3-18)"
+      ],
+      "legal_limits": [
+        "Court bulk download prohibited by Supreme Court Orders 10-8500 and 13-8500",
+        "Voter file: governmental and election use only",
+        "2023 official-privacy law (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "R: transcript filed with county clerk (39-1-6); unverified",
+        "duration": "Lien up to 14 years; unverified",
+        "homestead": "$150,000; forced-sale only",
+        "releases": "Court plus county clerk"
+      },
+      "priority": "high",
+      "summary": "No debt list in any run and no bankruptcy feed; the statewide PTD auction PDFs name delinquent owners in every county and are free to build."
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "3 of 17 counties with owners (Clark via Las Vegas copy, Lyon, Washoe)",
+        "debts_loaded": "Washoe excess proceeds and Las Vegas 2020 foreclosure notices (no debt kind, in no run)",
+        "judgments": "none",
+        "recorder": "Clark property sales",
+        "business_registry": "none",
+        "bankruptcy": "us.nvb.rss",
+        "match_run": "NV-COUNTIES, NV-WASHOE (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Clark County Treasurer annual delinquent-tax publication (NRS 361.565)",
+          "url": "https://www.clarkcountynv.gov/government/elected_officials/county_treasurer/notice-of-delinquent-taxes-nrs-361-565",
+          "category": "tax delinquency",
+          "format": "PDF, 488 pages",
+          "names_people": true,
+          "status": "pdf_only",
+          "note": "Parcel, owner name and taxes; roughly 25k rows estimated; robots allow"
+        },
+        {
+          "name": "NV NSCB recovery fund awards",
+          "url": null,
+          "category": "judgments",
+          "format": "prose PDFs",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Not built"
+        }
+      ],
+      "blockers": [
+        "Clark assessor data $300/month; GISMO $2,500; Clark recorder FTP paid",
+        "SOS bulk price unverified and www.nvsos.gov robots answers 403",
+        "State parcel copy not redistributable (NRS 250); Washoe licence internal use with signature clause"
+      ],
+      "legal_limits": [
+        "NRS 247.540-.545: recorder must keep listed persons' data confidential by court order; AB 225 (2023) adds ACP participants",
+        "Voter file: election use only",
+        "HOA super-priority of 9 months can extinguish the first deed of trust (SFR v. U.S. Bank, 2014)"
+      ],
+      "lien_law": {
+        "attachment": "R: transcript, abstract or certified copy recorded with county recorder (NRS 17.150); verified",
+        "duration": "6 years; renew by affidavit filed within 90 days before expiry, then record (17.214); verified",
+        "homestead": "$605,000, declaration required; forced-sale only",
+        "releases": "Court plus county recorder"
+      },
+      "priority": "high",
+      "summary": "No usable debt list today; the free Clark County delinquency PDF would add tens of thousands of named owners, and the 6-year lien term makes renewal tracking mandatory."
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "DTF tax warrants (from 2025-07-01) and child-support warrants; NYC ACRIS liens, OATH, HPD, tax lien sale, Tompkins foreclosures; ACRIS personal, evictions and HPD charges in no run",
+        "judgments": "Government-creditor and NYC administrative judgments only; private money judgments sit with County Clerks (CPLR 5018)",
+        "recorder": "NYC ACRIS real and personal (deeds, mortgages, satisfactions)",
+        "business_registry": "ny.sos.business, name history",
+        "bankruptcy": "us.nynb, us.nysb, us.nywb (nyed robots; nyeb empty)",
+        "match_run": "NY, NY-NYC-LIENSALE"
+      },
+      "missing_free_sources": [
+        {
+          "name": "NY DTF Top-100 delinquent individuals and businesses",
+          "url": "https://www.tax.ny.gov/enforcement/delinquent-taxpayers-individuals.htm",
+          "category": "state tax liens",
+          "format": "HTML table",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Name, county, warrant ID, amounts; includes pre-July-2025 warrants missing from v7ua-z23v"
+        },
+        {
+          "name": "Erie County In Rem foreclosure lists",
+          "url": "https://www3.erie.gov/ecrpts/auction-foreclosure-information",
+          "category": "foreclosure",
+          "format": "PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Owner names likely, unverified"
+        },
+        {
+          "name": "Monroe County In Rem auction list",
+          "url": "https://www.monroecounty.gov/files/finance/auction-2026/9-2-2026%20Auction%20list.pdf",
+          "category": "foreclosure",
+          "format": "scanned PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "No text layer; OCR needed"
+        },
+        {
+          "name": "Onondaga County tax auction page",
+          "url": "https://onondaga.gov/rpts/auction/",
+          "category": "foreclosure",
+          "format": "web/PDF",
+          "names_people": null,
+          "status": "pdf_only",
+          "note": "Not inspected"
+        },
+        {
+          "name": "NYC HPD Housing Maintenance Code Violations wvxf-dwi5",
+          "url": null,
+          "category": "code enforcement",
+          "format": "Socrata",
+          "names_people": false,
+          "status": "buildable",
+          "note": "Building-level; owner via loaded HPD registration contacts"
+        },
+        {
+          "name": "Buffalo 2026 Final Assessment Roll 4t8s-9yih",
+          "url": null,
+          "category": "parcels",
+          "format": "Socrata",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Owner fields unconfirmed; likely overlaps ny.local_rolls"
+        }
+      ],
+      "blockers": [
+        "County Clerk judgment dockets and mechanics liens (Lien Law s. 10) have no free bulk",
+        "WebCivil Supreme 403; landlord-tenant XML behind Cloudflare",
+        "OCA housing tables CC BY-NC-SA (aggregate only)",
+        "OSC unclaimed owner file needs a request"
+      ],
+      "legal_limits": [
+        "NYC DCWP licence for debt buyers collecting from NYC consumers",
+        "CPLR 5019(c): judgment assignees must file their authority with the clerk",
+        "Voter file closed (non-election ban)",
+        "Post-judgment interest 2% on consumer debt (2022)"
+      ],
+      "lien_law": {
+        "attachment": "D: docketed by county clerk; lower courts by transcript (CPLR 5018, 5203); unverified; tax warrants follow judgment rules (Tax Law 174-a)",
+        "duration": "Lien 10 years, extend in last year (5014); presumed paid at 20 (211)",
+        "homestead": "$204,825 to $102,400 by county tier; forced-sale only",
+        "releases": "County clerk docket; ACRIS satisfactions in NYC"
+      },
+      "priority": "high",
+      "summary": "The broadest state in the repo for government-creditor debts and NYC records; the DTF Top-100 pages fill the pre-2025 warrant gap, but private judgments stay with the county clerks."
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "statewide public layer withholds owners; 18 counties with owners",
+        "debts_loaded": "Many county delinquent-tax and forfeited-land lists, Franklin tax lien sale, Stark foreclosures, Cincinnati lot abatement; land banks and Cleveland tickets in no run",
+        "judgments": "none (certificates of judgment sit with each common pleas clerk)",
+        "recorder": "Franklin, Cuyahoga, Clermont, Stark transfer and sales files",
+        "business_registry": "none (ohiosos.gov 403 maintenance)",
+        "bankruptcy": "us.ohnb, us.ohsb (ohnd robots disallow)",
+        "match_run": "OH, OH-COUNTIES"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Hamilton County Auditor exports (sales/transfers, special assessments, rental registrations, current unpaid)",
+          "url": "https://hamiltoncountyauditor.org/downloads.asp",
+          "category": "parcels and sales",
+          "format": "XLSX",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Transfer file has owner names; file URLs behind JavaScript links; auditor does not endorse commercial use"
+        },
+        {
+          "name": "Cincinnati Vacant and Foreclosed Property Registration w3jp-dfxy",
+          "url": "https://data.cincinnati-oh.gov/resource/w3jp-dfxy.json",
+          "category": "foreclosure",
+          "format": "Socrata API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "7,200 rows; Public Domain"
+        },
+        {
+          "name": "Cincinnati Code Enforcement cncm-znd6",
+          "url": "https://data.cincinnati-oh.gov/resource/cncm-znd6.json",
+          "category": "code enforcement",
+          "format": "Socrata API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "773,912 rows; Public Domain"
+        },
+        {
+          "name": "Cincinnati Business Licenses 7dk3-gngs",
+          "url": "https://data.cincinnati-oh.gov/resource/7dk3-gngs.json",
+          "category": "licences",
+          "format": "Socrata API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "Business name, address, parcel ID"
+        },
+        {
+          "name": "Mahoning County ALL TAX DELINQUENT PARCELS layer",
+          "url": null,
+          "category": "tax delinquency",
+          "format": "ArcGIS",
+          "names_people": null,
+          "status": "buildable",
+          "note": "25,464 rows; awaits owner decision on overlap with oh.mahoning.delinquent_taxes"
+        },
+        {
+          "name": "Cuyahoga Common Pleas SheriffSearch",
+          "url": "https://cpdocket.cp.cuyahogacounty.gov/SheriffSearch/",
+          "category": "foreclosure",
+          "format": "HTML search",
+          "names_people": null,
+          "status": "search_only",
+          "note": ""
+        },
+        {
+          "name": "County sheriff sales on sheriffsaleauction.ohio.gov (RealAuction)",
+          "url": "https://www.cuyahogacounty.gov/how-do-i/view/foreclosure-sales",
+          "category": "foreclosure",
+          "format": "web",
+          "names_people": null,
+          "status": "blocked",
+          "note": "robots.txt answers 403"
+        }
+      ],
+      "blockers": [
+        "Certificates of judgment held by each county's common pleas clerk; Franklin warns mining 'will be detected and stopped'",
+        "Franklin Municipal Court eviction CSVs robots-disallowed",
+        "Voter adapter built, every ohiosos.gov host 403 'Website Maintenance'",
+        "Franklin certificates of judgment need a records request"
+      ],
+      "legal_limits": [
+        "Hamilton County Auditor does not endorse commercial use of its data",
+        "Voter file: allowed with no use restriction",
+        "Parcel licences: attribution, no redistribution, no resale"
+      ],
+      "lien_law": {
+        "attachment": "C: certificate of judgment filed with the common pleas clerk of each county, not the recorder (2329.02); verified",
+        "duration": "Dormant after 5 years unless execution, certificate, garnishment or aid; each act renews; revival (2329.07); verified",
+        "homestead": "$182,625; forced-sale only",
+        "releases": "Common pleas clerk of each certificate county"
+      },
+      "priority": "medium",
+      "summary": "Ohio has the most county tax-delinquency lists in the repo, but judgment liens live with common pleas clerks and the statewide layer hides owners; Hamilton County exports and Cincinnati tables are the cheap adds."
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "3 of 77 counties with owners",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "Oklahoma County deed filings",
+        "business_registry": "none",
+        "bankruptcy": "us.okeb, us.oknb, us.okwb",
+        "match_run": "OK (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "OTC online delinquent taxpayer list (68 O.S. 205.5, top 100)",
+          "url": "https://oklahoma.gov/tax/helpcenter/taxwarrants.html",
+          "category": "state tax liens",
+          "format": "web list",
+          "names_people": true,
+          "status": "blocked",
+          "note": "List URL not found (guessed URL 404); HB2170 would make it discretionary"
+        }
+      ],
+      "blockers": [
+        "OSCN bulk distribution prohibited by a 2009 Supreme Court order",
+        "OKCountyRecords.com robots disallow all and name ClaudeBot and Claude-User",
+        "OTC register of warrants open only at the Oklahoma City office",
+        "Cleveland and Comanche counties have no owner layer"
+      ],
+      "legal_limits": [
+        "Open Records Act search fee for solely commercial requests",
+        "Voter file closed (2025)",
+        "OTC list excludes payment plans and bankruptcy stays",
+        "2026 law on publication causing fear (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "R: statement of judgment filed with county clerk (12 O.S. 706); unverified",
+        "duration": "Unenforceable if not executed or renewed within 5 years (735); state tax warrant lien 10 years, one refiling",
+        "homestead": "Unlimited (acreage); attachment conflict (2026 guide vs 1917 case)",
+        "releases": "Court plus county clerk"
+      },
+      "priority": "low",
+      "summary": "Three counties of owners and no debt list; courts, county records and the OTC warrant register are all closed to automation."
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "9 of 36 counties with owners",
+        "debts_loaded": "or.sos.ucc IRS and statutory liens (in no run)",
+        "judgments": "none",
+        "recorder": "Jackson latest sales",
+        "business_registry": "or.sos.business (authorized representatives)",
+        "bankruptcy": "us.orb.rss",
+        "match_run": "OR (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "OR DOR delinquent taxpayer list (ORS 305.806, $50,000+)",
+          "url": null,
+          "category": "state tax liens",
+          "format": "app only (Revenue Online)",
+          "names_people": true,
+          "status": "blocked",
+          "note": "No file; shown only inside Revenue Online"
+        },
+        {
+          "name": "Campaign Finance Penalty Notices fku5-vh2b",
+          "url": "https://data.oregon.gov/d/fku5-vh2b",
+          "category": "administrative penalties",
+          "format": "Socrata",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Not property debts; low value"
+        }
+      ],
+      "blockers": [
+        "Owners in Washington, Clackamas, Multnomah and Lane only in paid RLIS/RLID; Marion owners need a written request",
+        "Records-request fees for compiling (ORS 192.324(4)(a))"
+      ],
+      "legal_limits": [
+        "Voter file closed (commercial ban)",
+        "Parcel licences attribution, no resale",
+        "Homestead may block the lien (ORS 18.395, unverified)"
+      ],
+      "lien_law": {
+        "attachment": "D/R: lien in county of entry if the judgment so provides; lien record abstract elsewhere (ORS 18.150, 18.152)",
+        "duration": "Civil remedies 10 years; extend 10 by certificate (18.180, 18.182); verified",
+        "homestead": "$158,300 from 2026-07-01; possibly lien-blocking",
+        "releases": "Court docket in county of entry; recorder elsewhere"
+      },
+      "priority": "medium",
+      "summary": "Free UCC federal liens and a business registry are loaded but the OR run reads neither as debts; Metro-area owner names are paid."
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "14 of 67 counties with owners",
+        "debts_loaded": "L&I UC liens, BWC/BLLC non-compliance, Philadelphia L&I fines and tax delinquencies, Allegheny liens and foreclosures, county upset and judicial sales; 4 sheriff-sale lists in no run",
+        "judgments": "DLI non-compliance (government creditor)",
+        "recorder": "Philadelphia RTT, Allegheny sales",
+        "business_registry": "pa.dos.business (about 4.2M officer rows)",
+        "bankruptcy": "us.paeb, us.pawb (pamb robots; pamd empty)",
+        "match_run": "PA, PA-ALLEGHENY, PA-WASHINGTON"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Pittsburgh PLI/DOMI/ES Violations Report (WPRDC)",
+          "url": "https://data.wprdc.org/dataset/pittsburgh-pli-violations-report",
+          "category": "code enforcement",
+          "format": "CKAN API",
+          "names_people": false,
+          "status": "buildable",
+          "note": "CC0; 653,152 rows with parcel ID and court docket numbers"
+        },
+        {
+          "name": "Allegheny County Conservatorship Filings (WPRDC)",
+          "url": "https://data.wprdc.org/dataset/allegheny-county-conservatorship-filings",
+          "category": "foreclosure",
+          "format": "CKAN API",
+          "names_people": true,
+          "status": "buildable",
+          "note": "CC BY; 582 rows with party names"
+        },
+        {
+          "name": "Carbon County Judicial Sale Parcels",
+          "url": "https://gis.carboncounty.com/arcgis/rest/services/Judicial_Sale_Parcels/MapServer/0",
+          "category": "tax sale",
+          "format": "ArcGIS",
+          "names_people": true,
+          "status": "buildable",
+          "note": "137 rows; owner plus full mailing address; licence not checked"
+        },
+        {
+          "name": "Pike County Judicial Sale 2026",
+          "url": "https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Judicial_Sale_2026/FeatureServer/0",
+          "category": "tax sale",
+          "format": "ArcGIS",
+          "names_people": true,
+          "status": "buildable",
+          "note": "7 rows"
+        },
+        {
+          "name": "PA child support lien docket",
+          "url": "https://www.humanservices.dhs.pa.gov/CSWS/",
+          "category": "child support liens",
+          "format": "web search",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Keystone ID login"
+        }
+      ],
+      "blockers": [
+        "Prothonotary judgment indexes need records requests; AOPC multi-court bulk by fee schedule; Philadelphia FJD $25,000 flat fee",
+        "myPATH lien publication is a search portal; PA Bulletin robots Disallow: /",
+        "Recorder fees $0.50/$1.50 per page; bulk CAMA priced at market"
+      ],
+      "legal_limits": [
+        "Allegheny ordinance removes names from sales data",
+        "Voter file closed (commercial ban)",
+        "No homestead protection ($300 wildcard)"
+      ],
+      "lien_law": {
+        "attachment": "D: prothonotary's judgment index, county; unverified",
+        "duration": "Lien 5 years; revival by writ or agreement (Pa.R.C.P. 3025-3031.1); unverified",
+        "homestead": "None ($300 wildcard)",
+        "releases": "Court docket; HOA 6-month priority"
+      },
+      "priority": "high",
+      "summary": "Strong Philadelphia and Allegheny coverage with a business registry; WPRDC and Carbon County layers are config-only adds, while the 5-year lien term and paid prothonotary data limit judgment work."
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide layer has no owners; Providence registered",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "ri.sos.business (officers; weekly new entities)",
+        "bankruptcy": "us.rib.rss",
+        "match_run": "none"
+      },
+      "missing_free_sources": [
+        {
+          "name": "RI Division of Taxation Top-100 delinquents",
+          "url": "https://tax.ri.gov/guidance/reports/top-100",
+          "category": "state tax liens",
+          "format": "web list",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Cloudflare 403"
+        }
+      ],
+      "blockers": [
+        "No match run in resolve.STATES",
+        "RIGIS tax-parcel host unreachable; owners sit with 39 municipal assessors",
+        "Courts: re:Search launch unconfirmed"
+      ],
+      "legal_limits": [
+        "2025 act bars data brokers from selling protected individuals' information",
+        "Voter file allowed with conditions"
+      ],
+      "lien_law": {
+        "attachment": "X: execution levied and recorded in town land evidence records; unverified",
+        "duration": "Lien discharged 20 years from judgment; unverified",
+        "homestead": "$500,000; forced-sale only",
+        "releases": "Town land evidence records; condo 6-month priority"
+      },
+      "priority": "medium",
+      "summary": "Business registry and Providence owners exist but no run reads them; the state tax list is Cloudflare-blocked and there is no general judgment lien."
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "13 of 46 counties with owners (internal use)",
+        "debts_loaded": "Horry, York, Beaufort delinquent taxes",
+        "judgments": "none",
+        "recorder": "Spartanburg and York last deed",
+        "business_registry": "none ($12,000/yr)",
+        "bankruptcy": "us.scb.rss (scd robots disallow)",
+        "match_run": "SC"
+      },
+      "missing_free_sources": [
+        {
+          "name": "SCDOR top delinquent taxpayer list",
+          "url": "https://dor.sc.gov/news/scdor-updates-top-delinquent-taxpayer-lists-january-2026",
+          "category": "state tax liens",
+          "format": "web list (MyDORWAY)",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Every listed taxpayer has a filed lien; host proxy-blocked here"
+        },
+        {
+          "name": "SC Judicial Public Index",
+          "url": null,
+          "category": "judgments",
+          "format": "web search",
+          "names_people": true,
+          "status": "blocked",
+          "note": "robots.txt answered HTTP 400 (treated as disallowed)"
+        }
+      ],
+      "blockers": [
+        "Statewide tax-lien registry is search-only",
+        "Lexington delinquent list is stale (2023)"
+      ],
+      "legal_limits": [
+        "S.C. Code 30-2-50 makes it a crime to use public-record personal data for commercial solicitation",
+        "Voter file: SC electors only, with conditions"
+      ],
+      "lien_law": {
+        "attachment": "D: entry on the book of abstracts of judgments in each county; not on exempt property (15-35-810); verified",
+        "duration": "10 years from judgment, no renewal; verified; DOR lien 10 years from filing",
+        "homestead": "$80,125 from 2026-07-01; judgment lien does not attach to exempt homestead",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "Thirteen counties and three tax lists; the DOR list is blocked from here and 30-2-50 makes SC data risky for any outreach."
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "6 of 66 counties with owners",
+        "debts_loaded": "SD DOR top delinquent business list",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($750/month)",
+        "bankruptcy": "us.sdb.rss",
+        "match_run": "SD"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "Minnehaha bot challenge; Pennington splits owner surnames; Brown and Brookings none"
+      ],
+      "legal_limits": [
+        "Voter file closed (commercial ban)"
+      ],
+      "lien_law": {
+        "attachment": "D: docketing with circuit clerk, except on the homestead (15-16-7); verified",
+        "duration": "Lien 10 years; renewal adds 10 (15-16-35, unverified)",
+        "homestead": "Unlimited; judgment lien does not attach to homestead",
+        "releases": "Court docket"
+      },
+      "priority": "low",
+      "summary": "Six counties and one business tax list; nothing new and free was found."
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "statewide land use plus Comptroller 'Public Use' owners (86 counties, agency-use layer) and 5 county layers",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "Rutherford last sale",
+        "business_registry": "none (paid)",
+        "bankruptcy": "us.tneb, us.tnmb, us.tnwb",
+        "match_run": "TN (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Hamilton County Trustee delinquent tax file (CTRUDELQCSV.zip)",
+          "url": "https://www.hamiltontn.gov/DownloadRecords.aspx",
+          "category": "tax delinquency",
+          "format": "CSV zip, about 20 MB",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Owner names, property address, county and city amounts, mortgage company; updated 2026-12-01"
+        },
+        {
+          "name": "Hamilton County Assessor export (AssessorExportCSV.zip)",
+          "url": "https://www.hamiltontn.gov/_downloadsAssessor/AssessorExportCSV.zip",
+          "category": "parcels",
+          "format": "CSV zip, about 22 MB",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Owner 1-3, full mailing address, sales; fills a county missing from the Comptroller layer"
+        },
+        {
+          "name": "Memphis code-enforcement service-request layers",
+          "url": "https://maps.memphistn.gov/hosted/rest/services/PublicWorks/Code_POC/MapServer/0",
+          "category": "code enforcement",
+          "format": "ArcGIS",
+          "names_people": null,
+          "status": "blocked",
+          "note": "Tolemi feed returned 499 Token Required"
+        }
+      ],
+      "blockers": [
+        "Shelby owner service needs a token or Cloudflare challenge; Knox 401; Williamson and Clarksville proxy-blocked",
+        "Records requests for citizens only (score 1)",
+        "SOS business data paid; TNBEAR UCC download 503"
+      ],
+      "legal_limits": [
+        "Comptroller owner layer is 'intended for state agencies with approved access' (loaded for internal use on owner decision)",
+        "T.C.A. 10-7-506 commercial-value fee for GIS data",
+        "Voter file: political use only"
+      ],
+      "lien_law": {
+        "attachment": "R: certified copy recorded with register of deeds (25-5-101); unverified",
+        "duration": "Enforceable 10 years; renew by motion (28-3-110; Rule 69.04); unverified",
+        "homestead": "$35,000; forced-sale only",
+        "releases": "Court plus register of deeds; condo 6-month priority"
+      },
+      "priority": "high",
+      "summary": "Statewide owners but no debt list; Hamilton County's free trustee and assessor files give the first named, dollar-valued TN debts."
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "statewide StratMap with owners (no exemption flags)",
+        "debts_loaded": "Harris delinquent taxes and tax judgments; Dallas, Tarrant, Travis delinquent rolls; TABC credit law; TCEQ orders and judgments",
+        "judgments": "Private judgments: Harris JP and District civil judgments (older Harris JP adapter in no run)",
+        "recorder": "Williamson CAD last transfer",
+        "business_registry": "none (SOS Master Unload about $1,350)",
+        "bankruptcy": "us.txeb, us.txnb, us.txwb (txnd robots; txsb 404)",
+        "match_run": "TX-COUNTIES, TX-DALLAS, TX-HARRIS, TX-TARRANT, TX-TRAVIS"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Dallas CAD data products",
+          "url": "https://www.dallascad.org/DataProducts.aspx",
+          "category": "parcels",
+          "format": "bulk ZIP, CSV",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Current ownership, certified and supplemental files; adds exemption codes; layout not opened"
+        },
+        {
+          "name": "Travis CAD exports",
+          "url": "https://traviscad.org/publicinformation",
+          "category": "parcels",
+          "format": "bulk ZIP, fixed-width and JSON",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Latest supplement 2026-11-06"
+        },
+        {
+          "name": "Harris CAD pdata",
+          "url": "https://hcad.org/hcad-online-services/pdata/",
+          "category": "parcels",
+          "format": "tab-delimited ZIP",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Download host is a JS app; file URLs not yet read"
+        },
+        {
+          "name": "Denton CAD data downloads",
+          "url": "https://www.dentoncad.com/data-downloads",
+          "category": "parcels",
+          "format": "bulk",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Page not opened"
+        },
+        {
+          "name": "Bexar County Clerk foreclosure notices",
+          "url": "https://maps.bexar.org/arcgis/rest/services/CC/ForeclosuresProd/MapServer",
+          "category": "foreclosure",
+          "format": "ArcGIS",
+          "names_people": false,
+          "status": "buildable",
+          "note": "Mortgage and tax layers; address and doc number, no names; current-month snapshot, archive each pull"
+        },
+        {
+          "name": "Harris County Clerk foreclosure notices (FRCL)",
+          "url": "https://www.cclerk.hctx.net/applications/websearch/FRCL_R.aspx",
+          "category": "foreclosure",
+          "format": "ASP.NET search form",
+          "names_people": true,
+          "status": "search_only",
+          "note": "No login or CAPTCHA; robots allow; grid fields and terms unread"
+        },
+        {
+          "name": "Dallas County Clerk per-city foreclosure PDFs",
+          "url": "https://www.dallascounty.org/government/county-clerk/recording/foreclosures.php",
+          "category": "foreclosure",
+          "format": "scanned PDF",
+          "names_people": true,
+          "status": "pdf_only",
+          "note": "Covers only notices before 2026-02-24"
+        }
+      ],
+      "blockers": [
+        "GovOS publicsearch.us clerk indexes (Dallas, Tarrant) robots Disallow: /",
+        "Tarrant Appraisal District Cloudflare challenge and robots disallow ClaudeBot",
+        "Abstracts of judgment need requests (Tarrant $8 each, Fort Bend); Harris clerk bulk sold",
+        "Comptroller officer file needs an account"
+      ],
+      "legal_limits": [
+        "Tax Code 25.025 withholds name and home address of qualified owners (blank owners in CAD data)",
+        "HB 5081 (2025) bars posting protected personal information",
+        "SB 2121 (2025) data-broker definition no longer needs a sale ($300 registration)",
+        "Voter file allowed with conditions"
+      ],
+      "lien_law": {
+        "attachment": "R: abstract of judgment recorded and indexed by county clerk (Prop. Code 52.001); unverified",
+        "duration": "Dormant if no writ in 10 years; revive within 2 years (CPRC 34.001, 31.006); abstract lien 10 years; interest 6.75% in 2026 (verified)",
+        "homestead": "Unlimited (acreage); judgment lien does not attach to homestead",
+        "releases": "Court plus county clerk"
+      },
+      "priority": "high",
+      "summary": "One of two states with private judgments; free CAD exports would add the homestead flags that matter most in an unlimited-homestead state, while clerk indexes on publicsearch.us stay off-limits."
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "region": "South Central and Mountain",
+      "coverage": {
+        "parcels_owners": "statewide UGRC layer (draft; robots 403), LIR, Salt Lake and Utah counties",
+        "debts_loaded": "Box Elder tax sale",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none",
+        "bankruptcy": "none (utb robots disallow)",
+        "match_run": "UT"
+      },
+      "missing_free_sources": [
+        {
+          "name": "Salt Lake County tax sale results and pre-sale list",
+          "url": "https://www.saltlakecounty.gov/globalassets/1-site-files/property-tax/property-tax-sale/tax-sale-results/2026-tax-sale-results.pdf",
+          "category": "tax sale",
+          "format": "PDF",
+          "names_people": true,
+          "status": "pdf_only",
+          "note": "Parcel, owner name and balance; pre-sale list published four weeks before the May sale"
+        },
+        {
+          "name": "Utah County tax-sale list",
+          "url": "https://utahcounty.gov/Dept/Auditor/TaxAdmin/taxsale/PropertiesList.asp",
+          "category": "tax sale",
+          "format": "web",
+          "names_people": null,
+          "status": "blocked",
+          "note": "Answered 401 (login) earlier"
+        }
+      ],
+      "blockers": [
+        "No bankruptcy RSS (robots disallow utb)",
+        "XChange court access $25 setup plus $40/month",
+        "Salt Lake Recorder data paid; no free SOS bulk"
+      ],
+      "legal_limits": [
+        "GRAMA owes electronic copies only without reformatting",
+        "Voter file: political use only"
+      ],
+      "lien_law": {
+        "attachment": "R: judgment or abstract with debtor information recorded with county recorder (78B-5-202)",
+        "duration": "8 years; repeatable 8-year renewals keep original date and priority (S.B. 326, 2025); verified",
+        "homestead": "$53,700; forced-sale only",
+        "releases": "Court plus county recorder"
+      },
+      "priority": "medium",
+      "summary": "Statewide owners and one tax list, with no bankruptcy feed; Salt Lake's tax-sale PDFs add named owners in the largest county."
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "22 of 133 counties and cities with owners",
+        "debts_loaded": "Fauquier and Richmond delinquent taxes (runs); Norfolk and Virginia Beach delinquent lists in no run",
+        "judgments": "none",
+        "recorder": "Fairfax, Lynchburg, Norfolk, Virginia Beach sales",
+        "business_registry": "none (SCC robots disallow)",
+        "bankruptcy": "us.vaeb, us.vawb",
+        "match_run": "VA-COUNTIES, VA-RICHMOND"
+      },
+      "missing_free_sources": [
+        {
+          "name": "DPOR regulant lists",
+          "url": "https://www.dpor.virginia.gov/RegulantLists",
+          "category": "licences",
+          "format": "tab-delimited TXT per licence type",
+          "names_people": null,
+          "status": "buildable",
+          "note": "Every 5 business days; no phones; columns not stated"
+        },
+        {
+          "name": "virginiacourtdata.org circuit and district civil cases",
+          "url": "https://virginiacourtdata.org/",
+          "category": "judgments",
+          "format": "bulk CSV",
+          "names_people": false,
+          "status": "blocked",
+          "note": "Public files anonymized; identified data limited to journalists, nonprofits, researchers, government"
+        },
+        {
+          "name": "GDC Online Case Information System",
+          "url": "https://courts.state.va.us/courts/gd/home",
+          "category": "judgments",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Per-case search, no export"
+        }
+      ],
+      "blockers": [
+        "Statewide VGIN robots disallow /arcgis/ and has no owners; Fairfax, Arlington, Chesapeake, Hampton, Poquoson publish no owners",
+        "VFOIA citizens only; clerks charge up to $2 per transaction plus images (score 1)"
+      ],
+      "legal_limits": [
+        "VFOIA citizens-only",
+        "Voter file: enumerated recipients only",
+        "Parcel licences planning/research only, no resale",
+        "2026 official-privacy law (Public Citizen tracker)"
+      ],
+      "lien_law": {
+        "attachment": "D: judgment lien docket of the circuit clerk where the land lies (8.01-458); verified",
+        "duration": "Dated from 2021-07-01: 10 years (child support 20), +10 by recorded certificate, once more (max 30); earlier 20 (8.01-251); verified",
+        "homestead": "$50,000 + $5,000, declaration required; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "medium",
+      "summary": "A county-by-county state with 22 owner layers and four tax lists, two of them unwired; court data is free only in anonymized form."
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "region": "Northeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "VT Tax top-100 individuals and businesses",
+        "judgments": "none",
+        "recorder": "VT property transfer tax files",
+        "business_registry": "none (SOS API 401)",
+        "bankruptcy": "us.vtb.rss",
+        "match_run": "VT"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "About 246 town clerks hold land records",
+        "Judiciary portal gives anonymous users limited data"
+      ],
+      "legal_limits": [
+        "Statute bars internet access to probate and family records",
+        "Voter file closed (commercial ban)",
+        "Act 138 (2026) data-broker definition change"
+      ],
+      "lien_law": {
+        "attachment": "R: certified copy recorded in town land records (12 VSA 2901)",
+        "duration": "Lien 8 years; renewal within 8 gives a new lien if recorded (2903); verified",
+        "homestead": "$125,000; forced-sale only",
+        "releases": "Court plus town clerk; HOA 6-month priority"
+      },
+      "priority": "low",
+      "summary": "Statewide owners, transfers and a top-100 tax list are already loaded; no further free source was found."
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "statewide public layer has no owners; 7 counties with owners",
+        "debts_loaded": "King tax-foreclosure parcels and Seattle city properties (no debt kind, in no run)",
+        "judgments": "none",
+        "recorder": "Benton and Grant sales",
+        "business_registry": "none (SOS extract 404)",
+        "bankruptcy": "us.waeb.rss (wawb robots ambiguous)",
+        "match_run": "WA (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "King County Real Property Tax Receivables dkna-i698",
+          "url": "https://data.kingcounty.gov/d/dkna-i698",
+          "category": "tax delinquency",
+          "format": "Socrata",
+          "names_people": false,
+          "status": "buildable",
+          "note": "2,995,322 rows, daily, Public Domain; earlier sweep found $59.49M unpaid on 7,796 accounts; no names"
+        },
+        {
+          "name": "King County Business Personal Property x48t-7chj",
+          "url": "https://data.kingcounty.gov/d/x48t-7chj",
+          "category": "tax delinquency",
+          "format": "Socrata",
+          "names_people": false,
+          "status": "buildable",
+          "note": "No names; low value"
+        },
+        {
+          "name": "Pierce County Tax_Parcels",
+          "url": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+          "category": "parcels",
+          "format": "ArcGIS",
+          "names_people": false,
+          "status": "buildable",
+          "note": "340,482 rows; mailing address, business name, senior exemption; terms unread"
+        },
+        {
+          "name": "Clark County WA Taxlots for Public Use",
+          "url": "https://services2.arcgis.com/ylxwjFBdCPBzP16d/arcgis/rest/services/TaxlotsforPublicUse/FeatureServer/0",
+          "category": "parcels and sales",
+          "format": "ArcGIS",
+          "names_people": false,
+          "status": "buildable",
+          "note": "Sale date, amount, REET excise number; no names"
+        },
+        {
+          "name": "King County Assessor EXTR_RPSale.csv",
+          "url": "https://info.kingcounty.gov/assessor/DataDownload/default.aspx",
+          "category": "recorder",
+          "format": "CSV",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Click-through acknowledgement of RCW 42.56.070(9); legal read pending"
+        }
+      ],
+      "blockers": [
+        "DOR delinquent list no longer published; warrants filed with each superior court",
+        "JIS-Link and AOC dissemination are paid",
+        "King, Pierce and Clark public layers carry no owner names; Pierce downloads answer 403"
+      ],
+      "legal_limits": [
+        "RCW 42.56.070(8)/(9) bars lists of individuals for commercial purposes (AGO 2019 No. 3)",
+        "Voter file closed (commercial ban)",
+        "Recorder-request score 1 (commercial-list bar)"
+      ],
+      "lien_law": {
+        "attachment": "D: superior court judgment is a lien from filing on the county clerk's execution docket; abstract elsewhere (4.56.190/.200); verified",
+        "duration": "10 years from entry; extend 10 (6.17.020); verified",
+        "homestead": "Greater of $125,000 or county median; forced-sale only",
+        "releases": "Court docket; condo 6-month priority (may not apply on non-judicial HOA foreclosure)"
+      },
+      "priority": "medium",
+      "summary": "Owners in seven counties and no wired debt; King's 3-million-row receivables file is free but nameless, and the obvious name source is blocked by RCW 42.56.070."
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "region": "Midwest",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "Milwaukee delinquent taxes and foreclosure sales",
+        "judgments": "none",
+        "recorder": "Milwaukee foreclosure sales",
+        "business_registry": "none (DFI paid)",
+        "bankruptcy": "us.wieb.rss (wiwb robots disallow)",
+        "match_run": "WI-MILWAUKEE only"
+      },
+      "missing_free_sources": [
+        {
+          "name": "WI DOR Delinquent Taxpayer List and Top 100 (Wis. Stat. 73.03(62))",
+          "url": "https://www.revenue.wi.gov/Pages/HTML/delqlist.aspx",
+          "category": "state tax liens",
+          "format": "web search, quarterly",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Over $5,000 unpaid 90+ days; name, address, tax type, amount; browse-all view unconfirmed"
+        },
+        {
+          "name": "Wisconsin Child Support Lien Docket",
+          "url": "https://liendocket.wisconsin.gov/",
+          "category": "child support liens",
+          "format": "web search",
+          "names_people": true,
+          "status": "search_only",
+          "note": "Statewide, public by statute; liens expire after 5 years; robots 404"
+        },
+        {
+          "name": "Milwaukee MPROP master property file",
+          "url": "https://data.milwaukee.gov/dataset/mprop",
+          "category": "parcels",
+          "format": "CSV/JSON daily",
+          "names_people": null,
+          "status": "blocked",
+          "note": "Portal redirecting to an OpenGov status page on 2026-12-01"
+        }
+      ],
+      "blockers": [
+        "RETR moved behind My Tax Account login (2026)",
+        "WCCA REST is a paid subscription; UCC $250/week",
+        "Only the WI-MILWAUKEE run exists",
+        "Voter file needs a Badger Voters MFA account"
+      ],
+      "legal_limits": [
+        "Wis. Stat. 757.07: data brokers must stop disclosing judicial officers' information within 10 business days",
+        "Voter file: allowed with no use restriction",
+        "Recorder electronic copies $2/$1 per page (59.43(2)(b))"
+      ],
+      "lien_law": {
+        "attachment": "D: docketing in circuit court, county; transcript elsewhere (806.15); unverified",
+        "duration": "Lien 10 years from entry; execution up to 20; unverified",
+        "homestead": "$75,000; forced-sale only",
+        "releases": "Court docket"
+      },
+      "priority": "high",
+      "summary": "Statewide owners but only a Milwaukee run; the DOR delinquent list and the child-support lien docket name people statewide, pending a decision on whether paging them counts as scraping."
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "region": "Southeast",
+      "coverage": {
+        "parcels_owners": "statewide with owners",
+        "debts_loaded": "Bluefield tax delinquent (run); statewide delinquent list in no run",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($25 plus $0.05/record)",
+        "bankruptcy": "us.wvnb, us.wvsb (wvsb empty; wvnd answered 500)",
+        "match_run": "WV (pilot state)"
+      },
+      "missing_free_sources": [],
+      "blockers": [
+        "County recorder search behind reCAPTCHA; no recorder bulk source",
+        "Assessment valid-from date is a TODO in config/sources.yaml"
+      ],
+      "legal_limits": [
+        "2015 FOIA amendment bars search and retrieval fees (cheapest request state; score 4)",
+        "Voter file closed (non-commercial)"
+      ],
+      "lien_law": {
+        "attachment": "R: abstract docketed in the county commission clerk's judgment lien docket (38-3-5/6); unverified",
+        "duration": "Lien 10 years; renewable 10 (38-3-18); unverified",
+        "homestead": "$5,000 ($35,000 in bankruptcy); forced-sale only",
+        "releases": "Court plus county clerk; HOA 6-month priority"
+      },
+      "priority": "medium",
+      "summary": "The pilot state already has a statewide delinquent list loaded but unread by its run; fee-free records requests make it the cheapest place to test recorder data."
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "region": "West and Pacific",
+      "coverage": {
+        "parcels_owners": "statewide with owners (about 11% blank owners)",
+        "debts_loaded": "none",
+        "judgments": "none",
+        "recorder": "none",
+        "business_registry": "none ($10,200/yr)",
+        "bankruptcy": "us.wyb.rss",
+        "match_run": "WY (owners only)"
+      },
+      "missing_free_sources": [
+        {
+          "name": "WY DOR excise delinquent lists",
+          "url": null,
+          "category": "state tax liens",
+          "format": "Google Drive files",
+          "names_people": true,
+          "status": "blocked",
+          "note": "Google Drive robots disallow downloads"
+        },
+        {
+          "name": "Natrona County Ownership Data",
+          "url": "https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Natrona_County_Ownership_Data/FeatureServer/0",
+          "category": "parcels",
+          "format": "ArcGIS",
+          "names_people": true,
+          "status": "buildable",
+          "note": "Fills blank owners in the statewide layer"
+        }
+      ],
+      "blockers": [
+        "SOS business database $10,200/yr with signed agreement",
+        "DOR parcel viewer disclaimer unread"
+      ],
+      "legal_limits": [
+        "Voter file: political use only"
+      ],
+      "lien_law": {
+        "attachment": "R: certified copy or transcript filed with county clerk (1-17-302); unverified",
+        "duration": "Dormant if no execution in 5 years; revive within 10; unverified",
+        "homestead": "$100,000; forced-sale only",
+        "releases": "Court plus county clerk"
+      },
+      "priority": "low",
+      "summary": "Owners statewide and no debt list; the only state tax list is on robots-blocked Google Drive."
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Operator becomes a consumer reporting agency or output becomes a consumer report",
+      "law": "FCRA 15 U.S.C. 1681a(d),(f), 1681b, 1681e(b)",
+      "severity_internal": "low",
+      "mitigation": "Require a use_purpose value on every query and export; hard-block exports to non-operator recipients; written no-consumer-reports policy; CI test that export paths require a purpose"
+    },
+    {
+      "risk": "FCRA accuracy duty if output ever reaches a third party",
+      "law": "15 U.S.C. 1681e(b); 2021 name-only matching advisory opinion (withdrawn May 2025)",
+      "severity_internal": "low",
+      "mitigation": "Never let name-only or name+ZIP matches drive action; require two independent identifiers; record match rule and evidence per decision"
+    },
+    {
+      "risk": "Operator is an FDCPA debt collector",
+      "law": "15 U.S.C. 1692a(6) principal-purpose prong; Henson v. Santander (2017)",
+      "severity_internal": "low to medium-high",
+      "mitigation": "Low for analysis only; medium-high if buying consumer judgments in volume and contacting debtors. Tag each debt kind fdcpa_consumer_debt; route outreach through licensed counsel or collectors; keep the database out of contact tooling"
+    },
+    {
+      "risk": "Regulation F communication and third-party contact violations",
+      "law": "12 CFR 1006.6, 1006.10, 1006.14, 1006.26, 1006.34; 15 U.S.C. 1692b, 1692c(b)",
+      "severity_internal": "low",
+      "mitigation": "Mark co-owners, LLC officers, household members and neighbors do_not_contact_re_debt; suppress time-barred and expired judgments from action outputs"
+    },
+    {
+      "risk": "Collection-agency or debt-buyer licensing",
+      "law": "California DCLA; NYC DCWP licence; Illinois Collection Agency Act 205 ILCS 740; other licensing states not enumerated",
+      "severity_internal": "medium",
+      "mitigation": "Store debtor state and city on every judgment; per-jurisdiction license_required config that blocks action while null"
+    },
+    {
+      "risk": "Judgment-assignee formalities",
+      "law": "NY CPLR 5019(c); other states not verified",
+      "severity_internal": "medium",
+      "mitigation": "Track assignment filing status per judgment and block the enforcement flag until filed"
+    },
+    {
+      "risk": "Driver's Privacy Protection Act exposure",
+      "law": "18 U.S.C. 2721-2724; Maracich v. Spears (2013)",
+      "severity_internal": "low",
+      "mitigation": "Source-kind guard and dppa tag for any DMV-derived field; never route DMV data to outreach; keep a 5-year use log if any DMV data enters"
+    },
+    {
+      "risk": "Voter-file use bans",
+      "law": "State election codes; 35 closed jurisdictions, 6 conditional (ID, IN, NJ, RI, SC, TX)",
+      "severity_internal": "high in closed states; low to medium elsewhere",
+      "mitigation": "Load voter files only from open or conditional states; field-level voter_derived taint that blocks contact exports; purge rule for CT and AL retroactive bans"
+    },
+    {
+      "risk": "Daniel's Law and judge or official privacy laws",
+      "law": "N.J.S.A. 56:8-166.1; Wis. Stat. 757.07; RI 2025 act; TX HB 5081; MD Wilkinson Act; IL Judicial Privacy Act; federal Anderl Act",
+      "severity_internal": "medium",
+      "mitigation": "protected_person suppression table; takedown intake with a 10-business-day SLA and audit log; never re-identify NJ redacted owners or FL ACP participants; exclude protected addresses from all exports"
+    },
+    {
+      "risk": "California Delete Act (DROP) and CCPA",
+      "law": "Cal. Civ. Code 1798.99.80 et seq.; 1798.140",
+      "severity_internal": "low",
+      "mitigation": "Contract and policy bar on any sale or licence; if ever crossed, register, pull DROP every 45 days or less and hash-match deletions including derived inferences"
+    },
+    {
+      "risk": "Texas data-broker registration",
+      "law": "Tex. Bus. and Com. Code ch. 509 as amended by SB 2121 (2025)",
+      "severity_internal": "medium",
+      "mitigation": "Get a legal read; consider the $300 registration; publish a TDPSA rights page if registered"
+    },
+    {
+      "risk": "Vermont and Oregon data-broker registration",
+      "law": "9 V.S.A. 2430 (Act 138, 2026); ORS 646A.593",
+      "severity_internal": "low",
+      "mitigation": "Same controls as the California sale bar"
+    },
+    {
+      "risk": "CFAA, state computer-crime and anti-circumvention claims",
+      "law": "Van Buren v. United States (2021); hiQ v. LinkedIn (9th Cir. 2022); Cal. Penal Code 502 (not researched)",
+      "severity_internal": "low",
+      "mitigation": "Keep http.py robots and politeness rules; hard stop on CAPTCHA, login or 403-with-notice and record access_blocked; no proxy rotation"
+    },
+    {
+      "risk": "Terms-of-service or data-licence breach",
+      "law": "Contract law; Meta v. Bright Data (2024); county licence terms",
+      "severity_internal": "medium",
+      "mitigation": "Store a terms snapshot and acceptance mode per source; enforce no_redistribution at export; do not load internal-government-use sources without written authorization"
+    },
+    {
+      "risk": "Commercial-use name-list statutes",
+      "law": "WA RCW 42.56.070(9); IN IC 5-14-3-3(f); AZ A.R.S. 39-121.03; MT MCA 2-6-1017; KS K.S.A. 45-230; ID Code 74-120; SC 30-2-50",
+      "severity_internal": "medium",
+      "mitigation": "Keep restriction tags and block tagged fields from any mail or contact export; resolve the WA and IN commercial-purpose questions with counsel"
+    },
+    {
+      "risk": "Wrong-person enforcement from a false match",
+      "law": "Abuse of process, wrongful levy, slander of title; FDCPA or UDAP if a collector",
+      "severity_internal": "high",
+      "mitigation": "Action gate: two independent identifiers plus human sign-off; Sr/Jr and same-address-different-generation rule; unit-level check for multi-unit parcels; an LLC is not its officer"
+    },
+    {
+      "risk": "Stale status (sold, satisfied, released, vacated, redeemed)",
+      "law": "Practice; NCAP 90-day public-record refresh",
+      "severity_internal": "high",
+      "mitigation": "last_verified_at per lien, judgment and ownership; re-verify within 30-90 days before action; ingest satisfactions and releases; treat no release found as unknown"
+    },
+    {
+      "risk": "Bankruptcy stay and discharge violations",
+      "law": "11 U.S.C. 362(a),(k), 524, 522(f); Taggart v. Lorenzen (2019)",
+      "severity_internal": "high",
+      "mitigation": "Mandatory fresh bankruptcy check at action time, not only RSS; open bankruptcy blocks action; post-discharge check of personal versus in rem liability; 522(f) avoidance flag"
+    },
+    {
+      "risk": "Expired judgments and statutes of limitation",
+      "law": "State codes (e.g. CCP 683.020; CPLR 5203, 211)",
+      "severity_internal": "high",
+      "mitigation": "Keep null-blocks in sol.yaml; compute enforceable_until and lien_expires_on; ingest renewals"
+    },
+    {
+      "risk": "Homestead and exemptions overstate reachable equity",
+      "law": "State constitutions and statutes (FL, TX unlimited; WV $5,000)",
+      "severity_internal": "medium-high",
+      "mitigation": "Subtract exemptions in equity math; homestead_flag from the roll; homestead_blocks_lien per state"
+    },
+    {
+      "risk": "Deceased debtors",
+      "law": "FTC 2011 policy statement on decedents' debts (76 FR 44915); probate law",
+      "severity_internal": "medium",
+      "mitigation": "Death flag checked before acting; route to probate claims; no contact with relatives beyond the FTC statement"
+    },
+    {
+      "risk": "PII security and breach notice",
+      "law": "Breach laws in all 50 states and DC; CA SB 446 30-day deadline",
+      "severity_internal": "medium",
+      "mitigation": "Encrypt derived files at rest; least-privilege access; store no SSNs or licence numbers; incident runbook keyed to state deadlines"
+    },
+    {
+      "risk": "Retention and over-collection",
+      "law": "Privacy-law minimization norms; Delete Act",
+      "severity_internal": "low-medium",
+      "mitigation": "Retention policy per table (purge unmatched person rows after N months; keep provenance hashes); delete on request"
+    }
+  ],
+  "todo": [
+    {
+      "rank": 1,
+      "item": "Wire loaded-but-unread debt lists and add the missing runs: HI and RI runs; an NJ statewide run reading the 16 sheriff-sale lists; statewide MS and WI runs; add wv.statewide.delinquent, or.sos.ucc, DE sheriff sales, Louisville lists, Norfolk and Virginia Beach lists, Cook tax-sale and scavenger lists, PA sheriff lists, OH land banks, NY ACRIS personal; give debt kinds to nm.valencia.tax_auction, wa.king.tax_foreclosure_parcels, nv.washoe.excess_proceeds and nv.las_vegas.foreclosure_notices_2020",
+      "why": "71 debt sources are loaded but read by no match run; this is configuration, not data acquisition",
+      "effort": "small",
+      "states": [
+        "HI",
+        "RI",
+        "NJ",
+        "MS",
+        "WI",
+        "WV",
+        "OR",
+        "DE",
+        "KY",
+        "VA",
+        "IL",
+        "PA",
+        "OH",
+        "NY",
+        "NM",
+        "WA",
+        "NV",
+        "MI",
+        "GA",
+        "MD",
+        "AZ",
+        "CA",
+        "FL",
+        "IA",
+        "KS",
+        "LA",
+        "MO",
+        "TX"
+      ]
+    },
+    {
+      "rank": 2,
+      "item": "Build the action-eligibility gate: two independent identifiers, last_verified_at freshness, no open bankruptcy, not expired, homestead and exemption netted, not deceased-flagged, not protected_person, licensing known; golden tests for each block",
+      "why": "False matches, stale status, bankruptcy and expired judgments are the highest internal risks",
+      "effort": "medium",
+      "states": [
+        "all"
+      ]
+    },
+    {
+      "rank": 3,
+      "item": "Owner fills config/sol.yaml using schema 2 (ordered dated rules, lien codes D/R/C/E/X), adding lien_scope and homestead_blocks_lien; fix the five sol_proposed inconsistencies (MA homestead, ME lien code, OH lien code, NJ scope, CT SOTS scope) first",
+      "why": "358 nulls block every lien-life rule; entry-date rules in VA, ND, IL, AZ and UT cannot be expressed today",
+      "effort": "medium",
+      "states": [
+        "all"
+      ]
+    },
+    {
+      "rank": 4,
+      "item": "Config-only adds on existing adapters: Pittsburgh PLI violations, Allegheny conservatorship, Carbon and Pike judicial sales, NYC HPD violations, Chicago building violations, Cincinnati vacant/code/licence tables, KCMO violations and dangerous buildings, data.mo.gov licence tables, Cook owner side tables, King receivables, Alameda parcels, San Diego docnmbr/docdate, Clark WA taxlots, LA 2026C, Honolulu OWNINFO/OWNMLT, Bexar foreclosures, Natrona owners",
+      "why": "Free, no login, robots-allowed, and the adapters already exist",
+      "effort": "small",
+      "states": [
+        "PA",
+        "NY",
+        "IL",
+        "OH",
+        "MO",
+        "WA",
+        "CA",
+        "HI",
+        "TX",
+        "WY"
+      ]
+    },
+    {
+      "rank": 5,
+      "item": "Named tax and sale lists that need PDF, HTML or bulk-file parsing: Clark NV delinquency PDF, NM PTD auction PDFs, Hamilton TN trustee and assessor files, NY DTF Top-100, Salt Lake tax-sale PDFs, Arkansas COSL tables, Boston tax-taking PDFs, DC OTR sale lists, Wayne County MI PDFs, Jefferson KY clerk XLSX, Hamilton OH auditor exports",
+      "why": "These add named, dollar-valued debts in states with none or few today (NV, NM, TN, AR, MA have zero debt lists in runs)",
+      "effort": "medium",
+      "states": [
+        "NV",
+        "NM",
+        "TN",
+        "NY",
+        "UT",
+        "AR",
+        "MA",
+        "DC",
+        "MI",
+        "KY",
+        "OH"
+      ]
+    },
+    {
+      "rank": 6,
+      "item": "Records-request programme: start with the CT DRS 90-day list (free by email), then the MS DOR lien registry extract, GA clerk flat-file exports (O.C.G.A. 50-18-71), WV (no search fees), FL clerks (Pinellas, Orange, Duval), TX abstracts (Tarrant, Fort Bend), Franklin OH certificates and PA prothonotaries",
+      "why": "Private judgments, recorded liens, mechanics and HOA liens exist only in clerk and recorder indexes",
+      "effort": "large",
+      "states": [
+        "CT",
+        "MS",
+        "GA",
+        "WV",
+        "FL",
+        "TX",
+        "OH",
+        "PA",
+        "MD",
+        "NC",
+        "IA",
+        "ID",
+        "NV",
+        "WY"
+      ]
+    },
+    {
+      "rank": 7,
+      "item": "Release and satisfaction ingestion: read court-docket satisfaction events as terminators in D and C states; in R states require a docket satisfaction or a recorded release and record which was seen; treat no terminator as unknown",
+      "why": "Recorded-instrument terminators exist in only a handful of states; a court-only or recorder-only source misses half the releases",
+      "effort": "medium",
+      "states": [
+        "all"
+      ]
+    },
+    {
+      "rank": 8,
+      "item": "Priority and expiry rules: property tax first; HOA super-priority months per state; mechanics-lien relation-back switch; purchase-money mortgage over prior judgment liens; same-day tiebreak; new liens_expiry.yaml for mechanics windows, state tax-lien terms and the federal 10-year rule",
+      "why": "rules.yaml orders liens by recording date only and nothing expires mechanics or tax liens",
+      "effort": "medium",
+      "states": [
+        "all"
+      ]
+    },
+    {
+      "rank": 9,
+      "item": "Homestead: add homestead_blocks_lien (TX, FL, IA, SD, ND, SC confirmed or sourced; AZ, OR, MN, OK, KS, AR to confirm), map homestead flags beyond the 13 states (TX CAD exports, Alameda HOEX, Pierce senior exemption) and subtract exemptions in equity math",
+      "why": "In lien-blocking states equity on a homestead is unreachable regardless of value",
+      "effort": "medium",
+      "states": [
+        "TX",
+        "FL",
+        "IA",
+        "SD",
+        "ND",
+        "SC",
+        "AZ",
+        "OR",
+        "MN",
+        "OK",
+        "KS",
+        "AR",
+        "CA",
+        "WA"
+      ]
+    },
+    {
+      "rank": 10,
+      "item": "Texas CAD exports (Dallas, Travis, Harris, Denton) for exemption codes and deed references; treat 25.025 blank owners as unknown-owner, not non-matches",
+      "why": "StratMap has owners but no exemption flags in an unlimited-homestead state",
+      "effort": "medium",
+      "states": [
+        "TX"
+      ]
+    },
+    {
+      "rank": 11,
+      "item": "Florida DOR NAL, SDF and NAP files for statewide sales, mailing addresses and TPP business owners",
+      "why": "Free, no login, stated no use restriction; the cheapest statewide enrichment in the Southeast",
+      "effort": "medium",
+      "states": [
+        "FL"
+      ]
+    },
+    {
+      "rank": 12,
+      "item": "Bankruptcy backfill and action-time check: FJC bankruptcy IDB, plus a fresh check before any action; cover AR, MD, NM and UT, which have no RSS feed",
+      "why": "RSS gives about 24 hours of entries and no history",
+      "effort": "medium",
+      "states": [
+        "AR",
+        "MD",
+        "NM",
+        "UT",
+        "all"
+      ]
+    },
+    {
+      "rank": 13,
+      "item": "Suppression and taint: protected_person, do_not_contact and deletion_request tables applied at every export; voter_derived, dppa, no_commercial_list and no_redistribution tags carried through joins",
+      "why": "Daniel's Law now has no mental-state requirement for actual damages; tags today are labels, not controls",
+      "effort": "medium",
+      "states": [
+        "NJ",
+        "WI",
+        "RI",
+        "TX",
+        "MD",
+        "IL",
+        "all"
+      ]
+    },
+    {
+      "rank": 14,
+      "item": "Legal-read register: Sunbiz shared SFTP login; King EXTR_RPSale; WA and IN commercial purpose; AZ commercial-purpose statement; TX SB 2121; FDCPA and licensing for purchased judgments (CA DCLA, NYC DCWP, IL); Daniel's Law disclosure to contractors; whether paging WI DOR list and WI lien docket is scraping; IN tax-sale hold",
+      "why": "Each item blocks a source or an action path",
+      "effort": "small",
+      "states": [
+        "FL",
+        "WA",
+        "IN",
+        "AZ",
+        "TX",
+        "CA",
+        "NY",
+        "IL",
+        "NJ",
+        "WI"
+      ]
+    },
+    {
+      "rank": 15,
+      "item": "Snapshot runner and blocked-host rechecks: archive current-month layers each pull (Bexar, Douglas CO); recheck proxy-blocked and maintenance hosts (SC MyDORWAY, Collin permits, geodata.md.gov, ohiosos.gov, data.milwaukee.gov) and empty RSS feeds",
+      "why": "Some layers empty between sales and many blocks are time- or environment-specific",
+      "effort": "small",
+      "states": [
+        "TX",
+        "CO",
+        "SC",
+        "MD",
+        "OH",
+        "WI"
+      ]
+    },
+    {
+      "rank": 16,
+      "item": "Make robots handling consistent: services.arcgis.com 403 is treated as allowed for some layers while the UGRC services1.arcgis.com 403 is treated as disallow; a 404 robots file means allowed (Memphis, Charlotte, Bexar)",
+      "why": "Inconsistent rules either skip lawful sources or load ones the policy should skip",
+      "effort": "small",
+      "states": [
+        "UT",
+        "TN",
+        "NC",
+        "TX",
+        "all"
+      ]
+    },
+    {
+      "rank": 17,
+      "item": "Fix documentation drift: docs/gaps.md (HI owners via hi.honolulu.owners, HUD REO and Federal Register sentence broader than the code, deed counting by INSTRUMENT_SOURCES prefix only), docs/sources/gap-states.md, reports/Legal reads needed.md (TN and Maricopa now loaded)",
+      "why": "Stale docs mislead coverage decisions",
+      "effort": "small",
+      "states": [
+        "HI",
+        "AZ",
+        "TN",
+        "all"
+      ]
+    },
+    {
+      "rank": 18,
+      "item": "PII security: encryption at rest for derived parquet and config/private, least-privilege access, retention rules, and purpose and action logging",
+      "why": "The review queue names people and no encryption, access control or retention rule was found",
+      "effort": "medium",
+      "states": [
+        "all"
+      ]
+    },
+    {
+      "rank": 19,
+      "item": "Deliver the awaited voter files in open states (OH, FL, MI, CO statewide, WI, AR, MS, AK, DC) with voter_derived taint",
+      "why": "Adapters are written; voter files are the main lawful identity bridge in 16 jurisdictions",
+      "effort": "small",
+      "states": [
+        "OH",
+        "FL",
+        "MI",
+        "CO",
+        "WI",
+        "AR",
+        "MS",
+        "AK",
+        "DC"
+      ]
+    },
+    {
+      "rank": 20,
+      "item": "Deceased-debtor flag: implement the death-flag proposal and add probate sources where free (MD Register of Wills is search-only)",
+      "why": "No state has probate bulk; an exact-name Cook test found 65 names with judgments entered after death",
+      "effort": "medium",
+      "states": [
+        "IL",
+        "MD",
+        "all"
+      ]
+    },
+    {
+      "rank": 21,
+      "item": "Owner-name fills for large gaps: Richland SC, Henrico VA, Polk IA, Jefferson KY, RI municipalities, Hawaii/Maui/Kauai, King/Pierce/Clark WA, OR Metro; CA via name-free substitutes",
+      "why": "Debt lists without parcel owners cannot be linked to people",
+      "effort": "large",
+      "states": [
+        "SC",
+        "VA",
+        "IA",
+        "KY",
+        "RI",
+        "HI",
+        "WA",
+        "OR",
+        "CA"
+      ]
+    },
+    {
+      "rank": 22,
+      "item": "Mechanics, HOA and child-support liens: add an HOA_LIEN doc type; obtain only through recorder and clerk requests; decide on the WI child-support lien docket",
+      "why": "No free bulk source exists anywhere except the WI docket (search only)",
+      "effort": "large",
+      "states": [
+        "WI",
+        "IA",
+        "all"
+      ]
+    }
+  ],
+  "national": [
+    {
+      "name": "FJC IDB civil judgments (us.fjc.idb.civil_judgments, direct)",
+      "status": "loaded, read by every run",
+      "note": "Filings only through 2022-03-31; matched in owners' counties"
+    },
+    {
+      "name": "EPA ECHO judicial cases",
+      "status": "loaded, read by every run",
+      "note": "Federal court source"
+    },
+    {
+      "name": "SBA 7(a)/504 charge-offs and PPP charge-offs",
+      "status": "loaded, read by every run",
+      "note": "The national debt layer for states with no local list"
+    },
+    {
+      "name": "Bankruptcy court RSS (104 court adapters)",
+      "status": "loaded for 47 jurisdictions",
+      "note": "About 24 hours per poll; none for AR, MD, NM, UT; no historical backfill"
+    },
+    {
+      "name": "Optional people-behind-business registries (NPPES, FMCSA, FCC ULS x5, IRS 990 officers, SEC Form D, insiders, IAPD, MSHA mines, LDA)",
+      "status": "loaded, optional in runs",
+      "note": "Phone matches emitted as review, not auto"
+    },
+    {
+      "name": "HUD FHA REO, Federal Register realty notices and loan sales",
+      "status": "loaded, not in FEDERAL_DEBTS",
+      "note": "docs/gaps.md says every run reads them; the code does not"
+    },
+    {
+      "name": "DOL WHD cases",
+      "status": "registered, reads saved files",
+      "note": "DOL API needs a key"
+    },
+    {
+      "name": "MSHA assessed penalties",
+      "status": "loaded",
+      "note": "Debt kind administrative_order"
+    },
+    {
+      "name": "FAA aircraft, USPTO trademark and patent, ATF FFL, OSHA penalties",
+      "status": "written, not registered",
+      "note": "Wait on hand-saved files; official channels need keys or sit behind Akamai, AWS WAF or robots"
+    },
+    {
+      "name": "FJC bankruptcy IDB",
+      "status": "not built",
+      "note": "No code references; carries Schedule A real-property totals"
+    },
+    {
+      "name": "CourtListener bulk dockets",
+      "status": "held",
+      "note": "Licence unresolved (CC BY-ND vs Public Domain Mark)"
+    },
+    {
+      "name": "GLEIF golden copy",
+      "status": "not built",
+      "note": "CC0 confirmed; listed as next step"
+    },
+    {
+      "name": "GSA Auctions",
+      "status": "not built",
+      "note": "Needs an api.data.gov key"
+    },
+    {
+      "name": "FEC individual contributions",
+      "status": "do not build",
+      "note": "Commercial-use ban"
+    },
+    {
+      "name": "ProPublica Nonprofit Explorer",
+      "status": "do not build",
+      "note": "Resale ban; IRS 990 XML used instead"
+    },
+    {
+      "name": "USCG vessels",
+      "status": "not useful",
+      "note": "Individual owner names removed in 2017"
+    },
+    {
+      "name": "HMDA and PMMS",
+      "status": "not useful",
+      "note": "No names"
+    },
+    {
+      "name": "Kroll, Epiq and Stretto claims registers",
+      "status": "blocked",
+      "note": "robots or 403; manual per-case pulls only"
+    },
+    {
+      "name": "PACER",
+      "status": "guard only",
+      "note": "Metered; terms bar fee-avoiding harvesting"
+    },
+    {
+      "name": "SSA Death Master File, LADMF, NCOA",
+      "status": "blocked",
+      "note": "Restricted, paid or licensed; no free compliant deceased or change-of-address source"
+    }
+  ]
+}

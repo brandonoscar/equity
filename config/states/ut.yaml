@@ -1,5 +1,7 @@
-# DRAFT, not installed: services1.arcgis.com answers /robots.txt with HTTP 403 ("Invalid URL"),
-# which equity.adapters.http.PoliteClient treats as disallow-all. Verified live with curl 2026-11-15.
+# services1.arcgis.com answers /robots.txt with HTTP 403 ("Invalid URL", checked 2026-11-15).
+# Under RFC 9309 section 2.3.1 a 4xx robots answer means no rules, and
+# equity.adapters.http.PoliteClient allows the host, as for every other ArcGIS Online layer
+# (docs/ops/robots_policy.md). The layer carries no owner names (HB113), so no run reads it.
 source_id: ut.statewide.parcels
 state: UT
 layer_url: https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/UtahStatewideParcels/FeatureServer/0

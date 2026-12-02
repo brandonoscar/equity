@@ -34,6 +34,7 @@ import duckdb
 from equity.config import CONFIG_DIR
 from equity.matching.resolve import DERIVED, LAKE
 from equity.refresh import rule_for, rules
+from equity.suppression import export_csv
 
 HISTORY = DERIVED / "sale_listings" / "sale_listing_history.parquet"
 
@@ -123,8 +124,7 @@ def build(lake: Path, derived: Path, state: str, history: Path = HISTORY,
     """)  # noqa: S608
     con.execute(f"COPY sale_watch TO '{(out / 'sale_watch.parquet').as_posix()}' "
                 "(FORMAT parquet)")  # fmt: skip
-    con.execute(f"COPY (SELECT * EXCLUDE (listing_key) FROM sale_watch) TO "  # noqa: S608
-                f"'{(out / 'sale_watch.csv').as_posix()}' (HEADER)")  # fmt: skip
+    export_csv(con, "SELECT * EXCLUDE (listing_key) FROM sale_watch", out / "sale_watch.csv")
 
     def one(sql: str) -> Any:
         row = con.execute(sql).fetchone()
