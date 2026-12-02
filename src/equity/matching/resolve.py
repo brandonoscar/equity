@@ -149,6 +149,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
                     covered), with reason, release and citations (see .lien_status)
+  derived_fact.parquet     numbers, dates and yes/no values about the run's debts, deeds,
+                    parcels and people, each with its rule and citations (see .derived_facts;
+                    saved searches over them: equity.rules.searches)
   review_queue.parquet     evidence and labels for review-only matches (see .review)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
                     sets and the parcels each person reaches through chains (see .graph)
@@ -304,9 +307,10 @@ COLUMNS: dict[str, dict[str, str]] = {
 
 
 def _view(con: duckdb.DuckDBPyConnection, name: str, lake: Path, sources: list[str],
-          table: str) -> None:  # fmt: skip
-    """A view with exactly COLUMNS[table]; columns a source lacks read as NULL."""
-    cols = COLUMNS[table]
+          table: str, columns: dict[str, str] | None = None) -> None:  # fmt: skip
+    """A view with exactly COLUMNS[table] (or `columns`); columns a source lacks read as
+    NULL."""
+    cols = columns or COLUMNS[table]
     files = _glob(lake, sources, table)
     if files is None:
         sel = ", ".join(f"NULL::{t} AS {c}" for c, t in cols.items())
@@ -1646,6 +1650,7 @@ def run(
 ) -> dict[str, object]:
     from equity.matching import (
         bankruptcy,
+        derived_facts,
         entities,
         equity,
         graph,
@@ -1674,11 +1679,16 @@ def run(
         lien_status.compute(con, lake, mortgage_sources)
         tables.append("mortgage_status")
         tables.extend(lien_status.TABLES)
-    # last: it reads every step's links (and identifiers from every source the run reads)
-    graph.compute(con, lake, sorted({
+    # after every step whose tables it reads (transfers, entities, equity, lien_status)
+    run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
         *(writ_sources or []), *(deed_sources or []), *(record_owner_sources or []),
-        *(mortgage_sources or [])}))  # fmt: skip
+        *(mortgage_sources or [])})  # fmt: skip
+    derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
+                          registry_sources, mortgage_sources)  # fmt: skip
+    tables.extend(derived_facts.TABLES)
+    # last: it reads every step's links (and identifiers from every source the run reads)
+    graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
     out.mkdir(parents=True, exist_ok=True)
     for table in tables:
@@ -1695,6 +1705,7 @@ def run(
     if mortgage_sources:
         result |= equity.summary(con)
         result |= lien_status.summary(con)
+    result["derived_facts"] = derived_facts.summary(con)
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
     return result

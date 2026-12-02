@@ -64,7 +64,7 @@ Derived (rows of a rule run, each citing its evidence):
 |---|---|
 | `lien_status` | released, open, expired not released, or unknown, with reason, matching release, release problem, record class (claim, lien ahead, signal, pointer), restricted |
 | `judgment_clock` | judgment life, lien life per county, execution: deadline and status (current, approaching, looks expired: check tolling) |
-| `flag` | the screening flags that make a lead, each with evidence |
+| `derived_fact` | numbers, dates, yes/no values and short text defined in `docs/definitions.md` (V0026 replaced `flag`), each with its rule, version and citations; screens are saved searches (`config/searches/`) |
 | `match_decision` | append-only match log: confirmed, likely, possible, rejected, by rule or person, with reason |
 
 Record class and restricted kinds per debt kind live in `config/debt_kinds.yaml` (`classes`, `restricted_kinds`).

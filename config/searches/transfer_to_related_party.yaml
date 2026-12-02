@@ -1,0 +1,47 @@
+# Trey's "transfer to a related party" screen (docs/definitions.md "Searches"): a deed by a
+# debtor (or a defendant) within a window around the suit or judgment, to a grantee tied to
+# the grantor: same mailing address, same surname, a company the grantor holds a registry role
+# in, or a consideration under a set amount. Each row is one deed and one suit or judgment.
+# The window is the example in docs/definitions.md; max_consideration stays null until the
+# owner sets a "nominal" amount (rules.yaml transfer_flags.nominal_consideration_max is unset
+# too): while null, consideration selects nothing.
+# links: how the deed is tied to the debtor (rule_id suffix, see matching/derived_facts.py):
+# matched_parcel (the debtor is auto-matched to the deed's parcel) and same_county.
+name: transfer_to_related_party
+description: Deeds near a suit or judgment to a grantee tied to the grantor
+requires: [derived_fact]
+params:
+  suit_days_min: -365
+  suit_days_max: 365
+  judgment_days_min: -365
+  judgment_days_max: 365
+  max_consideration: null
+  links: [matched_parcel, same_county]
+sql: |
+  WITH timing AS (
+      SELECT subject_id AS deed_uid, fact AS timing_fact, related_kind, related_id,
+             value_num AS days, split_part(rule_id, '.', 3) AS link
+      FROM derived_fact
+      WHERE (fact = 'deed_days_after_suit_filed'
+             AND value_num BETWEEN $suit_days_min AND $suit_days_max)
+         OR (fact = 'deed_days_after_judgment'
+             AND value_num BETWEEN $judgment_days_min AND $judgment_days_max)
+  ), tie AS (
+      SELECT subject_id AS deed_uid,
+             coalesce(bool_or(value_bool) FILTER (
+                 WHERE fact = 'grantee_shares_mailing_address'), false) AS shares_mailing_address,
+             coalesce(bool_or(value_bool) FILTER (
+                 WHERE fact = 'grantee_shares_surname'), false) AS shares_surname,
+             string_agg(DISTINCT value_text, ',' ORDER BY value_text) FILTER (
+                 WHERE fact = 'grantor_holds_grantee_registry_role') AS registry_roles,
+             max(value_num) FILTER (WHERE fact = 'deed_consideration') AS consideration
+      FROM derived_fact WHERE subject_kind = 'instrument'
+      GROUP BY subject_id
+  )
+  SELECT t.deed_uid, t.timing_fact, t.related_kind, t.related_id, t.days, t.link,
+         x.shares_mailing_address, x.shares_surname, x.registry_roles, x.consideration
+  FROM timing t JOIN tie x USING (deed_uid)
+  WHERE list_contains($links, t.link)
+    AND (x.shares_mailing_address OR x.shares_surname OR x.registry_roles IS NOT NULL
+         OR x.consideration < $max_consideration)
+  ORDER BY abs(t.days), t.deed_uid, t.timing_fact, t.related_id
