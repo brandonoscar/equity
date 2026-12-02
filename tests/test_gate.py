@@ -154,7 +154,7 @@ def test_freshness_check_can_be_turned_off(tmp_path: Path) -> None:
     for name in ("sol.yaml", "exemptions_proposed.yaml"):
         (tmp_path / name).write_text("states: {}\n")
     (tmp_path / "action_gate.yaml").write_text("min_identifiers: 2\nfreshness: {check: maybe}\n")
-    with pytest.raises(ValueError, match="freshness.check"):
+    with pytest.raises(ValueError, match=r"freshness\.check"):
         gate.load_rules("NY", tmp_path)
     assert gate.load_rules("NY").freshness_check is False  # Brandon, 2026-12-02
 
