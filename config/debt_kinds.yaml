@@ -327,6 +327,7 @@ sources:
   # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)
   pa.pittsburgh.pli_violation_citations: housing_court_case
   pa.pike.judicial_sale: tax_delinquency
+  pa.carbon.judicial_sale: tax_delinquency
   # Bexar County Clerk foreclosure notices; King County unpaid real-property tax receivables
   tx.bexar.mortgage_foreclosures: foreclosure
   tx.bexar.tax_foreclosures: tax_delinquency
@@ -338,3 +339,9 @@ sources:
   ma.boston.tax_takings: tax_lien
   dc.otr.tax_lien_sale: tax_lien
   ky.jefferson.delinquent_tangible_bills: tax_delinquency
+  # County and municipal tax lists parsed from PDF and HTML (Erie, Sedgwick, North Bergen, Wayne)
+  ny.erie.in_rem_delinquent_taxes: tax_lien
+  ks.sedgwick.delinquent_real_estate: tax_delinquency
+  ks.sedgwick.delinquent_personal_property: tax_delinquency
+  nj.north_bergen.tax_sale: tax_lien
+  mi.wayne.forfeited_property: tax_delinquency

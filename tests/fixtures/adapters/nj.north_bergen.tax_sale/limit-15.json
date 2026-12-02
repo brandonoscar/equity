@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "block": "3",
+   "location": "TESTOWNER 7EA4AF",
+   "lot": "34.02",
+   "owner": "TESTOWNER 63C7D6 LLC",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "8,812.90"
+  },
+  {
+   "block": "5",
+   "location": "TESTOWNER 87B874",
+   "lot": "11.02",
+   "owner": "TESTOWNER 9222AE",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "239.67"
+  },
+  {
+   "block": "6",
+   "location": "TESTOWNER 5AB056",
+   "lot": "11",
+   "owner": "TESTOWNER 1820CD",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "418.42"
+  },
+  {
+   "block": "8",
+   "location": "TESTOWNER 6DACE4",
+   "lot": "4",
+   "owner": "TESTOWNER 0EE822",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "1,753.16"
+  },
+  {
+   "block": "8",
+   "location": "TESTOWNER E20634",
+   "lot": "7",
+   "owner": "TESTOWNER 3204F8",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "210.23"
+  },
+  {
+   "block": "8",
+   "location": "TESTOWNER F312E1",
+   "lot": "8",
+   "owner": "TESTOWNER DC1CA5",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "1,173.10"
+  },
+  {
+   "block": "8",
+   "location": "TESTOWNER C55FF1",
+   "lot": "43.02",
+   "owner": "TESTOWNER 1241A1",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "2,436.24"
+  },
+  {
+   "block": "9",
+   "location": "TESTOWNER 187561",
+   "lot": "18",
+   "owner": "TESTOWNER 7C371A",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "704.75"
+  },
+  {
+   "block": "10",
+   "location": "TESTOWNER 66359B",
+   "lot": "61",
+   "owner": "TESTOWNER A998BC",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "3,723.13"
+  },
+  {
+   "block": "10",
+   "location": "TESTOWNER 0AA398",
+   "lot": "79",
+   "owner": "TESTOWNER 6E3B14",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "893.81"
+  },
+  {
+   "block": "11",
+   "location": "TESTOWNER C22F2D",
+   "lot": "49.02",
+   "owner": "TESTOWNER 26ABD7",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "1,725.16"
+  },
+  {
+   "block": "11",
+   "location": "TESTOWNER E45656",
+   "lot": "62",
+   "owner": "TESTOWNER 8B3C9D",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "307.48"
+  },
+  {
+   "block": "11",
+   "location": "TESTOWNER 863E3E",
+   "lot": "63",
+   "owner": "TESTOWNER 458884",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "589.27"
+  },
+  {
+   "block": "11",
+   "location": "TESTOWNER 7997E3",
+   "lot": "84",
+   "owner": "TESTOWNER 60CA03",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "286.95"
+  },
+  {
+   "block": "11",
+   "location": "TESTOWNER C86DAA",
+   "lot": "85",
+   "owner": "TESTOWNER 20D4FD",
+   "qualifier": "",
+   "report_date": "2025-11-06",
+   "total": "319.07"
+  }
+ ],
+ "url": "https://www.northbergen.org/_Content/pdf/Advertised-Tax-Sale-List-2025.pdf"
+}
