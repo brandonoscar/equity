@@ -80,6 +80,8 @@ expect:
         - nominal
         - no_consideration
         - quitclaim
+        facts:
+          deed_consideration: 185000.0
 config:
   rules:
     transfer_flags:

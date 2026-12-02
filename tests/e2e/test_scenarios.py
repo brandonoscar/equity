@@ -139,6 +139,9 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             out += [f"badges {uid}: missing {m}" for m in want.get("has", []) if m not in got]
             out += [f"badges {uid}: must not have {m}" for m in want.get("lacks", [])
                     if m in got]  # fmt: skip
+            if "facts" in want:  # the derived facts (docs/definitions.md), exactly
+                facts_got = deeds.get(uid, {}).get("facts", {})
+                out += _check_fields(f"badges {uid}.facts", facts_got, want["facts"])
         return out
     if kind == "ring":
         r = forensic.entity_ring(con, x["debtor"])

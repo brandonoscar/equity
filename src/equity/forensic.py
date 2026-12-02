@@ -34,12 +34,26 @@ Badges on a deed (a sign is a reason to look, not a finding):
   grantee_at_debtor_address  a grantee's address is the debtor's address
   no_consideration    no consideration recorded
   nominal             consideration at or below rules.yaml nominal_consideration_max (only
-                      when Brandon has set it; otherwise this badge is never given)
+                      when the owner has set it; otherwise this badge is never given)
   quitclaim           the raw document type reads as a quitclaim
   debtor_still_listed the debtor's name is still a listed owner of the parcel in a snapshot
                       observed after the deed (possession or tax mailing kept)
   shortly_before_debt recorded within 180 days before the first debt
   within_year_of_debt recorded within 365 days after the first debt
+
+Badges are screens (thresholds and judgment words: docs/definitions.md "Searches"). Each deed
+also carries `facts`: the derived facts of docs/definitions.md "Transfers" that the index can
+compute exactly, under the same names, with no threshold applied:
+  deed_consideration                   consideration printed on the deed (absent: none)
+  deed_days_after_judgment             [{judgment, days}] from each judgment against the
+                                       debtor's name in the state (recorded judgment liens and
+                                       abstracts, and court judgments) to the deed
+  grantee_shares_mailing_address       a grantee's address is the grantor's (street and ZIP)
+  grantor_holds_grantee_registry_role  the registry role the debtor's name holds in a company
+                                       grantee (absent: none)
+  grantee_company_age_days             days from a company grantee's formation to the deed
+grantee_shares_surname and grantor_still_mailing_address are not given: names in the index
+are not split into given name and surname, and owner snapshots are not tax mailing records.
 """
 
 from __future__ import annotations
@@ -123,6 +137,30 @@ def _first_debt(con: duckdb.DuckDBPyConnection, records: list[tuple[str, str]]) 
     mine = set(records)
     dates = [d for s, p, d in rows if (str(s), str(p)) in mine and d is not None]
     return min(dates) if dates else None
+
+
+def _judgments(
+    con: duckdb.DuckDBPyConnection, records: list[tuple[str, str]]
+) -> list[tuple[str, date]]:
+    """[(ref, date)] of the judgments against these records: recorded judgment liens and
+    abstracts (recording date) and court judgments (entry date), oldest first."""
+    ids = {p for _s, p in records}
+    if not ids:
+        return []
+    mine = set(records)
+    recorded = con.execute(f"""
+        SELECT ip.source_id, ip.party_id, i.instrument_uid, i.recorded_on
+        FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
+        WHERE ip.party_id IN {_in(ids)} AND ip.role IN ('debtor', 'borrower', 'grantor')
+          AND i.doc_type IN ('JUDGMENT_LIEN', 'ABSTRACT_OF_JUDGMENT')
+          AND i.recorded_on IS NOT NULL""").fetchall()  # noqa: S608  # fmt: skip
+    entered = con.execute(f"""
+        SELECT cp.source_id, cp.party_id, j.case_uid, j.entered_on
+        FROM case_parties cp JOIN judgments j USING (source_id, case_uid)
+        WHERE cp.party_id IN {_in(ids)} AND cp.role IN ('debtor', 'defendant')
+          AND j.entered_on IS NOT NULL""").fetchall()  # noqa: S608  # fmt: skip
+    out = {(f"{s}:{u}", on) for s, p, u, on in recorded + entered if (str(s), str(p)) in mine}
+    return sorted(out, key=lambda x: (x[1], x[0]))
 
 
 def org_records(
@@ -245,6 +283,7 @@ def transfer_badges(
           AND i.recorded_on >= ?
         ORDER BY i.recorded_on""", [since]) if (r["source_id"], r["party_id"]) in mine]  # noqa: S608  # fmt: skip
     nominal = nominal_max(config_dir)
+    judgments = _judgments(con, records)
     words = {w for w in p["name_key"].split(" ") if len(w) >= 3}
     deeds = []
     for d in out_deeds:
@@ -262,6 +301,7 @@ def transfer_badges(
             [d["source_id"], d["instrument_uid"]]).fetchall()]  # fmt: skip
         badges: list[str] = []
         evidence: list[str] = []
+        facts: dict[str, Any] = {}
         for g in grantees:
             if g["name_key"] == p["name_key"]:
                 badges.append("same_name_grantee")
@@ -277,15 +317,27 @@ def transfer_badges(
                     JOIN business_roles r USING (source_id, sos_id)
                     JOIN names n ON n.source_id = r.source_id AND n.party_id = r.party_id
                     WHERE b.sos_id IN {_in(f for _s, f in firms)} AND n.name_key = ?
-                    LIMIT 3""", [p["name_key"]]).fetchall() if firms else []  # noqa: S608  # fmt: skip
+                    ORDER BY r.role LIMIT 3""", [p["name_key"]]).fetchall() if firms else []  # noqa: S608  # fmt: skip
                 if run:
                     badges.append("grantee_run_by_debtor")
                     evidence += [f"{n} lists {p['raw_name']} as {r}" for n, r in run]
+                    facts.setdefault("grantor_holds_grantee_registry_role", str(run[0][1]))
+                formed = con.execute(f"""
+                    SELECT min(formed_on) FROM businesses
+                    WHERE sos_id IN {_in(f for _s, f in firms)}""").fetchone() if firms else None  # noqa: S608  # fmt: skip
+                if formed and formed[0] is not None:
+                    facts["grantee_company_age_days"] = (d["recorded_on"] - formed[0]).days
             same_addr = (g["address_id"] and g["address_id"] == p["address_id"]) or (
                 g["street"] and g["street"] == p["street"] and g["zip5"] == p["zip5"]
             )
             if same_addr:
                 badges.append("grantee_at_debtor_address")
+        facts["grantee_shares_mailing_address"] = "grantee_at_debtor_address" in badges
+        if d["consideration"] is not None:
+            facts["deed_consideration"] = float(d["consideration"])
+        facts["deed_days_after_judgment"] = [
+            {"judgment": j, "days": (d["recorded_on"] - on).days} for j, on in judgments
+        ]
         if d["consideration"] is None:
             badges.append("no_consideration")
         elif nominal is not None and float(d["consideration"]) <= nominal:
@@ -311,6 +363,7 @@ def transfer_badges(
             "consideration": d["consideration"], "parcels": parcels,
             "grantees": [g["raw_name"] for g in grantees],
             "badges": sorted(set(badges)), "evidence": evidence,
+            "facts": dict(sorted(facts.items())),
         })  # fmt: skip
     return {
         "debtor": ref, "name_key": p["name_key"], "state": p["state"], "first_debt_on": first,

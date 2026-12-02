@@ -25,7 +25,11 @@ court's calls. Say "badges present", "lead", "consistent with", and cite the ref
 4. **Transfers out.** `--badges <debtor_ref>`: each deed with its badges. Several badges on
    one deed (to an LLC the debtor runs, no consideration, a quitclaim, the debtor still listed
    after) make it worth an attorney's review under the state's voidable-transactions law; one
-   weak badge (a shared common surname) does not.
+   weak badge (a shared common surname) does not. State the deed's `facts` first (the
+   objective derived facts of docs/definitions.md: `deed_consideration`,
+   `deed_days_after_judgment`, `grantee_shares_mailing_address`,
+   `grantor_holds_grantee_registry_role`, `grantee_company_age_days`); badges are screens
+   over them (thresholds and judgment words), so name them as screens, not as facts.
 5. **Entities.** `--ring <debtor_ref>`: businesses the name holds a role in, their parcels,
    formation after the debt, deeds from the debtor into them. Property held this way is a
    lead for a nominee or alter-ego theory, for counsel to assess.

@@ -102,6 +102,13 @@ expect:
         has:
         - grantee_run_by_debtor
         - grantee_org
+        facts:
+          deed_days_after_judgment:
+          - judgment: oh.testcounty.liens:i1
+            days: 76
+          grantor_holds_grantee_registry_role: member
+          grantee_company_age_days: 59
+          grantee_shares_mailing_address: false
 - ring:
     debtor: oh.testcounty.liens:d1
     businesses:
