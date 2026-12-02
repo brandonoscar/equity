@@ -45,6 +45,7 @@ states:
     homestead: "$425,200 (33-1101)"
     post_judgment_interest: "Lesser of 10% or prime+1%, fixed at entry; medical debt lesser of 1-yr CMT or 3% (44-1201)"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    homestead_blocks_lien: false  # lien attaches since 2022-01-01; the homestead is paid first on sale, refinance cash pays the creditor: A.R.S. 33-964(B),(C),(G),(H), 33-1103(A)(4) (statute text read); before 2022 the lien did not attach
     verified: false
   AR:  # TODO(Brandon): review
     lien_created_by: "D"
@@ -52,6 +53,7 @@ states:
     duration_and_renewal: "Act within 10 yrs; revive by scire facias (16-65-501)"
     homestead: "No $ cap, acreage limit (Const. art. 9)"
     post_judgment_interest: "10% cap or rule rate (16-65-114)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Ark. Const. art. 9 § 3, married or head of family only (constitution text read, as quoted in In re Long, Bankr. W.D. Ark. 2020)
     verified: false
   CA:  # TODO(Brandon): review
     lien_created_by: "R"
@@ -149,6 +151,7 @@ states:
     homestead: "No $ cap, acreage (60-2301)"
     post_judgment_interest: "Fed discount + 4% (16-204)"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Kan. Const. art. 15 § 9, K.S.A. 60-2301; Deutsche Bank v. Rooney (Kan. App. 2008), Chaney v. Armitage (Kan. App. 2017) (case law; statute text read)
     verified: false
   KY:  # TODO(Brandon): review
     lien_created_by: "R"
@@ -200,6 +203,7 @@ states:
     homestead: "$540,000 ($1,350,000 agricultural) from 2026-07-01 (510.02, Commerce notice)"
     post_judgment_interest: "Annual rate set by court admin (549.09); 10% over $50k"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Minn. Stat. 510.01; Eustice v. Jewison, 413 N.W.2d 114 (Minn. 1987); value over the 510.02 cap leviable (510.08(b), 550.175) (case law; statute text read)
     verified: false
   MS:  # TODO(Brandon): review
     lien_created_by: "D"
@@ -300,6 +304,7 @@ states:
     duration_and_renewal: "Unenforceable if not executed/renewed in 5 yrs (12 O.S. 735)"
     homestead: "No $ cap, acreage (31 O.S. § 1)"
     post_judgment_interest: "Prime + 2% (12 O.S. 727.1)"
+    homestead_blocks_lien: false  # lien attaches to the homestead but it is exempt from forced sale: 12 O.S. 706(B)(2); Toma v. Toma, 2007 OK 52 (statute text read); older cases said no lien
     verified: false
   OR:  # TODO(Brandon): review
     lien_created_by: "D/R"
@@ -308,6 +313,7 @@ states:
     homestead: "$158,300 from 2026-07-01 (chart only; 18.395)"
     post_judgment_interest: "9% (82.010)"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    homestead_blocks_lien: true  # exempt "from the lien of every judgment" up to the 18.395 amount; lien attaches to value over it: ORS 18.395(1), 18.412; Mendenhall, 263 Or 104 (1972) (statute text read)
     verified: false
   PA:  # TODO(Brandon): review
     lien_created_by: "D"
