@@ -34,7 +34,10 @@ ADAPTER_FIXTURES = Path(__file__).parent / "fixtures" / "adapters"
 CLOCK = fixed_clock(datetime(2026, 1, 1, tzinfo=UTC))
 
 
-def check_contract(cls: type[Adapter], fixture_files: list[Path], con) -> None:  # type: ignore[no-untyped-def]
+def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: bool = True) -> None:  # type: ignore[no-untyped-def]  # noqa: E501
+    """gate=False leaves the provenance check to the caller (test_registered_adapters runs it
+    once over every adapter's rows: rows are never deleted, so one check at the end sees
+    every violation a check after each adapter would)."""
     for name in ("fetch", "normalize", "health", "source_row"):
         method = getattr(cls, name)
         assert not getattr(method, "__isabstractmethod__", False), f"{cls.__name__}.{name}"
@@ -64,16 +67,23 @@ def check_contract(cls: type[Adapter], fixture_files: list[Path], con) -> None: 
         second = list(adapter.normalize(fetched))
         assert first == second, f"{cls.source_id}: normalize() is not deterministic"
         assert first, f"{path.name}: normalize() produced nothing"
+        # One load per table (in first-seen order, rows in their own order): load_rows looks
+        # up a table's column types once per call, so a call per row repeated it per row.
+        by_table: dict[str, list[dict[str, Any]]] = {}
         for item in first:
-            load_rows(con, item.table, [dict(item.row)], CLOCK)
-    assert provenance_violations(con) == []
+            by_table.setdefault(item.table, []).append(dict(item.row))
+        for table, rows in by_table.items():
+            load_rows(con, table, rows, CLOCK)
+    if gate:
+        assert provenance_violations(con) == []
 
 
 def test_registered_adapters(empty_db) -> None:  # type: ignore[no-untyped-def]
     # A loop, not parametrize: with zero adapters this passes instead of reporting a skip.
     for cls in REGISTRY:
         files = sorted((ADAPTER_FIXTURES / cls.source_id).glob("*"))
-        check_contract(cls, files, empty_db)
+        check_contract(cls, files, empty_db, gate=False)
+    assert provenance_violations(empty_db) == []
 
 
 def test_courtlistener_dockets_contract(empty_db) -> None:  # type: ignore[no-untyped-def]

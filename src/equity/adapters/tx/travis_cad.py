@@ -33,6 +33,7 @@ from typing import Any, ClassVar
 
 import duckdb
 
+from equity.adapters import fixed_width
 from equity.adapters.base import HealthReport
 from equity.adapters.http import RangeClient
 from equity.adapters.tx.cad_rolls import (
@@ -70,7 +71,7 @@ REAL = "R"
 
 
 def parse_prop(line: str) -> dict[str, str]:
-    return {name: line[a - 1 : b].strip() for name, a, b in PROP}
+    return fixed_width.cut(line, fixed_width.inclusive(PROP))
 
 
 def prop_records(lines: Iterable[bytes]) -> Iterator[list[str]]:
