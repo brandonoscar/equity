@@ -68,8 +68,15 @@ def test_sol_proposed_covers_every_state_and_is_unverified() -> None:
     data = yaml.safe_load((CONFIG_DIR / "sol_proposed.yaml").read_text())
     assert set(data["states"]) == STATES
     for state, f in data["states"].items():
-        assert f["lien_created_by"] in {"R", "D", "X", "D/R", "R/D"}, state
+        # R recorder, D docket, C certificate with the court clerk (OH), E recorded execution
+        # (ME), X no general judgment lien (docs/sol_schema_proposal.md)
+        assert f["lien_created_by"] in {"R", "D", "C", "E", "X", "D/R", "R/D"}, state
+        assert f.get("lien_scope") in {None, "statewide", "county", "town"}, state
+        assert f.get("homestead_blocks_lien") in {None, True, False}, state
         assert f["verified"] is False, state
+    assert data["states"]["NJ"]["lien_scope"] == "statewide"
+    assert data["states"]["OH"]["lien_created_by"] == "C"
+    assert data["states"]["ME"]["lien_created_by"] == "E"
 
 
 def test_exemptions_proposed_covers_every_state_and_is_unverified() -> None:
@@ -84,3 +91,14 @@ def test_exemptions_proposed_covers_every_state_and_is_unverified() -> None:
             assert isinstance(f["cap_usd"], int) and f["cap_usd"] > 0, state
         else:
             assert f["cap_usd"] in (None, 0), state
+
+
+def test_config_text_follows_the_robots_rule() -> None:
+    """A 4xx robots.txt answer means no rules (docs/ops/robots_policy.md); no config may say
+    it disallows, as config/states/ut.yaml once did."""
+    import re
+
+    claim = re.compile(r"robots\.txt[^.\n]*\b4\d\d\b[^.\n]*disallow", re.IGNORECASE)
+    bad = [str(p.relative_to(CONFIG_DIR)) for p in sorted(CONFIG_DIR.rglob("*.yaml"))
+           if claim.search(p.read_text(encoding="utf-8"))]  # fmt: skip
+    assert bad == []

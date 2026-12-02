@@ -28,6 +28,20 @@ Whether a judgment is a lien on land at all also depends on how it attaches:
 | E | **new:** a lien only by recording an execution | ME |
 | X | no general judgment lien (attachment or levy needed) | MA, NH, RI |
 
+## Two more fields (2026-12-01)
+
+The state gap report found two facts the layout needs and neither file holds:
+
+- `lien_scope`: `statewide`, `county` (the default) or `town`. New Jersey's Superior Court
+  docketing is a lien on land in every county; Connecticut, Vermont and Rhode Island record liens
+  by town. A matcher must not assume one county-by-county rule.
+- `homestead_blocks_lien`: `true` where the judgment lien does not attach to the homestead at all
+  (TX, FL, IA, SD, ND and SC; AZ and OR likely; OK, KS, MN and AR to confirm), `false` where the
+  exemption only limits a forced sale, unset when unknown. Equity math then subtracts the
+  homestead only where the lien still attaches.
+
+The proposed values are in `config/sol_proposed.yaml`, unconfirmed.
+
 ## Proposed layout
 
 Each state holds an ordered list of **rules**. The first rule whose conditions match a judgment
@@ -38,6 +52,8 @@ schema_version: 2
 states:
   VA:
     lien_method: D                       # D, R, C, E or X (above)
+    lien_scope: county                   # statewide, county or town
+    homestead_blocks_lien: null          # true, false or null (unknown)
     rules:
       - when: {entered_on_or_after: 2021-07-01, kind_not: [child_support]}
         enforceable_years: 10

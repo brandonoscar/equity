@@ -1,0 +1,324 @@
+# How long non-judgment liens last, per state (equity.rules.expiry). Filled in by Brandon,
+# never by code or by Claude. Judgment limits are in config/sol.yaml. Every value starts as
+# null; a null means the rule refuses to call a lien expired or live ('rule_missing').
+#
+# Per state:
+#   mechanics_lien_enforce_months  months after recording to start enforcement, after which
+#                                  an unenforced mechanics lien lapses
+#   state_tax_lien_years           years a recorded state tax lien (warrant) lasts
+#   state_tax_lien_renewable       true/false
+#   statute, confirmed_by          citation(s); who confirmed it, and when
+#
+# federal_tax_lien_years: the federal tax lien ends when the collection period does (research
+# note: 10 years after assessment, 26 U.S.C. 6502, unless extended). Left null until confirmed.
+schema_version: 1
+federal_tax_lien_years: null  # TODO(Brandon)
+federal_tax_lien_statute: null
+federal_tax_lien_confirmed_by: null
+states:
+  AL:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  AK:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  AZ:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  AR:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  CA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  CO:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  CT:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  DE:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  DC:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  FL:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  GA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  HI:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  ID:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  IL:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  IN:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  IA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  KS:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  KY:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  LA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  ME:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MD:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MI:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MN:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MS:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MO:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  MT:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NE:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NV:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NH:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NJ:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NM:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NY:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  NC:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  ND:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  OH:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  OK:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  OR:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  PA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  RI:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  SC:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  SD:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  TN:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  TX:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  UT:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  VT:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  VA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  WA:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  WV:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  WI:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
+  WY:  # TODO(Brandon)
+    mechanics_lien_enforce_months: null
+    state_tax_lien_years: null
+    state_tax_lien_renewable: null
+    statute: null
+    confirmed_by: null
