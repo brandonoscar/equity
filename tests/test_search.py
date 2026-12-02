@@ -58,7 +58,11 @@ def test_build_and_rank(tmp_path: Path) -> None:
 
 def test_empty_lake_and_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                             capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
-    from equity.matching import resolve
+    import importlib
+
+    # The module search.main imports (sys.modules), not the package attribute, which a
+    # test that reruns resolve as __main__ can leave pointing at another copy.
+    resolve = importlib.import_module("equity.matching.resolve")
 
     assert search.build(tmp_path / "nolake", ["xx.none"], tmp_path / "e.duckdb") == {
         "party_index": 0,
