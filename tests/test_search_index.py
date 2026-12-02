@@ -1023,3 +1023,22 @@ def test_company_forms_ship_with_their_license() -> None:
     assert list(phrases) == sorted(phrases, key=lambda f: (-len(f), f))
     lic = COMPANY_FORMS.parent / "licenses" / "fingerprints-LICENSE.txt"
     assert "MIT License" in lic.read_text() and "fingerprints" in COMPANY_FORMS.read_text()
+
+
+def test_first_letter_sound_rules_match_in_python_and_sql() -> None:
+    """phon_initial (Python) and the SQL macro agree; CH, CE/CI/CY keep their own sound."""
+    from equity.search import phon_initial, spellings
+
+    con = connect(":memory:")
+    cases = {"PHLOYD": "FLOYD", "CHRISTINE": "KRISTINE", "CARTER": "KARTER", "WRIGHT": "RIGHT",
+             "KNIGHT": "NIGHT", "QUINN": "KUINN", "XAVIER": "ZAVIER", "CHARLES": "CHARLES",
+             "CELIA": "CELIA", "CYRUS": "CYRUS", "SMITH": "SMITH"}  # fmt: skip
+    for word, sound in cases.items():
+        assert phon_initial(word) == sound
+        assert con.execute("SELECT phon_initial(?)", [word]).fetchone() == (sound,)
+    assert {"FLOYD", "PHLOYD"} <= spellings("PHLOYD")
+    assert {"CHRISTINE", "KRISTINE"} <= spellings("KRISTINE")
+    assert spellings("CHARLES") == {"CHARLES"}
+    key = lambda w: con.execute("SELECT sound_key(?)", [w]).fetchone()[0]  # noqa: E731
+    assert key("PHRAZIER") == key("FRAZIER") and key("KARTER") == key("CARTER")
+    assert key("CHARLES") != key("KARLES")

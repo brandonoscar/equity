@@ -15,7 +15,8 @@ sorted), so word order and punctuation never matter:
                is an initial of a name word (or the name has its initial);
                every full name word is in the query or expands a query initial
   sounds_like  every query word is in the name or has the same        0.82
-               Soundex code as a name word (3+ letters); word counts within 1
+               sound as a name word (3+ letters): Soundex after the first
+               letters' sound (PH = F, CHR = KR, C = K...); counts within 1
   similar      each query word's best Jaro-Winkler similarity to a    0.80 x similarity
                name word, averaged, >= 0.90 (word counts within 1), among
                names sharing one of the query's two rarest words
@@ -47,6 +48,7 @@ import duckdb
 
 from equity.search_index import (
     DEFAULT_DB,
+    INITIAL_SOUNDS,
     connect,
     not_restricted,
     restricted_ref,
@@ -168,7 +170,7 @@ scored AS (
       -- each query word against its closest name word, averaged
       list_avg(list_transform($words::VARCHAR[], lambda q: list_max(list_transform(w,
           lambda x: jaro_winkler_similarity(q, x))))) AS sim,
-      list_transform(w, lambda x: soundex(x)) AS ws
+      list_transform(w, lambda x: sound_key(x)) AS ws
     FROM w
 ), ruled AS (
     SELECT *, CASE
@@ -198,7 +200,8 @@ scored AS (
       WHEN len(list_filter(range(1, $n + 1), lambda j: list_contains(w, $words[j])
              OR (length($words[j]) >= 3 AND len(list_filter(range(1, len(w) + 1),
                lambda i: ws[i] = $sounds[j]
-                 AND jaro_winkler_similarity($words[j], w[i]) >= {SOUNDS_JW})) > 0))) = $n
+                 AND jaro_winkler_similarity(phon_initial($words[j]), phon_initial(w[i]))
+                     >= {SOUNDS_JW})) > 0))) = $n
            AND abs(len(w) - $n) <= 1 THEN 'sounds_like'
       WHEN sim >= {SIMILAR_MIN} AND abs(len(w) - $n) <= 1 THEN 'similar'
     END AS rule
@@ -227,9 +230,34 @@ def rank(con: duckdb.DuckDBPyConnection, key: str, keys: list[str]) -> list[tupl
                                    "alts": nickname_keys(con, key)}).fetchall()  # fmt: skip
 
 
+def phon_initial(word: str) -> str:
+    """A word's first letters as they sound (search_index.INITIAL_SOUNDS; the SQL macro
+    phon_initial applies the same rules)."""
+    for spelling, sound in INITIAL_SOUNDS:
+        if word.startswith(spelling):
+            return sound + word[len(spelling) :]
+    if len(word) >= 2 and word[0] == "C" and word[1] not in "EIYH":
+        return "K" + word[1:]
+    return word
+
+
+def spellings(word: str) -> set[str]:
+    """Every spelling of the word's first letters that sounds the same (PHLOYD -> FLOYD,
+    PHLOYD; KRISTINE -> CHRISTINE, KRISTINE), so a candidate lookup keyed on the stored
+    Soundex code (which keeps the first letter) reaches them all."""
+    p = phon_initial(word)
+    out = {word, p}
+    for spelling, sound in INITIAL_SOUNDS:
+        if p.startswith(sound):
+            out.add(spelling + p[len(sound) :])
+    if len(p) >= 2 and p[0] == "K" and p[1] not in "EIYH":
+        out.add("C" + p[1:])
+    return {w for w in out if phon_initial(w) == p}
+
+
 def _sounds_of(con: duckdb.DuckDBPyConnection, words: list[str]) -> list[str]:
-    """Each word's Soundex code, in order."""
-    rows = con.execute("SELECT list_transform(?::VARCHAR[], lambda x: soundex(x))", [words])
+    """Each word's sound key (Soundex after the first-letter sound rules), in order."""
+    rows = con.execute("SELECT list_transform(?::VARCHAR[], lambda x: sound_key(x))", [words])
     got = rows.fetchone()
     return [str(x) for x in got[0]] if got else []
 
@@ -262,9 +290,9 @@ def word_forms(con: duckdb.DuckDBPyConnection, words: list[str]) -> dict[str, se
     if long_words:
         for w, alike in con.execute(f"""
             SELECT q.w, s.word FROM (SELECT unnest(?::VARCHAR[]) AS w) q
-            JOIN word_sounds s ON s.sound = soundex(q.w)
+            JOIN word_sounds s ON sound_key(s.word) = sound_key(q.w)
             WHERE s.sound IN {_in(_sounds(con, long_words))}
-              AND jaro_winkler_similarity(q.w, s.word) >= {ALIKE}
+              AND jaro_winkler_similarity(phon_initial(q.w), phon_initial(s.word)) >= {ALIKE}
         """, [long_words]).fetchall():  # noqa: S608  # fmt: skip
             forms[str(w)].add(str(alike))
     edit_words = [w for w in long_words if len(w) >= 4]
@@ -295,7 +323,10 @@ def _one_edit(a: str, b: str) -> bool:
 
 
 def _sounds(con: duckdb.DuckDBPyConnection, words: list[str]) -> list[str]:
-    rows = con.execute("SELECT DISTINCT soundex(w) FROM unnest(?::VARCHAR[]) t(w)", [words])
+    """The stored Soundex codes to look up for these words: those of every spelling that
+    sounds like them (spellings)."""
+    every = sorted({s for w in words for s in spellings(w)})
+    rows = con.execute("SELECT DISTINCT soundex(w) FROM unnest(?::VARCHAR[]) t(w)", [every])
     return [str(r[0]) for r in rows.fetchall()]
 
 
@@ -339,9 +370,7 @@ def candidate_keys(con: duckdb.DuckDBPyConnection, key: str) -> list[str]:
     long_words = sorted((w for w in words if len(w) >= 3 and w.isalpha()),
                         key=lambda w: (-len(w), w))[:2]  # fmt: skip
     if long_words:
-        sounds = [str(r[0]) for r in con.execute(
-            "SELECT DISTINCT soundex(w) FROM unnest(?::VARCHAR[]) t(w)", [long_words]
-        ).fetchall()]  # fmt: skip
+        sounds = _sounds(con, long_words)
         alike = [str(r[0]) for r in con.execute(
             f"SELECT word FROM word_sounds WHERE sound IN {_in(sounds)} LIMIT 2000"  # noqa: S608
         ).fetchall()]  # fmt: skip

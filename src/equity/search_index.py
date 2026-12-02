@@ -494,6 +494,14 @@ LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "addres
 ORG_FORMS = ("LLC", "L", "C", "INC", "CORP", "CORPORATION", "INCORPORATED", "CO", "COMPANY",
              "LTD", "LIMITED", "LP", "LLP", "PLLC", "PC", "PA", "LC", "THE")  # fmt: skip
 COMPANY_FORMS = Path(__file__).parent / "data" / "company_forms.yml"
+# How a word's first letters sound: (spelling, sound), longest spelling first. C becomes K
+# only before A, O, U or a consonant other than H (CE/CI/CY sound S; CH is its own sound).
+INITIAL_SOUNDS = (("CHR", "KR"), ("PH", "F"), ("WR", "R"), ("KN", "N"), ("GN", "N"),
+                  ("PN", "N"), ("PS", "S"), ("WH", "W"), ("Q", "K"), ("X", "Z"))  # fmt: skip
+PHON_SQL = "\n            ".join(
+    [f"WHEN starts_with(ph_w, '{a}') THEN '{b}' || ph_w[{len(a) + 1}:]" for a, b in INITIAL_SOUNDS]
+    + ["WHEN regexp_matches(ph_w, '^C[^EIYH]') THEN 'K' || ph_w[2:]"]
+)
 
 
 def _org_form_words(text: str) -> str:
@@ -656,6 +664,14 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
                 sx_collapse(sx_noh(sx_codes(sx_w)))[2:], lambda sx_d: sx_d NOT IN ('0', 'h')),
                 ''), 3, '0'), 3)
             ELSE sx_w END;
+        -- A word's first letters as they sound (Metaphone's initial-letter rules: PH = F,
+        -- C before A/O/U or a consonant = K, CHR = KR, WR = R, KN/GN/PN = N, PS = S, WH = W,
+        -- Q = K, X = Z), so Soundex, which keeps the first letter, also pairs FLOYD and
+        -- PHLOYD or CHRISTINE and KRISTINE (equity.search.INITIAL_SOUNDS, the same table).
+        CREATE OR REPLACE {kind} phon_initial(ph_w) AS CASE
+            {PHON_SQL}
+            ELSE ph_w END;
+        CREATE OR REPLACE {kind} sound_key(sk_w) AS soundex(phon_initial(sk_w));
     """)
     con.execute(f"""
         -- Generational suffixes a printed name carries (name_key drops them): 'JR', 'SR II'...
