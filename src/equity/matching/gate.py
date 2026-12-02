@@ -13,7 +13,8 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
                           lien; a ZIP or county is an area, not an identifier, and a fuzzy
                           name does not count as the name). A tax lien that only names its
                           parcel has one identifier and stays blocked.
-  never_verified          no retrieval time for the debt record
+  never_verified          no retrieval time for the debt record (these three only while
+                          action_gate.yaml freshness.check is true)
   freshness_rule_missing  config freshness.max_age_days is null (an owner decision)
   stale                   the debt record was last retrieved more than max_age_days before as_of
   bankruptcy_not_checked  the run has no bankruptcy screen (no feed for the state)
@@ -155,6 +156,7 @@ class Rules:
     homestead_blocks_lien: bool | None
     exemption_kind: str | None  # capped / unlimited / none, from a verified entry only
     exemption_cap_usd: float | None
+    freshness_check: bool = True  # action_gate.yaml freshness.check
 
 
 @dataclass(frozen=True)
@@ -208,14 +210,16 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
         out.append("not_auto")
     if len(identifiers(c)) < r.min_identifiers:
         out.append("one_identifier")
-    if c.last_verified_at is None:
-        out.append("never_verified")
-    if r.max_age_days is None:
-        out.append("freshness_rule_missing")
-    elif (
-        c.last_verified_at is not None and (as_of - c.last_verified_at.date()).days > r.max_age_days
-    ):
-        out.append("stale")
+    if r.freshness_check:
+        if c.last_verified_at is None:
+            out.append("never_verified")
+        if r.max_age_days is None:
+            out.append("freshness_rule_missing")
+        elif (
+            c.last_verified_at is not None
+            and (as_of - c.last_verified_at.date()).days > r.max_age_days
+        ):
+            out.append("stale")
     if not c.bankruptcy_checked:
         out.append("bankruptcy_not_checked")
     if "open" in c.bankruptcy_statuses:
@@ -282,7 +286,11 @@ def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
     min_ids = gate["min_identifiers"]
     if not isinstance(min_ids, int) or min_ids < 1:
         raise ValueError("action_gate.yaml: min_identifiers must be a positive integer")
-    age = (gate.get("freshness") or {}).get("max_age_days")
+    fresh = gate.get("freshness") or {}
+    check = fresh.get("check", True)
+    if not isinstance(check, bool):
+        raise ValueError("action_gate.yaml: freshness.check must be true or false")
+    age = fresh.get("max_age_days")
     if age is not None and (not isinstance(age, int) or age < 0):
         raise ValueError("action_gate.yaml: freshness.max_age_days must be a whole number")
     # A judgment limit counts only with its citation and confirmer (as tests/test_config.py
@@ -297,6 +305,7 @@ def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
         homestead_blocks_lien=sol.get("homestead_blocks_lien") if confirmed else None,
         exemption_kind=ex_st.get("kind") if verified else None,
         exemption_cap_usd=ex_st.get("cap_usd") if verified else None,
+        freshness_check=check,
     )
 
 
