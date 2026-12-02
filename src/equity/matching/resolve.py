@@ -2108,11 +2108,12 @@ STATES: dict[str, dict[str, Any]] = {
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
-                      "wa.kitsap.parcels"]},
+                      "wa.kitsap.parcels", "wa.pierce.parcels"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
+                               "va.henrico.parcels",
                                "va.chesapeake_city.parcels", "va.chesterfield.parcels",
                                "va.fauquier.parcels", "va.franklin_city.parcels",
                                "va.gloucester.parcels", "va.isle_of_wight.parcels",
@@ -2161,10 +2162,12 @@ STATES: dict[str, dict[str, Any]] = {
     # NJ wage-theft lists name employers; Monmouth's parcel layer names owners (SR-1A is blank).
     # Hawaii: statewide parcels plus Honolulu's owner tables; no state debt list is loaded,
     # so the national debts and federal courts are what it links.
-    "HI": {"debtors": [], "owners": ["hi.statewide.parcels", "hi.honolulu.owners"],
+    "HI": {"debtors": [], "owners": ["hi.statewide.parcels", "hi.honolulu.owners",
+                                     "hi.maui.parcels", "hi.kauai.parcels", "hi.kauai.cpr_units"],
            "courts": FEDERAL_COURTS},
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
-    "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels"],
+    "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
+                                     "ri.cranston.parcels", "ri.warwick.parcels"],
            "courts": FEDERAL_COURTS, "registries": ["ri.sos.business"]},
     # New Jersey statewide: the 16 county sheriff-sale lists (defendants at the property
     # address) and the NJ labor judgments against the statewide parcels (owner names

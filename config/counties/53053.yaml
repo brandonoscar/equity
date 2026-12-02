@@ -1,0 +1,41 @@
+source_id: wa.pierce.parcels
+state: WA
+# Pierce County (WA) 'Tax Parcels' (PCWA_OpenData, Assessor-Treasurer; 340,482 rows on
+# 2026-12-02, data last edited 2026-11-27; 223 retired rows are not read): one polygon per tax
+# parcel including condominium units (mobile homes are a separate layer). The taxpayer's
+# tax-statement MAILING address, the site address, land / improvement / taxable values, use
+# code and the senior citizen / disabled persons exemption code. NO OWNER OR TAXPAYER NAMES.
+# Business_Name (43,399 rows) is the commercial appraisers' name for the business or mobile
+# home park on site, not the owner, and is not mapped. TaxParcelNumber is the same 10-digit
+# number wa.statewide.parcels calls ORIG_PARCEL_ID, so both give 53053-<number>.
+layer_url: https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+filter: "RetiredDate IS NULL"
+county: {constant: "053"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: TaxParcelNumber   # '0019012000'
+  situs_line1: Site_Address    # street line only (no city or ZIP in the layer); 'XXX' = unverified house number
+  situs_state: {const: WA}
+  mail_line1: Delivery_Address           # 'current mailing address on record for taxpayer'
+  mail_city_state_zip: {join: [City_State, Zipcode]}   # 'TACOMA, WA' + '98402'
+  land_value: Land_Value
+  bldg_value: Improvement_Value
+  assessed_value: Taxable_Value
+  land_use_code: Use_Code               # '9100'
+  land_use_desc: Landuse_Description    # 'VACANT LAND UNDEVELOPED'
+  # Senior citizen / disabled persons exemption (RCW 84.36.381, which requires the home to be
+  # the claimant's principal residence): SA / SB / SC (seniors by income band), PDLA-PDLC
+  # (permanent disability), TDLA; 13,955 rows on 2026-12-02. A code is mapped as homestead
+  # True; a blank only means no such exemption, so it stays unknown.
+  homestead: {present: Tax_Senior_Exemption}
+  tax_year: {const: 2026}
+value_basis: "NO OWNER OR TAXPAYER NAMES. Land_Value / Improvement_Value = the Assessor-Treasurer's assessed land and improvement values (Washington assesses at 100% of true and fair value, RCW 84.40.030); Taxable_Value = 'the assessed value of the property, minus any exemptions granted', mapped as assessed_value (0 on fully exempt parcels, e.g. EX1). The layer has no tax-year field: tax_year is the const 2026, the latest assessment year as of the 2026-11-27 edit (the metadata says values are updated in the fall when assessed for the next year's taxes); bump it with each year's revaluation. Exemption_Code (EX1 etc.), Tax_Area_Code, Land_Acres and Legal_Description are not mapped. Tax_Senior_Exemption is mapped through homestead (see the config comment)."
+terms:
+  url: https://matterhorn.piercecountywa.gov/disclaimer/PierceCountyGISDataTermsofUse.pdf
+  summary: "Pierce County Assessor-Treasurer / GIS open-data layer 'Tax Parcels' (ArcGIS Online, PCWA_OpenData), public hosted feature service, no login, token or fee. The layer description says 'Any use or data download constitutes acceptance of the Terms of Use'. Pierce County GIS Data Terms of Use (PDF dated 2026-05-29, read 2026-12-02): data provided 'without charge as a public service', 'AS IS' and 'WITH ALL FAULTS', no warranty or liability; users who pass the Data to end users 'in a format or context revealing Pierce County as the source' must tell them Pierce County does not warrant it; users may not present products as a County business function or use the County logo; the County may require termination of use for a violation. No resale, redistribution, commercial-use or mailing-list clause. The layer carries no names, only the taxpayer's mailing address, site address and exemption codes. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from giving out lists of individuals for commercial purposes; whether a name-free list of taxpayer mailing addresses and senior / disability exemption flags is such a list is a legal read for counsel (recorded as no_commercial_name_address_lists, as for the other Washington counties, until counsel decides). The weekly 'Data Downloads' files (piercecountywa.gov/736), which may carry taxpayer names, are not used. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); matterhorn.piercecountywa.gov/robots.txt (200) blocks only named crawlers."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

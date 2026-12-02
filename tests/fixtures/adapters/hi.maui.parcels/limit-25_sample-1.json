@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 200,
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001001"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 12100,
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 45C450",
+   "PittCode": 600,
+   "TMK_txt": "211001002"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 160600,
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001003"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 45000,
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 10C272",
+   "PittCode": 600,
+   "TMK_txt": "211001004"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 21200,
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 10C272",
+   "PittCode": 600,
+   "TMK_txt": "211001005"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 22500,
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001006"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 32400,
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER DAE241",
+   "PittCode": 600,
+   "TMK_txt": "211001007"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 17300,
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER C39441 LLC",
+   "PittCode": 600,
+   "TMK_txt": "211001008"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 100,
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER C39441 LLC",
+   "PittCode": 600,
+   "TMK_txt": "211001009"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 323600,
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001010"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 14900,
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 165899",
+   "PittCode": 600,
+   "TMK_txt": "211001011"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 8100,
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER C196EF",
+   "PittCode": 600,
+   "TMK_txt": "211001012"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 9000,
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 613A5F",
+   "PittCode": 600,
+   "TMK_txt": "211001013"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 4100,
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER C196EF",
+   "PittCode": 600,
+   "TMK_txt": "211001014"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 62200,
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 8A0C6D",
+   "PittCode": 600,
+   "TMK_txt": "211001015"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 33800,
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001016"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 68100,
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER F21BFE LLC",
+   "PittCode": 600,
+   "TMK_txt": "211001017"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 3200,
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 165899",
+   "PittCode": 600,
+   "TMK_txt": "211001018"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 101800,
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001019"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 9500,
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER DAE241",
+   "PittCode": 600,
+   "TMK_txt": "211001020"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 261000,
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 35B757",
+   "PittCode": 600,
+   "TMK_txt": "211001021"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 1300,
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 9BFCB6 LLC",
+   "PittCode": 500,
+   "TMK_txt": "211001022"
+  },
+  {
+   "BldgValue": 205300,
+   "Homeowner": "N",
+   "LandValue": 629100,
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER F7B659",
+   "PittCode": 100,
+   "TMK_txt": "211001023"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 19500,
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 9BFCB6 LLC",
+   "PittCode": 500,
+   "TMK_txt": "211001024"
+  },
+  {
+   "BldgValue": 0,
+   "Homeowner": "N",
+   "LandValue": 800,
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 7E526E",
+   "PittCode": 500,
+   "TMK_txt": "211001025"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/fsrDo0QMPlK9CkZD/arcgis/rest/services/Maui_County_Certified_Parcels_2026/FeatureServer/7",
+ "where": "1=1"
+}
