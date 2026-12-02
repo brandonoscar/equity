@@ -1,0 +1,5 @@
+# The search index, read-only (built by equity.search_index; never committed).
+name: equity
+type: duckdb
+options:
+  filename: ../../../../data/search_index.duckdb
