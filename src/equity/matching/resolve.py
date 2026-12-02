@@ -1734,7 +1734,8 @@ STATES: dict[str, dict[str, Any]] = {
     "PA-ALLEGHENY": {"debtors": ["pa.allegheny.sheriff_sales",
                     "pa.allegheny.delinquent_real_estate_taxes",
                                  "pa.allegheny.foreclosures", "pa.allegheny.tax_liens",
-                                 "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales"],
+                                 "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales",
+                                 "pa.pittsburgh.pli_violation_citations"],
                      "owners": ["pa.allegheny.parcels", "pa.allegheny.assessments"],
                      "registries": ["pa.dos.business"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS,
@@ -1833,6 +1834,7 @@ STATES: dict[str, dict[str, Any]] = {
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
     "PA": {"debtors": ["pa.lehigh.sheriff_sales", "pa.montgomery.sheriff_sales",
+                       "pa.pike.judicial_sale",
                        "pa.philadelphia.sheriff_sales",
                     "pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",
                        "pa.dli.bllc_noncompliance", "pa.dli.bwc_noncompliance",

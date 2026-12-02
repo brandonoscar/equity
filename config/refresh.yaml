@@ -64,7 +64,7 @@ rules:
             # judicial, upset and repository sale lists, and current vacant lists
             "*.sheriff_sales", "*.constable_sales",
             md.baltimore_city.in_rem_candidates, ny.tompkins.foreclosure_parcels,
-            pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.montgomery.upset_sale,
+            pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.pike.judicial_sale, pa.montgomery.upset_sale,
             pa.pittsburgh.treasury_sales, pa.washington.judicial_sales,
             pa.washington.repository_sales, pa.washington.upset_sales, pa.west_chester.upset_sale,
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
@@ -129,12 +129,14 @@ rules:
             oh.stark.property_sales, il.chicago.building_violations,
             oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
             mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
-            mo.atc.out_of_business_licenses, mo.atc.temporary_licenses]
+            mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
+            pa.pittsburgh.pli_violation_citations]
     every_hours: 168
     mode: rebuild
   # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
   # added each year): monthly.
-  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels]
+  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels,
+            pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.

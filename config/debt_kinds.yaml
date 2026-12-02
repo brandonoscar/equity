@@ -324,3 +324,6 @@ sources:
   wa.king.tax_foreclosure_parcels: tax_delinquency
   # Cincinnati code cases whose costs were assessed on the tax bill (run filter STATUTORY_LIEN)
   oh.cincinnati.code_enforcement: code_enforcement_charge
+  # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)
+  pa.pittsburgh.pli_violation_citations: housing_court_case
+  pa.pike.judicial_sale: tax_delinquency
