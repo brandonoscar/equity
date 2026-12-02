@@ -26,7 +26,7 @@ Federal sources (FJC civil judgments, EPA judicial cases, SBA 7(a)/504 and PPP c
 | AL | 16 of 67 counties | owner, address, value, land use, zoning | `al.houston.last_deed`<br>`al.lauderdale.last_deed` | tax_delinquency (1) | `us.almb.rss`<br>`us.almd.rss`<br>`us.alnb.rss`<br>`us.alsb.rss`<br>`us.alsd.rss` | — | `AL` | 2 local layers | — |
 | AR | statewide | owner, address, value, land use | — | tax_delinquency (1) | — | — | `AR` | none | — |
 | AZ | 15 of 15 counties | owner, address, value, land use, zoning | — | code_enforcement_lien (1)<br>tax_delinquency (4)<br>tax_lien (3) | `us.azb.rss` | — | `AZ-COCHISE`<br>`AZ-COUNTIES`<br>`AZ-MARICOPA`<br>`AZ-PIMA` | 14 local layers | — |
-| CA | 5 of 58 counties | owner, address, value, homestead, land use, zoning | — | foreclosure (1)<br>tax_delinquency (3)<br>tax_lien (2) | `us.cacb.rss`<br>`us.cacd.rss`<br>`us.caeb.rss`<br>`us.caed.rss`<br>`us.cand.rss`<br>`us.casb.rss`<br>`us.casd.rss` | — | `CA` | statewide + 33 local | — |
+| CA | 6 of 58 counties | owner, address, value, homestead, land use, zoning | — | foreclosure (1)<br>tax_delinquency (3)<br>tax_lien (2) | `us.cacb.rss`<br>`us.cacd.rss`<br>`us.caeb.rss`<br>`us.caed.rss`<br>`us.cand.rss`<br>`us.casb.rss`<br>`us.casd.rss` | — | `CA` | statewide + 33 local | — |
 | CO | statewide | owner, address, value, land use, zoning | `co.adams.property_sales`<br>`co.denver.property_sales`<br>`co.douglas.property_sales` | foreclosure (1)<br>statutory_lien (1)<br>tax_delinquency (1)<br>tax_lien (2) | `us.cob.rss` | `co.sos.business` | `CO` | 8 local layers | — |
 | CT | statewide | owner, address, value, land use, zoning | `ct.cama.sales` | recorded_judgment_or_lien (1) | `us.ctb.rss` | `ct.sos.business` | `CT` | 1 local layers | — |
 | DC | statewide | owner, value, homestead, land use | — | tax_delinquency (1) | `us.dcb.rss` | `dc.dlcp.business` | `DC` | none | — |
@@ -65,11 +65,11 @@ Federal sources (FJC civil judgments, EPA judicial cases, SBA 7(a)/504 and PPP c
 | SC | 13 of 46 counties | owner, address, value, homestead, land use, zoning | — | tax_delinquency (3) | `us.scb.rss` | — | `SC` | 3 local layers | — |
 | SD | 6 of 66 counties | owner, address, value, homestead, land use | — | tax_lien (1) | `us.sdb.rss` | — | `SD` | none | — |
 | TN | statewide | owner, address, value, land use, zoning | `tn.rutherford.last_sale` | tax_delinquency (2) | `us.tneb.rss`<br>`us.tnmb.rss`<br>`us.tnwb.rss` | — | `TN` | 4 local layers | — |
-| TX | statewide | owner, address, value, land use | — | administrative_order (2)<br>court_judgment (7)<br>foreclosure (1)<br>tax_delinquency (13) | `us.txeb.rss`<br>`us.txed.rss`<br>`us.txnb.rss`<br>`us.txsd.rss`<br>`us.txwb.rss`<br>`us.txwd.rss` | — | `TX-COLLIN`<br>`TX-COUNTIES`<br>`TX-DALLAS`<br>`TX-DENTON`<br>`TX-HARRIS`<br>`TX-TARRANT`<br>`TX-TRAVIS` | 11 local layers | — |
+| TX | statewide | owner, address, value, land use | — | administrative_order (2)<br>court_judgment (7)<br>foreclosure (2)<br>tax_delinquency (14) | `us.txeb.rss`<br>`us.txed.rss`<br>`us.txnb.rss`<br>`us.txsd.rss`<br>`us.txwb.rss`<br>`us.txwd.rss` | — | `TX-BEXAR`<br>`TX-COLLIN`<br>`TX-COUNTIES`<br>`TX-DALLAS`<br>`TX-DENTON`<br>`TX-HARRIS`<br>`TX-TARRANT`<br>`TX-TRAVIS` | 11 local layers | — |
 | UT | statewide | owner, address, value, land use | — | tax_delinquency (1) | — | — | `UT` | 2 local layers | — |
 | VA | 22 of 133 counties | owner, address, value, land use, zoning | `va.norfolk.property_transfers` | tax_delinquency (4) | `us.vaeb.rss`<br>`us.vawb.rss` | — | `VA-COUNTIES`<br>`VA-RICHMOND` | 16 local layers | — |
 | VT | statewide | owner, address, value, land use | `vt.tax.property_transfers`<br>`vt.tax.property_transfers_archive` | tax_delinquency (2) | `us.vtb.rss` | — | `VT` | statewide + 8 local | — |
-| WA | statewide | owner, address, value, land use, zoning | — | foreclosure (1)<br>tax_delinquency (1) | `us.waeb.rss` | — | `WA` | statewide + 10 local | — |
+| WA | statewide | owner, address, value, land use, zoning | — | foreclosure (1)<br>tax_delinquency (2) | `us.waeb.rss` | — | `WA` | statewide + 10 local | — |
 | WI | statewide | owner, address, value, land use | — | foreclosure (1)<br>tax_delinquency (1) | `us.wieb.rss` | — | `WI-MILWAUKEE` | 11 local layers | — |
 | WV | statewide | owner, value | — | tax_delinquency (1) | `us.wvnb.rss`<br>`us.wvnd.rss`<br>`us.wvsb.rss` | — | `WV` | 1 local layers | — |
 | WY | statewide | owner, address, value | — | — | `us.wyb.rss` | — | `WY` | none | — |

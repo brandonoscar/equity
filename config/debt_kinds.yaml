@@ -327,3 +327,7 @@ sources:
   # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)
   pa.pittsburgh.pli_violation_citations: housing_court_case
   pa.pike.judicial_sale: tax_delinquency
+  # Bexar County Clerk foreclosure notices; King County unpaid real-property tax receivables
+  tx.bexar.mortgage_foreclosures: foreclosure
+  tx.bexar.tax_foreclosures: tax_delinquency
+  wa.king.rp_tax_receivables: tax_delinquency

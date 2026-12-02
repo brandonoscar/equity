@@ -1,0 +1,32 @@
+source_id: ca.alameda.latest_document
+state: CA
+county_fips: "06001"
+# Alameda County 'Parcels' layer (the ca.alameda.parcels layer; 489,727 rows on 2026-12-01):
+# each parcel's latest recorded document on the Assessor's roll, as a prefix (the recording
+# year, '2021'), a series ('202550') and a date. One OTHER instrument per document number
+# (prefix-series, e.g. '2021-202550'), linked to every APN that names it (a deed conveying
+# several parcels is one instrument). The layer does not say what kind of document it is
+# (the type is not published), so no doc type is claimed. No parties (the layer has no
+# names) and no price. The 6,418 rows with a null or blank prefix (series '000000', the
+# placeholder date 1900-01-01) are left out by the where clause. Prefixes other than a
+# year are kept as published: older two-letter series ('AZ', 'BA'), 'TRAN' (10,057 rows;
+# 43 of the kept rows carry the date 1900-02-28) and '0'.
+api: arcgis
+layer_url: https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0
+where: "LatestDocument_Prefix <> '' AND LatestDocumentSeries <> '000000'"
+order_by: [OBJECTID]
+select: [OBJECTID, APN, LatestDocument_Prefix, LatestDocumentSeries, LatestDocumentDate]
+date_field: LatestDocumentDate
+partition: year
+first_year: 1900
+uid: [LatestDocument_Prefix, LatestDocumentSeries]
+doc_type: OTHER
+doc_type_raw: Alameda County Assessor latest recorded document (type not published)
+parties: []   # no names in the layer
+parcel: {kind: pin, field: APN, county_fips: "06001"}   # = ca.alameda.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2b026350b5dd40b18ed7a321fdcdba81
+  summary: "Alameda County (ArcGIS Online org AlamedaCounty.CA.US) public hosted layer 'Parcels', maintained by the county Information Technology Department; free, no login, token or fee. The item has no licenseInfo and no access or use constraint text (read 2026-12-01); no resale, redistribution or mailing-list clause found. No names are read. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

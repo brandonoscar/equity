@@ -1,0 +1,37 @@
+source_id: ca.alameda.parcels
+state: CA
+# Alameda County 'Parcels' (Parcel Boundaries, maintained by the county Information Technology
+# Department; 489,727 rows for 470,496 APNs on 2026-12-01, layer data last edited 2026-10-31):
+# APN, situs, Assessor land and improvement values, the homeowners' exemption (HOEX) and other
+# exemptions (OTEX), net total value, use code, the latest recorded document (prefix = year,
+# series, date; loaded as ca.alameda.latest_document) and the owner's MAILING address. NO
+# OWNER NAMES. Rows sharing an APN (stacked or multipart parcels) keep the lowest OBJECTID.
+layer_url: https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "001"}
+fields:
+  parcel_id: APN            # '50-4555-4-1' (book-page-parcel[-sub parcel])
+  situs_line1: [SitusStreetNumber, SitusStreetName, SitusUnit]
+  situs_city: SitusCity
+  situs_state: {const: CA}
+  situs_zip: SitusZip
+  mail_line1: MailingAddressStreet
+  mail_line2: MailingAddressUnit
+  # 'PIEDMONT CA' + '94611'; foreign addresses read 'FREITAL GERMANY' + 'FORGN' and stay a
+  # street line only (183 rows without a 2-letter state on 2026-12-01).
+  mail_city_state_zip: {join: [MailingAddressCityState, MailingAddressZip]}
+  land_value: Land
+  bldg_value: Imps
+  assessed_value: TotalNetValue
+  homestead: HOEX
+  land_use_code: UseCode
+  tax_year: {const: 2026}
+value_basis: "NO OWNER NAMES (Alameda's public layer has no owner field). Land / Imps = Assessor's enrolled land and improvement values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value); TotalNetValue = Land + Imps less exemptions (HOEX, OTEX), e.g. 600153 + 1400358 - 7000 = 1993511, mapped as assessed_value. HOEX = homeowners' exemption amount ($7,000 when granted, 0 when not; 240,227 rows > 0 on 2026-12-01), mapped as homestead (amount > 0 = owner-occupied principal residence claimed). OTEX, CLCALand / CLCAImps (Williamson Act values) are not mapped. No tax-year field: tax_year is the const 2026, the 2026-27 roll (lien date 2026-01-01), since the layer was last edited 2026-10-31; bump it when the 2027-28 roll is published (July). LatestDocument_Prefix / LatestDocumentSeries / LatestDocumentDate are loaded by config/liens/ca.alameda.latest_document.yaml."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2b026350b5dd40b18ed7a321fdcdba81
+  summary: "Alameda County (ArcGIS Online org AlamedaCounty.CA.US) public hosted layer 'Parcels', 'Alameda County Parcel Boundaries. Maintained by Alameda County Information Technology Department'; free, no login, token or fee. The item has no licenseInfo and no access or use constraint text (read 2026-12-01); no resale, redistribution or mailing-list clause found. Owner names are not published (California counties withhold them from public layers; cf. Gov. Code 7928.205 on San Bernardino's layer); the mailing address is published without a name. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
