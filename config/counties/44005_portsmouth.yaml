@@ -1,0 +1,44 @@
+source_id: ri.portsmouth.parcels
+state: RI
+# Town of Portsmouth (RI, Newport County) 'Parcels' (layer 0 of the town's AxisGISDataSync
+# service, published on the town's ArcGIS Online account; the same CAI Technologies AxisGIS
+# vendor service as Warwick's, refreshed periodically from the CAMA system; data edited
+# 2026-11-30). 9,574 rows on 2026-12-02, one per CAMA account (CamaFullNumber unique);
+# owner on 9,551, co-owner on 1,878, owner mailing address, property address, land use, zoning,
+# the last deed's book-page and sale date, and assessed values. REM_INET_SUPPRESS /
+# REM_INTRNL_SUPPRESS (CAMA 'suppress from internet' flags) are '0' or empty on every row.
+layer_url: https://services8.arcgis.com/eBM1JW3Jf2fRLgz7/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+order_by: OBJECTID1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "005"}
+# CamaFullNumber is plat-lot ('51-100', '49-23E'), unique only within Portsmouth: with the
+# 'PO ' town code it is RIDEM's statewide PlatLot ('PO 51-100'; 12 of 12 sampled ids matched
+# ri.statewide.parcels on 2026-12-02), so these parcels join to the statewide layer.
+parcel_id_prefix: "PO "
+# Book holds the last deed as 'book-page' ('2307-271'; PAGE is '0' on 1,991 of the first 2,000
+# rows). A Book without a dash (16 of 2,000, page in PAGE) is left without a reference, and so
+# is '1-1' (76 of 2,000 rows, on unrelated parcels: a placeholder, not one deed).
+deed_ref_pattern: '^(?!1-1$)(?P<book>\d+)-(?P<page>\d+)$'
+fields:
+  parcel_id: CamaFullNumber
+  owner1: OWNER_NAME              # 'LAST FIRST M' for people
+  owner2: CoOwner_Full_Name
+  mail_line1: MAILING_ADDRESS
+  mail_line2: MAILING_ADDRESS_2   # filled on about 1% of rows
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP                   # '02871-0376'
+  situs_line1: LOCATION           # '45 WATSON DR' (no city or ZIP)
+  situs_state: {const: RI}
+  deed_ref: Book
+  land_use_code: USE_CODE         # '1010'
+  land_use_desc: USE_DESCRIPT     # 'Single Fam  MDL-01'
+  zoning: ZONE                    # 'R20'
+value_basis: "TOTAL_ASSESSED_LAND_VALUE / TOTAL_ASSESSED_IMPROVEMENTS / TOTAL_ASSESSED_PARCEL_VALUE are the assessor's values, but the layer has no tax-year or assessment-date field, so they are not mapped and no assessment rows are written. SALE_DATE / PRICE (last sale) are not mapped. Book is the last deed's book-page, written on the owner rows."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a9be0d1adf3b4c94b0611f312dbb3d44
+  summary: "Town of Portsmouth ArcGIS Online account (user alindo_PortsmouthRI) public hosted feature service 'AxisGISDataSync' ('Parcels with AxisGIS derived attributes'; accessInformation 'CAI Technologies'; 'Parcel boundaries are piled up with all property addresses coming from the CAMA system. CAI runs a process to periodically refresh this data from the AxisGIS servers'), free, no login, token or fee; item modified 2025-08-04, data 2026-11-30. No licenseInfo and no use, resale, redistribution, commercial-use or mailing-list clause on the item or service (read 2026-12-02). The public viewer axisgis.com is NOT used (its robots.txt allows only named search engines). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

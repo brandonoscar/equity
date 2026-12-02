@@ -34,7 +34,7 @@ ADAPTER_FIXTURES = Path(__file__).parent / "fixtures" / "adapters"
 CLOCK = fixed_clock(datetime(2026, 1, 1, tzinfo=UTC))
 
 
-def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: bool = True) -> None:  # type: ignore[no-untyped-def]  # noqa: E501
+def check_contract(cls: type[Adapter], fixture_files: list[Path], con, gate: bool = True) -> None:  # type: ignore[no-untyped-def]
     """gate=False leaves the provenance check to the caller (test_registered_adapters runs it
     once over every adapter's rows: rows are never deleted, so one check at the end sees
     every violation a check after each adapter would)."""
