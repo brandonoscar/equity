@@ -63,7 +63,7 @@ def test_allowed_packages(pkg: str) -> None:
         ("from postal.parser import parse_address", True),
         ("from docling.document_converter import DocumentConverter", True),
         ("import pdfplumber\nfrom python_calamine import CalamineWorkbook", False),
-        ("import duckdb\nfrom rapidfuzz import fuzz", False),
+        ("import duckdb\nimport yaml", False),
         ("from . import openai_like", False),
     ],
 )
