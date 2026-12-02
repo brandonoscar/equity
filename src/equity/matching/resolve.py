@@ -1824,7 +1824,10 @@ STATES: dict[str, dict[str, Any]] = {
                        "fl.putnam.or", "fl.broward.tax_certificates", "fl.lee.nuisance_liens",
                        "fl.miami_dade.code_liens", "fl.miami_dade.code_collections",
                        "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens"],
-           "owners": ["fl.statewide.parcels"],
+           # DOR's NAL roll adds homestead flags, values and mailing line 2 to the statewide
+           # layer's owners; NAP (tangible personal property) names business owners.
+           "owners": ["fl.statewide.parcels", "fl.dor.nal"],
+           "registries": ["fl.dor.nap"],
            "courts": ["fl.hillsborough.civil.cases", "fl.citrus.civil",
                       "fl.duval.sheriff_writ_sales", "fl.palm_beach.sheriff_writ_sales",
                       *FEDERAL_COURTS],

@@ -135,7 +135,10 @@ rules:
     mode: rebuild
   # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
   # added each year): monthly.
-  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels,
+  # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
+  # board; DOR keeps only the current version, so a monthly rebuild catches each one.
+  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
+            fl.dor.nap,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild

@@ -56,6 +56,7 @@ from equity.adapters.federal.sec_submissions import SECSubmissions
 from equity.adapters.federal.senate_lda import LDAClients, LDALobbyists, LDARegistrants
 from equity.adapters.federal.usaspending import USASpendingRecipients
 from equity.adapters.fl.citrus_civil import CitrusCivil
+from equity.adapters.fl.dor_rolls import FL_DOR_ROLLS
 from equity.adapters.fl.duval_sheriff_sales import DuvalSheriffWritSales
 from equity.adapters.fl.hernando_civil import HernandoCivilFilings
 from equity.adapters.fl.hernando_or import HernandoOfficialRecords
@@ -190,6 +191,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoOfficialRecords,
     HernandoCivilFilings,
     PutnamOfficialRecords,
+    *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
     CourtListenerDockets,
