@@ -112,11 +112,11 @@ def _party(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | None:
     if restricted_ref(ref):
         return None
     src, pid = _split(ref)
-    rows = _rows(con, """
-        SELECT n.source_id, n.party_id, n.raw_name, n.name_key, n.party_kind, n.address_id,
-               s.state
-        FROM names n JOIN sources s USING (source_id)
-        WHERE n.source_id = ? AND n.party_id = ?""", [src, pid])  # fmt: skip
+    rows = _named(con, [(src, pid)],
+                  "source_id, party_id, raw_name, name_key, party_kind, address_id")  # fmt: skip
+    st = con.execute("SELECT state FROM sources WHERE source_id = ?", [src]).fetchone()
+    for r in rows:
+        r["state"] = st[0] if st else None
     if not rows:
         return None
     a = addresses_by_id(con, [rows[0]["address_id"]]).get(rows[0]["address_id"], {})

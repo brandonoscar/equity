@@ -1747,6 +1747,17 @@ def build_party_names(con: duckdb.DuckDBPyConnection) -> int:
              "JOIN doc_parties dp ON dp.source_id = j.source_id "
              "AND dp.instrument_uid = j.judgment_ref[length(j.source_id) + 2:]"
              if {"judgments_ranked", "doc_parties"} <= have else "")  # fmt: skip
+    # the parties on every document recorded against a lead's parcels (a lien stack's
+    # lenders, lienholders and grantees) and every owner record of those parcels
+    if "doc_parties" in have:
+        other += """
+        UNION SELECT dp.source_id, dp.party_id
+        FROM (SELECT DISTINCT unnest(parcel_uids) AS parcel_uid FROM leads) lp
+        JOIN instrument_parcels x ON x.parcel_uid = lp.parcel_uid
+        JOIN doc_parties dp ON dp.source_id = x.source_id AND dp.instrument_uid = x.instrument_uid
+        UNION SELECT o.source_id, o.party_id
+        FROM (SELECT DISTINCT unnest(parcel_uids) AS parcel_uid FROM leads) lp
+        JOIN owners o ON o.parcel_uid = lp.parcel_uid"""
     con.execute(f"""
         CREATE OR REPLACE TEMP TABLE _pn_refs AS
         SELECT DISTINCT split_part(r, ':', 1) AS source_id,
