@@ -11,9 +11,12 @@ Config keys (see config/states/README.md):
   fields: {parcel_id, owner1, owner2, mail_line1, mail_line2, mail_city, mail_state, mail_zip,
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
-           [key parts] (joined with '-') or {join: [fields]} (non-empty parts, space-joined)
+           [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined) or
+           {present: field} ('Y' when the field holds any code, else unknown: an exemption
+           code column that is blank for everyone who has none)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
+  parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
 """
 
 from __future__ import annotations
@@ -205,6 +208,9 @@ class StateConfig:
     # Split each county into object-id windows of this many ids (one stats query per county
     # at plan time), so a big county is many small fetches instead of one long one.
     county_window: int | None = None
+    # Text put before every parcel id, for a town layer whose ids are unique only within the
+    # town (Rhode Island plat-lot numbers): "CR " + "22-94-0" = the statewide PlatLot.
+    parcel_id_prefix: str = ""
 
     def layer(self, index: int) -> LayerSpec:
         return self.layers[index] if self.layers else LayerSpec(self.layer_url)
@@ -235,6 +241,8 @@ class StateConfig:
                   if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
+        names |= {str(v["present"]) for v in self.fields.values()
+                  if isinstance(v, dict) and "present" in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -313,6 +321,7 @@ def load_config(path: Path) -> StateConfig:
         deed_ref_pattern=data.get("deed_ref_pattern"),
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
+        parcel_id_prefix=str(data.get("parcel_id_prefix", "")),
     )
 
 
@@ -596,6 +605,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             return datetime.fromtimestamp(int(ms) / 1000, tz=UTC).year
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
+        if isinstance(spec, dict) and "present" in spec:
+            # An exemption code column (e.g. Pierce's senior exemption 'SA'): any code means
+            # yes; a blank means only that no code is on file, so it stays unknown.
+            return "Y" if _text(attrs.get(str(spec["present"]))) else None
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
@@ -617,7 +630,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         for attrs in self.attributes(fetched):
             pid = _text(self._get(attrs, "parcel_id"))
             if pid is not None:
-                groups.setdefault(norm_parcel_id(pid), []).append(attrs)
+                groups.setdefault(norm_parcel_id(cfg.parcel_id_prefix + pid), []).append(attrs)
         for local_id in sorted(groups):
             # Multipart/duplicate rows: the lowest order_by value wins, deterministically.
             a = min(

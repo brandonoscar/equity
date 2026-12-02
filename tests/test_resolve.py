@@ -886,7 +886,8 @@ def test_list_sources_names_every_source_a_state_reads(
                                           "us.sba.ppp_chargeoffs"})  # fmt: skip
     assert main(["--state", "TX-TRAVIS", "--list-sources"]) == 0
     got = json.loads(capsys.readouterr().out)
-    assert got == {"sources": ["tx.statewide.parcels", "tx.travis.tax_delinquent",
+    assert got == {"sources": ["tx.statewide.parcels", "tx.travis.cad_roll",
+                               "tx.travis.tax_delinquent",
                                "us.courtlistener.bankruptcy_dockets",
                                "us.sba.chargeoffs", "us.sba.ppp_chargeoffs",
                                "us.txeb.rss", "us.txnb.rss", "us.txwb.rss"],

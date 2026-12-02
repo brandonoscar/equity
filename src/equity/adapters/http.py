@@ -260,6 +260,13 @@ class RangeClient(PoliteClient):
         return self._send(url, lambda hdrs: self.transport(url, {**hdrs, "Range": rng},
                                                            self.timeout_s))  # fmt: skip
 
+    def get_tail(self, url: str, n: int) -> Response:
+        """The last n bytes (a suffix Range, RFC 9110 14.1.2): where a zip keeps its central
+        directory, so a member can be read without knowing the file's size."""
+        rng = f"bytes=-{n}"
+        return self._send(url, lambda hdrs: self.transport(url, {**hdrs, "Range": rng},
+                                                           self.timeout_s))  # fmt: skip
+
 
 # Past the end of a byte window: enough for the line that straddles it (lines are ~300 bytes).
 OVERLAP = 65_536

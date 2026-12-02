@@ -1,0 +1,27 @@
+source_id: hi.kauai.parcels
+state: HI
+# Kauai County (HI) 'Parcels and CPRs' (KauaiGIS, County of Kauai GIS and the Real Property
+# Assessment Division; 30,676 rows on 2026-12-02, data edited 2026-08-31): every TMK parcel and
+# most horizontal CPR (condominium property regime) units, each with the first owner of
+# record. This config reads the TMK parcels (TYPE 'TMK Parcel', '... - STATE', '- COUNTY',
+# '- FEDERAL': 24,790 rows, OWN1 filled on all); hi.kauai.cpr_units (15007_cpr.yaml) reads
+# the CPR units from the same layer. Roadways and non-TMK areas (445 rows) have no owner and
+# are not read. TMK is the 9-digit TMK (county digit 4 + zone, section, plat, parcel) that
+# hi.statewide.parcels calls tmk_txt, so both give 15007-<TMK>. No values, mailing address or
+# tax year in the layer.
+layer_url: https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/Parcels_and_CPRs/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+filter: "TYPE LIKE 'TMK Parcel%'"
+county: {constant: "007"}
+fields:
+  parcel_id: TMK         # 412009019 (integer; 4 TMKs have two polygons: the lowest OBJECTID is kept)
+  owner1: OWN1           # one line; people as 'LAST,FIRST ...', co-owners joined with '&'
+value_basis: "No value fields: TAXACRES / GISACRES, the condominium name (ALTID), the condo-master flag (CDOMSTR) and the non-taxable class (RESTRICT3: condo master, government, DHHL, right of way, utilities) only, none mapped. No assessment rows are written. Values for Kauai are on the county's qPublic site (per parcel) and are not read."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e04b694b330f4b1a8477834eb0ab7d59
+  summary: "County of Kauai GIS (ArcGIS Online user KauaiGIS; accessInformation 'County of Kauai GIS, Real Property Division') public hosted feature service 'Parcels and CPRs', free, no login, token or fee; item modified 2026-09-04. licenseInfo (read 2026-12-02): boundaries for visual reference only, attributes 'for assessment purposes only'; GIS data 'made available solely for informational purposes', not the official representation, no warranty; 'In using the GIS data, users agree to indemnify, defend, and hold harmless the County'. No resale, redistribution, commercial-use or mailing-list clause. Not read through geodata.hawaii.gov's copy (layer 9, which falls under the State of Hawaii web Terms of Use). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free
