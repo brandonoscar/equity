@@ -550,6 +550,32 @@ def test_zipped_csv_drops_paid_off_rows(tmp_path: Path) -> None:
         _rows_of(lien_adapter_for(load_lien_config(bad)), {"DELQ_7.zip": buf.getvalue()})
 
 
+def test_zip_member_wildcard_reads_a_dated_spreadsheet(tmp_path: Path) -> None:
+    import io
+    import zipfile
+
+    cfg = _cfg(tmp_path, api="xlsx", url="https://l.test/Open20261102.zip",
+               zip_member="OpenCertificates*.xlsx", portal=None, dataset=None,
+               county_fips="12073", state="FL", released_on=None, year_dates=["rollyear"],
+               date_field="rollyear", uid=["ceryear", "cernumber"], amount="faceamt",
+               parcel={"kind": "pin", "field": "propertynumber", "county_fips": "12073"},
+               parties=[{"role": "debtor", "name": "ownername"},
+                        {"role": "creditor", "name": "holdername"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    book = _xlsx([["ceryear ", "cernumber ", "rollyear ", "holdername ", "propertynumber ",
+                   "ownername ", "faceamt "],
+                  ["2025", "3377", "2024", "FIG 25, LLC", "     223516  D0490", "SIMPSON DORIS",
+                   "184.75"]])  # fmt: skip
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("OpenCertificates20261102.xlsx", book)
+    out = _rows_of(cls, {"Open20261102.zip": buf.getvalue()})
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert (inst["instrument_number"], str(inst["recorded_on"])) == ("2025-3377", "2024-01-01")
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["12073-223516D0490"]
+    assert {r["raw_name"] for t, r in out if t == "party"} == {"SIMPSON DORIS", "FIG 25, LLC"}
+
+
 def test_list_date_stamps_an_annual_list_and_amounts_sum(tmp_path: Path) -> None:
     import datetime as dt
 

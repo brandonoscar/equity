@@ -67,7 +67,8 @@ rules:
     listing_table: tax_delinquency_snapshot
   # Current debt lists whose names the patterns below miss: weekly, as the other debt lists.
   - match: [fl.miami_dade.code_collections, tn.hamilton.personal_property_taxes,
-            tx.tarrant.mineral_interests]
+            tx.tarrant.mineral_interests, fl.palm_beach.county_held_certificates,
+            fl.sarasota.county_held_certificates]
     every_hours: 168
     mode: rebuild
   # FHFA ZIP5 house price index: a new year is published once a year; check monthly.

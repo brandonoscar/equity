@@ -299,3 +299,7 @@ The owner approved four held sources (API keys stay on hold):
 | Seminole County FL delinquent real estate tax list | Published only as newspaper notices on a third-party notice site (seminolecountyfl.column.us, a JavaScript app); no file. |
 | Escambia County FL tax certificate sale list | Only the 2023 sale PDF is posted (stale). |
 | Miami-Dade Tax Collector delinquent tangible personal property notice | mdctaxcollector.gov answers a Cloudflare challenge (403): not fetched. |
+| Leon County FL Tax Collector certificate lists (open, county-held, redeemed) | **Robots:** the zipped spreadsheets (4,821 open certificates with owner, holder and face amount on 2026-11-02) are served under /Portals/, which leontaxcollector.net/robots.txt disallows. Not fetched. |
+| LienHub county-held certificate lists (Charlotte, Hillsborough and other FL counties) | lienhub.com answers a Cloudflare challenge (403), robots.txt included: not fetched. |
+| Sarasota County FL county-held tax certificates | **Built:** `fl.sarasota.county_held_certificates` (PDF, 232 certificates 2020-2026, $96.6K face), parcel-linked to `fl.statewide.parcels`, in the FL run. |
+| Palm Beach County FL county-held tax certificates | **Built:** `fl.palm_beach.county_held_certificates` (spreadsheet replaced with each update; 831 certificates on 2026-12-02), parcel-linked to `fl.statewide.parcels` (PIN without dashes), in the FL run. |
