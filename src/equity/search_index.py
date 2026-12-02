@@ -1358,9 +1358,10 @@ DEBT_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS
 # parcels, homestead, bankruptcy, transfers after the debt, and the debt's age. Ranked by
 # grade, then known net equity, then debt amount: an ordering of facts, not a score.
 LEADS_SQL = """
-WITH c AS (  -- one state at a time ($state); lead ids are global (numbered over every state)
+WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (every state)
     SELECT * FROM (SELECT row_number() OVER (ORDER BY state, name_key) AS lead_id, *
-                   FROM debtor_owner_candidates) WHERE state = $state
+                   FROM debtor_owner_candidates)
+    WHERE state = $state AND hash(name_key) % $buckets = $bucket
 ), dp AS (
     SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
     FROM (SELECT lead_id, unnest(debtor_refs) AS r FROM c)
@@ -1812,23 +1813,49 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     return int(row[0]) if row else 0
 
 
-def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> None:
-    """(Re)build the stored leads table (LEADS_SQL) one state at a time, so no state's joins
-    spill much to disk, into a new table swapped in at the end: a failed run leaves the old
-    leads in place. It reads debtor_owner_candidates and parcel_equity (compact stores
-    them first)."""
-    sql = "SELECT DISTINCT state FROM debtor_owner_candidates ORDER BY state"
-    states = [str(r[0]) for r in con.execute(sql).fetchall()]
-    con.execute("DROP TABLE IF EXISTS _leads_new")
-    for i, state in enumerate(states):
-        head = "CREATE TABLE _leads_new AS " if i == 0 else "INSERT INTO _leads_new "
-        con.execute(head + LEADS_SQL, {"state": state})
-        con.execute("CHECKPOINT")
-        log(f"leads {state}")
-    if not states:  # no candidates: an empty table with the right columns
-        con.execute("CREATE TABLE _leads_new AS " + LEADS_SQL, {"state": ""})
+LEADS_BUCKET = 25_000  # candidates per leads chunk: New York's 283k at once ran out of disk
+
+
+def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
+                resume: bool = True) -> None:  # fmt: skip
+    """(Re)build the stored leads table (LEADS_SQL) one state at a time, and a big state in
+    name buckets of about LEADS_BUCKET candidates, so no chunk's joins spill much to disk,
+    into a new table swapped in at the end: a failed run leaves the old leads in place.
+    With resume, a rerun after a failure keeps the chunks it finished (_leads_done). It
+    reads debtor_owner_candidates and parcel_equity (compact stores them first)."""
+    sql = "SELECT state, count(*) FROM debtor_owner_candidates GROUP BY state ORDER BY state"
+    chunks = [
+        (str(st), max(1, -(-int(n) // LEADS_BUCKET))) for st, n in con.execute(sql).fetchall()
+    ]
+    have = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    if not (resume and {"_leads_new", "_leads_done"} <= have):
+        con.execute("DROP TABLE IF EXISTS _leads_new")
+        con.execute("CREATE OR REPLACE TABLE _leads_done (state VARCHAR, bucket INTEGER, "
+                    "buckets INTEGER)")  # fmt: skip
+    done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
+        "SELECT state, bucket, buckets FROM _leads_done").fetchall()}  # fmt: skip
+    for state, buckets in chunks:
+        for bucket in range(buckets):
+            if (state, bucket, buckets) in done:
+                continue
+            exists = con.execute("SELECT count(*) FROM duckdb_tables() "
+                                 "WHERE table_name = '_leads_new'").fetchone()  # fmt: skip
+            head = (
+                "INSERT INTO _leads_new " if exists and exists[0] else "CREATE TABLE _leads_new AS "
+            )
+            con.execute(head + LEADS_SQL, {"state": state, "buckets": buckets, "bucket": bucket})
+            con.execute("INSERT INTO _leads_done VALUES (?, ?, ?)", [state, bucket, buckets])
+            con.execute("CHECKPOINT")
+            log(f"leads {state}" + (f" {bucket + 1}/{buckets}" if buckets > 1 else ""))
+    exists = con.execute("SELECT count(*) FROM duckdb_tables() WHERE table_name = '_leads_new'"
+                         ).fetchone()  # fmt: skip
+    if not (exists and exists[0]):  # no candidates: an empty table with the right columns
+        con.execute("CREATE TABLE _leads_new AS " + LEADS_SQL,
+                    {"state": "", "buckets": 1, "bucket": 0})  # fmt: skip
     con.execute("DROP TABLE IF EXISTS leads")
-    con.execute("ALTER TABLE _leads_new RENAME TO leads")
+    con.execute("CREATE TABLE leads AS SELECT * FROM _leads_new ORDER BY lead_id")
+    con.execute("DROP TABLE _leads_new")
+    con.execute("DROP TABLE IF EXISTS _leads_done")
     con.execute("CHECKPOINT")
 
 

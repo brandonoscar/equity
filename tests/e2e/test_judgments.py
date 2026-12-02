@@ -118,3 +118,18 @@ def test_candidates_macro_matches_the_view(con: Any) -> None:
     macro = con.execute(sql.format("debtor_owner_candidates_for('OH')")).fetchall()
     assert view == macro and view
     assert con.execute(sql.format("debtor_owner_candidates_for('TX')")).fetchall() == []
+
+
+def test_leads_in_buckets_match_whole_states(con: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A big state split into name buckets gives the same leads (ids included) as one chunk,
+    and a rerun resumes from the chunks already done."""
+    import equity.search_index as si
+
+    whole = con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall()
+    monkeypatch.setattr(si, "LEADS_BUCKET", 1)  # every candidate its own bucket
+    si.store_leads(con)
+    assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
+    # a failed run leaves _leads_new and _leads_done: the rerun skips the finished chunks
+    calls: list[str] = []
+    si.store_leads(con, log=calls.append, resume=True)
+    assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
