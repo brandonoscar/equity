@@ -79,6 +79,7 @@ from typing import Any, ClassVar
 
 import yaml
 
+from equity.adapters import fixed_width
 from equity.adapters.arcgis import ArcGISError, ArcGISQuery, fetch_all, get_json
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import OVERLAP, RangeClient, Response, window_lines
@@ -366,17 +367,7 @@ def canon(header: str) -> str:
 
 def fixed_rows(lines: list[str], fixed: list[tuple[str, int]]) -> list[dict[str, str]]:
     """Fixed-width lines cut by consecutive (name, width) fields."""
-    out = []
-    for line in lines:
-        line = line.rstrip("\r\n")
-        if not line.strip():
-            continue
-        row, pos = {}, 0
-        for name, width in fixed:
-            row[name] = line[pos : pos + width].strip()
-            pos += width
-        out.append(row)
-    return out
+    return list(fixed_width.rows(lines, fixed_width.widths(fixed)))
 
 
 def _xlsx_col(ref: str) -> int:

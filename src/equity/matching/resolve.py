@@ -2037,8 +2037,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "il.whiteside.parcels", "il.winnebago.parcels"]},
     "KS": {"debtors": ["ks.linn.tax_sale", "ks.wyandotte.tax_sale",
                     "ks.shawnee.sheriff_sales"], "courts": FEDERAL_COURTS,
-           "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.shawnee.parcels",
-                      "ks.wyandotte.parcels"]},
+           "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",
+                      "ks.shawnee.parcels", "ks.wyandotte.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
     # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
@@ -2183,11 +2183,13 @@ STATES: dict[str, dict[str, Any]] = {
     # Hawaii: statewide parcels plus Honolulu's owner tables; no state debt list is loaded,
     # so the national debts and federal courts are what it links.
     "HI": {"debtors": [], "owners": ["hi.statewide.parcels", "hi.honolulu.owners",
-                                     "hi.maui.parcels", "hi.kauai.parcels", "hi.kauai.cpr_units"],
+                                     "hi.maui.parcels", "hi.maui.owners", "hi.kauai.parcels",
+                                     "hi.kauai.cpr_units"],
            "courts": FEDERAL_COURTS},
     # Rhode Island: statewide and Providence parcels, the Secretary of State registry.
     "RI": {"debtors": [], "owners": ["ri.statewide.parcels", "ri.providence.parcels",
-                                     "ri.cranston.parcels", "ri.warwick.parcels"],
+                                     "ri.cranston.parcels", "ri.warwick.parcels",
+                                     "ri.portsmouth.parcels"],
            "courts": FEDERAL_COURTS, "registries": ["ri.sos.business"]},
     # New Jersey statewide: the 16 county sheriff-sale lists (defendants at the property
     # address) and the NJ labor judgments against the statewide parcels (owner names

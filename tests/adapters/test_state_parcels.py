@@ -732,3 +732,95 @@ def test_nyc_bbl10_builds_the_acris_parcel_key() -> None:
     ] * 5
     # the same borough -> SWIS prefixes the NYC lien and deed sources use
     assert {b: BOROUGHS[b][1] for b in NYC_SWIS} == NYC_SWIS
+
+
+def test_parse_mmddyy_uses_the_configured_century_pivot() -> None:
+    from equity.adapters.state_parcels import parse_mmddyy
+
+    assert parse_mmddyy("122019", 40) == date(2019, 12, 20)
+    assert parse_mmddyy("081766", 40) == date(1966, 8, 17)
+    assert parse_mmddyy("010140", 40) == date(1940, 1, 1)  # YY == pivot is 19YY
+    assert parse_mmddyy("010139", 40) == date(2039, 1, 1)
+    assert parse_mmddyy("081766", 70) == date(2066, 8, 17)  # the pivot, not the row, decides
+    for bad in ("000000", "023021", "13011", "1301x9", "", None, "2019-12-20"):
+        assert parse_mmddyy(bad, 40) is None
+
+
+def test_last_document_number_and_mmddyy_date_without_owners(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "deed_number": "DOC", "deed_type": "DT",
+              "deed_date": {"mmddyy": "DD", "century_pivot": 40}}  # fmt: skip
+    types = {"1": ["DEED", "Grant deed"], "4": ["OTHER", "Recorded death certificate"]}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, deed_types=types,
+                                       county={"constant": "061"})))  # fmt: skip
+    out = _rows(cls, [
+        {"OID": 1, "PID": "1", "DOC": "597339", "DT": "1", "DD": "122019"},
+        {"OID": 2, "PID": "2", "DOC": "065024", "DT": "4", "DD": "031466"},
+        {"OID": 3, "PID": "3", "DOC": "111111", "DT": "3", "DD": "122019"},  # unrecorded type
+        {"OID": 4, "PID": "4", "DOC": "222222", "DT": " ", "DD": "122019"},  # blank type
+        {"OID": 5, "PID": "5", "DOC": "333333", "DT": "1", "DD": "000000"},  # no date
+        {"OID": 6, "PID": "6", "DOC": "444444", "DT": "1", "DD": "010139"},  # after the fetch
+        {"OID": 7, "PID": "7", "DOC": "000000", "DT": "1", "DD": "122019"},  # no number
+    ])  # fmt: skip
+    assert not [r for t, r in out if t in ("party", "owner_snapshot")]
+    inst = {r["instrument_uid"]: r for t, r in out if t == "instrument"}
+    links = {r["parcel_uid"]: r for t, r in out if t == "instrument_parcel"}
+    assert sorted(links) == ["54061-1", "54061-2"]
+    one, two = inst[links["54061-1"]["instrument_uid"]], inst[links["54061-2"]["instrument_uid"]]
+    assert (one["instrument_number"], one["book"], one["doc_type"], one["recorded_on"]) == (
+        "597339", None, "DEED", date(2019, 12, 20))  # fmt: skip
+    assert one["doc_type_raw"] == "Grant deed (type 1)"
+    assert (two["doc_type"], two["recorded_on"]) == ("OTHER", date(1966, 3, 14))
+    assert links["54061-1"]["method"] == "assessor_deed_ref"
+
+
+def test_last_deed_book_page_kept_without_owner_names(tmp_path: Path) -> None:
+    """Henrico: book and page, no owner names, dated by an ArcGIS date field."""
+    ms = int(datetime(2024, 9, 25, tzinfo=UTC).timestamp() * 1000)
+    fields = {"parcel_id": "PID", "deed_book": "BK", "deed_page": "PG",
+              "deed_date": {"date_of": "SD"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields, county={"constant": "061"},
+                                       deed_date_min="1800-01-02",
+                                       deed_label="last deed of record")))  # fmt: skip
+    placeholder = int(datetime(1800, 1, 1, tzinfo=UTC).timestamp() * 1000)
+    out = _rows(cls, [
+        {"OID": 1, "PID": "1", "BK": "6600", "PG": "1049", "SD": ms},
+        {"OID": 2, "PID": "2", "BK": "0", "PG": "0", "SD": ms},  # zeros: no reference
+        {"OID": 3, "PID": "3", "BK": "0330", "PG": "0052", "SD": placeholder},
+        {"OID": 4, "PID": "4", "BK": "6600", "PG": None, "SD": ms},  # no page
+        {"OID": 5, "PID": "5", "BK": "6600", "PG": "1", "SD": None},  # no date
+    ])  # fmt: skip
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert (inst["instrument_number"], inst["book"], inst["page"], inst["recorded_on"],
+            inst["doc_type"], inst["doc_type_raw"]) == (
+        None, "6600", "1049", date(2024, 9, 25), "DEED", "last deed of record")  # fmt: skip
+    (link,) = [r for t, r in out if t == "instrument_parcel"]
+    assert link["parcel_uid"] == "54061-1"
+    assert link["evidence"] == {"parcel": "1", "deed": "6600/1049"}
+
+
+def test_deed_book_without_deed_date_stays_on_owner_rows_only(tmp_path: Path) -> None:
+    """Configs that do not map deed_date write exactly what they wrote before."""
+    fields = {"parcel_id": "PID", "owner1": "OWN", "deed_book": "BK", "deed_page": "PG"}
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    out = _rows(cls, [{"OID": 1, "PID": "1", "CO": "061", "OWN": "X", "BK": "1", "PG": "2"},
+                      {"OID": 2, "PID": "2", "CO": "061", "BK": "3", "PG": "4"}])  # fmt: skip
+    assert Counter(t for t, _ in out) == Counter({"source_record": 2, "parcel": 2, "party": 1,
+                                                  "owner_snapshot": 1})  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("over", "message"),
+    [
+        ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D"}}}, "century_pivot"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"mmddyy": "D", "century_pivot": 140}}},
+         "century_pivot"),
+        ({"fields": {"parcel_id": "P", "deed_date": {"ymd": "D"}}}, "deed_date is a field"),
+        ({"fields": {"parcel_id": "P", "deed_type": "T"}, "deed_types": {"1": ["GIFT", "x"]}},
+         "DOC_TYPE"),
+        ({"fields": {"parcel_id": "P"}, "deed_types": {"1": ["DEED", "x"]}}, "fields.deed_type"),
+        ({"deed_date_min": "Jan 1"}, "ISO date"),
+    ],
+)  # fmt: skip
+def test_deed_date_and_type_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
+    with pytest.raises(StateConfigError, match=message):
+        load_config(_cfg(tmp_path, **over))

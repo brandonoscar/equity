@@ -1,0 +1,576 @@
+{
+ "mail": [
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER C83778",
+   "MailState": "",
+   "MailZip": "00000",
+   "OBJECTID": 77755,
+   "TMKfull": "2390010010000"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 46025E",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77756,
+   "TMKfull": "2390010020000"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 21C63E",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77757,
+   "TMKfull": "2390010020001"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER F78CB7",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77758,
+   "TMKfull": "2390010020001"
+  },
+  {
+   "MailAddr": "1806 TEST ST",
+   "MailCity": "",
+   "MailCountry": "CANADA",
+   "MailName": "TESTOWNER EEC586",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77759,
+   "TMKfull": "2390010020001"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 38A1D0",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77760,
+   "TMKfull": "2390010020001"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER BC2F8B",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77761,
+   "TMKfull": "2390010020002"
+  },
+  {
+   "MailAddr": "7314 TEST ST",
+   "MailCity": "KIHEI",
+   "MailCountry": "",
+   "MailName": "TESTOWNER A87F51",
+   "MailState": "HI",
+   "MailZip": "96753",
+   "OBJECTID": 77762,
+   "TMKfull": "2390010020002"
+  },
+  {
+   "MailAddr": "4949 TEST ST",
+   "MailCity": "",
+   "MailCountry": "CANADA",
+   "MailName": "TESTOWNER 307D22",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77763,
+   "TMKfull": "2390010020003"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER E1EC56",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77764,
+   "TMKfull": "2390010020003"
+  },
+  {
+   "MailAddr": "1764 TEST ST",
+   "MailCity": "EUGENE",
+   "MailCountry": "",
+   "MailName": "TESTOWNER CEA37E",
+   "MailState": "OR",
+   "MailZip": "97401",
+   "OBJECTID": 77765,
+   "TMKfull": "2390010020004"
+  },
+  {
+   "MailAddr": "2554 TEST ST",
+   "MailCity": "GLENDALE",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 9E0273",
+   "MailState": "CA",
+   "MailZip": "91202",
+   "OBJECTID": 77766,
+   "TMKfull": "2390010020005"
+  },
+  {
+   "MailAddr": "4295 TEST ST",
+   "MailCity": "EL DORADO HILLS",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 49ECEE",
+   "MailState": "CA",
+   "MailZip": "95762",
+   "OBJECTID": 77767,
+   "TMKfull": "2390010020006"
+  },
+  {
+   "MailAddr": "8784 TEST ST",
+   "MailCity": "BELMONT",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 381E85",
+   "MailState": "CA",
+   "MailZip": "94002",
+   "OBJECTID": 77768,
+   "TMKfull": "2390010020007"
+  },
+  {
+   "MailAddr": "1156 TEST ST",
+   "MailCity": "VANCOUVER",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 389119",
+   "MailState": "WA",
+   "MailZip": "98682",
+   "OBJECTID": 77769,
+   "TMKfull": "2390010020008"
+  },
+  {
+   "MailAddr": "3287 TEST ST",
+   "MailCity": "WAHIAWA",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 00CC43 LLC",
+   "MailState": "HI",
+   "MailZip": "96786",
+   "OBJECTID": 77770,
+   "TMKfull": "2390010020009"
+  },
+  {
+   "MailAddr": "4727 TEST ST",
+   "MailCity": "",
+   "MailCountry": "CANADA",
+   "MailName": "TESTOWNER 861F50",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77771,
+   "TMKfull": "2390010020010"
+  },
+  {
+   "MailAddr": "2188 TEST ST",
+   "MailCity": "BELLEVUE",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 554EA7 INC",
+   "MailState": "WA",
+   "MailZip": "98004",
+   "OBJECTID": 77772,
+   "TMKfull": "2390010020011"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER FFA2B8",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77773,
+   "TMKfull": "2390010020012"
+  },
+  {
+   "MailAddr": "8821 TEST ST",
+   "MailCity": "",
+   "MailCountry": "CANADA",
+   "MailName": "TESTOWNER 5B98EA",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77774,
+   "TMKfull": "2390010020012"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 7750B1",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77775,
+   "TMKfull": "2390010020013"
+  },
+  {
+   "MailAddr": "6785 TEST ST",
+   "MailCity": "PAIA",
+   "MailCountry": "",
+   "MailName": "TESTOWNER BAE5F4",
+   "MailState": "HI",
+   "MailZip": "96779",
+   "OBJECTID": 77776,
+   "TMKfull": "2390010020013"
+  },
+  {
+   "MailAddr": "5151 TEST ST",
+   "MailCity": "",
+   "MailCountry": "CANADA",
+   "MailName": "TESTOWNER 93C175",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77777,
+   "TMKfull": "2390010020014"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 4BA1EB",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77778,
+   "TMKfull": "2390010020014"
+  },
+  {
+   "MailAddr": "2188 TEST ST",
+   "MailCity": "BELLEVUE",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 554EA7 INC",
+   "MailState": "WA",
+   "MailZip": "98004",
+   "OBJECTID": 77779,
+   "TMKfull": "2390010020015"
+  },
+  {
+   "MailAddr": "5077 TEST ST",
+   "MailCity": "HOOD RIVER",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 7C61D9",
+   "MailState": "OR",
+   "MailZip": "97031",
+   "OBJECTID": 77780,
+   "TMKfull": "2390010020016"
+  },
+  {
+   "MailAddr": "1014 TEST ST",
+   "MailCity": "GETTYSBURG",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 2463B3",
+   "MailState": "PA",
+   "MailZip": "17325",
+   "OBJECTID": 77781,
+   "TMKfull": "2390010020017"
+  },
+  {
+   "MailAddr": "4933 TEST ST",
+   "MailCity": "DALY CITY",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 89E1D8 LLC",
+   "MailState": "CA",
+   "MailZip": "94015",
+   "OBJECTID": 77782,
+   "TMKfull": "2390010020018"
+  },
+  {
+   "MailAddr": "8539 TEST ST",
+   "MailCity": "FORT COLLINS",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 21EE47",
+   "MailState": "CO",
+   "MailZip": "80526",
+   "OBJECTID": 77783,
+   "TMKfull": "2390010020019"
+  },
+  {
+   "MailAddr": "7272 TEST ST",
+   "MailCity": "BELLEVUE",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 914170",
+   "MailState": "WA",
+   "MailZip": "98004",
+   "OBJECTID": 77784,
+   "TMKfull": "2390010020020"
+  },
+  {
+   "MailAddr": "5831 TEST ST",
+   "MailCity": "",
+   "MailCountry": "CANADA",
+   "MailName": "TESTOWNER 0C1592",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77785,
+   "TMKfull": "2390010020021"
+  },
+  {
+   "MailAddr": "155 TEST ST",
+   "MailCity": "FORT COLLINS",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 1B6A78 LLC",
+   "MailState": "CO",
+   "MailZip": "80525",
+   "OBJECTID": 77786,
+   "TMKfull": "2390010020022"
+  },
+  {
+   "MailAddr": "3936 TEST ST",
+   "MailCity": "SAN JOSE",
+   "MailCountry": "",
+   "MailName": "TESTOWNER BFE531 LLC",
+   "MailState": "CA",
+   "MailZip": "95138",
+   "OBJECTID": 77787,
+   "TMKfull": "2390010020023"
+  },
+  {
+   "MailAddr": "8964 TEST ST",
+   "MailCity": "KIHEI",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 5A9CA0",
+   "MailState": "HI",
+   "MailZip": "96753",
+   "OBJECTID": 77788,
+   "TMKfull": "2390010020024"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER B1B471",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77789,
+   "TMKfull": "2390010020025"
+  },
+  {
+   "MailAddr": "1590 TEST ST",
+   "MailCity": "SAINT CLAIR",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 3259AE",
+   "MailState": "MI",
+   "MailZip": "48079",
+   "OBJECTID": 77790,
+   "TMKfull": "2390010020025"
+  },
+  {
+   "MailAddr": "",
+   "MailCity": "",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 1FBC56",
+   "MailState": "",
+   "MailZip": "",
+   "OBJECTID": 77791,
+   "TMKfull": "2390010020026"
+  },
+  {
+   "MailAddr": "8964 TEST ST",
+   "MailCity": "KIHEI",
+   "MailCountry": "",
+   "MailName": "TESTOWNER C1558B",
+   "MailState": "HI",
+   "MailZip": "96753",
+   "OBJECTID": 77792,
+   "TMKfull": "2390010020026"
+  },
+  {
+   "MailAddr": "4193 TEST ST",
+   "MailCity": "PORT TOWNSEND",
+   "MailCountry": "",
+   "MailName": "TESTOWNER 4C047F",
+   "MailState": "WA",
+   "MailZip": "98368",
+   "OBJECTID": 77793,
+   "TMKfull": "2390010020027"
+  }
+ ],
+ "owners": [
+  {
+   "OBJECTID": 44182,
+   "Owner": "TESTOWNER C83778",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010010000"
+  },
+  {
+   "OBJECTID": 44183,
+   "Owner": null,
+   "OwnerType": null,
+   "TMKfull": "2390010010004"
+  },
+  {
+   "OBJECTID": 44184,
+   "Owner": "TESTOWNER 46025E",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020000"
+  },
+  {
+   "OBJECTID": 44185,
+   "Owner": "TESTOWNER 21C63E",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020001"
+  },
+  {
+   "OBJECTID": 44186,
+   "Owner": "TESTOWNER BC2F8B",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020002"
+  },
+  {
+   "OBJECTID": 44187,
+   "Owner": "TESTOWNER 307D22",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020003"
+  },
+  {
+   "OBJECTID": 44188,
+   "Owner": "TESTOWNER CEA37E",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020004"
+  },
+  {
+   "OBJECTID": 44189,
+   "Owner": "TESTOWNER 9E0273",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020005"
+  },
+  {
+   "OBJECTID": 44190,
+   "Owner": "TESTOWNER 49ECEE",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020006"
+  },
+  {
+   "OBJECTID": 44191,
+   "Owner": "TESTOWNER 381E85",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020007"
+  },
+  {
+   "OBJECTID": 44192,
+   "Owner": "TESTOWNER 389119",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020008"
+  },
+  {
+   "OBJECTID": 44193,
+   "Owner": "TESTOWNER 00CC43 LLC",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020009"
+  },
+  {
+   "OBJECTID": 44194,
+   "Owner": "TESTOWNER 861F50",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020010"
+  },
+  {
+   "OBJECTID": 44195,
+   "Owner": "TESTOWNER 554EA7 INC",
+   "OwnerType": "TIMESHARE PLAN MANAGER",
+   "TMKfull": "2390010020011"
+  },
+  {
+   "OBJECTID": 44196,
+   "Owner": "TESTOWNER FFA2B8",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020012"
+  },
+  {
+   "OBJECTID": 44197,
+   "Owner": "TESTOWNER 7750B1",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020013"
+  },
+  {
+   "OBJECTID": 44198,
+   "Owner": "TESTOWNER 93C175",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020014"
+  },
+  {
+   "OBJECTID": 44199,
+   "Owner": "TESTOWNER 554EA7 INC",
+   "OwnerType": "TIMESHARE PLAN MANAGER",
+   "TMKfull": "2390010020015"
+  },
+  {
+   "OBJECTID": 44200,
+   "Owner": "TESTOWNER 7C61D9",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020016"
+  },
+  {
+   "OBJECTID": 44201,
+   "Owner": "TESTOWNER 2463B3",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020017"
+  },
+  {
+   "OBJECTID": 44202,
+   "Owner": "TESTOWNER 89E1D8 LLC",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020018"
+  },
+  {
+   "OBJECTID": 44203,
+   "Owner": "TESTOWNER 21EE47",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020019"
+  },
+  {
+   "OBJECTID": 44204,
+   "Owner": "TESTOWNER 914170",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020020"
+  },
+  {
+   "OBJECTID": 44205,
+   "Owner": "TESTOWNER 0C1592",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020021"
+  },
+  {
+   "OBJECTID": 44206,
+   "Owner": "TESTOWNER 1B6A78 LLC",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020022"
+  },
+  {
+   "OBJECTID": 44207,
+   "Owner": "TESTOWNER BFE531 LLC",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020023"
+  },
+  {
+   "OBJECTID": 44208,
+   "Owner": "TESTOWNER 5A9CA0",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020024"
+  },
+  {
+   "OBJECTID": 44209,
+   "Owner": "TESTOWNER B1B471",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020025"
+  },
+  {
+   "OBJECTID": 44210,
+   "Owner": "TESTOWNER 1FBC56",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020026"
+  },
+  {
+   "OBJECTID": 44211,
+   "Owner": "TESTOWNER 4C047F",
+   "OwnerType": "FEE OWNER",
+   "TMKfull": "2390010020027"
+  }
+ ]
+}
