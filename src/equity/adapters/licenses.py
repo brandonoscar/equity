@@ -7,8 +7,9 @@ added:
 
   business       one row per license record: sos_id = `id_prefix` + the record key, name =
                  the first non-empty `license.name` column (trade name, business name) else
-                 the first holder's name, status, formed_on = first issue date, principal and
-                 mailing address
+                 the first holder's name (with `name_first_holder`, the name the first
+                 `holders` entry reads from the record's rows), status, formed_on = first
+                 issue date, principal and mailing address
   party          each holder (licensee, owner, qualifier, principal...) as printed
   business_role  holder -> license, role from config (mostly 'other'), title = the holder
                  title plus the license type ("LICENSEE: Electrician")
@@ -33,7 +34,10 @@ text in every dataset so ranges agree.
            is planned as byte windows found by 1-byte Range probes (never by downloading
            it) and a window holds the lines that start inside it, so a large file is read
            a part at a time. A fixture (`limit`) reads the file's first bytes with a Range
-           request (all of it if ranges are ignored).
+           request (all of it if ranges are ignored). With `zip_member` (a shell pattern),
+           each URL is a zip archive read whole once per adapter instance (a zip cannot be
+           read by byte ranges) and the matching member is the CSV; it is planned as
+           windows of `rows_per_part` data rows (default 100,000).
 
 Every row becomes a dict of text keyed by column name, so the license mapping is the same
 for both. Terms: `cost_model` (default free), `use_restrictions` (tags as in the parcel
@@ -52,10 +56,12 @@ import csv
 import io
 import json
 import re
+import zipfile
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
+from fnmatch import fnmatch
 from functools import cache
 from pathlib import Path
 from typing import Any, ClassVar
@@ -317,6 +323,7 @@ class LicenseConfig:
     status: str | None
     status_value: str | None
     issued_on: str | None
+    name_first_holder: bool
     latest_by: str | None
     address: AddressSpec | None
     mailing: AddressSpec | None
@@ -329,6 +336,8 @@ class LicenseConfig:
     delimiter: str = ","
     encoding: str = "utf-8-sig"
     chunk_bytes: int | None = None
+    zip_member: str | None = None
+    rows_per_part: int = 100_000
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
     robots_checked_on: date | None = None
@@ -350,11 +359,13 @@ class LicenseConfig:
 _TOP = {"source_id", "state", "jurisdiction", "portal", "dataset", "key", "key_is_number",
         "record_key", "id_prefix", "terms_url", "terms_summary", "checked_on", "license",
         "holders", "related", "pii_fields", "fetch", "urls", "columns", "delimiter",
-        "encoding", "chunk_bytes", "cost_model", "use_restrictions",
+        "encoding", "chunk_bytes", "zip_member", "rows_per_part", "cost_model",
+        "use_restrictions",
         "robots_checked_on"}  # fmt: skip
 FETCHES = {"socrata": "api", "csv": "bulk"}  # fetch -> access_method
 COST_MODELS = frozenset({"free", "fee", "paid"})
-_LICENSE = {"name", "number", "type", "type_value", "status", "status_value", "issued_on",
+_LICENSE = {"name", "name_first_holder", "number", "type", "type_value", "status",
+            "status_value", "issued_on",
             "expires_on", "latest_by", "address", "mailing"}  # fmt: skip
 
 
@@ -391,6 +402,8 @@ def load_license(path: Path) -> LicenseConfig:
         raise LicenseConfigError(f"{path.name}: a socrata source needs portal and dataset")
     if fetch != "socrata" and (not urls or related):
         raise LicenseConfigError(f"{path.name}: a {fetch} source needs urls and no related")
+    if d.get("zip_member") and d.get("chunk_bytes"):
+        raise LicenseConfigError(f"{path.name}: zip_member and chunk_bytes do not mix")
     if str(d.get("cost_model", "free")) not in COST_MODELS:
         raise LicenseConfigError(f"{path.name}: cost_model must be one of {sorted(COST_MODELS)}")
     return LicenseConfig(
@@ -402,12 +415,14 @@ def load_license(path: Path) -> LicenseConfig:
         checked_on=d["checked_on"], name=_cols(lic.get("name")), number=lic.get("number"),
         type=lic.get("type"), type_value=lic.get("type_value"), status=lic.get("status"),
         status_value=lic.get("status_value"), issued_on=lic.get("issued_on"),
+        name_first_holder=bool(lic.get("name_first_holder", False)),
         latest_by=lic.get("latest_by"), address=AddressSpec.parse(lic.get("address")),
         mailing=AddressSpec.parse(lic.get("mailing")), holders=holders,
         related=tuple(related), pii_fields=tuple(d.get("pii_fields") or ()),
         fetch=fetch, urls=urls, columns=_cols(d.get("columns")),
         delimiter=str(d.get("delimiter", ",")), encoding=str(d.get("encoding", "utf-8-sig")),
         chunk_bytes=int(d["chunk_bytes"]) if d.get("chunk_bytes") else None,
+        zip_member=d.get("zip_member"), rows_per_part=int(d.get("rows_per_part", 100_000)),
         cost_model=str(d.get("cost_model", "free")),
         use_restrictions=tuple(sorted(d.get("use_restrictions") or ())),
         robots_checked_on=d.get("robots_checked_on"),
@@ -426,6 +441,7 @@ class LicenseAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.client = client or RangeClient(min_interval_s=1.0, timeout_s=300.0)
+        self._zips: dict[str, list[dict[str, str]]] = {}  # url -> rows of its zip member
 
     def source_row(self) -> Mapping[str, Any]:
         c = self.config
@@ -449,7 +465,12 @@ class LicenseAdapter(Adapter):
         c = self.config
         if c.fetch != "socrata":
             for u in c.urls:
-                yield from self._file_windows(u)
+                if c.zip_member:
+                    n = len(self._zip_rows(u))
+                    for at in range(0, max(n, 1), c.rows_per_part):
+                        yield {"url": u, "row_lo": str(at), "row_hi": str(at + c.rows_per_part)}
+                else:
+                    yield from self._file_windows(u)
             return
         expr = c.key_expr(c.key)
         firsts: list[str] = []
@@ -523,10 +544,40 @@ class LicenseAdapter(Adapter):
         first = head.content.split(b"\n", 1)[0].decode(self.config.encoding, "replace")
         return [h.strip() for h in next(csv.reader([first], delimiter=self.config.delimiter))]
 
+    def _zip_rows(self, url: str) -> list[dict[str, str]]:
+        """The data rows of the zip member matching `zip_member`, read once per instance."""
+        if url not in self._zips:
+            resp = self.client.get(url)
+            if resp.status != 200:
+                raise RuntimeError(f"HTTP {resp.status} from {url}")
+            with zipfile.ZipFile(io.BytesIO(resp.content)) as z:
+                names = sorted(n for n in z.namelist() if fnmatch(n, self.config.zip_member or ""))
+                if not names:
+                    raise RuntimeError(f"{url}: no member matches {self.config.zip_member!r}")
+                data = z.read(names[0])
+            self._zips[url] = self._parse(data, None)
+        return self._zips[url]
+
+    def _parse(self, data: bytes, limit: int | None) -> list[dict[str, str]]:
+        c = self.config
+        text = data.decode(c.encoding, "replace")
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter=c.delimiter)
+        header = list(c.columns) or [h.strip() for h in next(reader, [])]
+        rows = []
+        for r in reader:
+            if any(v.strip() for v in r):
+                rows.append(dict(zip(header, (v.strip() for v in r), strict=False)))
+            if limit and len(rows) >= limit:
+                break
+        return rows
+
     def _csv_rows(
         self, url: str, limit: int | None, window: tuple[int, int] | None = None
     ) -> list[dict[str, str]]:
         c = self.config
+        if c.zip_member:
+            rows = self._zip_rows(url)
+            return rows[window[0] : window[1]] if window else rows[: limit or None]
         if window is not None:
             header = self._header(url)
             data = self._window(url, *window)
@@ -560,8 +611,17 @@ class LicenseAdapter(Adapter):
         url = p.get("url") or c.urls[0]
         limit = int(p["limit"]) if "limit" in p else None
         window = (int(p["lo"]), int(p["hi"])) if "lo" in p and "limit" not in p else None
+        if "row_lo" in p and "limit" not in p:
+            lo, hi = int(p["row_lo"]), int(p["row_hi"])
+            rows = self._csv_rows(url, None, (lo, hi))
+            body: dict[str, Any] = {"url": url, "rows": rows, "row_lo": lo, "row_hi": hi}
+            return Fetched(
+                source_id=c.source_id, request=f"{url}#rows={lo}-{hi - 1}",
+                retrieved_at=datetime.now(UTC), http_status=200, content=canonical_json(body),
+                content_type="application/json",
+            )  # fmt: skip
         rows = self._csv_rows(url, limit, window)
-        body: dict[str, Any] = {"url": url, "rows": rows}
+        body = {"url": url, "rows": rows}
         asked = url
         if window is not None:
             body.update(lo=window[0], hi=window[1])
@@ -574,7 +634,8 @@ class LicenseAdapter(Adapter):
     def fetch(self, request: FetchRequest) -> Fetched:
         """socrata params: lo, hi (key range; empty hi = open end); limit (fixtures).
         csv params: url (one of `urls`; default the first); lo, hi (byte window, with
-        `chunk_bytes`); limit (fixtures: the file's first rows)."""
+        `chunk_bytes`); row_lo, row_hi (row window, with `zip_member`); limit (fixtures:
+        the file's first rows)."""
         c = self.config
         if c.fetch != "socrata":
             return self._fetch_file(request)
@@ -661,6 +722,8 @@ class LicenseAdapter(Adapter):
         name = next(
             (n for col in c.name if (n := _text(first.get(col))) and names_someone(n)), None
         )
+        if name is None and c.name_first_holder and c.holders:
+            name = next((got[0] for r in rows for got in holders_of(r, c.holders[0])), None)
         if name is None and holders:
             name = sorted(holders, key=lambda h: (h[0], h[2]))[0][2]
         if name is None:
@@ -742,7 +805,7 @@ class LicenseAdapter(Adapter):
         c = self.config
         try:
             rows = self._csv_rows(c.urls[0], 5)
-        except (RuntimeError, ValueError, OSError) as e:
+        except (RuntimeError, ValueError, OSError, zipfile.BadZipFile) as e:
             return HealthReport(c.source_id, False, datetime.now(UTC), str(e)[:200], ())
         ok = bool(rows) and c.key in rows[0]
         shape = tuple(sorted(rows[0])) if ok else ()

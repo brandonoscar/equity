@@ -463,3 +463,67 @@ def test_chicago_owners_map_to_roles() -> None:
     f = Fetched(cls.source_id, path.as_uri(), AT, 200, path.read_bytes(), "")
     roles = Counter(r.row["role"] for r in cls().normalize(f) if r.table == "business_role")
     assert roles["officer"] > 0 and roles["other"] > 0
+
+
+ZIP_URL = "https://x.test/list.zip"
+
+
+def _zipped(members: dict[str, bytes]) -> bytes:
+    import io
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for name, data in members.items():
+            z.writestr(name, data)
+    return buf.getvalue()
+
+
+def test_csv_zip_member_is_read_once_and_planned_in_row_windows(tmp_path: Path) -> None:
+    data = b"num,holder,occ\n" + b"".join(b"%d,P%d,X\n" % (i, i) for i in range(1, 8))
+    archive = _zipped({"readme.txt": b"layout", "List.csv": data})
+    cls = _csv_adapter(tmp_path, urls=[ZIP_URL], columns=None, encoding="utf-8",
+                       zip_member="*.csv", rows_per_part=3)  # fmt: skip
+    fake = FakeFiles({ZIP_URL: archive})
+    a = cls(fake)  # type: ignore[arg-type]
+    parts = list(a.partitions())
+    assert [(p["row_lo"], p["row_hi"]) for p in parts] == [("0", "3"), ("3", "6"), ("6", "9")]
+    got: list[str] = []
+    for p in parts:
+        f = a.fetch(FetchRequest(p))
+        assert f.request == f"{ZIP_URL}#rows={p['row_lo']}-{int(p['row_hi']) - 1}"
+        got += [r["num"] for r in json.loads(f.content)["rows"]]
+    assert got == [str(i) for i in range(1, 8)]
+    assert fake.calls == [ZIP_URL]  # the archive is downloaded once, never by byte ranges
+    fresh = cls(FakeFiles({ZIP_URL: archive}))  # type: ignore[arg-type]
+    first = json.loads(fresh.fetch(FetchRequest({"limit": "2"})).content)
+    assert [r["num"] for r in first["rows"]] == ["1", "2"]
+    assert cls(FakeFiles({ZIP_URL: archive})).health().ok  # type: ignore[arg-type]
+    empty = _csv_adapter(tmp_path, urls=[ZIP_URL], columns=None, zip_member="*.dat")
+    with pytest.raises(RuntimeError, match="no member matches"):
+        empty(FakeFiles({ZIP_URL: archive})).fetch(FetchRequest({"limit": "1"}))  # type: ignore[arg-type]
+    broken = cls(FakeFiles({ZIP_URL: b"not a zip"})).health()  # type: ignore[arg-type]
+    assert not broken.ok
+
+
+def test_csv_zip_member_and_byte_windows_do_not_mix(tmp_path: Path) -> None:
+    with pytest.raises(LicenseConfigError, match="do not mix"):
+        _csv_adapter(tmp_path, zip_member="*.csv", chunk_bytes=100)
+
+
+def test_name_first_holder_names_the_license_after_its_licensee(tmp_path: Path) -> None:
+    data = b"num,last,first,rel_last,rel_type\n9,ZED CORP,,ABLE,Officer\n"
+    holders = [
+        {"role": "other", "title": "LICENSEE", "parts": {"last": "last", "first": "first"}},
+        {"role": "other", "title_field": "rel_type", "with_type": False,
+         "parts": {"last": "rel_last"}},
+    ]  # fmt: skip
+    lic = {"type_value": "Corporation", "name_first_holder": True}
+    cls = _csv_adapter(tmp_path, columns=None, encoding="utf-8", holders=holders, license=lic,
+                       record_key=["num"])  # fmt: skip
+    body = json.loads(cls(FakeFiles({CSV_URL: data})).fetch(FetchRequest({})).content)  # type: ignore[arg-type]
+    names = [r["name"] for tb, r in _norm(cls, body) if tb == "business"]
+    assert names == ["ZED CORP"]  # not ABLE, who sorts first
+    plain = _csv_adapter(tmp_path, columns=None, encoding="utf-8", holders=holders,
+                         license={"type_value": "Corporation"}, record_key=["num"])  # fmt: skip
+    assert [r["name"] for tb, r in _norm(plain, body) if tb == "business"] == ["ABLE"]

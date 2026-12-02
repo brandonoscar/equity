@@ -1,0 +1,33 @@
+# California Department of Real Estate licensee list (secure.dre.ca.gov/datafile/CurrList.zip,
+# "Updated Daily"): every current salesperson, broker, corporation and corporate officer,
+# 425,517 rows for 402,781 licences on 2026-12-02. One row per licence and relationship:
+# the licensee (last name or company name, first and middle names, suffix), licence type and
+# status ('Licensed', 'Licensed NBA' = no broker affiliation), dates printed YYYYMMDD, the
+# related licence (employing broker or corporation, or the corporation's officer) and the
+# address of record. The zip holds one CSV (71 MB); it is read whole and planned in windows of
+# 100,000 rows. Layout: DRE Form RE 776.
+source_id: ca.dre.licensees
+state: CA
+jurisdiction: "06"
+fetch: csv
+urls: [https://secure.dre.ca.gov/datafile/CurrList.zip]
+zip_member: "*.csv"
+rows_per_part: 100000
+encoding: utf-8-sig
+key: lic_number
+record_key: [lic_number]
+id_prefix: "CA-DRE:"
+terms_url: https://www.dre.ca.gov/Licensees/ExamineeLicenseeListDataFiles.html
+terms_summary: "DRE: 'Lists of non-confidential examinee or licensee information may be downloaded free of charge'; no login or request. Only the examinee list carries a use limit (Civil Code 1798.61(b)) and it is not read. robots.txt disallows /images, /files/db, /css, /js only."
+checked_on: 2026-12-02
+license:
+  name_first_holder: true  # the licensee, not the related officer or employing broker
+  type: lic_type
+  status: lic_status
+  issued_on: original_date_of_license
+  latest_by: lic_effective_date
+  address: {street: [address_1, address_2], city: city, state: state, zip: zip_code}
+holders:
+  - {role: other, title: LICENSEE, parts: {last: lastname_primary, first: firstname_secondary, suffix: name_suffix}, address: {street: [address_1, address_2], city: city, state: state, zip: zip_code}}
+  - {role: other, title_field: related_lic_type, with_type: false, parts: {last: related_lastname_primary, first: related_firstname_secondary, suffix: related_name_suffix}}
+pii_fields: [lastname_primary, firstname_secondary, name_suffix, related_lastname_primary, related_firstname_secondary, related_name_suffix, address_1, address_2]
