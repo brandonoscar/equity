@@ -12,6 +12,10 @@
 # Sources: research_notes/Data source gap analysis/courts.md section 6. Rows with
 # statute_text_checked were re-read against statute text on 2026-11-25 (still unverified by
 # the owner); docs/sol_schema_proposal.md proposes the dated rule layout sol.yaml needs.
+# Cited detail (statute quote, URL, confidence, approved_by) for FL OH LA NY NJ IN MI GA AL TX
+# CA NC SC PA WV, plus tolling, old-mortgage, TBE, HOA, surplus and assignment rules, is in
+# config/state_rules_proposed.yaml (draft for Trey; docs/state_rules_draft.md). Where a row
+# here differs from it, the difference is noted there under `disagreement`.
 
 schema_version: 1
 sources:
