@@ -1,0 +1,35 @@
+source_id: il.chicago.building_violations
+state: IL
+county_fips: "17031"
+# City of Chicago Department of Buildings "Building Violations" (data.cityofchicago.org
+# 22u3-xenr, 2,038,596 violations 2006-01 to 2026-11 on 2026-12-01, updated daily): every
+# violation cited at an inspection, with the violation code, description and ordinance, its
+# status (OPEN, COMPLIED, NO ENTRY) and status date, the inspection number, status and
+# category, the bureau, and the building's street address. No owner and no PIN are
+# published: OTHER instruments in Cook County, in no match run; the building is found by its
+# address (the CITED PROPERTY party, as for ny.syracuse.code_violations). The inspector's
+# free-text comments are not read.
+portal: https://data.cityofchicago.org
+dataset: 22u3-xenr
+where: "violation_date IS NOT NULL"
+order_by: [id]
+select: [id, violation_date, violation_code, violation_status, violation_status_date,
+         violation_description, violation_ordinance, inspection_number, inspection_status,
+         inspection_category, department_bureau, address, property_group]
+date_field: violation_date
+partition: year
+first_year: 2006
+uid: id
+doc_type: OTHER
+doc_type_raw: {field: violation_description}
+parties:
+  - role: other                 # the cited building; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city_const: CHICAGO, state_const: IL}
+extra_pii: [address]
+terms:
+  url: https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html
+  summary: "City of Chicago Data Portal (Socrata), Department of Buildings, public, no login; no license tag on the dataset (read 2026-12-01). City of Chicago data terms of use: provided as is, free to use; no commercial-use or redistribution restriction. The dataset notes the data are historical and not for real estate transactions. data.cityofchicago.org/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

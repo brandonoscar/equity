@@ -1873,12 +1873,14 @@ STATES: dict[str, dict[str, Any]] = {
                 "record_owners": ["la.nola.permits"]},
     # Cincinnati lot abatement cites the property's address only: its parcel is found by
     # situs address (LOTS_SQL) and the charge is owed by that parcel's owner.
-    "OH": {"debtors": ["oh.cleveland.civil_tickets",
-                    "oh.cincinnati.lot_abatement", "oh.clermont.tax_delinquent",
+    # Cincinnati code cases count only once their costs are assessed on the tax bill.
+    "OH": {"debtors": ["oh.cleveland.civil_tickets", "oh.cincinnati.code_enforcement",
+                       "oh.cincinnati.lot_abatement", "oh.clermont.tax_delinquent",
                        "oh.hamilton.delinquent_taxes", "oh.lucas.forfeited_land_sale",
                        "oh.mahoning.delinquent_taxes", "oh.medina.delinquent_taxes"],
            "owners": ["oh.clermont.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                       "oh.statewide.parcels"],
+           "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
            "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",

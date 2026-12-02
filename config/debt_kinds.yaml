@@ -322,3 +322,5 @@ sources:
   pa.philadelphia.sheriff_sales: foreclosure
   va.norfolk.tax_delinquent: tax_delinquency
   wa.king.tax_foreclosure_parcels: tax_delinquency
+  # Cincinnati code cases whose costs were assessed on the tax bill (run filter STATUTORY_LIEN)
+  oh.cincinnati.code_enforcement: code_enforcement_charge

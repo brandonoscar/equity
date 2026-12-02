@@ -126,9 +126,22 @@ rules:
             oh.columbus.code_enforcement, oh.cuyahoga.parcel_sales, oh.franklin.auditor_permits,
             oh.franklin.rental_contacts, oh.franklin.transfers_010,
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
-            oh.stark.property_sales]
+            oh.stark.property_sales, il.chicago.building_violations,
+            oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
+            mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
+            mo.atc.out_of_business_licenses, mo.atc.temporary_licenses]
     every_hours: 168
     mode: rebuild
+  # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
+  # added each year): monthly.
+  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels]
+    every_hours: 720
+    mode: rebuild
+  # Kansas City dangerous buildings: a short current list, kept day by day.
+  - match: [mo.kansas_city.dangerous_buildings]
+    every_hours: 24
+    mode: listing
+    listing_table: instrument
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
