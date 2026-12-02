@@ -236,6 +236,23 @@ value minus only what is senior to it) and ranks on it where known. The `forensi
 skill and the `asset-trace` workflow (gather, investigate, a skeptic per finding, dossier
 under `data/derived/forensic/`) build on these; the `equity-tools` MCP server exposes them.
 
+## FollowTheMoney export (OpenAleph and other FtM tools)
+
+`uv run python -m equity.ftm --ref <source_id:party_id>` or `--lead <lead_id>` writes what the
+index holds as FollowTheMoney entities (one JSON object per line) under `data/derived/ftm/`:
+the party (Person, Company or LegalEntity), its addresses, parcels (RealEstate) and Ownership
+links, debts (Debt: debtor, amount, recording date, document id), court cases
+(CourtCase, CourtCaseParty) and business roles (Directorship). Every entity names its source
+in `publisher`; ids are deterministic, so repeated exports merge. `--creditors` also names
+each debt's creditor (a scan by document: minutes on a cold national index).
+
+FtM is the MIT-licensed data model of OpenAleph (MIT), OpenSanctions and OCCRP's tools, so
+the file loads into an OpenAleph collection with its client's entity-import command, or into
+any FtM tool, for cross-referencing against other collections. The FtM library itself is not
+a dependency (it pulls in an LGPL package); the entities' schemas and property names were
+checked against FtM 4.11's schema files. Exports refuse names on a suppression list, never
+include restricted debt kinds, and are recorded in the action log.
+
 ## Watchlists
 
 `uv run python -m equity.watch` checks `config/private/watchlist.yaml` (git-ignored; template
