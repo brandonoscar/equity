@@ -12,6 +12,11 @@
 # Sources: research_notes/Data source gap analysis/courts.md section 6. Rows with
 # statute_text_checked were re-read against statute text on 2026-11-25 (still unverified by
 # the owner); docs/sol_schema_proposal.md proposes the dated rule layout sol.yaml needs.
+# Fields added 2026-12-01 (research_notes/State by state gaps and risks/judgment_lien_law_by_state.md):
+#   lien_created_by codes C (certificate with the court clerk, OH) and E (recorded execution, ME);
+#   lien_scope: statewide | county | town where it differs from county-by-county;
+#   homestead_blocks_lien: true where the lien does not attach to the homestead at all (the
+#   exemption otherwise only limits a forced sale). Unset means unknown.
 
 schema_version: 1
 sources:
@@ -65,6 +70,7 @@ states:
   CT:  # TODO(Brandon): review
     lien_created_by: "R"
     lien_instrument: "Judgment lien certificate on town land records (CGS 52-380a)"
+    lien_scope: "town"  # each town's land records; the SOTS filings (ct.sots.liens, 52-355a) reach personal property only, not land
     duration_and_renewal: "Lien 20 yrs (52-380a)"
     homestead: "$250,000 (52-352b(t))"
     post_judgment_interest: "Up to 10% discretionary (37-3a)"
@@ -89,6 +95,7 @@ states:
     duration_and_renewal: "Lien expires after 20 yrs (55.081); 10 yrs + re-record (55.10, reported)"
     homestead: "No $ cap, acreage (Const. art. X § 4)"
     post_judgment_interest: "Quarterly CFO rate (55.03)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Fla. Const. art. X § 4 (case law and secondary sources)
     verified: false
   GA:  # TODO(Brandon): review
     lien_created_by: "D/R"
@@ -133,6 +140,7 @@ states:
     duration_and_renewal: "Lien 10 yrs from judgment; judgment 20 yrs (624.23, 614.1)"
     homestead: "No $ cap, acreage (561.2)"
     post_judgment_interest: "Treasury-based (535.3)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Iowa Code 561.16 (statute text read)
     verified: false
   KS:  # TODO(Brandon): review
     lien_created_by: "D"
@@ -157,9 +165,9 @@ states:
     post_judgment_interest: "Annual rate set by Commissioner (R.S. 13:4202)"
     verified: false
   ME:  # TODO(Brandon): review
-    lien_created_by: "R"
-    lien_instrument: "Writ of execution recorded in registry of deeds (14 MRSA 4651-A)"
-    duration_and_renewal: "Lien 20 yrs from filing of writ; renew once 20"
+    lien_created_by: "E"  # a lien only by recording the execution (14 MRSA 4651-A); was "R"
+    lien_instrument: "Writ of execution or attested copy recorded in registry of deeds within 3 yrs of issuance (14 MRSA 4651-A)"
+    duration_and_renewal: "Lien duration not confirmed (this draft said 20 yrs from filing of writ, renew once 20)"
     homestead: "$188,550 (tit. 14 § 4422(1))"
     post_judgment_interest: "1-yr T-bill + 6% (14 MRSA 1602-C)"
     verified: false
@@ -174,7 +182,7 @@ states:
     lien_created_by: "X"
     lien_instrument: "No general judgment lien; levy of execution / attachment recorded (MGL c.236 § 4)"
     duration_and_renewal: "Presumed paid after 20 yrs (c.260 § 20)"
-    homestead: "$1,000,000 (declared homestead, c.188)"
+    homestead: "$125,000 automatic; $500,000 with a declared homestead (c.188 §§ 1-5); NCLC lists up to $1,000,000 declared for elderly/disabled owners, unconfirmed (matches exemptions_proposed.yaml; was $1,000,000 here, 2026-12-01)"
     post_judgment_interest: "12% (c.231 § 6B/6C)"
     verified: false
   MI:  # TODO(Brandon): review
@@ -242,6 +250,7 @@ states:
   NJ:  # TODO(Brandon): review
     lien_created_by: "D"
     lien_instrument: "Docketing in Superior Court Civil Judgment and Order Docket, statewide (2A:16-1)"
+    lien_scope: "statewide"  # one docketing reaches land in every county
     duration_and_renewal: "Judgment 20 yrs; renewable (2A:14-5)"
     homestead: "No protection"
     post_judgment_interest: "Court-rule rate based on Cash Management Fund (R. 4:42-11)"
@@ -275,9 +284,10 @@ states:
     homestead: "$150,000 (47-18-01)"
     post_judgment_interest: "Prime-based annual (28-20-34)"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: NDCC 47-18-01 (statute text read)
     verified: false
   OH:  # TODO(Brandon): review
-    lien_created_by: "R/D"  # certificate with the court clerk (proposed code C)
+    lien_created_by: "C"  # certificate of judgment with the common pleas clerk; was "R/D"
     lien_instrument: "Certificate of judgment filed with the common pleas court clerk of each county, not the recorder (2329.02)"
     duration_and_renewal: "Dormant after 5 yrs (non-state) unless execution, certificate, garnishment or aid; each renews; revival (2329.07, 2325.18)"
     homestead: "$182,625 (2329.66)"
@@ -320,6 +330,7 @@ states:
     homestead: "$80,125 from 2026-07-01 (chart only; 15-41-30)"
     post_judgment_interest: "Prime + 4% (34-31-20)"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: S.C. Code 15-41-30 (statute text read)
     verified: false
   SD:  # TODO(Brandon): review
     lien_created_by: "D"
@@ -327,6 +338,7 @@ states:
     duration_and_renewal: "Lien 10 yrs; renew +10 (15-16-7, 15-16-35)"
     homestead: "No $ cap, acreage (43-31-1)"
     post_judgment_interest: "Category B rate (54-3-16)"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: SDCL 43-31-1 (statute text read)
     verified: false
   TN:  # TODO(Brandon): review
     lien_created_by: "R"
@@ -341,6 +353,7 @@ states:
     duration_and_renewal: "Dormant if not executed in 10 yrs; revive within 2 yrs (CPRC 34.001, 31.006)"
     homestead: "No $ cap, acreage (Prop. Code 41.002); homestead immune"
     post_judgment_interest: "OCCC monthly rate, floor 5% cap 15% (Fin. Code 304.003); 6.75% Feb 2026"
+    homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Tex. Const. art. XVI § 50; Tex. Prop. Code 41.001 (case law and secondary sources)
     verified: false
   UT:  # TODO(Brandon): review
     lien_created_by: "R"

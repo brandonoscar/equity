@@ -1,0 +1,35 @@
+source_id: tx.bexar.mortgage_foreclosures
+state: TX
+county_fips: "48029"   # Bexar County
+# Bexar County Clerk foreclosure notices map service (maps.bexar.org CC/ForeclosuresProd,
+# layer 0 'Mortgage'; 479 rows on 2026-12-01): the notices of foreclosure sale posted with
+# the Clerk (Tex. Prop. Code 51.002, deed-of-trust sales on the first Tuesday of the month),
+# one point per notice with the Clerk's document number ('20261200180'), the property
+# address, city, ZIP and school district. YEAR / MONTH repeat the document number's year and
+# month (2026-07 to 2026-12 on 2026-12-01). NO NAMES and no parcel id: the property is found
+# by its address (CITED PROPERTY: the one tx.statewide.parcels lot whose situs has the same
+# street line and ZIP). A current list with no per-row date: each notice is one OTHER
+# instrument dated the day it was fetched (listed_on), the whole layer read at once.
+# Notices drop off after the sale, so history is kept only by snapshots (refresh listing
+# mode). The Clerk also prints the month's list as a PDF at www.bexar.org/foreclosure-notices.
+api: arcgis
+layer_url: https://maps.bexar.org/arcgis/rest/services/CC/ForeclosuresProd/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, DOC_NUMBER, TYPE, ADDRESS, CITY, ZIP, SCHOOL_DIST, YEAR, MONTH]
+listed_on: listed_on
+date_field: listed_on
+single_partition: true
+uid: DOC_NUMBER
+doc_type: OTHER
+doc_type_raw: Bexar County Clerk notice of foreclosure sale (mortgage)
+parties:
+  - role: other                 # the property for sale; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: ADDRESS, city: CITY, state_const: TX, zip: ZIP}
+extra_pii: [ADDRESS]
+terms:
+  url: https://maps.bexar.org/arcgis/rest/services/CC/ForeclosuresProd/MapServer
+  summary: "Bexar County Clerk & IT eServices GIS public ArcGIS Server map service 'ForeclosuresProd' (service description: 'Bexar County tax and mortgage foreclosure notices are updated monthly'; layer description: produced by the County Clerk 'to provide a geographical display of properties for sale pursuant to judicial foreclosures (i.e. mortage) and tax sales'), free, anonymous, no login, token or fee. No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-01). maps.bexar.org/robots.txt answers HTTP 404 (RFC 9309: no rules). The county site www.bexar.org/robots.txt (read 2026-12-01) disallows only admin, search, map, RSS and calendar pages for User-agent * (Crawl-delay 10) and gives its AI-crawler group (ClaudeBot, Claude-SearchBot and others) the same path rules; it does not cover maps.bexar.org and is not used here."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

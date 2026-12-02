@@ -1,0 +1,8 @@
+# How long files that name people are kept (equity.security prune). Owner decisions, filled in
+# by Brandon, never by code or by Claude. A null keeps everything: prune refuses to delete
+# anything under a null rule.
+schema_version: 1
+# CSV exports for people to read (commercial leads, review queues, changes, sale watch).
+exports_days: null  # TODO(Brandon)
+# The action log (data/audit/actions.jsonl): one line per export, kept at least this long.
+action_log_days: null  # TODO(Brandon)

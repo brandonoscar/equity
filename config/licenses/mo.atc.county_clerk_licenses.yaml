@@ -1,0 +1,33 @@
+# Missouri Division of Alcohol and Tobacco Control, "County Clerk License Information"
+# (data.mo.gov hbmv-rqk9): the alcohol licenses issued, amended or renewed in the last three
+# weeks, compiled weekly for county clerks (288 rows for 243 licenses on 2026-12-01, fee
+# dates 2026-11-11 to 2026-11-30; one row per fee event). Licensee, DBA, license type and
+# status, premises address, business and manager phones, a named person (first/last name)
+# and a four-line mailing block. A rolling window: a license drops off after three weeks.
+# TODO(Brandon): the named person's role is not stated; one license checked against
+# mo.atc.liquor (yyhn-562y) has the same person as its MGR (manager), so it is a CONTACT.
+# The mailing block (name, DBA, street, 'CITY State ZIP') is not split: its last line
+# spells the state out, which the address parser does not read; it stays in the record.
+source_id: mo.atc.county_clerk_licenses
+state: MO
+jurisdiction: "29"
+portal: https://data.mo.gov
+dataset: hbmv-rqk9
+key: license_number
+id_prefix: "MO-ATC-CLERK:"
+terms_url: https://data.mo.gov/Regulatory/County-Clerk-License-Information/hbmv-rqk9
+terms_summary: "Missouri open data portal (Socrata, data.mo.gov), published by the Division of Alcohol and Tobacco Control, public, no login; no license text on the dataset (read 2026-12-01). data.mo.gov/robots.txt answers 200 and blocks only /browse? query variants (Crawl-delay: 1)."
+checked_on: 2026-12-01
+license:
+  name: [dba_name, licensee_name]
+  number: license_number
+  type: license_type
+  status: current_status
+  issued_on: effective_date
+  address: {street: [street_number, street], city: city, state: state, zip: zip_code}
+holders:
+  - {role: other, title: LICENSEE, name: licensee_name, address: {street: [street_number, street], city: city, state: state, zip: zip_code}}
+  - {role: other, title: CONTACT, parts: {first: first_name, last: last_name}}
+pii_fields: [licensee_name, dba_name, first_name, last_name, street_number, street,
+             business_phone, manager_phone, mailing_address_1, mailing_address_2,
+             mailing_address_3, mailing_address_4, legal_1]

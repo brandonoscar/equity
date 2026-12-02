@@ -32,6 +32,7 @@ from typing import Any
 import duckdb
 
 from equity.matching.resolve import DERIVED
+from equity.suppression import export_csv
 
 TRACKED = ("commercial_leads.parquet", "sale_watch.parquet")
 KINDS = ("new_owner", "open_amount_up", "new_parcel", "new_sale_event")
@@ -124,8 +125,8 @@ def diff(derived: Path, state: str, on: date | None = None) -> dict[str, Any]:
     target = (out / "changes.parquet").as_posix()
     con.execute(f"COPY (SELECT * FROM changes ORDER BY {order}, after DESC NULLS LAST, subject, "  # noqa: S608
                 f"parcel_uid) TO '{target}' (FORMAT parquet)")  # fmt: skip
-    con.execute(f"COPY (SELECT * FROM '{(out / 'changes.parquet').as_posix()}') TO "  # noqa: S608
-                f"'{(out / 'changes.csv').as_posix()}' (HEADER)")  # fmt: skip
+    export_csv(con, f"SELECT * FROM '{(out / 'changes.parquet').as_posix()}'",  # noqa: S608
+               out / "changes.csv")  # fmt: skip
     counts = dict(con.execute("SELECT change, count(*) FROM changes GROUP BY 1").fetchall())
     summary["changes"] = {k: counts.get(k, 0) for k in KINDS}
     (out / "changes_summary.json").write_text(json.dumps(summary, indent=2))

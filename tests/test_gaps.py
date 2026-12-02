@@ -46,3 +46,13 @@ def test_docs_gaps_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> None:
     gaps.main()
     committed = (Path(__file__).parents[1] / "docs" / "gaps.md").read_text()
     assert capsys.readouterr().out == committed, "run: uv run python -m equity.gaps > docs/gaps.md"
+
+
+def test_owner_tables_and_run_deeds_count() -> None:
+    """An owner table that is not a parcel layer (hi.honolulu.owners) counts as owner data,
+    and a deed or mortgage source a run reads counts as deeds / mortgages."""
+    ids = ["hi.statewide.parcels", "hi.honolulu.owners", "nj.sr1a.sales"]
+    rows = {r.state: r for r in build(ids, Path("/nonexistent.json"), {}, ["HI", "NJ"],
+                                      instrument_ids=["nj.sr1a.sales"])}  # fmt: skip
+    assert "owner" in rows["HI"].fields
+    assert rows["NJ"].instruments == ("nj.sr1a.sales",)

@@ -1,0 +1,29 @@
+# Missouri Division of Alcohol and Tobacco Control, "Missouri Alcohol Licenses Renewed for
+# the New License Year" (data.mo.gov ezr3-ufzz): the alcohol licenses renewed for the license
+# year beginning July 1 (14,141 licenses on 2026-12-01), regenerated nightly from April to
+# July. Licensee, DBA, license type, premises address, business phone, renewal date and a
+# named person (first/last name).
+# TODO(Brandon): the named person's role is not stated (see mo.atc.county_clerk_licenses):
+# a CONTACT. The renewal date is not the first issue date, so licenses are dated from
+# retrieval.
+source_id: mo.atc.renewed_licenses
+state: MO
+jurisdiction: "29"
+portal: https://data.mo.gov
+dataset: ezr3-ufzz
+key: license_number
+id_prefix: "MO-ATC-RENEWED:"
+terms_url: https://data.mo.gov/Regulatory/Missouri-Alcohol-Licenses-Renewed-for-the-New-Lice/ezr3-ufzz
+terms_summary: "Missouri open data portal (Socrata, data.mo.gov), published by the Division of Alcohol and Tobacco Control, public, no login; no license text on the dataset (read 2026-12-01). data.mo.gov/robots.txt answers 200 and blocks only /browse? query variants (Crawl-delay: 1)."
+checked_on: 2026-12-01
+license:
+  name: [dba_name, licensee_name]
+  number: license_number
+  type: license_type
+  status_value: Renewed
+  address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}
+holders:
+  - {role: other, title: LICENSEE, name: licensee_name, address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}}
+  - {role: other, title: CONTACT, parts: {first: first_name, last: last_name}}
+pii_fields: [licensee_name, dba_name, first_name, last_name, street_number, street_name,
+             business_phone]

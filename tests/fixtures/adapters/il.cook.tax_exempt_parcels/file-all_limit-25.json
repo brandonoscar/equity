@@ -1,0 +1,281 @@
+{
+ "dataset": "vgzx-68gb",
+ "rows": [
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000080000",
+   "property_address": "7845 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110000800002022",
+   "township_name": "Barrington",
+   "year": "2022"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000080000",
+   "property_address": "7845 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110000800002023",
+   "township_name": "Barrington",
+   "year": "2023"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000080000",
+   "property_address": "7845 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110000800002024",
+   "township_name": "Barrington",
+   "year": "2024"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000080000",
+   "property_address": "7845 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110000800002025",
+   "township_name": "Barrington",
+   "year": "2025.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000080000",
+   "property_address": "7845 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110000800002026",
+   "township_name": "Barrington",
+   "year": "2026.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000240000",
+   "property_address": "1970 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110002400002022",
+   "township_name": "Barrington",
+   "year": "2022"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000240000",
+   "property_address": "1970 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110002400002023",
+   "township_name": "Barrington",
+   "year": "2023"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000240000",
+   "property_address": "1970 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110002400002024",
+   "township_name": "Barrington",
+   "year": "2024"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000240000",
+   "property_address": "1970 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110002400002025",
+   "township_name": "Barrington",
+   "year": "2025.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011000240000",
+   "property_address": "1970 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110002400002026",
+   "township_name": "Barrington",
+   "year": "2026.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 654A9B",
+   "owner_num": "3754",
+   "pin": "01011000730000",
+   "property_address": "2813 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110007300002022",
+   "township_name": "Barrington",
+   "year": "2022"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 654A9B",
+   "owner_num": "3754",
+   "pin": "01011000730000",
+   "property_address": "2813 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110007300002023",
+   "township_name": "Barrington",
+   "year": "2023"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 654A9B",
+   "owner_num": "3754",
+   "pin": "01011000730000",
+   "property_address": "2813 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110007300002024",
+   "township_name": "Barrington",
+   "year": "2024"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 654A9B",
+   "owner_num": "3754",
+   "pin": "01011000730000",
+   "property_address": "2813 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110007300002025",
+   "township_name": "Barrington",
+   "year": "2025.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 654A9B",
+   "owner_num": "3754",
+   "pin": "01011000730000",
+   "property_address": "2813 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110007300002026",
+   "township_name": "Barrington",
+   "year": "2026.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001070000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010700002022",
+   "township_name": "Barrington",
+   "year": "2022"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001070000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010700002023",
+   "township_name": "Barrington",
+   "year": "2023"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001070000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010700002024",
+   "township_name": "Barrington",
+   "year": "2024"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001070000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010700002025",
+   "township_name": "Barrington",
+   "year": "2025.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001070000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010700002026",
+   "township_name": "Barrington",
+   "year": "2026.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001080000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010800002022",
+   "township_name": "Barrington",
+   "year": "2022"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001080000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010800002023",
+   "township_name": "Barrington",
+   "year": "2023"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001080000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010800002024",
+   "township_name": "Barrington",
+   "year": "2024"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001080000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010800002025",
+   "township_name": "Barrington",
+   "year": "2025.0"
+  },
+  {
+   "class": "EX",
+   "owner_name": "TESTOWNER 651829",
+   "owner_num": "8040",
+   "pin": "01011001080000",
+   "property_address": "4670 TEST ST",
+   "property_city": "BARRINGTON",
+   "row_id": "010110010800002026",
+   "township_name": "Barrington",
+   "year": "2026.0"
+  }
+ ],
+ "where": "1=1"
+}

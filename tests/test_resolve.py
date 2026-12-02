@@ -881,11 +881,13 @@ def test_list_sources_names_every_source_a_state_reads(
                                           "ny.nyc.acris.real",
                                           "ny.nyc.dof.condo_units",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
+                                          "us.courtlistener.bankruptcy_dockets",
                                           "us.sba.chargeoffs",
                                           "us.sba.ppp_chargeoffs"})  # fmt: skip
     assert main(["--state", "TX-TRAVIS", "--list-sources"]) == 0
     got = json.loads(capsys.readouterr().out)
     assert got == {"sources": ["tx.statewide.parcels", "tx.travis.tax_delinquent",
+                               "us.courtlistener.bankruptcy_dockets",
                                "us.sba.chargeoffs", "us.sba.ppp_chargeoffs",
                                "us.txeb.rss", "us.txnb.rss", "us.txwb.rss"],
                    "tables": list(TABLES_READ),
@@ -960,8 +962,104 @@ def test_bankruptcy_screen_flags_debtors_named_in_state_bankruptcy_cases(
     (cfg / "courts.yaml").write_text(
         "enabled: [ohnb, ohsb, ohnd]\ncourts:\n  OH: [ohnd, ohsd, ohnb, ohsb]\n"
     )
-    assert sources_for("oh", cfg) == ["us.ohnb.rss", "us.ohsb.rss"]
+    # The state's enabled feeds, then the national docket history (every state with a court).
+    assert sources_for("oh", cfg) == ["us.ohnb.rss", "us.ohsb.rss",
+                                      "us.courtlistener.bankruptcy_dockets"]  # fmt: skip
     assert sources_for("ZZ", cfg) == []
+
+
+def test_bankruptcy_screen_reads_the_national_docket_history_for_the_state(
+    lake: Path, tmp_path: Path
+) -> None:
+    """CourtListener's dockets count for the run state's bankruptcy courts only. A docket's
+    termination date makes a case 'closed', never 'discharged' or 'dismissed'; an RSS docket
+    entry on the same case still decides."""
+    from equity.matching.bankruptcy import NATIONAL, sources_for, state_courts, state_of_fips
+    from equity.matching.resolve import bankruptcy_sources
+
+    nat, rss = lake / NATIONAL[0], lake / "us.mdb.rss"
+    _write(nat / "court_case" / "0.parquet", [
+        {"case_uid": "mdb:0:25-bk-00001", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2025-01-02", "closed_on": None},
+        {"case_uid": "mdb:0:20-bk-00002", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2020-01-02", "closed_on": "2021-03-01"},
+        {"case_uid": "azb:2:25-bk-00003", "court_id": "azb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2025-02-03", "closed_on": None},
+        {"case_uid": "mdb:0:24-bk-00004", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2024-05-06", "closed_on": "2025-02-01"}])  # fmt: skip
+    _write(nat / "party" / "0.parquet", [
+        {"party_id": "n1", "raw_name": "John A Smith", "party_kind": "person",
+         "org_name_norm": None},
+        {"party_id": "n2", "raw_name": "Mary Jones aka Mary Kim", "party_kind": "person",
+         "org_name_norm": None},
+        {"party_id": "n3", "raw_name": "Pat Kim", "party_kind": "person", "org_name_norm": None},
+        {"party_id": "n4", "raw_name": "Acme Holdings, LLC", "party_kind": "org",
+         "org_name_norm": "ACME HOLDINGS"}])  # fmt: skip
+    _write(nat / "case_party" / "0.parquet", [
+        {"case_uid": "mdb:0:25-bk-00001", "party_id": "n1", "role": "debtor"},
+        {"case_uid": "mdb:0:20-bk-00002", "party_id": "n2", "role": "debtor"},
+        {"case_uid": "mdb:0:20-bk-00002", "party_id": "n3", "role": "debtor"},
+        {"case_uid": "azb:2:25-bk-00003", "party_id": "n4", "role": "debtor"},
+        {"case_uid": "mdb:0:24-bk-00004", "party_id": "n4", "role": "debtor"}])  # fmt: skip
+    # The RSS feed saw case 4 too (same case_uid): its chapter and its discharge order.
+    _write(rss / "court_case" / "0.parquet", [
+        {"case_uid": "mdb:0:24-bk-00004", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": "chapter 13"}])  # fmt: skip
+    _write(rss / "party" / "0.parquet", [
+        {"party_id": "r1", "raw_name": "ACME HOLDINGS LLC", "party_kind": "org",
+         "org_name_norm": "ACME HOLDINGS"}])  # fmt: skip
+    _write(rss / "case_party" / "0.parquet",
+           [{"case_uid": "mdb:0:24-bk-00004", "party_id": "r1", "role": "debtor"}])  # fmt: skip
+    _write(rss / "docket_entry" / "0.parquet", [
+        {"case_uid": "mdb:0:24-bk-00004", "entry_date": "2025-01-20",
+         "text": "[Order of Discharge]"}])  # fmt: skip
+    sources = ["us.mdb.rss", NATIONAL[0]]
+    q = "SELECT debtor_party_id, case_uid, court_id, chapter, status, CAST(filed_on AS VARCHAR), "
+    q += "CAST(closed_on AS VARCHAR), rule_id, decision FROM '{}/bankruptcy_flags.parquet'"
+
+    out = tmp_path / "md"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], bankruptcy_sources=sources,
+                 state_fips="24")  # fmt: skip
+    flags = sorted(duckdb.connect().execute(q.format(out.as_posix())).fetchall())
+    assert flags == [
+        ("d1", "mdb:0:25-bk-00001", "mdb", None, "open", "2025-01-02", None, "person_name",
+         "review"),
+        ("d2", "mdb:0:24-bk-00004", "mdb", "13", "discharged", "2024-05-06", "2025-02-01",
+         "org_name", "review"),
+        ("d3", "mdb:0:20-bk-00002", "mdb", None, "closed", "2020-01-02", "2021-03-01",
+         "person_name", "review"),  # MARY JONES, through the alias split
+        ("d5", "mdb:0:20-bk-00002", "mdb", None, "closed", "2020-01-02", "2021-03-01",
+         "person_name", "review"),
+    ]  # fmt: skip
+    assert result["bankruptcy"]["bankruptcy_cases_seen"] == 3  # Arizona's case is not MD's
+    assert result["bankruptcy"]["people_flagged_by_status"] == {
+        "closed": 2, "discharged": 1, "open": 1}  # fmt: skip
+
+    # Without a run state the national source is read whole.
+    out = tmp_path / "all"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], bankruptcy_sources=[NATIONAL[0]])
+    flags = sorted(duckdb.connect().execute(q.format(out.as_posix())).fetchall())
+    assert [(f[0], f[1], f[4]) for f in flags] == [
+        ("d1", "mdb:0:25-bk-00001", "open"), ("d2", "azb:2:25-bk-00003", "open"),
+        ("d2", "mdb:0:24-bk-00004", "closed"), ("d3", "mdb:0:20-bk-00002", "closed"),
+        ("d5", "mdb:0:20-bk-00002", "closed")]  # fmt: skip
+    # A state with no bankruptcy court in courts.yaml reads none of the national rows.
+    cfg = tmp_path / "cfg"
+    cfg.mkdir()
+    (cfg / "courts.yaml").write_text("courts:\n  ZZ: [zzd]\n")
+    import equity.matching.bankruptcy as bk
+
+    con = duckdb.connect()
+    bk.compute_views(con, lake, [NATIONAL[0]], [])
+    assert con.execute("SELECT count(*) FROM bk_court_case").fetchone() == (0,)
+    # Every mapped state gets the national source, the four without a feed included.
+    for st in ("AR", "MD", "NM", "UT"):
+        assert bankruptcy_sources(st) == [NATIONAL[0]], st
+        assert state_courts(st)
+    assert sources_for("ZZ", cfg) == [] and state_courts("ZZ", cfg) == []
+    assert state_of_fips("24") == "MD"
+    with pytest.raises(KeyError):
+        state_of_fips("99")
 
 
 def test_federal_debt_lists_count_whatever_the_state_doc_type_filter(
