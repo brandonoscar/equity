@@ -8,7 +8,8 @@ becomes a RELEASE instrument that `releases` the lien.
 Config keys:
   source_id, state, portal, dataset, where (optional base filter), order_by (default :id)
   api                 socrata (default), ckan (+ resource_id), arcgis (+ layer_url, no portal or
-                      dataset) or xlsx (+ url: one workbook, read whole; sheet = 0-based index;
+                      dataset) or xlsx (+ url: one workbook, read whole with python-calamine:
+                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order;
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
                       (+ url: one page; table = 0-based index of its <table>, default 0),
@@ -178,7 +179,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from html.parser import HTMLParser
@@ -186,6 +187,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import yaml
+from python_calamine import CalamineWorkbook
 
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
@@ -393,34 +395,32 @@ def _xml(part: bytes) -> ET.Element:
     return ET.fromstring(part)  # noqa: S314 - DTDs refused above; repo-configured gov host
 
 
+def _cell_text(value: Any) -> str:
+    """A workbook cell as text: whole numbers without '.0', other numbers in their shortest
+    form, date cells as ISO dates (with the time only when it is not midnight), booleans as
+    1/0 (as the file stores them)."""
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    if isinstance(value, float):
+        return str(int(value)) if value.is_integer() else repr(value)
+    if isinstance(value, datetime):
+        return value.date().isoformat() if value.time() == time() else value.isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    return str(value)
+
+
 def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
-    """One worksheet as a list of rows of cell text, read with the standard library: the
-    workbook is a zip of XML parts."""
-    with zipfile.ZipFile(io.BytesIO(content)) as z:
-        names = z.namelist()
-        shared = []
-        if "xl/sharedStrings.xml" in names:
-            for si in _xml(z.read("xl/sharedStrings.xml")).iter(f"{XLSX_NS}si"):
-                shared.append("".join(t.text or "" for t in si.iter(f"{XLSX_NS}t")))
-        sheet_xml = _xml(z.read(f"xl/worksheets/sheet{sheet + 1}.xml"))
-    table: list[list[str]] = []
-    for row in sheet_xml.iter(f"{XLSX_NS}row"):
-        cells: dict[int, str] = {}
-        for c in row.iter(f"{XLSX_NS}c"):
-            ref = re.match(r"[A-Z]+", c.get("r", ""))
-            col = 0
-            for ch in ref.group(0) if ref else "":
-                col = col * 26 + ord(ch) - 64
-            v = c.find(f"{XLSX_NS}v")
-            if c.get("t") == "s" and v is not None and v.text:
-                text = shared[int(v.text)]
-            elif c.get("t") == "inlineStr":
-                text = "".join(t.text or "" for t in c.iter(f"{XLSX_NS}t"))
-            else:
-                text = v.text or "" if v is not None else ""
-            cells[col - 1 if col else len(cells)] = text
-        table.append([cells.get(i, "") for i in range(max(cells, default=-1) + 1)])
-    return table
+    """One worksheet (0-based, in the workbook's own tab order) as a list of rows of cell
+    text, read with python-calamine: .xlsx, .xlsm, .xlsb, .xls and .ods. Date-formatted cells
+    come out as ISO dates (excel_dates passes those through unchanged); rows that are empty
+    in every cell are dropped, as rows absent from the file always were."""
+    book = CalamineWorkbook.from_filelike(io.BytesIO(content))
+    rows = book.get_sheet_by_index(sheet).to_python(skip_empty_area=False)
+    table = [[_cell_text(v) for v in row] for row in rows]
+    return [r for r in table if any(c != "" for c in r)]
 
 
 def xlsx_rows(content: bytes, sheet: int = 0, header_row: int = 0) -> list[dict[str, str]]:

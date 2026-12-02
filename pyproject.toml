@@ -7,6 +7,7 @@ dependencies = [
     "duckdb>=2.0",
     "pyyaml>=6.0",
     "pytz>=2024.1",  # duckdb needs it to return TIMESTAMPTZ values
+    "python-calamine>=0.10.0",
 ]
 
 [dependency-groups]
