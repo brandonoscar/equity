@@ -9,8 +9,12 @@ schema_version: 1
 min_identifiers: 2
 
 freshness:
-  # Most days since the debt record was last retrieved from its source.
-  max_age_days: null  # TODO(Brandon)
+  # Whether the gate checks how recently each debt record was retrieved. Off by Brandon's
+  # decision (2026-12-02): not needed; the record is re-pulled before acting anyway.
+  check: false
+  # Most days since the debt record was last retrieved from its source (read only when
+  # check is true).
+  max_age_days: null
 
 # Per state: not_required, licensed or required_unlicensed (debt-buyer and collection-agency
 # licensing for buying and enforcing judgments; reports/Legal reads needed.md). null: not
