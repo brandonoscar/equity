@@ -102,9 +102,16 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
         conds.append("NOT homestead_any")
     limit = min(int(a.get("limit") or 50), 500)
     where = " AND ".join(conds) + not_restricted_refs("debtor_refs")
-    return s._rows(con, f"SELECT * FROM leads WHERE {where} "  # noqa: S608
-                        "ORDER BY grade, net_equity_known DESC NULLS LAST, "
-                        f"debt_amount DESC NULLS LAST LIMIT {limit}", params)  # fmt: skip
+    keys = s.suppression_keys()  # names on a suppression list never come back as leads
+    cur = con.execute(f"SELECT * FROM leads WHERE {where} "  # noqa: S608
+                      "ORDER BY grade, net_equity_known DESC NULLS LAST, "
+                      "debt_amount DESC NULLS LAST", params)  # fmt: skip
+    cols = [d[0] for d in cur.description]
+    out: list[dict[str, Any]] = []
+    while len(out) < limit and (rows := cur.fetchmany(1000)):
+        out += [r for r in (dict(zip(cols, row, strict=True)) for row in rows)
+                if not s.suppressed(r["debtor_name"], keys)]  # fmt: skip
+    return out[:limit]
 
 
 def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:

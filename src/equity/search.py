@@ -128,6 +128,23 @@ def _rows(con: duckdb.DuckDBPyConnection, sql: str, params: list[Any]) -> list[d
     return [dict(zip(cols, r, strict=True)) for r in cur.fetchall()]
 
 
+def suppression_keys(folder: Path | None = None) -> frozenset[str] | None:
+    """The name keys on the private suppression lists (equity.suppression: protected person,
+    do not contact, deletion request), or None when no list folder exists (not checked)."""
+    from equity import suppression
+
+    sup = suppression.load(folder)
+    return None if sup is None else suppression.listed_keys(sup)
+
+
+def suppressed(name: str | None, keys: frozenset[str] | None) -> bool:
+    """Whether a printed name is on a suppression list (name alone: over-suppression is the
+    safe side, as in equity.suppression)."""
+    from equity.suppression import name_keys
+
+    return bool(keys) and bool(name_keys(name) & (keys or frozenset()))
+
+
 def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     """Whether the index has this table (one built by an older version may lack it)."""
     row = con.execute("SELECT count(*) FROM duckdb_tables() WHERE table_name = ?", [table])

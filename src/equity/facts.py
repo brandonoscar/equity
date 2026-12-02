@@ -28,7 +28,17 @@ from typing import Any
 import duckdb
 
 from equity.config import _load
-from equity.search import DEBT_TYPES, _in, _rows, grade_pair, pair_names, show, show_parcel
+from equity.search import (
+    DEBT_TYPES,
+    _in,
+    _rows,
+    grade_pair,
+    pair_names,
+    show,
+    show_parcel,
+    suppressed,
+    suppression_keys,
+)
 from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
@@ -66,6 +76,7 @@ def fact_sheet(
     lead_id: int,
     config_dir: Path | None = None,
     as_of: date | None = None,
+    suppression_dir: Path | None = None,
 ) -> dict[str, Any] | None:
     """The fact sheet for one lead (module doc), or None if there is no such lead. `as_of`
     (default today, UTC) is the date ages and years left are counted to."""
@@ -73,6 +84,10 @@ def fact_sheet(
     lead = lead_row(con, lead_id)
     if lead is None:
         return None
+    keys = suppression_keys(suppression_dir)
+    if suppressed(lead["debtor_name"], keys):  # no names, no facts: only that it is withheld
+        note = "the debtor's name is on a suppression list (equity.suppression)"
+        return {"lead_id": lead_id, "suppressed": True, "note": note}
     gaps: list[str] = []
     if lead.get("gate_eligible") is None:
         gaps.append("action gate not run on these debtor records (equity.matching.gate)")
@@ -184,22 +199,50 @@ def fact_sheet(
         "law": law,
         "factors": factors,
         "gaps": sorted(set(gaps)),
+        "suppression_checked": keys is not None,
     }
     body = json.dumps(sheet, sort_keys=True, default=str)
     sheet["sheet_sha256"] = hashlib.sha256(body.encode()).hexdigest()
     return sheet
 
 
-def top_leads(con: duckdb.DuckDBPyConnection, state: str, n: int) -> list[int]:
+def top_leads(con: duckdb.DuckDBPyConnection, state: str, n: int,
+              suppression_dir: Path | None = None) -> list[int]:  # fmt: skip
+    """The state's best-ranked A/B leads, without names on a suppression list."""
     sql = (
-        "SELECT lead_id FROM leads WHERE state = ? AND grade IN ('A', 'B') "  # noqa: S608
+        "SELECT lead_id, debtor_name FROM leads WHERE state = ? AND grade IN ('A', 'B') "  # noqa: S608
         + not_restricted_refs("debtor_refs")
         + " "
-        "ORDER BY grade, net_equity_known DESC NULLS LAST, debt_amount DESC NULLS LAST "
-        "LIMIT ?"
+        "ORDER BY grade, net_equity_known DESC NULLS LAST, debt_amount DESC NULLS LAST"
     )
-    rows = con.execute(sql, [state.upper(), n]).fetchall()
-    return [int(r[0]) for r in rows]
+    keys = suppression_keys(suppression_dir)
+    out: list[int] = []
+    cur = con.execute(sql, [state.upper()])
+    while len(out) < n and (rows := cur.fetchmany(1000)):
+        out += [int(r[0]) for r in rows if not suppressed(r[1], keys)]
+    return out[:n]
+
+
+def write_sheets(con: duckdb.DuckDBPyConnection, ids: list[int], out: Path,
+                 suppression_dir: Path | None = None,
+                 action_log: Path | None = None) -> dict[str, int]:  # fmt: skip
+    """One <lead_id>.json per lead under out; a suppressed lead is not written. Recorded in
+    the action log (equity.security.log_action: counts only)."""
+    from equity.security import log_action
+
+    out.mkdir(parents=True, exist_ok=True)
+    counts = {"written": 0, "suppressed": 0, "missing": 0}
+    for lid in ids:
+        sheet = fact_sheet(con, lid, suppression_dir=suppression_dir)
+        if sheet is None or sheet.get("suppressed"):
+            counts["missing" if sheet is None else "suppressed"] += 1
+            continue
+        (out / f"{lid}.json").write_text(json.dumps(sheet, indent=1, default=str))
+        counts["written"] += 1
+    log_action("fact_sheets", out, counts["written"], counts["suppressed"],
+               suppression_keys(suppression_dir) is not None, "internal_review",
+               log=action_log)  # fmt: skip
+    return counts
 
 
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
@@ -217,18 +260,15 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     if not ids:
         ap.error("give lead ids, or --state and --top")
     out = args.out or (OUT if len(ids) > 1 else None)
+    if out is not None:
+        print(f"{out}: {write_sheets(con, ids, out)}")
+        return 0
     for lid in ids:
         sheet = fact_sheet(con, lid)
         if sheet is None:
             print(f"no lead {lid}", file=sys.stderr)
             continue
-        text = json.dumps(sheet, indent=1, default=str)
-        if out is None:
-            print(text)
-        else:
-            out.mkdir(parents=True, exist_ok=True)
-            (out / f"{lid}.json").write_text(text)
-            print(out / f"{lid}.json")
+        print(json.dumps(sheet, indent=1, default=str))
     return 0
 
 

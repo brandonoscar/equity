@@ -205,6 +205,9 @@ def run(
     now = datetime.now(UTC)
     path = out / f"alerts-{now:%Y-%m-%d}.md"
     path.write_text(report(results, now))
+    from equity.security import log_action
+
+    log_action("watch_alerts", path, len(results), 0, False, "internal_review")
     changed = sum(bool(r["new"] or r["gone"]) for r in results)
     log(f"watchlist: {len(results)} entries, {changed} with changes -> {path}")
     return results

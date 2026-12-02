@@ -31,7 +31,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity.search import _in, _rows, grade_pair
+from equity.search import _in, _rows, grade_pair, suppressed, suppression_keys
 from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 SESSIONS = Path("config") / "private" / "golden_search"
@@ -73,6 +73,7 @@ def candidates(
     (ordered by a hash of the seed and the lead id, so the same index gives the same set)."""
     where_state = f"AND state IN {_in(s.upper() for s in states)}" if states else ""
     hide = not_restricted_refs("debtor_refs")
+    keys = suppression_keys()
     out: dict[int, dict[str, Any]] = {}
     for sid, cond, why in STRATA:
         rows = _rows(con, f"""
@@ -82,6 +83,8 @@ def candidates(
                 FROM leads WHERE ({cond}) {where_state} {hide})
             WHERE k <= ? ORDER BY state, k""", [seed, per_rule])  # noqa: S608  # fmt: skip
         for r in rows:
+            if suppressed(r["debtor_name"], keys):
+                continue
             case = out.setdefault(int(r["lead_id"]), {
                 "case_id": f"g{int(r['lead_id'])}", "lead_id": int(r["lead_id"]),
                 "state": r["state"], "debtor_name": r["debtor_name"], "strata": [],
@@ -129,6 +132,10 @@ def write_session(cases: list[dict[str, Any]], root: Path = SESSIONS, label: str
         {"session": label, "cases": [{**c, "verified": dict(blank)} for c in cases]},
         sort_keys=False, allow_unicode=True, width=100))  # fmt: skip
     (d / "checklist.md").write_text(checklist(cases))
+    from equity.security import log_action
+
+    log_action("golden_session", d, len(cases), 0, suppression_keys() is not None,
+               "internal_review")  # fmt: skip
     return d
 
 

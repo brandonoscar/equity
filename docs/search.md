@@ -177,6 +177,13 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   withheld. The config is read at query time (`EQUITY_DEBT_KINDS` overrides the path), so
   restricting a kind hides leads an older build stored at once; `refresh` or `compact`
   stores the list (`restricted_sources`) so the rebuilt candidates leave them out.
+- **Suppression lists.** Lead reports leave out debtors whose name is on the private
+  suppression lists (`config/private/suppression/`, `equity.suppression`: protected person,
+  do not contact, deletion request): the `leads` MCP tool, `equity.facts --top` and `--out`
+  (a listed lead's sheet says only that it is withheld) and golden samples. Fact sheets,
+  golden sessions and watch alerts are recorded in the action log
+  (`data/audit/actions.jsonl`, counts only). With no list folder, sheets say
+  `suppression_checked: false`.
 - **Nicknames.** A query word is also tried as each equivalent given name (BOB <-> ROBERT;
   `equity/data/nicknames.csv`, Apache-2.0): rule `nickname`, score 0.90.
 - **Business aliases.** `--show` on a business lists every other name filed under its id

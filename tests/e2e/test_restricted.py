@@ -123,3 +123,54 @@ def test_restricting_after_a_build_hides_stored_leads(world: Any, tmp_path: Path
     assert mcp_server.leads(con, {"state": "OH"}) == []
     assert golden.candidates(con, states=["OH"]) == []
     assert forensic.creditor_portfolios(con, "OH", 1) == []
+
+
+# -- suppression lists (equity.suppression) on lead reports ------------------------------------
+
+
+@pytest.fixture
+def listed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A suppression folder listing the debtor (as a protected person), used by default."""
+    import equity.suppression
+
+    d = tmp_path / "suppression"
+    d.mkdir()
+    (d / "protected_person.csv").write_text("name,reason\nSMITH TESTOWNER ALPHA,test\n")
+    monkeypatch.setattr(equity.suppression, "SUPPRESSION_DIR", d)
+    return d
+
+
+def _log() -> list[dict[str, Any]]:
+    import json
+
+    import equity.security
+
+    path = equity.security.ACTION_LOG
+    return [json.loads(x) for x in path.read_text().splitlines()] if path.exists() else []
+
+
+def test_unlisted_sheets_are_written_and_logged(world: Any, tmp_path: Path) -> None:
+    con = world(False)
+    lead_id = int(con.execute("SELECT lead_id FROM leads").fetchone()[0])
+    sheet = facts.fact_sheet(con, lead_id)
+    assert sheet is not None and sheet["suppression_checked"] is False
+    counts = facts.write_sheets(con, [lead_id], tmp_path / "out")
+    assert counts == {"written": 1, "suppressed": 0, "missing": 0}
+    rec = _log()[-1]
+    assert (rec["kind"], rec["rows"], rec["suppression_checked"]) == ("fact_sheets", 1, False)
+
+
+def test_listed_debtor_is_withheld_from_reports(world: Any, listed: Path, tmp_path: Path) -> None:
+    con = world(False)
+    lead_id = int(con.execute("SELECT lead_id FROM leads").fetchone()[0])
+    sheet = facts.fact_sheet(con, lead_id)
+    assert sheet is not None and sheet["suppressed"] is True
+    assert NAME not in str(sheet) and "lead" not in sheet
+    assert facts.top_leads(con, "OH", 10) == []
+    assert mcp_server.leads(con, {"state": "OH"}) == []
+    assert golden.candidates(con, states=["OH"]) == []
+    counts = facts.write_sheets(con, [lead_id], tmp_path / "out")
+    assert counts == {"written": 0, "suppressed": 1, "missing": 0}
+    assert not list((tmp_path / "out").glob("*.json"))
+    rec = _log()[-1]
+    assert (rec["rows"], rec["suppressed"], rec["suppression_checked"]) == (0, 1, True)
