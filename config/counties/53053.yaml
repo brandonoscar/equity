@@ -1,0 +1,32 @@
+source_id: wa.pierce.parcels
+state: WA
+# Pierce County (WA) Open Data 'Tax Parcels' (owner PCWA_OpenData; 340,482 parcels): the
+# assessor's tax parcel with site address, the taxpayer mailing address, land, improvement and
+# taxable values, use code and senior exemption. The layer names a business owner
+# (Business_Name) but no individual owner: individuals' parcels load with values and addresses
+# and no owner party, so a debtor meets a Pierce parcel by business name or by address.
+layer_url: https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+min_interval_s: 1.0
+county: {constant: "053"}
+use_restrictions: [no_commercial_name_address_lists]
+fields:
+  parcel_id: TaxParcelNumber
+  owner1: Business_Name
+  situs_line1: Site_Address
+  mail_line1: Delivery_Address
+  mail_city_state_zip: {join: [City_State, Zipcode]}
+  land_value: Land_Value
+  bldg_value: Improvement_Value
+  assessed_value: Taxable_Value
+  land_use_code: Use_Code
+  land_use_desc: Landuse_Description
+  tax_year: {const: 2026}   # the layer has no year field: the 2026 roll (update when it rolls)
+value_basis: "Land_Value and Improvement_Value are the assessor's market values for the current roll; Taxable_Value is after exemptions. The layer carries no year, so tax_year is the constant 2026 (the roll current on 2026-12-02); change it when the layer moves to the next roll."
+terms:
+  url: https://gisdata-piercecowa.opendata.arcgis.com/
+  summary: "Pierce County (WA) Open Data hosted feature service 'Tax Parcels' (owner PCWA_OpenData), public, no login, token or fee; the item points to the county's open data terms of use, no commercial-use clause found. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes (recorded as no_commercial_name_address_lists, as for the other WA counties). services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

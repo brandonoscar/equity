@@ -1688,7 +1688,7 @@ STATES: dict[str, dict[str, Any]] = {
     "WA": {"debtors": ["wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
-                      "wa.kitsap.parcels"]},
+                      "wa.kitsap.parcels", "wa.pierce.parcels"]},
     "VA-COUNTIES": {"debtors": ["va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
