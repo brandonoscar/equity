@@ -58,6 +58,7 @@ GOLDEN: list[tuple[str, dict[str, object], dict[str, object]]] = [
     ("bankruptcy_not_checked", {"bankruptcy_checked": False}, {}),
     ("bankruptcy_open", {"bankruptcy_statuses": ("open",)}, {}),
     ("bankruptcy_discharged", {"bankruptcy_statuses": ("discharged", "dismissed")}, {}),
+    ("bankruptcy_closed", {"bankruptcy_statuses": ("closed",)}, {}),
     ("expiry_rule_missing", {}, {"judgment_years": None}),
     ("expiry_rule_missing", {"debt_kind": "tax_lien"}, {}),
     ("debt_date_unknown", {"debt_date": None}, {}),

@@ -1664,7 +1664,7 @@ def run(
         entities.compute(con, lake, registry_sources, state_fips)
         tables.extend(entities.TABLES)
     if bankruptcy_sources:
-        bankruptcy.compute(con, lake, bankruptcy_sources)
+        bankruptcy.compute(con, lake, bankruptcy_sources, state_fips)
         tables.extend(bankruptcy.TABLES)
     if deed_sources:  # after entities: the nominee check reads company_people
         transfers.compute(con, lake, deed_sources)
@@ -1734,7 +1734,8 @@ STATES: dict[str, dict[str, Any]] = {
     "PA-ALLEGHENY": {"debtors": ["pa.allegheny.sheriff_sales",
                     "pa.allegheny.delinquent_real_estate_taxes",
                                  "pa.allegheny.foreclosures", "pa.allegheny.tax_liens",
-                                 "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales"],
+                                 "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales",
+                                 "pa.pittsburgh.pli_violation_citations"],
                      "owners": ["pa.allegheny.parcels", "pa.allegheny.assessments"],
                      "registries": ["pa.dos.business"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS,
@@ -1812,6 +1813,11 @@ STATES: dict[str, dict[str, Any]] = {
                    "record_owners": ["mi.detroit.demolition_permits",
                                      "mi.detroit.trades_permits",
                                      "mi.detroit.vacant_property_registrations"]},
+    # Bexar County Clerk foreclosure notices (mortgage and tax): no names, each property
+    # matched by its address to the statewide parcel at that situs.
+    "TX-BEXAR": {"debtors": ["tx.bexar.mortgage_foreclosures", "tx.bexar.tax_foreclosures"],
+                 "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
+                 "courts": FEDERAL_COURTS},
     "TX-HARRIS": {"debtors": ["tx.harris.tax_judgments", "tx.tceq.civil_judgments",
                               "tx.tceq.administrative_orders", "tx.harris.delinquent_taxes"],
                   "owners": ["tx.statewide.parcels"], "parcel_on_lien": True,
@@ -1823,7 +1829,10 @@ STATES: dict[str, dict[str, Any]] = {
                        "fl.putnam.or", "fl.broward.tax_certificates", "fl.lee.nuisance_liens",
                        "fl.miami_dade.code_liens", "fl.miami_dade.code_collections",
                        "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens"],
-           "owners": ["fl.statewide.parcels"],
+           # DOR's NAL roll adds homestead flags, values and mailing line 2 to the statewide
+           # layer's owners; NAP (tangible personal property) names business owners.
+           "owners": ["fl.statewide.parcels", "fl.dor.nal"],
+           "registries": ["fl.dor.nap"],
            "courts": ["fl.hillsborough.civil.cases", "fl.citrus.civil",
                       "fl.duval.sheriff_writ_sales", "fl.palm_beach.sheriff_writ_sales",
                       *FEDERAL_COURTS],
@@ -1833,6 +1842,7 @@ STATES: dict[str, dict[str, Any]] = {
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
     "PA": {"debtors": ["pa.lehigh.sheriff_sales", "pa.montgomery.sheriff_sales",
+                       "pa.pike.judicial_sale",
                        "pa.philadelphia.sheriff_sales",
                     "pa.berks.upset_sale_unsold", "pa.cumberland.tax_sales",
                        "pa.dli.bllc_noncompliance", "pa.dli.bwc_noncompliance",
@@ -1873,12 +1883,14 @@ STATES: dict[str, dict[str, Any]] = {
                 "record_owners": ["la.nola.permits"]},
     # Cincinnati lot abatement cites the property's address only: its parcel is found by
     # situs address (LOTS_SQL) and the charge is owed by that parcel's owner.
-    "OH": {"debtors": ["oh.cleveland.civil_tickets",
-                    "oh.cincinnati.lot_abatement", "oh.clermont.tax_delinquent",
+    # Cincinnati code cases count only once their costs are assessed on the tax bill.
+    "OH": {"debtors": ["oh.cleveland.civil_tickets", "oh.cincinnati.code_enforcement",
+                       "oh.cincinnati.lot_abatement", "oh.clermont.tax_delinquent",
                        "oh.hamilton.delinquent_taxes", "oh.lucas.forfeited_land_sale",
                        "oh.mahoning.delinquent_taxes", "oh.medina.delinquent_taxes"],
            "owners": ["oh.clermont.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                       "oh.statewide.parcels"],
+           "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
            "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",
@@ -1930,7 +1942,9 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ar.statewide.parcels", "ar.pulaski.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     "ND": {"debtors": [], "owners": ["nd.statewide.parcels"], "courts": FEDERAL_COURTS},
-    "WY": {"debtors": [], "owners": ["wy.statewide.parcels"], "courts": FEDERAL_COURTS},
+    # Natrona's own owner layer fills the parcels the statewide layer leaves blank.
+    "WY": {"debtors": [], "owners": ["wy.statewide.parcels", "wy.natrona.parcels"],
+           "courts": FEDERAL_COURTS},
     "ME": {"debtors": [], "owners": ["me.statewide.parcels"], "courts": FEDERAL_COURTS},
     "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
                        "mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
@@ -2026,7 +2040,7 @@ STATES: dict[str, dict[str, Any]] = {
                     "ca.cdtfa.top500", "ca.ftb.top500_corporate", "ca.ftb.top500_personal",
                        "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
-                      "ca.sanbernardino.parcels", "ca.sandiego.parcels"],
+                      "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "record_owners": ["ca.san_jose.building_permits_active",
                              "ca.san_jose.building_permits_expired",
@@ -2085,8 +2099,8 @@ STATES: dict[str, dict[str, Any]] = {
            "deeds": ["tn.rutherford.last_sale"]},
     "UT": {"debtors": ["ut.box_elder.tax_sale"], "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels"]},
-    "WA": {"debtors": ["wa.king.tax_foreclosure_parcels",
-                    "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
+    "WA": {"debtors": ["wa.king.tax_foreclosure_parcels", "wa.king.rp_tax_receivables",
+                       "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
                       "wa.kitsap.parcels"]},

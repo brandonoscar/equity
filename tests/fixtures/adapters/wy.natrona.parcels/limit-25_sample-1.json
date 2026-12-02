@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "ADDR1": "TESTOWNER 4536C7",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-3402",
+   "GEOCODE": "33791410504100",
+   "OBJECTID_1": 1,
+   "OWN1": "TESTOWNER 5F54CF",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER B46246",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791410504200",
+   "OBJECTID_1": 2,
+   "OWN1": "TESTOWNER 6CDF16",
+   "OWN2": "TESTOWNER E706BC",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER CD5ABC",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82605-0365",
+   "GEOCODE": "33791410504300",
+   "OBJECTID_1": 3,
+   "OWN1": "TESTOWNER 5AE8C6",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER BE1CA6",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791410504400",
+   "OBJECTID_1": 4,
+   "OWN1": "TESTOWNER 429FCA",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER DB3C38",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791410700100",
+   "OBJECTID_1": 5,
+   "OWN1": "TESTOWNER 4F9F40",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER D69D95",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82601-6226",
+   "GEOCODE": "33791410700600",
+   "OBJECTID_1": 6,
+   "OWN1": "TESTOWNER 3E5959 INC",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER ABD0A8",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791410503900",
+   "OBJECTID_1": 7,
+   "OWN1": "TESTOWNER 58969D",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 4B4CF4",
+   "ADDR2": "",
+   "ADDR3": "DALLAS,TX 75225-",
+   "GEOCODE": "33791410503800",
+   "OBJECTID_1": 8,
+   "OWN1": "TESTOWNER A06639",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 17CF3F",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-3574",
+   "GEOCODE": "33791412500200",
+   "OBJECTID_1": 9,
+   "OWN1": "TESTOWNER EC8315",
+   "OWN2": "TESTOWNER 1D3405",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 1838FA",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412200300",
+   "OBJECTID_1": 10,
+   "OWN1": "TESTOWNER 591FFA",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 6901E8",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-3040",
+   "GEOCODE": "33791412300700",
+   "OBJECTID_1": 11,
+   "OWN1": "TESTOWNER 31AB69",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER C56670",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412500300",
+   "OBJECTID_1": 12,
+   "OWN1": "TESTOWNER C69EBD",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER D69D95",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82601-6226",
+   "GEOCODE": "33791412200400",
+   "OBJECTID_1": 13,
+   "OWN1": "TESTOWNER DF971D LLC",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 4382DE",
+   "ADDR2": "",
+   "ADDR3": "LARAMIE,WY 82070-",
+   "GEOCODE": "33791412300600",
+   "OBJECTID_1": 14,
+   "OWN1": "TESTOWNER 72AD98",
+   "OWN2": "TESTOWNER 32812C",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER E266B5",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412500400",
+   "OBJECTID_1": 15,
+   "OWN1": "TESTOWNER 3860E1",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 4186D0",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-3032",
+   "GEOCODE": "33791412200500",
+   "OBJECTID_1": 16,
+   "OWN1": "TESTOWNER 6CFD1D",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 00CE45",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412300500",
+   "OBJECTID_1": 17,
+   "OWN1": "TESTOWNER DF712C",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 227A8C",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412401000",
+   "OBJECTID_1": 18,
+   "OWN1": "TESTOWNER DF6792",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER E19CCF",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412400800",
+   "OBJECTID_1": 19,
+   "OWN1": "TESTOWNER C89C0B",
+   "OWN2": "TESTOWNER 0BA84A",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 75E76D",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82601-",
+   "GEOCODE": "33791412400900",
+   "OBJECTID_1": 20,
+   "OWN1": "TESTOWNER 0507AE",
+   "OWN2": "TESTOWNER 27CDD9",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER B97A27",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-3513",
+   "GEOCODE": "33791412303300",
+   "OBJECTID_1": 21,
+   "OWN1": "TESTOWNER 31C917",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER BBFDE4",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412303200",
+   "OBJECTID_1": 22,
+   "OWN1": "TESTOWNER 9DB61B",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 0AB630",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412303100",
+   "OBJECTID_1": 23,
+   "OWN1": "TESTOWNER FE23E9",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER CB4E54",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-",
+   "GEOCODE": "33791412303000",
+   "OBJECTID_1": 24,
+   "OWN1": "TESTOWNER 398CA9",
+   "OWN2": "",
+   "TAXYR": "2025"
+  },
+  {
+   "ADDR1": "TESTOWNER 82CE6D",
+   "ADDR2": "",
+   "ADDR3": "CASPER,WY 82609-3413",
+   "GEOCODE": "33791412302900",
+   "OBJECTID_1": 25,
+   "OWN1": "TESTOWNER FFB5B9",
+   "OWN2": "",
+   "TAXYR": "2025"
+  }
+ ],
+ "layer": "https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Natrona_County_Ownership_Data/FeatureServer/0",
+ "where": "1=1"
+}

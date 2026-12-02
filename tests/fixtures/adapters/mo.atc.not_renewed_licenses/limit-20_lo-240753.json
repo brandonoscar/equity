@@ -1,0 +1,21 @@
+{
+ "portal": "https://data.mo.gov",
+ "rows": [
+  {
+   "business_phone": "TESTOWNER DF0B9F",
+   "city": "O'FALLON",
+   "county": "ST. CHARLES COUNTY",
+   "dba_name": "TESTOWNER CB17A7",
+   "first_name": "TESTOWNER 6F43B3",
+   "last_name": "TESTOWNER CE11E1",
+   "license_number": "240753",
+   "license_type": "Liquor Wholesale Solicitor",
+   "licensee_name": "TESTOWNER E098BE INC",
+   "state": "Missouri",
+   "street_name": "TESTOWNER 3E62B1",
+   "street_number": "TESTOWNER 736D03",
+   "zip_code": "64120"
+  }
+ ],
+ "where": "license_number >= '240753'"
+}

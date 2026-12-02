@@ -1,0 +1,26 @@
+# Missouri Division of Alcohol and Tobacco Control, "Missouri Alcohol Temporary License
+# Expirations" (data.mo.gov n3tx-eq5q): temporary alcohol licenses and their expiration
+# dates (16 licenses on 2026-12-01), with licensee, DBA, business type, license type and
+# status, premises address and a two-line mailing address. No issue date is published:
+# licenses are dated from retrieval. The mailing city line ('JOPLIN, Missouri 64801') spells
+# the state out, which the address parser does not read, so it stays in the record.
+source_id: mo.atc.temporary_licenses
+state: MO
+jurisdiction: "29"
+portal: https://data.mo.gov
+dataset: n3tx-eq5q
+key: license_number
+id_prefix: "MO-ATC-TEMP:"
+terms_url: https://data.mo.gov/Regulatory/Missouri-Alcohol-Temporary-License-Expirations/n3tx-eq5q
+terms_summary: "Missouri open data portal (Socrata, data.mo.gov), published by the Division of Alcohol and Tobacco Control, public, no login; no license text on the dataset (read 2026-12-01). data.mo.gov/robots.txt answers 200 and blocks only /browse? query variants (Crawl-delay: 1)."
+checked_on: 2026-12-01
+license:
+  name: [dba_name, licensee_name]
+  number: license_number
+  type: license_type
+  status: license_current_status
+  address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}
+holders:
+  - {role: other, title: LICENSEE, name: licensee_name, address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}}
+pii_fields: [licensee_name, dba_name, street_number, street_name, mailing_address,
+             mailing_address_line_2]

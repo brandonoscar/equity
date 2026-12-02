@@ -1,0 +1,33 @@
+source_id: il.cook.tax_exempt_parcels
+state: IL
+county_fips: "17031"
+# Cook County Assessor "Property Tax-Exempt Parcels" (datacatalog.cookcountyil.gov vgzx-68gb,
+# 465,858 rows for tax years 2022-2026 on 2026-12-01, about 93k PINs a year): every parcel
+# with property tax-exempt status (religious, charitable, educational and government owners;
+# 35 ILCS 200/15) per tax year, with the 14-digit PIN, the exempt owner's name and number,
+# the class and the property address. Not a debt: one OTHER instrument per PIN and tax year
+# (Jan 1 of the year), the exempt owner a party of role owner, on the parcel. The same owner
+# names are on the il.cook.parcels roll (Parcel Addresses 3723-97qp), so this adds which PINs
+# are exempt and in which years, not new owners; owner_name is cut at 22 characters.
+portal: https://datacatalog.cookcountyil.gov
+dataset: vgzx-68gb
+order_by: [row_id]
+select: [row_id, pin, year, township_name, owner_num, owner_name, class, property_address,
+         property_city]
+date_field: year
+year_dates: [year]
+single_partition: true
+uid: row_id
+doc_type: OTHER
+doc_type_raw: Cook County tax-exempt parcel
+parties:
+  - role: owner
+    name: owner_name
+parcel: {kind: pin, field: pin, county_fips: "17031"}   # = il.cook.parcels pin
+extra_pii: [property_address]
+terms:
+  url: https://datacatalog.cookcountyil.gov/d/vgzx-68gb
+  summary: "Cook County Assessor on the Cook County open data portal (Socrata), free, no login; no license tag on the dataset (read 2026-12-01; Cook County open data terms: disclaimers of liability and warranty, no commercial-use restriction). datacatalog.cookcountyil.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

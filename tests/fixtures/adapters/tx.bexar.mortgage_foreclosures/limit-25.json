@@ -1,0 +1,281 @@
+{
+ "layer": "https://maps.bexar.org/arcgis/rest/services/CC/ForeclosuresProd/MapServer/0",
+ "rows": [
+  {
+   "ADDRESS": "2719 TEST ST",
+   "CITY": "BOERNE",
+   "DOC_NUMBER": "20261200180",
+   "MONTH": 12,
+   "OBJECTID": 32885,
+   "SCHOOL_DIST": "Boerne ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78015"
+  },
+  {
+   "ADDRESS": "7939 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200029",
+   "MONTH": 12,
+   "OBJECTID": 32886,
+   "SCHOOL_DIST": "East Central ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "8731 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200037",
+   "MONTH": 12,
+   "OBJECTID": 32887,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "2689 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200049",
+   "MONTH": 12,
+   "OBJECTID": 32888,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "5200 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200065",
+   "MONTH": 12,
+   "OBJECTID": 32889,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "1163 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200069",
+   "MONTH": 12,
+   "OBJECTID": 32890,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "8672 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200098",
+   "MONTH": 12,
+   "OBJECTID": 32891,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "652 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200107",
+   "MONTH": 12,
+   "OBJECTID": 32892,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "1193 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200145",
+   "MONTH": 12,
+   "OBJECTID": 32893,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "3672 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200154",
+   "MONTH": 12,
+   "OBJECTID": 32894,
+   "SCHOOL_DIST": "East Central ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "8387 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200175",
+   "MONTH": 12,
+   "OBJECTID": 32895,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "2563 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200208",
+   "MONTH": 12,
+   "OBJECTID": 32896,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "4437 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200221",
+   "MONTH": 12,
+   "OBJECTID": 32897,
+   "SCHOOL_DIST": "East Central ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "5975 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200223",
+   "MONTH": 12,
+   "OBJECTID": 32898,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "2090 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200243",
+   "MONTH": 12,
+   "OBJECTID": 32899,
+   "SCHOOL_DIST": "East Central ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "6587 TEST ST",
+   "CITY": "CONVERSE",
+   "DOC_NUMBER": "20261200248",
+   "MONTH": 12,
+   "OBJECTID": 32900,
+   "SCHOOL_DIST": "Judson ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78109"
+  },
+  {
+   "ADDRESS": "7635 TEST ST",
+   "CITY": "HELOTES",
+   "DOC_NUMBER": "20261200156",
+   "MONTH": 12,
+   "OBJECTID": 32901,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78023"
+  },
+  {
+   "ADDRESS": "6554 TEST ST",
+   "CITY": "SAINT HEDWIG",
+   "DOC_NUMBER": "20261200087",
+   "MONTH": 12,
+   "OBJECTID": 32902,
+   "SCHOOL_DIST": "East Central ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78152"
+  },
+  {
+   "ADDRESS": "1792 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200004",
+   "MONTH": 12,
+   "OBJECTID": 32903,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78201"
+  },
+  {
+   "ADDRESS": "1309 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200005",
+   "MONTH": 12,
+   "OBJECTID": 32904,
+   "SCHOOL_DIST": "Northeast ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78258"
+  },
+  {
+   "ADDRESS": "2176 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200006",
+   "MONTH": 12,
+   "OBJECTID": 32905,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78250"
+  },
+  {
+   "ADDRESS": "7893 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200007",
+   "MONTH": 12,
+   "OBJECTID": 32906,
+   "SCHOOL_DIST": "San Antonio ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78223"
+  },
+  {
+   "ADDRESS": "5815 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200008",
+   "MONTH": 12,
+   "OBJECTID": 32907,
+   "SCHOOL_DIST": "South San Antonio ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78211"
+  },
+  {
+   "ADDRESS": "8824 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200014",
+   "MONTH": 12,
+   "OBJECTID": 32908,
+   "SCHOOL_DIST": "Southwest ISD",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78252"
+  },
+  {
+   "ADDRESS": "4614 TEST ST",
+   "CITY": "SAN ANTONIO",
+   "DOC_NUMBER": "20261200018",
+   "MONTH": 12,
+   "OBJECTID": 32909,
+   "SCHOOL_DIST": "Northside ISD (Bexar)",
+   "TYPE": "MORTGAGE",
+   "YEAR": 2026,
+   "ZIP": "78255"
+  }
+ ],
+ "where": "1=1"
+}

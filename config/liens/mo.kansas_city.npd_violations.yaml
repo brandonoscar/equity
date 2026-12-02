@@ -1,0 +1,36 @@
+source_id: mo.kansas_city.npd_violations
+state: MO
+county_fips: "29095"
+# City of Kansas City, Missouri Neighborhood Preservation Division "EG NPD Violations"
+# (data.kcmo.org vq3e-m9ge, 174,999 violations found 2005-04 to 2026 on 2026-12-01, last
+# refreshed 2026-04-30): property violations under Chapters 48 and 56 of the Code of
+# Ordinances (trash, weeds, exterior and structural disrepair), with the case number and
+# status, the ordinance and its text, the violation status (In Violation, In Compliance,
+# Transferred to Courts...) and the found / comply / resolved dates. No owner is named. The
+# pin is the City's internal parcel number (as in mo.kansas_city.permits), not a county
+# parcel id, so no parcel is linked: OTHER instruments in Jackson County (the City spans
+# Jackson, Clay, Platte and Cass), the property found by its address (CITED PROPERTY), in no
+# match run. A few date_found values after today are data errors and are not read.
+portal: https://data.kcmo.org
+dataset: vq3e-m9ge
+where: "date_found IS NOT NULL"
+order_by: [violationid]
+select: [violationid, casenumber, case_status, street_address, postalcode, chapter, ordinance,
+         ord_text, vio_status, date_found, date_to_comply, date_resolved, pin]
+date_field: date_found
+partition: year
+first_year: 2005
+uid: violationid
+doc_type: OTHER
+doc_type_raw: {field: ord_text}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: street_address, city_const: KANSAS CITY, state_const: MO, zip: postalcode}
+extra_pii: [street_address]
+terms:
+  url: https://data.kcmo.org/d/vq3e-m9ge
+  summary: "City of Kansas City, Missouri Open Data (Socrata, data.kcmo.org), Neighborhood Preservation Division, public, no login; dataset license Public Domain U.S. Government (read 2026-12-01). data.kcmo.org/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

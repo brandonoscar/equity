@@ -187,7 +187,10 @@ def render(rows: list[StateGaps]) -> str:
         "",
         "Federal sources (FJC civil judgments, EPA judicial cases, SBA 7(a)/504 and PPP "
         "charge-offs) are national and read by every match run; they are not counted per "
-        "state. HUD REO (us.hud.fha_reo) is loaded but no match run reads it.",
+        "state. CourtListener bankruptcy dockets (us.courtlistener.bankruptcy_dockets) give "
+        "every state with a bankruptcy court a screen, including those with no RSS feed; the "
+        "Bankruptcy column lists RSS feeds only. HUD REO (us.hud.fha_reo) is loaded but no "
+        "match run reads it.",
         "",
         "| State | Parcels | Fields mapped | Deeds / mortgages | Debts by kind | Bankruptcy | "
         "Business registry | Match runs | Zoning maps | Ordinances |",

@@ -42,6 +42,7 @@ rules:
     mode: append
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
+            tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
             us.hud.fha_reo, az.cochise.tax_deed_auction, oh.lucas.land_bank,
@@ -64,7 +65,7 @@ rules:
             # judicial, upset and repository sale lists, and current vacant lists
             "*.sheriff_sales", "*.constable_sales",
             md.baltimore_city.in_rem_candidates, ny.tompkins.foreclosure_parcels,
-            pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.montgomery.upset_sale,
+            pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.pike.judicial_sale, pa.montgomery.upset_sale,
             pa.pittsburgh.treasury_sales, pa.washington.judicial_sales,
             pa.washington.repository_sales, pa.washington.upset_sales, pa.west_chester.upset_sale,
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
@@ -126,9 +127,31 @@ rules:
             oh.columbus.code_enforcement, oh.cuyahoga.parcel_sales, oh.franklin.auditor_permits,
             oh.franklin.rental_contacts, oh.franklin.transfers_010,
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
-            oh.stark.property_sales]
+            oh.stark.property_sales, il.chicago.building_violations,
+            oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
+            mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
+            mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
+            pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
     every_hours: 168
     mode: rebuild
+  # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.
+  - match: [us.courtlistener.bankruptcy_dockets]
+    every_hours: 2208
+    mode: rebuild
+  # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
+  # added each year): monthly.
+  # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
+  # board; DOR keeps only the current version, so a monthly rebuild catches each one.
+  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
+            fl.dor.nap, ca.alameda.latest_document,
+            pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
+    every_hours: 720
+    mode: rebuild
+  # Kansas City dangerous buildings: a short current list, kept day by day.
+  - match: [mo.kansas_city.dangerous_buildings]
+    every_hours: 24
+    mode: listing
+    listing_table: instrument
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",

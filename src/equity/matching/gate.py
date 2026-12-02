@@ -19,6 +19,9 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
   bankruptcy_not_checked  the run has no bankruptcy screen (no feed for the state)
   bankruptcy_open         a bankruptcy flag on the debtor with status 'open' (automatic stay)
   bankruptcy_discharged   a flag with status 'discharged' (the debt may be wiped out)
+  bankruptcy_closed       a flag with status 'closed': the case ended and the data does not
+                          say how (CourtListener dockets carry a termination date only), so
+                          it may have ended in a discharge
   expiry_rule_missing     no confirmed time limit for this kind of debt in this state
                           (config/sol.yaml judgment_enforceable_years for court and recorded
                           judgments; other kinds: equity.rules.expiry covers mechanics and
@@ -132,7 +135,7 @@ CURRENT_KINDS = frozenset({"tax_delinquency"})
 TERMINATOR_SOURCES = frozenset({"ny.nyc.acris.real", "ny.nyc.acris.personal"})
 BLOCKS = (
     "not_auto", "one_identifier", "never_verified", "freshness_rule_missing", "stale",
-    "bankruptcy_not_checked", "bankruptcy_open", "bankruptcy_discharged",
+    "bankruptcy_not_checked", "bankruptcy_open", "bankruptcy_discharged", "bankruptcy_closed",
     "expiry_rule_missing", "debt_date_unknown", "expired", "released", "release_unknown",
     "equity_unknown",
     "homestead_unknown", "homestead_blocks_lien", "exemption_unconfirmed", "no_equity",
@@ -219,6 +222,8 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
         out.append("bankruptcy_open")
     if "discharged" in c.bankruptcy_statuses:
         out.append("bankruptcy_discharged")
+    if "closed" in c.bankruptcy_statuses:
+        out.append("bankruptcy_closed")
     years = r.judgment_years if c.debt_kind in JUDGMENT_KINDS else None
     if years is None:
         out.append("expiry_rule_missing")

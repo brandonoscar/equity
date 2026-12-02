@@ -1,0 +1,36 @@
+source_id: pa.pittsburgh.pli_violation_citations
+state: PA
+county_fips: "42003"   # Allegheny County (City of Pittsburgh)
+# City of Pittsburgh "PLI/DOMI/ES Violations Report" (WPRDC pittsburgh-pli-violations-report,
+# CKAN resource 70c06278, 653,152 rows on 2026-12-01, updated daily): every update to a code
+# casefile of Permits, Licenses and Inspections, Mobility and Infrastructure (DOMI) and
+# Environmental Services since 2020-06, one row per inspection, per violation cited or per
+# court hearing. Only the court rows are read here (54,747 rows, 28,699 casefiles): the
+# city's non-traffic citations against the property for an uncorrected violation, filed in a
+# Magisterial District Court, with the hearing date and the court's decision (continued,
+# guilty, dismissed, withdrawn ...). docket_number is typed by hand ('MJ-05238-NT-0000412-2022',
+# '05238-NT-412-22', several dockets in one cell), so one instrument per casefile_number (the
+# city's own key): its hearings and dockets are merged and it is dated by the first hearing;
+# the whole set is one fetch so a casefile's hearings in different years stay together. The
+# defendant is not named: the citation is owed by the parcel's owner (parcel_id, the
+# 16-character pa.allegheny.parcels PIN). The inspection and violation rows (code cases with
+# no court action, no name) are not read. A few rows repeat exactly; they merge.
+api: ckan
+portal: https://data.wprdc.org
+resource_id: 70c06278-92c5-4040-ab28-17671866f81c   # Violations (CSV)
+where: "docket_number IS NOT NULL AND court_date IS NOT NULL"
+date_field: court_date
+single_partition: true
+uid: casefile_number
+doc_type: COURT_ORDER
+doc_type_raw: {field: case_file_type}
+parties:
+  - {role: creditor, const: City of Pittsburgh, person_names: false}
+parcel: {kind: pin, field: parcel_id, county_fips: "42003"}   # = pa.allegheny.parcels PIN
+extra_pii: [address]
+terms:
+  url: https://data.wprdc.org/dataset/pittsburgh-pli-violations-report
+  summary: "WPRDC (Western Pennsylvania Regional Data Center, University of Pittsburgh) dataset from the City of Pittsburgh PLI, DOMI and Environmental Services, license Creative Commons CCZero (CKAN package license_id cc-zero, read 2026-12-01), CKAN DataStore API, free, no login. WPRDC robots.txt (200, read 2026-12-01) disallows /api/ and /datastore/dump/ for crawlers but states scripts and applications may use them (see equity.adapters.http SCRIPT_PERMISSIONS)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
