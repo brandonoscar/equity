@@ -311,3 +311,25 @@ recorder and court records. A fix belongs in the matcher (the index follows it a
 | `AL SMITH` (a person named Al) | `SMITH` (one word: `AL` is a stop word for ET AL) | drop `AL` only after `ET` |
 | `JOHN V SMITH` | the matcher's `suffix_key` counts `V` as a suffix | `V` is usually a middle initial; keep `V` a suffix only as a last word after a full name |
 | `JOHN & MARY SMITH` (joint owners on one line) | `JOHN MARY SMITH` | split co-owners into one name each before matching a single debtor |
+
+## From the search session (2026-12-02): zero parcel values and court data
+
+### Zero values read as real values
+`tx.statewide.parcels` gives `appraised_total = 0` for every parcel in Harris (48201,
+1,546,749 parcels), Dallas (48113, 696,602), Smith (48423, 126,560) and a few smaller Texas
+counties: about 3.0M of its 13.1M values (22.9%). Other sources with many zeros:
+`ny.local_rolls.parcels` 9.0%, `ny.statewide.parcels` 10.9%, `mi.wayne.parcels` 22.4%,
+`ca.sandiego.parcels` 7.7%. A whole county at 0 is a missing field, not a $0 house: the
+adapter should write NULL (unknown) where the source has no value, and map the county's
+value field where the statewide layer lacks it (Harris: HCAD; Dallas: DCAD). Effect today:
+1,304 Harris County tax judgments of $10k+ on A-graded owners all show $0 of equity.
+
+### Juriscraper (Free Law Project, BSD-2-Clause) for court records with addresses
+261k federal civil judgments of $10k+ (`us.fjc.idb.direct.civil_judgments`) carry names but
+no addresses, so they can never grade above C against an owner. Juriscraper
+(https://github.com/freelawproject/juriscraper, BSD-2; dependencies checked: all
+permissive, `chardet` is now 0BSD) parses state court sites and PACER dockets, whose party
+blocks often carry addresses. Suggested order: (1) PACER/RECAP party data for the FJC
+judgments already loaded (CourtListener's RECAP archive first: free, no PACER fees);
+(2) state court sites for the states with the most A/B leads (MI, TX, FL, PA). Judgment
+amounts in docket text can now be found with `equity.search --docket "final judgment"`.
