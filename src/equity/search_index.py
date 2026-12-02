@@ -725,6 +725,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         sync_restricted(con)
         _load_nicknames(con)
         con.execute(VIEWS)
+        con.execute(CANDIDATES_MACRO)
     return con
 
 
@@ -1669,10 +1670,29 @@ LEFT JOIN _j_sol sol ON sol.state = l.state
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
 
 
+def _candidates_macro() -> str:
+    """v_debtor_owner_candidates for one state, as a table macro: the state filter applied in
+    the first step, where the view's shared steps would otherwise be computed for the whole
+    country (a filter on the view's output is not pushed into them)."""
+    head = "CREATE OR REPLACE VIEW v_debtor_owner_candidates AS"
+    body = VIEWS[VIEWS.index(head) + len(head) :]
+    body = body[: body.index(";\n")]
+    anchor = "      AND ip.source_id NOT IN (SELECT source_id FROM restricted_sources)\n"
+    if body.count(anchor) != 1:
+        raise ValueError("v_debtor_owner_candidates changed: update _candidates_macro")
+    state_filter = ("      AND ip.source_id IN (SELECT source_id FROM sources "
+                    "WHERE state = dc_state) AND s.state = dc_state\n")  # fmt: skip
+    body = body.replace(anchor, anchor + state_filter)
+    return f"CREATE OR REPLACE MACRO debtor_owner_candidates_for(dc_state) AS TABLE {body};"
+
+
+CANDIDATES_MACRO = _candidates_macro()
+
+
 # Stored views, built a chunk at a time (a state, or a two-digit state FIPS prefix): computed
 # for the whole country at once, their joins spill more than the disk has free.
 STORED_VIEWS = {
-    "debtor_owner_candidates": ("v_debtor_owner_candidates", "state", "state, name_key",
+    "debtor_owner_candidates": ("debtor_owner_candidates_for(?)", None, "state, name_key",
                                 "SELECT DISTINCT state FROM sources"),
     "parcel_equity": ("v_parcel_equity", "left(parcel_uid, 2)", "parcel_uid",
                       "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
@@ -1686,12 +1706,16 @@ def store_view(con: duckdb.DuckDBPyConnection, table: str, log: Any = lambda _m:
     chunks = sorted(str(r[0]) for r in con.execute(chunks_sql).fetchall() if r[0] is not None)
     new = f"_{table}_new"
     con.execute(f"DROP TABLE IF EXISTS {new}")
-    con.execute(f"CREATE TABLE {new} AS SELECT * FROM {view} LIMIT 0")  # noqa: S608
-    for c in chunks:
-        con.execute(f"INSERT INTO {new} SELECT * FROM {view} WHERE {chunk} = ? "  # noqa: S608
-                    f"ORDER BY {order}", [c])  # fmt: skip
+    for i, c in enumerate(chunks):
+        # a table macro takes the chunk as its argument; a view is filtered on chunk
+        src, where = (view, "") if chunk is None else (view, f" WHERE {chunk} = ?")
+        head = f"CREATE TABLE {new} AS " if i == 0 else f"INSERT INTO {new} "
+        con.execute(f"{head}SELECT * FROM {src}{where} ORDER BY {order}", [c])  # noqa: S608
         con.execute("CHECKPOINT")
         log(f"{table} {c}")
+    if not chunks:  # nothing to store: an empty table with the right columns
+        src = view.replace("(?)", "('')") if chunk is None else f"{view} LIMIT 0"
+        con.execute(f"CREATE TABLE {new} AS SELECT * FROM {src}")  # noqa: S608
     con.execute(f"DROP TABLE IF EXISTS {table}")
     con.execute(f"ALTER TABLE {new} RENAME TO {table}")
     con.execute("CHECKPOINT")

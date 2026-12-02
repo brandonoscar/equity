@@ -109,3 +109,12 @@ def test_lookup_tables(con: Any) -> None:
     got = {(s, p) for s, p in con.execute("SELECT source_id, party_id FROM party_names").fetchall()}
     assert {(LIENS, "d1"), ("oh.testcounty.parcels", "o1"), (LIENS, "c1")} <= got
     assert search.names_by_party(con, [(LIENS, "c1")]) == {(LIENS, "c1"): "TESTOWNER CREDIT LLC"}
+
+
+def test_candidates_macro_matches_the_view(con: Any) -> None:
+    """The per-state macro (built a state at a time) gives the view's rows for that state."""
+    sql = "SELECT * EXCLUDE (matcher_rules) FROM {} ORDER BY ALL"
+    view = con.execute(sql.format("v_debtor_owner_candidates WHERE state = 'OH'")).fetchall()
+    macro = con.execute(sql.format("debtor_owner_candidates_for('OH')")).fetchall()
+    assert view == macro and view
+    assert con.execute(sql.format("debtor_owner_candidates_for('TX')")).fetchall() == []
