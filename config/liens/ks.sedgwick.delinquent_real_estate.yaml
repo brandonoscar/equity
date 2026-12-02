@@ -1,0 +1,52 @@
+source_id: ks.sedgwick.delinquent_real_estate
+state: KS
+county_fips: "20173"   # Sedgwick County (Wichita)
+# Sedgwick County Treasurer, Delinquent Real Estate Tax List for 2025 (the statutory
+# advertising: 'First Published in The Ark Valley News, August 13, 2026', three weeks):
+# every parcel with 2025 real estate tax still unpaid, one line each: the owner of record, the
+# county's 8-digit parcel control number, the tax bill number, the property address (blank
+# for some lots) and the amount due. 15,856 lines on 2026-12-02 (379 pages). The notice says
+# some named may already have paid or be awaiting a protest decision, that the list covers
+# the 2025 taxes only, and that on September 1, 2026 the Treasurer would bid off to the
+# County all real estate with 2025 taxes unpaid (tax foreclosure sale follows after 2 1/2
+# years unpaid for vacant lots, 3 1/2 for other parcels). The date is
+# the first publication date printed in the list's notice. The control number is the
+# 'Control' (PIN) of the county's parcels, not the AIN that ks.sedgwick.parcels keys on, so
+# no parcel link is made (checked: PIN '00160196' is AIN '087126140110101600' on 2026-12-02);
+# the property address carries no city or ZIP, so it is kept as a field, not a party address.
+# One file a year, linked from the Treasurer's Delinquent Tax Lists page. Debt kind:
+# tax_delinquency.
+api: pdf
+url: https://www.sedgwick.gov/treasurer/delinquent-tax-lists/
+link_from:
+  page: https://www.sedgwick.gov/treasurer/delinquent-tax-lists/
+  pattern: '/media/[0-9]+/[^/]*advertisinglist[^/]*\.pdf$'
+header: SEDGWICK
+pdf_blocks:
+  # 'DOE JOHN & JANE, 00160196, 251360268, 1321 N OLIVER AVE' + '$539.18' (runs joined with
+  # no separator: some lines are split into several runs mid-word)
+  start: ', ?[0-9]{8}, ?[0-9]{9}, ?.*\$[0-9,]+\.[0-9]{2}$'
+  fields:
+    owner: '^(.+?), ?[0-9]{8}, ?[0-9]{9},'
+    control_number: ', ?([0-9]{8}), ?[0-9]{9},'
+    bill_number: ', ?[0-9]{8}, ?([0-9]{9}),'
+    property_address: ', ?[0-9]{8}, ?[0-9]{9}, ?(.*?)\s*\$[0-9,]+\.[0-9]{2}$'
+    amount_due: '(\$[0-9,]+\.[0-9]{2})$'
+  require: [owner, control_number, bill_number, amount_due]
+as_of: {field: list_date, after: "First Published in The Ark Valley News,"}
+date_field: list_date
+uid: bill_number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Sedgwick County delinquent real estate tax, 2025 (advertised list)
+amount: amount_due
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: Sedgwick County Treasurer, person_names: false}
+extra_pii: [owner, property_address]
+terms:
+  url: https://www.sedgwick.gov/treasurer/delinquent-tax-lists/
+  summary: "Sedgwick County KS Treasurer's statutory delinquent real estate tax publication, a free PDF linked from the Treasurer's Delinquent Tax Lists page on sedgwick.gov, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the list. www.sedgwick.gov/robots.txt disallows only /search/, /login.aspx and /site-maintenance.html (and everything for meta-webindexer)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

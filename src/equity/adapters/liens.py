@@ -55,7 +55,22 @@ Config keys:
                       space-joined) in that text; doc_fields are read the same way once from
                       the whole document text (the county or sale date of a notice) and put
                       on every row; a block missing a `require` field (default all fields)
-                      is dropped
+                      is dropped. Layout options: columns (a regex: on each page the runs
+                      matching it, e.g. a 'Prop No.' header repeated over each newspaper
+                      column, give the columns' left edges, and lines are read column by
+                      column), rotate (true: a page printed sideways, lines running down the
+                      page), drop (a regex: lines matching it, e.g. a repeated header, are
+                      not read), carry ({name: regex}: a section heading such as 'City of
+                      X'; each block gets the groups of the last line matching it before
+                      the block's start, and those lines are not read), regions ({name:
+                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
+                      line_sep, as another text: a field written {region, pattern} is read
+                      from it), join_wrapped (true: a line whose text ends in a space ran
+                      over onto the next, so the two are joined with a space),
+                      doc_run_sep (run_sep for the text doc_fields read, default run_sep:
+                      '' where a scanned cover page's text layer is one run per glyph) and
+                      keep_spaces (true: a fixed-width report printed as text lines, whose
+                      spaces between columns are kept so fields can be cut by position)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -197,8 +212,8 @@ from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
-from equity.adapters.pdf_lists import pdf_lines, pdf_rows
-from equity.adapters.pdf_table import pdf_engine, pdf_table, pdf_text
+from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
+from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.sale_listings import PARSERS, json_rows
 from equity.adapters.socrata import SocrataQuery, fetch_all
@@ -598,33 +613,110 @@ def _groups(m: re.Match[str] | None) -> str:
 
 def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
-    fields = {str(k): re.compile(str(v), re.IGNORECASE) for k, v in spec["fields"].items()}
+    fields: dict[str, tuple[str | None, re.Pattern[str]]] = {}
+    for k, v in spec["fields"].items():
+        if isinstance(v, Mapping):  # {region, pattern}: read from that region's text
+            fields[str(k)] = (str(v["region"]), re.compile(str(v["pattern"]), re.IGNORECASE))
+        else:
+            fields[str(k)] = (None, re.compile(str(v), re.IGNORECASE))
     docs = {str(k): re.compile(str(v), re.IGNORECASE)
             for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
+    carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
+    regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
     start = re.compile(str(spec["start"]))
+    drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
     min_x = float(spec.get("min_x", float("-inf")))
     run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
-    lines = pdf_lines(pdf)
+    wrapped = bool(spec.get("join_wrapped"))
+    spaced = bool(spec.get("keep_spaces"))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
 
     def text_of(chunk: list[str]) -> str:
-        return " ".join(line_sep.join(" ".join(ln.split()) for ln in chunk if ln.strip()).split())
+        parts: list[str] = []
+        for ln in (c for c in chunk if c.strip()):
+            if parts:
+                parts.append(" " if wrapped and parts[-1].endswith(" ") else line_sep)
+            if spaced:  # a fixed-width report: the spaces between columns are kept
+                parts.append(ln.rstrip())
+                continue
+            parts.append(" ".join(ln.split()) + (" " if wrapped and ln.endswith(" ") else ""))
+        return "".join(parts) if spaced else " ".join("".join(parts).split())
 
-    whole = text_of([run_sep.join(t.text for t in runs) for _, runs in lines])
+    doc_sep = str(spec.get("doc_run_sep", run_sep))
+    whole = text_of([doc_sep.join(t.text for t in runs) for runs in lines])
     on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
-    blocks: list[list[str]] = []
-    for _, runs in lines:
-        if start.search("".join(t.text for t in runs)):
-            blocks.append([])
+    held = dict.fromkeys(carry, "")
+    blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    for runs in lines:
+        line = "".join(t.text for t in runs)
+        if drop is not None and drop.search(line):
+            continue
+        heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
+        if heads:
+            held.update(heads)
+            continue
+        if start.search(line):
+            blocks.append(([], dict(held)))
         if blocks:
-            blocks[-1].append(run_sep.join(t.text for t in runs if t.x >= min_x))
-    names = [*fields, *docs]
+            blocks[-1][0].append(runs)
+    names = [*fields, *carry, *docs]
     need = [names.index(str(n)) for n in spec.get("require") or fields]
     out = [names]
-    for block in blocks:
-        text = text_of(block)
-        row = [_groups(rx.search(text)) for rx in fields.values()] + on_doc
+    for block, heads in blocks:
+        texts: dict[str | None, str] = {
+            None: text_of([run_sep.join(t.text for t in runs if t.x >= min_x) for runs in block])
+        }
+        for name, (x0, x1) in regions.items():
+            texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
+                                   for runs in block])  # fmt: skip
+        row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row += [heads[k] for k in carry] + on_doc
         if all(row[i] for i in need):
             out.append(row)
+    return out
+
+
+COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
+
+
+def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+    """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
+    page is printed sideways (a report turned to landscape), so each run's position is turned
+    back first. columns: a regex; on a page with runs matching it, their x positions are the
+    columns' left edges and the page is read column by column (a page without any is one
+    column)."""
+    texts = page_texts(pdf)
+    if rotate:
+        texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
+    head = re.compile(str(columns)) if columns else None
+    edges: dict[int, list[float]] = {}
+    if head is not None:
+        for t in texts:
+            if head.search(t.text):
+                edges.setdefault(t.page, []).append(t.x)
+    # a page whose headings miss some columns (one printed in an unreadable font, or a short
+    # last page) takes the edges of the page with the most, when all its own edges are among them
+    most: list[float] = max(edges.values(), key=len) if edges else []
+    full = sorted(most)
+    for page, own in edges.items():
+        if len(own) < len(full) and all(min(abs(x - f) for f in full) <= COLUMN_SLACK for x in own):
+            edges[page] = full
+    groups: dict[tuple[int, int], list[Text]] = {}
+    for t in texts:
+        cuts = sorted(edges.get(t.page, []))
+        col = max((i for i, x in enumerate(cuts) if x - COLUMN_SLACK <= t.x), default=0)
+        groups.setdefault((t.page, col), []).append(t)
+    out: list[list[Text]] = []
+    for key in sorted(groups):
+        lines: list[list[Text]] = []
+        top = 0.0  # baseline of the line being built
+        for t in sorted(groups[key], key=lambda t: -t.y):
+            if lines and top - t.y <= TOLERANCE:
+                lines[-1].append(t)
+            else:
+                lines.append([t])
+                top = t.y
+        out += [sorted(ln, key=lambda t: t.x) for ln in lines]
     return out
 
 

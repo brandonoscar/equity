@@ -1,0 +1,70 @@
+source_id: mi.wayne.forfeited_property
+state: MI
+county_fips: "26163"   # Wayne County (Detroit)
+# Wayne County Treasurer, 'Notice of Forfeited Property Subject to Foreclosure' (General
+# Property Tax Act, Public Act 123 of 1999), the annual paid supplement to the Detroit Legal
+# News listing every parcel forfeited to the Treasurer for unpaid taxes and still unredeemed,
+# with the name of every person of record who may hold an interest in it: the 2026 list
+# ('forfeited ... on March 1, 2025, and/or on March 1 of a prior year(s), for failure to pay
+# 2023 and any prior forfeited taxes'; published December 9 and 16, 2025; 196 pages, six
+# newspaper columns a page, 37,001 parcels) and the lists of the seven earlier years linked
+# from the same page (2019-2025 lists, 31,492-43,178 parcels each, checked 2026-12-02). Each
+# entry is the property number (Detroit's ward parcel id, '01004664.', or the 14-digit id of
+# the other municipalities), the street address and the interested parties, under a heading
+# naming the city (and Detroit ward). The notice says it 'does NOT necessarily mean that you
+# are the owner of a property or that you are the person responsible for the property taxes':
+# the parties are owners, heirs, mortgagees, lienholders and judgment creditors alike, so
+# they are read with role 'other', not as debtors; the debt is the parcel's (no amount is
+# printed). The date is the first publication date printed on the notice. Detroit property
+# numbers are mi.wayne.parcels parcel_id (checked for '01004664.', '01004236.121' and
+# '01001814-21' on 2026-12-02); that layer covers Detroit only, so other parcels give an id
+# no owner roll here holds. A party name too long for the column runs onto the next line,
+# its first line ending in a space (join_wrapped). Read with the in-house reader; one file
+# per year (link_from all, keyed by file name; each poll kept, append_polls). The 2017 and 2018
+# lists on the page (other file names) print in fonts the in-house reader cannot decode and
+# are not read. Each file is 4-13 MB. Debt kind: tax_delinquency.
+api: pdf
+url: https://www.waynecountymi.gov/Government/Elected-Officials/Treasurer/Property-Tax-Information/Forfeited-Property-List-with-Interested-Parties
+link_from:
+  page: https://www.waynecountymi.gov/Government/Elected-Officials/Treasurer/Property-Tax-Information/Forfeited-Property-List-with-Interested-Parties
+  pattern: '/(?:article-)?(20(?:19|2[0-9])_wayne_county_delinquent_tax_liens[^/]*)\.pdf$'
+  all: true
+header: Prop No
+pdf_blocks:
+  columns: '^Prop [Nn]o\.'   # 'Prop no.' heads the first column of odd pages
+  start: '^(?:[0-9]{8}(?:[.-][0-9A-Z.-]*)?|[0-9]{14})$'
+  carry:
+    municipality: '^((?:Charter )?(?:City|Township|Village|Town) of [A-Za-z .''-]+?(?: Ward [0-9]+)?)\s*$'
+  drop: '^Prop [Nn]o\.|^Page [0-9]+[A-Z]?$|detroit legal news'
+  run_sep: " "
+  line_sep: " // "
+  join_wrapped: true
+  fields:
+    property_number: '^(\S+)'
+    address: '^\S+ // (.+?)(?: // |$)'
+    parties: '^\S+ // .+? // (.+)$'
+  doc_fields:
+    published: 'Detroit Legal News\W+([A-Za-z]+ [0-9]{1,2})\b.*?\b(20[0-9]{2})\b'
+  require: [property_number, published]
+regex_fields:
+  city: {field: municipality, pattern: ' of ([A-Za-z .''-]+?)(?: Ward [0-9]+)?$'}
+text_dates: [published]
+append_polls: true
+date_field: published
+uid: [published, property_number]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Wayne County forfeited property subject to foreclosure (PA 123 of 1999 notice; interested parties)
+parties:
+  - role: other
+    name: parties
+    split: " // "
+    address: {line1: address, city: city, state_const: MI}   # the property
+  - {role: creditor, const: Wayne County Treasurer, person_names: false}
+parcel: {kind: pin, field: property_number, county_fips: "26163"}
+extra_pii: [address, parties]
+terms:
+  url: https://www.waynecountymi.gov/Government/Elected-Officials/Treasurer/Property-Tax-Information/Forfeited-Property-List-with-Interested-Parties
+  summary: "Wayne County MI Treasurer's statutory notice of forfeited property with interested parties (Public Act 123 of 1999 publication), free PDFs linked from the Treasurer's 'Forfeited Property List with Interested Parties' page on waynecountymi.gov, no login, CAPTCHA or fee; no license or reuse restriction stated. waynecountymi.gov/robots.txt disallows only listed engagement, redirect, payment-option and archive paths, none of these. The site's CDN refuses some browser-like user agents (HTTP 403) but serves the project's own identifying agent."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

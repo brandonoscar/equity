@@ -1,0 +1,83 @@
+source_id: ny.erie.in_rem_delinquent_taxes
+state: NY
+county_fips: "36029"   # Erie County (Buffalo)
+# Erie County Department of Real Property Tax Services, the List of Delinquent Tax Liens that
+# starts each in rem tax foreclosure (Erie County Tax Act, Art. 11), as filed with the County
+# Clerk: In Rem 174, 'DATED: May 5, 2026', filed copy posted July 2026 (518 pages, 1,284
+# parcels). Each parcel is one block: serial number, certificate number (SWIS + print key),
+# municipality, property location, the name and mailing address of the last known owner, the
+# lien years with the amount of each, the total and the SBL. The total (the tax sale
+# certificates the County holds, with interest and penalties) is the amount; the date is the
+# list's DATED date. Filing the list has the effect of a notice of pendency against each
+# parcel (Tax Act s. 11-7.0); parcels not redeemed are foreclosed and sold at the County's
+# auction. The owner's mailing address is the last two lines before the SBL (a line 'FL 1',
+# 'APT 2' ... between the names and the street is skipped); a block whose address does not
+# read that way keeps its location but no owner. Several owners are printed one per line
+# ('DOE JOHN;' ends a name followed by another). The certificate's SWIS + the 16-digit SBL +
+# '0000' is ny.statewide.parcels SWIS_SBL_ID (checked for 140200 1002100002020000, 580 Auburn
+# Ave, on 2026-12-02); an SBL with a letter suffix ('...4000A', a part parcel) gives no link.
+# One file per proceeding (link_from all, keyed by file name; each poll kept, append_polls,
+# since the page replaces the list with the next proceeding's). Debt kind: tax_lien.
+api: pdf
+url: https://www3.erie.gov/ecrpts/auction-foreclosure-information
+link_from:
+  page: https://www3.erie.gov/ecrpts/auction-foreclosure-information
+  pattern: '/ecrpts/sites/www3\.erie\.gov\.ecrpts/files/[0-9]{4}-[0-9]{2}/(filed-list-of-delinquent-taxes[^/]*)\.pdf$'
+  all: true
+header: SERIAL
+pdf_blocks:
+  start: '^[0-9]{6}CERTIFICATE NO\.'
+  drop: '^- - - - |^INREM BOOK|^SERIALDESCRIPTION|^NO\.OF PROPERTY'
+  run_sep: "|"
+  doc_run_sep: ""   # the filed cover pages are a scan with one text run per glyph
+  line_sep: " // "
+  regions:
+    owner: [240, 440]      # 'NAME OF LAST KNOWN OWNER' column (and the SBL under it)
+    location: [0, 240]     # serial, certificate, location, legal description
+    amounts: [440, 9999]   # lien years and amounts, total
+  fields:
+    serial: '^([0-9]{6})\|'
+    certificate: 'CERTIFICATE NO\.\|([0-9]{6}\.[0-9A-Z./-]+)'
+    municipality: '\|In the (.+?)(?: //|$)'
+    location: {region: location, pattern: 'CERTIFICATE NO\.\|[^ ]+ // (.+?) // '}
+    # names, an optional 'FL 1' / 'C/O ...' line, street, 'CITY ST 12345'; or, with no
+    # address, names only (no digits) before 'ADDRESS UNKNOWN' notes or the SBL
+    owner: {region: owner, pattern: '^In the [^/]+? // (?:(.+?) // (?:(?:FL|APT|UNIT|STE|SUITE|RM|BLDG|LOT|#|C/O|ATTN)\b[^/]*// )?[^/]+ // [^/]+ [A-Z]{2} [0-9]{5}(?:-[0-9]{4})? // SBL|([^/0-9]+?(?: // [^/0-9]+?)*?) // (?:C/O [^/0-9]*UNKNOWN // |(?:ATTN: )?ADDRESS UNKNOWN // |TRLR [^/]* // )*SBL)'}
+    mail_street: {region: owner, pattern: ' // ([^/]+) // [^/]+ [A-Z]{2} [0-9]{5}(?:-[0-9]{4})? // SBL'}
+    mail_city_state_zip: {region: owner, pattern: ' // ([^/]+ [A-Z]{2} [0-9]{5}(?:-[0-9]{4})?) // SBL'}
+    sbl: {region: owner, pattern: 'SBL // ([0-9]{16})(?![0-9A-Z])'}
+    total: {region: amounts, pattern: 'Total\|(\$[0-9,]+\.[0-9]{2})'}
+  doc_fields:
+    in_rem: 'INREM BOOK\s*([0-9]+)'
+    dated: 'DATED:\s*([A-Z][a-z]+)\s*([0-9]{1,2}),\s*([0-9]{4})'   # 'DATED:May5,2026'
+  require: [serial, certificate, total, in_rem, dated]
+regex_fields:
+  swis: {field: certificate, pattern: '^([0-9]{6})\.'}
+join_fields:
+  swis_sbl: {fields: [swis, sbl]}
+  in_rem_serial: {fields: [in_rem, serial], sep: "-"}
+text_dates: [dated]
+address_split: {field: mail_city_state_zip, prefix: mail_, form: city_st_zip}
+append_polls: true
+date_field: dated
+uid: in_rem_serial
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Erie County in rem list of delinquent tax liens (Erie County Tax Act Art. 11)
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    split: [" // ", "; "]
+    strip: ";"
+    cut_at: "C/O"   # a care-of line under the names is not an owner
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip}
+  - {role: creditor, const: County of Erie, person_names: false}
+skip_names: [UNKNOWN OWNER]
+parcel: {kind: pin, field: swis_sbl, county_fips: "36029", suffix: "0000"}
+extra_pii: [owner, location, mail_street, mail_city_state_zip, mail_line1]
+terms:
+  url: https://www3.erie.gov/ecrpts/auction-foreclosure-information
+  summary: "Erie County NY Department of Real Property Tax Services, the filed List of Delinquent Tax Liens (Erie County Tax Act Art. 11, filed with the County Clerk as a public record), a free PDF linked from the department's Auction / Foreclosure Information page on www3.erie.gov, no login, CAPTCHA or fee; no license or reuse restriction stated on the page. www3.erie.gov/robots.txt disallows only Drupal admin, search and user paths for all agents (and everything for Bytespider, Amazonbot, UT-Dorkbot and Baiduspider)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

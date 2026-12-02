@@ -1,0 +1,41 @@
+source_id: ks.sedgwick.delinquent_personal_property
+state: KS
+county_fips: "20173"   # Sedgwick County (Wichita)
+# Sedgwick County Treasurer, Delinquent Personal Property Tax list for 2025 (the statutory
+# publication under the K.S.A. sections the page cites: 'published for three consecutive
+# weeks, on October 8, 2026, October 15, 2026, and October 22, 2026'),
+# printed on the Treasurer's web page as one table: each delinquent taxpayer as 'NAME, STREET,
+# CITY ST ZIP' with the total of unpaid tax, penalties and costs. 3,933 rows on 2026-12-02.
+# The page says it covers 2025 unpaid personal property taxes only, that some named may have
+# paid since or await a protest decision, and that prior years may also be owed. The name is
+# everything before the last two comma-separated parts (the street and 'CITY ST ZIP'), so a
+# company name with a comma ('DOE FARMS, LLC') stays whole; a care-of part is cut. No account
+# number is printed: a row is keyed by its text and amount (2 exact duplicate rows of 3,933
+# read as one). The date is the first publication date. Debt kind: tax_delinquency.
+api: html
+url: https://www.sedgwick.gov/treasurer/delinquent-tax-lists/delinquent-personal-property-tax/
+table: 0
+as_of: {field: list_date, after: "CONSECUTIVE WEEKS, ON"}
+regex_fields:
+  owner: {field: property, pattern: '^(.+), [^,]+, ?[^,]*$'}
+  mail_street: {field: property, pattern: '^.+, ([^,]+), ?[^,]*$'}
+  # a ZIP+4 is printed with a non-breaking hyphen ('67208\u20111878'): the +4 is left off
+  mail_csz: {field: property, pattern: '^.+, [^,]+, ?([^,]*?)(?:[^0-9,][0-9]{4})?$'}
+date_field: list_date
+uid: [property, deliquent_amount]   # the page's own header spelling
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Sedgwick County delinquent personal property tax, 2025 (published list)
+amount: deliquent_amount
+parties:
+  - role: debtor
+    name: owner
+    cut_at: ", C/O"
+    address: {line1: mail_street, csz: mail_csz}
+  - {role: creditor, const: Sedgwick County Treasurer, person_names: false}
+extra_pii: [property, owner, mail_street]   # mail_csz (city, state, ZIP) kept: no one is named by it
+terms:
+  url: https://www.sedgwick.gov/treasurer/delinquent-tax-lists/delinquent-personal-property-tax/
+  summary: "Sedgwick County KS Treasurer's statutory delinquent personal property tax publication, printed as an HTML table on sedgwick.gov, free, no login, CAPTCHA or fee; no license or reuse restriction stated on the page. www.sedgwick.gov/robots.txt disallows only /search/, /login.aspx and /site-maintenance.html (and everything for meta-webindexer)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

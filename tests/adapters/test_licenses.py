@@ -92,6 +92,10 @@ def test_every_config_loads_with_unique_prefixes() -> None:
      ({"fetch": "csv", "urls": ["https://x.test/a.csv"],
        "related": [{"dataset": "b", "key": "num", "holder": {"name": "n"}}]}, "no related"),
      ({"dataset": ""}, "needs portal and dataset"),
+     ({"zip_member": "a.csv"}, "zip_member needs fetch csv"),
+     ({"fetch": "csv", "urls": ["https://x.test/a.csv"], "overflow": {"sep": " "}}, "overflow"),
+     ({"derived": {"x": {"join": []}}}, "needs join"),
+     ({"derived": {"x": {"join": ["a"], "if": {"b": "c"}}}}, "derived 'x'"),
      ({"cost_model": "cheap"}, "cost_model")],
 )  # fmt: skip
 def test_bad_configs_are_refused(tmp_path: Path, change: dict[str, Any], problem: str) -> None:
@@ -436,6 +440,64 @@ def test_csv_byte_windows_cover_the_file_once(tmp_path: Path) -> None:
         a.fetch(FetchRequest({"url": "https://x.test/missing.csv", "lo": "0", "hi": "50"}))
     with pytest.raises(LicenseConfigError, match="RangeClient"):
         list(cls(FakeSocrata({})).partitions())  # type: ignore[arg-type]
+
+
+ZIP_URL = "https://x.test/list.zip"
+
+
+def _zipped(name: str, data: bytes) -> bytes:
+    import io
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("other.txt", b"not this one\n")
+        zf.writestr(name, data)
+    return buf.getvalue()
+
+
+def test_zip_member_windows_cover_the_member_once(tmp_path: Path) -> None:
+    data = b"num,holder,occ\n" + b"".join(b"%d,P%d,X\n" % (i, i) for i in range(1, 41))
+    cls = _csv_adapter(tmp_path, urls=[ZIP_URL], columns=None, encoding="utf-8",
+                       chunk_bytes=50, zip_member="LIST.CSV")  # fmt: skip
+    fake = FakeFiles({ZIP_URL: _zipped("dir/list.csv", data)})
+    a = cls(fake)  # type: ignore[arg-type]
+    parts = list(a.partitions())
+    assert [p["lo"] for p in parts] == [str(n) for n in range(0, len(data), 50)]
+    got: list[str] = []
+    for p in parts:
+        got += [r["num"] for r in json.loads(a.fetch(FetchRequest(p)).content)["rows"]]
+    assert got == [str(i) for i in range(1, 41)]
+    assert fake.calls == [ZIP_URL]  # downloaded once, never by range
+    body = json.loads(cls(fake).fetch(FetchRequest({"limit": "3"})).content)  # type: ignore[arg-type]
+    assert [r["num"] for r in body["rows"]] == ["1", "2", "3"]
+    whole = _csv_adapter(tmp_path, source_id="zz.test.whole", urls=[ZIP_URL], columns=None,
+                         encoding="utf-8", zip_member="list.csv")  # fmt: skip
+    assert list(whole(fake).partitions()) == [{"url": ZIP_URL}]  # type: ignore[arg-type]
+    missing = _csv_adapter(tmp_path, source_id="zz.test.missing", urls=[ZIP_URL],
+                           zip_member="nope.csv")  # fmt: skip
+    with pytest.raises(RuntimeError, match="no member"):
+        missing(fake).fetch(FetchRequest({}))  # type: ignore[arg-type]
+    with pytest.raises(RuntimeError, match="HTTP 404"):
+        missing(FakeFiles({})).fetch(FetchRequest({}))  # type: ignore[arg-type]
+
+
+def test_overflow_cells_rejoin_the_name_and_derived_columns(tmp_path: Path) -> None:
+    data = (b"num\tholder\tdba\tocc\tkind\n"
+            b"1\t\tACME REALTY\tLLC\tX\tCorporation\n"
+            b"2\tLEE, ANN\t\tX\tSalesperson\n")  # fmt: skip
+    cls = _csv_adapter(
+        tmp_path, columns=None, encoding="utf-8", delimiter="\t",
+        overflow={"into": "dba", "sep": " "},
+        derived={"corp": {"join": ["dba", "occ"], "sep": "/", "when": {"kind": ["corporation"]}},
+                 "person": {"join": ["holder"], "unless": {"kind": "Corporation"}}},
+        license={**BASE["license"], "name": ["corp", "person"], "type": "kind"},  # type: ignore[dict-item]
+    )  # fmt: skip
+    body = json.loads(cls(FakeFiles({CSV_URL: data})).fetch(FetchRequest({})).content)  # type: ignore[arg-type]
+    assert body["rows"][0] == {"num": "1", "holder": "", "dba": "ACME REALTY LLC", "occ": "X",
+                               "kind": "Corporation"}  # fmt: skip
+    names = {r["sos_id"]: r["name"] for tb, r in _norm(cls, body) if tb == "business"}
+    assert names == {"ZZ:X|1": "ACME REALTY LLC/X", "ZZ:X|2": "LEE, ANN"}
 
 
 def test_csv_health(tmp_path: Path) -> None:

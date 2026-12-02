@@ -1,0 +1,54 @@
+source_id: nj.north_bergen.tax_sale
+state: NJ
+county_fips: "34017"   # Hudson County (Township of North Bergen)
+# Township of North Bergen Tax Collector, 'Tax Sale Listing By Block/Lot/Qual' (report of
+# November 6, 2025; Sale Date 12/05/25), the advertised list for the sale of 2024 and prior
+# year delinquent taxes and other municipal charges: 440 properties, each
+# with block, lot, qualifier, owner name, property location and one line per charge type
+# (Property Tax, Sewer, Misc) with principal, interest, cost and total. The amount is the
+# property's total (with two charge types, the 'Multiple Balance Total' marked '*'; the 440
+# totals sum to the report's Final Totals, $779,431.83); the date is the report date printed
+# at the top of each page. Unpaid municipal charges are a lien on the
+# land, which the Collector sells as a tax sale certificate (the sale was held online through
+# RealAuction). Hudson County NJ has no owner layer loaded here, so no parcel link is made;
+# block-lot-qualifier is kept as the uid. The Township posts one list per sale (this one is
+# not linked from a stable page; url is the file). Debt kind: tax_lien.
+api: pdf
+url: https://www.northbergen.org/_Content/pdf/Advertised-Tax-Sale-List-2025.pdf
+header: Block
+pdf_blocks:
+  keep_spaces: true   # a fixed-width report: owner at column 37, location at column 73
+  start: '^\s+[0-9]+(?:\.[0-9]+)?\.?\s+[0-9]+(?:\.[0-9]+)?\.?\s'
+  drop: 'TOWNSHIP OF NORTH BERGEN|^[0-9]{2}:[0-9]{2} [AP]M|^Block +Lot|^ +Type +Principal|Tax Sale Listing|^List Type|^Final Totals|^ *-{5}|^Total Tax Sale|^Accounts with|^Note:|^(?:Property Tax|Sewer|Misc) +[0-9]+ +[0-9,]+\.'
+  line_sep: " >> "
+  fields:
+    block: '^\s*([0-9]+(?:\.[0-9]+)?)\.?\s'
+    lot: '^\s*\S+\s+([0-9]+(?:\.[0-9]+)?)\.?\s'
+    qualifier: '^\s*\S+\s+\S+\s+(-[A-Z0-9]+-)'
+    owner: '^.{37}(.{1,36})'
+    location: '^.{73}((?:(?! >> ).){1,48})'
+    # one charge type: 'Sewer  principal  interest  cost  total'; two: the second line ends
+    # with the property's total and '*' ('Multiple Balance Total')
+    total: '([0-9,]+\.[0-9]{2}) +\*|>> +[A-Za-z][A-Za-z ]*? +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2} +[0-9,]+\.[0-9]{2} +([0-9,]+\.[0-9]{2})'
+  doc_fields:
+    report_date: '^\s*([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})'
+  require: [block, lot, owner, total, report_date]
+text_dates: [report_date]
+date_field: report_date
+uid: [block, lot, qualifier]
+doc_type: TAX_LIEN_STATE
+doc_type_raw: North Bergen NJ tax sale list (2024 and prior year municipal charges)
+amount: total
+parties:
+  - role: debtor
+    name: owner
+    cut_at: " %"   # 'OWNER LLC % AGENT': the care-of after '%' is not an owner
+    address: {line1: location, city_const: NORTH BERGEN, state_const: NJ}   # the property
+  - {role: creditor, const: Township of North Bergen Tax Collector, person_names: false}
+extra_pii: [owner, location]
+terms:
+  url: https://www.northbergen.org/News/View/11252/tax-sale-upcoming-on-dec-5
+  summary: "Township of North Bergen NJ Tax Collector's advertised tax sale list, a free PDF on northbergen.org (the same list is shown free on the RealAuction sale site, not read), no login, CAPTCHA or fee; no license or reuse restriction stated. www.northbergen.org/robots.txt disallows only /ads_admin/."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free
