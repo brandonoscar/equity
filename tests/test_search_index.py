@@ -1042,3 +1042,22 @@ def test_first_letter_sound_rules_match_in_python_and_sql() -> None:
     key = lambda w: con.execute("SELECT sound_key(?)", [w]).fetchone()[0]  # noqa: E731
     assert key("PHRAZIER") == key("FRAZIER") and key("KARTER") == key("CARTER")
     assert key("CHARLES") != key("KARLES")
+
+
+def test_judgment_creditor_government_pattern() -> None:
+    """The judgments table calls a creditor government by the name_flag pattern plus taxing
+    units (Harris County's tax judgments name "Harris County taxing units")."""
+    import re
+
+    from equity.search_index import JUDGMENTS_SQL
+
+    pat = re.search(r"regexp_matches\(upper\(n\.raw_name\), '([^']+)'\)", JUDGMENTS_SQL)
+    assert pat
+    con = connect(":memory:")
+    sql = "SELECT regexp_matches(upper(?), ?)"
+
+    def gov(name: str) -> bool:
+        return bool(con.execute(sql, [name, pat.group(1)]).fetchone()[0])  # type: ignore[index]
+
+    assert gov("Harris County taxing units") and gov("COUNTY OF TESTVILLE")
+    assert not gov("TESTOWNER CREDIT LLC") and not gov("STATE FARM TESTOWNER")

@@ -1617,7 +1617,8 @@ dp AS (
 ), cred AS (  -- the other parties on the document: creditor, plaintiff
     SELECT jd.lead_id, jd.instrument_uid,
            list(DISTINCT n.raw_name ORDER BY n.raw_name) AS creditors,
-           bool_or(n.name_flag = 'government') AS creditor_named_government
+           bool_or(n.name_flag = 'government'
+                   OR regexp_matches(upper(n.raw_name), '__GOV__')) AS creditor_named_government
     FROM jd JOIN instrument_parties ip
       ON ip.source_id = jd.source_id AND ip.instrument_uid = jd.instrument_uid
          AND ip.role NOT IN ('debtor', 'borrower', 'grantor')
@@ -1651,8 +1652,10 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        sol.years AS enforceable_years,
        round(sol.years - date_diff('day', jd.recorded_on, current_date) / 365.25, 2)
          AS years_left,
+       -- the smaller of the amount and the equity behind it; unknown when either is (least()
+       -- skips NULLs, so an unrecorded amount would read as the whole equity)
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
-                 AND pv.value IS NOT NULL
+                 AND pv.value IS NOT NULL AND jd.amount IS NOT NULL
             THEN greatest(least(jd.amount, pv.value - coalesce(s.known, 0)), 0) END
          AS recoverable,
        l.owned_parcels, l.parcel_value AS lead_parcel_value, l.net_equity_known,
@@ -1668,7 +1671,9 @@ LEFT JOIN cred c USING (lead_id, instrument_uid)
 LEFT JOIN nf ON nf.name_key = l.name_key
 LEFT JOIN _j_kinds k ON k.source_id = jd.source_id
 LEFT JOIN _j_sol sol ON sol.state = l.state
-""".replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES))
+""".replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES)).replace(
+    "__GOV__", GOVERNMENT + "|\\bTAXING UNITS?\\b"
+)
 
 
 def _candidates_macro() -> str:
