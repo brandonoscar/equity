@@ -302,34 +302,128 @@ def test_rows_sharing_a_uid_are_one_lien(tmp_path: Path) -> None:
     assert again == out  # row order does not matter
 
 
-def _xlsx(rows: list[list[str]]) -> bytes:
-    """A minimal workbook: shared strings for text, plain numbers for digits."""
+def _xlsx(rows: list[list[str]], *, sheets: list[tuple[str, list[list[str]]]] | None = None,
+          date_cells: tuple[str, ...] = ()) -> bytes:  # fmt: skip
+    """A minimal but complete workbook: shared strings for text, plain numbers for digits.
+    sheets: several named sheets, stored as sheet files in reverse tab order (so a reader
+    that opens sheetN.xml by number gets the wrong one); date_cells: cell refs given a date
+    number format."""
     import io
     import zipfile
     from xml.sax.saxutils import escape
 
+    tabs = sheets or [("Sheet1", rows)]
     strings: list[str] = []
-    body = []
-    for r, row in enumerate(rows, start=1):
-        cells = []
-        for c, val in enumerate(row):
-            ref = f"{chr(65 + c)}{r}"
-            if val.replace(".", "", 1).isdigit():
-                cells.append(f'<c r="{ref}"><v>{val}</v></c>')
-            elif val:
-                strings.append(val)
-                cells.append(f'<c r="{ref}" t="s"><v>{len(strings) - 1}</v></c>')
-        body.append(f'<row r="{r}">{"".join(cells)}</row>')
+    bodies = []
+    for _name, data in tabs:
+        body = []
+        for r, row in enumerate(data, start=1):
+            cells = []
+            for c, val in enumerate(row):
+                ref = f"{chr(65 + c)}{r}"
+                style = ' s="1"' if ref in date_cells else ""
+                # A number cell, as Excel writes one: digits with no leading zero (a code
+                # like 010100 is stored as text, or it would lose the zero).
+                if val.replace(".", "", 1).isdigit() and not (
+                    len(val) > 1 and val[0] == "0" and val[1] != "."
+                ):
+                    cells.append(f'<c r="{ref}"{style}><v>{val}</v></c>')
+                elif val:
+                    strings.append(val)
+                    cells.append(f'<c r="{ref}" t="s"><v>{len(strings) - 1}</v></c>')
+            body.append(f'<row r="{r}">{"".join(cells)}</row>')
+        bodies.append("".join(body))
     ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    n = len(tabs)
+    files = {i: n - i for i in range(n)}  # tab i is stored in sheet{n - i}.xml
     sst = "".join(f"<si><t>{escape(s)}</t></si>" for s in strings)
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("xl/sharedStrings.xml", f"<sst {ns}>{sst}</sst>")
         z.writestr(
-            "xl/worksheets/sheet1.xml",
-            f"<worksheet {ns}><sheetData>{''.join(body)}</sheetData></worksheet>",
+            "[Content_Types].xml",
+            (
+                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.'
+                'relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+                '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-'
+                'officedocument.spreadsheetml.sheet.main+xml"/></Types>'
+            ),
         )
+        z.writestr(
+            "_rels/.rels",
+            (
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="xl/workbook.xml"/>'
+                "</Relationships>"
+            ),
+        )
+        z.writestr(
+            "xl/workbook.xml",
+            (
+                f'<workbook {ns} xmlns:r="{rel}"><sheets>'
+                + "".join(
+                    f'<sheet name="{escape(name)}" sheetId="{i + 1}" r:id="rId{i + 1}"/>'
+                    for i, (name, _) in enumerate(tabs)
+                )
+                + "</sheets></workbook>"
+            ),
+        )
+        z.writestr(
+            "xl/_rels/workbook.xml.rels",
+            (
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                + "".join(
+                    f'<Relationship Id="rId{i + 1}" Type="{rel}/worksheet" '
+                    f'Target="worksheets/sheet{files[i]}.xml"/>'
+                    for i in range(n)
+                )
+                + f'<Relationship Id="rId{n + 1}" Type="{rel}/sharedStrings" '
+                'Target="sharedStrings.xml"/>'
+                + f'<Relationship Id="rId{n + 2}" Type="{rel}/styles" Target="styles.xml"/>'
+                "</Relationships>"
+            ),
+        )
+        z.writestr(
+            "xl/styles.xml",
+            (
+                f'<styleSheet {ns}><cellXfs count="2"><xf numFmtId="0"/>'
+                '<xf numFmtId="14" applyNumberFormat="1"/></cellXfs></styleSheet>'
+            ),
+        )
+        z.writestr("xl/sharedStrings.xml", f"<sst {ns}>{sst}</sst>")
+        for i, body in enumerate(bodies):
+            z.writestr(
+                f"xl/worksheets/sheet{files[i]}.xml",
+                f"<worksheet {ns}><sheetData>{body}</sheetData></worksheet>",
+            )
     return buf.getvalue()
+
+
+def test_xlsx_reads_sheets_in_tab_order_and_dates_as_iso() -> None:
+    from equity.adapters.liens import excel_date, xlsx_table
+
+    book = _xlsx([], sheets=[("Liens", [["Name", "Filed"], ["Acme LLC", "45478"]]),
+                             ("Notes", [["Note"], ["see tab 1"]])],
+                 date_cells=("B2",))  # fmt: skip
+    # Tab 0 is "Liens" although it is stored in sheet2.xml.
+    assert xlsx_table(book, 0) == [["Name", "Filed"], ["Acme LLC", "2024-07-05"]]
+    assert xlsx_table(book, 1) == [["Note"], ["see tab 1"]]
+    # excel_dates leaves an ISO date as it is, so configs that name the column still work.
+    assert excel_date("2024-07-05") == "2024-07-05"
+
+
+def test_xlsx_cell_text() -> None:
+    import datetime as dt
+
+    from equity.adapters.liens import _cell_text
+
+    assert _cell_text(9408.12) == "9408.12" and _cell_text(12.0) == "12"
+    assert _cell_text(dt.datetime(2024, 7, 5)) == "2024-07-05"  # noqa: DTZ001 - calamine gives naive cell dates
+    assert _cell_text(dt.datetime(2024, 7, 5, 9, 30)) == "2024-07-05T09:30:00"  # noqa: DTZ001
+    assert _cell_text(dt.date(2024, 7, 5)) == "2024-07-05"
+    assert _cell_text(True) == "1" and _cell_text(None) == "" and _cell_text("x") == "x"
+    assert _cell_text(dt.timedelta(hours=1)) == "1:00:00"
 
 
 def test_xlsx_helpers() -> None:
@@ -1360,3 +1454,64 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
     assert sorted(r["raw_name"] for t, r in out if t == "party") == ["ACME LLC", "ANN LEE"]
     assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
+
+
+def _trailed(pdf: bytes) -> bytes:
+    """The test PDF with the trailer every real file has (pdfminer needs its /Root)."""
+    return pdf.replace(b"\n%%EOF", b"\ntrailer <</Root 1 0 R/Size 8>>\n%%EOF")
+
+
+def test_pdfminer_engine_reads_the_same_table() -> None:
+    from equity.adapters.pdf_table import page_texts, pdf_engine, pdf_table
+
+    lines = [(36, 680, "Taxpayer Name"), (200, 680, "Address"), (400, 680, "Liability"),
+             (36, 668, "ACME \\(DE\\) LLC \\001"), (200, 668.5, "1 MAIN ST"),
+             (410, 668, "$1,000.00"), (36, 656, "BEE INC"), (420, 656, "$5.00")]  # fmt: skip
+    for packed in (False, True):
+        pdf = _trailed(_pdf(lines, objstm=packed))
+        with pdf_engine("pdfminer"):
+            mined = pdf_table(pdf, "Taxpayer Name")
+            runs = page_texts(pdf)
+        assert mined == pdf_table(pdf, "Taxpayer Name") == [
+            ["Taxpayer Name", "Address", "Liability"],
+            ["ACME (DE) LLC Z", "1 MAIN ST", "$1,000.00"],
+            ["BEE INC", "", "$5.00"]]  # fmt: skip
+        assert all(t.end is not None for t in runs)
+    with pytest.raises(ValueError, match="pdf_engine"), pdf_engine("ocr"):
+        pass
+
+
+def test_glyph_runs_split_at_gaps_and_add_spaces() -> None:
+    from types import SimpleNamespace
+
+    from equity.adapters.pdf_table import _glyph_run
+
+    def g(ch: str, x: float, w: float = 5.0) -> SimpleNamespace:
+        return SimpleNamespace(get_text=lambda: ch, matrix=(1, 0, 0, 1, x, 100.0),
+                               x1=x + w, size=10.0)  # fmt: skip
+
+    # O-W-N-E-R drawn touching, then a 4-point step: one run, a space put in the step.
+    run = [g("O", 0), g("W", 5), g("N", 10), g("E", 15), g("R", 20), g("X", 29)]
+    t = _glyph_run(run, 2, 0.25)
+    assert (t.text, t.x, t.y, t.page, t.end) == ("OWNER X", 0.0, 100.0, 2, 34.0)
+    # A drawn space glyph is kept as it is, with no extra space.
+    assert _glyph_run([g("A", 0), g(" ", 5), g("B", 12)], 0, 0.25).text == "A B"
+
+
+def test_lien_config_chooses_the_pdf_engine(tmp_path: Path) -> None:
+    pdf = _trailed(_pdf([(300, 700, "Balance as of 09/30/2026"), (36, 680, "Taxpayer Name"),
+                         (200, 680, "Address"), (400, 680, "Liability"), (36, 668, "ACME LLC"),
+                         (200, 668, "1 MAIN ST"), (410, 668, "$1,000.00")]))  # fmt: skip
+    out = {}
+    for engine in ("builtin", "pdfminer"):
+        cfg = _cfg(tmp_path, api="pdf", url="https://d.test/list.pdf", header="Taxpayer Name",
+                   portal=None, dataset=None, parcel=None, county_fips="10", state="DE",
+                   released_on=None, as_of={"field": "as_of", "after": "Balance as of"},
+                   date_field="as_of", uid="taxpayer_name", amount="liability",
+                   pdf_engine=engine,
+                   parties=[{"role": "debtor", "name": "taxpayer_name",
+                             "address": {"line1": "address"}}])  # fmt: skip
+        rows = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"list.pdf": pdf})
+        (inst,) = [r for t, r in rows if t == "instrument"]
+        out[engine] = (str(inst["recorded_on"]), str(inst["principal_amount"]))
+    assert out["builtin"] == out["pdfminer"] == ("2026-09-30", "1000.00")

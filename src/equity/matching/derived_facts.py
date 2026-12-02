@@ -1,0 +1,806 @@
+"""Derived facts of a match run: the `derived_fact` table (schema V0026; every fact defined in
+docs/definitions.md "Derived facts"). Exact rules, no AI, no opinion words.
+
+A derived fact is a number, date, yes/no or short text that anyone applying the written
+definition to the same rows would get. Each row names its rule (rule_id, rule_version), the
+subject it is about (and a related record when the fact is about a pair), the value, the
+run's as_of date and the rows it used (citations). Thresholds, rankings and screens are not
+here: they are saved searches over these rows (config/searches/, equity.rules.searches).
+
+Runs from equity.matching.resolve.run after every step whose tables it reads: `debtors`,
+`matches` and the people tables (resolve), `company_people` / `biz_by_key` (entities),
+`deed_inst` / `deed_party` / `deed_lot` (transfers) and `mortgage_status` / `lien_status`
+(equity, lien_status). A fact whose inputs the run does not have yields no rows.
+
+Who a deed party is. A deed's grantor or grantee is a debt's debtor when the names agree (a
+person name_key of two or more words, or the same organization name, as in .transfers; a
+debtor's alias and joint names count, a trust's settlor does not) and the deed is tied to
+the debtor in one of two ways, which the rule_id names:
+  <fact>.matched_parcel  the deed's parcel is one the debtor is auto-matched to (confirmed)
+  <fact>.same_county     the deed's parcel is in the debt's county
+A pair that qualifies both ways is stated once, as matched_parcel. A court case's defendant
+is tied to a deed's grantor the same way, with the case's county (the court case's
+jurisdiction, else its judgment's, when a five-digit county FIPS).
+
+Scope: facts about the run's debts (every debtor instrument and judgment except foreclosure
+notices, LIS_PENDENS), its recorded mortgages (lien_status), the people behind its debts,
+the parcels matched to them and the deeds their debtors (or case defendants) granted.
+
+Facts and how each is computed (days are calendar days, later date minus earlier date):
+  deed_days_after_judgment   deed recording date minus the judgment's entry date, for debts
+                             whose source's kind has legal_form court_judgment; per deed and
+                             judgment, the grantor being the judgment's debtor
+  deed_days_after_suit_filed deed recording date minus the case's earliest filed_on, the
+                             grantor being a defendant (or debtor) of the case
+  deed_consideration         the deed's consideration as loaded (no row when none)
+  grantee_shares_mailing_address  yes when a grantee's address and a grantor's address have
+                             the same street line (review.street_norm) and ZIP; no row unless
+                             both sides have one
+  grantee_shares_surname     yes when a person grantee's surname is a person grantor's; the
+                             surname is the text before the first comma (letters only), or,
+                             without a comma, the first word for a source that prints LAST
+                             FIRST, the last word for FIRST LAST and none for a source whose
+                             order varies (comma_only; config/derived_facts.yaml
+                             deed_name_order; suffixes and filler words dropped). No row for a
+                             source not listed, or unless both sides name a person
+  grantor_holds_grantee_registry_role  the registry role (as the registry stores it) that a
+                             role holder with a grantor's person name_key holds in a company
+                             grantee (same org key as entities.biz_by_key), the role's
+                             valid_from on or before the deed and valid_to empty or after it;
+                             one row per company and role
+  grantee_company_age_days   deed recording date minus a company grantee's earliest registry
+                             formed_on
+  grantor_still_mailing_address  yes when an owner listed for the deed's parcel by a snapshot
+                             first observed after the deed has a mailing address equal to a
+                             grantor's address; no row unless both are known
+  lien_age_days              as_of minus the debt's recording or entry date (the earliest when
+                             several), and for each lien_status mortgage its recording date
+  days_past_maturity         as_of minus the maturity date on a lien_status mortgage (negative
+                             before it); no row when none is printed
+  deed_out_days_after_lien   per debt and parcel: the first deed recorded on or after the
+                             debt in which the debtor is a grantor of that parcel, minus the
+                             debt's date
+  release_after_deed_out     for that deed: yes when a release (instrument_ref 'releases') or
+                             satisfaction event of the debt is dated after it; no when the debt
+                             has none, or only earlier ones. No row when the debt's source has
+                             no released debt in the run (releases not loaded), or when the
+                             debt is released by a record with no date
+  new_mortgage_after_deed_out  the lender names ('; ' between several) of the first MORTGAGE or
+                             DEED_OF_TRUST recorded on that parcel after that deed, from the
+                             run's mortgage sources; no row when none
+  lien_recorded_during_debtor_ownership  per debt and parcel where the debtor is a grantee: yes
+                             when the debt's date falls on or after a deed into the debtor and
+                             before the first later deed in which the debtor is a grantor
+  residential_parcels_owned  per person (people.person_id): parcels linked by an auto match, or
+                             through a company linked by an auto rule (entities), whose land
+                             use code is residential under config/derived_facts.yaml
+                             residential_land_use (a parcel is residential when any listed
+                             source's code for it matches); counted only over parcels with a
+                             code from a listed source, no row when there are none
+  homestead_exemption_parcels  of those, parcels whose latest assessment year with a homestead
+                             value says homestead; no row unless every one has a value
+  counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
+  judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
+                             naming one of the person's parties; of those, released or
+                             satisfied
+  days_since_last_satisfaction  as_of minus the latest dated release or satisfaction of them
+  co_owner_on_same_judgment  per auto-matched parcel and court judgment: yes when every owner
+                             name of the parcel (each joint name of a split owner string) is a
+                             debtor name of the judgment; no row when an owner name is a single
+                             word
+  owner_sources_disagree     per matched parcel listed by two or more owner sources: yes when
+                             the sources' sets of current (not superseded) owner names differ
+                             (person name_key, organization name)
+  name_frequency_in_state    per debtor party: distinct parties in every source the run reads
+                             with the same person name_key (two or more words) or organization
+                             name, itself included
+  instrument_unmatched       per debt instrument: yes when no instrument_parcel row and no
+                             match (any rule, any decision) ties it to a parcel
+
+Not computed yet, for want of data (see NOT_YET).
+
+as_of is the latest recording or entry date among the run's debts, deeds and recorded
+mortgages (the records are complete to then), so a re-run on the same lake gives the same
+rows. run_id: rule, version, as_of and a digest of the sources the run reads. row_id: a
+digest of the run, rule, fact, subject, related record and text value.
+
+Output: derived_fact.parquet in the run's derived folder (git-ignored: it names parties by id).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+import duckdb
+
+from equity.config import _load
+from equity.matching.resolve import STOP, _table_exists, _view, debt_kinds, kind_attributes
+
+RULE_ID = "derived_facts"
+RULE_VERSION = "1"
+TABLES = ("derived_fact",)
+CONFIG = "derived_facts.yaml"
+
+# Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
+NOT_YET = {
+    "judgment_recorded_in_parcel_county": "judgment_lien_filing (docketings, abstracts, "
+    "transcripts recorded by county) is not loaded",
+    "parcel_acquired_days_after_judgment_recorded": "judgment_lien_filing is not loaded",
+    "counties_with_judgment_recorded": "judgment_lien_filing is not loaded",
+    "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
+    "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
+    "days_to_surplus_deadline": "forced_sale is not loaded",
+    "winning_bid_minus_debt": "forced_sale is not loaded",
+    "holder_registry_status": "claim_holder is not loaded",
+    "index_document_mismatch": "no document images or OCR text are loaded",
+}
+
+V = "VARCHAR"
+CASE_COLS = {"case_uid": V, "filed_on": "DATE", "jurisdiction": V}
+EVENT_COLS = {"judgment_uid": V, "event": V, "event_date": "DATE"}
+PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V}
+SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DATE",
+             "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid_to": "DATE"}
+BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
+MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
+NAME_ORDERS = ("last_first", "first_last", "comma_only")
+
+
+def classifications(config_dir: Path | None = None) -> tuple[dict[str, str], dict[str, str]]:
+    """(owner source -> residential land use code pattern, deed source -> name order) from
+    config/derived_facts.yaml. Patterns are full-match regular expressions."""
+    data = _load(CONFIG, config_dir)
+    res = {str(k): str(v) for k, v in (data.get("residential_land_use") or {}).items()}
+    order = {str(k): str(v) for k, v in (data.get("deed_name_order") or {}).items()}
+    bad = sorted(k for k, v in order.items() if v not in NAME_ORDERS)
+    if bad:
+        raise ValueError(f"{CONFIG}: deed_name_order must be one of {NAME_ORDERS}: {bad}")
+    return res, order
+
+
+def run_id(as_of: dt.date | None, sources: Iterable[str]) -> str:
+    digest = hashlib.sha256("\n".join(sorted(set(sources))).encode()).hexdigest()[:12]
+    return f"{RULE_ID}@{RULE_VERSION}:{as_of or 'none'}:{digest}"
+
+
+ROWS_SQL = """
+CREATE OR REPLACE TEMP TABLE df_rows (rule_id VARCHAR, subject_kind VARCHAR, subject_id VARCHAR,
+    related_kind VARCHAR, related_id VARCHAR, fact VARCHAR, value_num DOUBLE,
+    value_bool BOOLEAN, value_date DATE, value_text VARCHAR, citations VARCHAR[]);
+-- Who a name is, for joining parties: an organization by its normalized name, a person by a
+-- name_key of two or more words; NULL otherwise (a surname alone names no one).
+CREATE OR REPLACE MACRO df_who(kind, key, org) AS CASE
+    WHEN coalesce(kind, '') = 'org'
+    THEN CASE WHEN coalesce(org, '') <> '' THEN 'o:' || org END
+    WHEN name_words(coalesce(key, '')) >= 2 THEN 'p:' || key END;
+"""
+
+DEBT_SQL = """
+CREATE OR REPLACE TEMP TABLE df_debt AS
+SELECT d.instrument_uid AS debt_uid,
+       CASE WHEN bool_or(d.doc_type = 'COURT_JUDGMENT') THEN 'judgment'
+            ELSE 'instrument' END AS debt_kind,
+       min(d.source_id) AS source_id, min(d.recorded_on) AS debt_on,
+       bool_or(d.released) AS released, min(k.legal_form) AS legal_form
+FROM debtors d LEFT JOIN df_kind k ON k.source_id = d.source_id
+WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
+GROUP BY d.instrument_uid;
+CREATE OR REPLACE TEMP TABLE df_release (debt_uid VARCHAR, release_uid VARCHAR,
+                                         released_on DATE);
+INSERT INTO df_release
+SELECT r.to_uid, r.from_uid, i.recorded_on
+FROM (SELECT DISTINCT from_uid, to_uid FROM d_ref WHERE ref_type = 'releases') r
+LEFT JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM d_inst GROUP BY 1) i
+       ON i.instrument_uid = r.from_uid
+WHERE r.to_uid IN (SELECT debt_uid FROM df_debt);
+-- The names each debt's debtor goes by (its own, an alias, each joint name; not a trust's).
+CREATE OR REPLACE TEMP TABLE df_debtor AS
+SELECT DISTINCT party_id, instrument_uid AS debt_uid, county,
+       df_who(party_kind, name_key, org_name_norm) AS who
+FROM debtors
+WHERE NOT starts_with(party_id, 'owner-of:')
+  AND coalesce(name_variant, '') NOT IN ('trust', 'estate')
+  AND instrument_uid IN (SELECT debt_uid FROM df_debt)
+  AND df_who(party_kind, name_key, org_name_norm) IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_auto AS
+SELECT DISTINCT debtor_party_id AS party_id, parcel_uid FROM matches
+WHERE decision = 'auto' AND parcel_uid IS NOT NULL;
+"""
+
+EVENT_SQL = """
+INSERT INTO df_release
+SELECT DISTINCT judgment_uid, NULL, event_date FROM df_event
+WHERE event = 'satisfied' AND judgment_uid IN (SELECT debt_uid FROM df_debt);
+"""
+
+DEED_SQL = """
+CREATE OR REPLACE TEMP TABLE df_deed AS
+SELECT instrument_uid AS deed_uid, min(source_id) AS source_id, min(recorded_on) AS deed_on,
+       max(consideration) AS consideration
+FROM deed_inst GROUP BY 1;
+CREATE OR REPLACE TEMP TABLE df_deed_name AS
+SELECT DISTINCT g.instrument_uid AS deed_uid, g.role, l.parcel_uid,
+       split_part(l.parcel_uid, '-', 1) AS county,
+       df_who(g.party_kind, g.name_key, g.org_name_norm) AS who
+FROM deed_party g JOIN deed_lot l USING (instrument_uid)
+WHERE df_who(g.party_kind, g.name_key, g.org_name_norm) IS NOT NULL;
+-- Every deed a debt's debtor is a grantor or grantee of, and how the deed is tied to it.
+CREATE OR REPLACE TEMP TABLE df_link AS
+SELECT debt_uid, deed_uid, role, parcel_uid, min(link) AS link FROM (
+    SELECT o.debt_uid, n.deed_uid, n.role, n.parcel_uid, 'same_county' AS link
+    FROM df_debtor o JOIN df_deed_name n ON n.who = o.who AND n.county = o.county
+    UNION ALL
+    SELECT o.debt_uid, n.deed_uid, n.role, n.parcel_uid, 'matched_parcel'
+    FROM df_debtor o JOIN df_auto a ON a.party_id = o.party_id
+    JOIN df_deed_name n ON n.parcel_uid = a.parcel_uid AND n.who = o.who)
+GROUP BY ALL;
+CREATE OR REPLACE TEMP TABLE df_scope (deed_uid VARCHAR);
+INSERT INTO df_scope SELECT DISTINCT deed_uid FROM df_link WHERE role = 'grantor';
+"""
+
+SUIT_SQL = """
+CREATE OR REPLACE TEMP TABLE df_case AS
+WITH c AS (
+    SELECT case_uid, min(filed_on) AS filed_on,
+           min(jurisdiction) FILTER (WHERE regexp_full_match(coalesce(jurisdiction, ''),
+                                                             '[0-9]{5}')) AS county
+    FROM df_case_v GROUP BY case_uid
+), j AS (
+    SELECT case_uid, min(jurisdiction) AS county FROM df_judg_v
+    WHERE regexp_full_match(coalesce(jurisdiction, ''), '[0-9]{5}') GROUP BY case_uid
+)
+SELECT c.case_uid, c.filed_on, coalesce(c.county, j.county) AS county
+FROM c LEFT JOIN j USING (case_uid) WHERE c.filed_on IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_defendant AS
+SELECT DISTINCT cp.case_uid, cp.party_id,
+       df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+FROM df_cp_v cp JOIN df_cparty_v p ON p.party_id = cp.party_id
+WHERE cp.role IN ('defendant', 'debtor')
+  AND df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) IS NOT NULL
+  AND cp.case_uid IN (SELECT case_uid FROM df_case);
+CREATE OR REPLACE TEMP TABLE df_suit_link AS
+SELECT case_uid, deed_uid, min(link) AS link FROM (
+    SELECT f.case_uid, n.deed_uid, 'same_county' AS link
+    FROM df_defendant f JOIN df_case c USING (case_uid)
+    JOIN df_deed_name n ON n.who = f.who AND n.county = c.county AND n.role = 'grantor'
+    UNION ALL
+    SELECT f.case_uid, n.deed_uid, 'matched_parcel'
+    FROM df_defendant f JOIN df_auto a ON a.party_id = f.party_id
+    JOIN df_deed_name n ON n.parcel_uid = a.parcel_uid AND n.who = f.who
+                       AND n.role = 'grantor')
+GROUP BY ALL;
+INSERT INTO df_scope SELECT DISTINCT deed_uid FROM df_suit_link
+WHERE deed_uid NOT IN (SELECT deed_uid FROM df_scope);
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.deed_days_after_suit_filed.' || s.link AS rule_id,
+       'instrument' AS subject_kind, s.deed_uid AS subject_id, 'case' AS related_kind,
+       s.case_uid AS related_id, 'deed_days_after_suit_filed' AS fact,
+       date_diff('day', c.filed_on, e.deed_on) AS value_num,
+       [s.deed_uid, s.case_uid] AS citations
+FROM df_suit_link s JOIN df_case c USING (case_uid) JOIN df_deed e USING (deed_uid);
+"""
+
+TRANSFER_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.deed_days_after_judgment.' || min(k.link) AS rule_id,
+       'instrument' AS subject_kind, k.deed_uid AS subject_id, d.debt_kind AS related_kind,
+       d.debt_uid AS related_id, 'deed_days_after_judgment' AS fact,
+       date_diff('day', d.debt_on, e.deed_on) AS value_num,
+       [k.deed_uid, d.debt_uid] AS citations
+FROM df_link k JOIN df_debt d USING (debt_uid) JOIN df_deed e USING (deed_uid)
+WHERE k.role = 'grantor' AND d.legal_form = 'court_judgment' AND d.debt_on IS NOT NULL
+GROUP BY k.deed_uid, d.debt_kind, d.debt_uid, d.debt_on, e.deed_on;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.deed_consideration' AS rule_id, 'instrument' AS subject_kind,
+       deed_uid AS subject_id, 'deed_consideration' AS fact, consideration AS value_num,
+       [deed_uid] AS citations
+FROM df_deed WHERE consideration IS NOT NULL AND deed_uid IN (SELECT deed_uid FROM df_scope);
+-- The scoped deeds' parties as printed, with their addresses.
+CREATE OR REPLACE TEMP TABLE df_deed_pty AS
+SELECT DISTINCT ip.instrument_uid AS deed_uid, ip.role, p.party_id, p.raw_name, p.party_kind,
+       e.source_id,
+       CASE WHEN street_norm(a.line1) <> '' AND a.zip5 IS NOT NULL
+            THEN street_norm(a.line1) || '|' || a.zip5 END AS addr_key
+FROM t_ip ip JOIN t_party p ON p.party_id = ip.party_id
+JOIN df_deed e ON e.deed_uid = ip.instrument_uid
+LEFT JOIN df_deed_addr a ON a.address_id = p.address_id
+WHERE ip.role IN ('grantor', 'grantee') AND ip.instrument_uid IN (SELECT deed_uid FROM df_scope);
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.grantee_shares_mailing_address' AS rule_id,
+       'instrument' AS subject_kind, deed_uid AS subject_id,
+       'grantee_shares_mailing_address' AS fact, list_has_any(ga, ea) AS value_bool,
+       [deed_uid] AS citations
+FROM (SELECT deed_uid,
+             list(DISTINCT addr_key) FILTER (WHERE role = 'grantor' AND addr_key IS NOT NULL)
+                 AS ga,
+             list(DISTINCT addr_key) FILTER (WHERE role = 'grantee' AND addr_key IS NOT NULL)
+                 AS ea
+      FROM df_deed_pty GROUP BY deed_uid)
+WHERE len(ga) > 0 AND len(ea) > 0;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.grantee_shares_surname' AS rule_id, 'instrument' AS subject_kind,
+       deed_uid AS subject_id, 'grantee_shares_surname' AS fact,
+       list_has_any(gs, es) AS value_bool, [deed_uid] AS citations
+FROM (SELECT p.deed_uid,
+             list(DISTINCT df_surname(p.raw_name, o.name_order))
+                 FILTER (WHERE p.role = 'grantor') AS gs,
+             list(DISTINCT df_surname(p.raw_name, o.name_order))
+                 FILTER (WHERE p.role = 'grantee') AS es
+      FROM df_deed_pty p JOIN df_name_order o ON o.source_id = p.source_id
+      WHERE coalesce(p.party_kind, '') <> 'org' AND name_words(name_key(p.raw_name)) >= 2
+        AND df_surname(p.raw_name, o.name_order) IS NOT NULL
+      GROUP BY p.deed_uid)
+WHERE len(gs) > 0 AND len(es) > 0;
+"""
+
+SURNAME_MACRO = """
+CREATE OR REPLACE MACRO df_name_words(raw) AS list_filter(string_split(trim(regexp_replace(
+    upper(coalesce(raw, '')), '[^A-Z ]+', ' ', 'g')), ' '),
+    lambda w: w <> '' AND w NOT IN ({stop}, 'V'));
+CREATE OR REPLACE MACRO df_surname(raw, name_order) AS CASE
+    WHEN contains(coalesce(raw, ''), ',')
+    THEN nullif(regexp_replace(upper(split_part(raw, ',', 1)), '[^A-Z]', '', 'g'), '')
+    WHEN name_order = 'last_first' THEN df_name_words(raw)[1]
+    WHEN name_order = 'first_last' THEN df_name_words(raw)[-1] END;
+"""
+
+STILL_MAILING_SQL = """
+INSERT INTO df_rows BY NAME
+WITH g AS (SELECT DISTINCT deed_uid, addr_key FROM df_deed_pty
+           WHERE role = 'grantor' AND addr_key IS NOT NULL),
+lot AS (SELECT DISTINCT l.instrument_uid AS deed_uid, l.parcel_uid, e.deed_on
+        FROM deed_lot l JOIN df_deed e ON e.deed_uid = l.instrument_uid
+        WHERE l.instrument_uid IN (SELECT deed_uid FROM g)),
+snap AS (SELECT DISTINCT s.parcel_uid, s.observed_on, a.addr_key
+         FROM df_snap s JOIN o_party p ON p.party_id = s.party_id
+         JOIN addr a ON a.address_id = p.address_id
+         WHERE a.addr_key IS NOT NULL AND s.observed_on IS NOT NULL
+           AND s.parcel_uid IN (SELECT parcel_uid FROM lot)),
+after AS (SELECT lot.deed_uid, lot.parcel_uid, snap.addr_key
+          FROM lot JOIN snap ON snap.parcel_uid = lot.parcel_uid
+                            AND snap.observed_on > lot.deed_on)
+SELECT 'derived_facts.grantor_still_mailing_address' AS rule_id,
+       'instrument' AS subject_kind, x.deed_uid AS subject_id, 'parcel' AS related_kind,
+       x.parcel_uid AS related_id, 'grantor_still_mailing_address' AS fact,
+       bool_or(g.addr_key IS NOT NULL) AS value_bool, [x.deed_uid, x.parcel_uid] AS citations
+FROM after x LEFT JOIN g ON g.deed_uid = x.deed_uid AND g.addr_key = x.addr_key
+GROUP BY x.deed_uid, x.parcel_uid;
+"""
+
+REGISTRY_SQL = """
+CREATE OR REPLACE TEMP TABLE df_grantee_biz AS
+SELECT DISTINCT ge.instrument_uid AS deed_uid, b.sos_id
+FROM deed_party ge JOIN biz_by_key k ON k.org_key = ge.org_name_norm
+JOIN biz b ON list_contains(k.ids, b.sos_id)
+WHERE ge.role = 'grantee' AND ge.party_kind = 'org' AND coalesce(ge.org_name_norm, '') <> ''
+  AND ge.instrument_uid IN (SELECT deed_uid FROM df_scope);
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.grantor_holds_grantee_registry_role' AS rule_id,
+       'instrument' AS subject_kind, gb.deed_uid AS subject_id, 'business' AS related_kind,
+       gb.sos_id AS related_id, 'grantor_holds_grantee_registry_role' AS fact,
+       c.role AS value_text, [gb.deed_uid, gb.sos_id, min(c.party_id)] AS citations
+FROM df_grantee_biz gb JOIN df_deed e ON e.deed_uid = gb.deed_uid
+JOIN company_people c ON c.sos_id = gb.sos_id
+JOIN deed_party gr ON gr.instrument_uid = gb.deed_uid AND gr.role = 'grantor'
+                  AND coalesce(gr.party_kind, '') <> 'org' AND gr.name_key = c.name_key
+JOIN df_role r ON r.sos_id = c.sos_id AND r.party_id = c.party_id AND r.role = c.role
+WHERE coalesce(c.party_kind, '') <> 'org' AND name_words(c.name_key) >= 2
+  AND (r.valid_from IS NULL OR r.valid_from <= e.deed_on)
+  AND (r.valid_to IS NULL OR r.valid_to >= e.deed_on)
+GROUP BY gb.deed_uid, gb.sos_id, c.role;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.grantee_company_age_days' AS rule_id, 'instrument' AS subject_kind,
+       gb.deed_uid AS subject_id, 'business' AS related_kind, gb.sos_id AS related_id,
+       'grantee_company_age_days' AS fact, date_diff('day', f.formed_on, e.deed_on) AS value_num,
+       [gb.deed_uid, gb.sos_id] AS citations
+FROM df_grantee_biz gb JOIN df_deed e ON e.deed_uid = gb.deed_uid
+JOIN (SELECT sos_id, min(formed_on) AS formed_on FROM df_biz WHERE formed_on IS NOT NULL
+      GROUP BY sos_id) f ON f.sos_id = gb.sos_id;
+"""
+
+LIEN_PARCEL_SQL = """
+-- Per debt and parcel: the first deed out of the debtor recorded on or after the debt.
+CREATE OR REPLACE TEMP TABLE df_deed_out AS
+SELECT k.debt_uid, d.debt_kind, d.debt_on, d.source_id, d.released, k.parcel_uid, k.deed_uid,
+       e.deed_on, k.link
+FROM df_link k JOIN df_debt d USING (debt_uid) JOIN df_deed e USING (deed_uid)
+WHERE k.role = 'grantor' AND e.deed_on >= d.debt_on
+QUALIFY row_number() OVER (PARTITION BY k.debt_uid, k.parcel_uid
+                           ORDER BY e.deed_on, k.deed_uid) = 1;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.deed_out_days_after_lien.' || link AS rule_id,
+       debt_kind AS subject_kind, debt_uid AS subject_id, 'parcel' AS related_kind,
+       parcel_uid AS related_id, 'deed_out_days_after_lien' AS fact,
+       date_diff('day', debt_on, deed_on) AS value_num, [debt_uid, deed_uid] AS citations
+FROM df_deed_out;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.release_after_deed_out.' || o.link AS rule_id,
+       o.debt_kind AS subject_kind, o.debt_uid AS subject_id, 'parcel' AS related_kind,
+       o.parcel_uid AS related_id, 'release_after_deed_out' AS fact,
+       CASE WHEN NOT o.released THEN false ELSE r.last_on > o.deed_on END AS value_bool,
+       [o.debt_uid, o.deed_uid] AS citations
+FROM df_deed_out o LEFT JOIN (SELECT debt_uid, max(released_on) AS last_on FROM df_release
+                              GROUP BY debt_uid) r USING (debt_uid)
+WHERE o.source_id IN (SELECT source_id FROM df_debt WHERE released)
+  AND (NOT o.released OR r.last_on IS NOT NULL);
+-- Ownership periods: from a deed into the debtor to the first later deed out of the debtor.
+CREATE OR REPLACE TEMP TABLE df_period AS
+SELECT i.debt_uid, i.parcel_uid, i.deed_uid AS in_uid, i.link, e.deed_on AS start_on,
+       (SELECT min(e2.deed_on) FROM df_link o JOIN df_deed e2 ON e2.deed_uid = o.deed_uid
+        WHERE o.debt_uid = i.debt_uid AND o.parcel_uid = i.parcel_uid AND o.role = 'grantor'
+          AND e2.deed_on > e.deed_on) AS end_on
+FROM df_link i JOIN df_deed e ON e.deed_uid = i.deed_uid WHERE i.role = 'grantee';
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.lien_recorded_during_debtor_ownership.' || min(p.link) AS rule_id,
+       d.debt_kind AS subject_kind, p.debt_uid AS subject_id, 'parcel' AS related_kind,
+       p.parcel_uid AS related_id, 'lien_recorded_during_debtor_ownership' AS fact,
+       bool_or(p.start_on <= d.debt_on AND (p.end_on IS NULL OR d.debt_on < p.end_on))
+           AS value_bool,
+       list_concat([p.debt_uid], list(DISTINCT p.in_uid ORDER BY p.in_uid)) AS citations
+FROM df_period p JOIN df_debt d USING (debt_uid)
+WHERE d.debt_on IS NOT NULL
+GROUP BY d.debt_kind, p.debt_uid, p.parcel_uid;
+"""
+
+NEW_MORTGAGE_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mort AS (
+    SELECT DISTINCT l.parcel_uid, i.instrument_uid, i.recorded_on
+    FROM m_lot l JOIN m_inst i ON i.instrument_uid = l.instrument_uid
+    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
+      AND l.parcel_uid IN (SELECT parcel_uid FROM df_deed_out)
+), first AS (
+    SELECT o.debt_uid, o.debt_kind, o.parcel_uid, o.deed_uid, o.link,
+           m.instrument_uid AS mortgage_uid
+    FROM df_deed_out o JOIN mort m ON m.parcel_uid = o.parcel_uid AND m.recorded_on > o.deed_on
+    QUALIFY row_number() OVER (PARTITION BY o.debt_uid, o.parcel_uid
+                               ORDER BY m.recorded_on, m.instrument_uid) = 1
+), lender AS (
+    SELECT ip.instrument_uid, string_agg(DISTINCT p.raw_name, '; ' ORDER BY p.raw_name)
+               AS lenders
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM first)
+      AND coalesce(p.raw_name, '') <> ''
+    GROUP BY ip.instrument_uid
+)
+SELECT 'derived_facts.new_mortgage_after_deed_out.' || f.link AS rule_id,
+       f.debt_kind AS subject_kind, f.debt_uid AS subject_id, 'parcel' AS related_kind,
+       f.parcel_uid AS related_id, 'new_mortgage_after_deed_out' AS fact,
+       l.lenders AS value_text, [f.debt_uid, f.deed_uid, f.mortgage_uid] AS citations
+FROM first f JOIN lender l ON l.instrument_uid = f.mortgage_uid;
+"""
+
+LIEN_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.lien_age_days' AS rule_id, debt_kind AS subject_kind,
+       debt_uid AS subject_id, 'lien_age_days' AS fact,
+       date_diff('day', debt_on, {as_of}) AS value_num, [debt_uid] AS citations
+FROM df_debt WHERE debt_on IS NOT NULL;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.instrument_unmatched' AS rule_id, 'instrument' AS subject_kind,
+       debt_uid AS subject_id, 'instrument_unmatched' AS fact,
+       NOT (debt_uid IN (SELECT instrument_uid FROM d_lot)
+            OR debt_uid IN (SELECT instrument_uid FROM matches)) AS value_bool,
+       [debt_uid] AS citations
+FROM df_debt WHERE debt_kind = 'instrument';
+"""
+
+LOTS_UNMATCHED_SQL = """
+UPDATE df_rows SET value_bool = false
+WHERE fact = 'instrument_unmatched' AND value_bool
+  AND subject_id IN (SELECT instrument_uid FROM lots);
+"""
+
+MORTGAGE_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.lien_age_days' AS rule_id, 'instrument' AS subject_kind,
+       instrument_uid AS subject_id, 'lien_age_days' AS fact,
+       date_diff('day', min(recorded_on), {as_of}) AS value_num,
+       [instrument_uid] AS citations
+FROM mortgage_status
+WHERE recorded_on IS NOT NULL AND instrument_uid NOT IN (SELECT debt_uid FROM df_debt)
+  AND instrument_uid IN (SELECT lien_uid FROM lien_status)
+GROUP BY instrument_uid;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.days_past_maturity' AS rule_id, 'instrument' AS subject_kind,
+       m.instrument_uid AS subject_id, 'days_past_maturity' AS fact,
+       date_diff('day', min(m.maturity_date), {as_of}) AS value_num,
+       [m.instrument_uid] AS citations
+FROM df_maturity m
+WHERE m.maturity_date IS NOT NULL
+  AND m.instrument_uid IN (SELECT lien_uid FROM lien_status WHERE lien_kind = 'instrument')
+GROUP BY m.instrument_uid;
+"""
+
+PEOPLE_SQL = """
+-- The parcels linked to each person at confirmed level: auto matches, and parcels of the
+-- companies an auto rule links the person to (entities.debtor_company_parcels).
+CREATE OR REPLACE TEMP TABLE df_person_lot AS
+SELECT DISTINCT so.person_id, m.parcel_uid
+FROM match_subject m JOIN subject_of so ON so.subject = m.subject
+WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL;
+{company_lots}
+CREATE OR REPLACE TEMP TABLE df_land AS
+SELECT p.parcel_uid, bool_or(regexp_full_match(trim(p.land_use_code), r.pattern))
+           AS residential
+FROM df_parcel p JOIN df_res r ON r.source_id = p.source_id
+WHERE trim(coalesce(p.land_use_code, '')) <> ''
+  AND p.parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+GROUP BY p.parcel_uid;
+CREATE OR REPLACE TEMP TABLE df_home AS
+SELECT parcel_uid, arg_max(homestead, tax_year) AS homestead FROM o_assess
+WHERE homestead IS NOT NULL AND tax_year IS NOT NULL
+  AND parcel_uid IN (SELECT parcel_uid FROM df_land WHERE residential)
+GROUP BY parcel_uid;
+CREATE OR REPLACE TEMP TABLE df_person_res AS
+SELECT pl.person_id,
+       list(DISTINCT pl.parcel_uid ORDER BY pl.parcel_uid) AS considered,
+       list(DISTINCT pl.parcel_uid ORDER BY pl.parcel_uid) FILTER (WHERE l.residential) AS res,
+       count(DISTINCT pl.parcel_uid) FILTER (WHERE l.residential) AS n_res,
+       count(DISTINCT split_part(pl.parcel_uid, '-', 1)) FILTER (WHERE l.residential)
+           AS n_counties,
+       count(DISTINCT pl.parcel_uid) FILTER (WHERE l.residential AND h.homestead) AS n_home,
+       coalesce(bool_and(h.homestead IS NOT NULL) FILTER (WHERE l.residential), false)
+           AS home_known
+FROM df_person_lot pl JOIN df_land l USING (parcel_uid)
+LEFT JOIN df_home h USING (parcel_uid)
+GROUP BY pl.person_id;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.residential_parcels_owned' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'residential_parcels_owned' AS fact, n_res AS value_num,
+       coalesce(res, considered) AS citations
+FROM df_person_res;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.counties_with_parcels' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'counties_with_parcels' AS fact, n_counties AS value_num,
+       coalesce(res, considered) AS citations
+FROM df_person_res;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.homestead_exemption_parcels' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'homestead_exemption_parcels' AS fact, n_home AS value_num,
+       res AS citations
+FROM df_person_res WHERE n_res >= 1 AND home_known;
+-- Court judgments naming one of each person's parties (each joint name is its own person).
+CREATE OR REPLACE TEMP TABLE df_person_judg AS
+SELECT DISTINCT so.person_id, d.debt_uid, d.released, r.last_on
+FROM debtors x JOIN subjects s ON s.party_id = x.party_id
+JOIN subject_of so ON so.subject = s.subject
+JOIN df_debt d ON d.debt_uid = x.instrument_uid
+LEFT JOIN (SELECT debt_uid, max(released_on) AS last_on FROM df_release GROUP BY 1) r
+       ON r.debt_uid = d.debt_uid
+WHERE d.legal_form = 'court_judgment';
+CREATE OR REPLACE TEMP TABLE df_person_judg_sum AS
+SELECT person_id, count(*) AS n, count(*) FILTER (WHERE released) AS n_sat,
+       max(last_on) FILTER (WHERE released) AS last_on,
+       list(debt_uid ORDER BY debt_uid) AS cites,
+       list(debt_uid ORDER BY debt_uid) FILTER (WHERE released AND last_on IS NOT NULL)
+           AS sat_cites
+FROM df_person_judg GROUP BY person_id;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.judgments_against' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'judgments_against' AS fact, n AS value_num,
+       cites AS citations
+FROM df_person_judg_sum;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.judgments_satisfied' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'judgments_satisfied' AS fact, n_sat AS value_num,
+       cites AS citations
+FROM df_person_judg_sum;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.days_since_last_satisfaction' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'days_since_last_satisfaction' AS fact,
+       date_diff('day', last_on, {as_of}) AS value_num, sat_cites AS citations
+FROM df_person_judg_sum WHERE last_on IS NOT NULL;
+"""
+
+COMPANY_LOTS_SQL = """
+INSERT INTO df_person_lot
+SELECT DISTINCT po.person_id, c.parcel_uid
+FROM debtor_company_parcels c JOIN person_of po ON po.party_id = c.debtor_party_id
+WHERE c.decision = 'auto' AND c.parcel_uid IS NOT NULL
+EXCEPT SELECT person_id, parcel_uid FROM df_person_lot;
+"""
+
+CO_OWNER_SQL = """
+INSERT INTO df_rows BY NAME
+WITH pairs AS (
+    SELECT DISTINCT m.parcel_uid, d.debt_uid, d.debt_kind
+    FROM matches m JOIN df_debt d ON d.debt_uid = m.instrument_uid
+    WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL AND d.legal_form = 'court_judgment'
+), split AS (
+    SELECT DISTINCT party_id, parcel_uid FROM owners WHERE name_variant = 'joint'
+), owner_names AS (
+    -- Each owner name of the parcel: the joint names of a split owner string, else the name.
+    SELECT o.parcel_uid, o.party_id,
+           CASE WHEN o.party_kind = 'org' AND coalesce(o.org_name_norm, '') <> ''
+                THEN 'o:' || o.org_name_norm
+                WHEN name_words(o.name_key) >= 2 THEN 'p:' || o.name_key END AS who
+    FROM owners o
+    WHERE o.parcel_uid IN (SELECT parcel_uid FROM pairs)
+      AND ((o.name_variant = 'joint')
+           OR (o.name_variant IS NULL
+               AND (o.party_id, o.parcel_uid) NOT IN (SELECT (party_id, parcel_uid) FROM split)))
+), judgment_names AS (
+    SELECT DISTINCT debt_uid, who FROM df_debtor
+)
+SELECT 'derived_facts.co_owner_on_same_judgment' AS rule_id, 'parcel' AS subject_kind,
+       p.parcel_uid AS subject_id, p.debt_kind AS related_kind, p.debt_uid AS related_id,
+       'co_owner_on_same_judgment' AS fact, bool_and(j.who IS NOT NULL) AS value_bool,
+       [p.parcel_uid, p.debt_uid] AS citations
+FROM pairs p JOIN owner_names o ON o.parcel_uid = p.parcel_uid
+LEFT JOIN judgment_names j ON j.debt_uid = p.debt_uid AND j.who = o.who
+GROUP BY p.parcel_uid, p.debt_kind, p.debt_uid
+HAVING bool_and(o.who IS NOT NULL);
+"""
+
+OWNER_SOURCES_SQL = """
+INSERT INTO df_rows BY NAME
+WITH s AS (
+    SELECT DISTINCT s.parcel_uid, s.source_id, s.party_id,
+           CASE WHEN p.party_kind = 'org' AND coalesce(p.org_name_norm, '') <> ''
+                THEN 'o:' || p.org_name_norm
+                WHEN name_key(p.raw_name) <> '' THEN 'p:' || name_key(p.raw_name) END AS who
+    FROM df_snap s JOIN o_party p ON p.party_id = s.party_id
+    WHERE s.superseded_at IS NULL AND s.source_id IS NOT NULL
+      AND s.parcel_uid IN (SELECT parcel_uid FROM matches WHERE parcel_uid IS NOT NULL)
+), per AS (
+    SELECT parcel_uid, source_id,
+           array_to_string(list(DISTINCT who ORDER BY who) FILTER (WHERE who IS NOT NULL), '|')
+               AS names,
+           list(DISTINCT party_id ORDER BY party_id) AS parties
+    FROM s GROUP BY parcel_uid, source_id
+)
+SELECT 'derived_facts.owner_sources_disagree' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'owner_sources_disagree' AS fact,
+       count(DISTINCT names) > 1 AS value_bool,
+       list_concat([parcel_uid], list_sort(flatten(list(parties)))) AS citations
+FROM per WHERE coalesce(names, '') <> ''
+GROUP BY parcel_uid HAVING count(*) >= 2;
+"""
+
+NAME_FREQUENCY_SQL = """
+CREATE OR REPLACE TEMP TABLE df_subject_party AS
+SELECT party_id, min(df_who(party_kind, name_key, org_name_norm)) AS who FROM debtors
+WHERE name_variant IS NULL AND NOT starts_with(party_id, 'owner-of:')
+  AND df_who(party_kind, name_key, org_name_norm) IS NOT NULL
+GROUP BY party_id;
+CREATE OR REPLACE TEMP TABLE df_name_count AS
+SELECT who, count(DISTINCT party_id) AS n FROM (
+    SELECT party_id, df_who(party_kind, name_key(raw_name), org_name_norm) AS who
+    FROM df_all_party)
+WHERE who IN (SELECT who FROM df_subject_party) GROUP BY who;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.name_frequency_in_state' AS rule_id, 'party' AS subject_kind,
+       s.party_id AS subject_id, 'name_frequency_in_state' AS fact, n.n AS value_num,
+       [s.party_id] AS citations
+FROM df_subject_party s JOIN df_name_count n USING (who);
+"""
+
+FINAL_SQL = """
+CREATE OR REPLACE TEMP TABLE derived_fact AS
+SELECT substr(sha256($run_id || '|' || rule_id || '|' || fact || '|' || subject_kind || ':'
+                     || subject_id || '|' || coalesce(related_kind || ':' || related_id, '')
+                     || '|' || coalesce(value_text, '')), 1, 32) AS row_id,
+       $run_id AS run_id, rule_id, $version AS rule_version, subject_kind, subject_id,
+       related_kind, related_id, fact, value_num, value_bool, value_date, value_text,
+       CAST($as_of AS DATE) AS as_of, to_json(citations) AS citations
+FROM df_rows
+ORDER BY fact, subject_kind, subject_id, related_kind, related_id, rule_id, value_text;
+"""
+
+
+def _date_sql(as_of: dt.date | None) -> str:
+    return "NULL::DATE" if as_of is None else f"DATE '{as_of.isoformat()}'"
+
+
+def _max_date(con: duckdb.DuckDBPyConnection, tables: list[tuple[str, str]]) -> dt.date | None:
+    best: dt.date | None = None
+    for table, col in tables:
+        if not _table_exists(con, table):
+            continue
+        row = con.execute(f"SELECT max({col}) FROM {table}").fetchone()  # noqa: S608 - constants
+        if row and row[0] is not None and (best is None or row[0] > best):
+            best = row[0]
+    return best
+
+
+def compute(
+    con: duckdb.DuckDBPyConnection,
+    lake: Path,
+    sources: list[str],
+    owner_sources: list[str],
+    deed_sources: list[str] | None = None,
+    court_sources: list[str] | None = None,
+    registry_sources: list[str] | None = None,
+    mortgage_sources: list[str] | None = None,
+    config_dir: Path | None = None,
+) -> None:
+    """Build `derived_fact` on a connection that has run resolve.match and the optional steps
+    (entities, transfers, equity, lien_status) for the given sources. `sources` is every
+    source the run reads (for name_frequency_in_state and the run id)."""
+    residential, name_order = classifications(config_dir)
+    attrs, _restricted = kind_attributes()
+    kinds = debt_kinds()
+    con.execute(ROWS_SQL)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_kind (source_id VARCHAR, legal_form VARCHAR)")
+    rows = sorted((s, attrs[k]["legal_form"]) for s, k in kinds.items() if k in attrs)
+    if rows:
+        con.executemany("INSERT INTO df_kind VALUES (?, ?)", rows)
+    con.execute(DEBT_SQL)
+    if court_sources:
+        _view(con, "df_event", lake, court_sources, "judgment_event", EVENT_COLS)
+        con.execute(EVENT_SQL)
+    deeds = bool(deed_sources) and _table_exists(con, "deed_inst")
+    mortgages = bool(mortgage_sources) and _table_exists(con, "lien_status")
+    as_of = _max_date(con, [("debtors", "recorded_on")]
+                      + ([("deed_inst", "recorded_on")] if deeds else [])
+                      + ([("m_inst", "recorded_on")] if mortgages else []))  # fmt: skip
+    on = _date_sql(as_of)
+    con.execute(LIEN_SQL.format(as_of=on))
+    if _table_exists(con, "lots"):
+        con.execute(LOTS_UNMATCHED_SQL)
+    if mortgages:
+        _view(con, "df_maturity", lake, mortgage_sources or [], "instrument", MATURITY_COLS)
+        con.execute(MORTGAGE_SQL.format(as_of=on))
+    if deeds:
+        stop = ", ".join(f"'{w}'" for w in STOP)
+        con.execute(SURNAME_MACRO.format(stop=stop))
+        con.execute("CREATE OR REPLACE TEMP TABLE df_name_order (source_id VARCHAR, "
+                    "name_order VARCHAR)")  # fmt: skip
+        if name_order:
+            con.executemany("INSERT INTO df_name_order VALUES (?, ?)", sorted(name_order.items()))
+        _view(con, "df_deed_addr", lake, deed_sources or [], "address")
+        con.execute(DEED_SQL)
+        if court_sources:
+            _view(con, "df_case_v", lake, court_sources, "court_case", CASE_COLS)
+            _view(con, "df_judg_v", lake, court_sources, "judgment")
+            _view(con, "df_cp_v", lake, court_sources, "case_party")
+            _view(con, "df_cparty_v", lake, court_sources, "party")
+            con.execute(SUIT_SQL)
+        con.execute(TRANSFER_SQL)
+        _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
+        con.execute(STILL_MAILING_SQL)
+        if registry_sources and _table_exists(con, "company_people"):
+            _view(con, "df_role", lake, registry_sources, "business_role", ROLE_COLS)
+            _view(con, "df_biz", lake, registry_sources, "business", BIZ_COLS)
+            con.execute(REGISTRY_SQL)
+        con.execute(LIEN_PARCEL_SQL)
+        if mortgages:
+            con.execute(NEW_MORTGAGE_SQL)
+    _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR)")
+    if residential:
+        con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
+    company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
+    con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
+    con.execute(CO_OWNER_SQL)
+    if not deeds:
+        _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
+    con.execute(OWNER_SOURCES_SQL)
+    _view(con, "df_all_party", lake, sorted(set(sources)), "party")
+    con.execute(NAME_FREQUENCY_SQL)
+    con.execute(
+        FINAL_SQL,
+        {"run_id": run_id(as_of, sources), "version": RULE_VERSION, "as_of": as_of},
+    )
+
+
+def summary(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
+    """Counts only: rows per fact, and for yes/no facts how many say yes."""
+    rows = con.execute(
+        "SELECT fact, count(*), count(*) FILTER (WHERE value_bool) FROM derived_fact "
+        "GROUP BY fact ORDER BY fact"
+    ).fetchall()
+    bools = {
+        r[0] for r in con.execute(
+            "SELECT DISTINCT fact FROM derived_fact WHERE value_bool IS NOT NULL").fetchall()
+    }  # fmt: skip
+    return {
+        "derived_facts_by_fact": {f: n for f, n, _ in rows},
+        "derived_facts_true": {f: t for f, _, t in rows if f in bools},
+    }

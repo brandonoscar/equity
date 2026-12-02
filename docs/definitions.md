@@ -125,8 +125,28 @@ minus as-of (negative: past). Empty deadline when no owner-approved rule is load
 may pause a clock are stored as facts in `clock_event`; whether they do is the rule's
 question.
 
+### How the derived facts are computed
+`equity.matching.derived_facts` fills `derived_fact` in every match run (its docstring states
+each computation in full). Points the one-line definitions above leave open:
+- **The debtor on a deed.** A deed's grantor (or grantee) is a debt's debtor, or a case's
+  defendant, when the names agree (a person name key of two or more words, or the same
+  organization name) and the deed is tied to them one of two ways, which the rule id names:
+  `.matched_parcel` (the debtor is auto-matched to the deed's parcel) or `.same_county` (the
+  parcel is in the debt's or case's county).
+- **A judgment** is a debt whose source's kind has `legal_form = court_judgment`.
+- **Residential** and **name order** (for surnames) come from written code tables per
+  source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.
+- **as_of** is the latest recording or entry date among the run's debts, deeds and mortgages.
+- **Not computed yet**, for want of data: `judgment_recorded_in_parcel_county`,
+  `parcel_acquired_days_after_judgment_recorded`, `counties_with_judgment_recorded`
+  (judgment filings by county are not loaded), the four sale and surplus facts (no forced
+  sales or surplus claims loaded), `holder_registry_status` (no claim holders loaded) and
+  `index_document_mismatch` (no document images).
+
 ## Searches (where opinion lives)
-Saved searches combine the facts above. Examples of Trey's screens, written as searches:
+Saved searches are files in `config/searches/` (one per search: its parameters and one
+SELECT over a run's tables), run by `equity.rules.searches` into
+`data/derived/<run>/searches/<name>.parquet`. Examples of Trey's screens, written as searches:
 | Screen | Search |
 |---|---|
 | Expired but never released | `lien_status.status = no_release_found` and `days_to_deadline < 0` (or `days_past_maturity > N`) |

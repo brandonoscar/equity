@@ -1,0 +1,1739 @@
+# DRAFT state rule tables for Trey's review (researched 2026-12-02). NOTHING HERE IS APPLIED.
+# Every rule carries approved_by: null. Code reads no value from this file; a rule is used only
+# after Trey approves it and Brandon copies it into a confirmed table (config/sol.yaml today, or
+# the dated layout proposed in docs/sol_schema_proposal.md). tests/test_state_rules_proposed.py
+# fails if any approved_by is set here, so nothing is applied by accident.
+#
+# Relation to the other drafts: config/sol_proposed.yaml is the one-line, 51-state summary (from
+# a 2020 chart); this file is the cited detail for 15 states and supersedes those rows where they
+# differ (each difference is noted in `disagreement`). Homestead amounts are not re-researched:
+# homestead_exemption repeats config/exemptions_proposed.yaml (the test checks they match) and
+# adds the statute quote where it was read.
+#
+# Each rule: value, cite, url, quote (operative words, verbatim), confidence, approved_by, and
+# optionally runs_from (the event a period counts from), note, disagreement.
+#   confidence: high = statute text read (official site, or a verbatim mirror that names the
+#                      official source and a 2025-26 access date);
+#               medium = secondary source, or statute text read on an older mirror (dated in note);
+#               low = unclear, or from general knowledge with no source read (value may be null).
+#   Unknown values are null with a note. Nothing is guessed.
+# judgment_lien_method codes (docs/sol_schema_proposal.md): D docketing by the court clerk,
+#   R recording with the land-records office, C certificate filed with the court clerk (OH),
+#   E recorded execution only, X no general judgment lien.
+# Mirrors used where the official host blocked automated reads (403/JS): newyork.public.law,
+#   california.public.law, texas.public.law (verbatim, with official source links); lawserver.com
+#   (IN, AL; "current as of 2024"); law.onecle.com (GA; last modified 2016).
+
+schema_version: 1
+status: draft_for_approval
+researched_on: 2026-12-02
+approver: Trey
+rule_keys:
+  - judgment_lien_method
+  - judgment_lien_creation
+  - judgment_lien_years
+  - judgment_enforceable_years
+  - judgment_renewal
+  - renewal_keeps_priority
+  - judgment_dormancy
+  - judgment_interest_basis
+  - tolling_bankruptcy
+  - tolling_appeal
+  - tolling_debtor_absence
+  - tolling_death
+  - old_mortgage_expiry
+  - tenancy_by_entirety_exists
+  - tbe_creditor_of_one_spouse
+  - community_property
+  - homestead_exemption
+  - homestead_declaration_required
+  - hoa_superpriority
+  - mechanics_lien_enforcement_deadline
+  - foreclosure_surplus
+  - tax_sale_surplus
+  - judgment_assignment
+
+federal:
+  federal_tax_lien_refiling:
+    value: "Notice of federal tax lien must be refiled within the 1-year window ending 30 days after 10 years from assessment, then every 10 years; otherwise the notice lapses"
+    cite: "26 U.S.C. 6323(g)(3)"
+    url: "https://www.law.cornell.edu/uscode/text/26/6323"
+    quote: "the one-year period ending 30 days after the expiration of 10 years after the date of the assessment of the tax"
+    confidence: high
+    approved_by: null
+  federal_tax_collection_period:
+    value: 10
+    runs_from: assessment
+    cite: "26 U.S.C. 6502(a)(1)"
+    url: "https://www.law.cornell.edu/uscode/text/26/6502"
+    quote: "within 10 years after the assessment of the tax"
+    confidence: high
+    approved_by: null
+    note: "Extended by installment agreements and other suspensions listed in 6502 and 6503 (not tabulated here)."
+  bankruptcy_stay_extension:
+    value: "A deadline for commencing or continuing a civil action on a claim against the debtor that had not expired at the petition date runs until the later of its end or 30 days after notice that the stay ended"
+    cite: "11 U.S.C. 108(c)"
+    url: "https://www.law.cornell.edu/uscode/text/11/108"
+    quote: "such period does not expire until the later of— (1) the end of such period, including any suspension of such period occurring on or after the commencement of the case; or (2) 30 days after notice of the termination or expiration of the stay"
+    confidence: high
+    approved_by: null
+    note: "Whether 108(c) also extends a judgment-lien duration or renewal deadline (as opposed to an action) is decided case by case; state rows below record what each state statute says."
+
+states:
+  FL:
+    name: Florida
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "Fla. Stat. 55.10(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html"
+        quote: "becomes a lien on real property in any county when a certified copy of it is recorded in the official records or judgment lien record of the county"
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Certified copy recorded in the county Official Records (clerk), containing the lienholder's address or with a simultaneous address affidavit; no lien without the address"
+        cite: "Fla. Stat. 55.10(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html"
+        quote: "A judgment, order, or decree does not become a lien on real property unless the address of the person who has a lien as a result of such judgment, order, or decree is contained in the judgment, order, or decree or an affidavit with such address is simultaneously recorded"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: "recording; 7 years instead if first recorded 1987-07-01 to 1994-06-30"
+        cite: "Fla. Stat. 55.10(1), (3); 55.081"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html"
+        quote: "a lien in that county for an initial period of 10 years from the date of the recording"
+        confidence: high
+        approved_by: null
+        note: "Never beyond 20 years from entry of the judgment (55.081: 'no judgment ... shall be a lien upon real or personal property within the state after the expiration of 20 years from the date of the entry')."
+      judgment_enforceable_years:
+        value: 20
+        runs_from: entry
+        cite: "Fla. Stat. 95.11(1); 55.081"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.11.html"
+        quote: "WITHIN TWENTY YEARS. — An action on a judgment or decree of a court of record in this state."
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "Lien extended 10 years by re-recording a certified copy plus a current-address affidavit before the lien (or extension) expires; capped at 20 years from entry"
+        cite: "Fla. Stat. 55.10(2), (3)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html"
+        quote: "may be extended for an additional period of 10 years ... by rerecording a certified copy of the judgment, order, or decree prior to the expiration of the lien or the expiration of the extended lien and by simultaneously recording an affidavit with the current address"
+        confidence: high
+        approved_by: null
+      renewal_keeps_priority:
+        value: null
+        cite: "Fla. Stat. 55.10(2)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html"
+        quote: "The extension shall be effective from the date the certified copy of the judgment, order, or decree is rerecorded."
+        confidence: low
+        approved_by: null
+        note: "Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For Trey."
+      judgment_dormancy:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "No dormancy rule found in ch. 55; the limits are the 10-year lien (extendable) and 20 years from entry."
+      judgment_interest_basis:
+        value: "Quarterly rate set by the Chief Financial Officer: 12-month average NY Fed discount rate + 400 basis points; contract rate if stated"
+        cite: "Fla. Stat. 55.03(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.03.html"
+        quote: "averaging the discount rate of the Federal Reserve Bank of New York for the preceding 12 months, then adding 400 basis points"
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy:
+        value: "Limitations statutes are not cut short: an action may be started within 30 days after the bankruptcy stay lifts, as in 11 U.S.C. 108(c)"
+        cite: "Fla. Stat. 95.051(1) (closing paragraph)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.051.html"
+        quote: "This section shall not be construed to limit the ability of any person to initiate an action within 30 days after the lifting of an automatic stay issued in a bankruptcy action as is provided in 11 U.S.C. s. 108(c)."
+        confidence: high
+        approved_by: null
+        note: "Applies to statutes of limitation (95.11(1)); 55.10 lien periods have no tolling clause."
+      tolling_appeal:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "No statute found tolling the 55.10 lien or 55.081 period during appeal; 95.051(2) says only listed reasons toll."
+      tolling_debtor_absence:
+        value: "Absence from the state tolls statutes of limitation (not 95.281), unless service or publication can still confer jurisdiction"
+        cite: "Fla. Stat. 95.051(1)(a)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.051.html"
+        quote: "The running of the time under any statute of limitations except ss. 95.281, 95.35, and 95.36 is tolled by: (a) Absence from the state of the person to be sued."
+        confidence: high
+        approved_by: null
+        note: "Paragraphs (a)-(c) do not apply if service or service by publication can be made. Whether it extends the 55.081 lien limit is not stated."
+      tolling_death:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not addressed in ch. 55 or 95.051 (probate claim deadlines are separate, not researched)."
+      old_mortgage_expiry:
+        value: "Mortgage lien terminates 5 years after final maturity if ascertainable from the record; otherwise 20 years after the mortgage date unless re-recorded with the obligation; recorded extension agreements extend; nothing else does"
+        cite: "Fla. Stat. 95.281(1), (2), (4)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0095/Sections/0095.281.html"
+        quote: "(a) If the final maturity of an obligation secured by a mortgage is ascertainable from the record of it, 5 years after the date of maturity. (b) If the final maturity ... is not ascertainable from the record of it, 20 years after the date of the mortgage"
+        confidence: high
+        approved_by: null
+      tenancy_by_entirety_exists:
+        value: true
+        cite: "Beal Bank, SSB v. Almand & Assocs., 780 So. 2d 45 (Fla. 2001)"
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Case law, not read here; exemptions_proposed.yaml lists FL as Shield (Beal Bank 2001; Loumpos 2025)."
+      tbe_creditor_of_one_spouse:
+        value: "Cannot reach entireties property for one spouse's sole debt (shield)"
+        cite: "Beal Bank, SSB v. Almand & Assocs., 780 So. 2d 45 (Fla. 2001)"
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Case law, not read here."
+      community_property:
+        value: false
+        cite: "Fla. Stat. 736.1501-736.1512 (opt-in community property trusts only)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0736/Sections/0736.1503.html"
+        quote: "An arrangement is a community property trust if one or both settlor spouses transfer property to a trust that: (1) Expressly declares that the trust is a community property trust"
+        confidence: medium
+        approved_by: null
+        note: "Not a community property state; spouses may opt in for property placed in such a trust."
+      homestead_exemption:
+        value: "unlimited (acreage only: 1/2 acre in a municipality, 160 acres outside)"
+        cite: "Fla. Const. art. X, s. 4"
+        url: null
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "Same as config/exemptions_proposed.yaml (kind unlimited); constitution text not re-read here."
+      homestead_declaration_required:
+        value: false
+        cite: "Fla. Stat. 222.01(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0222/Sections/0222.01.html"
+        quote: "he or she may make a statement, in writing, containing a description of the real property ... claimed to be exempt"
+        confidence: high
+        approved_by: null
+        note: "Optional designation ('may'); 222.01 also lets a buyer or lender force a judgment creditor to sue within 45 days of notice."
+      hoa_superpriority:
+        value: "No superpriority; a first mortgagee who takes title by foreclosure pays the lesser of 12 months of assessments or 1% of the original mortgage debt (safe harbor)"
+        cite: "Fla. Stat. 720.3085(2)(c); 718.116(1)(b) (condominiums)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.3085.html"
+        quote: "shall be the lesser of: 1. The parcel's unpaid common expenses and regular periodic or special assessments that accrued or came due during the 12 months immediately preceding the acquisition of title ... or 2. One percent of the original mortgage debt"
+        confidence: high
+        approved_by: null
+        note: "Safe harbor applies only if the association was joined in the foreclosure."
+      mechanics_lien_enforcement_deadline:
+        value: "1 year after recording the claim of lien (or an amended claim showing a later final furnishing)"
+        cite: "Fla. Stat. 713.22(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0713/Sections/0713.22.html"
+        quote: "does not continue for a longer period than 1 year after the claim of lien has been recorded ... unless within that time an action to enforce the lien is commenced"
+        confidence: high
+        approved_by: null
+      foreclosure_surplus:
+        value: "Owner of record on the lis pendens date is presumed entitled after subordinate lienholders who claim in time; lienholders must claim before the clerk reports the surplus unclaimed (1 year after the sale); after that only the owner of record may claim"
+        cite: "Fla. Stat. 45.032(2), (3)(c); 45.031(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0045/Sections/0045.032.html"
+        quote: "There is established a rebuttable legal presumption that the owner of record on the date of the filing of a lis pendens is the person entitled to surplus funds after payment of subordinate lienholders who have timely filed a claim."
+        confidence: high
+        approved_by: null
+        note: "45.032(3)(c): 'One year after the sale, any surplus ... is presumed unclaimed'. Assignees must prove entitlement under 45.033."
+      tax_sale_surplus:
+        value: "Clerk holds surplus 120 days from the surplus notice; lienholders and other interested persons must file a claim within 120 days or are barred; the property owner is not barred by the 120 days (funds later go to unclaimed property)"
+        cite: "Fla. Stat. 197.582(3), (5)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0197/Sections/0197.582.html"
+        quote: "A person receiving the notice under subsection (2) has 120 days from the date of the notice to file a written claim with the clerk for the surplus proceeds."
+        confidence: high
+        approved_by: null
+        note: "Senior liens are paid before the titleholder. Governmental liens: request within 120 days (197.582(7))."
+      judgment_assignment:
+        value: "No statute found requiring an assignment of judgment to be recorded; an assignee collecting consumer debts must register as a consumer collection agency"
+        cite: "Fla. Stat. 559.553(1)"
+        url: "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0559/Sections/0559.553.html"
+        quote: "A person may not engage in business in this state as a consumer collection agency ... without first registering in accordance with this part"
+        confidence: medium
+        approved_by: null
+        note: "Whether a judgment buyer is a 'consumer collection agency' depends on the definitions in 559.55 and exemptions in 559.553(3) (not read)."
+
+  OH:
+    name: Ohio
+    rules:
+      judgment_lien_method:
+        value: C
+        cite: "Ohio Rev. Code 2329.02"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.02"
+        quote: "shall be a lien upon lands and tenements of each judgment debtor within any county of this state from the time there is filed in the office of the clerk of the court of common pleas of such county a certificate of such judgment"
+        confidence: high
+        approved_by: null
+        disagreement: "sol_proposed.yaml codes OH as R/D; the statute makes the common pleas clerk (not the recorder) the filing office, code C as docs/sol_schema_proposal.md proposes."
+      judgment_lien_creation:
+        value: "Certificate of judgment filed with the clerk of the court of common pleas of each county (courts below common pleas use the same procedure); must state the debtor's last known non-PO-box address"
+        cite: "Ohio Rev. Code 2329.02(D); 2329.04"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.04"
+        quote: "may be made liens upon lands and tenements of a judgment debtor within any county of this state only in the manner provided in section 2329.02"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 5
+        runs_from: date of judgment or last renewal act (non-state judgments)
+        cite: "Ohio Rev. Code 2329.07(B)(1)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.07"
+        quote: "A judgment that is not in favor of the state is dormant and shall not operate as a lien against the estate of the judgment debtor unless one of the following occurs within five years from the date of the judgment or any renewal of the judgment"
+        confidence: high
+        approved_by: null
+        note: "State judgments: 10 years, or 15 from the last execution (2329.07(B)(2))."
+      judgment_enforceable_years:
+        value: null
+        cite: "Ohio Rev. Code 2329.07; 2325.18"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.07"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "No fixed outer limit: the judgment stays live while a qualifying act occurs every 5 years; once dormant it can be revived within 10 years (2325.18)."
+      judgment_renewal:
+        value: "Each of these within 5 years renews: execution issued; certificate of judgment issued and filed; garnishment issued or continuing; proceeding in aid of execution. Dormant judgments: action to revive within 10 years of dormancy"
+        cite: "Ohio Rev. Code 2329.07(B)(1)(a)-(d); 2325.18(A)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2325.18"
+        quote: "An action to revive a judgment can only be brought within ten years from the time it became dormant"
+        confidence: high
+        approved_by: null
+      renewal_keeps_priority:
+        value: null
+        cite: null
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Not addressed in 2329.02 or 2329.07; for Trey."
+      judgment_dormancy:
+        value: "Dormant after 5 years without a renewal act (state: 10/15); no interest accrues while dormant if later revived"
+        cite: "Ohio Rev. Code 2329.07(B); 2325.18(B)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2325.18"
+        quote: "interest shall not accrue and shall not be computed from the date the judgment became dormant to the date the judgment is revived"
+        confidence: high
+        approved_by: null
+      judgment_interest_basis:
+        value: "Annual statutory rate determined under 5703.47 (Tax Commissioner), unless a written contract sets a rate"
+        cite: "Ohio Rev. Code 1343.03(A); 5703.47"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-1343.03"
+        quote: "the creditor is entitled to interest at the rate per annum determined pursuant to section 5703.47 of the Revised Code, unless a written contract provides a different rate of interest"
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No Ohio provision found; see federal.bankruptcy_stay_extension."}
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not addressed in 2329.07."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not addressed in 2329.07; 2325.18 extends revival only for the creditor's minority, unsound mind or imprisonment."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Revival against heirs is in ch. 2325 (not read)."}
+      old_mortgage_expiry:
+        value: "Record of an unreleased mortgage gives no notice after 21 years from the mortgage date or 21 years after stated maturity, whichever is later; as to later good-faith purchasers and lenders the lien has expired; refiling with an affidavit restarts 21 years"
+        cite: "Ohio Rev. Code 5301.30"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-5301.30"
+        quote: "As to subsequent bona fide purchasers, mortgagees, and other persons dealing with such land for value, the lien of such mortgage has expired."
+        confidence: high
+        approved_by: null
+        note: "Registered (Torrens) land: parallel rule in 5309.47 (not read)."
+      tenancy_by_entirety_exists:
+        value: false
+        cite: "Ohio Rev. Code 5302.21(A)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-5302.21"
+        quote: "Sections 5302.17 to 5302.20 of the Revised Code do not affect deeds that were executed and recorded prior to the effective date of this section and that created a tenancy by the entireties"
+        confidence: high
+        approved_by: null
+        note: "Abolished for new deeds from 1985-04-04 (S.B. 201, 115th GA); TBE deeds recorded before then continue."
+      tbe_creditor_of_one_spouse: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Only pre-1985 TBE deeds; creditor rule for them not researched. Survivorship tenancy liens: 5302.20 (not read)."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "Ohio is not a community property state (general knowledge, no source read)."}
+      homestead_exemption:
+        value: 182625
+        cite: "Ohio Rev. Code 2329.66(A)(1)(b), (B)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.66"
+        quote: "In the case of all other judgments and orders, the person's interest, not to exceed one hundred twenty-five thousand dollars, in one parcel or item of real or personal property that the person or a dependent of the person uses as a residence."
+        confidence: medium
+        approved_by: null
+        note: "Statute text shows the $125,000 base; $182,625 is the 2025-04-01 inflation-adjusted amount per exemptions_proposed.yaml (adjustment table not read). Medical-debt judgments: lien attaches but enforcement is delayed until sale (2329.66(A)(1)(a))."
+      homestead_declaration_required: {value: false, cite: "Ohio Rev. Code 2329.66", url: "https://codes.ohio.gov/ohio-revised-code/section-2329.66", quote: null, confidence: medium, approved_by: null, note: "No declaration requirement appears in 2329.66(A)(1)."}
+      hoa_superpriority:
+        value: "No superpriority found; a condominium association lien is effective when its certificate of lien is recorded"
+        cite: "Ohio Rev. Code 5311.18(A)(3)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-5311.18"
+        quote: "is effective on the date that a certificate of lien ... is filed for record in the office of the recorder"
+        confidence: medium
+        approved_by: null
+        note: "Planned communities (ch. 5312) not read."
+      mechanics_lien_enforcement_deadline:
+        value: "Lien lasts 6 years after the affidavit is recorded unless suit is brought; an owner may serve a notice to commence suit, after which suit must start within 60 days or the lien is void"
+        cite: "Ohio Rev. Code 1311.13(C); 1311.11(B)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-1311.13"
+        quote: "continue in force for six years after an affidavit is filed in the office of the county recorder"
+        confidence: high
+        approved_by: null
+      foreclosure_surplus:
+        value: "Officer delivers the balance to the clerk of the issuing court within 45 days after confirmation; the clerk then disburses under 2329.44(A)(1)-(2)"
+        cite: "Ohio Rev. Code 2329.44(A)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-2329.44"
+        quote: "shall deliver any balance remaining after satisfying the writ of execution, with interest and costs, to the clerk of the court that issued the writ of execution not later than forty-five days after confirmation of the sale"
+        confidence: medium
+        approved_by: null
+        note: "Claim deadline and claimant order in (A)(1)-(2) not read (H.B. 315, 135th GA)."
+      tax_sale_surplus:
+        value: "Excess paid to the owner on demand within 3 years of receipt; otherwise forfeited to the delinquent tax fund or land bank fund"
+        cite: "Ohio Rev. Code 5721.20 (eff. 2025-04-03, H.B. 315)"
+        url: "https://codes.ohio.gov/ohio-revised-code/section-5721.20"
+        quote: "upon demand by such owner, within three years from the date of receipt, shall pay such excess to the owner. If the owner does not demand payment of the excess within three years, then the excess shall be forfeited"
+        confidence: high
+        approved_by: null
+        disagreement: "Forfeiture after 3 years and direct land-bank transfers are being challenged under Tyler v. Hennepin County (2023) (Cuyahoga class action reported 2025); H.B. 86 (136th GA) proposed 2 years, status not found."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No Ohio statute on recording an assignment of judgment was found in this pass."}
+
+  LA:
+    name: Louisiana
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "La. Civ. Code art. 3300"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=110350"
+        quote: "A judicial mortgage is created by filing a judgment with the recorder of mortgages."
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Judicial mortgage: judgment filed with the parish recorder of mortgages"
+        cite: "La. Civ. Code art. 3300"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=110350"
+        quote: "A judicial mortgage is created by filing a judgment with the recorder of mortgages."
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: date of the judgment
+        cite: "La. Civ. Code art. 3359"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=110407"
+        quote: "The effect of recordation of a judgment creating a judicial mortgage ceases ten years after the date of the judgment."
+        confidence: high
+        approved_by: null
+      judgment_enforceable_years:
+        value: 10
+        runs_from: signing (or finality if appealed)
+        cite: "La. Civ. Code art. 3501"
+        url: "https://www.legis.la.gov/legis/Law.aspx?d=110527"
+        quote: "A money judgment rendered by a trial court of this state is prescribed by the lapse of ten years from its signing if no appeal has been taken, or, if an appeal has been taken, it is prescribed by the lapse of ten years from the time the judgment becomes final."
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "Judgment: revive before it prescribes (C.C.P. art. 2031), as often as wanted, each revival 10 more years. Judicial mortgage: record a notice of reinscription before it lapses (+10 years from recording); both are needed"
+        cite: "La. Civ. Code arts. 3501, 3364; La. C.C.P. art. 2031"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=110413"
+        quote: "A notice of reinscription that is recorded before the effect of recordation ceases continues that effect for ten years from the date the notice is recorded."
+        confidence: high
+        approved_by: null
+        note: "C.C.P. art. 2031 text not read. 2014 revision comments (Act 281) say timely reinscription and timely revival are both needed (secondary)."
+      renewal_keeps_priority:
+        value: true
+        cite: "La. Civ. Code arts. 3364, 3365"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=110414"
+        quote: "A notice of reinscription that is recorded after the effect of recordation of the instrument sought to be reinscribed has ceased, again produces the effects of recordation, but only from the time that the notice of reinscription is recorded."
+        confidence: high
+        approved_by: null
+        note: "True only for reinscription before lapse (art. 3364 'continues that effect'); late reinscription ranks from its own recording (art. 3365)."
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Louisiana uses prescription (art. 3501), not dormancy."}
+      judgment_interest_basis:
+        value: "Judicial interest rate set yearly by the Commissioner of Financial Institutions"
+        cite: "La. R.S. 13:4202"
+        url: null
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "From sol_proposed.yaml; statute text not read in this pass."
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found; see federal.bankruptcy_stay_extension."}
+      tolling_appeal:
+        value: "Prescription of the judgment runs from finality when appealed"
+        cite: "La. Civ. Code art. 3501"
+        url: "https://www.legis.la.gov/legis/Law.aspx?d=110527"
+        quote: "if an appeal has been taken, it is prescribed by the lapse of ten years from the time the judgment becomes final"
+        confidence: high
+        approved_by: null
+        note: "The judicial mortgage period (art. 3359) still runs from the judgment date."
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      old_mortgage_expiry:
+        value: "Recordation of a mortgage lapses 10 years after the instrument date; if any described obligation matures 9+ years after the date, 6 years after the latest maturity; reinscription before lapse adds 10 years"
+        cite: "La. Civ. Code arts. 3357, 3358, 3364"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=110406"
+        quote: "if any part of the described obligation matures nine years or more after the date of the instrument, the effect of recordation ceases six years after the latest maturity date described in the instrument"
+        confidence: high
+        approved_by: null
+      tenancy_by_entirety_exists: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "Civil-law state with no tenancy by the entirety (exemptions_proposed.yaml: None)."}
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE."}
+      community_property: {value: true, cite: "La. Civ. Code art. 2334 ff. (not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "Louisiana is a community property state (general knowledge)."}
+      homestead_exemption: {value: 35000, cite: "La. R.S. 20:1", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml; statute not re-read."}
+      homestead_declaration_required: {value: false, cite: "La. R.S. 20:1", url: null, quote: null, confidence: low, approved_by: null, note: "From exemptions_proposed.yaml (marked unverified)."}
+      hoa_superpriority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Condominium privilege (R.S. 9:1123.115) not read."}
+      mechanics_lien_enforcement_deadline:
+        value: null
+        cite: "La. R.S. 9:4823"
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Private Works Act: privilege lapses if suit and notice of lis pendens are not filed within 1 year after the statement of claim (general knowledge, text not read)."
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Sheriff's sale proceeds distribution (C.C.P. art. 2373) not read."}
+      tax_sale_surplus:
+        value: "Excess held 1 year from the notice for persons with an interest; notice within 30 days of sale; claim by affidavit; unclaimed excess reverts to the political subdivision"
+        cite: "La. R.S. 47:2211 (Acts 2024 No. 774 and 2025 No. 411, eff. 2026-01-01)"
+        url: "https://legis.la.gov/Legis/Law.aspx?d=631587"
+        quote: "shall be held by the political subdivision for the benefit of persons holding an interest in the property for a period of one year from the date that notice is sent"
+        confidence: high
+        approved_by: null
+        note: "The 2024-25 acts replaced the tax-sale system from 2026-01-01; transition rules for older sales not read."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched (assignment of rights, La. Civ. Code art. 2642 ff.)."}
+
+  NY:
+    name: New York
+    rules:
+      judgment_lien_method:
+        value: D
+        cite: "N.Y. CPLR 5203(a)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203"
+        quote: "from the time of the docketing of the judgment with the clerk of the county in which the property is located until ten years after filing of the judgment-roll"
+        confidence: high
+        approved_by: null
+        note: "Official text: https://www.nysenate.gov/legislation/laws/CVP/5203 (blocked to automated reads; mirror cites it)."
+      judgment_lien_creation:
+        value: "Docketing of the judgment with the county clerk where the land lies (lower-court judgments by transcript, CPLR 5018, not read)"
+        cite: "N.Y. CPLR 5203(a)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203"
+        quote: "No transfer of an interest of the judgment debtor in real property ... is effective against the judgment creditor either from the time of the docketing of the judgment with the clerk of the county in which the property is located"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: filing of the judgment-roll
+        cite: "N.Y. CPLR 5203(a)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203"
+        quote: "until ten years after filing of the judgment-roll"
+        confidence: high
+        approved_by: null
+      judgment_enforceable_years:
+        value: 20
+        runs_from: when the creditor was first entitled to enforce
+        cite: "N.Y. CPLR 211(b)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_211"
+        quote: "A money judgment is presumed to be paid and satisfied after the expiration of twenty years from the time when the party recovering it was first entitled to enforce it."
+        confidence: high
+        approved_by: null
+        note: "Conclusive presumption except against a debtor who acknowledged or paid within the 20 years."
+      judgment_renewal:
+        value: "Action for a renewal judgment, which may be started in the year before 10 years from first docketing; the renewal judgment's lien starts when the original's 10 years end"
+        cite: "N.Y. CPLR 5014"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5014"
+        quote: "An action may be commenced under subdivision one of this section during the year prior to the expiration of ten years since the first docketing of the judgment. ... The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment."
+        confidence: high
+        approved_by: null
+        disagreement: "5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For Trey."
+      renewal_keeps_priority:
+        value: null
+        cite: "N.Y. CPLR 5014"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5014"
+        quote: "The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment."
+        confidence: medium
+        approved_by: null
+        note: "The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For Trey."
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year lien and 20-year presumption instead."}
+      judgment_interest_basis:
+        value: "9% a year; 2% for consumer-debt judgments against natural persons entered on or after the 2021 amendment's effective date"
+        cite: "N.Y. CPLR 5004(a)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5004"
+        quote: "Interest shall be at the rate of nine per centum per annum, except where otherwise provided by statute; provided the annual rate of interest to be paid in an action arising out of a consumer debt where a natural person is a defendant shall be two per centum per annum"
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy:
+        value: "On motion, the court may extend the lien beyond 10 years for the time the creditor was stayed from enforcing, or to finish an execution sale begun before the 10 years ran"
+        cite: "N.Y. CPLR 5203(b)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203"
+        quote: "the court may order that the lien of a money judgment upon real property be effective after the expiration of ten years from the filing of the judgment-roll, for a period no longer than the time during which the judgment creditor was stayed from enforcing the judgment"
+        confidence: high
+        approved_by: null
+        note: "Requires a motion and a court order filed with the county clerk; not automatic."
+      tolling_appeal:
+        value: "Same motion as above covers any stay of enforcement (including an appeal stay)"
+        cite: "N.Y. CPLR 5203(b)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203"
+        quote: "for a period no longer than the time during which the judgment creditor was stayed from enforcing the judgment"
+        confidence: high
+        approved_by: null
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found for liens."}
+      tolling_death:
+        value: "A judgment entered after the debtor's death is not a lien under 5203(a)"
+        cite: "N.Y. CPLR 5203(a)(4)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203"
+        quote: "when the judgment was entered after the death of the judgment debtor"
+        confidence: high
+        approved_by: null
+        note: "Effect of death on an existing lien's period not researched."
+      old_mortgage_expiry:
+        value: "No automatic expiry of record; once the foreclosure limitations period has run, an owner may sue to cancel and discharge the mortgage of record"
+        cite: "N.Y. RPAPL 1501(4); CPLR 213(4) (6 years, not read)"
+        url: "https://newyork.public.law/laws/n.y._real_property_actions_and_proceedings_law_section_1501"
+        quote: "Where the period allowed by the applicable statute of limitation for the commencement of an action to foreclose a mortgage ... has expired, any person having an estate or interest in the real property ... may maintain an action ... to secure the cancellation and discharge of record of such encumbrance"
+        confidence: high
+        approved_by: null
+        note: "Foreclosure Abuse Prevention Act (2022) changed acceleration and tolling rules (not read)."
+      tenancy_by_entirety_exists: {value: true, cite: "EPTL 6-2.2 (not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: Partial."}
+      tbe_creditor_of_one_spouse:
+        value: "Partial: the debtor spouse's interest can be sold, subject to the other spouse's survivorship; no partition"
+        cite: null
+        url: null
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "From exemptions_proposed.yaml (case law, not read here)."
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption:
+        value: "$204,825 (10 NYC-area counties), lower tiers elsewhere; CPI-adjusted"
+        cite: "N.Y. CPLR 5206(a)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5206"
+        quote: "not exceeding one hundred fifty thousand dollars for the counties of Kings, Queens, New York, Bronx, Richmond, Nassau, Suffolk, Rockland, Westchester and Putnam; one hundred twenty-five thousand dollars for the counties of Dutchess, Albany, Columbia, Orange, Saratoga and Ulster; and seventy-five thousand dollars for the remaining counties"
+        confidence: medium
+        approved_by: null
+        note: "Statute text gives base tiers ($150k/$125k/$75k); the adjusted amounts ($204,825 top tier, 2024-04-01) come from exemptions_proposed.yaml."
+      homestead_declaration_required: {value: false, cite: "N.Y. CPLR 5206(a)", url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5206", quote: "owned and occupied as a principal residence", confidence: medium, approved_by: null, note: "Exemption turns on ownership and occupancy; no declaration in the text read."}
+      hoa_superpriority:
+        value: "No: condominium common-charge lien is prior to all liens except taxes, first mortgages of record and certain public-agency mortgages"
+        cite: "N.Y. Real Prop. Law 339-z"
+        url: "https://newyork.public.law/laws/n.y._real_property_law_section_339-z"
+        quote: "prior to all other liens except only (i) liens for taxes on the unit ... (ii) all sums unpaid on a first mortgage of record"
+        confidence: high
+        approved_by: null
+      mechanics_lien_enforcement_deadline:
+        value: "1 year after filing the notice of lien, unless foreclosure action and lis pendens are filed or an extension is filed (no extension for single-family dwellings)"
+        cite: "N.Y. Lien Law 17"
+        url: "https://newyork.public.law/laws/n.y._lien_law_section_17"
+        quote: "No lien specified in this article shall be a lien for a longer period than one year after the notice of lien has been filed, unless within that time an action is commenced to foreclose the lien"
+        confidence: high
+        approved_by: null
+      foreclosure_surplus: {value: null, cite: "N.Y. RPAPL 1361 (not read)", url: null, quote: null, confidence: low, approved_by: null, note: "Mortgage foreclosure surplus procedure not read; RPTL 1197 points to it for tax foreclosures."}
+      tax_sale_surplus:
+        value: "Anyone with an interest just before the foreclosure judgment may claim; proceeding stays open at least 3 years after confirmation of the sale; unclaimed surplus is deemed abandoned and paid to the tax district"
+        cite: "N.Y. RPTL 1197(1), (4)-(5)"
+        url: "https://newyork.public.law/laws/n.y._real_property_tax_law_section_1197"
+        quote: "Any person who had any right, title, interest, claim, lien or equity of redemption in or upon a parcel immediately prior to the issuance of the judgment of foreclosure may file a claim with the court"
+        confidence: high
+        approved_by: null
+        note: "Title 6 (Distribution of Surplus) was added after Tyler v. Hennepin County (2023)."
+      judgment_assignment:
+        value: "Assignee must file a copy of the assignment instrument with the clerk of the court that entered the judgment (or the county clerk for docketed lower-court judgments)"
+        cite: "N.Y. CPLR 5019(c)"
+        url: "https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5019"
+        quote: "A person other than the party recovering a judgment who becomes entitled to enforce it, shall file in the office of the clerk of the court in which the judgment was entered ... a copy of the instrument on which his authority is based, acknowledged in the form required to entitle a deed to be recorded"
+        confidence: high
+        approved_by: null
+
+  NJ:
+    name: New Jersey
+    rules:
+      judgment_lien_method:
+        value: D
+        cite: "N.J.S.A. 2A:16-1; R. 4:101"
+        url: "https://www.stewart.com/content/dam/stewart/Microsites/new-jersey/pdfs/n2k-judgment-may-9-2023.pdf"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "Statute text not reachable (official and mirror hosts blocked); title-insurer summary and Appellate Division opinions describe a docketed Superior Court judgment as a statewide lien."
+      judgment_lien_creation:
+        value: "Entry on the Superior Court Civil Judgment and Order Docket (statewide)"
+        cite: "N.J.S.A. 2A:16-1, 2A:16-11; R. 4:101"
+        url: "https://www.stewart.com/content/dam/stewart/Microsites/new-jersey/pdfs/n2k-judgment-may-9-2023.pdf"
+        quote: null
+        confidence: medium
+        approved_by: null
+      judgment_lien_years:
+        value: 20
+        runs_from: entry
+        cite: "N.J.S.A. 2A:14-5; 2A:17-3"
+        url: "https://www.stewart.com/content/dam/stewart/Microsites/new-jersey/pdfs/n2k-judgment-may-9-2023.pdf"
+        quote: null
+        confidence: medium
+        approved_by: null
+        disagreement: "Sources agree on 20 years for execution (2A:17-3) and action (2A:14-5) but do not squarely say whether the lien itself continues after a revival; flagged by the search summaries."
+      judgment_enforceable_years:
+        value: 20
+        runs_from: entry
+        cite: "N.J.S.A. 2A:17-3; 2A:14-5"
+        url: "https://law.justia.com/cases/new-jersey/appellate-division-published/2008/a2021-06-opn.html"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "Appellate Division (Adamar v. Mason, 2008): revivable within the first 20 years for another 20 (as summarized; opinion not read in full)."
+      judgment_renewal:
+        value: "Revival by action within 20 years, extending 20 years"
+        cite: "N.J.S.A. 2A:14-5"
+        url: "https://law.justia.com/cases/new-jersey/appellate-division-published/2008/a2021-06-opn.html"
+        quote: null
+        confidence: medium
+        approved_by: null
+      renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No dormancy rule found."}
+      judgment_interest_basis: {value: "Court-rule rate tied to the State Cash Management Fund", cite: "N.J. Ct. R. 4:42-11", url: null, quote: null, confidence: medium, approved_by: null, note: "From sol_proposed.yaml; rule text not read."}
+      tolling_bankruptcy:
+        value: "A debtor may apply, one year or more after discharge, to cancel a docketed judgment"
+        cite: "N.J.S.A. 2A:16-49.1"
+        url: null
+        quote: null
+        confidence: low
+        approved_by: null
+        note: "Cancellation after discharge, not tolling; tolling during the stay not found. Search summary only."
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      old_mortgage_expiry:
+        value: "Residential foreclosure barred after the earliest of: 6 years after maturity; 36 years after recording; 20 years after uncured default (6 years for mortgages executed on or after 2019-04-29)"
+        cite: "N.J.S.A. 2A:50-56.1 (as amended by P.L.2019, c.67)"
+        url: "https://pub.njleg.gov/bills/2018/PL19/67_.HTM"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "From Appellate Division opinions and a law-journal summary; the enacted chapter law (URL) was found but not read."
+      tenancy_by_entirety_exists: {value: true, cite: "N.J.S.A. 46:3-17.2 to 17.4 (not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: Partial."}
+      tbe_creditor_of_one_spouse:
+        value: "Partial: creditor of one spouse can levy on and sell that spouse's survivorship right; no forced partition for TBE created after 1988"
+        cite: "N.J.S.A. 46:3-17.4; case law"
+        url: null
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "From exemptions_proposed.yaml; statute and cases not read here."
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: none, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No homestead exemption against judgment creditors (exemptions_proposed.yaml kind none)."}
+      homestead_declaration_required: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No homestead."}
+      hoa_superpriority:
+        value: "Limited: up to 6 months of customary assessments unpaid before the lien is recorded rank ahead of the first mortgage; the priority expires 60 months after recording"
+        cite: "N.J.S.A. 46:8B-21(b)"
+        url: "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-21/"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "From court opinions quoting the statute (search summaries); statute page blocked."
+      mechanics_lien_enforcement_deadline: {value: null, cite: "N.J.S.A. 2A:44A-14 (not read)", url: null, quote: null, confidence: low, approved_by: null, note: "Construction Lien Law enforcement deadline not verified."}
+      foreclosure_surplus:
+        value: "Surplus deposited with the Superior Court clerk; applications under N.J.S.2A:50-37 and the Rules of Court"
+        cite: "P.L.2024, c.39; N.J.S.A. 2A:50-37"
+        url: "https://pub.njleg.gov/bills/2024/PL24/39_.HTM"
+        quote: "Application for, and distribution of, surplus moneys held by the clerk of the court shall be made in accordance with N.J.S.2A:50-37 and the applicable Rules of Court."
+        confidence: medium
+        approved_by: null
+        note: "No claim deadline found."
+      tax_sale_surplus:
+        value: "Tax-certificate holder may not keep surplus equity; sheriff deposits surplus with the Superior Court clerk; owner or heirs claim by motion"
+        cite: "P.L.2024, c.39 (A3772, signed 2024-07-10), amending ch. 54:5"
+        url: "https://pub.njleg.gov/bills/2024/PL24/39_.HTM"
+        quote: "the sheriff of the county shall deposit with the clerk of the Superior Court any surplus funds derived from the judicial sale or the Internet auction"
+        confidence: high
+        approved_by: null
+        note: "Chapter law text read; no claim deadline found in it. Abandoned-property exception exists (not tabulated)."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+
+  IN:
+    name: Indiana
+    rules:
+      judgment_lien_method:
+        value: D
+        cite: "Ind. Code 34-55-9-2"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2"
+        quote: "constitute a lien upon real estate and chattels real liable to execution in the county where the judgment has been duly entered and indexed in the judgment docket"
+        confidence: medium
+        approved_by: null
+        note: "Statute text read on a mirror current as of 2024 (iga.in.gov needs JavaScript)."
+      judgment_lien_creation:
+        value: "Entry and indexing in the judgment docket of the county (circuit and courts of record, state or federal)"
+        cite: "Ind. Code 34-55-9-2(1)"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2"
+        quote: "after the time the judgment was entered and indexed"
+        confidence: medium
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: rendition
+        cite: "Ind. Code 34-55-9-2(2)"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2"
+        quote: "until the expiration of ten (10) years after the rendition of the judgment"
+        confidence: medium
+        approved_by: null
+      judgment_enforceable_years:
+        value: 20
+        runs_from: judgment
+        cite: "Ind. Code 34-11-2-12"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-11-2-12"
+        quote: "Every judgment and decree of any court of record of the United States, of Indiana, or of any other state shall be considered satisfied after the expiration of twenty (20) years."
+        confidence: medium
+        approved_by: null
+      judgment_renewal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No statute extending the 10-year lien was found; renewal by action on the judgment is case law (not read)."}
+      renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No dormancy rule found."}
+      judgment_interest_basis: {value: "Up to 8% or the contract rate", cite: "Ind. Code 24-4.6-1-101", url: null, quote: null, confidence: low, approved_by: null, note: "From sol_proposed.yaml; text not read."}
+      tolling_bankruptcy: {value: null, cite: "Ind. Code 34-55-9-2", url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2", quote: null, confidence: low, approved_by: null, note: "Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for Trey."}
+      tolling_appeal:
+        value: "Time restrained by an appeal is excluded from the 10-year lien period"
+        cite: "Ind. Code 34-55-9-2"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2"
+        quote: "exclusive of any time during which the party was restrained from proceeding on the lien by an appeal, an injunction, the death of the defendant, or the agreement of the parties entered of record"
+        confidence: medium
+        approved_by: null
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not listed in 34-55-9-2."}
+      tolling_death:
+        value: "Time restrained by the defendant's death is excluded from the 10-year lien period"
+        cite: "Ind. Code 34-55-9-2"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2"
+        quote: "the death of the defendant"
+        confidence: medium
+        approved_by: null
+      old_mortgage_expiry:
+        value: "Mortgage expires 10 years after the last installment falls due, as shown by the record, unless foreclosure is brought within that time"
+        cite: "Ind. Code 32-28-4-1(a)-(b)"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_32-28-4-1"
+        quote: "A mortgage or vendor's lien upon real estate expires ten (10) years after the last installment of the debt secured by the mortgage or vendor's lien becomes due, as shown by the record"
+        confidence: medium
+        approved_by: null
+        note: "Rule for mortgages with no maturity shown on the record (later subsections) not read; text from a 2024 mirror."
+      tenancy_by_entirety_exists: {value: true, cite: "Ind. Code 32-17-3-1 (not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: Shield."}
+      tbe_creditor_of_one_spouse: {value: "Shield: not reachable for one spouse's sole debt (not for joint debts)", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "From exemptions_proposed.yaml."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: 22750, cite: "Ind. Code 34-55-10-2(c)(1); 750 IAC 1-1-1", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml; not re-read."}
+      homestead_declaration_required: {value: false, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "From exemptions_proposed.yaml (unverified)."}
+      hoa_superpriority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      mechanics_lien_enforcement_deadline:
+        value: "Complaint within 1 year after the notice of intention to hold a lien was recorded (or after a shorter owner-demand period, not read)"
+        cite: "Ind. Code 32-28-3-6(a)"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_32-28-3-6"
+        quote: "The complaint must be filed not later than one (1) year after: (1) the date the statement and notice of intention to hold a lien was recorded"
+        confidence: medium
+        approved_by: null
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tax_sale_surplus:
+        value: "Surplus goes to the tax sale surplus fund; claim by petition within 3 years after the tax sale, then transferred to the county general fund"
+        cite: "Ind. Code 6-1.1-24-7(e)-(f)"
+        url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_6-1.1-24-7"
+        quote: "(2) within three (3) years after the date of sale of the parcel in the tax sale"
+        confidence: medium
+        approved_by: null
+        note: "Text from a 2024 mirror; 2025-26 amendments after Tyler v. Hennepin County not checked."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+
+  MI:
+    name: Michigan
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "MCL 600.2803"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2803"
+        quote: "A judgment lien attaches to a judgment debtor's interest in real property if a notice of judgment lien is recorded in accordance with this chapter in the land title records of the register of deeds for the county where the property is located."
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Notice of judgment lien recorded with the county register of deeds; attaches at recording (or when after-acquired property is acquired)"
+        cite: "MCL 600.2803"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2803"
+        quote: "The judgment lien attaches at the time the notice of judgment lien is recorded or, for after acquired property, at the time the judgment debtor acquires the interest in the property."
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 5
+        runs_from: recording
+        cite: "MCL 600.2809(1), (3)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2809"
+        quote: "Unless subsection (2) or (3) applies, a judgment lien expires 5 years after the date it is recorded."
+        confidence: high
+        approved_by: null
+        note: "Ends earlier if the judgment expires first (2809(3))."
+      judgment_enforceable_years:
+        value: 10
+        runs_from: rendition
+        cite: "MCL 600.5809(3)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-5809"
+        quote: "the period of limitations is 10 years for an action founded upon a judgment or decree rendered in a court of record of this state ... from the time of the rendition of the judgment or decree"
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "Lien: re-record once, with a second certified notice, recorded not less than 120 days before the initial 5-year expiry (lasts 5 years from re-recording). Judgment: renewed by an action on the judgment within 10 years"
+        cite: "MCL 600.2809(2), (4); 600.5809(3)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2809"
+        quote: "A judgment lien may be rerecorded only once. A judgment lien is rerecorded by recording with the register of deeds, not less than 120 days before the initial expiration date under subsection (1), a second notice of judgment lien that has been certified by the clerk of the court that entered the judgment."
+        confidence: high
+        approved_by: null
+      renewal_keeps_priority: {value: null, cite: "MCL 600.2807(2), 600.2809", url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2807", quote: null, confidence: low, approved_by: null, note: "Priority runs from recording (2807(2)); whether a re-recorded lien keeps the first date is not stated."}
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy rule; 10-year limitation instead."}
+      judgment_interest_basis:
+        value: "Complaints on or after 2002-07-01: written-instrument rate (max 13%) if the judgment is on such an instrument; otherwise the 600.6013(8) rate (1% plus 5-year Treasury note average, set twice yearly)"
+        cite: "MCL 600.6013(7)-(8)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-6013"
+        quote: "The rate under this subsection shall not exceed 13% per year compounded annually."
+        confidence: medium
+        approved_by: null
+        note: "Subsection (8) formula from sol_proposed.yaml; only (7) was read."
+      tolling_bankruptcy:
+        value: "No: a bankruptcy or insolvency filing does not toll or suspend the lien period"
+        cite: "MCL 600.2809(5)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2809"
+        quote: "The filing of a state or federal insolvency proceeding by the judgment debtor does not toll or suspend the time period in which a judgment lien is effective."
+        confidence: high
+        approved_by: null
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found in 600.2801-.2819."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      old_mortgage_expiry:
+        value: "No expiry-of-record statute found; foreclosure (judicial or by advertisement) must start within 15 years after the mortgage becomes due or the last payment"
+        cite: "MCL 600.5803"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-5803"
+        quote: "unless he commences the action or proceeding within 15 years after the mortgage becomes due or within 15 years after the last payment was made on the mortgage"
+        confidence: high
+        approved_by: null
+        note: "Marketable Record Title Act (MCL 565.101 ff.) not read."
+      tenancy_by_entirety_exists:
+        value: true
+        cite: "MCL 557.71"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-557-71"
+        quote: "A husband and wife shall be equally entitled to the rents, products, income, or profits, and to the control and management of real or personal property held by them as tenants by the entirety."
+        confidence: high
+        approved_by: null
+      tbe_creditor_of_one_spouse:
+        value: "Shield: a judgment lien does not attach to entireties property unless the judgment is against both spouses"
+        cite: "MCL 600.2807(1)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2807"
+        quote: "A judgment lien does not attach to an interest in real property owned as tenants by the entirety unless the underlying judgment is entered against both the husband and wife."
+        confidence: high
+        approved_by: null
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: 3500, cite: "MCL 600.6023(1)(g)", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml (non-bankruptcy); not re-read."}
+      homestead_declaration_required: {value: false, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "From exemptions_proposed.yaml (unverified)."}
+      hoa_superpriority:
+        value: "No, with one exception: a condominium assessment lien ranks after taxes and a first mortgage of record, but past-due assessments in a recorded notice of lien rank ahead of a first mortgage recorded later"
+        cite: "MCL 559.208(1)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-208"
+        quote: "before other liens except tax liens on the condominium unit in favor of any state or federal taxing authority and sums unpaid on a first mortgage of record, except that past due assessments that are evidenced by a notice of lien recorded as set forth in subsection (3) have priority over a first mortgage recorded subsequent to the recording of the notice of lien"
+        confidence: high
+        approved_by: null
+      mechanics_lien_enforcement_deadline:
+        value: "1 year after the claim of lien was recorded"
+        cite: "MCL 570.1117(1)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-570-1117"
+        quote: "Proceedings for the enforcement of a construction lien and the foreclosure of any interests subject to the construction lien shall not be brought later than 1 year after the date the claim of lien was recorded."
+        confidence: high
+        approved_by: null
+      foreclosure_surplus:
+        value: "Surplus after a foreclosure by advertisement is paid on demand to the mortgagor, legal representatives or assigns, unless claims are filed (junior lienholders, 600.3252 remainder)"
+        cite: "MCL 600.3252"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-3252"
+        quote: "the surplus shall be paid over by the officer or other person on demand, to the mortgagor, his legal representatives or assigns, unless at the time of the sale, or before the surplus shall be so paid over"
+        confidence: medium
+        approved_by: null
+        note: "Deadline not stated in the text read."
+      tax_sale_surplus:
+        value: "Claimant (legal interest before foreclosure) must submit the Treasury notice of intention by the July 1 after the foreclosure takes effect, then move in circuit court"
+        cite: "MCL 211.78t(1)-(2)"
+        url: "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-78t"
+        quote: "by the July 1 immediately following the effective date of the foreclosure of the property, a claimant seeking remaining proceeds for the property must notify the foreclosing governmental unit using a form prescribed by the department of treasury"
+        confidence: high
+        approved_by: null
+        note: "Sales before 2020-07-18 depend on Rafaeli retroactivity (211.78t(1)(b)); the Michigan Supreme Court's later retroactivity ruling (Schafer v. Kent County, 2024) is from general knowledge, not read."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+
+  GA:
+    name: Georgia
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "O.C.G.A. 9-12-86(b)"
+        url: "https://law.onecle.com/georgia/title-9/9-12-86.html"
+        quote: "shall in any way affect or become a lien upon the title to real property until the judgment, decree, order, or writ of fieri facias is recorded in the office of the clerk of the superior court of the county in which the real property is located and is entered in the indexes to the applicable records"
+        confidence: medium
+        approved_by: null
+        note: "Text from a mirror last modified 2016 (official Georgia code needs JavaScript; Justia blocked). The superior court clerk keeps GA land records and the general execution docket."
+        disagreement: "sol_proposed.yaml codes GA as D/R; 9-12-86(b) requires recording in the county where the land lies before any lien on real property."
+      judgment_lien_creation:
+        value: "Judgment or writ of fieri facias recorded with the clerk of superior court of the county where the land is and indexed (general execution docket); as to good-faith buyers the lien dates from GED entry"
+        cite: "O.C.G.A. 9-12-81, 9-12-86"
+        url: "https://law.onecle.com/georgia/title-9/9-12-86.html"
+        quote: "Such entries and recordings must be requested and paid for by the plaintiff or the defendant, or his attorney at law."
+        confidence: medium
+        approved_by: null
+      judgment_lien_years:
+        value: null
+        cite: "O.C.G.A. 9-12-60"
+        url: "https://law.onecle.com/georgia/title-9/9-12-60.html"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "No separate lien term found; the lien lasts while the judgment is not dormant (7-year cycles, see judgment_dormancy)."
+      judgment_enforceable_years:
+        value: 7
+        runs_from: rendition, then each qualifying docket entry
+        cite: "O.C.G.A. 9-12-60(a)-(b)"
+        url: "https://law.onecle.com/georgia/title-9/9-12-60.html"
+        quote: "When seven years shall elapse after the rendition of the judgment before execution is issued thereon and is entered on the general execution docket"
+        confidence: medium
+        approved_by: null
+        note: "Courts read 9-12-60 and -61 together as a 10-year outer limit when nothing is done (7 + 3 revival)."
+      judgment_renewal:
+        value: "Keep alive by entries on the general execution docket at least every 7 years (levy entries or notices of public enforcement efforts); once dormant, revive by action or scire facias within 3 years"
+        cite: "O.C.G.A. 9-12-60(a)(2)-(3), (b); 9-12-61"
+        url: "https://law.onecle.com/georgia/title-9/9-12-61.html"
+        quote: "When any judgment obtained in any court becomes dormant, the same may be renewed or revived by an action or by scire facias, at the option of the holder of the judgment, within three years from the time it becomes dormant."
+        confidence: medium
+        approved_by: null
+      renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      judgment_dormancy:
+        value: "Dormant and unenforceable after 7 years without execution entered on the GED or a qualifying entry; child and spousal support excepted"
+        cite: "O.C.G.A. 9-12-60(a), (d)"
+        url: "https://law.onecle.com/georgia/title-9/9-12-60.html"
+        quote: "A judgment shall become dormant and shall not be enforced"
+        confidence: medium
+        approved_by: null
+      judgment_interest_basis: {value: "Prime rate + 3%", cite: "O.C.G.A. 7-4-12", url: null, quote: null, confidence: medium, approved_by: null, note: "From sol_proposed.yaml; not read."}
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      old_mortgage_expiry:
+        value: "Title under a security deed reverts to the grantor 7 years after the stated maturity of the debt (or last installment); if the deed states a perpetual or indefinite security interest, the later of 7 years after maturity or 20 years after the deed date"
+        cite: "O.C.G.A. 44-14-80(a)(1)"
+        url: "https://law.onecle.com/georgia/title-44/44-14-80.html"
+        quote: "shall revert to the grantor ... at the expiration of seven years from the maturity of the debt or debts or the maturity of the last installment thereof as stated or fixed in the record of the conveyance"
+        confidence: medium
+        approved_by: null
+        note: "Mirror last modified 2016; rule when no maturity is stated (a)(2) not read."
+      tenancy_by_entirety_exists: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: None."}
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: 21500, cite: "O.C.G.A. 44-13-1", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml (non-bankruptcy); bankruptcy $50,000/$100,000 from 2026-07-01 (44-13-100)."}
+      homestead_declaration_required: {value: false, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "From exemptions_proposed.yaml (unverified)."}
+      hoa_superpriority:
+        value: "No: condominium assessment lien ranks after ad valorem taxes, any first priority mortgage, mortgages recorded before the declaration, and certain secondary purchase-money mortgages"
+        cite: "O.C.G.A. 44-3-109(a)"
+        url: "https://law.onecle.com/georgia/title-44/44-3-109.html"
+        quote: "(2) The lien of any first priority mortgage covering the unit and the lien of any mortgage recorded prior to the recording of the declaration"
+        confidence: medium
+        approved_by: null
+        note: "Mirror last modified 2016; property owners' associations (44-3-232) not read."
+      mechanics_lien_enforcement_deadline: {value: null, cite: "O.C.G.A. 44-14-361.1 (not read)", url: null, quote: null, confidence: low, approved_by: null, note: "Recent amendments reportedly set 365 days after filing the claim of lien; not verified."}
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tax_sale_surplus:
+        value: "Excess paid to owners as their interests appear in order of priority; a bare judgment lien has been held not enough (Denhardt); unclaimed funds go to the state after 5 years"
+        cite: "O.C.G.A. 48-4-5"
+        url: "https://law.justia.com/codes/georgia/2020/title-48/chapter-4/article-1/section-48-4-5"
+        quote: "to the owner or owners as their interests appear in the order of priority"
+        confidence: medium
+        approved_by: null
+        note: "From research_notes/Judgment equity data and tasks/exemptions_imminent_sales.md (2020 Justia text); not re-read."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Transfer of fi. fa. entry rule not found in this pass."}
+
+  AL:
+    name: Alabama
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "Ala. Code 6-9-210, 6-9-211"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-211"
+        quote: "Every judgment, a certificate of which has been filed as provided in Section 6-9-210, shall be a lien in the county where filed on all property of the defendant which is subject to levy and sale under execution"
+        confidence: medium
+        approved_by: null
+        note: "Text read on a mirror current as of 2024."
+      judgment_lien_creation:
+        value: "Certificate of judgment filed and registered with the judge of probate of the county"
+        cite: "Ala. Code 6-9-210, 6-9-211"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-211"
+        quote: "The filing of said certificate of judgment, as provided in Section 6-9-210, shall be notice to all persons of the existence of the lien thereby created."
+        confidence: medium
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: date of the judgment
+        cite: "Ala. Code 6-9-211"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-211"
+        quote: "such lien shall continue for 10 years after the date of such judgment"
+        confidence: medium
+        approved_by: null
+        note: "Continues past 10 years against property named in an enforcement action begun within 10 years with a lis pendens filed in probate."
+      judgment_enforceable_years:
+        value: 20
+        runs_from: entry
+        cite: "Ala. Code 6-9-190"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-190"
+        quote: "A judgment cannot be revived after the lapse of 20 years from its entry."
+        confidence: medium
+        approved_by: null
+      judgment_renewal: {value: "Revival of the judgment (not after 20 years from entry); no statute extending the 10-year lien was found", cite: "Ala. Code 6-9-190", url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-190", quote: null, confidence: low, approved_by: null, note: "Revival procedure and its effect on the lien not read."}
+      renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      judgment_dormancy:
+        value: "Presumed satisfied after 10 years from entry with no execution, or 10 years from the last execution (rebuttable)"
+        cite: "Ala. Code 6-9-191"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-191"
+        quote: "If 10 years have elapsed from the entry of the judgment without issue of execution or if 10 years have elapsed since the date of the last execution issued, the judgment must be presumed satisfied"
+        confidence: medium
+        approved_by: null
+      judgment_interest_basis: {value: "7.5% fixed", cite: "Ala. Code 8-8-10", url: null, quote: null, confidence: low, approved_by: null, note: "From sol_proposed.yaml; not read."}
+      tolling_bankruptcy:
+        value: "Insolvency proceedings do not impair the lien, except a bankruptcy filed within 4 months after the certificate was recorded"
+        cite: "Ala. Code 6-9-211"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-211"
+        quote: "No insolvency proceedings or declaration of insolvency shall affect or impair such lien, except bankruptcy proceedings instituted within four months after the filing of the certificate of judgment for record"
+        confidence: medium
+        approved_by: null
+        note: "Not a tolling rule; the 4-month window reflects the old Bankruptcy Act (now 90 days, 11 U.S.C. 547)."
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      old_mortgage_expiry: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No Alabama ancient-mortgage statute found in this pass."}
+      tenancy_by_entirety_exists: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: None (tenancy in common)."}
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: 18800, cite: "Ala. Code 6-10-2", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml; $20,475 from 2027-04-01 there."}
+      homestead_declaration_required: {value: false, cite: "Ala. Code 6-10-20", url: null, quote: null, confidence: low, approved_by: null, note: "Declaration is optional per exemptions_proposed.yaml (unverified)."}
+      hoa_superpriority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Condominium Act 35-8A-316 not read."}
+      mechanics_lien_enforcement_deadline:
+        value: "6 months after the whole debt matures"
+        cite: "Ala. Code 35-11-221"
+        url: "https://www.lawserver.com/law/state/alabama/al-code/alabama_code_35-11-221"
+        quote: "Any action for the enforcement of the lien declared in this division must be commenced within six months after the maturity of the entire indebtedness secured thereby"
+        confidence: medium
+        approved_by: null
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tax_sale_surplus:
+        value: "Excess funds claim period shortened to 3 years after the tax sale (previously up to 10 years), then to the county"
+        cite: "Ala. Code 40-10-28 as amended by Act 2024 HB270"
+        url: "https://legiscan.com/AL/text/HB270/id/2987949/Alabama-2024-HB270-Enrolled.pdf"
+        quote: "within three years after the tax sale has occurred"
+        confidence: medium
+        approved_by: null
+        note: "From the enrolled bill as summarized in search results; enrolled text not read. A constitutional challenge is reported (outcome not found)."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+
+  TX:
+    name: Texas
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "Tex. Prop. Code 52.001"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_52.001"
+        quote: "a first or subsequent abstract of judgment, when it is recorded and indexed in accordance with this chapter, if the judgment is not then dormant, constitutes a lien on and attaches to any real property of the defendant, other than real property exempt from seizure or forced sale"
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Abstract of judgment recorded and indexed by the county clerk; no lien on exempt (homestead) property"
+        cite: "Tex. Prop. Code 52.001"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_52.001"
+        quote: "other than real property exempt from seizure or forced sale under Chapter 41, the Texas Constitution, or any other law"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: recording and indexing of the abstract
+        cite: "Tex. Prop. Code 52.006(a)"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_52.006"
+        quote: "a judgment lien continues for 10 years following the date of recording and indexing the abstract, except that if the judgment becomes dormant during that period the lien ceases to exist"
+        confidence: high
+        approved_by: null
+        note: "State and state-agency judgments: 20 years, renewable once for 20 (52.006(b))."
+      judgment_enforceable_years:
+        value: 10
+        runs_from: rendition, then each writ of execution
+        cite: "Tex. Civ. Prac. & Rem. Code 34.001"
+        url: "https://texas.public.law/statutes/tex._civ._practice_and_remedies_code_section_34.001"
+        quote: "If a writ of execution is not issued within 10 years after the rendition of a judgment of a court of record or a justice court, the judgment is dormant"
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "Issue a writ of execution within each 10-year period to prevent dormancy; a dormant judgment may be revived by scire facias or action of debt within 2 years of dormancy; a subsequent abstract creates a lien when recorded"
+        cite: "Tex. Civ. Prac. & Rem. Code 34.001(b), 31.006; Prop. Code 52.001"
+        url: "https://texas.public.law/statutes/tex._civ._practice_and_remedies_code_section_31.006"
+        quote: "A dormant judgment may be revived by scire facias or by an action of debt brought not later than the second anniversary of the date that the judgment becomes dormant."
+        confidence: high
+        approved_by: null
+      renewal_keeps_priority: {value: null, cite: "Tex. Prop. Code 52.001", url: "https://texas.public.law/statutes/tex._prop._code_section_52.001", quote: "a first or subsequent abstract of judgment, when it is recorded and indexed", confidence: low, approved_by: null, note: "A subsequent abstract is a new recording; whether it relates back is not stated. For Trey."}
+      judgment_dormancy:
+        value: "Dormant if no writ issues within 10 years of rendition, or no second writ within 10 years of the first; child support excepted; lien ends on dormancy"
+        cite: "Tex. Civ. Prac. & Rem. Code 34.001; Prop. Code 52.006(a)"
+        url: "https://texas.public.law/statutes/tex._civ._practice_and_remedies_code_section_34.001"
+        quote: "If a writ of execution is issued within 10 years after rendition of a judgment but a second writ is not issued within 10 years after issuance of the first writ, the judgment becomes dormant."
+        confidence: high
+        approved_by: null
+      judgment_interest_basis:
+        value: "Prime rate published by the Federal Reserve Board, floor 5%, cap 15%, set monthly by the consumer credit commissioner"
+        cite: "Tex. Fin. Code 304.003(c)"
+        url: "https://texas.public.law/statutes/tex._fin._code_section_304.003"
+        quote: "the prime rate as published by the Board of Governors of the Federal Reserve System on the date of computation"
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found; see federal.bankruptcy_stay_extension."}
+      tolling_appeal:
+        value: "A lien can be established pending appeal under a separate section (52.0011)"
+        cite: "Tex. Prop. Code 52.0011 (referenced in 52.001)"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_52.001"
+        quote: "Except as provided by Section 52.0011 (Establishment of Lien Pending Appeal of Judgment)"
+        confidence: low
+        approved_by: null
+        note: "52.0011 not read; no tolling rule found."
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "CPRC 16.063 (absence) not read; whether it reaches dormancy is unclear."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      old_mortgage_expiry:
+        value: "Foreclosure must be brought within 4 years after the cause of action accrues (installment notes: from maturity of the last note or installment); on expiry the lien and power of sale become void"
+        cite: "Tex. Civ. Prac. & Rem. Code 16.035(a), (d), (e)"
+        url: "https://texas.public.law/statutes/tex._civ._practice_and_remedies_code_section_16.035"
+        quote: "On the expiration of the four-year limitations period, the real property lien and a power of sale to enforce the real property lien become void."
+        confidence: high
+        approved_by: null
+        note: "Recorded extensions under 16.036 (not read) can extend."
+      tenancy_by_entirety_exists: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "Community property state; exemptions_proposed.yaml: None."}
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE."}
+      community_property: {value: true, cite: "Tex. Fam. Code 3.002 (not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: "unlimited (acreage only)", cite: "Tex. Const. art. XVI, ss. 50-51; Prop. Code 41.002", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml (kind unlimited); judgment liens do not attach to homestead (52.001)."}
+      homestead_declaration_required: {value: false, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "From exemptions_proposed.yaml (unverified); a voluntary designation exists (Prop. Code 41.005, not read)."}
+      hoa_superpriority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Prop. Code ch. 209 / 82.113 not read."}
+      mechanics_lien_enforcement_deadline:
+        value: "Suit to foreclose by the first anniversary of the last day the claimant could file the lien affidavit"
+        cite: "Tex. Prop. Code 53.158(a)"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_53.158"
+        quote: "suit must be brought to foreclose the lien not later than the first anniversary of the last day a claimant may file the lien affidavit under Section 53.052"
+        confidence: high
+        approved_by: null
+        note: "Subsection (a-2) extension not read."
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Nonjudicial sale excess proceeds rule not researched."}
+      tax_sale_surplus:
+        value: "Petition in the court that ordered the sale before the second anniversary of the sale"
+        cite: "Tex. Tax Code 34.04(a)"
+        url: "https://texas.public.law/statutes/tex._tax_code_section_34.04"
+        quote: "The petition must be filed before the second anniversary of the date of the sale of the property."
+        confidence: high
+        approved_by: null
+      judgment_assignment:
+        value: "A judgment may be sold if the transfer is in writing; an acknowledged or sworn transfer may be filed with the suit papers"
+        cite: "Tex. Prop. Code 12.014(a)-(b)"
+        url: "https://texas.public.law/statutes/tex._prop._code_section_12.014"
+        quote: "A judgment or part of a judgment of a court of record ... may be sold, regardless of whether the judgment or cause of action is assignable in law or equity, if the transfer is in writing."
+        confidence: high
+        approved_by: null
+        note: "Third-party debt collectors file a surety bond with the Secretary of State (Fin. Code 392.101, not read)."
+
+  CA:
+    name: California
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "Cal. Code Civ. Proc. 697.310(a)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_697.310"
+        quote: "a judgment lien on real property is created under this section by recording an abstract of a money judgment with the county recorder"
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Abstract of judgment recorded with the county recorder"
+        cite: "Cal. Code Civ. Proc. 697.310(a)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_697.310"
+        quote: "by recording an abstract of a money judgment with the county recorder"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: entry of the judgment
+        cite: "Cal. Code Civ. Proc. 697.310(b)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_697.310"
+        quote: "a judgment lien created under this section continues until 10 years from the date of entry of the judgment"
+        confidence: high
+        approved_by: null
+      judgment_enforceable_years:
+        value: 10
+        runs_from: entry
+        cite: "Cal. Code Civ. Proc. 683.020"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_683.020"
+        quote: "upon the expiration of 10 years after the date of entry of a money judgment ... (a) The judgment may not be enforced."
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "Application for renewal filed before the 10 years expire; not within 5 years of a prior renewal; medical-debt judgments under $200,000 and personal-debt judgments under $50,000 may be renewed only once. Lien extended only if a certified copy of the application is recorded before the lien expires"
+        cite: "Cal. Code Civ. Proc. 683.110(b)-(c), 683.130(a), 683.180(a)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_683.110"
+        quote: "a judgment creditor may renew the period of enforceability of the following types of money judgments only once"
+        confidence: high
+        approved_by: null
+      renewal_keeps_priority:
+        value: true
+        cite: "Cal. Code Civ. Proc. 683.180(a)-(b)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_683.180"
+        quote: "the duration of the judgment lien is extended until 10 years from the date of the filing of the application for renewal if, before the expiration of the judgment lien, a certified copy of the application for renewal is recorded"
+        confidence: medium
+        approved_by: null
+        note: "Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for Trey."
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year enforceability with renewal."}
+      judgment_interest_basis:
+        value: "10% a year; 5% for judgments entered (or renewed) on or after 2023-01-01 on medical-expense claims under $200,000 or personal-debt claims under $50,000"
+        cite: "Cal. Code Civ. Proc. 685.010(a)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_685.010"
+        quote: "interest accrues at the rate of 5 percent per annum on the principal amount of a money judgment remaining unsatisfied in the following cases"
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched; see federal.bankruptcy_stay_extension."}
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched (CCP 686.010 ff. not read)."}
+      old_mortgage_expiry:
+        value: "Lien expires the later of 10 years after final maturity shown in the recorded evidence of debt, or 60 years after recording if no maturity is ascertainable; a recorded notice of intent to preserve adds 10 years from its recording"
+        cite: "Cal. Civ. Code 882.020(a)"
+        url: "https://california.public.law/codes/civil_code_section_882.020"
+        quote: "(1) If the final maturity date ... is ascertainable from the recorded evidence of indebtedness, 10 years after that date. (2) If the final maturity date ... is not ascertainable ... 60 years after the date the instrument that created the security interest was recorded."
+        confidence: high
+        approved_by: null
+      tenancy_by_entirety_exists: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: None."}
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE."}
+      community_property: {value: true, cite: "Cal. Fam. Code 760 (not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: "greater of county median or a floor, with a cap (formula; sources disagree on 2026 amounts)", cite: "Cal. Code Civ. Proc. 704.730", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml (formula_or_conflict); amounts there."}
+      homestead_declaration_required: {value: false, cite: "Cal. Code Civ. Proc. 704.910 ff.", url: null, quote: null, confidence: low, approved_by: null, note: "Automatic homestead; declared homestead optional (exemptions_proposed.yaml, unverified)."}
+      hoa_superpriority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Davis-Stirling priority section (Civ. Code 5680 area) not read."}
+      mechanics_lien_enforcement_deadline:
+        value: "90 days after recording the claim of lien, unless credit is extended by recorded notice"
+        cite: "Cal. Civ. Code 8460(a)"
+        url: "https://california.public.law/codes/civil_code_section_8460"
+        quote: "The claimant shall commence an action to enforce a lien within 90 days after recordation of the claim of lien."
+        confidence: high
+        approved_by: null
+      foreclosure_surplus:
+        value: "After a trustee's sale with surplus, the trustee notifies everyone with a recorded interest just before the sale within 30 days of the trustee's deed; claims then follow 2924j"
+        cite: "Cal. Civ. Code 2924j(a), 2924k"
+        url: "https://california.public.law/codes/civil_code_section_2924j"
+        quote: "within 30 days of the execution of the trustee's deed resulting from a sale in which there are proceeds remaining ... the trustee shall send written notice to all persons with recorded interests in the real property as of the date immediately prior to the trustee's sale"
+        confidence: high
+        approved_by: null
+        note: "Claim deadline in 2924j(b) not read."
+      tax_sale_surplus:
+        value: "Any party of interest may claim excess proceeds within 1 year after the tax collector's deed is recorded (postmark rule)"
+        cite: "Cal. Rev. & Tax. Code 4675(a)"
+        url: "https://california.public.law/codes/revenue_and_taxation_code_section_4675"
+        quote: "at any time prior to the expiration of one year following the recordation of the tax collector's deed to the purchaser"
+        confidence: high
+        approved_by: null
+      judgment_assignment:
+        value: "Assignee becomes assignee of record by filing an acknowledgment of assignment of judgment with the clerk of the court"
+        cite: "Cal. Code Civ. Proc. 673(a)"
+        url: "https://california.public.law/codes/code_of_civil_procedure_section_673"
+        quote: "An assignee of a right represented by a judgment may become an assignee of record by filing with the clerk of the court which entered the judgment an acknowledgment of assignment of judgment."
+        confidence: high
+        approved_by: null
+        note: "Debt buyers may also need a license under the Debt Collection Licensing Act (Fin. Code 100000 ff., not read)."
+
+  NC:
+    name: North Carolina
+    rules:
+      judgment_lien_method:
+        value: D
+        cite: "N.C.G.S. 1-234"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html"
+        quote: "the clerk of superior court shall index and record the judgment on the judgment docket of the court of the county where the judgment was entered"
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Indexed and recorded on the superior court clerk's judgment docket; other counties by transcript; effective against third parties from indexing"
+        cite: "N.C.G.S. 1-234"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html"
+        quote: "The judgment lien is effective as against third parties from and after the indexing of the judgment as provided in G.S. 1-233."
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: entry in the county where originally entered
+        cite: "N.C.G.S. 1-234"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html"
+        quote: "for 10 years from the date of the entry of the judgment under G.S. 1A-1, Rule 58, in the county where the judgment was originally entered"
+        confidence: high
+        approved_by: null
+      judgment_enforceable_years:
+        value: 10
+        runs_from: entry
+        cite: "N.C.G.S. 1-47(1)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-47.html"
+        quote: "Upon a judgment or decree of any court of the United States, or of any state or territory thereof, from the date of its entry."
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "One new action on the judgment within 10 years of entry; it does not continue the original lien (the new judgment gets its own lien)"
+        cite: "N.C.G.S. 1-47(1)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-47.html"
+        quote: "No such action may be brought more than once, or have the effect to continue the lien of the original judgment."
+        confidence: high
+        approved_by: null
+      renewal_keeps_priority:
+        value: false
+        cite: "N.C.G.S. 1-47(1)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-47.html"
+        quote: "or have the effect to continue the lien of the original judgment"
+        confidence: high
+        approved_by: null
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year lien and limitation."}
+      judgment_interest_basis:
+        value: "Legal rate 8%"
+        cite: "N.C.G.S. 24-1"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_24/GS_24-1.html"
+        quote: "Legal rate is eight percent."
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy:
+        value: "Time the creditor is restrained by injunction, other order, appeal or statutory prohibition is not counted in the 10-year lien period (except against good-faith purchasers, creditors and mortgagees)"
+        cite: "N.C.G.S. 1-234"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html"
+        quote: "the time during which the party recovering or owning such judgment shall be, or shall have been, restrained from proceeding thereon by an order of injunction, or other order, or by the operation of any appeal, or by a statutory prohibition, does not constitute any part of the 10 years aforesaid"
+        confidence: medium
+        approved_by: null
+        note: "Whether the bankruptcy stay counts as a 'statutory prohibition' is for Trey; the exclusion does not run against a purchaser, creditor or mortgagee in good faith."
+      tolling_appeal:
+        value: "Time restrained by an appeal is not counted in the 10-year lien period (not against good-faith purchasers, creditors or mortgagees)"
+        cite: "N.C.G.S. 1-234"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html"
+        quote: "or by the operation of any appeal"
+        confidence: high
+        approved_by: null
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not in 1-234."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not in 1-234."}
+      old_mortgage_expiry:
+        value: "Instruments recorded before 2011-10-01: conclusively presumed satisfied as against creditors and purchasers 15 years after the last performance or maturity date, extendable once by affidavit; no expiry rule found for later instruments"
+        cite: "N.C.G.S. 45-37(b)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_45/GS_45-37.html"
+        quote: "It shall be conclusively presumed that the conditions of any security instrument recorded before October 1, 2011 ... have been complied with or the debts secured thereby paid ... from and after the expiration of 15 years"
+        confidence: high
+        approved_by: null
+      tenancy_by_entirety_exists: {value: true, cite: "N.C.G.S. 41-56 ff. (recodified 2020, not read)", url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: Shield during marriage."}
+      tbe_creditor_of_one_spouse: {value: "Shield during marriage (lien springs on divorce or the debtor spouse surviving)", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "From exemptions_proposed.yaml."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption:
+        value: 35000
+        cite: "N.C.G.S. 1C-1601(a)(1)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1C/GS_1C-1601.html"
+        quote: "The debtor's aggregate interest, not to exceed thirty-five thousand dollars ($35,000) in value, in real property or personal property that the debtor or a dependent of the debtor uses as a residence"
+        confidence: high
+        approved_by: null
+        note: "$60,000 for an elderly surviving co-owner (exemptions_proposed.yaml)."
+      homestead_declaration_required: {value: false, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Claimed in the exemption proceeding (1C-1603, not read)."}
+      hoa_superpriority:
+        value: "No: an HOA claim of lien ranks after liens recorded before it (including first mortgages) and after taxes"
+        cite: "N.C.G.S. 47F-3-116(d)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-116.html"
+        quote: "A claim of lien filed under this section is prior to all liens and encumbrances on a lot except (i) liens and encumbrances, specifically including, but not limited to, a mortgage or deed of trust on the lot, recorded before the filing of the claim of lien"
+        confidence: high
+        approved_by: null
+      mechanics_lien_enforcement_deadline:
+        value: "180 days after the last furnishing of labor or materials at the site"
+        cite: "N.C.G.S. 44A-13(a)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_44A/GS_44A-13.html"
+        quote: "No such action may be commenced later than 180 days after the last furnishing of labor or materials at the site of the improvement"
+        confidence: high
+        approved_by: null
+      foreclosure_surplus:
+        value: "Paid to those entitled if the trustee knows who they are; otherwise to the clerk of superior court"
+        cite: "N.C.G.S. 45-21.31(b)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_45/GS_45-21.31.html"
+        quote: "Any surplus remaining ... shall be paid to the person or persons entitled thereto, if the person who made the sale knows who is entitled thereto. Otherwise, the surplus shall be paid to the clerk of the superior court"
+        confidence: high
+        approved_by: null
+        note: "No claim deadline found."
+      tax_sale_surplus:
+        value: "Surplus paid to the clerk, who holds it until rights are established in a special proceeding (G.S. 1-339.71) if in doubt"
+        cite: "N.C.G.S. 105-374(q)"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-374.html"
+        quote: "the clerk shall hold the surplus until rights to it are established in a special proceeding pursuant to G.S. 1-339.71"
+        confidence: high
+        approved_by: null
+        note: "No claim deadline found."
+      judgment_assignment:
+        value: "Assignment valid against creditors and purchasers only from its entry on the margin of the judgment docket, signed by the owner (or attorney) and witnessed by the clerk"
+        cite: "N.C.G.S. 1-246"
+        url: "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-246.html"
+        quote: "No assignment of judgment shall be valid at law to pass any property as against creditors or purchasers for a valuable consideration ... but from the entry of such assignment on the margin of the judgment docket opposite the said judgment"
+        confidence: high
+        approved_by: null
+
+  SC:
+    name: South Carolina
+    rules:
+      judgment_lien_method:
+        value: D
+        cite: "S.C. Code 15-35-810"
+        url: "https://www.scstatehouse.gov/code/t15c035.php"
+        quote: "in which the judgment or transcript thereof is entered upon the book of abstracts of judgments and duly indexed"
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Entry on the county book of abstracts of judgments and indexing (other counties by transcript); not a lien on constitutionally exempt property"
+        cite: "S.C. Code 15-35-810, 15-35-820"
+        url: "https://www.scstatehouse.gov/code/t15c035.php"
+        quote: "the lien to begin from the time of such entry on the book of abstracts and indices"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: date of the final judgment
+        cite: "S.C. Code 15-35-810"
+        url: "https://www.scstatehouse.gov/code/t15c035.php"
+        quote: "to continue for a period of ten years from the date of such final judgment or decree"
+        confidence: high
+        approved_by: null
+      judgment_enforceable_years:
+        value: 10
+        runs_from: judgment
+        cite: "S.C. Code 15-35-810; 15-3-600"
+        url: "https://www.scstatehouse.gov/code/t15c003.php"
+        quote: "An action for relief not provided for in this chapter must be commenced within ten years after the cause of action shall have accrued."
+        confidence: medium
+        approved_by: null
+        note: "Case law treats 10 years as the end of enforceability with no renewal (not read here)."
+      judgment_renewal: {value: "None found (not renewable)", cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "sol_proposed.yaml and research notes say no renewal; no statute or case read in this pass."}
+      renewal_keeps_priority: {value: "not applicable", cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No renewal."}
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      judgment_interest_basis: {value: "Prime rate + 4%", cite: "S.C. Code 34-31-20(B)", url: null, quote: null, confidence: medium, approved_by: null, note: "From sol_proposed.yaml; not read."}
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
+      old_mortgage_expiry: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tenancy_by_entirety_exists: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: None."}
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: 80125, cite: "S.C. Code 15-41-30(A)(1)", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml (eff. 2026-07-01); not re-read."}
+      homestead_declaration_required: {value: false, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "From exemptions_proposed.yaml (unverified)."}
+      hoa_superpriority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      mechanics_lien_enforcement_deadline:
+        value: "Suit and lis pendens within 6 months after the claimant last furnished labor or materials"
+        cite: "S.C. Code 29-5-120(A)"
+        url: "https://www.scstatehouse.gov/code/t29c005.php"
+        quote: "Unless a suit for enforcing the lien is commenced and notice of pendency of the action is filed within six months after the person desiring to avail himself of it ceases to labor on or furnish labor or material for the building or structure, the lien must be dissolved."
+        confidence: high
+        approved_by: null
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tax_sale_surplus:
+        value: "Overage (after municipal tax liens) belongs to the owner of record just before the redemption period ends; payable 90 days after the deed; escheats 5 years after the tax sale if not claimed or assigned"
+        cite: "S.C. Code 12-51-130"
+        url: "https://www.scstatehouse.gov/code/t12c051.php"
+        quote: "If neither claimed nor assigned within five years of date of public auction tax sale, the overage shall escheat to the general fund of the governing body."
+        confidence: high
+        approved_by: null
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+
+  PA:
+    name: Pennsylvania
+    rules:
+      judgment_lien_method:
+        value: D
+        cite: "42 Pa.C.S. 4303(a)"
+        url: "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=43&section=3&subsctn=0"
+        quote: "shall be a lien upon real property ... when it is entered of record in the office of the clerk of the court of common pleas of the county where the real property is situated"
+        confidence: high
+        approved_by: null
+      judgment_lien_creation:
+        value: "Entry of record with the common pleas clerk (prothonotary) of the county where the land lies; other counties by transfer"
+        cite: "42 Pa.C.S. 4303(a); Pa.R.C.P. 3002"
+        url: "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=43&section=3&subsctn=0"
+        quote: "when it is entered of record in the office of the clerk of the court of common pleas of the county where the real property is situated"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 5
+        runs_from: entry in the judgment index
+        cite: "Pa.R.C.P. 3023(c)"
+        url: "https://www.courtrules.net/pennsylvania/pennsylvania-civil-procedure/rule-3023"
+        quote: "The lien shall continue for five years from the date the judgment was entered in the judgment index unless the judgment is sooner discharged or the lien is sooner revived."
+        confidence: medium
+        approved_by: null
+        note: "Rule text from search results quoting the rule; pacodeandbulletin.gov not read."
+      judgment_enforceable_years:
+        value: 20
+        runs_from: entry
+        cite: "42 Pa.C.S. 5529(a)"
+        url: "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=55&section=29&subsctn=0"
+        quote: "An execution against personal property must be issued within 20 years after the entry of the judgment upon which the execution is to be issued."
+        confidence: high
+        approved_by: null
+        note: "Against real property the limit is the 5-year lien with revival."
+      judgment_renewal:
+        value: "Revive the lien by praecipe for writ of revival or agreement (Pa.R.C.P. 3025 ff.); action for revival of a judgment lien on real property within 5 years"
+        cite: "42 Pa.C.S. 5526(1); Pa.R.C.P. 3025"
+        url: "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=55&section=26&subsctn=0"
+        quote: "(1) An action for revival of a judgment lien on real property."
+        confidence: medium
+        approved_by: null
+        note: "5526 text read (five year limitation); rule procedure from secondary sources."
+      renewal_keeps_priority:
+        value: true
+        cite: "Pa.R.C.P. 3025-3031.1; Tsokas v. Joobeen (Phila. C.P. 2010)"
+        url: "https://www.nolo.com/legal-encyclopedia/judgment-liens-pennsylvania-46854.html"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "Secondary sources: revival within 5 years keeps priority; a lapsed lien revived later ranks behind intervening liens."
+      judgment_dormancy: {value: "Lien not revived within 5 years loses its place against later interests", cite: "Pa.R.C.P. 3023", url: "https://www.nolo.com/legal-encyclopedia/judgment-liens-pennsylvania-46854.html", quote: null, confidence: medium, approved_by: null, note: "Secondary source."}
+      judgment_interest_basis:
+        value: "Lawful rate (6% under 41 P.S. 202, not read) from verdict or judgment"
+        cite: "42 Pa.C.S. 8101"
+        url: "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=81&section=1&subsctn=0"
+        quote: "a judgment for a specific sum of money shall bear interest at the lawful rate from the date of the verdict or award"
+        confidence: medium
+        approved_by: null
+      tolling_bankruptcy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_appeal: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_debtor_absence: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tolling_death: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      old_mortgage_expiry: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No statute found; Pennsylvania relies on a common-law 20-year presumption of payment (not verified)."}
+      tenancy_by_entirety_exists: {value: true, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "exemptions_proposed.yaml: Shield."}
+      tbe_creditor_of_one_spouse: {value: "Shield: not reachable for one spouse's sole debt", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "From exemptions_proposed.yaml (case law, not read)."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption: {value: none, cite: "42 Pa.C.S. 8123 ($300 wildcard only)", url: null, quote: null, confidence: medium, approved_by: null, note: "Same as config/exemptions_proposed.yaml (kind none)."}
+      homestead_declaration_required: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No homestead."}
+      hoa_superpriority:
+        value: "Limited: in a judicial sale, 6 months of common-expense assessments are divested only to the extent paid from sale proceeds; other unpaid assessments survive in full (planned communities; condominiums under 68 Pa.C.S. 3315 not read)"
+        cite: "68 Pa.C.S. 5315(b)(2)"
+        url: "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=68&div=0&chapter=53&section=15&subsctn=0"
+        quote: "that come due during the six months immediately preceding the date of a judicial sale of a unit in an action to enforce collection of a lien against a unit by a judicial sale, only to the extent that the six months' unpaid assessments are paid out of the proceeds of the sale"
+        confidence: high
+        approved_by: null
+      mechanics_lien_enforcement_deadline:
+        value: "Action to obtain judgment within 2 years after filing the claim (extendable only by the owner in writing); verdict or judgment within 5 years of filing"
+        cite: "49 P.S. 1701"
+        url: "https://andersonkill.com/wp-content/uploads/2023/09/PublicationID_3131_23-05-CIA-Mechanics-Lien-v02-r01.pdf"
+        quote: null
+        confidence: medium
+        approved_by: null
+        note: "Secondary sources; statute text not reached."
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Sheriff's schedule of distribution (Pa.R.C.P. 3136) not read."}
+      tax_sale_surplus: {value: null, cite: "72 P.S. 5860.205 (not read)", url: null, quote: null, confidence: low, approved_by: null, note: "Real Estate Tax Sale Law overplus rules not read."}
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+
+  WV:
+    name: West Virginia
+    rules:
+      judgment_lien_method:
+        value: R
+        cite: "W. Va. Code 38-3-6, 38-3-7, 38-3-5"
+        url: "https://code.wvlegislature.gov/38-3-7/"
+        quote: "No judgment shall be a lien as against a purchaser of real estate for valuable consideration without notice, unless it be docketed according to the fifth section of this article, in the county wherein such real estate is"
+        confidence: high
+        approved_by: null
+        note: "Lien exists from the judgment date (38-3-6) but binds good-faith buyers only once an abstract is docketed by the county clerk (the land-records office)."
+      judgment_lien_creation:
+        value: "Judgment is a lien from its date; against good-faith purchasers only after an authenticated abstract is docketed in the county clerk's judgment docket"
+        cite: "W. Va. Code 38-3-6, 38-3-5"
+        url: "https://code.wvlegislature.gov/38-3-6/"
+        quote: "Every judgment for money rendered in this state, other than by confession in vacation, shall be a lien on all the real estate of or to which the defendant in such judgment is or becomes possessed or entitled, at or after the date of such judgment"
+        confidence: high
+        approved_by: null
+      judgment_lien_years:
+        value: 10
+        runs_from: judgment date (against purchasers who buy after 10 years), extended by executions issued and filed
+        cite: "W. Va. Code 38-3-7"
+        url: "https://code.wvlegislature.gov/38-3-7/"
+        quote: "nor shall such judgment, though it be docketed as aforesaid, be a lien, after ten years from its date as against such a purchaser who purchases after such ten years, unless within such ten years an execution shall have issued on such judgment and such execution or a copy thereof be filed in the office of such clerk"
+        confidence: high
+        approved_by: null
+      judgment_enforceable_years:
+        value: 10
+        runs_from: judgment date, then the return day of the last unsatisfied execution
+        cite: "W. Va. Code 38-3-18(a)"
+        url: "https://code.wvlegislature.gov/38-3-18/"
+        quote: "On a judgment, execution may be issued within ten years after the date thereof. Where execution issues within ten years as aforesaid, other executions may be issued on such judgment within ten years from the return day of the last execution issued thereon"
+        confidence: high
+        approved_by: null
+      judgment_renewal:
+        value: "Issue execution within 10 years and file it with the county clerk; further executions within 10 years of the last return day; scire facias or action within the same periods"
+        cite: "W. Va. Code 38-3-18(a), (c); 38-3-7"
+        url: "https://code.wvlegislature.gov/38-3-18/"
+        quote: "within ten years from the return day of the last execution issued thereon on which there is no return by an officer, or which has been returned unsatisfied"
+        confidence: high
+        approved_by: null
+        disagreement: "sol_proposed.yaml says 'Lien 10 yrs from entry; renewable 10 (38-3-7)'; the statute renews by issuing and filing executions, with no fixed number of renewals."
+      renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not stated."}
+      judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; execution periods instead."}
+      judgment_interest_basis:
+        value: "Fifth Federal Reserve District secondary discount rate on January 2 of the judgment year + 2 points, floor 4%, cap 9%, fixed for the judgment; set yearly by the Supreme Court administrative office"
+        cite: "W. Va. Code 56-6-31"
+        url: "https://code.wvlegislature.gov/56-6-31/"
+        quote: "the rate of post-judgment interest on judgments and decrees for the payment of money is two percentage points above the Fifth Federal Reserve District secondary discount rate in effect on January 2, of the year in which the judgment or decree is entered: Provided, That the rate of post-judgment interest may not exceed nine percent per annum or be less than four percent per annum."
+        confidence: high
+        approved_by: null
+      tolling_bankruptcy:
+        value: "Time during which the right to execution is suspended by the judgment's terms or by legal process is omitted from the 10-year computation"
+        cite: "W. Va. Code 38-3-19"
+        url: "https://code.wvlegislature.gov/38-3-19/"
+        quote: "any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted from the computation"
+        confidence: medium
+        approved_by: null
+        note: "Whether a bankruptcy stay is 'legal process' here is for Trey."
+      tolling_appeal:
+        value: "Same 38-3-19 exclusion applies to suspension by legal process (e.g. a supersedeas)"
+        cite: "W. Va. Code 38-3-19"
+        url: "https://code.wvlegislature.gov/38-3-19/"
+        quote: "suspended by the terms thereof, or by legal process"
+        confidence: medium
+        approved_by: null
+      tolling_debtor_absence:
+        value: "38-3-19 applies the general limitation exceptions of ch. 55, art. 2, ss. 15-18 to judgments"
+        cite: "W. Va. Code 38-3-19"
+        url: "https://code.wvlegislature.gov/38-3-19/"
+        quote: "and sections fifteen, sixteen, seventeen and eighteen, article two, chapter fifty-five of this code shall apply"
+        confidence: medium
+        approved_by: null
+        note: "Sections 55-2-15 to -18 (disability, absence, obstruction) not read."
+      tolling_death:
+        value: "Action or scire facias against a decedent's personal representative within 5 years from the representative's qualification"
+        cite: "W. Va. Code 38-3-18(c)"
+        url: "https://code.wvlegislature.gov/38-3-18/"
+        quote: "if such action, suit or scire facias be against the personal representative of a decedent, it shall be brought within five years from the qualification of such representative"
+        confidence: high
+        approved_by: null
+      old_mortgage_expiry: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tenancy_by_entirety_exists:
+        value: false
+        cite: "W. Va. Code 36-1-19"
+        url: "https://code.wvlegislature.gov/36-1-19/"
+        quote: "When any joint tenant or tenant by the entireties ... shall die, his share shall descend or be disposed of as if he had been a tenant in common."
+        confidence: medium
+        approved_by: null
+        note: "Survivorship abolished unless the instrument expressly provides it (36-1-20, not read); exemptions_proposed.yaml: None."
+      tbe_creditor_of_one_spouse: {value: "not applicable", cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No TBE survivorship by default."}
+      community_property: {value: false, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "General knowledge."}
+      homestead_exemption:
+        value: 5000
+        cite: "W. Va. Code 38-9-1"
+        url: "https://code.wvlegislature.gov/38-9-1/"
+        quote: "owning a homestead shall by operation of law have a homestead exemption therein to the value of $5,000"
+        confidence: high
+        approved_by: null
+        note: "$35,000 applies in bankruptcy only (38-10-4)."
+      homestead_declaration_required:
+        value: false
+        cite: "W. Va. Code 38-9-1"
+        url: "https://code.wvlegislature.gov/38-9-1/"
+        quote: "shall by operation of law have a homestead exemption"
+        confidence: medium
+        approved_by: null
+        disagreement: "sol_proposed.yaml says '$5,000 (38-9-1, reported)' and earlier drafts implied a declaration; the text read says 'by operation of law'. Later sections of art. 9 not read."
+      hoa_superpriority:
+        value: "Yes, limited: 6 months of budgeted common-expense assessments before the enforcement action rank ahead of the first security interest"
+        cite: "W. Va. Code 36B-3-116(b)"
+        url: "https://code.wvlegislature.gov/36B-3-116/"
+        quote: "The lien is also prior to all security interests described in clause (ii) above to the extent of the common expense assessments based on the periodic budget adopted by the association ... during the six months immediately preceding institution of an action to enforce the lien."
+        confidence: high
+        approved_by: null
+        note: "Applies to common interest communities under the WV UCIOA; older condominium regimes not checked."
+      mechanics_lien_enforcement_deadline:
+        value: "Action in circuit court within 6 months after filing the notice of lien"
+        cite: "W. Va. Code 38-2-34(a)"
+        url: "https://code.wvlegislature.gov/38-2-34/"
+        quote: "Unless an action to enforce any lien authorized by this article is commenced in a circuit court within six months after the person desiring to avail himself or herself of the court has filed his or her notice in the clerk's office ... the lien shall be discharged"
+        confidence: high
+        approved_by: null
+      foreclosure_surplus: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}
+      tax_sale_surplus:
+        value: "Former owner, heirs or assigns may claim the surplus by filing in circuit court within 2 years after confirmation of the sale; then to the general school fund (Auditor/deputy commissioner sales under 11A-3-45 and -48)"
+        cite: "W. Va. Code 11A-3-65"
+        url: "https://code.wvlegislature.gov/11A-3-65/"
+        quote: "if his or their claim be filed in the circuit court of the county in which the land is situated within two years after the date of confirmation of said sale"
+        confidence: high
+        approved_by: null
+        note: "Sheriff's tax lien sales are under other sections (not read)."
+      judgment_assignment: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not researched."}

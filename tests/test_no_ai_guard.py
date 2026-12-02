@@ -30,13 +30,18 @@ BL = G.load_blocklist()
     "pkg",
     ["openai", "Anthropic", "langchain_openai", "langchain-core", "sentence_transformers",
      "torch", "scikit-learn", "dedupe", "splink", "llama-index-core", "anticaptchaofficial",
-     "2captcha-python"],
+     "2captcha-python", "usaddress", "usaddress-scourgify", "probablepeople", "postal",
+     "python-crfsuite", "deepparse", "paddleocr", "paddlepaddle-gpu", "easyocr", "docling",
+     "docling-core", "unstructured-inference", "presidio-analyzer"],
 )  # fmt: skip
 def test_blocked_packages(pkg: str) -> None:
     assert G.blocked_package(pkg, BL)
 
 
-@pytest.mark.parametrize("pkg", ["duckdb", "rapidfuzz", "pyyaml", "hypothesis", "pytz"])
+# Rules-based parsers the tools research recommends stay allowed.
+@pytest.mark.parametrize("pkg", ["duckdb", "rapidfuzz", "pyyaml", "hypothesis", "pytz",
+                                 "pdfplumber", "pdfminer.six", "python-calamine", "lxml",
+                                 "jellyfish"])  # fmt: skip
 def test_allowed_packages(pkg: str) -> None:
     assert G.blocked_package(pkg, BL) is None
 
@@ -52,7 +57,13 @@ def test_allowed_packages(pkg: str) -> None:
         ("importlib.import_module('transformers')", True),
         ("__import__('torch')", True),
         ("from twocaptcha import TwoCaptcha", True),
-        ("import duckdb\nfrom rapidfuzz import fuzz", False),
+        ("import usaddress", True),
+        ("from scourgify import normalize_address_record", True),
+        ("import probablepeople as pp", True),
+        ("from postal.parser import parse_address", True),
+        ("from docling.document_converter import DocumentConverter", True),
+        ("import pdfplumber\nfrom python_calamine import CalamineWorkbook", False),
+        ("import duckdb\nimport yaml", False),
         ("from . import openai_like", False),
     ],
 )

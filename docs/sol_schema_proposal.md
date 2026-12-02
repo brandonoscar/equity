@@ -147,6 +147,15 @@ matches every judgment.
 4. Feed `years_left` into the scorer's `sol_years_left` factor and make an expired judgment a
    hard disqualifier.
 
+## Cited drafts for 15 states
+
+`config/state_rules_proposed.yaml` (rendered for review in `docs/state_rules_draft.md`) holds
+the cited rules for FL, OH, LA, NY, NJ, IN, MI, GA, AL, TX, CA, NC, SC, PA and WV: lien method
+(same D/R/C/E/X codes), lien and enforcement periods with the event each runs from, renewal,
+tolling, interest basis, old-mortgage expiry, tenancy by the entirety, homestead, HOA priority,
+mechanic's-lien deadlines, surplus claims and judgment assignment. Each rule has a statute quote,
+URL, confidence and `approved_by: null`; Trey approves rules there before any reach this layout.
+
 ## Owner decisions
 
 1. Approve or change this layout (it replaces `sol.yaml` schema 1).
