@@ -32,7 +32,7 @@ import duckdb
 import yaml
 
 from equity.search import _in, _rows
-from equity.search_index import DEFAULT_DB, connect
+from equity.search_index import DEFAULT_DB, connect, not_restricted, restricted_ref
 
 WATCHLIST = Path("config") / "private" / "watchlist.yaml"
 OUT = Path("data") / "derived" / "watch"
@@ -59,13 +59,15 @@ def _parties(
     con: duckdb.DuckDBPyConnection, e: dict[str, Any]
 ) -> tuple[list[tuple[str, str]], str]:
     if e.get("ref"):
+        if restricted_ref(str(e["ref"])):
+            return [], "a restricted record (debt_kinds.yaml restricted_kinds): not watched"
         src, _, pid = str(e["ref"]).partition(":")
         return [(src, pid)], ""
     state = str(e.get("state", "")).upper()
-    rows = con.execute("""
+    rows = con.execute(f"""
         SELECT n.source_id, n.party_id FROM names n JOIN sources s USING (source_id)
-        WHERE n.name_key = name_key(?) AND s.state = ?
-    """, [str(e.get("name", "")), state]).fetchall()  # fmt: skip
+        WHERE n.name_key = name_key(?) AND s.state = ? {not_restricted("n.source_id")}
+    """, [str(e.get("name", "")), state]).fetchall()  # noqa: S608  # fmt: skip
     if len(rows) > MAX_NAME_RECORDS:
         return [], f"{len(rows)} records hold this name in {state}: too common to watch"
     return [(str(a), str(b)) for a, b in rows], ""

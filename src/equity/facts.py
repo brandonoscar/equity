@@ -29,7 +29,7 @@ import duckdb
 
 from equity.config import _load
 from equity.search import DEBT_TYPES, _in, _rows, grade_pair, pair_names, show, show_parcel
-from equity.search_index import DEFAULT_DB, connect
+from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
@@ -56,7 +56,8 @@ def _law(state: str, config_dir: Path | None = None) -> dict[str, Any]:
 
 
 def lead_row(con: duckdb.DuckDBPyConnection, lead_id: int) -> dict[str, Any] | None:
-    rows = _rows(con, "SELECT * FROM leads WHERE lead_id = ?", [lead_id])
+    hide = not_restricted_refs("debtor_refs")
+    rows = _rows(con, f"SELECT * FROM leads WHERE lead_id = ?{hide}", [lead_id])  # noqa: S608
     return rows[0] if rows else None
 
 
@@ -189,7 +190,9 @@ def fact_sheet(
 
 def top_leads(con: duckdb.DuckDBPyConnection, state: str, n: int) -> list[int]:
     sql = (
-        "SELECT lead_id FROM leads WHERE state = ? AND grade IN ('A', 'B') "
+        "SELECT lead_id FROM leads WHERE state = ? AND grade IN ('A', 'B') "  # noqa: S608
+        + not_restricted_refs("debtor_refs")
+        + " "
         "ORDER BY grade, net_equity_known DESC NULLS LAST, debt_amount DESC NULLS LAST "
         "LIMIT ?"
     )

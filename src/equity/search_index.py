@@ -48,8 +48,9 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
+import yaml
 
-from equity.matching.resolve import STOP
+from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
 DEFAULT_DB = Path("data/search_index.duckdb")
@@ -203,6 +204,7 @@ WITH dr AS (  -- debtor-side parties on debt documents: one row per party and do
                          'TAX_LIEN_FEDERAL', 'COURT_ORDER')
       AND ip.role IN ('debtor', 'borrower', 'grantor')  -- the party that owes, not the creditor
       AND len(string_split(n.name_key, ' ')) >= 2 AND n.name_flag IS NULL
+      AND ip.source_id NOT IN (SELECT source_id FROM restricted_sources)
 ), inst AS (  -- each document once, however many same-name parties it lists
     SELECT name_key, state, source_id, instrument_uid, any_value(amount) AS amount,
            any_value(recorded_on) AS recorded_on, any_value(doc_type) AS doc_type
@@ -486,6 +488,65 @@ ORG_FORMS = ("LLC", "L", "C", "INC", "CORP", "CORPORATION", "INCORPORATED", "CO"
              "LTD", "LIMITED", "LP", "LLP", "PLLC", "PC", "PA", "LC", "THE")  # fmt: skip
 
 
+# Restricted debt kinds (docs/definitions.md): privacy categories such as child support or
+# medical debt. Their records show on a parcel's own lien list only, never in a search across
+# people: name search, --show, leads and candidates, network, same-name and household
+# expansion, the watchlist. Read from config at query time, so a change applies without a
+# rebuild; EQUITY_DEBT_KINDS points tests at another file.
+_RESTRICTED: dict[tuple[str, float], frozenset[str]] = {}
+
+
+def restricted_sources(path: Path | None = None) -> frozenset[str]:
+    """Source ids whose debt kind is in debt_kinds.yaml's restricted_kinds."""
+    p = path or Path(os.environ.get("EQUITY_DEBT_KINDS") or DEBT_KINDS)
+    try:
+        key = (str(p), p.stat().st_mtime)
+    except FileNotFoundError:
+        return frozenset()
+    if key not in _RESTRICTED:
+        data = yaml.safe_load(p.read_text()) or {}
+        kinds = {str(k) for k in data.get("restricted_kinds") or []}
+        _RESTRICTED.clear()
+        _RESTRICTED[key] = frozenset(
+            str(s) for s, k in (data.get("sources") or {}).items() if str(k) in kinds
+        )
+    return _RESTRICTED[key]
+
+
+def not_restricted(col: str) -> str:
+    """An SQL condition ("AND col NOT IN (...)") keeping restricted sources out, or ""."""
+    rs = restricted_sources()
+    if not rs:
+        return ""
+    quoted = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(rs))
+    return f" AND {col} NOT IN ({quoted})"
+
+
+def not_restricted_refs(col: str) -> str:
+    """not_restricted for a list of source_id:party_id refs (leads.debtor_refs): keeps a
+    row built before a kind was restricted out of results until the next build drops it."""
+    rs = restricted_sources()
+    if not rs:
+        return ""
+    quoted = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(rs))
+    sources = f"list_transform({col}, lambda r: split_part(r, ':', 1))"
+    return f" AND NOT list_has_any({sources}, [{quoted}])"
+
+
+def restricted_ref(ref: str) -> bool:
+    """Whether a source_id:party_id ref (or a bare source_id) is from a restricted source."""
+    return ref.partition(":")[0] in restricted_sources()
+
+
+def sync_restricted(con: duckdb.DuckDBPyConnection) -> None:
+    """Store the restricted source ids in the index (restricted_sources), so the candidates
+    view, and the leads built from it, leave them out."""
+    con.execute("CREATE OR REPLACE TABLE restricted_sources (source_id VARCHAR)")
+    rs = sorted(restricted_sources())
+    if rs:
+        con.executemany("INSERT INTO restricted_sources VALUES (?)", [[s] for s in rs])
+
+
 def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.DuckDBPyConnection:
     """Open the catalog with the name and street macros the tables are keyed by."""
     if not read_only and isinstance(db, Path):
@@ -569,6 +630,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         _migrate(con)
         con.execute(SCHEMA)
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
+        sync_restricted(con)
         _load_nicknames(con)
         con.execute(VIEWS)
     return con
@@ -1400,6 +1462,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     """Rewrite the search tables sorted by their lookup keys, so DuckDB's per-block min/max
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
     tables (and skips the rest of the work)."""
+    sync_restricted(con)  # the candidates view reads it: today's restricted_kinds
     if only is not None:
         keys = dict(SORT_KEYS)
         for table in only:

@@ -45,7 +45,13 @@ from typing import Any
 
 import duckdb
 
-from equity.search_index import DEFAULT_DB, connect
+from equity.search_index import (
+    DEFAULT_DB,
+    connect,
+    not_restricted,
+    restricted_ref,
+    restricted_sources,
+)
 
 # Doc types that are debts or liens against the party (not deeds or mortgages they hold).
 # (The schema's doc_type vocabulary: equity/schema/migrations/V0004__instruments.sql.)
@@ -400,6 +406,7 @@ def _records(
                s.state, n.name_flag
         FROM names n JOIN sources s USING (source_id)
         WHERE n.name_key IN {_in(keys)} {cond} {"AND n.party_kind = ?" if kind else ""}
+          {not_restricted("n.source_id")}
     """, params + ([kind] if kind else []))  # noqa: S608  # fmt: skip
     firms = [] if kind not in (None, "org", "business") else _rows(con, f"""
         SELECT b.source_id, 'business:' || b.sos_id AS party_id, b.name AS raw_name,
@@ -429,6 +436,8 @@ def _annotate(
     docs = [r for r in con.execute(
         "SELECT source_id, party_id, instrument_uid FROM instrument_parties "  # noqa: S608
         f"WHERE party_id IN {_in(ids)}").fetchall() if (r[0], r[1]) in mine]  # fmt: skip
+    hidden = restricted_sources()
+    docs = [r for r in docs if r[0] not in hidden]
     kinds = {(str(s), str(i)): (str(t), a) for s, i, t, a in con.execute(
         "SELECT source_id, instrument_uid, doc_type, amount FROM instruments "  # noqa: S608
         f"WHERE instrument_uid IN {_in(str(r[2]) for r in docs)}").fetchall()}  # fmt: skip
@@ -506,6 +515,8 @@ def _addr_text(r: dict[str, Any]) -> str:
 def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     """Everything the catalog links to one party: parcels (with situs and latest value),
     documents and debts, court cases, business roles, and same-name parties elsewhere."""
+    if restricted_ref(ref):  # a restricted debt kind: a parcel's lien list only
+        return None
     source_id, _, party_id = ref.partition(":")
     head = _rows(con, "SELECT * FROM names WHERE source_id = ? AND party_id = ? LIMIT 1",
                  [source_id, party_id])  # fmt: skip
@@ -560,12 +571,13 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         WHERE r.source_id = ? AND r.party_id = ?
         ORDER BY b.name
     """, [source_id, party_id])  # fmt: skip
-    e.same_name = _rows(con, """
+    e.same_name = _rows(con, f"""
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, s.state
         FROM names n JOIN sources s USING (source_id)
         WHERE n.name_key = ? AND NOT (n.source_id = ? AND n.party_id = ?)
+          {not_restricted("n.source_id")}
         ORDER BY n.source_id, n.party_id LIMIT 50
-    """, [n["name_key"], source_id, party_id])  # fmt: skip
+    """, [n["name_key"], source_id, party_id])  # noqa: S608  # fmt: skip
     e.name_flag = n.get("name_flag")
     eq = _equity_rows(con, {p["parcel_uid"] for p in e.parcels})
     for p in e.parcels:
@@ -694,6 +706,7 @@ def show_parcel(
                 f"{name} ({r['role']})"
             )
     docs = []
+    hidden = restricted_sources()  # restricted debt kinds: listed, flagged, parties withheld
     for x in links:
         d = inst.get((x["source_id"], x["instrument_uid"]))
         if d is None:
@@ -704,7 +717,8 @@ def show_parcel(
                 "parcel_uid": x["parcel_uid"],
                 **d,
                 "released": key in released,
-                "parties": parties.get(key, []),
+                "parties": [] if d["source_id"] in hidden else parties.get(key, []),
+                "restricted": d["source_id"] in hidden,
             }
         )
     docs.sort(key=lambda d: (d["recorded_on"] is None, -(d["recorded_on"].toordinal())
@@ -891,10 +905,11 @@ def network(
     source_id, _, party_id = ref.partition(":")
     nodes: dict[str, dict[str, Any]] = {}
     edges: set[tuple[str, str, str]] = set()
+    hidden = restricted_sources()  # restricted debt kinds: never walked, never shown
     frontier = {(source_id, party_id)}
     seen: set[tuple[str, str]] = set()
     for _hop in range(hops):
-        frontier -= seen
+        frontier = {f for f in frontier - seen if f[0] not in hidden}
         if not frontier or len(nodes) >= max_nodes:
             break
         seen |= frontier
@@ -987,7 +1002,9 @@ def network(
         nodes.setdefault(f"party:{r['source_id']}:{r['party_id']}",
                          {"kind": "party", "label": r["raw_name"],
                           "party_kind": r["party_kind"]})  # fmt: skip
-    ids = sorted(nodes)[:max_nodes]
+    ids = sorted(n for n in nodes
+                 if n.split(":", 1)[0] == "parcel" or n.split(":", 2)[1] not in hidden
+                 )[:max_nodes]  # fmt: skip
     keep = set(ids)
     return {"nodes": [{"id": i, **nodes[i]} for i in ids],
             "edges": [{"from": a, "to": b, "kind": k} for a, b, k in sorted(edges)
@@ -1032,7 +1049,7 @@ def address_search(
         SELECT n.source_id || ':' || n.party_id AS ref, n.raw_name, n.party_kind,
                a.line1, a.city, a.zip5
         FROM addresses a JOIN names n ON n.address_id = a.address_id
-        WHERE {cond} ORDER BY n.raw_name, ref LIMIT ?
+        WHERE {cond} {not_restricted("n.source_id")} ORDER BY n.raw_name, ref LIMIT ?
     """, [*params, limit])  # noqa: S608  # fmt: skip
     return {"parcels": parcels, "parties": parties}
 
@@ -1095,9 +1112,12 @@ def grade_pair(
       B matcher_review     the matcher linked them for review
       B name_zip           same name_key and ZIP
       C name_only          same name_key only
-      reject               different names, conflicting generational suffixes (JR vs SR:
+      reject               either record is from a restricted debt kind (restricted_record),
+                           different names, conflicting generational suffixes (JR vs SR:
                            name_key drops them, so a father and a son share one), or either
                            name is flagged (name_flag)"""
+    if restricted_ref(debtor_ref) or restricted_ref(owner_ref):
+        return {"grade": "reject", "rule": "restricted_record", "evidence": []}
     d_src, _, d_pid = debtor_ref.partition(":")
     o_src, _, o_pid = owner_ref.partition(":")
     rows = names if names is not None else pair_names(con, (debtor_ref, owner_ref))

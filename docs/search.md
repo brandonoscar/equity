@@ -162,6 +162,15 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   statewide `39005 | <parcel id>`), `withheld`, `continued` (`... (CONT'D #1 OF #4)`),
   `government` (cities, counties, treasurers: usually the creditor) or `one_word`. Flagged
   names still come back in search (after clean ones) but never as leads.
+- **Restricted debt kinds.** A source whose kind is in `config/debt_kinds.yaml`
+  `restricted_kinds` (child support, medical: docs/definitions.md) is kept out of every
+  search across people: name search, `--show` (refused), `--grade` (`reject
+  restricted_record`), candidates and leads, `--network`, `--address` parties, the forensic
+  same-name, entity-ring and household expansions, and the watchlist. A parcel's own lien
+  list (`--parcel`) still lists the document, with `restricted: true` and its parties
+  withheld. The config is read at query time (`EQUITY_DEBT_KINDS` overrides the path), so
+  restricting a kind hides leads an older build stored at once; `refresh` or `compact`
+  stores the list (`restricted_sources`) so the rebuilt candidates leave them out.
 - **Nicknames.** A query word is also tried as each equivalent given name (BOB <-> ROBERT;
   `equity/data/nicknames.csv`, Apache-2.0): rule `nickname`, score 0.90.
 - **Business aliases.** `--show` on a business lists every other name filed under its id

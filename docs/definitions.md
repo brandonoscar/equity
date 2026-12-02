@@ -36,7 +36,8 @@ Each source has one kind; each kind has three attributes:
 | `attaches_to` | `person` / `property` / `both` | whether the debt is stated against a person, a parcel, or either |
 
 `restricted_kinds`: kinds in a privacy category (child support, medical). Shown on a parcel's
-lien list only; never in exports, letters or searches across people.
+lien list only; never in exports, letters or searches across people (the search tooling's
+filters: docs/search.md "Restricted debt kinds").
 
 ### Lien status (`lien_status.status`)
 | Value | Definition |

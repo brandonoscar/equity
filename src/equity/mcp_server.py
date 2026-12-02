@@ -21,7 +21,7 @@ from typing import Any, TextIO
 from equity import facts as facts_mod
 from equity import forensic as fx
 from equity import search as s
-from equity.search_index import DEFAULT_DB, connect
+from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 PROTOCOL = "2025-06-18"
 MAX_CHARS = 200_000  # a tool result longer than this is cut, and says so
@@ -101,7 +101,8 @@ def leads(con: Any, a: dict[str, Any]) -> list[dict[str, Any]]:
     if a.get("exclude_homestead"):
         conds.append("NOT homestead_any")
     limit = min(int(a.get("limit") or 50), 500)
-    return s._rows(con, f"SELECT * FROM leads WHERE {' AND '.join(conds)} "  # noqa: S608
+    where = " AND ".join(conds) + not_restricted_refs("debtor_refs")
+    return s._rows(con, f"SELECT * FROM leads WHERE {where} "  # noqa: S608
                         "ORDER BY grade, net_equity_known DESC NULLS LAST, "
                         f"debt_amount DESC NULLS LAST LIMIT {limit}", params)  # fmt: skip
 

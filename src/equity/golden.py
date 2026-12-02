@@ -32,7 +32,7 @@ import duckdb
 import yaml
 
 from equity.search import _in, _rows, grade_pair
-from equity.search_index import DEFAULT_DB, connect
+from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 SESSIONS = Path("config") / "private" / "golden_search"
 SCENARIOS = Path("tests") / "e2e" / "scenarios"
@@ -72,13 +72,14 @@ def candidates(
     """A deterministic stratified sample of leads: per stratum and state, `per_rule` leads
     (ordered by a hash of the seed and the lead id, so the same index gives the same set)."""
     where_state = f"AND state IN {_in(s.upper() for s in states)}" if states else ""
+    hide = not_restricted_refs("debtor_refs")
     out: dict[int, dict[str, Any]] = {}
     for sid, cond, why in STRATA:
         rows = _rows(con, f"""
             SELECT * FROM (
                 SELECT *, row_number() OVER (PARTITION BY state
                     ORDER BY hash(? || lead_id::VARCHAR)) AS k
-                FROM leads WHERE ({cond}) {where_state})
+                FROM leads WHERE ({cond}) {where_state} {hide})
             WHERE k <= ? ORDER BY state, k""", [seed, per_rule])  # noqa: S608  # fmt: skip
         for r in rows:
             case = out.setdefault(int(r["lead_id"]), {

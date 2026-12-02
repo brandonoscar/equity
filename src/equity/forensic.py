@@ -55,7 +55,13 @@ import duckdb
 
 from equity.config import _load
 from equity.search import DEBT_TYPES, _in, _rows, addresses_by_id
-from equity.search_index import DEFAULT_DB, connect
+from equity.search_index import (
+    DEFAULT_DB,
+    connect,
+    not_restricted,
+    not_restricted_refs,
+    restricted_ref,
+)
 
 ENCUMBRANCES = ("MORTGAGE", "DEED_OF_TRUST", *DEBT_TYPES)
 MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
@@ -80,6 +86,9 @@ def _split(ref: str) -> tuple[str, str]:
 
 
 def _party(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | None:
+    """The party behind a ref, or None (also for a restricted source: search_index)."""
+    if restricted_ref(ref):
+        return None
     src, pid = _split(ref)
     rows = _rows(con, """
         SELECT n.source_id, n.party_id, n.raw_name, n.name_key, n.party_kind, n.address_id,
@@ -94,9 +103,10 @@ def _party(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | None:
 
 def _same_name(con: duckdb.DuckDBPyConnection, key: str, state: str) -> list[tuple[str, str]]:
     """Every record with this exact name_key in the state (source_id, party_id)."""
-    rows = con.execute("""
+    sql = f"""
         SELECT n.source_id, n.party_id FROM names n JOIN sources s USING (source_id)
-        WHERE n.name_key = ? AND s.state = ?""", [key, state]).fetchall()  # fmt: skip
+        WHERE n.name_key = ? AND s.state = ? {not_restricted("n.source_id")}"""  # noqa: S608
+    rows = con.execute(sql, [key, state]).fetchall()
     return [(str(a), str(b)) for a, b in rows]
 
 
@@ -134,6 +144,7 @@ def org_records(
     parties = con.execute(f"""
         SELECT n.source_id, n.party_id FROM names n JOIN sources s USING (source_id)
         WHERE n.name_key IN {_in(keys)} AND s.state = ? AND org_key(n.raw_name) = ?
+          {not_restricted("n.source_id")}
     """, [state, target]).fetchall()  # noqa: S608  # fmt: skip
     firms = con.execute(f"""
         SELECT b.source_id, b.sos_id FROM businesses b JOIN sources s USING (source_id)
@@ -467,6 +478,7 @@ def household(con: duckdb.DuckDBPyConnection, ref: str, limit: int = 100) -> dic
             FROM addresses a JOIN names n ON n.address_id = a.address_id
             JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
             WHERE a.zip5 = ? AND street_norm(a.line1) = ? AND n.name_key <> ?
+              {not_restricted("n.source_id")}
             LIMIT {int(limit)}""", [p["zip5"], p["street"], p["name_key"]])]  # noqa: S608  # fmt: skip
         out["leads"] += [dict(r, link="parcel_at_debtor_address") for r in _rows(con, f"""
             SELECT DISTINCT p.parcel_uid, p.source_id, n.raw_name AS owner
@@ -476,13 +488,14 @@ def household(con: duckdb.DuckDBPyConnection, ref: str, limit: int = 100) -> dic
             WHERE a.zip5 = ? AND street_norm(a.line1) = ?
             LIMIT {int(limit)}""", [p["zip5"], p["street"]])]  # noqa: S608  # fmt: skip
     if p["zip5"]:
-        others = _rows(con, """
+        others = _rows(con, f"""
             SELECT DISTINCT n.source_id || ':' || n.party_id AS ref, n.raw_name, s.state,
                    o.parcel_uid, n.address_id
             FROM names n JOIN sources s USING (source_id)
             JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
             WHERE n.name_key = ? AND s.state <> ? AND n.address_id IS NOT NULL
-            LIMIT 5000""", [p["name_key"], p["state"]])  # fmt: skip
+              {not_restricted("n.source_id")}
+            LIMIT 5000""", [p["name_key"], p["state"]])  # noqa: S608  # fmt: skip
         zips = addresses_by_id(con, (r["address_id"] for r in others))
         same = [r for r in others if zips.get(r["address_id"], {}).get("zip5") == p["zip5"]]
         out["leads"] += [{k: v for k, v in r.items() if k != "address_id"}
@@ -509,7 +522,7 @@ def creditor_portfolios(
             SELECT l.lead_id, l.grade, l.net_equity_known, l.parcel_value,
                    split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
             FROM leads l, unnest(l.debtor_refs) t(r)
-            WHERE l.state = ? AND l.grade IN ('A', 'B')
+            WHERE l.state = ? AND l.grade IN ('A', 'B') {not_restricted_refs("l.debtor_refs")}
         ), debts AS (
             SELECT DISTINCT d.lead_id, d.grade, d.net_equity_known, d.parcel_value,
                    i.source_id, i.instrument_uid, i.amount
