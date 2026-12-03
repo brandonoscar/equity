@@ -1556,7 +1556,8 @@ ORDER BY state, grade, coalesce(equity_behind_lien, net_equity_known) DESC NULLS
 # leads ($state); _j_kinds (source_id -> kind, creditor class) and _j_sol (state -> years)
 # are filled by store_judgments. Restricted kinds and released judgments are left out.
 JUDGMENTS_SQL = """
-WITH l AS (SELECT * FROM leads WHERE state = $state AND grade IN ('A', 'B')),
+WITH l AS (SELECT * FROM leads WHERE state = $state AND grade IN ('A', 'B')
+           AND hash(name_key) % $buckets = $bucket),
 dp AS (
     SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
     FROM (SELECT lead_id, unnest(debtor_refs) AS r FROM l)
@@ -1798,10 +1799,15 @@ def _sol_years(config_dir: Path | None = None) -> dict[str, float]:
     return out
 
 
+JUDGMENTS_BUCKET = 20_000  # A/B leads per judgments chunk: New York's at once ran out of memory
+
+
 def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
-                    config_dir: Path | None = None) -> int:  # fmt: skip
-    """(Re)build the stored judgments table (JUDGMENTS_SQL) one state at a time into a new
-    table swapped in at the end. Reads leads (store_leads first). Returns the rows stored."""
+                    config_dir: Path | None = None, resume: bool = True) -> int:  # fmt: skip
+    """(Re)build the stored judgments table (JUDGMENTS_SQL) one state at a time, and a big
+    state in name buckets of about JUDGMENTS_BUCKET leads, into a new table swapped in at
+    the end; with resume, a rerun after a failure keeps the chunks it finished
+    (_judgments_done). Reads leads (store_leads first). Returns the rows stored."""
     from equity.matching.resolve import debt_kinds, kind_attributes
 
     attrs, _restricted = kind_attributes()
@@ -1815,20 +1821,39 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     sol = sorted(_sol_years(config_dir).items())
     if sol:
         con.executemany("INSERT INTO _j_sol VALUES (?, ?)", [list(r) for r in sol])
-    sql = "SELECT DISTINCT state FROM leads WHERE grade IN ('A', 'B') ORDER BY state"
-    states = [str(r[0]) for r in con.execute(sql).fetchall()]
-    con.execute("DROP TABLE IF EXISTS _judgments_new")
-    for i, state in enumerate(states):
-        head = "CREATE TABLE _judgments_new AS " if i == 0 else "INSERT INTO _judgments_new "
-        con.execute(head + JUDGMENTS_SQL, {"state": state})
-        con.execute("CHECKPOINT")
-        log(f"judgments {state}")
-    if not states:
-        con.execute("CREATE TABLE _judgments_new AS " + JUDGMENTS_SQL, {"state": ""})
+    sql = "SELECT state, count(*) FROM leads WHERE grade IN ('A', 'B') GROUP BY state"
+    counts = {str(st): int(n) for st, n in con.execute(sql).fetchall()}
+    chunks = [(st, max(1, -(-counts[st] // JUDGMENTS_BUCKET))) for st in sorted(counts)]
+    have = {str(r[0]) for r in con.execute("SELECT table_name FROM duckdb_tables()").fetchall()}
+    if not (resume and {"_judgments_new", "_judgments_done"} <= have):
+        con.execute("DROP TABLE IF EXISTS _judgments_new")
+        con.execute("CREATE OR REPLACE TABLE _judgments_done (state VARCHAR, bucket INTEGER, "
+                    "buckets INTEGER)")  # fmt: skip
+    done = {(str(s), int(b), int(n)) for s, b, n in con.execute(
+        "SELECT state, bucket, buckets FROM _judgments_done").fetchall()}  # fmt: skip
+    for state, buckets in chunks:
+        for bucket in range(buckets):
+            if (state, bucket, buckets) in done:
+                continue
+            exists = con.execute("SELECT count(*) FROM duckdb_tables() "
+                                 "WHERE table_name = '_judgments_new'").fetchone()  # fmt: skip
+            head = ("INSERT INTO _judgments_new " if exists and exists[0]
+                    else "CREATE TABLE _judgments_new AS ")  # fmt: skip
+            con.execute(head + JUDGMENTS_SQL,
+                        {"state": state, "buckets": buckets, "bucket": bucket})  # fmt: skip
+            con.execute("INSERT INTO _judgments_done VALUES (?, ?, ?)", [state, bucket, buckets])
+            con.execute("CHECKPOINT")
+            log(f"judgments {state}" + (f" {bucket + 1}/{buckets}" if buckets > 1 else ""))
+    exists = con.execute("SELECT count(*) FROM duckdb_tables() "
+                         "WHERE table_name = '_judgments_new'").fetchone()  # fmt: skip
+    if not (exists and exists[0]):
+        con.execute("CREATE TABLE _judgments_new AS " + JUDGMENTS_SQL,
+                    {"state": "", "buckets": 1, "bucket": 0})  # fmt: skip
     con.execute("DROP TABLE IF EXISTS judgments_ranked")
     con.execute("CREATE TABLE judgments_ranked AS SELECT * FROM _judgments_new "
                 "ORDER BY state, recoverable DESC NULLS LAST, amount DESC NULLS LAST")  # fmt: skip
     con.execute("DROP TABLE _judgments_new")
+    con.execute("DROP TABLE IF EXISTS _judgments_done")
     con.execute("CHECKPOINT")
     row = con.execute("SELECT count(*) FROM judgments_ranked").fetchone()
     return int(row[0]) if row else 0

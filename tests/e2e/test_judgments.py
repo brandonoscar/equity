@@ -144,3 +144,14 @@ def test_leads_in_buckets_match_whole_states(con: Any, monkeypatch: pytest.Monke
     calls: list[str] = []
     si.store_leads(con, log=calls.append, resume=True)
     assert con.execute("SELECT * FROM leads ORDER BY lead_id").fetchall() == whole
+
+
+def test_judgments_in_buckets_match(con: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Judgments built one lead per bucket equal the whole-state build."""
+    import equity.search_index as si
+
+    sql = "SELECT * EXCLUDE (age_days, years_left) FROM judgments_ranked ORDER BY judgment_ref"
+    whole = con.execute(sql).fetchall()
+    monkeypatch.setattr(si, "JUDGMENTS_BUCKET", 1)
+    si.store_judgments(con)
+    assert con.execute(sql).fetchall() == whole
