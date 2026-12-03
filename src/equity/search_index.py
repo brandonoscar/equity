@@ -1405,7 +1405,9 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     GROUP BY ALL
 ), behind AS (  -- the best lien's equity behind it, net of only what is senior
     SELECT ld.lead_id, count(DISTINCT ld.instrument_uid) AS liens_on_owned_parcels,
+           -- only where the county's mortgages are in the index: elsewhere unknown, not gross
            max(CASE WHEN coalesce(s.unknown, 0) = 0
+                     AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
                     THEN pv.value - coalesce(s.known, 0) END) AS equity_behind_lien
     FROM lien_docs ld
     LEFT JOIN senior s USING (lead_id, parcel_uid, instrument_uid)
@@ -1653,7 +1655,10 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        p.parcel_uid, pv.value AS parcel_value, pv.value_basis, pv.value_tax_year,
        pv.homestead, coalesce(s.items, []) AS senior_items, coalesce(s.known, 0) AS senior_known,
        coalesce(s.unknown, 0) AS senior_unknown,
+       left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties) AS mortgages_recorded,
+       -- equity behind it only where the county's mortgages are in the index
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
+                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
             THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
        sol.years AS enforceable_years,
        round(sol.years - date_diff('day', jd.recorded_on, current_date) / 365.25, 2)
@@ -1662,6 +1667,7 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        -- skips NULLs, so an unrecorded amount would read as the whole equity)
        CASE WHEN p.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
                  AND pv.value IS NOT NULL AND jd.amount IS NOT NULL
+                 AND left(p.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
             THEN greatest(least(jd.amount, pv.value - coalesce(s.known, 0)), 0) END
          AS recoverable,
        l.owned_parcels, l.parcel_value AS lead_parcel_value, l.net_equity_known,
@@ -1862,6 +1868,19 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
 LEADS_BUCKET = 25_000  # candidates per leads chunk: New York's 283k at once ran out of disk
 
 
+def store_recorder_coverage(con: duckdb.DuckDBPyConnection) -> int:
+    """recorder_counties: the county FIPS codes (first 5 of parcel_uid) where the index holds
+    recorded mortgages, deeds of trust or releases. Elsewhere senior debt on a parcel is
+    unknown, so equity behind a lien is unknown too (never the gross value)."""
+    con.execute("""
+        CREATE OR REPLACE TABLE recorder_counties AS
+        SELECT DISTINCT left(x.parcel_uid, 5) AS fips
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE')""")
+    row = con.execute("SELECT count(*) FROM recorder_counties").fetchone()
+    return int(row[0]) if row else 0
+
+
 def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
                 resume: bool = True) -> None:  # fmt: skip
     """(Re)build the stored leads table (LEADS_SQL) one state at a time, and a big state in
@@ -1921,9 +1940,11 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 build_docket_fts(con)
                 continue
             if table == "leads":
+                store_recorder_coverage(con)
                 store_leads(con, log=print)
                 continue
             if table == "judgments_ranked":
+                store_recorder_coverage(con)
                 store_judgments(con, log=print)
                 continue
             if table == "doc_parties":
@@ -1949,6 +1970,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
+    store_recorder_coverage(con)
     store_leads(con)
     build_doc_parties(con)
     store_judgments(con)
@@ -2018,6 +2040,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     shutil.rmtree(work, ignore_errors=True)
     for table in STORED_VIEWS:
         store_view(con, table)
+    store_recorder_coverage(con)
     store_leads(con)
     store_judgments(con)
     con.close()

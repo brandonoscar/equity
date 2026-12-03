@@ -21,11 +21,14 @@ ADDR = {"city": "TESTVILLE", "state": "OH", "zip5": "43001"}
 WORLD: dict[str, dict[str, list[dict[str, Any]]]] = {
     "oh.testcounty.parcels": {
         "party": [{"party_id": "o1", "raw_name": "TESTOWNER ALPHA SMITH", "address_id": "a1"}],
-        "owner_snapshot": [{"party_id": "o1", "parcel_uid": "39001-0001"}],
+        "owner_snapshot": [{"party_id": "o1", "parcel_uid": "39001-0001"},
+                           {"party_id": "o1", "parcel_uid": "39003-0001"}],
         "parcel": [{"parcel_uid": "39001-0001", "jurisdiction": "39001",
                     "situs_address_id": "a1"}],
         "parcel_assessment": [{"parcel_uid": "39001-0001", "tax_year": 2025,
-                               "appraised_total": 200000}],
+                               "appraised_total": 200000},
+                              {"parcel_uid": "39003-0001", "tax_year": 2025,
+                               "appraised_total": 100000}],
         "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", **ADDR}],
     },
     LIENS: {
@@ -45,16 +48,20 @@ WORLD: dict[str, dict[str, list[dict[str, Any]]]] = {
              "recorded_on": "2024-03-01", "principal_amount": 7000},
             {"instrument_uid": "i4", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-02-01"},
             {"instrument_uid": "i5", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-02-02",
-             "doc_type_raw": "TEST BLIGHT JUDGMENT (satisfied)", "principal_amount": 500}],
+             "doc_type_raw": "TEST BLIGHT JUDGMENT (satisfied)", "principal_amount": 500},
+            {"instrument_uid": "i6", "doc_type": "JUDGMENT_LIEN", "recorded_on": "2024-02-03",
+             "principal_amount": 5000}],
         "instrument_party": [
             {"instrument_uid": "i1", "party_id": "d1", "role": "debtor"},
             {"instrument_uid": "i1", "party_id": "c1", "role": "creditor"},
             {"instrument_uid": "i2", "party_id": "d1", "role": "debtor"},
             {"instrument_uid": "i3", "party_id": "d1", "role": "debtor"},
             {"instrument_uid": "i4", "party_id": "d1", "role": "debtor"},
-            {"instrument_uid": "i5", "party_id": "d1", "role": "debtor"}],
+            {"instrument_uid": "i5", "party_id": "d1", "role": "debtor"},
+            {"instrument_uid": "i6", "party_id": "d1", "role": "debtor"}],
         "instrument_parcel": [{"instrument_uid": u, "parcel_uid": "39001-0001"}
-                              for u in ("m1", "i1", "m2", "i2", "i4", "i5")],
+                              for u in ("m1", "i1", "m2", "i2", "i4", "i5")]
+                             + [{"instrument_uid": "i6", "parcel_uid": "39003-0001"}],
         "instrument_ref": [{"from_uid": "r2", "to_uid": "i2", "ref_type": "releases"}],
         "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", **ADDR},
                     {"address_id": "a2", "line1": "9 ELM TEST ST", **ADDR}],
@@ -71,7 +78,12 @@ def con(tmp_path: Path) -> Any:
 def test_judgment_rows(con: Any) -> None:
     rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
     # i2 is released by a recorded release, i5 is marked paid in its own record
-    assert set(rows) == {f"{LIENS}:i1", f"{LIENS}:i3", f"{LIENS}:i4"}
+    assert set(rows) == {f"{LIENS}:i1", f"{LIENS}:i3", f"{LIENS}:i4", f"{LIENS}:i6"}
+    # county 39003 has no mortgage records in the index: equity behind the lien is unknown
+    far = rows[f"{LIENS}:i6"]
+    assert far["parcel_value"] == 100000 and far["mortgages_recorded"] is False
+    assert far["equity_behind_lien"] is None and far["recoverable"] is None
+    assert rows[f"{LIENS}:i1"]["mortgages_recorded"] is True
     docs = {d["instrument_uid"]: d for d in search.show_parcel(con, "39001-0001")[0]["documents"]}
     assert docs["i5"]["released"] and docs["i2"]["released"] and not docs["i1"]["released"]
     # no amount recorded: equity behind it known, recoverable unknown (never the equity)
