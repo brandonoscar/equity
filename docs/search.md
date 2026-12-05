@@ -244,6 +244,19 @@ value basis and tax year, equity behind the lien and the recoverable amount wher
 county's mortgages are loaded, years left, homestead, deeds after the debt, bankruptcy).
 Filters: `--min-amount`, `--creditor-type`. MCP tool `judgments`.
 
+It also lists `court_judgments` (module `equity.court_judgments`): court money judgments from
+case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal civil, EPA
+judicial cases), one row per parcel of an owner with the debtor's exact name key in the same
+state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
+or C (same name in the state). Each row carries the court, case number, case type, status,
+the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
+first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens the default
+`A`; `--court-only` keeps only court judgments. Every row carries the statute dates
+(`enforce_until`, `lien_until`, days left to each, the statute); rows past the last day to
+enforce, and court judgments with a recorded satisfaction or vacatur, are hidden unless
+`--include-expired` (MCP `include_expired`) or MCP `include_satisfied`. `--as-of DATE` moves
+the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+
 `--judgment <judgment_ref> [--as-of DATE]` (MCP tool `judgment`, module `equity.collect`) is
 one judgment's collectability sheet: the confirmed state rule (`config/sol.yaml`) applied to
 the record's date (last day to enforce, last day of the lien, days left to each), the draft

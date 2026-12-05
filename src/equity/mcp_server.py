@@ -67,7 +67,7 @@ TOOLS: list[dict[str, Any]] = [
          "state": _STR, "min_amount": {"type": "number"}, "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
-         "limit": _INT}}},
+         "include_expired": {"type": "boolean"}, "limit": _INT}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
      "days left), draft state rules with cites, the proposed homestead exemption, each "
@@ -160,7 +160,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
                                min(int(a.get("limit") or 25), 200),
                                ("court_judgment",) if a.get("court_only") else None,
-                               bool(a.get("include_satisfied")))  # fmt: skip
+                               bool(a.get("include_satisfied")),
+                               bool(a.get("include_expired")))  # fmt: skip
         if name == "judgment":
             from equity.collect import judgment_sheet
 

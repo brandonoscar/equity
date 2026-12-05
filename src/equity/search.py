@@ -1188,6 +1188,8 @@ def judgments(
     limit: int = 25,
     kinds: Iterable[str] | None = None,
     include_satisfied: bool = False,
+    include_expired: bool = False,
+    as_of: date | None = None,
 ) -> list[dict[str, Any]]:
     """Open judgments backed by the debtor's property, best recoverable first, then largest:
     the stored judgments table (search_index.store_judgments: recorded judgment liens of
@@ -1196,7 +1198,9 @@ def judgments(
     itemized, value basis and year, homestead, transfers, bankruptcy, gate and death flags,
     and refs. kinds filters debt_kind (court_judgment: court money judgments only). A court
     judgment whose docket records a satisfaction or a vacatur is left out unless
-    include_satisfied. Restricted kinds and names on a suppression list are left out. Raises
+    include_satisfied; one whose last day to enforce (add_clock, as of as_of or today) has
+    passed is left out unless include_expired (no confirmed rule: kept). Restricted kinds and
+    names on a suppression list are left out. Raises
     LookupError when the index has no judgments table (compact builds it)."""
     src = judgments_from(con)
     conds, params = [f"grade IN {_in(grades)}"], list[Any]()
@@ -1219,13 +1223,15 @@ def judgments(
     keys = suppression_keys()
     cur = con.execute(f"""
         SELECT * FROM {src} WHERE {where}
-        ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
+        ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST,
+                 parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
     while len(out) < limit and (rows := cur.fetchmany(500)):
-        out += [r for r in (dict(zip(cols, row, strict=True)) for row in rows)
-                if not suppressed(r["debtor_name"], keys)]  # fmt: skip
-    return add_clock(out[:limit])
+        batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
+                           if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
+        out += [r for r in batch if include_expired or (r.get("enforce_days_left") or 0) >= 0]
+    return out[:limit]
 
 
 def _print_judgments(rows: list[dict[str, Any]]) -> None:
@@ -1491,6 +1497,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument(
         "--court-only", action="store_true", help="with --judgments: court money judgments only"
     )
+    ap.add_argument(
+        "--include-expired",
+        action="store_true",
+        help="with --judgments: keep judgments past their last day to enforce",
+    )
     ap.add_argument("--creditor-type", choices=("government", "private", "unknown"))
     ap.add_argument("--zip")
     ap.add_argument("--city")
@@ -1502,7 +1513,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument(
         "--as-of",
         type=date.fromisoformat,
-        help="with --parcel: owners on this date; with --judgment: days count to it",
+        help="with --parcel: owners on this date; with --judgment(s): days count to it",
     )
     ap.add_argument("--hops", type=int, default=2)
     ap.add_argument("--json", action="store_true")
@@ -1551,7 +1562,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             rows = judgments(con, None if args.judgments.upper() == "ALL" else args.judgments,
                              args.min_amount, args.creditor_type, tuple(args.grades.upper()),
                              limit=args.limit,
-                             kinds=("court_judgment",) if args.court_only else None)  # fmt: skip
+                             kinds=("court_judgment",) if args.court_only else None,
+                             include_expired=args.include_expired, as_of=args.as_of)  # fmt: skip
         except LookupError as e:
             print(e, file=sys.stderr)
             return 1

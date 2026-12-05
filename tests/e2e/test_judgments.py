@@ -6,6 +6,7 @@ left out, and a judgment on no parcel keeps the lead's grade with equity unknown
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -327,6 +328,10 @@ def test_court_judgments(court: Any) -> None:
     assert nobody == [(None, "no_owner_match", None)]
     # the statute dates ride on every row; the court-only filter; the sheet reads it too
     assert "enforce_until" in a and "lien_until" in a
+    # past the last day to enforce (FL: 20 years) a judgment is hidden unless asked for
+    late = date(2100, 1, 1)
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late)
+    assert search.judgments(court, "FL", grades=("A",), as_of=late, include_expired=True)
     only = search.judgments(court, "FL", grades=("A",), kinds=("court_judgment",))
     assert [r["judgment_ref"] for r in only] == [f"{CIV}:c1"]
     from equity import collect
