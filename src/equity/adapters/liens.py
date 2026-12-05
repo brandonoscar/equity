@@ -133,6 +133,10 @@ Config keys:
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
+  facts               {fact: field}: published status facts kept as instrument_fact rows (V0028),
+                      one per fact the row fills (the first filled row of the lien in content
+                      order); fact is one of VOCABULARIES[instrument_fact.fact]. Money facts
+                      (FACT_MONEY) are stored as value_num, the rest as value_text, as given
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
@@ -221,6 +225,7 @@ from equity.adapters.state_parcels import norm_parcel_id, normalized_address
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
+from equity.schema.enums import VOCABULARIES
 from equity.schema.ids import stable_id
 
 LIENS_DIR = CONFIG_DIR / "liens"
@@ -306,7 +311,13 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
+    if unknown:
+        raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
     return LienConfig(data)
+
+
+FACT_MONEY = frozenset({"penalty_imposed", "paid_amount"})  # instrument_fact.value_num
 
 
 def _text(value: Any) -> str | None:
@@ -1461,6 +1472,7 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
                                method="index_parcel_id",
                                evidence={"source_fields": cfg["parcel"]})  # fmt: skip
+            yield from self._facts(ctx, uid, rows)
             yield from self._parties(ctx, uid, rows)
             rel_field = cfg.get("released_on")
             rel_dates = [d for d in (_date(r.get(rel_field)) for r in rows)
@@ -1478,6 +1490,26 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+
+    def _facts(
+        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
+    ) -> Iterator[NormalizedRow]:
+        """instrument_fact rows for config `facts`, from the first row that fills each field."""
+        for fact, field in sorted((self.config.get("facts") or {}).items()):
+            for r in rows:
+                if fact in FACT_MONEY:
+                    num = _amount(r.get(field)) if _text(r.get(field)) else None
+                    if num is None:
+                        continue
+                    value: dict[str, Any] = {"value_num": num, "value_text": None}
+                else:
+                    text = _text(r.get(field))
+                    if text is None:
+                        continue
+                    value = {"value_num": None, "value_text": text}
+                yield ctx.fact("instrument_fact", instrument_uid=uid, fact=fact,
+                               value_date=None, source_field=field, **value)  # fmt: skip
+                break
 
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         """Fields computed from the raw row: a case caption 'A vs B' split into

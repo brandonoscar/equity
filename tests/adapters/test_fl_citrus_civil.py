@@ -24,6 +24,7 @@ from equity.adapters.fl.citrus_civil import (
     case_uid,
     default_client,
     iso_date,
+    judgment_amount,
     judgment_type,
     load_config,
     months,
@@ -343,3 +344,28 @@ def test_scrub_fixture() -> None:
     assert data["dockets"][0]["dockettext"] == (
         "FINAL JUDGMENT AGAINST TESTOWNER TESTOWNER E - RECORDED (OR.1.2. / 3)"
     )
+
+
+def test_judgment_amount_comes_only_from_a_stated_judgment_amount() -> None:
+    receipt = ("DEPOSIT IN MORTGAGE FORECLOSURE ACCOUNT PROPERTY REDEEMED JUDGMENT AMOUNT "
+               "$147,385.87 INTEREST $2180.05 REGISTRY FEES $2,250.99 PAID")  # fmt: skip
+    assert str(judgment_amount([receipt])) == "147385.87"
+    assert str(judgment_amount(["JUDGMENT AMOUNT $217,708 INTEREST $5,669.91"])) == "217708"
+    assert judgment_amount(["FINAL JUDGMENT E - RECORDED (OR.3174.1264. / 2021040165)"]) is None
+    assert judgment_amount(["JUDGMENT AMOUNT $1.00", "JUDGMENT AMOUNT $2.00"]) is None
+    assert judgment_amount(["JUDGMENT AMOUNT $74.098.03"]) is None  # misprinted: not read
+    assert judgment_amount(["PAID $7,797.18", "AFFIDAVIT OF AMOUNTS DUE AND OWING"]) is None
+    dockets = [*DOCKETS, {"UniformCaseNumber": UCN, "DocketDate": " 2026-10-20 00:00:00",
+                          "dockettext": receipt}]  # fmt: skip
+    (j,) = _of(_norm(_fetched([CASE], PARTIES, dockets)), "judgment")
+    assert str(j["principal"]) == "147385.87"
+    two = [
+        *dockets,
+        {
+            "UniformCaseNumber": UCN,
+            "DocketDate": " 2026-10-21 00:00:00",
+            "dockettext": "FINAL JUDGMENT OF FORECLOSURE E - RECORDED (OR.1.2. / 3)",
+        },
+    ]
+    js = _of(_norm(_fetched([CASE], PARTIES, two)), "judgment")
+    assert len(js) == 2 and all(j["principal"] is None for j in js)  # which one: unknown

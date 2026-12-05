@@ -9,7 +9,7 @@ dataset: jz4z-kudi
 where: date_judgment_docketed IS NOT NULL
 order_by: [ticket_number, ":id"]
 select: [ticket_number, date_judgment_docketed, balance_due, respondent_last_name, issuing_agency,
-         violation_date, hearing_result, penalty_imposed, paid_amount, total_violation_amount,
+         violation_date, hearing_status, hearing_result, penalty_imposed, paid_amount, total_violation_amount,
          compliance_status, charge_1_code_description, violation_location_borough,
          violation_location_block_no, violation_location_lot_no, violation_location_house,
          violation_location_street_name, violation_location_city, violation_location_zip_code,
@@ -21,6 +21,13 @@ uid: ticket_number
 doc_type: JUDGMENT_LIEN
 doc_type_raw: OATH docketed judgment
 amount: balance_due          # amount still owed as of the extract
+facts:                       # kept as instrument_fact rows: docketed-unpaid vs paid in full
+  hearing_status: hearing_status
+  hearing_result: hearing_result
+  penalty_imposed: penalty_imposed
+  paid_amount: paid_amount
+  compliance_status: compliance_status
+  charge_description: charge_1_code_description
 parties:
   - role: debtor
     name: respondent_last_name   # since May 2026 only the last name of a person; full business names

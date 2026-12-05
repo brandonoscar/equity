@@ -110,6 +110,7 @@ from equity.adapters.tx.denton_taxroll import (
     DentonTaxRollDelinquent,
 )
 from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
+from equity.adapters.tx.harris_clerk_rp import HarrisClerkRealProperty
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
@@ -241,6 +242,7 @@ _ALL: tuple[type[Adapter], ...] = (
     PrinceGeorgesProperty,
     NYNameHistory,
     HarrisJPCivilJudgments,
+    HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,

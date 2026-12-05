@@ -71,6 +71,7 @@ sources:
   fl.hillsborough.or: recorded_judgment_or_lien
   fl.hernando.or: recorded_judgment_or_lien
   fl.putnam.or: recorded_judgment_or_lien
+  tx.harris.clerk.rp: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien
   # administrative hearings and orders
   ny.nyc.oath.judgments: administrative_judgment

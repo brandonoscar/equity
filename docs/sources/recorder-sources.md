@@ -411,3 +411,49 @@ Hostnames confirmed blocked in this session: `opendata.maryland.gov`,
 - **ArcGIS Hub**: `https://hub.arcgis.com/api/v3/search?q=<term>`, then each layer's `?f=json`
   for its fields.
 - **CKAN (WPRDC)**: `/api/3/action/package_show` and `datastore_search`.
+
+## Mortgage and release coverage, priority counties (2026-12-05)
+
+Mortgages and releases were loaded for 7 counties (Cook, the five NYC boroughs,
+Philadelphia), plus the Florida OR indexes (Hillsborough, Hernando, Putnam). Everywhere else
+`lien_status` says `releases_not_loaded`. Status of the four counties with the most judgments
+waiting:
+
+| County | Free route | Status | Paid or request route |
+|---|---|---|---|
+| Harris TX | County Clerk real property index search (`www.cclerk.hctx.net/Applications/WebSearch/RP.aspx`): no login or CAPTCHA for the index; FAQ: "There is no cost to search the index"; robots.txt disallows only `/Forms/` | **Built**: `tx.harris.clerk.rp` (deeds of trust, mortgages, releases, partial releases, assignments, modifications, extensions, subordinations, abstracts of judgment, lis pendens, federal tax liens, deeds), from 2026-11-01; move `start` back to extend (about a day of fetching per year) | Bulk FTP, daily, purchased monthly; price on request (datasales@cco.hctx.net) |
+| Wayne MI (Detroit) | None. Register of Deeds search (`wayne.mi.publicsearch.us`) is behind a Cloudflare challenge, free search is name-only, and robots.txt disallows AI crawlers | Blocked | Pay-as-you-go $6 / 15 min (registered); commercial subscription $150 setup; bulk or FOIA by request (RODFinance@waynecountymi.gov) |
+| Miami-Dade FL | None. The Official Records app loads Cloudflare Turnstile | Blocked | Commercial Data Services daily OR file, $110 a month (a year: $1,320). Has original CFN (links a satisfaction to its mortgage), folio and intangible tax (÷ 0.002 = mortgage amount) |
+| Citrus FL | None. LandmarkWeb terms: "under no circumstances will you use this information to enable high volume, automated, electronic processes"; the free bulk export (`fl.citrus.civil`) has court cases only | Blocked by terms | Florida Chapter 119 public-records request for an OR index export at duplication cost |
+
+What the Harris index gives and lacks: file number, file date, instrument type, film
+volume/page, page count, grantor/grantee/trustee names and legal parts (subdivision, section,
+lot, block, unit, abstract, tract). No amounts (Texas does not disclose consideration and the
+index has no loan amount) and no addresses. A release's "Related Docs" link needs a postback per
+row and is not fetched, so releases match their deed of trust by borrower name and lot
+(`mortgage_status`), not by citation. The search shows 200 rows at most and an anonymous
+session cannot page, so each day and type is split by the grantor's first one or two
+characters; a search still at 200 is written as a `search_at_result_cap` data issue.
+
+### Phase 2: free sources to build next
+
+| Source | What it has | Open question |
+|---|---|---|
+| Maricopa AZ Recorder API (`publicapi.recorder.maricopa.gov`) | Anonymous JSON: documents by code and date (424 deeds of trust on 2026-12-01), names, codes, dates, pages | Terms unverified (recorder.maricopa.gov 403 here); names carry no grantor/grantee role; no amount, no parcel |
+| Broward FL daily OR index (SFTP with published public credentials) | Previous day's records, pipe-delimited | Published credentials count as a login under the Sunbiz precedent: owner decision |
+| Allegheny PA "Real Estate Data CD or FTP" | $50 (contents unverified) | Paid, small |
+| King WA recorder (Landmark search), WA Digital Archives index | Grantor, grantee, recording number, legal | Search only; terms to check |
+| HCAD deed file (Harris) | Possibly clerk file numbers per parcel (unverified) | Would tie Harris instruments to parcels |
+
+### Paid options (indicative)
+
+| Option | Price |
+|---|---|
+| Miami-Dade CDS daily OR file | $110 / month; API $0.20 per call; images $420 / month |
+| Lake FL OR FTP | $75 setup plus $275 a year (sources conflict) |
+| Palm Beach FL EDIS | $600 a year (unverified) |
+| Pima AZ | Images $500 a year; historical $8,000 |
+| Harris, Tarrant, Dallas, Wayne bulk | Quote only |
+| ATTOM API (national) | From $500 / month |
+| PropertyRadar | $99-119 / month |
+| DataTree (First American), CoreLogic | Quote only (unverified) |

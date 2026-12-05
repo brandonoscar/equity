@@ -1842,7 +1842,10 @@ STATES: dict[str, dict[str, Any]] = {
                   "owners": ["tx.statewide.parcels", "tx.harris.cad_roll"],
                   "parcel_on_lien": True,
                   "courts": ["tx.harris.jp.civil_judgments", "tx.harris.district.civil_judgments",
-                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS]},
+                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS],
+                  # County Clerk real property index: deeds for the transfer facts. Its deeds
+                  # of trust and releases are not tied to parcels yet, so not "mortgages".
+                  "deeds": ["tx.harris.clerk.rp"]},
     # Hillsborough: recorded judgments and liens (Official Records index), civil judgments,
     # and judgment debtors under a writ of garnishment (with their address).
     "FL": {"debtors": ["fl.hillsborough.or", "fl.dor.tax_warrants", "fl.hernando.or",

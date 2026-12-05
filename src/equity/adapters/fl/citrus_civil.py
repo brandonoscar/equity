@@ -17,7 +17,11 @@ becomes a court_case with its plaintiffs and defendants (addresses kept). Judgme
 from docket entries such as "DEFAULT FINAL JUDGMENT E - RECORDED (OR.3725.1856. /
 2026069564)" (the clerk records the judgment in Official Records: book, page, instrument);
 a case with no judgment entry but a "DISPOSED BY DEFAULT" disposition gets one default
-judgment on its disposition date. The export carries no judgment amounts.
+judgment on its disposition date. The export carries no judgment amounts as such; the one
+place a docket states one is the foreclosure-account receipt when a property is redeemed
+("... PROPERTY REDEEMED JUDGMENT AMOUNT $7572.64 INTEREST $85.17 ..."). That figure becomes
+the principal of the case's judgment when the case has exactly one judgment and its dockets
+state one amount (judgment_amount); every other judgment keeps no principal.
 
 The form is a Livewire page: GET it (session cookie + CSRF token + component snapshot),
 then POST the form's update with a call to submitForm; the JSON answer holds the zip,
@@ -37,9 +41,10 @@ import urllib.error
 import urllib.request
 import zipfile
 from collections import defaultdict
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, timedelta
+from decimal import Decimal
 from functools import cache
 from typing import Any, ClassVar
 
@@ -52,6 +57,8 @@ from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
 CONFIG = "courts_state/fl.citrus.civil.yaml"
+# The judgment amount a foreclosure-account receipt states ('JUDGMENT AMOUNT $7572.64').
+_JUDGMENT_AMOUNT = re.compile(r"\bJUDGMENT AMOUNT \$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)(?![0-9.,])")
 COUNTY = "12017"
 COURT_ID = "fl.5th_circuit.citrus.civil"
 CASE_COLUMNS = ("UniformCaseNumber", "CaseNumber", "CourtType", "CourtTypeLong", "CaseType",
@@ -78,6 +85,14 @@ DOCKET_WORDS = frozenset(_DOCKET_VOCABULARY.split())
 _OR_REF = re.compile(r"\(OR\.(\d+)\.(\d+)\.?\s*/\s*(\d+)\)")
 _SNAPSHOT = re.compile(r'wire:snapshot="([^"]*)"')
 _TOKEN = re.compile(r'<meta name="csrf-token" content="([^"]+)"')
+
+
+def judgment_amount(texts: Iterable[str]) -> Decimal | None:
+    """The one judgment amount the case's docket entries state, or None when they state none
+    or disagree."""
+    found = {Decimal(m.group(1).replace(",", ""))
+             for t in texts for m in _JUDGMENT_AMOUNT.finditer(t.upper())}  # fmt: skip
+    return found.pop() if len(found) == 1 else None
 
 
 @dataclass(frozen=True)
@@ -448,11 +463,12 @@ class CitrusCivil(Adapter):
             jtype = cfg.disposition_judgments.get(case.get("Disposition", ""))
             if jtype is not None:
                 found[f"{disposed.isoformat()}:{jtype}:disposition"] = (disposed, jtype, "")
+        principal = judgment_amount(text for _, text in entries) if len(found) == 1 else None
         for key in sorted(found):
             when, jtype, _ = found[key]
             yield ctx.fact(
                 "judgment", judgment_uid=f"{uid}:{key}", case_uid=uid, entered_on=when,
-                principal=None, interest=None, costs=None, rate=None, judgment_type=jtype,
+                principal=principal, interest=None, costs=None, rate=None, judgment_type=jtype,
                 lien_instrument_uid=None,
             )  # fmt: skip
 

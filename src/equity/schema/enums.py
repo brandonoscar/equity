@@ -372,4 +372,13 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "index_document_mismatch",
         "instrument_unmatched",
     ),
+    # V0028: published status facts about an instrument (NYC OATH judgments first).
+    ("instrument_fact", "fact"): (
+        "hearing_status",
+        "hearing_result",
+        "penalty_imposed",
+        "paid_amount",
+        "compliance_status",
+        "charge_description",
+    ),
 }

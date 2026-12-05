@@ -315,3 +315,19 @@ Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson
 | Humboldt IA | humboldtcounty.iowa.gov has no sheriff-sales page (the module path answers "not found"). |
 | Jefferson KY commissioner results 2011-2015, and the newest sale dates | 2011-2015 workbooks name no parties (2011-2013 are .xls); the latest sale dates are posted as RTF until merged into a quarterly workbook. Neither is read. |
 | Iowa County IA and Chickasaw IA | Iowa County's notice files are numbered only and its page has no caption; Chickasaw shows no case or parties: their sales load with no parties (property address only). |
+
+### Judgment amounts and recorder indexes (2026-12-05)
+
+- **Harris County District Clerk civil judgments** (`tx.harris.district.civil_judgments`,
+  25,647 judgments): no free file has an amount. The monthly extracts and the field-code list
+  carry case, parties, judgment date and disposition only. Amounts are in the judgment
+  documents, which need a registered District Clerk account (a login): owner decision.
+- **Citrus County civil** (`fl.citrus.civil`, 25,549 judgments): the bulk export's docket
+  text states an amount on very few cases. `judgment.principal` is now filled only where a
+  docket line says "JUDGMENT AMOUNT $..." and there is exactly one such amount (19 judgments
+  in the current export). The judgments themselves are recorded in Official Records, whose
+  terms forbid automated access; route: a Chapter 119 records request.
+- **Recorder indexes**: Harris County Clerk built (`tx.harris.clerk.rp`); Wayne MI and
+  Miami-Dade are behind Cloudflare challenges and Citrus OR terms forbid automation. Details,
+  phase-2 and paid options: `recorder-sources.md`, "Mortgage and release coverage, priority
+  counties".
