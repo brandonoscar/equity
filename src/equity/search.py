@@ -40,7 +40,7 @@ import json
 import sys
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -1153,6 +1153,31 @@ def address_search(
     return {"parcels": parcels, "parties": parties}
 
 
+def judgments_from(con: duckdb.DuckDBPyConnection) -> str:
+    """The judgment tables as one relation: judgments_ranked (recorded judgment liens of leads)
+    and, when built, court_judgments (court cases matched to owners), by column name."""
+    if not _has(con, "judgments_ranked"):
+        raise LookupError("no judgments table: run `search_index compact --only judgments_ranked`")
+    if _has(con, "court_judgments"):
+        return ("(SELECT * FROM judgments_ranked UNION ALL BY NAME "
+                "SELECT * FROM court_judgments)")  # fmt: skip
+    return "judgments_ranked"
+
+
+def add_clock(rows: list[dict[str, Any]], as_of: date | None = None) -> list[dict[str, Any]]:
+    """Each row's last day to enforce and last day of the lien under the confirmed state rule
+    (config/sol.yaml, equity.collect.clock), and days left to each; null with no rule."""
+    from equity.collect import clock
+
+    for r in rows:
+        if r.get("state") and r.get("recorded_on"):
+            c = clock(r["state"], r["recorded_on"], as_of or datetime.now(UTC).date())
+            r.update({k: c[k] for k in ("enforce_until", "enforce_days_left", "lien_until",
+                                        "lien_days_left")})  # fmt: skip
+            r["sol_statute"] = c["statute"]
+    return rows
+
+
 def judgments(
     con: duckdb.DuckDBPyConnection,
     state: str | None = None,
@@ -1161,15 +1186,19 @@ def judgments(
     grades: Iterable[str] = ("A",),
     on_parcel_only: bool = False,
     limit: int = 25,
+    kinds: Iterable[str] | None = None,
+    include_satisfied: bool = False,
 ) -> list[dict[str, Any]]:
-    """The stored judgments table (search_index.store_judgments): open judgment documents of
-    graded leads, best recoverable first (the smaller of the amount and the equity behind
-    the lien on the debtor's own parcel), with creditor and its type, age and years left,
-    senior debt itemized, value basis and year, homestead, transfers, bankruptcy, gate and
-    death flags, and refs. Restricted kinds and names on a suppression list are left out.
-    Raises LookupError when the index has no judgments table (compact builds it)."""
-    if not _has(con, "judgments_ranked"):
-        raise LookupError("no judgments table: run `search_index compact --only judgments_ranked`")
+    """Open judgments backed by the debtor's property, best recoverable first, then largest:
+    the stored judgments table (search_index.store_judgments: recorded judgment liens of
+    leads) and court_judgments (court cases matched to owners by name, equity.court_judgments),
+    with creditor and its type, age and years left, the statute dates (add_clock), senior debt
+    itemized, value basis and year, homestead, transfers, bankruptcy, gate and death flags,
+    and refs. kinds filters debt_kind (court_judgment: court money judgments only). A court
+    judgment whose docket records a satisfaction or a vacatur is left out unless
+    include_satisfied. Restricted kinds and names on a suppression list are left out. Raises
+    LookupError when the index has no judgments table (compact builds it)."""
+    src = judgments_from(con)
     conds, params = [f"grade IN {_in(grades)}"], list[Any]()
     if state:
         conds.append("state = ?")
@@ -1182,17 +1211,21 @@ def judgments(
         params.append(creditor_type)
     if on_parcel_only:
         conds.append("parcel_uid IS NOT NULL")
+    if kinds:
+        conds.append(f"debt_kind IN {_in(kinds)}")
+    if not include_satisfied and "court_judgments" in src:
+        conds.append("satisfied_on IS NULL AND vacated_on IS NULL")
     where = " AND ".join(conds) + not_restricted("source_id")
     keys = suppression_keys()
     cur = con.execute(f"""
-        SELECT * FROM judgments_ranked WHERE {where}
+        SELECT * FROM {src} WHERE {where}
         ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
     while len(out) < limit and (rows := cur.fetchmany(500)):
         out += [r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                 if not suppressed(r["debtor_name"], keys)]  # fmt: skip
-    return out[:limit]
+    return add_clock(out[:limit])
 
 
 def _print_judgments(rows: list[dict[str, Any]]) -> None:
@@ -1205,8 +1238,15 @@ def _print_judgments(rows: list[dict[str, Any]]) -> None:
         print(
             f"     {r['doc_type']} {r['recorded_on']} {_money(r['amount'])} "
             f"held by {', '.join(r['creditors'] or ['?'])} ({r['creditor_type']}); "
-            f"{r['years_left'] if r['years_left'] is not None else '?'} yrs left"
+            f"{r['years_left'] if r['years_left'] is not None else '?'} yrs left; "
+            f"enforce until {r.get('enforce_until') or '?'}, lien until "
+            f"{r.get('lien_until') or '?'}"
         )
+        if r.get("case_number"):
+            print(
+                f"     case {r['court_id']} {r['case_number']} ({r.get('nature_of_suit') or ''}"
+                f"; {r.get('case_status') or ''}); amount from {r.get('amount_basis')}"
+            )
         print(
             f"     parcel {r['parcel_uid'] or '-'}: {_money(r['parcel_value']) or '?'} "
             f"{r['value_basis'] or ''} {r['value_tax_year'] or ''}; {seniors} senior "
@@ -1447,6 +1487,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         help="one judgment's collectability sheet (clock, state law, owners)",
     )
     ap.add_argument("--min-amount", type=float)
+    ap.add_argument("--grades", default="A", help="with --judgments: grades, e.g. ABC")
+    ap.add_argument(
+        "--court-only", action="store_true", help="with --judgments: court money judgments only"
+    )
     ap.add_argument("--creditor-type", choices=("government", "private", "unknown"))
     ap.add_argument("--zip")
     ap.add_argument("--city")
@@ -1505,7 +1549,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     elif args.judgments:
         try:
             rows = judgments(con, None if args.judgments.upper() == "ALL" else args.judgments,
-                             args.min_amount, args.creditor_type, limit=args.limit)  # fmt: skip
+                             args.min_amount, args.creditor_type, tuple(args.grades.upper()),
+                             limit=args.limit,
+                             kinds=("court_judgment",) if args.court_only else None)  # fmt: skip
         except LookupError as e:
             print(e, file=sys.stderr)
             return 1

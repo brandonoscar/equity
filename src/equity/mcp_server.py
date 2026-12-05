@@ -60,10 +60,13 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "judgments", "description": "Open judgments backed by the debtor's property, best "
      "recoverable first: creditor and its type, age and years left to enforce, identity grade "
      "and evidence, senior debt itemized, value basis and year, equity behind the lien, "
-     "homestead, transfers, bankruptcy, gate. Grade A by default.",
+     "homestead, transfers, bankruptcy, gate, the statute dates (enforce_until, lien_until). "
+     "Court money judgments (court_only) come from court cases matched to owners by name. "
+     "Grade A by default.",
      "inputSchema": {"type": "object", "properties": {
          "state": _STR, "min_amount": {"type": "number"}, "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
+         "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
          "limit": _INT}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
@@ -155,7 +158,9 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "judgments":
             return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
-                               min(int(a.get("limit") or 25), 200))  # fmt: skip
+                               min(int(a.get("limit") or 25), 200),
+                               ("court_judgment",) if a.get("court_only") else None,
+                               bool(a.get("include_satisfied")))  # fmt: skip
         if name == "judgment":
             from equity.collect import judgment_sheet
 

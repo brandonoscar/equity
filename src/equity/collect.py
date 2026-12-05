@@ -33,7 +33,7 @@ from typing import Any
 
 import duckdb
 
-from equity.search import _has, _rows, show_parcel
+from equity.search import _rows, judgments_from, show_parcel
 from equity.search_index import not_restricted
 
 # The draft rules shown per state, in this order (state_rules_proposed.yaml rule keys).
@@ -159,9 +159,8 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
                    config_dir: Path | None = None) -> dict[str, Any] | None:  # fmt: skip
     """The collectability sheet for one judgment_ref (judgments_ranked), or None when there
     is no such judgment (or it is a restricted kind). Raises LookupError without the table."""
-    if not _has(con, "judgments_ranked"):
-        raise LookupError("no judgments table: run `search_index compact --only judgments_ranked`")
-    rows = _rows(con, f"SELECT * FROM judgments_ranked WHERE judgment_ref = ?"  # noqa: S608
+    src = judgments_from(con)
+    rows = _rows(con, f"SELECT * FROM {src} WHERE judgment_ref = ?"  # noqa: S608
                       f"{not_restricted('source_id')} ORDER BY parcel_uid", [ref])  # fmt: skip
     if not rows:
         return None
@@ -173,6 +172,19 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
         "debtor_name", "name_key", "name_records_in_state", "grade", "grade_rule", "lead_id",
         "owner_refs")}  # fmt: skip
     record["amount_note"] = "the amount the source states as owed at its last extract"
+    for k in (
+        "court_id",
+        "case_number",
+        "case_type",
+        "nature_of_suit",
+        "case_status",
+        "amount_basis",
+        "satisfied_on",
+        "satisfaction_text",
+        "vacated_on",
+    ):
+        if k in j:
+            record[k] = j[k]
     money = [{k: r.get(k) for k in ("parcel_uid", "parcel_value", "value_basis",
                                     "value_tax_year", "mortgages_recorded", "senior_items",
                                     "senior_known", "senior_unknown", "equity_behind_lien",

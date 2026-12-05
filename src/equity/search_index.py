@@ -1868,6 +1868,12 @@ def store_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
 LEADS_BUCKET = 25_000  # candidates per leads chunk: New York's 283k at once ran out of disk
 
 
+def _store_court_judgments(con: duckdb.DuckDBPyConnection) -> int:
+    from equity.court_judgments import store_court_judgments
+
+    return store_court_judgments(con)
+
+
 def store_recorder_coverage(con: duckdb.DuckDBPyConnection) -> int:
     """recorder_counties: the county FIPS codes (first 5 of parcel_uid) where the index holds
     recorded mortgages, deeds of trust or releases. Elsewhere senior debt on a parcel is
@@ -1947,6 +1953,12 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 store_recorder_coverage(con)
                 store_judgments(con, log=print)
                 continue
+            if table == "court_judgments":
+                from equity.court_judgments import store_court_judgments
+
+                store_recorder_coverage(con)
+                store_court_judgments(con, log=print)
+                continue
             if table == "doc_parties":
                 build_doc_parties(con)
                 continue
@@ -1974,6 +1986,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_leads(con)
     build_doc_parties(con)
     store_judgments(con)
+    _store_court_judgments(con)
     build_party_names(con)
 
 
@@ -2043,6 +2056,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     store_recorder_coverage(con)
     store_leads(con)
     store_judgments(con)
+    _store_court_judgments(con)
     con.close()
     tmp.replace(db)
     shutil.rmtree(work, ignore_errors=True)
