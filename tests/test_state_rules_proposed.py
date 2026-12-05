@@ -111,3 +111,12 @@ def test_review_page_has_a_section_per_state() -> None:
     assert "approved_by" in text
     for state, block in load()["states"].items():
         assert f"## {block['name']} ({state})" in text, state
+
+
+def test_review_page_is_generated_from_the_draft(capsys: pytest.CaptureFixture[str]) -> None:
+    from equity import state_rules_page
+
+    assert state_rules_page.main() == 0
+    assert capsys.readouterr().out == DOC.read_text(encoding="utf-8"), (
+        "run: uv run python -m equity.state_rules_page > docs/state_rules_draft.md"
+    )

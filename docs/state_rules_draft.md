@@ -6,7 +6,7 @@ How to review: mark each row in the last column (OK, or the corrected value and 
 
 Confidence: **high** = statute text read (official site, or a verbatim copy that names the official source); **medium** = secondary source, or statute text from an older copy (dated in the note); **low** = unclear or not verified. Lien method codes: D = docketing by the court clerk, R = recording in the land records, C = certificate filed with the court clerk (Ohio), E = recorded execution only, X = no general judgment lien.
 
-Source data: `config/state_rules_proposed.yaml` (this page is generated from it). Homestead amounts repeat `config/exemptions_proposed.yaml`; the one-line 51-state summary stays in `config/sol_proposed.yaml`.
+Source data: `config/state_rules_proposed.yaml` (this page is generated from it; `uv run python -m equity.state_rules_page > docs/state_rules_draft.md`). Homestead amounts repeat `config/exemptions_proposed.yaml`; the one-line 51-state summary stays in `config/sol_proposed.yaml`.
 
 ## Federal rules (all states)
 
