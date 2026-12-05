@@ -94,16 +94,32 @@ SELECT DISTINCT d.*, cj.state FROM _cj_parties d JOIN _cj cj USING (source_id, c
 WHERE d.side = 'debtor' AND d.name_key IS NOT NULL AND len(string_split(d.name_key, ' ')) >= 2
   AND coalesce(d.name_flag, '') NOT IN ('placeholder', 'government');
 
+CREATE OR REPLACE TEMP TABLE _cj_keys AS SELECT DISTINCT name_key FROM _cj_debtors;
+
+CREATE OR REPLACE TEMP TABLE _cj_names AS  -- staged: each join builds on the small side
+SELECT n.source_id, n.party_id, n.name_key, n.address_id
+FROM names n JOIN _cj_keys k USING (name_key);
+
+CREATE OR REPLACE TEMP TABLE _cj_own AS
+SELECT n.name_key, o.source_id, o.party_id, o.parcel_uid, n.address_id
+FROM owners o JOIN _cj_names n ON o.source_id = n.source_id AND o.party_id = n.party_id;
+
 CREATE OR REPLACE TEMP TABLE _cj_owners AS
-SELECT n.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
+WITH pc AS (
+    SELECT p.source_id, p.parcel_uid, p.situs_address_id FROM parcels p
+    JOIN (SELECT DISTINCT source_id, parcel_uid FROM _cj_own) u USING (source_id, parcel_uid)
+), ids AS (
+    SELECT address_id FROM _cj_own WHERE address_id IS NOT NULL
+    UNION SELECT situs_address_id FROM pc WHERE situs_address_id IS NOT NULL
+), ad AS (
+    SELECT a.address_id, a.street_key, a.zip5 FROM addresses a JOIN ids USING (address_id)
+)
+SELECT o.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
        ma.street_key AS m_street, ma.zip5 AS m_zip, sa.street_key AS s_street, sa.zip5 AS s_zip
-FROM names n
-JOIN owners o ON o.source_id = n.source_id AND o.party_id = n.party_id
-JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
-LEFT JOIN addresses ma ON ma.address_id = n.address_id
-LEFT JOIN parcels pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
-LEFT JOIN addresses sa ON sa.address_id = pc.situs_address_id
-WHERE n.name_key IN (SELECT DISTINCT name_key FROM _cj_debtors);
+FROM _cj_own o JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
+LEFT JOIN ad ma ON ma.address_id = o.address_id
+LEFT JOIN pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
+LEFT JOIN ad sa ON sa.address_id = pc.situs_address_id;
 
 CREATE OR REPLACE TEMP TABLE _cj_match AS
 WITH m AS (
