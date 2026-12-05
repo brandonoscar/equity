@@ -65,6 +65,13 @@ TOOLS: list[dict[str, Any]] = [
          "state": _STR, "min_amount": {"type": "number"}, "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "limit": _INT}}},
+    {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
+     "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
+     "days left), draft state rules with cites, the proposed homestead exemption, each "
+     "parcel's county, owners and whether their name matches the debtor, senior debt, "
+     "equity, flags, and a list of what is unknown.",
+     "inputSchema": {"type": "object", "required": ["ref"], "properties": {
+         "ref": _STR, "as_of": _STR}}},
     {"name": "facts", "description": "The deterministic fact sheet for one lead (lead_id from "
      "leads), for scoring with the score-rubric skill.",
      "inputSchema": {"type": "object", "required": ["lead_id"], "properties": {"lead_id": _INT}}},
@@ -149,6 +156,11 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
                                min(int(a.get("limit") or 25), 200))  # fmt: skip
+        if name == "judgment":
+            from equity.collect import judgment_sheet
+
+            day = date.fromisoformat(a["as_of"]) if a.get("as_of") else None
+            return judgment_sheet(con, str(a["ref"]), day)
         if name == "facts":
             return facts_mod.fact_sheet(con, int(a["lead_id"]))
         if name == "address":

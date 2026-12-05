@@ -167,3 +167,58 @@ def test_judgments_in_buckets_match(con: Any, monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(si, "JUDGMENTS_BUCKET", 1)
     si.store_judgments(con)
     assert con.execute(sql).fetchall() == whole
+
+
+def _rules(tmp: Path, sol: dict[str, Any]) -> Path:
+    import yaml
+
+    d = tmp / "cfg"
+    d.mkdir(exist_ok=True)
+    (d / "sol.yaml").write_text(yaml.safe_dump({"states": {"OH": sol}}))
+    (d / "state_rules_proposed.yaml").write_text(yaml.safe_dump({"status": "draft_for_approval",
+        "states": {"OH": {"rules": {"judgment_lien_years": {"value": 5, "cite": "TEST 1",
+                                                             "confidence": "high",
+                                                             "approved_by": None}}}}}))  # fmt: skip
+    (d / "exemptions_proposed.yaml").write_text(yaml.safe_dump({"states": {"OH": {
+        "homestead_vs_judgment_creditor": "$1 test", "kind": "capped", "cap_usd": 1,
+        "statute": "TEST 2", "verified": False}}}))  # fmt: skip
+    return d
+
+
+def test_collectability_sheet(con: Any, tmp_path: Path) -> None:
+    """One judgment's sheet: the confirmed rule applied to its date, draft law with cites,
+    the parcel's county and owners by name, and the unknowns named."""
+    from datetime import date
+
+    from equity import collect
+
+    collect._config.cache_clear()
+    cfg = _rules(tmp_path, {"judgment_enforceable_years": 5, "lien_years": 5, "renewable": True,
+                            "statute": "TEST 1", "confirmed_by": "test"})  # fmt: skip
+    s = collect.judgment_sheet(con, f"{LIENS}:i1", date(2026, 1, 15), cfg)
+    assert s is not None
+    c = s["clock"]
+    assert c["confirmed"] and c["enforce_until"] == date(2029, 1, 15)
+    assert c["lien_until"] == date(2029, 1, 15) and c["lien_days_left"] == 1096
+    assert s["state_law"]["rules"]["judgment_lien_years"]["value"] == 5
+    assert s["state_law"]["homestead"]["statute"] == "TEST 2"
+    (p,) = s["property"]
+    assert p["parcel_uid"] == "39001-0001" and p["county"] == "Adams County"
+    assert [o["same_name_key_as_debtor"] for o in p["owners"]] == [True]
+    released = {d["instrument_uid"]: d["released"] for d in p["documents"]}
+    assert released["i2"] and not released["i1"]
+    assert s["money"][0]["recoverable"] == 25000
+    assert "homestead exemption is proposed research, not verified" in s["unknown"]
+    # no confirmed rule: no dates, and the gap is named
+    collect._config.cache_clear()
+    (tmp_path / "x").mkdir()
+    cfg2 = _rules(
+        tmp_path / "x", {"judgment_enforceable_years": 5, "statute": None, "confirmed_by": None}
+    )
+    s2 = collect.judgment_sheet(con, f"{LIENS}:i6", date(2026, 1, 15), cfg2)
+    assert s2 is not None and s2["clock"]["enforce_until"] is None
+    assert any(u.startswith("no confirmed enforcement rule") for u in s2["unknown"])
+    assert any("mortgages are not loaded" in u for u in s2["unknown"])
+    assert collect.judgment_sheet(con, f"{LIENS}:nope") is None
+    assert any(t["name"] == "judgment" for t in mcp_server.TOOLS)
+    collect._config.cache_clear()

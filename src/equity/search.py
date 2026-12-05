@@ -1441,6 +1441,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--address")
     ap.add_argument("--docket", metavar="WORDS", help="full-text search of docket entries")
     ap.add_argument("--judgments", metavar="STATE", help="ranked open judgments (ALL: any state)")
+    ap.add_argument(
+        "--judgment",
+        metavar="JUDGMENT_REF",
+        help="one judgment's collectability sheet (clock, state law, owners)",
+    )
     ap.add_argument("--min-amount", type=float)
     ap.add_argument("--creditor-type", choices=("government", "private", "unknown"))
     ap.add_argument("--zip")
@@ -1450,7 +1455,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--grade", nargs=2, metavar=("DEBTOR_REF", "OWNER_REF"),
                     help="identity grade for a debtor record and an owner record")  # fmt: skip
     ap.add_argument("--parcel", help="parcel_uid, or the parcel id as the county prints it")
-    ap.add_argument("--as-of", type=date.fromisoformat, help="with --parcel: owners on this date")
+    ap.add_argument(
+        "--as-of",
+        type=date.fromisoformat,
+        help="with --parcel: owners on this date; with --judgment: days count to it",
+    )
     ap.add_argument("--hops", type=int, default=2)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--bench", type=int, metavar="N", help="recall and latency on N names")
@@ -1478,6 +1487,21 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         out = asdict(out)
     elif args.address:
         out = address_search(con, args.address, args.zip, args.city, args.limit)
+    elif args.judgment:
+        from equity.collect import judgment_sheet, print_sheet
+
+        try:
+            sheet = judgment_sheet(con, args.judgment, args.as_of)
+        except LookupError as e:
+            print(e, file=sys.stderr)
+            return 1
+        if sheet is None:
+            print(f"no judgment {args.judgment}", file=sys.stderr)
+            return 1
+        if not args.json:
+            print_sheet(sheet)
+            return 0
+        out = sheet
     elif args.judgments:
         try:
             rows = judgments(con, None if args.judgments.upper() == "ALL" else args.judgments,

@@ -236,6 +236,24 @@ value minus only what is senior to it) and ranks on it where known. The `forensi
 skill and the `asset-trace` workflow (gather, investigate, a skeptic per finding, dossier
 under `data/derived/forensic/`) build on these; the `equity-tools` MCP server exposes them.
 
+## Judgments and their collectability
+
+`--judgments STATE|ALL` lists the stored `judgments_ranked` table (one row per open judgment of
+an A or B lead: creditor and its type, grade and rule, name frequency, senior debt itemized,
+value basis and tax year, equity behind the lien and the recoverable amount where the
+county's mortgages are loaded, years left, homestead, deeds after the debt, bankruptcy).
+Filters: `--min-amount`, `--creditor-type`. MCP tool `judgments`.
+
+`--judgment <judgment_ref> [--as-of DATE]` (MCP tool `judgment`, module `equity.collect`) is
+one judgment's collectability sheet: the confirmed state rule (`config/sol.yaml`) applied to
+the record's date (last day to enforce, last day of the lien, days left to each), the draft
+state rules with cites and confidence (`config/state_rules_proposed.yaml`, none approved yet),
+the proposed homestead exemption (`config/exemptions_proposed.yaml`, unverified), each
+parcel's county, situs, land use, values, owners with their names and whether each owner's
+name key equals the debtor's, the documents on the parcel, and a closing list of everything
+it could not fill. It states dates and rules, never "collectable" or "expired"; the amount is
+what the source said was owed at its last extract, so re-pull the record before acting.
+
 ## Docket text search
 
 `uv run python -m equity.search --docket "final judgment" [--state FL] [--json]` searches the
