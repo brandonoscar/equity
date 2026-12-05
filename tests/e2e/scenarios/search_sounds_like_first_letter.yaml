@@ -1,0 +1,20 @@
+name: search_sounds_like_first_letter
+doc: 'A first letter spelled another way that sounds the same (PH = F, CHR = KR, C = K before
+  A/O/U) still finds the name: rule sounds_like. Soundex alone keeps the first letter and
+  misses these.'
+sources:
+  oh.testsearch.parcels:
+    party:
+    - party_id: p1
+      raw_name: TESTOWNER FLOYD FRAZIER
+    - party_id: p2
+      raw_name: TESTOWNER CHRISTINE CARTER
+expect:
+- search:
+    query: TESTOWNER PHLOYD PHRAZIER
+    top: oh.testsearch.parcels:p1
+    rule: sounds_like
+- search:
+    query: TESTOWNER KRISTINE KARTER
+    top: oh.testsearch.parcels:p2
+    rule: sounds_like

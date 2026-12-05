@@ -117,6 +117,7 @@ sources:
   pa.philadelphia.li_fines: code_enforcement_charge
   oh.cincinnati.lot_abatement: code_enforcement_charge
   az.tucson.code_liens: code_enforcement_lien
+  ky.louisville.code_liens: code_enforcement_lien
   fl.lee.nuisance_liens: code_enforcement_lien
   fl.miami_dade.code_liens: code_enforcement_lien
   fl.miami_dade.code_collections: code_enforcement_lien
@@ -339,6 +340,9 @@ sources:
   ma.boston.tax_takings: tax_lien
   dc.otr.tax_lien_sale: tax_lien
   ky.jefferson.delinquent_tangible_bills: tax_delinquency
+  # this branch's debt lists with no successor on main (verified 2026-11-25)
+  al.shelby.tax_sale_parcels: tax_delinquency
+  ky.jefferson.tax_sale_bills: tax_delinquency
   # County and municipal tax lists parsed from PDF and HTML (Erie, Sedgwick, North Bergen, Wayne)
   ny.erie.in_rem_delinquent_taxes: tax_lien
   ks.sedgwick.delinquent_real_estate: tax_delinquency

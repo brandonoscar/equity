@@ -16,6 +16,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
+from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
     CookBurials,
@@ -74,6 +75,7 @@ from equity.adapters.hi.maui_owners import MauiOwners
 from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
+from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
@@ -139,6 +141,7 @@ _ALL: tuple[type[Adapter], ...] = (
     NDWVBankruptcyRSS,
     *all_state_adapters(),
     *all_api_parcel_adapters(),
+    *all_csv_parcel_adapters(),
     *all_zoning_adapters(),
     *all_lien_adapters(),
     *all_deed_adapters(),
@@ -151,6 +154,7 @@ _ALL: tuple[type[Adapter], ...] = (
     TexasStratMapParcels,
     *CAD_ROLLS,  # Dallas, Harris and Travis appraisal district roll exports
     CookCountyParcels,
+    IndianaDLGFParcels,
     PolkCountyParcels,
     AcrisRealProperty,
     NycCondoUnits,

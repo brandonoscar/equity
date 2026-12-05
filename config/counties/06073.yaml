@@ -11,6 +11,7 @@ page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "073"}
 fields:
+  tax_year: {as_retrieved: true}   # no roll-year field: values as observed on retrieval
   parcel_id: apn
   situs_line1: [situs_address, situs_fraction, situs_pre_dir, situs_street, situs_suffix,
                 situs_post_dir, situs_suite]
@@ -43,7 +44,7 @@ deed_types:
   "6": [OTHER, "Other recorded document (trustee's deed)"]
   "7": [OTHER, "Recorded document of unknown type"]
   "8": [LAND_CONTRACT, "Recorded contract"]
-value_basis: "asr_land / asr_impr / asr_total = Assessor's enrolled land, improvement and total values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value). ownerocc Y/N = owner-occupied (homeowners' exemption), mapped as homestead. No tax-year field. docnmbr / docdate / doctype = the Assessor's last recorded document for the parcel (number as published, MMDDYY recording date read with century pivot 40, SanGIS DOCTYPE code), written as an instrument linked to the parcel (no parties, no price)."
+value_basis: "asr_land / asr_impr / asr_total = Assessor's enrolled land, improvement and total values (Proposition 13 assessed values: base-year value plus at most 2% a year, not market value). ownerocc Y/N = owner-occupied (homeowners' exemption), mapped as homestead. No tax-year field: tax_year is {as_retrieved: true}, values recorded as observed on the retrieval date (tax_year = that year, valid_from = that date), not a guessed roll year. docnmbr / docdate / doctype = the Assessor's last recorded document for the parcel (number as published, MMDDYY recording date read with century pivot 40, SanGIS DOCTYPE code), written as an instrument linked to the parcel (no parties, no price)."
 terms:
   url: https://geo.sandag.org/server/rest/services/Hosted/Parcels/FeatureServer/0
   summary: "SANDAG regional GIS server, public, no login, token or fee. Layer copyright: 'SanGIS using legal recorded data provided by the County Recorders and Assessor's Office.' The AGOL description of the same SanGIS layer refers users to the SanGIS end user agreement and disclaimer on www.sangis.org; that site is an ArcGIS Hub app and served no readable agreement text to a plain fetch on 2026-11-23 or 2026-12-02 (unread). Layer metadata use limitation (read 2026-12-02): 'Data is generalized and created for use in regional projects. Please refer to SanGIS data end user use agreement and disclaimer which is available on the SanGIS website'; no resale, redistribution, commercial-use or mailing-list clause in the metadata. No owner names are in this layer. geo.sandag.org/robots.txt answers 404 (RFC 9309: no rules) on 2026-12-02."

@@ -160,16 +160,26 @@ def test_freshness_check_can_be_turned_off(tmp_path: Path) -> None:
 
 
 def test_shipped_config_is_undecided_and_unverified_values_are_ignored() -> None:
-    """The repo's config leaves every owner decision null, so nothing is eligible, and the
-    research drafts (sol_proposed, unverified exemptions) never feed the gate."""
+    """The repo's config leaves the gate's own owner decisions null, so nothing is eligible;
+    a state's judgment limit feeds the gate only where sol.yaml cites the statute and names
+    who confirmed it (the owner promoted some states' research that way), and the research
+    drafts (sol_proposed, unverified exemptions) never feed it."""
     data = yaml.safe_load((CONFIG_DIR / "action_gate.yaml").read_text())
     assert data["freshness"]["max_age_days"] is None
-    assert set(data["licensing"]) == set(yaml.safe_load(
-        (CONFIG_DIR / "sol.yaml").read_text())["states"])  # fmt: skip
-    for st in ("TX", "NY", "CA"):
+    sol = yaml.safe_load((CONFIG_DIR / "sol.yaml").read_text())["states"]
+    assert set(data["licensing"]) == set(sol)
+    exemptions = yaml.safe_load(
+        (CONFIG_DIR / "exemptions_proposed.yaml").read_text()).get("states") or {}  # fmt: skip
+    for st, entry in sol.items():
+        entry = entry or {}
+        confirmed = bool(entry.get("statute") and entry.get("confirmed_by"))
         r = gate.load_rules(st)
-        assert r.licensing is None and r.max_age_days is None and r.judgment_years is None
-        assert r.homestead_blocks_lien is None and r.exemption_kind is None
+        assert r.licensing is None and r.max_age_days is None
+        assert r.judgment_years == (entry.get("judgment_enforceable_years") if confirmed else None)
+        assert r.homestead_blocks_lien == (entry.get("homestead_blocks_lien") if confirmed
+                                           else None)  # fmt: skip
+        if (exemptions.get(st) or {}).get("verified") is not True:
+            assert r.exemption_kind is None and r.exemption_cap_usd is None
 
 
 def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:

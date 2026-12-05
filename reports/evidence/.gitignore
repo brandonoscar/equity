@@ -1,0 +1,6 @@
+# Query results and built pages hold real names: never commit them.
+node_modules/
+.evidence/
+build/
+.svelte-kit/
+package-lock.json

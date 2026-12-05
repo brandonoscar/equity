@@ -7,7 +7,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from equity import search
+from equity import run_search as search
 
 
 def _lake(tmp_path: Path) -> Path:
