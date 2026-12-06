@@ -72,7 +72,7 @@ def _check(name: str, status: str, fact: str) -> dict[str, str]:
 
 def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[dict[str, str]]:
     """The checklist for one row (with its statute dates already added: search.add_clock)."""
-    court = r.get("debt_kind") == "court_judgment"
+    court = r.get("doc_type") == "COURT_JUDGMENT"  # a court_judgments row: a case, no recording
     status = str(r.get("case_status") or "")
     out = []
     g = r.get("grade")

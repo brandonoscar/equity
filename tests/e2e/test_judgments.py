@@ -376,7 +376,7 @@ def test_collect_grade_fails_non_money_cases() -> None:
     from equity.collect_grade import checks, grade, rubric
 
     cfg = rubric()
-    base = {"debt_kind": "court_judgment", "grade": "A", "state": "FL", "homestead": False,
+    base = {"doc_type": "COURT_JUDGMENT", "grade": "A", "state": "FL", "homestead": False,
             "case_status": "CLOSED - DISPOSED BY JUDGE", "parcel_uid": "12017-0001"}  # fmt: skip
     for suit, want in (("HOMESTEAD FC>50 <249", "fail"), ("EMINENT DOMAIN MAIN", "fail"),
                        ("COUNTY CIVIL $8,001 TO $15,000", "pass")):  # fmt: skip
