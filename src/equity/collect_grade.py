@@ -6,8 +6,12 @@ DRAFT until approved), the facts are the rows'. Each check answers pass, fail or
 names the fact it read; unknown means the fact is not collected yet, never that it is fine.
 
   identity        the matcher's grade: A pass; B or C unknown (and they cap the grade)
-  money_judgment  the case is not a foreclosure, eminent domain, quiet title, eviction or
-                  other non-money case (non_money_suit on its nature of suit or case type)
+  money_judgment  a court judgment for money against the debtor: its debt kind is one of
+                  money_judgment_kinds (not a tax lien, tax suit, administrative fine or code
+                  lien) or, from a recorder index, its document is a recorded judgment
+                  (recorded_judgment_doc_types); its source is not in non_money_sources; and
+                  its case is not a foreclosure, eminent domain, quiet title, eviction or
+                  other non-money case
   amount          the amount owed is in the source
   standing        not satisfied, vacated, dismissed or closed for bankruptcy (fail); a case
                   status showing a disposition (pass); recorded judgment liens pass
@@ -78,14 +82,27 @@ def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[d
     g = r.get("grade")
     out.append(_check("identity", "pass" if g == "A" else "unknown" if g in ("B", "C")
                       else "fail", f"grade {g} {r.get('grade_rule')}"))  # fmt: skip
-    if court:
+    dk, src = r.get("debt_kind"), r.get("source_id")
+    doc = r.get("doc_type")
+    if dk in cfg.get("recorded_kinds", []) and dk not in cfg["money_judgment_kinds"]:
+        ok = doc in cfg.get("recorded_judgment_doc_types", [])
+        why = f"{dk}: recorded {doc}" + ("" if ok else ", not a judgment")
+        out.append(_check("money_judgment", "pass" if ok else "fail", why))
+    elif dk is None:
+        out.append(_check("money_judgment", "unknown",
+                          f"{src}: no debt kind in config/debt_kinds.yaml"))  # fmt: skip
+    elif dk not in cfg["money_judgment_kinds"]:
+        out.append(_check("money_judgment", "fail", f"debt kind {dk}, not a court money judgment"))
+    elif src in cfg["non_money_sources"]:
+        out.append(_check("money_judgment", "fail", f"{src}: {cfg['non_money_sources'][src]}"))
+    elif court:
         kind = " / ".join(str(r.get(k)) for k in ("nature_of_suit", "case_type") if r.get(k))
         bad = bool(kind) and any(re.search(cfg["non_money_suit"], str(r.get(k) or ""), re.I)
                                  for k in ("nature_of_suit", "case_type"))  # fmt: skip
         out.append(_check("money_judgment", "fail" if bad else "pass" if kind else "unknown",
                           f"case {kind or 'type not given'}"))  # fmt: skip
     else:
-        out.append(_check("money_judgment", "pass", f"recorded {r.get('doc_type')}"))
+        out.append(_check("money_judgment", "pass", f"{dk}: recorded {r.get('doc_type')}"))
     amt = r.get("amount")
     basis = r.get("amount_basis") or "source"
     out.append(_check("amount", "unknown", "amount not in the source") if amt is None else

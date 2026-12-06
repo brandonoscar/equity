@@ -376,11 +376,35 @@ def test_collect_grade_fails_non_money_cases() -> None:
     from equity.collect_grade import checks, grade, rubric
 
     cfg = rubric()
-    base = {"doc_type": "COURT_JUDGMENT", "grade": "A", "state": "FL", "homestead": False,
-            "case_status": "CLOSED - DISPOSED BY JUDGE", "parcel_uid": "12017-0001"}  # fmt: skip
+    base = {"doc_type": "COURT_JUDGMENT", "debt_kind": "court_judgment", "grade": "A",
+            "state": "FL", "homestead": False, "case_status": "CLOSED - DISPOSED BY JUDGE",
+            "parcel_uid": "12017-0001"}  # fmt: skip
     for suit, want in (("HOMESTEAD FC>50 <249", "fail"), ("EMINENT DOMAIN MAIN", "fail"),
+                       ("REAL PROPERTY <50000", "fail"),
                        ("COUNTY CIVIL $8,001 TO $15,000", "pass")):  # fmt: skip
         cl = checks({**base, "nature_of_suit": suit}, 1, cfg)
         money = next(c for c in cl if c["check"] == "money_judgment")
         assert money["status"] == want, suit
         assert (grade(cl, "A", cfg) == "F") is (want == "fail")
+
+
+def test_collect_grade_money_judgments_only() -> None:
+    """Only court money judgments pass: tax suits, administrative fines, liens and code charges
+    fail (F); a recorder index row passes only when its document is a recorded judgment."""
+    from equity.collect_grade import checks, rubric
+
+    cfg = rubric()
+
+    def money(**row: object) -> str:
+        cl = checks({"grade": "A", "parcel_uid": "12017-0001", **row}, 1, cfg)
+        return next(c["status"] for c in cl if c["check"] == "money_judgment")
+
+    assert money(debt_kind="court_judgment", source_id="tx.harris.tax_judgments",
+                 doc_type="JUDGMENT_LIEN") == "fail"  # fmt: skip
+    assert money(debt_kind="administrative_judgment", doc_type="JUDGMENT_LIEN") == "fail"
+    assert money(debt_kind="tax_lien", doc_type="TAX_LIEN") == "fail"
+    assert money(debt_kind="code_enforcement_charge", doc_type="LIEN") == "fail"
+    assert money(debt_kind="recorded_judgment_or_lien", doc_type="ABSTRACT_OF_JUDGMENT") == "pass"
+    assert money(debt_kind="recorded_judgment_or_lien", doc_type="FEDERAL_TAX_LIEN") == "fail"
+    assert money(debt_kind="court_judgment", doc_type="JUDGMENT_LIEN") == "pass"
+    assert money(debt_kind=None, source_id="xx.unlabelled", doc_type="JUDGMENT_LIEN") == "unknown"
