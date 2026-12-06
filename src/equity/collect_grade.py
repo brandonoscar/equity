@@ -6,6 +6,8 @@ DRAFT until approved), the facts are the rows'. Each check answers pass, fail or
 names the fact it read; unknown means the fact is not collected yet, never that it is fine.
 
   identity        the matcher's grade: A pass; B or C unknown (and they cap the grade)
+  money_judgment  the case is not a foreclosure, eminent domain, quiet title, eviction or
+                  other non-money case (non_money_suit on its nature of suit or case type)
   amount          the amount owed is in the source
   standing        not satisfied, vacated, dismissed or closed for bankruptcy (fail); a case
                   status showing a disposition (pass); recorded judgment liens pass
@@ -76,6 +78,14 @@ def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[d
     g = r.get("grade")
     out.append(_check("identity", "pass" if g == "A" else "unknown" if g in ("B", "C")
                       else "fail", f"grade {g} {r.get('grade_rule')}"))  # fmt: skip
+    if court:
+        kind = " / ".join(str(r.get(k)) for k in ("nature_of_suit", "case_type") if r.get(k))
+        bad = bool(kind) and any(re.search(cfg["non_money_suit"], str(r.get(k) or ""), re.I)
+                                 for k in ("nature_of_suit", "case_type"))  # fmt: skip
+        out.append(_check("money_judgment", "fail" if bad else "pass" if kind else "unknown",
+                          f"case {kind or 'type not given'}"))  # fmt: skip
+    else:
+        out.append(_check("money_judgment", "pass", f"recorded {r.get('doc_type')}"))
     amt = r.get("amount")
     basis = r.get("amount_basis") or "source"
     out.append(_check("amount", "unknown", "amount not in the source") if amt is None else

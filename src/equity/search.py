@@ -1233,7 +1233,8 @@ def judgments(
     where = " AND ".join(conds) + not_restricted("source_id")
     keys = suppression_keys()
     wanted = {g.upper() for g in collect_grades}
-    cur = con.execute(f"""
+    # its own cursor: the collect grade queries con between batches
+    cur = con.cursor().execute(f"""
         SELECT * FROM {src} WHERE {where}
         ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST,
                  parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip

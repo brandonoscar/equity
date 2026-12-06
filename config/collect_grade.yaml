@@ -11,6 +11,10 @@ approved_by: null
 # Case status text that ends a judgment (regex, case-insensitive, on case_status).
 dismissed_status: 'DISMISS'
 bankruptcy_status: 'BANKRUPTCY'
+# Nature of suit / case type text of a case that is not a money judgment against the debtor
+# (regex): foreclosures (the judgment is a sale of the parcel), eminent domain, quiet title,
+# evictions, non-monetary. Such a case fails the money_judgment check.
+non_money_suit: 'FORECL|\bFC\b|FC ?[<>]|EMINENT|QUIET TITLE|EVICTION|REMOVAL OF TENANT|NON.?MONETARY|REPLEVIN|PARTITION|^TFC$'
 # Case status text that shows a judgment was entered (regex); other statuses are unknown.
 disposed_status: 'DISPOSED BY|JUDGMENT'
 
@@ -25,5 +29,5 @@ identity_cap: {A: A, B: C, C: D}
 max_unknown: {A: 0, B: 2, C: 5}   # more than C's -> D
 
 # Checks that count. Remove one here to stop it counting (it is still shown).
-checks: [identity, amount, standing, enforce_window, lien_recorded, holder, senior_debt,
-         title, homestead, transfers, bankruptcy, deceased, licensing]
+checks: [identity, money_judgment, amount, standing, enforce_window, lien_recorded, holder,
+         senior_debt, title, homestead, transfers, bankruptcy, deceased, licensing]

@@ -335,7 +335,8 @@ def test_court_judgments(court: Any) -> None:
     assert b_zip["creditor_type"] == "government"
     assert f"{CIV}:c5" not in rows  # its docket records a satisfaction
     every = {r["judgment_ref"]: r for r in search.judgments(
-        court, "FL", grades=("A", "B", "C"), include_satisfied=True, collect_grades="ABCDF")}  # fmt: skip
+        court, "FL", grades=("A", "B", "C"), include_satisfied=True,
+        collect_grades="ABCDF")}  # fmt: skip
     assert str(every[f"{CIV}:c5"]["satisfied_on"]) == "2025-01-10"
     nobody = court.execute("SELECT grade, grade_rule, parcel_uid FROM court_judgments "
                            "WHERE judgment_ref = ?", [f"{CIV}:c4"]).fetchall()  # fmt: skip
@@ -368,3 +369,18 @@ def test_court_judgments(court: Any) -> None:
     jr = court.execute("SELECT grade, grade_rule FROM court_judgments WHERE judgment_ref = ?",
                        [f"{CIV}:c6"]).fetchall()  # fmt: skip
     assert jr == [(None, "no_owner_match")]
+
+
+def test_collect_grade_fails_non_money_cases() -> None:
+    """A foreclosure or eminent-domain case is not a money judgment against the debtor: F."""
+    from equity.collect_grade import checks, grade, rubric
+
+    cfg = rubric()
+    base = {"debt_kind": "court_judgment", "grade": "A", "state": "FL", "homestead": False,
+            "case_status": "CLOSED - DISPOSED BY JUDGE", "parcel_uid": "12017-0001"}  # fmt: skip
+    for suit, want in (("HOMESTEAD FC>50 <249", "fail"), ("EMINENT DOMAIN MAIN", "fail"),
+                       ("COUNTY CIVIL $8,001 TO $15,000", "pass")):  # fmt: skip
+        cl = checks({**base, "nature_of_suit": suit}, 1, cfg)
+        money = next(c for c in cl if c["check"] == "money_judgment")
+        assert money["status"] == want, suit
+        assert (grade(cl, "A", cfg) == "F") is (want == "fail")
