@@ -22,7 +22,9 @@
 # TODO(Brandon): confirm the mappings and the start date. The index goes back further; a
 # recording day costs about 1-40 searches per type at 3 s each (about 6 minutes a day for
 # all types), so a year of backfill is about a day of fetching. Move `start` back to extend.
-start: 2026-11-01
+# The source is single_store (rebuilt whole each run), so one build must fit in one sitting:
+# about 10 recording days fit in 2 hours. Starts 2026-11-30 for that reason.
+start: 2026-11-30
 types:
   D/T: {doc_type: DEED_OF_TRUST, frm: borrower, to: lender}
   MST DT: {doc_type: DEED_OF_TRUST, frm: borrower, to: lender}
