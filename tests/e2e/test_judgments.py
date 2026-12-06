@@ -229,27 +229,31 @@ def test_collectability_sheet(con: Any, tmp_path: Path) -> None:
 
 CIV = "fl.citrus.civil"  # a court_judgment source in config/debt_kinds.yaml; its county is Citrus
 ZIP = {"city": "TESTVILLE", "state": "FL"}
+STATUS = {1: "CLOSED - DISPOSED BY DEFAULT", 3: "CLOSED - DISMISSED AFTER HEARING"}
 COURT: dict[str, dict[str, list[dict[str, Any]]]] = {
     "fl.testcounty.parcels": {
         "party": [{"party_id": "o1", "raw_name": "TESTOWNER ALPHA SMITH", "address_id": "a1"},
                   {"party_id": "o2", "raw_name": "TESTOWNER BRAVO LLC", "address_id": "a3",
                    "party_kind": "org"},
                   {"party_id": "o3", "raw_name": "TESTOWNER CHARLIE JONES", "address_id": "a4"},
-                  {"party_id": "o4", "raw_name": "TESTOWNER FOXTROT LEE", "address_id": "a5"}],
+                  {"party_id": "o4", "raw_name": "TESTOWNER FOXTROT LEE", "address_id": "a5"},
+                  {"party_id": "o5", "raw_name": "TESTOWNER GOLF HALL SR", "address_id": "a6"}],
         "owner_snapshot": [{"party_id": "o1", "parcel_uid": "12017-0001"},
                            {"party_id": "o2", "parcel_uid": "12017-0002"},
                            {"party_id": "o3", "parcel_uid": "12017-0003"},
-                           {"party_id": "o4", "parcel_uid": "12017-0004"}],
+                           {"party_id": "o4", "parcel_uid": "12017-0004"},
+                           {"party_id": "o5", "parcel_uid": "12017-0005"}],
         "parcel": [{"parcel_uid": f"12017-000{i}", "jurisdiction": "12017",
-                    "situs_address_id": f"s{i}"} for i in range(1, 5)],
+                    "situs_address_id": f"s{i}"} for i in range(1, 6)],
         "parcel_assessment": [{"parcel_uid": f"12017-000{i}", "tax_year": 2025,
-                               "appraised_total": 100000 * i} for i in range(1, 5)],
+                               "appraised_total": 100000 * i} for i in range(1, 6)],
         "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", "zip5": "34450", **ZIP},
                     {"address_id": "a3", "line1": "3 ELM TEST ST", "zip5": "34451", **ZIP},
                     {"address_id": "a4", "line1": "4 ELM TEST ST", "zip5": "34452", **ZIP},
-                    {"address_id": "a5", "line1": "5 ELM TEST ST", "zip5": "34453", **ZIP}]
+                    {"address_id": "a5", "line1": "5 ELM TEST ST", "zip5": "34453", **ZIP},
+                    {"address_id": "a6", "line1": "6 ELM TEST ST", "zip5": "34454", **ZIP}]
                    + [{"address_id": f"s{i}", "line1": f"{i}0 OAK TEST RD", "zip5": "34460",
-                       **ZIP} for i in range(1, 5)],
+                       **ZIP} for i in range(1, 6)],
     },
     CIV: {
         "party": [{"party_id": "d1", "raw_name": "TESTOWNER ALPHA SMITH", "address_id": "a1"},
@@ -259,10 +263,12 @@ COURT: dict[str, dict[str, list[dict[str, Any]]]] = {
                   {"party_id": "d4", "raw_name": "TESTOWNER DELTA KING"},
                   {"party_id": "d5", "raw_name": "TESTOWNER FOXTROT LEE"},
                   {"party_id": "p1", "raw_name": "TESTOWNER CREDIT LLC"},
-                  {"party_id": "p2", "raw_name": "CITY OF TESTVILLE"}],
+                  {"party_id": "p2", "raw_name": "CITY OF TESTVILLE"},
+                  {"party_id": "d6", "raw_name": "TESTOWNER GOLF HALL JR", "address_id": "a6"}],
         "court_case": [{"case_uid": f"c{i}", "case_number_raw": f"2024-CA-{i}",
                         "court_id": "fl.test.civil", "nature_of_suit": "CONTRACT",
-                        "filed_on": "2024-01-10"} for i in range(1, 6)],
+                        "filed_on": "2024-01-10", "status": STATUS.get(i)}
+                       for i in range(1, 7)],
         "case_party": [{"case_uid": "c1", "party_id": "d1", "role": "defendant"},
                        {"case_uid": "c1", "party_id": "p1", "role": "plaintiff"},
                        {"case_uid": "c2", "party_id": "d2", "role": "defendant"},
@@ -272,7 +278,9 @@ COURT: dict[str, dict[str, list[dict[str, Any]]]] = {
                        {"case_uid": "c4", "party_id": "d4", "role": "defendant"},
                        {"case_uid": "c4", "party_id": "p1", "role": "plaintiff"},
                        {"case_uid": "c5", "party_id": "d5", "role": "defendant"},
-                       {"case_uid": "c5", "party_id": "p1", "role": "plaintiff"}],
+                       {"case_uid": "c5", "party_id": "p1", "role": "plaintiff"},
+                       {"case_uid": "c6", "party_id": "d6", "role": "defendant"},
+                       {"case_uid": "c6", "party_id": "p1", "role": "plaintiff"}],
         "judgment": [{"judgment_uid": "j1", "case_uid": "c1", "entered_on": "2024-06-01",
                       "principal": 30000, "judgment_type": "default"},
                      {"judgment_uid": "j2", "case_uid": "c2", "entered_on": "2024-06-02",
@@ -282,13 +290,16 @@ COURT: dict[str, dict[str, list[dict[str, Any]]]] = {
                      {"judgment_uid": "j4", "case_uid": "c4", "entered_on": "2024-06-04",
                       "principal": 7000},
                      {"judgment_uid": "j5", "case_uid": "c5", "entered_on": "2024-06-05",
-                      "principal": 9000}],
+                      "principal": 9000},
+                     {"judgment_uid": "j6", "case_uid": "c6", "entered_on": "2024-06-06",
+                      "principal": 4000}],
         "docket_entry": [
             {"case_uid": "c2", "entry_no": 5, "entry_date": "2024-06-02",
              "text": "FINAL JUDGMENT FOR PLAINTIFF IN THE AMOUNT OF $41,250.00"},
             {"case_uid": "c5", "entry_no": 9, "entry_date": "2025-01-10",
              "text": "SATISFACTION OF JUDGMENT FILED"}],
         "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", "zip5": "34450", **ZIP},
+                    {"address_id": "a6", "line1": "6 ELM TEST ST", "zip5": "34454", **ZIP},
                     {"address_id": "x3", "line1": "99 PINE TEST AVE", "zip5": "34452", **ZIP}],
     },
 }  # fmt: skip
@@ -310,6 +321,9 @@ def test_court_judgments(court: Any) -> None:
     amount from the judgment or the docket text; a satisfied one hidden unless asked for."""
     rows = {r["judgment_ref"]: r for r in search.judgments(con=court, state="FL",
                                                            grades=("A", "B", "C"))}  # fmt: skip
+    assert f"{CIV}:c3" not in rows  # dismissed: collect grade F, left out by default
+    rows |= {r["judgment_ref"]: r for r in search.judgments(
+        court, "FL", grades=("A", "B", "C"), collect_grades="F")}  # fmt: skip
     a, b_org, b_zip = rows[f"{CIV}:c1"], rows[f"{CIV}:c2"], rows[f"{CIV}:c3"]
     assert (a["grade"], a["grade_rule"], a["parcel_uid"]) == ("A", "same_name_same_address",
                                                                "12017-0001")  # fmt: skip
@@ -321,7 +335,7 @@ def test_court_judgments(court: Any) -> None:
     assert b_zip["creditor_type"] == "government"
     assert f"{CIV}:c5" not in rows  # its docket records a satisfaction
     every = {r["judgment_ref"]: r for r in search.judgments(
-        court, "FL", grades=("A", "B", "C"), include_satisfied=True)}  # fmt: skip
+        court, "FL", grades=("A", "B", "C"), include_satisfied=True, collect_grades="ABCDF")}  # fmt: skip
     assert str(every[f"{CIV}:c5"]["satisfied_on"]) == "2025-01-10"
     nobody = court.execute("SELECT grade, grade_rule, parcel_uid FROM court_judgments "
                            "WHERE judgment_ref = ?", [f"{CIV}:c4"]).fetchall()  # fmt: skip
@@ -331,7 +345,9 @@ def test_court_judgments(court: Any) -> None:
     # past the last day to enforce (FL: 20 years) a judgment is hidden unless asked for
     late = date(2100, 1, 1)
     assert not search.judgments(court, "FL", grades=("A",), as_of=late)
-    assert search.judgments(court, "FL", grades=("A",), as_of=late, include_expired=True)
+    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late, include_expired=True,
+                                 collect_grades="ABCDF")  # fmt: skip
+    assert [r["collect_grade"] for r in late_rows] == ["F"]  # past the window: a failed check
     only = search.judgments(court, "FL", grades=("A",), kinds=("court_judgment",))
     assert [r["judgment_ref"] for r in only] == [f"{CIV}:c1"]
     from equity import collect
@@ -339,3 +355,16 @@ def test_court_judgments(court: Any) -> None:
     sheet = collect.judgment_sheet(court, f"{CIV}:c1")
     assert sheet is not None and sheet["record"]["case_number"] == "2024-CA-1"
     assert sheet["property"][0]["owners"][0]["same_name_key_as_debtor"] is True
+    # the collect grade: every check named, with the fact it read; what is missing lowers it
+    status = {c["check"]: c["status"] for c in a["collect_checks"]}
+    assert (status["identity"], status["amount"], status["standing"]) == ("pass",) * 3
+    assert (status["title"], status["enforce_window"]) == ("pass", "pass")
+    assert {"lien_recorded", "holder", "senior_debt", "transfers"} <= set(a["collect_missing"])
+    assert a["collect_grade"] == "D" and a["collect_rubric"] == "draft"
+    fails = [c for c in b_zip["collect_checks"] if c["status"] == "fail"]
+    assert b_zip["collect_grade"] == "F" and [c["check"] for c in fails] == ["standing"]
+    assert sheet["collect"]["grade"] == "D"
+    # a JR debtor is not matched to an SR owner at the same address
+    jr = court.execute("SELECT grade, grade_rule FROM court_judgments WHERE judgment_ref = ?",
+                       [f"{CIV}:c6"]).fetchall()  # fmt: skip
+    assert jr == [(None, "no_owner_match")]
