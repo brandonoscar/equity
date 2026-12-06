@@ -140,7 +140,7 @@ def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[d
     deeds = r.get("deeds_after_debt")
     if deeds:
         out.append(_check("transfers", "fail", f"{deeds} deeds after the debt"))
-    elif deeds == 0 and r.get("mortgages_recorded") is not None:
+    elif deeds == 0 and r.get("mortgages_recorded"):  # the county's deeds are loaded
         out.append(_check("transfers", "pass", "no deed after the debt"))
     else:
         out.append(_check("transfers", "unknown", "the county's deeds are not loaded"))
