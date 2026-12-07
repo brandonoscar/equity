@@ -27,7 +27,8 @@ Each source has one kind; each kind has three attributes. Claim totals (`people.
 | `legal_form` | `court_judgment` | a money judgment entered by a court |
 | | `administrative_finding` | liability found by an administrative hearing body |
 | | `administrative_order` | an agency order assessing a penalty or debt |
-| | `tax_warrant` | a state tax (or child-support) warrant docketed with a judgment's effect |
+| | `tax_warrant` | a state tax warrant docketed with a judgment's effect |
+| | `child_support_warrant` | a state warrant for past-due child support (restricted) |
 | | `recorded_lien` | a lien recorded in land records or a lien registry |
 | | `recorded_mortgage` | a mortgage or deed of trust |
 | | `municipal_charge` | a city charge on a property, not stated to be recorded as a lien |
@@ -37,8 +38,9 @@ Each source has one kind; each kind has three attributes. Claim totals (`people.
 | `creditor` | `private` / `government` / `any` | who the source's creditors are: only private parties, only government bodies, or either (then read the creditor party) |
 | `attaches_to` | `person` / `property` / `both` | whether the debt is stated against a person, a parcel, or either |
 
-`restricted_kinds`: kinds in a privacy category (child support, medical). Shown on a parcel's
-lien list only; never in exports, letters or searches across people.
+`restricted_kinds`: kinds in a privacy category (child support, medical); now
+`child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
+searches across people: `resolve.restricted_filter` keeps their debts out of every people run.
 
 ### Lien status (`lien_status.status`)
 | Value | Definition |
@@ -116,6 +118,8 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
 | `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself) or `debtor_company` (a company the debtor is linked to at confirmed level) |
 | `lender_registry_status` | instrument × business | text | the registry status (as printed: active, inactive, dissolved, ...) of the one registry entity a mortgage lender's name names |
+| `mortgage_later_instrument` | instrument × instrument | text | the ref type of a document recorded against a mortgage that does not close it: `partial_release`, `assigns`, `modifies`, `extends`, `subordinates`, `corrects`, `re_records`, `substitutes_trustee` |
+| `same_lender_mortgage_days_from_release` | instrument × instrument | number | for a released mortgage: the later mortgage on one of its lots from a lender with the same name key, the one nearest the release; its recording date minus the release's (negative when recorded first) |
 | `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
@@ -163,6 +167,8 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
 | Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
+| Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
+| Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |

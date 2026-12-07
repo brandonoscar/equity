@@ -98,6 +98,16 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              registry entity: when a lender's organization name key names
                              exactly one entity of the run's registries (FDIC institutions
                              included), that entity's status as printed, lower case
+  mortgage_later_instrument  per lien_status mortgage and each instrument that cites it with
+                             a ref type that does not close it (LATER_REF_TYPES: partial
+                             release, assignment, modification, extension, subordination,
+                             correction, re-recording, substitute trustee): the ref type
+  same_lender_mortgage_days_from_release  per released lien_status mortgage: the later
+                             MORTGAGE or DEED_OF_TRUST on one of its lots whose lender has the
+                             key of one of its lenders (organization name, or person name key
+                             of two or more words), the one recorded nearest the release;
+                             its recording date minus the release's (negative when recorded
+                             before the release)
   owner_tenancy              per auto-matched parcel: the form of ownership its owner string
                              states (equity.matching.names.TENANCY: entireties,
                              joint_survivorship, in_common, life_estate, community, spouses),
@@ -531,6 +541,64 @@ WHERE m.maturity_date IS NOT NULL
 GROUP BY m.instrument_uid;
 """
 
+# Documents recorded against a lien_status mortgage that do not close it: one row per citing
+# instrument and ref type (a partial release frees one lot and leaves the mortgage open).
+LATER_REF_TYPES = ("partial_release", "assigns", "modifies", "extends", "subordinates",
+                   "corrects", "re_records", "substitutes_trustee")  # fmt: skip
+LATER_INSTRUMENT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.mortgage_later_instrument' AS rule_id,
+       'instrument' AS subject_kind, r.to_uid AS subject_id, 'instrument' AS related_kind,
+       r.from_uid AS related_id, 'mortgage_later_instrument' AS fact, r.ref_type AS value_text,
+       [r.to_uid, r.from_uid] AS citations
+FROM m_ref r
+WHERE r.ref_type IN ({ref_types}) AND r.from_uid IS NOT NULL
+  AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE lien_kind = 'instrument');
+"""
+
+# Per released lien_status mortgage: the later MORTGAGE or DEED_OF_TRUST on one of its lots
+# whose lender has the same key (organization name, or person name key of two or more words)
+# as one of its lenders, the one recorded nearest the release; days from release to it.
+SAME_LENDER_SQL = """
+INSERT INTO df_rows BY NAME
+WITH day AS (
+    SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst GROUP BY 1
+), rel AS (
+    SELECT DISTINCT l.lien_uid, l.parcel_uid, l.release_uid, r.recorded_on AS release_on,
+           m.recorded_on AS mortgage_on
+    FROM lien_status l JOIN day r ON r.instrument_uid = l.release_uid
+    JOIN day m ON m.instrument_uid = l.lien_uid
+    WHERE l.status = 'release_matched' AND r.recorded_on IS NOT NULL
+      AND m.recorded_on IS NOT NULL
+), lk AS (
+    SELECT DISTINCT ip.instrument_uid,
+           coalesce(nullif(p.org_name_norm, ''),
+                    CASE WHEN name_words(name_key(p.raw_name)) >= 2
+                         THEN name_key(p.raw_name) END) AS k
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender'
+), later AS (
+    SELECT DISTINCT l.parcel_uid, i.instrument_uid, i.recorded_on
+    FROM m_lot l JOIN m_inst i ON i.instrument_uid = l.instrument_uid
+    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
+), hit AS (
+    SELECT rel.lien_uid, rel.release_uid, n.instrument_uid AS new_uid,
+           date_diff('day', rel.release_on, n.recorded_on) AS days
+    FROM rel JOIN later n ON n.parcel_uid = rel.parcel_uid AND n.instrument_uid <> rel.lien_uid
+                         AND n.recorded_on > rel.mortgage_on
+    WHERE EXISTS (SELECT 1 FROM lk a JOIN lk b ON b.k = a.k
+                  WHERE a.instrument_uid = rel.lien_uid AND b.instrument_uid = n.instrument_uid
+                    AND a.k IS NOT NULL)
+    QUALIFY row_number() OVER (PARTITION BY rel.lien_uid
+                               ORDER BY abs(days), days, n.instrument_uid) = 1
+)
+SELECT 'derived_facts.same_lender_mortgage_days_from_release' AS rule_id,
+       'instrument' AS subject_kind, lien_uid AS subject_id, 'instrument' AS related_kind,
+       new_uid AS related_id, 'same_lender_mortgage_days_from_release' AS fact,
+       days AS value_num, [lien_uid, release_uid, new_uid] AS citations
+FROM hit;
+"""
+
 INSIDER_LENDER_SQL = """
 INSERT INTO df_rows BY NAME
 WITH mp AS (
@@ -838,6 +906,10 @@ def compute(
     if mortgages:
         _view(con, "df_maturity", lake, mortgage_sources or [], "instrument", MATURITY_COLS)
         con.execute(MORTGAGE_SQL.format(as_of=on))
+        if _table_exists(con, "m_ref"):
+            refs = ", ".join(f"'{t}'" for t in LATER_REF_TYPES)
+            con.execute(LATER_INSTRUMENT_SQL.format(ref_types=refs))
+        con.execute(SAME_LENDER_SQL)
         company = (
             INSIDER_COMPANY_SQL
             if _table_exists(con, "debtor_companies") and _table_exists(con, "biz_by_key")

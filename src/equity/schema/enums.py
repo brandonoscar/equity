@@ -370,6 +370,8 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "owner_sources_disagree",
         "lender_related_to_debtor",
         "lender_registry_status",
+        "mortgage_later_instrument",
+        "same_lender_mortgage_days_from_release",
         "name_frequency_in_state",
         "holder_registry_status",
         "index_document_mismatch",

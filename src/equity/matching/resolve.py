@@ -192,6 +192,17 @@ def memory_limit() -> str | None:
 DEBT_KINDS = CONFIG_DIR / "debt_kinds.yaml"
 
 
+def restricted_filter() -> str:
+    """SQL keeping debts of a restricted kind (config/debt_kinds.yaml restricted_kinds: child
+    support, medical) out of a people run: they never reach matches, people, searches or
+    exports. They stay in the lake for a parcel's own lien list."""
+    _attrs, restricted = kind_attributes()
+    sources = sorted(s for s, k in debt_kinds().items() if k in restricted)
+    if not sources:
+        return ""
+    return f" AND i.source_id NOT IN ({', '.join(_q(s) for s in sources)})"
+
+
 def debt_kinds() -> dict[str, str]:
     """source_id -> kind of debt (court_judgment, tax_lien, ...), from config/debt_kinds.yaml."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
@@ -402,7 +413,7 @@ def connect(
     if limit:
         con.execute(f"SET memory_limit = '{limit}'")
     # Only these instrument types count as debts (e.g. liens but not UCC financing statements).
-    doc_filter = doc_type_filter(debtor_doc_types)
+    doc_filter = doc_type_filter(debtor_doc_types) + restricted_filter()
     stop = ", ".join(f"'{w}'" for w in STOP)
     con.execute(f"""
         CREATE MACRO name_key(n) AS array_to_string(list_sort(list_distinct(list_filter(

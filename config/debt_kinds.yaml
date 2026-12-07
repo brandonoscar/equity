@@ -8,7 +8,8 @@ kinds:
   recorded_judgment_or_lien: recorder / official-records index entry (judgments, liens, mixed)
   administrative_judgment: liability finding by an administrative hearing body, docketed or enforceable like a judgment
   administrative_order: agency order assessing a penalty or debt, not a court judgment
-  tax_warrant: state tax (or child-support) warrant with the effect of a docketed judgment
+  tax_warrant: state tax warrant with the effect of a docketed judgment
+  child_support_warrant: state warrant for past-due child support (a restricted privacy category)
   tax_lien: tax lien filed or docketed against the debtor or parcel
   tax_delinquency: delinquent tax account or list, no lien filing stated
   code_enforcement_charge: city charge for code-enforcement work, fines or fees on a property
@@ -30,6 +31,7 @@ attributes:
   administrative_judgment: {legal_form: administrative_finding, creditor: government, attaches_to: person}
   administrative_order: {legal_form: administrative_order, creditor: government, attaches_to: person}
   tax_warrant: {legal_form: tax_warrant, creditor: government, attaches_to: person}
+  child_support_warrant: {legal_form: tax_warrant, creditor: government, attaches_to: person}
   tax_lien: {legal_form: recorded_lien, creditor: government, attaches_to: both}
   tax_delinquency: {legal_form: compiled_list, creditor: government, attaches_to: property}
   code_enforcement_charge: {legal_form: municipal_charge, creditor: government, attaches_to: property}
@@ -41,8 +43,9 @@ attributes:
   charged_off_loan: {legal_form: loan_record, creditor: any, attaches_to: person}
   mortgage: {legal_form: recorded_mortgage, creditor: any, attaches_to: property}
 # Kinds in a privacy category (child support, medical): shown on a parcel's lien list only,
-# never in exports, letters or searches across people. None of the loaded kinds is one yet.
-restricted_kinds: []
+# never in exports, letters or searches across people (resolve.restricted_filter keeps them
+# out of every people run).
+restricted_kinds: [child_support_warrant]
 sources:
   # courts
   us.fjc.idb.civil_judgments: court_judgment
@@ -90,7 +93,7 @@ sources:
   md.mhic.guaranty_fund_awards: administrative_order   # contractor owes the Guaranty Fund
   # taxes
   ny.dtf.tax_warrants: tax_warrant
-  ny.dtf.child_support_warrants: tax_warrant
+  ny.dtf.child_support_warrants: child_support_warrant
   fl.dor.tax_warrants: tax_warrant
   # A top-100 list is a snapshot list: a pointer to the warrants behind it, never the warrant
   # itself (answers 2026-12-01, Q13).

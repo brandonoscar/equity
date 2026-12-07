@@ -562,6 +562,38 @@ def test_claim_totals_leave_out_compiled_lists(
     assert rows == [("d1", 2, 150.0, 1, 100.0, 1)]
 
 
+def test_restricted_kinds_stay_out_of_people_runs(
+    lake: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A child support warrant (a restricted kind) never reaches debtors, matches or people."""
+    d = lake / "zz.debts"
+    _write(d / "party" / "1.parquet", [
+        {"party_id": "d7", "raw_name": "SMITH JOHN A", "party_kind": "person",
+         "org_name_norm": None, "address_id": "a1"}])  # fmt: skip
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "i7", "party_id": "d7", "role": "debtor"}])  # fmt: skip
+    _write(d / "instrument" / "1.parquet", [
+        {"instrument_uid": "i7", "source_id": "zz.support", "doc_type": "STATUTORY_LIEN",
+         "recorded_on": "2025-02-01", "principal_amount": 900.0}])  # fmt: skip
+    monkeypatch.setattr(
+        resolve,
+        "debt_kinds",
+        lambda: {"zz.support": "child_support_warrant", "zz.debts": "tax_lien"},
+    )
+    assert resolve.restricted_filter() == " AND i.source_id NOT IN ('zz.support')"
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    con = duckdb.connect()
+    for table in ("matches", "people"):
+        text = con.execute(f"SELECT * FROM '{out.as_posix()}/{table}.parquet'").fetchall()
+        assert "i7" not in repr(text) and "d7" not in repr(text), table
+    rows = con.execute(
+        f"SELECT open_count, open_amount FROM '{out.as_posix()}/people.parquet' "
+        "WHERE person_id = 'd1'"
+    ).fetchall()  # fmt: skip
+    assert rows == [(1, 100.0)]
+
+
 def test_court_judgments_match_businesses_by_county_for_review(tmp_path: Path) -> None:
     lk = tmp_path / "lake"
     c, o = lk / "zz.courts", lk / "zz.parcels"

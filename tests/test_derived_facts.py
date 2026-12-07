@@ -189,23 +189,33 @@ def lake(tmp_path: Path) -> Path:
 
     r = lk / "zz.recorder"
     # M2's lender is SMITH HOLDINGS LLC, the company JOHN A SMITH manages (zz.sos B9).
+    # FIRST BANK released M1 (R1) eleven days after lending again on the lot (M3); M2 has a
+    # partial release (P1) and a modification (X1) recorded against it.
     morts = [("M0", "2018-01-01", "2020-01-01", "OLD BANK"),
              ("M1", "2021-01-15", "2051-01-15", "FIRST BANK"),
-             ("M2", "2021-03-01", None, "SMITH HOLDINGS LLC")]  # fmt: skip
+             ("M2", "2021-03-01", None, "SMITH HOLDINGS LLC"),
+             ("M3", "2021-05-20", None, "FIRST BANK")]  # fmt: skip
+    later = [("R1", "RELEASE", "2021-05-31", "M1", "releases"),
+             ("P1", "PARTIAL_RELEASE", "2021-04-01", "M2", "partial_release"),
+             ("X1", "MODIFICATION", "2021-04-15", "M2", "modifies")]  # fmt: skip
     _write(r / "instrument" / "0.parquet", [
         _inst(u, "zz.recorder", "MORTGAGE", on, amount=100000.0, maturity=mat)
-        for u, on, mat, _ in morts])  # fmt: skip
+        for u, on, mat, _ in morts]
+        + [_inst(u, "zz.recorder", dt_, on) for u, dt_, on, _, _ in later])  # fmt: skip
     _write(
         r / "instrument_parcel" / "0.parquet",
-        [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, *_ in morts],
+        [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, *_ in morts + later],
     )
+    _write(r / "instrument_ref" / "0.parquet",
+           [{"from_uid": u, "to_uid": m, "ref_type": t} for u, _, _, m, t in later])  # fmt: skip
     _write(r / "party" / "0.parquet", [_party(f"L{u}", bank, "org", bank.removesuffix(" LLC"))
                                        for u, _, _, bank in morts]
            + [_party("B1", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": f"L{u}", "role": "lender"} for u, *_ in morts]
-        + [{"instrument_uid": u, "party_id": "B1", "role": "borrower"} for u, *_ in morts],
+        + [{"instrument_uid": u, "party_id": "B1", "role": "borrower"} for u, *_ in morts]
+        + [{"instrument_uid": "R1", "party_id": "LM1", "role": "lender"}],
     )
     return lk
 
@@ -365,6 +375,40 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "lien_age_days",
             num=_days("2021-03-01", AS_OF),
             cites=("M2",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "M3"),
+            None,
+            "lien_age_days",
+            num=_days("2021-05-20", AS_OF),
+            cites=("M3",),
+        ),
+        # Recorded against M2 without closing it: a partial release and a modification.
+        F(
+            "mortgage_later_instrument",
+            (inst, "M2"),
+            (inst, "P1"),
+            "mortgage_later_instrument",
+            text="partial_release",
+            cites=("M2", "P1"),
+        ),
+        F(
+            "mortgage_later_instrument",
+            (inst, "M2"),
+            (inst, "X1"),
+            "mortgage_later_instrument",
+            text="modifies",
+            cites=("M2", "X1"),
+        ),
+        # FIRST BANK's M3 was recorded 11 days before its release of M1 (R1).
+        F(
+            "same_lender_mortgage_days_from_release",
+            (inst, "M1"),
+            (inst, "M3"),
+            "same_lender_mortgage_days_from_release",
+            num=-11.0,
+            cites=("M1", "R1", "M3"),
         ),
         # Lenders named by exactly one registry entity: M0's is inactive, M2's active.
         F(
@@ -690,7 +734,7 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
     assert run_ids[0][0].startswith("derived_facts@1:2021-06-30:")
     facts = result["derived_facts"]
     assert isinstance(facts, dict)
-    assert facts["derived_facts_by_fact"]["lien_age_days"] == 7
+    assert facts["derived_facts_by_fact"]["lien_age_days"] == 8
     assert facts["derived_facts_true"]["instrument_unmatched"] == 1
     # A re-run on the same lake gives the same rows, ids included.
     again = tmp_path / "again"
@@ -803,7 +847,8 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert rows("lien_may_have_survived_sale") == [
         ("instrument", "i1", "36061-2", 244.0, "matched_parcel", False, "FIRST BANK")
     ]
-    # The mortgages' county has no release loaded: nothing is "no release found".
+    # The county's first release (R1) is later than every open mortgage: nothing is "no
+    # release found".
     assert rows("expired_not_released") == []
     # 36047-3 is held SMITH JOHN A & JANE B H/W and only JOHN A SMITH owes j1.
     assert rows("one_owner_owes_on_shared_title") == [("36047-3", "spouses", "judgment", "j1")]
@@ -830,6 +875,17 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert [r[:2] + r[5:7] for r in rows("lender_not_active")] == [
         ("M0", "36061-2", "FDIC:1", "inactive")
     ]
+    # M2 is open with a partial release and a modification recorded against it.
+    assert [r[:3] + r[5:8] for r in rows("mortgage_later_documents")] == [
+        ("M2", "36061-2", "releases_not_loaded", "modifies | partial_release", 2, "P1 | X1")
+    ]
+    # FIRST BANK's M3 came 11 days before its release of M1; not within 10 days.
+    assert [r[:7] for r in rows("same_lender_refinance")] == [
+        ("M1", "36061-2", "R1", "M3", -11, 100000.0, "releases_not_loaded")
+    ]
+    spec = _search("same_lender_refinance")
+    spec["params"] = {"max_days": 10}
+    assert rows("same_lender_refinance", spec) == []
 
 
 def test_expired_not_released_compares_maturity_and_age(tmp_path: Path) -> None:
@@ -924,8 +980,10 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "lender_not_active": 1,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,
+        "mortgage_later_documents": 1,
         "one_owner_owes_on_shared_title": 1,
         "owner_sources_disagree": 1,
+        "same_lender_refinance": 1,
         "transfer_to_related_party": 1,
         "unmatched_instruments": 1,
     }
