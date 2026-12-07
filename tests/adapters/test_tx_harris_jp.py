@@ -291,3 +291,15 @@ def test_a_judgment_has_its_entry_method_in_a_justice_court() -> None:
     assert {k: d["entry_method"] for k, d in detail.items()} == {
         "255100500001": "default", "2": "unknown", "3": "summary", "4": "unknown"}  # fmt: skip
     assert {d["court_level"] for d in detail.values()} == {"justice"}
+
+
+def test_a_lawyer_named_for_the_losing_side_is_recorded() -> None:
+    out = _norm([
+        {**BASE, "Defendant Atty Name": "Lee Counsel"},
+        {**BASE, "Case Number": "2", "Plaintiff Atty Name": "Pat Counsel"},
+    ])  # fmt: skip
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    got = {judgments[d["judgment_uid"]].rsplit(":", 1)[1]: d["defendant_represented"]
+           for d in _of(out, "judgment_detail")}  # fmt: skip
+    # the winner's lawyer says nothing about the debtor: unknown, not "no lawyer"
+    assert got == {"255100500001": True, "2": None}

@@ -3,7 +3,8 @@
 # first (service, appearance). Only courts whose source loads how a judgment was entered give
 # rows (judgment_detail; today the two FJC federal civil sources, Citrus
 # and Hillsborough civil, Harris JP and district). defendant_represented false
-# means a defendant filed pro se; unknown is not "represented".
+# means a defendant filed pro se, true that the record names the debtor's attorney (Harris
+# JP); unknown is neither.
 name: default_judgments_on_owned_land
 description: Unpaid default judgments against debtors matched to a parcel
 requires: [claims, matches]

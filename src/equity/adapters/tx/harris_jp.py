@@ -204,6 +204,15 @@ def winner(row: Mapping[str, str]) -> str | None:
     return None
 
 
+def lawyer_named(row: Mapping[str, str], side: str | None) -> bool:
+    """True when the row names an attorney for `side` ('plaintiff' or 'defendant')."""
+    if side is None:
+        return False
+    word = side.capitalize()
+    return any(" ".join(row.get(f"{pre}{word} Atty Name", "").split())
+               for pre in ("", "Second "))  # fmt: skip
+
+
 def address(row: Mapping[str, str], prefix: str) -> dict[str, Any] | None:
     lines = [" ".join(row.get(f"{prefix} Line {n}", "").split()) for n in (1, 2)]
     street = " ".join(x for x in lines if x.upper() not in _NO_ADDRESS) or None
@@ -405,9 +414,13 @@ class HarrisJPCivilJudgments(Adapter):
             winners: set[str | None] = set().union(*(j["winners"] for j in judgments))
             won = next(iter(winners)) if len(winners) == 1 else None
             roles = {"plaintiff": "plaintiff", "defendant": "defendant"}
+            lost = None
             if won is not None:
                 lost = "defendant" if won == "plaintiff" else "plaintiff"
                 roles = {won: "creditor", lost: "debtor"}
+            # The losing side had a lawyer when the extract names an attorney for it; a blank
+            # attorney column is not proof of none (unknown).
+            lawyer = True if won is not None and any(lawyer_named(r, lost) for r in group) else None
             seen: set[tuple[str, str]] = set()
             for side, cols in SIDES.items():
                 for name_col, addr_prefix in cols:
@@ -436,7 +449,7 @@ class HarrisJPCivilJudgments(Adapter):
                     "judgment_detail", judgment_uid=f"{uid}:{suffix}",
                     entry_method=j["entry_method"], court_level="justice",
                     service_method=None, served_on=None, defendant_appeared=None,
-                    defendant_represented=None, vacate_motion_on=None, vacate_result=None,
+                    defendant_represented=lawyer, vacate_motion_on=None, vacate_result=None,
                     appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip
 
