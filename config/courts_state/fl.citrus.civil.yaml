@@ -43,6 +43,13 @@ judgment_types:
   DEFICIENCY: deficiency
   CONSENT|AGREED|STIPULATED: consent
   DEFAULT: default
+# A judgment entry that carries the clerk's Official Records reference ("E - RECORDED
+# (OR.book.page / instrument)") is a judgment_lien_filing in Citrus County's land records,
+# filed on the entry date, of this kind.
+# TODO(Brandon): the clerk records the judgment in Official Records; whether that recording is
+# the certified copy of Fla. Stat. 55.10(1) (a lien needs the creditor's address on it too)
+# is for the owner to confirm. The filing is a fact either way; the lien is not claimed.
+or_recorded_filing_kind: certified_copy
 # Docket entries that start or stop a judgment's clock (clock_event), dated on or after the
 # judgment's entry: regex (upper-cased text) -> event, first match wins. Requests and filings
 # that only ask for something (clock_not) are never events.

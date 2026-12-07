@@ -147,6 +147,13 @@ def test_normalize_case_parties_judgments() -> None:
     assert j["entered_on"] == date(2026, 10, 14) and j["judgment_type"] == "default"
     assert j["principal"] is None and j["judgment_uid"].startswith(uid + ":2026-10-14:default:")
     assert len(_of(out, "docket_entry")) == 2
+    # The judgment entry prints its Official Records reference: a recorded filing in the
+    # county's land records (the kind is a config setting).
+    (f,) = _of(out, "judgment_lien_filing")
+    assert (f["judgment_uid"], f["county_fips"], f["venue"], f["filing_kind"], f["filed_on"],
+            f["index_reference"]) == (j["judgment_uid"], "12017", "land_records",
+                                      "certified_copy", date(2026, 10, 14),
+                                      "OR 3725/1856 instrument 2026069564")  # fmt: skip
 
 
 def test_disposition_fallback_and_open_cases() -> None:

@@ -100,7 +100,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `deed_out_days_after_lien` | lien × parcel | number | days from the lien's recording to the deed conveying the parcel out of the debtor |
 | `release_after_deed_out` | lien × parcel | yes/no | a release of the lien was recorded after that deed |
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
-| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, abstract, certificate or transcript recorded in the parcel's county |
+| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written only for counties whose land-record filings the judgment's source loads (elsewhere: unknown, no row) |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
 | `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
 | `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
@@ -113,7 +113,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
-| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded |
+| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings) |
 | `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, with a satisfaction recorded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
@@ -153,9 +153,9 @@ each computation in full). Points the one-line definitions above leave open:
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.
 - **as_of** is the latest recording or entry date among the run's debts, deeds and mortgages.
-- **Not computed yet**, for want of data: `judgment_recorded_in_parcel_county`,
-  `parcel_acquired_days_after_judgment_recorded`, `counties_with_judgment_recorded`
-  (judgment filings by county are not loaded), the four sale and surplus facts (no forced
+- **Not computed yet**, for want of data: `parcel_acquired_days_after_judgment_recorded`
+  (the debtor's deed into the parcel: the Florida indexes that record Citrus judgments carry no
+  parcel id), the four sale and surplus facts (no forced
   sales or surplus claims loaded) and `index_document_mismatch` (no document images).
 
 ## Searches (where opinion lives)
@@ -166,7 +166,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 |---|---|
 | Expired but never released | `lien_status.status = no_release_found` and `days_to_deadline < 0` (or `days_past_maturity > N`) |
 | Lien that may have survived a sale | `lien_recorded_during_debtor_ownership` and `deed_out_days_after_lien > 0` and not `release_after_deed_out` |
-| Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel |
+| Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | More than one home | `residential_parcels_owned > 1` |
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |

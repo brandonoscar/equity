@@ -97,6 +97,14 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              organization name, or person name key of two or more words),
                              debtor_company (a company an auto rule links the debtor to,
                              entities.debtor_companies); no row when neither
+  judgment_recorded_in_parcel_county  per court judgment and auto-matched parcel, where the
+                             judgment's source loads land-record filings for the parcel's
+                             county: whether a docketing, certified copy, abstract,
+                             certificate, transcript, renewal, revival or registration of it
+                             is recorded there (RECORDING_KINDS); other counties: no row
+  counties_with_judgment_recorded  per person with a judgment from a source that loads
+                             land-record filings: distinct counties where one of their
+                             judgments is recorded
   holder_registry_status     per claim and registry entity: when its creditor of record's
                              organization name key names exactly one entity of the run's
                              registries, that entity's status as printed, lower case
@@ -179,10 +187,8 @@ CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
 NOT_YET = {
-    "judgment_recorded_in_parcel_county": "judgment_lien_filing (docketings, abstracts, "
-    "transcripts recorded by county) is not loaded",
-    "parcel_acquired_days_after_judgment_recorded": "judgment_lien_filing is not loaded",
-    "counties_with_judgment_recorded": "judgment_lien_filing is not loaded",
+    "parcel_acquired_days_after_judgment_recorded": "the debtor's deed into the parcel: the "
+    "Florida Official Records indexes that record Citrus judgments carry no parcel id",
     "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
     "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
     "days_to_surplus_deadline": "forced_sale is not loaded",
@@ -926,6 +932,46 @@ SELECT 'derived_facts.days_since_last_satisfaction' AS rule_id, 'entity' AS subj
 FROM df_person_judg_sum WHERE last_on IS NOT NULL;
 """
 
+# Kinds of judgment_lien_filing that record a judgment (satisfactions, releases, assignments
+# and vacaturs do not).
+RECORDING_KINDS = ("docketed", "certified_copy", "abstract", "certificate", "transcript",
+                   "renewal", "revival", "foreign_registration")  # fmt: skip
+JLF_COLS = {"judgment_uid": V, "county_fips": V, "venue": V, "filing_kind": V,
+            "filed_on": "DATE", "source_id": V}  # fmt: skip
+
+# Where a judgment is recorded in land records. A court source answers "not recorded here"
+# only for the counties whose land-record filings it loads (df_rec_cov): elsewhere the
+# answer is unknown and no row is written.
+JUDGMENT_RECORDING_SQL = """
+CREATE OR REPLACE TEMP TABLE df_rec AS
+SELECT judgment_uid, county_fips, min(filed_on) AS first_on
+FROM df_jlf
+WHERE venue = 'land_records' AND filing_kind IN ({kinds})
+GROUP BY judgment_uid, county_fips;
+CREATE OR REPLACE TEMP TABLE df_rec_cov AS
+SELECT DISTINCT source_id, county_fips FROM df_jlf WHERE venue = 'land_records';
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.judgment_recorded_in_parcel_county' AS rule_id,
+       'judgment' AS subject_kind, d.instrument_uid AS subject_id, 'parcel' AS related_kind,
+       m.parcel_uid AS related_id, 'judgment_recorded_in_parcel_county' AS fact,
+       r.judgment_uid IS NOT NULL AS value_bool, [d.instrument_uid, m.parcel_uid] AS citations
+FROM matches m
+JOIN debtors d ON d.instrument_uid = m.instrument_uid AND d.party_id = m.debtor_party_id
+JOIN df_rec_cov c ON c.source_id = d.source_id AND c.county_fips = left(m.parcel_uid, 5)
+LEFT JOIN df_rec r ON r.judgment_uid = d.instrument_uid AND r.county_fips = c.county_fips
+WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL AND d.doc_type = 'COURT_JUDGMENT';
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.counties_with_judgment_recorded' AS rule_id, 'entity' AS subject_kind,
+       pj.person_id AS subject_id, 'counties_with_judgment_recorded' AS fact,
+       count(DISTINCT r.county_fips) AS value_num,
+       list(DISTINCT pj.debt_uid ORDER BY pj.debt_uid) AS citations
+FROM df_person_judg pj
+JOIN (SELECT DISTINCT instrument_uid, source_id FROM debtors) d ON d.instrument_uid = pj.debt_uid
+LEFT JOIN df_rec r ON r.judgment_uid = pj.debt_uid
+WHERE d.source_id IN (SELECT source_id FROM df_rec_cov)
+GROUP BY pj.person_id;
+"""
+
 COMPANY_LOTS_SQL = """
 INSERT INTO df_person_lot
 SELECT DISTINCT po.person_id, c.parcel_uid
@@ -1145,6 +1191,10 @@ def compute(
         con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
+    if court_sources:
+        _view(con, "df_jlf", lake, court_sources, "judgment_lien_filing", JLF_COLS)
+        recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)
+        con.execute(JUDGMENT_RECORDING_SQL.format(kinds=recording))
     con.execute(CO_OWNER_SQL)
     if "owner_tenancy" in {c[0] for c in con.execute("DESCRIBE matches").fetchall()}:
         con.execute(OWNER_TENANCY_SQL)

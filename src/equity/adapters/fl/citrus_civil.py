@@ -28,6 +28,10 @@ bankruptcy, relief from or lifting of a stay, a notice of appeal or a stay of ex
 a clock_event of each of the case's judgments (config clock_events; requests and denials are
 not events). A bankruptcy notice before the judgment stayed the suit, not the judgment.
 
+Recorded judgments: a judgment entry with the clerk's Official Records reference is a
+judgment_lien_filing in Citrus County's land records (config or_recorded_filing_kind), with
+the book, page and instrument number as index_reference. No lien is claimed.
+
 The form is a Livewire page: GET it (session cookie + CSRF token + component snapshot),
 then POST the form's update with a call to submitForm; the JSON answer holds the zip,
 base64-encoded. Both requests go through PoliteClient (robots.txt, spacing, retries).
@@ -116,6 +120,7 @@ class CitrusConfig:
     disposition_judgments: Mapping[str, str]
     clock_events: tuple[tuple[re.Pattern[str], str], ...]
     clock_not: re.Pattern[str]
+    or_recorded_filing_kind: str
     party_roles: Mapping[str, str]
     terms: Mapping[str, Any]
 
@@ -124,7 +129,16 @@ class CitrusConfig:
 def load_config() -> CitrusConfig:
     import yaml
 
+    from equity.schema.enums import VOCABULARIES
+
     d = yaml.safe_load((CONFIG_DIR / CONFIG).read_text(encoding="utf-8"))
+    kinds = VOCABULARIES[("judgment_lien_filing", "filing_kind")]
+    if d["or_recorded_filing_kind"] not in kinds:
+        raise ValueError(f"{CONFIG}: or_recorded_filing_kind must be one of {kinds}")
+    bad = sorted(set(map(str, d["clock_events"].values()))
+                 - set(VOCABULARIES[("clock_event", "event")]))  # fmt: skip
+    if bad:
+        raise ValueError(f"{CONFIG}: clock_events names unknown events {bad}")
     y, m = (int(x) for x in str(d["first_month"]).split("-")[:2])
     return CitrusConfig(
         source_id=d["source_id"],
@@ -140,6 +154,7 @@ def load_config() -> CitrusConfig:
         disposition_judgments=dict(d["disposition_judgments"]),
         clock_events=tuple((re.compile(k), str(v)) for k, v in d["clock_events"].items()),
         clock_not=re.compile(d["clock_not"]),
+        or_recorded_filing_kind=str(d["or_recorded_filing_kind"]),
         party_roles=dict(d["party_roles"]),
         terms=dict(d["terms"]),
     )
@@ -463,7 +478,7 @@ class CitrusCivil(Adapter):
                 continue
             seen.add((role, clean(name)))
             yield from self._party(ctx, uid, role, name, party_address(p.get("ActiveAddress")))
-        found: dict[str, tuple[date, str, str]] = {}
+        found: dict[str, tuple[date, str, str | None]] = {}
         entries: set[tuple[date, str]] = set()
         for d in docket_rows:
             when = iso_date(d.get("DocketDate"))
@@ -477,19 +492,25 @@ class CitrusCivil(Adapter):
             jtype = judgment_type(cfg, text)
             if jtype is not None:
                 key = f"{when.isoformat()}:{jtype}:" + stable_id(self.source_id, ref or text)[:8]
-                found[key] = (when, jtype, text)
+                found[key] = (when, jtype, ref)
         if not found and disposed is not None:
             jtype = cfg.disposition_judgments.get(case.get("Disposition", ""))
             if jtype is not None:
-                found[f"{disposed.isoformat()}:{jtype}:disposition"] = (disposed, jtype, "")
+                found[f"{disposed.isoformat()}:{jtype}:disposition"] = (disposed, jtype, None)
         principal = judgment_amount(text for _, text in entries) if len(found) == 1 else None
         for key in sorted(found):
-            when, jtype, _ = found[key]
+            when, jtype, ref = found[key]
             yield ctx.fact(
                 "judgment", judgment_uid=f"{uid}:{key}", case_uid=uid, entered_on=when,
                 principal=principal, interest=None, costs=None, rate=None, judgment_type=jtype,
                 lien_instrument_uid=None,
             )  # fmt: skip
+            if ref is not None:
+                yield ctx.fact(
+                    "judgment_lien_filing", judgment_uid=f"{uid}:{key}", county_fips=COUNTY,
+                    venue="land_records", filing_kind=cfg.or_recorded_filing_kind,
+                    filed_on=when, instrument_uid=None, index_reference=ref,
+                )  # fmt: skip
             for on, text in sorted(entries):
                 event = clock_event(cfg, text)
                 if event is not None and on >= when:

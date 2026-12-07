@@ -98,6 +98,12 @@ def lake(tmp_path: Path) -> Path:
         c / "judgment_event" / "0.parquet",
         [{"judgment_uid": "j1", "event": "satisfied", "event_date": "2021-03-15"}],
     )
+    # j1 is recorded in New York County's land records (36061) only; the court loads no
+    # filings for Kings (36047).
+    _write(c / "judgment_lien_filing" / "0.parquet", [
+        {"judgment_uid": "j1", "county_fips": "36061", "venue": "land_records",
+         "filing_kind": "certified_copy", "filed_on": "2020-06-10",
+         "source_id": "zz.court"}])  # fmt: skip
 
     o = lk / "zz.parcels"
     _write(o / "address" / "0.parquet", [_addr("m1", MAIN, "10001"),
@@ -748,6 +754,32 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             num=0.0,
             cites=("36061-4",),
         ),
+        # j1 is recorded in 36061, where JOHN A SMITH's 36061-1 and 36061-2 are; for his
+        # 36047-3 the court loads no Kings filings, so no row (unknown, not "no").
+        F(
+            "judgment_recorded_in_parcel_county",
+            (judg, "j1"),
+            ("parcel", "36061-1"),
+            "judgment_recorded_in_parcel_county",
+            yes=True,
+            cites=("j1", "36061-1"),
+        ),
+        F(
+            "judgment_recorded_in_parcel_county",
+            (judg, "j1"),
+            ("parcel", "36061-2"),
+            "judgment_recorded_in_parcel_county",
+            yes=True,
+            cites=("j1", "36061-2"),
+        ),
+        F(
+            "counties_with_judgment_recorded",
+            ("entity", smith),
+            None,
+            "counties_with_judgment_recorded",
+            num=1.0,
+            cites=("j1",),
+        ),
         F(
             "judgments_against",
             ("entity", smith),
@@ -1154,6 +1186,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "expired_not_released": 0,
         "holder_not_active": 1,
         "insider_lender": 2,
+        "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings
         "involuntary_bankruptcy_inputs": 0,
         "lead_minimum": 0,
         "lender_not_active": 1,
@@ -1172,3 +1205,31 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])
+
+
+def test_a_judgment_not_recorded_where_the_court_loads_filings_is_no(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # The court also loads Kings (36047) land-record filings (for another judgment), so j1's
+    # absence there is a "no" on JOHN A SMITH's 36047-3.
+    _write(lake / "zz.court" / "judgment_lien_filing" / "1.parquet", [
+        {"judgment_uid": "j9", "county_fips": "36047", "venue": "land_records",
+         "filing_kind": "abstract", "filed_on": "2020-01-01",
+         "source_id": "zz.court"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT related_id, value_bool FROM "
+        f"'{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE fact = 'judgment_recorded_in_parcel_county' ORDER BY 1").fetchall()  # fmt: skip
+    assert rows == [("36047-3", False), ("36061-1", True), ("36061-2", True)]
+    spec = searches.load(Path(__file__).parents[1] / "config/searches"
+                         / "judgment_not_recorded_where_owned.yaml")  # fmt: skip
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "judgment_not_recorded_where_owned.parquet").as_posix()
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT judgment_uid, parcel_uid, county_fips, released FROM '{found}'")
+        .fetchall()
+    )
+    assert got == [("j1", "36047-3", "36047", True)]  # satisfied j1 still listed, last
