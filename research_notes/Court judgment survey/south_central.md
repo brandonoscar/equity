@@ -282,3 +282,11 @@ Tennessee has no statewide portal. I checked the four counties named in the brie
 - **LA:** blocked for new sources. LCRAA and the parish clerks are paid. Orleans and Ascension sheriff sales are already loaded; Caddo and St. Tammany are unverified leads.
 - **MS:** blocked. MEC is a paid login and its terms bar automated access.
 - **TN:** blocked for judgments. CaseLink, KnoxCircuit Records and Shelby bulk are paid; Shelby is behind a Cloudflare WAF; Hamilton's edockets and TNCaseFinder robots say `Disallow: /`. Only the Knox hearing dockets are buildable.
+
+
+## Follow-up 2026-12-07 (coordinator live check)
+- `faycom.info/past-sales/page/1/` now answers with a bot-verification page ("One moment, please... Please
+  wait while your request is being verified"): **BLOCKED** (a challenge, not bypassed). robots.txt allows
+  `User-agent: *` but disallows ClaudeBot/anthropic-ai by name and sets `Content-Signal: ai-train=no`.
+- `faycom.info/upcoming/` answers 200 with the upcoming list (HTML blocks, about 8 sales, mostly mortgage
+  foreclosures). Kept as a low-priority lead, not built this round.
