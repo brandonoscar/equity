@@ -6,7 +6,7 @@ import re
 
 import pytest
 
-from equity.schema.enums import DOC_TYPES, REF_TYPES, VOCABULARIES
+from equity.schema.enums import DOC_TYPES, JUDGMENT_EVENTS, REF_TYPES, VOCABULARIES
 
 
 def _check_values(con, table: str, column: str) -> set[str]:  # type: ignore[no-untyped-def]
@@ -32,6 +32,10 @@ def test_doc_types_match_sql(empty_db) -> None:  # type: ignore[no-untyped-def]
 
 def test_ref_types_match_sql(empty_db) -> None:  # type: ignore[no-untyped-def]
     assert _check_values(empty_db, "instrument_ref", "ref_type") == set(REF_TYPES)
+
+
+def test_judgment_events_match_sql(empty_db) -> None:  # type: ignore[no-untyped-def]
+    assert _check_values(empty_db, "judgment_event", "event") == set(JUDGMENT_EVENTS)
 
 
 @pytest.mark.parametrize(("table", "column"), sorted(VOCABULARIES))

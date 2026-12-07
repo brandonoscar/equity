@@ -109,7 +109,8 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
 | `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded |
-| `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, with a satisfaction recorded |
+| `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, satisfied, released or vacated by the docket or a recorded document |
+| `judgments_assigned` / `judgments_renewed` | entity | number | of those judgments, the ones a record says were assigned to a new holder, or renewed or revived; zero means none is loaded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
