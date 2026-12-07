@@ -156,7 +156,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     parcels and people, each with its rule and citations (see .derived_facts;
                     saved searches over them: equity.rules.searches)
   value_estimates.parquet  every appraised and assessed value of each auto-matched parcel, by
-                    source and tax year, with the latest year per source marked and, per
+                    source and tax year, and with deed sources each stated sale price of a
+                    one-lot deed (basis 'sale', by deed year), the latest per source marked; per
                     parcel, the latest appraisals' source count, low, high and average
                     (parcel_value, used in totals, stays the latest appraisal or assessment)
   coverage.parquet  what the run's sources hold, per source, county and record type: first
@@ -1858,6 +1859,8 @@ def run(
     if deed_sources:  # after entities: the nominee check reads company_people
         transfers.compute(con, lake, deed_sources)
         tables.extend(transfers.TABLES)
+        limit = transfers.nominal_max()
+        con.execute(SALE_VALUE_SQL.format(above=0.0 if limit is None else limit))
     if mortgage_sources:
         equity.compute(con, lake, mortgage_sources, link_sources or [])
         lien_status.compute(con, lake, mortgage_sources)
@@ -1896,6 +1899,36 @@ def run(
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
     return result
+
+
+# A deed's stated price as a value of the one auto-matched lot it conveys (a price for
+# several lots is no one lot's value), by deed year: basis 'sale', the latest marked per
+# parcel and source. Prices at or under rules.yaml nominal_consideration_max (once set) are no
+# sale value. The appraisal figures of the parcel's other rows are repeated.
+SALE_VALUE_SQL = """
+INSERT INTO value_estimates BY NAME
+WITH one AS (
+    SELECT instrument_uid, any_value(parcel_uid) AS parcel_uid FROM deed_lot
+    GROUP BY instrument_uid HAVING count(DISTINCT parcel_uid) = 1
+), s AS (
+    SELECT DISTINCT o.parcel_uid, i.source_id, year(i.recorded_on) AS tax_year,
+           'sale' AS basis, i.consideration AS value, i.recorded_on
+    FROM one o JOIN deed_inst i USING (instrument_uid)
+    WHERE i.consideration > {above!r}
+      AND o.parcel_uid IN (SELECT parcel_uid FROM matches
+                           WHERE decision = 'auto' AND parcel_uid IS NOT NULL)
+), a AS (
+    SELECT parcel_uid, any_value(appraised_sources) AS appraised_sources,
+           any_value(appraised_min) AS appraised_min, any_value(appraised_max) AS appraised_max,
+           any_value(appraised_avg) AS appraised_avg
+    FROM value_estimates GROUP BY parcel_uid
+)
+SELECT s.parcel_uid, s.source_id, s.tax_year, s.basis, s.value,
+       s.recorded_on = max(s.recorded_on) OVER (PARTITION BY s.parcel_uid, s.source_id)
+           AS latest,
+       a.appraised_sources, a.appraised_min, a.appraised_max, a.appraised_avg
+FROM s LEFT JOIN a USING (parcel_uid)
+"""
 
 
 COVERAGE_SQL = """

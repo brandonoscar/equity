@@ -1297,3 +1297,34 @@ def test_a_claim_lists_the_creditors_attorney_where_the_court_names_one(
         f"SELECT claim_uid, attorney_names FROM '{(out / 'claims.parquet').as_posix()}'"
     ).fetchall())  # fmt: skip
     assert got["j1"] == ["LAW FIRM PC"] and got["i1"] is None
+
+
+def test_a_one_lot_deeds_price_is_a_sale_value_of_the_matched_parcel(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT parcel_uid, source_id, tax_year, value, latest FROM "
+        f"'{(out / 'value_estimates.parquet').as_posix()}' WHERE basis = 'sale' ORDER BY 3"
+    ).fetchall()  # fmt: skip
+    # 36061-2 (auto-matched to JOHN A SMITH): k0, the $10 k1 (nominal_consideration_max is
+    # unset) and the resale k5, latest marked; k2 states no price and 36047-9, 99999-1 are not
+    # auto-matched lots.
+    assert rows == [("36061-2", "zz.deeds", 2015, 250000.0, False),
+                    ("36061-2", "zz.deeds", 2020, 10.0, False),
+                    ("36061-2", "zz.deeds", 2021, 300000.0, True)]  # fmt: skip
+
+
+def test_a_nominal_price_is_no_sale_value_once_the_limit_is_set(
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.matching import transfers
+
+    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: 100.0)
+    out = tmp_path / "out"
+    _run(lake, out)
+    values = duckdb.connect().execute(
+        f"SELECT value FROM '{(out / 'value_estimates.parquet').as_posix()}' "
+        "WHERE basis = 'sale' ORDER BY 1").fetchall()  # fmt: skip
+    assert values == [(250000.0,), (300000.0,)]
