@@ -19,7 +19,9 @@ stored. The dates and the cited statute are, so a search can compare them.
 ## Categories
 
 ### Debt kinds (`config/debt_kinds.yaml`)
-Each source has one kind; each kind has three attributes:
+Each source has one kind; each kind has three attributes. Claim totals (`people.open_claim_count`,
+`open_claim_amount`) leave out the pointer and signal forms `compiled_list`, `loan_record` and
+`court_case` (counted in `open_signal_count`); `open_amount` still adds every unreleased debt.
 | Attribute | Values | Meaning |
 |---|---|---|
 | `legal_form` | `court_judgment` | a money judgment entered by a court |
@@ -164,4 +166,5 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
-| Lead minimum | claim amount ≥ $30,000 (a search setting, not stored) |
+| Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
+| Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

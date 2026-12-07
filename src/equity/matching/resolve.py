@@ -206,6 +206,9 @@ def debt_kinds() -> dict[str, str]:
 LEGAL_FORMS = ("court_judgment", "administrative_finding", "administrative_order", "tax_warrant",
                "recorded_lien", "recorded_mortgage", "municipal_charge", "compiled_list",
                "court_case", "loan_record")  # fmt: skip
+# Legal forms that are pointers or signals, not claims: kept on the debtor's profile, never in
+# claim totals (open_claim_count / open_claim_amount).
+SIGNAL_FORMS = ("compiled_list", "loan_record", "court_case")
 CREDITORS = ("private", "government", "any")
 ATTACHES_TO = ("person", "property", "both")
 
@@ -929,12 +932,23 @@ SELECT j.person_id, mode(j.raw_name) AS name,
        sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS' THEN j.amount END)
            AS open_amount,
        count(*) FILTER (WHERE j.doc_type = 'LIS_PENDENS') AS foreclosure_filings,
+       -- Claims only: compiled lists, loan records and court-case filings are pointers or
+       -- signals and never count toward debt totals (docs/definitions.md "Debt kinds").
+       count(*) FILTER (WHERE j.doc_type <> 'LIS_PENDENS' AND NOT j.released
+                        AND coalesce(f.legal_form, '') NOT IN ({signal_forms}))
+           AS open_claim_count,
+       sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS'
+                     AND coalesce(f.legal_form, '') NOT IN ({signal_forms})
+                THEN j.amount END) AS open_claim_amount,
+       count(*) FILTER (WHERE NOT j.released AND f.legal_form IN ({signal_forms}))
+           AS open_signal_count,
        list_sort(list_distinct(list(j.source_id))) AS sources,
        list_sort(list_distinct(list(coalesce(k.kind, 'unlabeled')))) AS debt_kinds,
        (SELECT count(*) FROM lots l WHERE l.person_id = j.person_id) AS parcels,
        (SELECT sum(v.value) FROM lots l JOIN parcel_value v ON v.parcel_uid = l.parcel_uid
         WHERE l.person_id = j.person_id) AS parcel_value
-FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id GROUP BY j.person_id;
+FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id
+LEFT JOIN debt_form f ON f.source_id = j.source_id GROUP BY j.person_id;
 """
 PEOPLE_PASSES = 12  # star edges: two hops per group
 PARCEL_ON_LIEN_SQL = """
@@ -1546,7 +1560,13 @@ def match(
     kinds = sorted(debt_kinds().items())
     if kinds:
         con.executemany("INSERT INTO debt_kind VALUES (?, ?)", kinds)
-    con.execute(PEOPLE_SUMMARY_SQL)
+    attrs, _restricted = kind_attributes()
+    con.execute("CREATE OR REPLACE TEMP TABLE debt_form (source_id VARCHAR, legal_form VARCHAR)")
+    forms = sorted((s, attrs[k]["legal_form"]) for s, k in kinds if k in attrs)
+    if forms:
+        con.executemany("INSERT INTO debt_form VALUES (?, ?)", forms)
+    signal = ", ".join(f"'{f}'" for f in SIGNAL_FORMS)
+    con.execute(PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
 
 
 # A debt list that links more than this share of a run's owner parcels (and at least

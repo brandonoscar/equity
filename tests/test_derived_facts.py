@@ -812,6 +812,17 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
         ("M2", "36061-2", "cp1", "debtor_company"),
         ("M2", "36061-2", "d1", "debtor_company"),
     ]
+    # JOHN A SMITH's one unpaid claim of record is i1 (1,000; j1 is satisfied): below the
+    # default minimums, listed when they are lowered.
+    assert rows("lead_minimum") == []
+    spec = _search("lead_minimum")
+    spec["params"] = {"min_claim_amount": 1000}
+    assert [r[:4] for r in rows("lead_minimum", spec)] == [("cp1", "JOHN A SMITH", 1, 1000.0)]
+    spec = _search("involuntary_bankruptcy_inputs")
+    spec["params"] = {"min_claim_amount": 800, "min_open_claims": 1}
+    assert [r[:6] for r in rows("involuntary_bankruptcy_inputs", spec)] == [
+        ("cp1", "JOHN A SMITH", 1, 1000.0, 1.0, 1.0)
+    ]
     # The two owner layers name different owners of 36061-2; i3 matched no parcel.
     assert [r[0] for r in rows("owner_sources_disagree")] == ["36061-2"]
     assert [r[0] for r in rows("unmatched_instruments")] == ["i3"]
@@ -875,6 +886,8 @@ def test_every_saved_search_file_is_valid() -> None:
         "lender_not_active",
         "owner_sources_disagree",
         "unmatched_instruments",
+        "lead_minimum",
+        "involuntary_bankruptcy_inputs",
     }
     for f in files:
         name, *_ = searches.validate(searches.load(f))
@@ -906,6 +919,8 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert {x["search"]: x["rows"] for x in lines} == {
         "expired_not_released": 0,
         "insider_lender": 2,
+        "involuntary_bankruptcy_inputs": 0,
+        "lead_minimum": 0,
         "lender_not_active": 1,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,

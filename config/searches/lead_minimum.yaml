@@ -1,0 +1,14 @@
+# The buyer's lead minimum (answers 2026-12-01, Q18): people whose unpaid claims of record
+# (claims only: compiled lists, loan records and court-case filings left out, Q11 and Q13)
+# total at least a set amount, largest first. The amount is a search setting, not a fact.
+name: lead_minimum
+description: People whose unpaid claims of record total at least the lead minimum
+requires: [people]
+params:
+  min_claim_amount: 30000     # the buyer's stated minimum (Q18)
+sql: |
+  SELECT person_id, name, open_claim_count, open_claim_amount, open_signal_count, parcels,
+         parcel_value, debt_kinds
+  FROM people
+  WHERE open_claim_amount >= $min_claim_amount
+  ORDER BY open_claim_amount DESC, person_id

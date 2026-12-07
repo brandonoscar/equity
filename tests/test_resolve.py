@@ -12,6 +12,7 @@ from typing import Any
 import duckdb
 import pytest
 
+from equity.matching import resolve
 from equity.matching.resolve import run
 
 
@@ -534,6 +535,31 @@ def test_people_merge_a_debtor_across_liens(lake: Path, tmp_path: Path) -> None:
     assert rows == [("d1", 2, 2, 150.0, 1, 500000.0, ["zz.debts", "zz.other"])]
     assert result["open_judgments_linked"] == 3  # i1, i6 (John Smith) and i5 (Pat Kim)
     assert result["open_amount_linked_once"] == 650.0
+
+
+def test_claim_totals_leave_out_compiled_lists(
+    lake: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A debt from a compiled list (a pointer) counts in open_amount but not in the claim
+    totals; it is counted as a signal instead."""
+    d = lake / "zz.debts"
+    _write(d / "party" / "1.parquet", [
+        {"party_id": "d6", "raw_name": "SMITH JOHN A", "party_kind": "person",
+         "org_name_norm": None, "address_id": "a1"}])  # fmt: skip
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "i6", "party_id": "d6", "role": "debtor"}])  # fmt: skip
+    _write(d / "instrument" / "1.parquet", [
+        {"instrument_uid": "i6", "source_id": "zz.list", "doc_type": "OTHER",
+         "recorded_on": "2025-02-01", "principal_amount": 50.0}])  # fmt: skip
+    monkeypatch.setattr(resolve, "debt_kinds",
+                        lambda: {"zz.list": "tax_delinquency", "zz.debts": "tax_lien"})  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    rows = duckdb.connect().execute(
+        f"SELECT person_id, open_count, open_amount, open_claim_count, open_claim_amount, "
+        f"open_signal_count FROM '{out.as_posix()}/people.parquet' WHERE person_id = 'd1'"
+    ).fetchall()  # fmt: skip
+    assert rows == [("d1", 2, 150.0, 1, 100.0, 1)]
 
 
 def test_court_judgments_match_businesses_by_county_for_review(tmp_path: Path) -> None:

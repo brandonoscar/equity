@@ -92,7 +92,9 @@ sources:
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: tax_warrant
   fl.dor.tax_warrants: tax_warrant
-  ok.otc.top100_delinquencies: tax_warrant        # a tax warrant is filed on each listed delinquency
+  # A top-100 list is a snapshot list: a pointer to the warrants behind it, never the warrant
+  # itself (answers 2026-12-01, Q13).
+  ok.otc.top100_delinquencies: tax_delinquency
   pa.allegheny.tax_liens: tax_lien
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
@@ -335,8 +337,8 @@ sources:
   wa.king.rp_tax_receivables: tax_delinquency
   # Tax and sale lists parsed from PDF and HTML (to-do item 5)
   nm.ptd.tax_auctions: tax_delinquency
-  ny.dtf.top100_individuals: tax_warrant
-  ny.dtf.top100_businesses: tax_warrant
+  ny.dtf.top100_individuals: tax_delinquency      # snapshot lists: pointers (Q13)
+  ny.dtf.top100_businesses: tax_delinquency
   ma.boston.tax_takings: tax_lien
   dc.otr.tax_lien_sale: tax_lien
   ky.jefferson.delinquent_tangible_bills: tax_delinquency
