@@ -303,3 +303,18 @@ def test_a_lawyer_named_for_the_losing_side_is_recorded() -> None:
            for d in _of(out, "judgment_detail")}  # fmt: skip
     # the winner's lawyer says nothing about the debtor: unknown, not "no lawyer"
     assert got == {"255100500001": True, "2": None}
+
+
+def test_the_creditor_holds_the_judgment_with_its_attorney() -> None:
+    out = _norm([{**BASE, "Plaintiff Atty Name": "Pat Counsel", "Defendant Atty Name": "Lee"}])
+    (h,) = _of(out, "claim_holder")
+    (j,) = _of(out, "judgment")
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    assert (
+        h["claim_uid"] == j["judgment_uid"] and names[h["holder_party_id"]] == "Acme Funding, LLC"
+    )
+    assert (h["via"], h["holder_type"], h["held_from"]) == ("original", "original_creditor",
+                                                          date(2026, 10, 5))  # fmt: skip
+    assert names[h["attorney_party_id"]] == "Pat Counsel"  # the winner's attorney
+    # the attorney is a party of the record, never a party to the case
+    assert h["attorney_party_id"] not in {cp["party_id"] for cp in _of(out, "case_party")}

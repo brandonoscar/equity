@@ -204,6 +204,16 @@ def winner(row: Mapping[str, str]) -> str | None:
     return None
 
 
+def attorney_name(row: Mapping[str, str], side: str) -> str | None:
+    """The first attorney the row names for `side` ('plaintiff' or 'defendant'), or None."""
+    word = side.capitalize()
+    for pre in ("", "Second "):
+        name = " ".join(row.get(f"{pre}{word} Atty Name", "").split())
+        if name:
+            return name
+    return None
+
+
 def lawyer_named(row: Mapping[str, str], side: str | None) -> bool:
     """True when the row names an attorney for `side` ('plaintiff' or 'defendant')."""
     if side is None:
@@ -422,6 +432,7 @@ class HarrisJPCivilJudgments(Adapter):
             # attorney column is not proof of none (unknown).
             lawyer = True if won is not None and any(lawyer_named(r, lost) for r in group) else None
             seen: set[tuple[str, str]] = set()
+            holders: list[str] = []
             for side, cols in SIDES.items():
                 for name_col, addr_prefix in cols:
                     raw = " ".join(first.get(name_col, "").split())
@@ -430,8 +441,16 @@ class HarrisJPCivilJudgments(Adapter):
                     if not key[1] or key in seen:
                         continue
                     seen.add(key)
+                    if key[0] == "creditor":
+                        holders.append(stable_id(self.source_id, uid, key[0], key[1]))
                     yield from self._party(ctx, uid, roles[side], name,
                                            address(first, addr_prefix))  # fmt: skip
+            attorney = None
+            if won is not None:
+                atty = next((n for r in group if (n := attorney_name(r, won))), None)
+                if atty is not None:
+                    yield from self._attorney(ctx, uid, atty)
+                    attorney = stable_id(self.source_id, uid, "attorney", clean(atty))
             for j in judgments:
                 suffix = (
                     f"{j['entered_on'].isoformat()}:{j['judgment_type']}:"
@@ -452,6 +471,23 @@ class HarrisJPCivilJudgments(Adapter):
                     defendant_represented=lawyer, vacate_motion_on=None, vacate_result=None,
                     appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip
+                # who holds it: the creditor of record, from entry, with its attorney
+                for holder in sorted(set(holders)):
+                    yield ctx.fact(
+                        "claim_holder", claim_uid=f"{uid}:{suffix}", claim_kind="judgment",
+                        holder_party_id=holder, holder_type="original_creditor",
+                        held_from=j["entered_on"], via="original", via_uid=None,
+                        attorney_party_id=attorney,
+                    )  # fmt: skip
+
+    def _attorney(self, ctx: RecordContext, uid: str, name: str) -> Iterator[NormalizedRow]:
+        """The creditor's attorney as a party (no case_party row: never a debtor or owner)."""
+        nc = classify(name)
+        yield ctx.fact(
+            "party", party_id=stable_id(self.source_id, uid, "attorney", clean(name)),
+            raw_name=name, party_kind=nc.party_kind, org_form=nc.org_form,
+            org_name_norm=nc.org_name_norm, address_id=None,
+        )  # fmt: skip
 
     def _party(
         self, ctx: RecordContext, uid: str, role: str, name: str, addr: dict[str, Any] | None

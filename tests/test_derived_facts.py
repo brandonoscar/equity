@@ -1280,3 +1280,20 @@ def test_an_unpaid_default_judgment_on_owned_land_is_listed(
     cols = "judgment_uid, amount, defendant_represented"
     got = duckdb.connect().execute(f"SELECT {cols} FROM '{found}'").fetchall()
     assert got == [("j1", 5000.0, False)]
+
+
+def test_a_claim_lists_the_creditors_attorney_where_the_court_names_one(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    c = lake / "zz.court"
+    _write(c / "party" / "1.parquet", [_party("at1", "LAW FIRM PC", "org", "LAW FIRM")])
+    _write(c / "claim_holder" / "0.parquet", [
+        {"claim_uid": "j1", "claim_kind": "judgment", "holder_party_id": "cp2",
+         "holder_type": "original_creditor", "via": "original", "attorney_party_id": "at1",
+         "source_id": "zz.court"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    got = dict(duckdb.connect().execute(
+        f"SELECT claim_uid, attorney_names FROM '{(out / 'claims.parquet').as_posix()}'"
+    ).fetchall())  # fmt: skip
+    assert got["j1"] == ["LAW FIRM PC"] and got["i1"] is None

@@ -1,9 +1,9 @@
 # The buyer's claim-per-row lead list (docs/definitions.md "Searches"): every unpaid claim of
 # record (compiled lists, loan records and court-case filings are signals and are left out),
 # with the people it names and the parcels an auto match links to it, largest balance first,
-# then oldest. min_amount is a setting. The creditor is the creditor of record (assignments
-# and attorneys wait on claim_holder); a rank by flags waits on the owner's list of which
-# flags count.
+# then oldest. min_amount is a setting. The creditor is the creditor of record (recorded
+# assignments are not read yet); its attorney is listed where the court source names one
+# (claim_holder; Harris JP); a rank by flags waits on the owner's list of which flags count.
 name: open_claims
 description: Unpaid claims, one row each, largest balance first then oldest
 requires: [claims, matches]
@@ -18,7 +18,7 @@ sql: |
   SELECT c.claim_uid, c.claim_kind, c.source_id, c.debt_kind, c.legal_form,
          CAST(c.amount AS DOUBLE) AS amount, c.claim_on, c.person_ids, c.debtor_party_ids,
          coalesce(l.parcels_matched, 0) AS parcels_matched, c.creditor_names,
-         c.creditor_party_ids
+         c.creditor_party_ids, c.attorney_names
   FROM claims c LEFT JOIN lots l USING (claim_uid)
   WHERE c.is_claim AND NOT c.released AND coalesce(c.amount, 0) >= $min_amount
   ORDER BY c.amount DESC NULLS LAST, c.claim_on NULLS LAST, c.claim_uid
