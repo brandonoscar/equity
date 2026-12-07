@@ -329,6 +329,31 @@ def test_lien_status_flags_release_signed_by_the_borrower(lake: Path, tmp_path: 
     assert result["lien_status_release_problems"] == 1
 
 
+def test_a_deed_of_trust_is_a_mortgage(lake: Path, tmp_path: Path) -> None:
+    """A deed of trust (Texas, California) gets the mortgage rules: a release naming its
+    borrower closes it; one nothing closes stays open."""
+    _recorder(lake)
+    r = lake / "zz.recorder"
+    _write(r / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
+         "principal_amount": a} for u, t, d, a in (
+            ("dt_paid", "DEED_OF_TRUST", "2024-01-01", 10.0),
+            ("rel_dt", "RELEASE", "2024-06-01", None),
+            ("dt_open", "DEED_OF_TRUST", "2024-08-01", 20.0))])  # fmt: skip
+    _write(
+        r / "instrument_parcel" / "1.parquet",
+        [{"instrument_uid": u, "parcel_uid": "p1"} for u in ("dt_paid", "rel_dt", "dt_open")],
+    )
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": u, "party_id": "smith", "role": "borrower"}
+        for u in ("dt_paid", "rel_dt", "dt_open")])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    got = _lien_status(out)
+    assert got["dt_paid"][2:4] == ("release_matched", "rel_dt")
+    assert got["dt_open"][2] == "no_release_found"
+
+
 def test_condo_unit_mortgages_count_only_for_their_borrower(lake: Path, tmp_path: Path) -> None:
     _recorder(lake)
     r = lake / "zz.recorder"
