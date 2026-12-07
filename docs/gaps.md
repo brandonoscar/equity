@@ -27,7 +27,7 @@ Federal sources (FJC civil judgments, EPA judicial cases, SBA 7(a)/504 and PPP c
 | AR | statewide | owner, address, value, land use | — | tax_delinquency (1) | — | — | `AR` | none | — |
 | AZ | 15 of 15 counties | owner, address, value, land use, zoning | — | code_enforcement_lien (1)<br>tax_delinquency (4)<br>tax_lien (3) | `us.azb.rss` | — | `AZ-COCHISE`<br>`AZ-COUNTIES`<br>`AZ-MARICOPA`<br>`AZ-PIMA` | 14 local layers | — |
 | CA | 6 of 58 counties | owner, address, value, homestead, land use, zoning | — | foreclosure (1)<br>tax_delinquency (3)<br>tax_lien (2) | `us.cacb.rss`<br>`us.cacd.rss`<br>`us.caeb.rss`<br>`us.caed.rss`<br>`us.cand.rss`<br>`us.casb.rss`<br>`us.casd.rss` | — | `CA` | statewide + 33 local | — |
-| CO | statewide | owner, address, value, land use, zoning | `co.adams.property_sales`<br>`co.denver.property_sales`<br>`co.douglas.property_sales` | foreclosure (1)<br>statutory_lien (1)<br>tax_delinquency (1)<br>tax_lien (2) | `us.cob.rss` | `co.sos.business` | `CO` | 8 local layers | — |
+| CO | statewide | owner, address, value, land use, zoning | `co.adams.property_sales`<br>`co.denver.property_sales`<br>`co.douglas.property_sales` | foreclosure (2)<br>statutory_lien (1)<br>tax_delinquency (1)<br>tax_lien (2) | `us.cob.rss` | `co.sos.business` | `CO` | 8 local layers | — |
 | CT | statewide | owner, address, value, land use, zoning | `ct.cama.sales` | recorded_judgment_or_lien (1) | `us.ctb.rss` | `ct.sos.business` | `CT` | 1 local layers | — |
 | DC | statewide | owner, value, homestead, land use | — | tax_delinquency (1)<br>tax_lien (1) | `us.dcb.rss` | `dc.dlcp.business` | `DC` | none | — |
 | DE | statewide | owner, address, land use | — | foreclosure (2)<br>tax_delinquency (2) | `us.deb.rss` | — | `DE` | 1 local layers | — |
