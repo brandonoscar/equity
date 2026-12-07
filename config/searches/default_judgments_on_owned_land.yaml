@@ -1,7 +1,7 @@
 # Unpaid default judgments against a debtor an auto match links to a parcel: a judgment
 # entered by default is the one most often moved to be vacated, so these are worth checking
 # first (service, appearance). Only courts whose source loads how a judgment was entered give
-# rows (judgment_detail; today the two FJC federal civil sources). defendant_represented false
+# rows (judgment_detail; today the two FJC federal civil sources and Citrus civil). defendant_represented false
 # means a defendant filed pro se; unknown is not "represented".
 name: default_judgments_on_owned_land
 description: Unpaid default judgments against debtors matched to a parcel

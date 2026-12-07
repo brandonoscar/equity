@@ -66,6 +66,11 @@ clock_not: "MOTION|REQUEST|PROPOSED|RESPONSE|OBJECTION|DENY|DENIED"
 # non-money order; only defaults are taken from the disposition.
 disposition_judgments:
   DISPOSED BY DEFAULT: default
+# judgment_detail for each judgment: the court level its case's CourtType names (a court type
+# not listed gives no judgment_detail row), and the entry method its judgment_type states
+# (CONSENT, AGREED and STIPULATED all read as consent above; a type not listed is unknown).
+court_levels: {CA: circuit, CAM: circuit, CC: county, SC: small_claims}
+entry_methods: {default: default, consent: consent}
 # Party "Description" -> case_party role. Attorney rows are dropped at fetch; other
 # descriptions become 'other'.
 party_roles:

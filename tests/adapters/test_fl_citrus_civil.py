@@ -405,3 +405,17 @@ def test_docket_entries_after_a_judgment_are_its_clock_events() -> None:
     # The bankruptcy notice came before the judgment (a stay of the suit, not of the
     # judgment): only the appeal notice is the judgment's clock event.
     assert events == [(j["judgment_uid"], "appeal_filed", date(2026, 10, 30), "NOTICE OF APPEAL")]
+
+
+def test_a_judgment_has_its_court_level_and_entry_method() -> None:
+    circuit = {**CASE, "UniformCaseNumber": "X4", "CourtType": "CA"}
+    other = {**CASE, "UniformCaseNumber": "X5", "CourtType": "PR"}
+    out = _norm(_fetched([CASE, circuit, other], [], []))
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    detail = {judgments[d["judgment_uid"]]: d for d in _of(out, "judgment_detail")}
+    # the default disposition reads as a default; a court type not listed gives no row
+    assert {k: (d["court_level"], d["entry_method"]) for k, d in detail.items()} == {
+        "fl.citrus:" + UCN: ("county", "default"),
+        "fl.citrus:X4": ("circuit", "default"),
+    }
+    assert len(judgments) == 3

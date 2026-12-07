@@ -123,6 +123,8 @@ class CitrusConfig:
     or_recorded_filing_kind: str
     party_roles: Mapping[str, str]
     terms: Mapping[str, Any]
+    court_levels: Mapping[str, str]
+    entry_methods: Mapping[str, str]
 
 
 @cache
@@ -139,6 +141,12 @@ def load_config() -> CitrusConfig:
                  - set(VOCABULARIES[("clock_event", "event")]))  # fmt: skip
     if bad:
         raise ValueError(f"{CONFIG}: clock_events names unknown events {bad}")
+    bad = sorted(set(map(str, d["court_levels"].values()))
+                 - set(VOCABULARIES[("judgment_detail", "court_level")]))  # fmt: skip
+    bad += sorted(set(map(str, d["entry_methods"].values()))
+                  - set(VOCABULARIES[("judgment_detail", "entry_method")]))  # fmt: skip
+    if bad:
+        raise ValueError(f"{CONFIG}: court_levels or entry_methods name unknown values {bad}")
     y, m = (int(x) for x in str(d["first_month"]).split("-")[:2])
     return CitrusConfig(
         source_id=d["source_id"],
@@ -157,6 +165,8 @@ def load_config() -> CitrusConfig:
         or_recorded_filing_kind=str(d["or_recorded_filing_kind"]),
         party_roles=dict(d["party_roles"]),
         terms=dict(d["terms"]),
+        court_levels={str(k): str(v) for k, v in d["court_levels"].items()},
+        entry_methods={str(k): str(v) for k, v in d["entry_methods"].items()},
     )
 
 
@@ -505,6 +515,15 @@ class CitrusCivil(Adapter):
                 principal=principal, interest=None, costs=None, rate=None, judgment_type=jtype,
                 lien_instrument_uid=None,
             )  # fmt: skip
+            level = cfg.court_levels.get(case.get("CourtType", "").strip())
+            if level is not None:
+                yield ctx.fact(
+                    "judgment_detail", judgment_uid=f"{uid}:{key}",
+                    entry_method=cfg.entry_methods.get(jtype, "unknown"), court_level=level,
+                    service_method=None, served_on=None, defendant_appeared=None,
+                    defendant_represented=None, vacate_motion_on=None, vacate_result=None,
+                    appeal_filed_on=None, appeal_result=None,
+                )  # fmt: skip
             if ref is not None:
                 yield ctx.fact(
                     "judgment_lien_filing", judgment_uid=f"{uid}:{key}", county_fips=COUNTY,
