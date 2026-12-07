@@ -18,7 +18,7 @@ say so.
    - CLI (fast, explained hits): `uv run python -m equity.search "NAME" --state OH`,
      `--show <ref>`, `--parcel <id>`, `--network <ref>`, `--address "..." --zip 12345`
    - Tools through the `equity-tools` MCP server: `search`, `show`, `parcel`, `grade`,
-     `network`, `leads`, `facts`, `address` (same JSON as the CLI, read-only).
+     `network`, `leads`, `facts`, `address`, `category` (same JSON as the CLI, read-only).
    - SQL through the `equity-search` MCP server (read-only DuckDB). Small, keyed queries
      only: filter on `name_key = name_key('...')`, `party_id`, `parcel_uid`, `state`. The
      stored table `debtor_owner_candidates` is fast; the `v_*` views recompute and can time
@@ -66,6 +66,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Score the top N leads in <state>" | saved workflow `score-people` (blind second scorer, private ledger) |
 | "Watch <name / record / parcel>" / "what's new?" | add it to `config/private/watchlist.yaml`; `uv run python -m equity.watch` (also runs after every build) |
 | "Trace assets / hidden property / fraudulent transfer / forensic dossier on <debtor>" | skill `forensic-trace`; saved workflow `asset-trace` for a full dossier |
+| "Find <category> opportunities (surplus funds, tax deeds, unclaimed property, zombie seconds...)" | `uv run python -m equity.search --category <id> --state XX` (`--categories` lists the 18; coverage in `docs/categories.md`) |
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
