@@ -560,6 +560,26 @@ def test_claim_totals_leave_out_compiled_lists(
         f"open_signal_count FROM '{out.as_posix()}/people.parquet' WHERE person_id = 'd1'"
     ).fetchall()  # fmt: skip
     assert rows == [("d1", 2, 150.0, 1, 100.0, 1)]
+    claims = duckdb.connect().execute(
+        f"SELECT claim_uid, claim_kind, debt_kind, legal_form, is_claim, CAST(amount AS DOUBLE), "
+        f"released, debtor_party_ids, person_ids FROM '{out.as_posix()}/claims.parquet' "
+        f"WHERE claim_uid IN ('i1', 'i6') ORDER BY 1"
+    ).fetchall()  # fmt: skip
+    # One row per debt: i1 a tax lien (a claim), i6 a compiled list (a signal), both d1's.
+    assert claims == [
+        ("i1", "instrument", "tax_lien", "recorded_lien", True, 100.0, False, ["d1"], ["d1"]),
+        (
+            "i6",
+            "instrument",
+            "tax_delinquency",
+            "compiled_list",
+            False,
+            50.0,
+            False,
+            ["d6"],
+            ["d1"],
+        ),
+    ]
 
 
 def test_restricted_kinds_stay_out_of_people_runs(

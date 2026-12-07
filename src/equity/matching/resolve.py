@@ -145,6 +145,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
+  claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
+                    signal, date, amount, released, debtor parties and people
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -961,6 +963,29 @@ SELECT j.person_id, mode(j.raw_name) AS name,
 FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id
 LEFT JOIN debt_form f ON f.source_id = j.source_id GROUP BY j.person_id;
 """
+# One row per debt of the run (lis pendens excepted, as in the people totals): what it is, its
+# date and amount, whether a release or satisfaction was found, whether it is a claim or only a
+# signal (compiled list, loan record, court-case filing), and the people it names.
+CLAIMS_SQL = """
+CREATE TEMP TABLE claims AS
+SELECT d.instrument_uid AS claim_uid,
+       CASE WHEN bool_or(d.doc_type = 'COURT_JUDGMENT') THEN 'judgment' ELSE 'instrument' END
+           AS claim_kind,
+       min(d.source_id) AS source_id, any_value(k.kind) AS debt_kind,
+       any_value(f.legal_form) AS legal_form,
+       coalesce(any_value(f.legal_form), '') NOT IN ({signal_forms}) AS is_claim,
+       min(d.recorded_on) AS claim_on, any_value(d.principal_amount) AS amount,
+       bool_or(d.released) AS released,
+       list(DISTINCT d.party_id ORDER BY d.party_id)
+           FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
+       list(DISTINCT po.person_id ORDER BY po.person_id)
+           FILTER (WHERE po.person_id IS NOT NULL) AS person_ids
+FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
+LEFT JOIN debt_form f ON f.source_id = d.source_id
+LEFT JOIN person_of po ON po.party_id = d.party_id
+WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
+GROUP BY d.instrument_uid;
+"""
 PEOPLE_PASSES = 12  # star edges: two hops per group
 PARCEL_ON_LIEN_SQL = """
 INSERT INTO candidates
@@ -1578,6 +1603,7 @@ def match(
         con.executemany("INSERT INTO debt_form VALUES (?, ?)", forms)
     signal = ", ".join(f"'{f}'" for f in SIGNAL_FORMS)
     con.execute(PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
+    con.execute(CLAIMS_SQL.format(signal_forms=signal))
 
 
 # A debt list that links more than this share of a run's owner parcels (and at least
@@ -1695,7 +1721,7 @@ def run(
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
     review.build(con)
-    tables = ["matches", "debtor_summary", "people", "person_of", "review_queue"]
+    tables = ["matches", "debtor_summary", "people", "person_of", "claims", "review_queue"]
     if registry_sources:
         entities.compute(con, lake, registry_sources, state_fips)
         tables.extend(entities.TABLES)

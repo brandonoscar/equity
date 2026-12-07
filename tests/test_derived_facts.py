@@ -1029,6 +1029,10 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert [r[:3] + r[5:8] for r in rows("mortgage_later_documents")] == [
         ("M2", "36061-2", "releases_not_loaded", "modifies | partial_release", 2, "P1 | X1")
     ]
+    # Unpaid claims: i1 (1,000, matched to JOHN A SMITH's parcels) and i3 (700, no match);
+    # i2 is released and j1 satisfied.
+    assert [(r[0], r[5], r[9]) for r in rows("open_claims")] == [("i1", 1000.0, 3),
+                                                                  ("i3", 700.0, 0)]  # fmt: skip
     # k1 went to SMITH HOLDINGS (JOHN A SMITH manages it), which sold 36061-2 on in k5.
     assert [r[:3] for r in rows("transfer_then_resale")] == [("k1", "k5", 273)]
     # B9 (JOHN A SMITH) after j1 and i1; A2 (ACME's PAUL KING) after i2.
@@ -1140,6 +1144,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "more_than_one_home": 1,
         "mortgage_later_documents": 1,
         "one_owner_owes_on_shared_title": 1,
+        "open_claims": 2,
         "owner_sources_disagree": 1,
         "possible_successor_company": 3,
         "same_lender_refinance": 1,
