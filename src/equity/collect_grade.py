@@ -11,7 +11,7 @@ names the fact it read; unknown means the fact is not collected yet, never that 
                   lien) or, from a recorder index, its document is a recorded judgment
                   (recorded_judgment_doc_types); its source is not in non_money_sources; and
                   its case is not a foreclosure, eminent domain, quiet title, eviction or
-                  other non-money case
+                  other non-money case (by text, or by the source's nature-of-suit code)
   amount          the amount owed is in the source
   standing        not satisfied, vacated, dismissed or closed for bankruptcy (fail); a case
                   status showing a disposition (pass); recorded judgment liens pass
@@ -99,6 +99,8 @@ def checks(r: dict[str, Any], owners: int | None, cfg: dict[str, Any]) -> list[d
         kind = " / ".join(str(r.get(k)) for k in ("nature_of_suit", "case_type") if r.get(k))
         bad = bool(kind) and any(re.search(cfg["non_money_suit"], str(r.get(k) or ""), re.I)
                                  for k in ("nature_of_suit", "case_type"))  # fmt: skip
+        codes = cfg.get("non_money_suit_codes", {}).get(src, [])
+        bad = bad or str(r.get("nature_of_suit") or "").strip() in codes
         out.append(_check("money_judgment", "fail" if bad else "pass" if kind else "unknown",
                           f"case {kind or 'type not given'}"))  # fmt: skip
     else:

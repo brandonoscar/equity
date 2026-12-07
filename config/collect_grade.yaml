@@ -31,6 +31,11 @@ non_money_sources:
 # as "REAL PROPERTY <value band>" and lien foreclosures as "MECHANICS LIEN". Such a case fails
 # the money_judgment check.
 non_money_suit: 'FORECL|\bFC\b|FC ?[<>]|EMINENT|QUIET TITLE|EVICTION|REMOVAL OF TENANT|NON.?MONETARY|REPLEVIN|PARTITION|^TFC$|REAL PROPERTY|MECHANICS LIEN|DECLARATORY'
+# Nature-of-suit codes, per source, of cases that are not money judgments against the debtor.
+# Federal (FJC IDB codebook): 210 land condemnation, 220 foreclosure.
+non_money_suit_codes:
+  us.fjc.idb.direct.civil_judgments: ['210', '220']
+  us.fjc.idb.civil_judgments: ['210', '220']
 # Case status text that shows a judgment was entered (regex); other statuses are unknown.
 # "DISPOSED BY JUDGE" is left out: a judge's disposition can be a dismissal, a settlement or a
 # defence verdict, so it stays unknown until the judgment itself is read.

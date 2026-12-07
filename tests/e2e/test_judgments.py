@@ -412,3 +412,8 @@ def test_collect_grade_money_judgments_only() -> None:
     assert money(debt_kind="recorded_judgment_or_lien", doc_type="FEDERAL_TAX_LIEN") == "fail"
     assert money(debt_kind="court_judgment", doc_type="JUDGMENT_LIEN") == "pass"
     assert money(debt_kind=None, source_id="xx.unlabelled", doc_type="JUDGMENT_LIEN") == "unknown"
+    fjc = {"debt_kind": "court_judgment", "doc_type": "COURT_JUDGMENT",
+           "source_id": "us.fjc.idb.direct.civil_judgments"}  # fmt: skip
+    assert money(**fjc, nature_of_suit="220") == "fail"  # foreclosure
+    assert money(**fjc, nature_of_suit="210") == "fail"  # land condemnation
+    assert money(**fjc, nature_of_suit="190") == "pass"  # other contract

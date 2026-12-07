@@ -271,7 +271,7 @@ read; unknown means the fact is not collected yet, never that it is fine.
 | Check | Pass | Fail | Unknown today when |
 |---|---|---|---|
 | identity | identity grade A | no owner matched | B or C (they cap the grade at C and D) |
-| money_judgment | a court money judgment (debt kind court_judgment), or a recorded judgment from a recorder index | tax suits (Harris tax judgments), tax liens and warrants, administrative fines, code liens, foreclosure, eminent domain, quiet title, eviction | the source has no debt kind, or the case type is not given |
+| money_judgment | a court money judgment (debt kind court_judgment), or a recorded judgment from a recorder index | tax suits (Harris tax judgments), tax liens and warrants, administrative fines, code liens, foreclosure, eminent domain, quiet title, eviction (federal suit codes 210 condemnation, 220 foreclosure) | the source has no debt kind, or the case type is not given |
 | amount | amount in the source | | the source gives none (Citrus, Harris) |
 | standing | default judgment or judgment entered, or a recorded lien with no release | satisfied, vacated, dismissed, closed for bankruptcy | case status says neither |
 | enforce_window | before the last day to enforce | past it | no confirmed state rule |
