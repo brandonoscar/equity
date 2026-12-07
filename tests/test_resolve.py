@@ -2528,3 +2528,34 @@ def test_claims_are_summed_per_creditor_of_record(lake: Path, tmp_path: Path) ->
         "SELECT creditor, claims, total_amount, claims_without_amount, sources FROM "
         f"'{found}'").fetchall()  # fmt: skip
     assert got == [("FIRST BANK", 1, 100.0, 0, ["zz.debts"])]  # i1, as written, spaces collapsed
+
+
+def test_value_estimates_list_every_value_with_its_basis(lake: Path, tmp_path: Path) -> None:
+    o = lake / "zz.parcels"
+    _write(o / "parcel_assessment" / "0.parquet", [
+        {"parcel_uid": "p1", "tax_year": 2024, "appraised_total": 400000.0, "assessed_value": None,
+         "source_id": "zz.parcels"},
+        {"parcel_uid": "p1", "tax_year": 2025, "appraised_total": 500000.0,
+         "assessed_value": 200000.0, "source_id": "zz.parcels"},
+        {"parcel_uid": "p1", "tax_year": 2023, "appraised_total": 460000.0, "assessed_value": None,
+         "source_id": "zz.roll2"},
+        {"parcel_uid": "p2", "tax_year": 2025, "appraised_total": None, "assessed_value": 90000.0,
+         "source_id": "zz.parcels"},
+    ])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    found = (out / "value_estimates.parquet").as_posix()
+    rows = duckdb.connect().execute(
+        "SELECT parcel_uid, source_id, tax_year, basis, value, latest, appraised_sources, "
+        f"appraised_min, appraised_max, appraised_avg FROM '{found}' ORDER BY 1, 2, 4, 3"
+    ).fetchall()  # fmt: skip
+    # p1: two sources' latest appraisals (500,000 for 2025 and 460,000 for 2023) give the
+    # spread; the 2024 appraisal and the assessed value are listed, not averaged.
+    p1 = (2, 460000.0, 500000.0, 480000.0)
+    assert rows == [
+        ("p1", "zz.parcels", 2024, "appraised", 400000.0, False, *p1),
+        ("p1", "zz.parcels", 2025, "appraised", 500000.0, True, *p1),
+        ("p1", "zz.parcels", 2025, "assessed", 200000.0, True, *p1),
+        ("p1", "zz.roll2", 2023, "appraised", 460000.0, True, *p1),
+        ("p2", "zz.parcels", 2025, "assessed", 90000.0, True, 0, None, None, None),
+    ]

@@ -155,6 +155,10 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
   derived_fact.parquet     numbers, dates and yes/no values about the run's debts, deeds,
                     parcels and people, each with its rule and citations (see .derived_facts;
                     saved searches over them: equity.rules.searches)
+  value_estimates.parquet  every appraised and assessed value of each auto-matched parcel, by
+                    source and tax year, with the latest year per source marked and, per
+                    parcel, the latest appraisals' source count, low, high and average
+                    (parcel_value, used in totals, stays the latest appraisal or assessment)
   review_queue.parquet     evidence and labels for review-only matches (see .review)
   match_decision.parquet   each match as a decision: auto -> confirmed, review -> likely,
                     with its evidence and rule; match_decision_log.parquet keeps every run's
@@ -322,7 +326,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "judgment_event": {"judgment_uid": V, "event": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
     "parcel_assessment": {"parcel_uid": V, "tax_year": "INTEGER", "appraised_total": "DOUBLE",
-                          "assessed_value": "DOUBLE", "homestead": "BOOLEAN"},
+                          "assessed_value": "DOUBLE", "homestead": "BOOLEAN", "source_id": V},
 }  # fmt: skip
 
 
@@ -1601,6 +1605,31 @@ def match(
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
+        CREATE TEMP TABLE value_estimates AS
+        WITH lots AS (
+            SELECT DISTINCT parcel_uid FROM matches
+            WHERE decision = 'auto' AND parcel_uid IS NOT NULL
+        ), v AS (
+            SELECT parcel_uid, source_id, tax_year, 'appraised' AS basis, appraised_total AS value
+            FROM o_assess WHERE appraised_total IS NOT NULL
+            UNION ALL
+            SELECT parcel_uid, source_id, tax_year, 'assessed', assessed_value
+            FROM o_assess WHERE assessed_value IS NOT NULL
+        ), d AS (
+            SELECT DISTINCT v.* FROM v JOIN lots USING (parcel_uid)
+        ), latest AS (
+            SELECT *, tax_year = max(tax_year) OVER (PARTITION BY parcel_uid, source_id, basis)
+                       AS latest
+            FROM d
+        )
+        SELECT l.*,
+               count(DISTINCT source_id) FILTER (WHERE latest AND basis = 'appraised')
+                   OVER w AS appraised_sources,
+               min(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_min,
+               max(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_max,
+               avg(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_avg
+        FROM latest l
+        WINDOW w AS (PARTITION BY parcel_uid);
         CREATE TEMP TABLE debtor_summary AS
         WITH liens AS (
             SELECT party_id, any_value(raw_name) AS debtor_name,
@@ -1770,7 +1799,15 @@ def run(
     match(con, street_town, parcel_on_lien, bool(court_sources))
     review.build(con)
     decisions.build(con)
-    tables = ["matches", "debtor_summary", "people", "person_of", "claims", "review_queue"]
+    tables = [
+        "matches",
+        "debtor_summary",
+        "people",
+        "person_of",
+        "claims",
+        "review_queue",
+        "value_estimates",
+    ]
     tables.extend(decisions.TABLES)
     if registry_sources:
         entities.compute(con, lake, registry_sources, state_fips)
