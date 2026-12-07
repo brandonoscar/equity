@@ -78,6 +78,10 @@ Tags: BUILDABLE, SEARCH-ONLY, PAID, REQUEST, BLOCKED (with the reason).
   > "Any commercial use of data obtained through the use of this site is strictly prohibited to the extent that it conflicts with Arkansas Supreme Court Administrative Order Number 19."
 - **Administrative Order 19:** it defines "Bulk Distribution" as "the distribution of all, or a significant subset of, the information in court records, as is, and without modification or compilation". Bulk and compiled requests go in writing to the AOC Director on the AOC form. Individually identifiable data also needs a Compiled Information Affidavit, a license agreement and a bond. Since 2019, bulk and compiled data exclude document images. The AOC's recurring bulk program covers traffic and criminal data only. Sources: [AO 19 PDF](https://www.arcourts.gov/sites/default/files/Administrative%20Order%20No%20%2019%20(Final)_0.pdf), [bulk request form](https://www.arcourts.gov/sites/default/files/01_REQUEST_FOR_BULK_DISTRIBUTION_OF_COURT_INFORMATION_FROM_AOC.pdf), [data requests](https://arcourts.gov/administration/orjs/data-requests).
 - **Not verified live:** my POST probe of the search endpoint (a date range with no names) was refused by this session's permission classifier, so I have no sample response or row count. Whether a full date-range sweep counts as "bulk distribution" under AO 19 is an **open question for the owner**.
+- **Live check 2026-12-07 (owner approved the probe):** one POST to `/opad/case/search` (one day, docketDesc
+  "JUDGMENT", page size 5, no names) returned HTTP 403: "User: anonymous is not authorized to perform:
+  execute-api:Invoke ... with an explicit deny in a resource-based policy". The API takes only the app's own
+  signed (Cognito guest) calls, so it is not open to automated clients. **BLOCKED** for direct use.
 - **Tag:**
   - Bulk path: **REQUEST** (AO 19 form to the AOC; civil judgments are not in the recurring program, so this would be a custom compiled request).
   - Portal: **SEARCH-ONLY / owner decision**.
