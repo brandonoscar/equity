@@ -1135,6 +1135,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
     assert {x["search"]: x["rows"] for x in lines} == {
+        "claims_by_creditor": 0,  # no claim here names a creditor
         "expired_not_released": 0,
         "insider_lender": 2,
         "involuntary_bankruptcy_inputs": 0,

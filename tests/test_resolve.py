@@ -572,9 +572,12 @@ def test_claim_totals_leave_out_compiled_lists(
     d = lake / "zz.debts"
     _write(d / "party" / "1.parquet", [
         {"party_id": "d6", "raw_name": "SMITH JOHN A", "party_kind": "person",
-         "org_name_norm": None, "address_id": "a1"}])  # fmt: skip
+         "org_name_norm": None, "address_id": "a1"},
+        {"party_id": "c6", "raw_name": "ZZ COUNTY TREASURER", "party_kind": "org",
+         "org_name_norm": "ZZ COUNTY TREASURER", "address_id": None}])  # fmt: skip
     _write(d / "instrument_party" / "1.parquet", [
-        {"instrument_uid": "i6", "party_id": "d6", "role": "debtor"}])  # fmt: skip
+        {"instrument_uid": "i6", "party_id": "d6", "role": "debtor"},
+        {"instrument_uid": "i6", "party_id": "c6", "role": "creditor"}])  # fmt: skip
     _write(d / "instrument" / "1.parquet", [
         {"instrument_uid": "i6", "source_id": "zz.list", "doc_type": "OTHER",
          "recorded_on": "2025-02-01", "principal_amount": 50.0}])  # fmt: skip
@@ -607,6 +610,12 @@ def test_claim_totals_leave_out_compiled_lists(
             ["d1"],
         ),
     ]
+    creditors = duckdb.connect().execute(
+        f"SELECT claim_uid, creditor_party_ids, creditor_names FROM "
+        f"'{out.as_posix()}/claims.parquet' WHERE claim_uid IN ('i1', 'i6') ORDER BY 1"
+    ).fetchall()  # fmt: skip
+    # Each lien's creditor of record; i1's creditor c1 has no party row, so no name.
+    assert creditors == [("i1", ["c1"], None), ("i6", ["c6"], ["ZZ COUNTY TREASURER"])]
 
 
 def test_restricted_kinds_stay_out_of_people_runs(
@@ -845,6 +854,11 @@ def test_defendants_owe_default_judgments_when_no_debtor_is_recorded(
         f" FROM '{out.as_posix()}/matches.parquet'").fetchall()  # fmt: skip
     # The default judgment's defendant owes it; the plaintiff and the 'other' judgment do not.
     assert m == [("df", "jd", "o1", "person_name_address")]
+    # The plaintiff is the default judgment's creditor of record; the 'other' one names none.
+    cr = duckdb.connect().execute(
+        f"SELECT claim_uid, creditor_party_ids, creditor_names"
+        f" FROM '{out.as_posix()}/claims.parquet' ORDER BY 1").fetchall()  # fmt: skip
+    assert cr == [("jd", ["pl"], ["CARD BANK"])]
 
 
 def test_review_queue_labels_name_zip_matches(tmp_path: Path) -> None:
@@ -2496,3 +2510,21 @@ def test_the_review_queue_ranks_by_parcel_value(lake: Path, tmp_path: Path) -> N
         "SELECT value_rank, debtor_party_id, owner_party_id, category FROM "
         f"'{(derived / 'zz/searches/review_by_value.parquet').as_posix()}'").fetchall()  # fmt: skip
     assert got == [(1, "d3", "o3", "different")]  # d3: same name and ZIP, another street
+
+
+def test_claims_are_summed_per_creditor_of_record(lake: Path, tmp_path: Path) -> None:
+    from equity.rules import searches
+
+    d = lake / "zz.debts"
+    _write(d / "party" / "1.parquet", [
+        {"party_id": "c1", "raw_name": "First  Bank", "party_kind": "org",
+         "org_name_norm": "FIRST BANK", "address_id": None}])  # fmt: skip
+    derived = tmp_path / "derived"
+    run(lake, derived / "zz", ["zz.debts"], ["zz.parcels"])
+    spec = searches.load(Path(__file__).parents[1] / "config/searches/claims_by_creditor.yaml")
+    assert searches.run_search(spec, "zz", derived)["rows"] == 1
+    found = (derived / "zz/searches/claims_by_creditor.parquet").as_posix()
+    got = duckdb.connect().execute(
+        "SELECT creditor, claims, total_amount, claims_without_amount, sources FROM "
+        f"'{found}'").fetchall()  # fmt: skip
+    assert got == [("FIRST BANK", 1, 100.0, 0, ["zz.debts"])]  # i1, as written, spaces collapsed

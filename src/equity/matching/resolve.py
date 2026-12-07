@@ -146,7 +146,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
   claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
-                    signal, date, amount, released, debtor parties and people
+                    signal, date, amount, released, debtor parties and people, and the
+                    creditor of record (see CREDITOR_SQL; assignments not read)
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -982,12 +983,49 @@ SELECT d.instrument_uid AS claim_uid,
        list(DISTINCT d.party_id ORDER BY d.party_id)
            FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
        list(DISTINCT po.person_id ORDER BY po.person_id)
-           FILTER (WHERE po.person_id IS NOT NULL) AS person_ids
+           FILTER (WHERE po.person_id IS NOT NULL) AS person_ids,
+       any_value(cc.creditor_party_ids) AS creditor_party_ids,
+       any_value(cc.creditor_names) AS creditor_names
 FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
 LEFT JOIN debt_form f ON f.source_id = d.source_id
 LEFT JOIN person_of po ON po.party_id = d.party_id
+LEFT JOIN (SELECT claim_uid, list(DISTINCT party_id ORDER BY party_id) AS creditor_party_ids,
+                  list(DISTINCT raw_name ORDER BY raw_name)
+                      FILTER (WHERE raw_name IS NOT NULL) AS creditor_names
+           FROM claim_creditor GROUP BY claim_uid) cc ON cc.claim_uid = d.instrument_uid
 WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
 GROUP BY d.instrument_uid;
+"""
+# The creditor of record on each debt: the parties a recorded lien names as creditor; for a
+# court judgment, the case's creditors, or, in a court that records only plaintiff and
+# defendant, the plaintiffs of a judgment that runs against the defendant by its type (the
+# same rule that makes the defendants its debtors). Assignments are not read here.
+CREDITOR_SQL = """
+CREATE OR REPLACE TEMP TABLE claim_creditor AS
+SELECT DISTINCT ip.instrument_uid AS claim_uid, ip.party_id, p.raw_name
+FROM d_ip ip LEFT JOIN d_party p ON p.party_id = ip.party_id
+WHERE ip.role = 'creditor'
+  AND ip.instrument_uid IN (SELECT instrument_uid FROM debtors);
+"""
+COURT_CREDITOR_SQL = """
+INSERT INTO claim_creditor
+SELECT DISTINCT j.judgment_uid, p.party_id, p.raw_name
+FROM c_judg j
+JOIN c_cp cp ON cp.case_uid = j.case_uid
+ AND (cp.role = 'creditor'
+      OR (cp.role = 'plaintiff'
+          AND j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
+          AND NOT EXISTS (SELECT 1 FROM c_cp x WHERE x.case_uid = j.case_uid
+                          AND x.role IN ('debtor', 'creditor'))))
+JOIN c_party p ON p.party_id = cp.party_id
+WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
+"""
+WRIT_CREDITOR_SQL = """
+INSERT INTO claim_creditor
+SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name
+FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
+WHERE cp.role IN ('creditor', 'plaintiff')
+  AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
 """
 PEOPLE_PASSES = 12  # star edges: two hops per group
 PARCEL_ON_LIEN_SQL = """
@@ -1606,6 +1644,11 @@ def match(
         con.executemany("INSERT INTO debt_form VALUES (?, ?)", forms)
     signal = ", ".join(f"'{f}'" for f in SIGNAL_FORMS)
     con.execute(PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
+    con.execute(CREDITOR_SQL)
+    if _table_exists(con, "c_cp"):
+        con.execute(COURT_CREDITOR_SQL)
+    if _table_exists(con, "w_cp"):
+        con.execute(WRIT_CREDITOR_SQL)
     con.execute(CLAIMS_SQL.format(signal_forms=signal))
 
 
