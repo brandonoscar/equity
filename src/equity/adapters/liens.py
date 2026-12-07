@@ -137,6 +137,12 @@ Config keys:
                       one per fact the row fills (the first filled row of the lien in content
                       order); fact is one of VOCABULARIES[instrument_fact.fact]. Money facts
                       (FACT_MONEY) are stored as value_num, the rest as value_text, as given
+  surplus             a list of money left over from forced sales and held for claimants:
+                      {sale_type, holder, winning_bid (optional field)}: each row is also a
+                      forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
+                      the row's amount, surplus_status held, the first lot named); sale_type is
+                      one of VOCABULARIES[forced_sale.sale_type], holder of
+                      [forced_sale.surplus_holder]
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
@@ -314,6 +320,12 @@ def load_lien_config(path: Path) -> LienConfig:
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
+    surplus = data.get("surplus")
+    if surplus is not None and (
+        surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
+    ):
+        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
     return LienConfig(data)
 
 
@@ -1474,6 +1486,21 @@ class LienAdapter(Adapter):
                                evidence={"source_fields": cfg["parcel"]})  # fmt: skip
             yield from self._facts(ctx, uid, rows)
             yield from self._parties(ctx, uid, rows)
+            surplus = cfg.get("surplus")
+            if surplus is not None:
+                bid_field = surplus.get("winning_bid")
+                bid = _amount(first.get(bid_field)) if bid_field else None
+                left = amount if amount is not None and amount >= 0 else None
+                yield ctx.fact(
+                    "forced_sale", sale_uid=uid, sale_type=surplus["sale_type"],
+                    parcel_uid=lots[0][0] if lots else None, case_uid=None,
+                    foreclosed_uid=None, foreclosing_party_id=None, status="held",
+                    scheduled_on=None, held_on=None, opening_bid=None, opening_bid_basis=None,
+                    winning_bid=bid if bid is not None and bid > 0 else None, credit_bid=None,
+                    buyer_party_id=None, redemption_deadline=None, surplus_amount=left,
+                    surplus_holder=surplus["holder"], surplus_status="held",
+                    surplus_claim_deadline=None, deadline_basis=None,
+                )  # fmt: skip
             rel_field = cfg.get("released_on")
             rel_dates = [d for d in (_date(r.get(rel_field)) for r in rows)
                          if d is not None and d >= recorded] if rel_field else []  # fmt: skip
