@@ -96,6 +96,7 @@ class JPConfig:
     judgment_types: Mapping[str, str]
     costs_only_counts: bool
     terms: Mapping[str, Any]
+    entry_methods: Mapping[str, str]
 
 
 @cache
@@ -115,7 +116,18 @@ def load_config() -> JPConfig:
         judgment_types=dict(d["judgment_types"]),
         costs_only_counts=bool(d["costs_only_counts"]),
         terms=dict(d["terms"]),
+        entry_methods=_entry_methods(d["entry_methods"]),
     )
+
+
+def _entry_methods(raw: Mapping[str, Any]) -> dict[str, str]:
+    from equity.schema.enums import VOCABULARIES
+
+    out = {" ".join(str(k).split()): str(v) for k, v in raw.items()}
+    bad = sorted(set(out.values()) - set(VOCABULARIES[("judgment_detail", "entry_method")]))
+    if bad:
+        raise ValueError(f"{CONFIG}: entry_methods names unknown methods {bad}")
+    return out
 
 
 # -- parsing helpers -----------------------------------------------------------------------
@@ -342,7 +354,8 @@ class HarrisJPCivilJudgments(Adapter):
         cfg = self.config
         found: dict[tuple[Any, ...], dict[str, Any]] = {}
         for r in rows:
-            jtype = cfg.judgment_types.get(" ".join(r.get("Judgment Text", "").split()))
+            text = " ".join(r.get("Judgment Text", "").split())
+            jtype = cfg.judgment_types.get(text)
             entered = us_date(r.get("Judgment Date"))
             if jtype is None or entered is None or entered > today:
                 continue
@@ -353,11 +366,14 @@ class HarrisJPCivilJudgments(Adapter):
             if not (amount or (costs and (cfg.costs_only_counts or fees))):
                 continue
             key = (entered, jtype, amount, costs, rate(r.get("Post-Judg Int Rate")))
-            j = found.setdefault(key, {"winners": set()})
+            j = found.setdefault(key, {"winners": set(), "methods": set()})
             j["winners"].add(winner(r))
+            j["methods"].add(cfg.entry_methods.get(text, "unknown"))
         return [
             {"entered_on": k[0], "judgment_type": k[1], "principal": k[2], "costs": k[3],
-             "rate": k[4], "winners": v["winners"]}
+             "rate": k[4], "winners": v["winners"],
+             # one method when every text of the judgment says the same, else unknown
+             "entry_method": next(iter(v["methods"])) if len(v["methods"]) == 1 else "unknown"}
             for k, v in sorted(found.items(), key=lambda kv: canonical_json(
                 [str(x) for x in kv[0]]))
         ]  # fmt: skip
@@ -415,6 +431,13 @@ class HarrisJPCivilJudgments(Adapter):
                     entered_on=j["entered_on"], principal=j["principal"], interest=None,
                     costs=j["costs"], rate=j["rate"], judgment_type=j["judgment_type"],
                     lien_instrument_uid=None,
+                )  # fmt: skip
+                yield ctx.fact(
+                    "judgment_detail", judgment_uid=f"{uid}:{suffix}",
+                    entry_method=j["entry_method"], court_level="justice",
+                    service_method=None, served_on=None, defendant_appeared=None,
+                    defendant_represented=None, vacate_motion_on=None, vacate_result=None,
+                    appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip
 
     def _party(

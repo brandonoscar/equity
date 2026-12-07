@@ -274,3 +274,20 @@ def test_scrub_unclear_winner_still_pseudonymized() -> None:
     (out,) = json.loads(HarrisJPCivilJudgments.scrub_fixture(body))["rows"]
     assert out["Judgment In Favor Of"].startswith("TESTOWNER")
     assert out["Judgment Against"].startswith("TESTOWNER")
+
+
+def test_a_judgment_has_its_entry_method_in_a_justice_court() -> None:
+    out = _norm([
+        BASE,
+        {**BASE, "Case Number": "2", "Judgment Text": "Final Judgment"},
+        {**BASE, "Case Number": "3", "Judgment Text": "Summary Judgment"},
+        # one judgment (same date and amounts) printed under two texts that disagree
+        {**BASE, "Case Number": "4"}, {**BASE, "Case Number": "4", "Judgment Text": "Awarded"},
+    ])  # fmt: skip
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    detail = {
+        judgments[d["judgment_uid"]].rsplit(":", 1)[1]: d for d in _of(out, "judgment_detail")
+    }
+    assert {k: d["entry_method"] for k, d in detail.items()} == {
+        "255100500001": "default", "2": "unknown", "3": "summary", "4": "unknown"}  # fmt: skip
+    assert {d["court_level"] for d in detail.values()} == {"justice"}

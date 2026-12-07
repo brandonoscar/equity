@@ -62,6 +62,7 @@ class DistrictConfig:
     case_types: Mapping[str, str]
     judgment_types: Mapping[str, str]
     terms: Mapping[str, Any]
+    entry_methods: Mapping[str, str]
 
 
 def _text(value: str) -> str:
@@ -83,7 +84,18 @@ def load_config() -> DistrictConfig:
         case_types={str(k): str(v) for k, v in d["case_types"].items()},
         judgment_types={_text(k): str(v) for k, v in d["judgment_types"].items()},
         terms=dict(d["terms"]),
+        entry_methods=_entry_methods(d["entry_methods"]),
     )
+
+
+def _entry_methods(raw: Mapping[str, Any]) -> dict[str, str]:
+    from equity.schema.enums import VOCABULARIES
+
+    out = {_text(k): str(v) for k, v in raw.items()}
+    bad = sorted(set(out.values()) - set(VOCABULARIES[("judgment_detail", "entry_method")]))
+    if bad:
+        raise ValueError(f"{CONFIG}: entry_methods names unknown methods {bad}")
+    return out
 
 
 def iso_date(value: str | None) -> date | None:
@@ -265,6 +277,13 @@ class HarrisDistrictCivilJudgments(Adapter):
                     "judgment", judgment_uid=f"{uid}:{entered.isoformat()}:{tag}",
                     case_uid=uid, entered_on=entered, principal=None, interest=None,
                     costs=None, rate=None, judgment_type=jtype, lien_instrument_uid=None,
+                )  # fmt: skip
+                yield ctx.fact(
+                    "judgment_detail", judgment_uid=f"{uid}:{entered.isoformat()}:{tag}",
+                    entry_method=cfg.entry_methods.get(text, "unknown"), court_level="district",
+                    service_method=None, served_on=None, defendant_appeared=None,
+                    defendant_represented=None, vacate_motion_on=None, vacate_result=None,
+                    appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip
 
     def _party(self, ctx: RecordContext, uid: str, role: str, name: str) -> Iterator[NormalizedRow]:

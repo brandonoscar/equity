@@ -2,7 +2,7 @@
 # entered by default is the one most often moved to be vacated, so these are worth checking
 # first (service, appearance). Only courts whose source loads how a judgment was entered give
 # rows (judgment_detail; today the two FJC federal civil sources, Citrus
-# and Hillsborough civil). defendant_represented false
+# and Hillsborough civil, Harris JP and district). defendant_represented false
 # means a defendant filed pro se; unknown is not "represented".
 name: default_judgments_on_owned_land
 description: Unpaid default judgments against debtors matched to a parcel
