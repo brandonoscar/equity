@@ -1147,6 +1147,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "open_claims": 2,
         "owner_sources_disagree": 1,
         "possible_successor_company": 3,
+        "review_by_value": 0,  # every match in this run is auto
         "same_lender_refinance": 1,
         "transfer_then_resale": 1,
         "transfer_to_related_party": 1,

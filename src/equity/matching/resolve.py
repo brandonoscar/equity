@@ -155,6 +155,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     parcels and people, each with its rule and citations (see .derived_facts;
                     saved searches over them: equity.rules.searches)
   review_queue.parquet     evidence and labels for review-only matches (see .review)
+  match_decision.parquet   each match as a decision: auto -> confirmed, review -> likely,
+                    with its evidence and rule; match_decision_log.parquet keeps every run's
+                    decisions, append-only (see .decisions)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
                     sets and the parcels each person reaches through chains (see .graph)
 and a summary with counts only, printed and written to summary.json.
@@ -1707,6 +1710,7 @@ def run(
 ) -> dict[str, object]:
     from equity.matching import (
         bankruptcy,
+        decisions,
         derived_facts,
         entities,
         equity,
@@ -1721,7 +1725,9 @@ def run(
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
     review.build(con)
+    decisions.build(con)
     tables = ["matches", "debtor_summary", "people", "person_of", "claims", "review_queue"]
+    tables.extend(decisions.TABLES)
     if registry_sources:
         entities.compute(con, lake, registry_sources, state_fips)
         tables.extend(entities.TABLES)
@@ -1753,6 +1759,7 @@ def run(
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
     result["review"] = review.summary(con)
+    result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
         result["registries"] = entities.summary(con)
     if bankruptcy_sources:

@@ -13,7 +13,9 @@ import duckdb
 import pytest
 
 from equity.matching import resolve
+from equity.matching.decisions import LOG, MATCH_RULE_VERSION
 from equity.matching.resolve import run
+from equity.schema.enums import VOCABULARIES
 
 
 def _write(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -2407,3 +2409,79 @@ def test_a_lien_naming_an_old_parcel_id_reaches_todays_parcels(tmp_path: Path) -
     ).fetchall())  # fmt: skip
     assert m == [("i1", "36001-NEW", "lien_names_parcel"), ("i2", "36001-A", "lien_names_parcel"),
                  ("i2", "36001-B", "lien_names_parcel")]  # fmt: skip
+
+
+def _decisions(path: Path) -> dict[str, tuple[object, ...]]:
+    con = duckdb.connect()
+    return {r[0]: r[1:] for r in con.execute(
+        f"SELECT left_id, right_kind, right_id, level, decided_by, evidence->>'rule_id', "
+        f"superseded_at IS NULL, decision_id FROM '{path.as_posix()}'").fetchall()}  # fmt: skip
+
+
+def test_rule_decisions_are_logged_at_a_level(lake: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"])
+    d = _decisions(out / "match_decision.parquet")
+    v = MATCH_RULE_VERSION
+    # auto -> confirmed (totalled), review -> likely (shown, never totalled)
+    assert d["d1"][:4] == ("party", "o1", "confirmed", f"rule:person_name_address@{v}")
+    assert d["d3"][:4] == ("party", "o3", "likely", f"rule:person_name_zip@{v}")
+    assert "d4" not in d  # no match, no decision
+    levels = {r[2] for r in d.values()}
+    assert levels <= set(VOCABULARIES[("match_decision", "level")]) - {"possible", "rejected"}
+    assert result["decisions"] == {"added": 4, "superseded": 0, "under_person_decision": 0}
+    log = _decisions(out / LOG)
+    assert set(log) == set(d) and all(r[5] for r in log.values())
+
+    # The same run again adds nothing and supersedes nothing (same ids).
+    again = run(lake, out, ["zz.debts"], ["zz.parcels"])
+    assert again["decisions"] == {"added": 0, "superseded": 0, "under_person_decision": 0}
+
+
+def test_a_dropped_rule_decision_is_superseded_not_deleted(lake: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    con = duckdb.connect()
+    log = (out / LOG).as_posix()
+    # A person's decision on d3's pair, and a stale rule decision no run makes any more.
+    con.execute(f"CREATE TABLE l AS SELECT * FROM '{log}'")
+    con.execute("""
+        INSERT INTO l SELECT 'person-1', left_kind, left_id, right_kind, right_id, 'rejected',
+               evidence, 'reviewer', decided_at, 'different people', NULL
+        FROM l WHERE left_id = 'd3';
+        INSERT INTO l SELECT 'stale-1', left_kind, 'gone', right_kind, right_id, level,
+               evidence, decided_by, decided_at, NULL, NULL
+        FROM l WHERE left_id = 'd1';
+    """)
+    con.execute(f"COPY l TO '{log}' (FORMAT PARQUET)")
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"])
+    assert result["decisions"] == {"added": 0, "superseded": 1, "under_person_decision": 1}
+    rows = {r[0]: r[1:] for r in con.execute(
+        f"SELECT decision_id, level, superseded_at IS NULL FROM '{log}'").fetchall()}  # fmt: skip
+    assert rows["stale-1"][1] is False  # kept, marked superseded
+    assert rows["person-1"] == ("rejected", True)  # a person's decision stands
+    assert len(rows) == 6
+
+
+def test_evidence_names_the_instrument_and_parcel(lake: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    con = duckdb.connect()
+    ev = con.execute(f"SELECT evidence FROM '{(out / 'match_decision.parquet').as_posix()}' "
+                     "WHERE left_id = 'd1'").fetchone()  # fmt: skip
+    assert ev is not None
+    e = json.loads(ev[0])
+    assert e["rule_id"] == "person_name_address" and e["parcel_uid"] and e["instrument_uid"]
+
+
+def test_the_review_queue_ranks_by_parcel_value(lake: Path, tmp_path: Path) -> None:
+    from equity.rules import searches
+
+    derived = tmp_path / "derived"
+    run(lake, derived / "zz", ["zz.debts"], ["zz.parcels"])
+    spec = searches.load(Path(__file__).parents[1] / "config/searches/review_by_value.yaml")
+    assert searches.run_search(spec, "zz", derived)["rows"] == 1
+    got = duckdb.connect().execute(
+        "SELECT value_rank, debtor_party_id, owner_party_id, category FROM "
+        f"'{(derived / 'zz/searches/review_by_value.parquet').as_posix()}'").fetchall()  # fmt: skip
+    assert got == [(1, "d3", "o3", "different")]  # d3: same name and ZIP, another street
