@@ -2559,3 +2559,20 @@ def test_value_estimates_list_every_value_with_its_basis(lake: Path, tmp_path: P
         ("p1", "zz.roll2", 2023, "appraised", 460000.0, True, *p1),
         ("p2", "zz.parcels", 2025, "assessed", 90000.0, True, 0, None, None, None),
     ]
+
+
+def test_coverage_states_what_each_source_holds(lake: Path, tmp_path: Path) -> None:
+    _write(lake / "zz.debts" / "instrument" / "1.parquet", [
+        {"instrument_uid": "i9", "source_id": "zz.debts", "doc_type": "RELEASE",
+         "recorded_on": "2025-03-01", "jurisdiction": "36061"},
+        {"instrument_uid": "i8", "source_id": "zz.debts", "doc_type": "RELEASE",
+         "recorded_on": "2024-02-01", "jurisdiction": "36061"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    rows = duckdb.connect().execute(
+        "SELECT source_id, county_fips, record_type, first_on, last_on, records "
+        f"FROM '{(out / 'coverage.parquet').as_posix()}'").fetchall()  # fmt: skip
+    assert rows == [
+        ("zz.debts", "36061", "RELEASE", date(2024, 2, 1), date(2025, 3, 1), 2),
+        ("zz.debts", None, "TAX_LIEN_STATE", date(2025, 1, 1), date(2025, 1, 1), 5),
+    ]

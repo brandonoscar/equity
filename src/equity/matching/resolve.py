@@ -159,6 +159,8 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     source and tax year, with the latest year per source marked and, per
                     parcel, the latest appraisals' source count, low, high and average
                     (parcel_value, used in totals, stays the latest appraisal or assessment)
+  coverage.parquet  what the run's sources hold, per source, county and record type: first
+                    and last dates and record count (loaded, not complete; see coverage())
   review_queue.parquet     evidence and labels for review-only matches (see .review)
   match_decision.parquet   each match as a decision: auto -> confirmed, review -> likely,
                     with its evidence and rule; match_decision_log.parquet keeps every run's
@@ -1869,6 +1871,8 @@ def run(
     derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
                           registry_sources, mortgage_sources)  # fmt: skip
     tables.extend(derived_facts.TABLES)
+    coverage(con, lake, run_sources, court_sources or [])
+    tables.append("coverage")
     # last: it reads every step's links (and identifiers from every source the run reads)
     graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
@@ -1892,6 +1896,32 @@ def run(
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
     return result
+
+
+COVERAGE_SQL = """
+CREATE OR REPLACE TEMP TABLE coverage AS
+SELECT source_id, jurisdiction AS county_fips, record_type, min(on_) AS first_on,
+       max(on_) AS last_on, count(DISTINCT uid) AS records
+FROM (SELECT source_id, jurisdiction, coalesce(doc_type, 'UNKNOWN') AS record_type,
+             recorded_on AS on_, instrument_uid AS uid FROM cov_inst
+      UNION ALL
+      SELECT source_id, jurisdiction, 'COURT_JUDGMENT', entered_on, judgment_uid FROM cov_judg)
+WHERE source_id IS NOT NULL AND on_ IS NOT NULL
+GROUP BY ALL
+ORDER BY source_id, county_fips NULLS LAST, record_type
+"""
+
+
+def coverage(
+    con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], court_sources: list[str]
+) -> None:
+    """`coverage`: what the run's sources hold, per source, county (the record's jurisdiction)
+    and record type (doc type, or COURT_JUDGMENT): first and last dates and distinct records.
+    What was loaded, not whether it is complete: nothing reads it to decide a status
+    (lien_status reads only the lake's record_coverage, which a source must state)."""
+    _view(con, "cov_inst", lake, sources, "instrument")
+    _view(con, "cov_judg", lake, court_sources, "judgment")
+    con.execute(COVERAGE_SQL)
 
 
 # Docket sources with no judgments of their own, only the full party names of dockets a
