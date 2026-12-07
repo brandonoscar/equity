@@ -123,6 +123,16 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              address (street line and ZIP) is the situs address of a parcel
                              owned by one of the debtor's companies (auto rule); no row
                              otherwise
+  grantee_resold_days_after  per deed a debtor granted: the first later deed of the same
+                             parcel in which one of its grantees (organization name, or person
+                             name key of two or more words) is a grantor; days between them
+  company_control_people     per registry entity linked to a debtor by an auto rule: distinct
+                             person name keys (two or more words) the registry lists in a
+                             member, manager, officer or director role; no row when none
+  obligor_class              per debtor party that is not a person: the first class in
+                             config/derived_facts.yaml obligor_class (public, religious,
+                             nonprofit) whose pattern is found in its name in upper case; no
+                             row when none
   owner_tenancy              per auto-matched parcel: the form of ownership its owner string
                              states (equity.matching.names.TENANCY: entireties,
                              joint_survivorship, in_common, life_estate, community, spouses),
@@ -200,6 +210,13 @@ def classifications(config_dir: Path | None = None) -> tuple[dict[str, str], dic
     if bad:
         raise ValueError(f"{CONFIG}: deed_name_order must be one of {NAME_ORDERS}: {bad}")
     return res, order
+
+
+def obligor_classes(config_dir: Path | None = None) -> list[tuple[str, str]]:
+    """(class, pattern) in order from config/derived_facts.yaml obligor_class: regular
+    expressions searched in an organization debtor's name in upper case."""
+    data = _load(CONFIG, config_dir)
+    return [(str(k), str(v)) for k, v in (data.get("obligor_class") or {}).items()]
 
 
 def run_id(as_of: dt.date | None, sources: Iterable[str]) -> str:
@@ -503,6 +520,60 @@ JOIN owners o ON o.parcel_uid = cp.parcel_uid
 WHERE cp.decision = 'auto' AND d.addr_key IS NOT NULL AND d.addr_key = o.situs_key
   AND NOT starts_with(d.party_id, 'owner-of:')
 GROUP BY d.party_id, cp.parcel_uid;
+"""
+
+# Resale by the grantee: per deed a debtor granted (df_scope), the first later deed of the same
+# parcel in which one of its grantees (same organization name, or person name key of two or
+# more words) is a grantor; days from the first deed to it.
+RESALE_SQL = """
+INSERT INTO df_rows BY NAME
+WITH first AS (
+    SELECT DISTINCT s.deed_uid, g.parcel_uid, g.who, e.deed_on
+    FROM df_scope s JOIN df_deed_name g ON g.deed_uid = s.deed_uid AND g.role = 'grantee'
+    JOIN df_deed e ON e.deed_uid = s.deed_uid
+    WHERE e.deed_on IS NOT NULL
+), later AS (
+    SELECT f.deed_uid, n.deed_uid AS resale_uid, date_diff('day', f.deed_on, e.deed_on) AS days
+    FROM first f JOIN df_deed_name n ON n.parcel_uid = f.parcel_uid AND n.who = f.who
+                                     AND n.role = 'grantor' AND n.deed_uid <> f.deed_uid
+    JOIN df_deed e ON e.deed_uid = n.deed_uid
+    WHERE e.deed_on >= f.deed_on
+    QUALIFY row_number() OVER (PARTITION BY f.deed_uid ORDER BY e.deed_on, n.deed_uid) = 1
+)
+SELECT 'derived_facts.grantee_resold_days_after' AS rule_id, 'instrument' AS subject_kind,
+       deed_uid AS subject_id, 'instrument' AS related_kind, resale_uid AS related_id,
+       'grantee_resold_days_after' AS fact, days AS value_num,
+       [deed_uid, resale_uid] AS citations
+FROM later;
+"""
+
+# People a registry lists as running a debtor's company (auto rule): distinct person name keys
+# of two or more words in a member, manager, officer or director role. No row when it lists
+# none (some registries list only agents).
+CONTROL_COUNT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.company_control_people' AS rule_id, 'business' AS subject_kind,
+       c.sos_id AS subject_id, 'company_control_people' AS fact,
+       count(DISTINCT c.name_key) AS value_num, [c.sos_id] AS citations
+FROM company_people c
+WHERE c.sos_id IN (SELECT sos_id FROM debtor_companies WHERE decision = 'auto')
+  AND c.role IN ({roles}) AND coalesce(c.party_kind, '') <> 'org'
+  AND name_words(c.name_key) >= 2
+GROUP BY c.sos_id;
+"""
+
+# Obligor class of a debtor that is not a person, from words in its name
+# (config/derived_facts.yaml obligor_class, df_obligor_pat): the first class that matches.
+OBLIGOR_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.obligor_class' AS rule_id, 'party' AS subject_kind,
+       d.party_id AS subject_id, 'obligor_class' AS fact,
+       arg_min(p.cls, p.ord) AS value_text, [d.party_id] AS citations
+FROM (SELECT DISTINCT party_id, raw_name, party_kind FROM debtors
+      WHERE coalesce(party_kind, '') <> 'person' AND coalesce(raw_name, '') <> ''
+        AND NOT starts_with(party_id, 'owner-of:')) d
+JOIN df_obligor_pat p ON regexp_matches(upper(d.raw_name), p.pattern)
+GROUP BY d.party_id;
 """
 
 LIEN_PARCEL_SQL = """
@@ -1022,6 +1093,7 @@ def compute(
             _view(con, "df_cparty_v", lake, court_sources, "party")
             con.execute(SUIT_SQL)
         con.execute(TRANSFER_SQL)
+        con.execute(RESALE_SQL)
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
         con.execute(STILL_MAILING_SQL)
         if registry_sources and _table_exists(con, "company_people"):
@@ -1037,8 +1109,15 @@ def compute(
             _view(con, "df_biz", lake, registry_sources, "business", BIZ_COLS)
         roles = ", ".join(f"'{r}'" for r in CONTROL_ROLES)
         con.execute(SUCCESSOR_SQL.format(roles=roles))
+        con.execute(CONTROL_COUNT_SQL.format(roles=roles))
     if _table_exists(con, "debtor_company_parcels"):
         con.execute(COMPANY_SITUS_SQL)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, "
+                "ord INTEGER)")  # fmt: skip
+    pats = [(c, p, i) for i, (c, p) in enumerate(obligor_classes(config_dir))]
+    if pats:
+        con.executemany("INSERT INTO df_obligor_pat VALUES (?, ?, ?)", pats)
+    con.execute(OBLIGOR_SQL)
     _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
     con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR)")
     if residential:

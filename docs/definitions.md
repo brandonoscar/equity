@@ -123,6 +123,9 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `company_formed_after_debt` | debt × business | number | days from a debt to the formation of a registry entity run (member, manager, officer, director) by the person debtor (auto rule) or by a person who runs the debtor's own company at the same address; rule suffix `debtor_officer` / `shared_officer` |
 | `debtor_address_at_company_parcel` | party × parcel | yes | the debtor's own address is the situs address of a parcel one of the debtor's companies (auto rule) owns |
 | `homestead_exemption_on_parcel` | parcel | yes/no | the latest assessment year with a homestead value says homestead, for a parcel linked to a person at confirmed level |
+| `grantee_resold_days_after` | instrument × instrument | number | for a deed a debtor granted: days to the first later deed of the same parcel in which one of its grantees is a grantor |
+| `company_control_people` | business | number | distinct people (name key of two or more words) a registry lists as member, manager, officer or director of a debtor's company (auto rule); 1 is a single-person company as far as the registry shows |
+| `obligor_class` | party | text | `public`, `religious` or `nonprofit`: the first class in `config/derived_facts.yaml` `obligor_class` whose pattern is in a non-person debtor's name |
 | `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
@@ -173,6 +176,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
 | Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
 | Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |
+| Transferred, then sold on | `grantee_resold_days_after` on a deed to a tied grantee (`transfer_then_resale`) |
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |

@@ -147,6 +147,8 @@ def lake(tmp_path: Path) -> Path:
         ("k1", "2020-09-01", 10.0, "36061-2"),
         ("k2", "2021-02-01", None, "36047-9"),
         ("k4", "2021-06-30", 1.0, "99999-1"),
+        # SMITH HOLDINGS resells 36061-2, 273 days after k1.
+        ("k5", "2021-06-01", 300000.0, "36061-2"),
     ]
     _write(
         k / "instrument" / "0.parquet",
@@ -164,6 +166,7 @@ def lake(tmp_path: Path) -> Path:
             _party("g3", "ROE RICHARD"),
             _party("g5", "JONES, MARY"),
             _party("g6", "JONES PETER"),
+            _party("g7", "BROWN ANN"),
         ],
     )
     _write(k / "instrument_party" / "0.parquet", [
@@ -171,7 +174,8 @@ def lake(tmp_path: Path) -> Path:
             ("k0", "g3", "grantor"), ("k0", "g1", "grantee"),
             ("k1", "g1", "grantor"), ("k1", "g2", "grantee"),
             ("k2", "g5", "grantor"), ("k2", "g6", "grantee"),
-            ("k4", "g1", "grantor"), ("k4", "g3", "grantee"))])  # fmt: skip
+            ("k4", "g1", "grantor"), ("k4", "g3", "grantee"),
+            ("k5", "g2", "grantor"), ("k5", "g7", "grantee"))])  # fmt: skip
 
     s = lk / "zz.sos"
     _write(s / "business" / "0.parquet", [
@@ -497,6 +501,32 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "homestead_exemption_on_parcel",
             yes=False,
             cites=("36061-5",),
+        ),
+        # SMITH HOLDINGS, k1's grantee, grants 36061-2 on (k5) 273 days later.
+        F(
+            "grantee_resold_days_after",
+            (deed, "k1"),
+            (deed, "k5"),
+            "grantee_resold_days_after",
+            num=273.0,
+            cites=("k1", "k5"),
+        ),
+        # One person runs each debtor company the registry lists people for (B9, A1).
+        F(
+            "company_control_people",
+            ("business", "B9"),
+            None,
+            "company_control_people",
+            num=1.0,
+            cites=("B9",),
+        ),
+        F(
+            "company_control_people",
+            ("business", "A1"),
+            None,
+            "company_control_people",
+            num=1.0,
+            cites=("A1",),
         ),
         # FIRST BANK's M3 was recorded 11 days before its release of M1 (R1).
         F(
@@ -873,6 +903,28 @@ def test_facts_whose_inputs_a_run_lacks_give_no_rows(lake: Path, tmp_path: Path,
                      "homestead_exemption_on_parcel"}  # fmt: skip
 
 
+def test_obligor_class_reads_the_names_words() -> None:
+    con = duckdb.connect()
+    con.execute(derived_facts.ROWS_SQL)
+    con.execute("CREATE TABLE debtors (party_id VARCHAR, raw_name VARCHAR, party_kind VARCHAR)")
+    con.execute("""INSERT INTO debtors VALUES
+        ('p1', 'CITY OF NEW YORK', 'unknown'), ('p2', 'FIRST BAPTIST CHURCH OF X', 'org'),
+        ('p3', 'SMITH FAMILY FOUNDATION INC', 'org'), ('p4', 'ACME HOLDINGS LLC', 'org'),
+        ('p5', 'SHIRLEY TEMPLE', 'person'), ('p6', 'TEMPLE FOUNDATION', 'org'),
+        ('owner-of:x', 'TOWN OF Y', 'org')""")
+    con.execute("CREATE TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, ord INTEGER)")
+    con.executemany(
+        "INSERT INTO df_obligor_pat VALUES (?, ?, ?)",
+        [(c, p, i) for i, (c, p) in enumerate(derived_facts.obligor_classes())],
+    )
+    con.execute(derived_facts.OBLIGOR_SQL)
+    got = con.execute("SELECT subject_id, value_text FROM df_rows ORDER BY 1").fetchall()
+    # A person is never classed; the first class in config order wins (religious before
+    # nonprofit); an owner placeholder is not a debtor of record.
+    assert got == [("p1", "public"), ("p2", "religious"), ("p3", "nonprofit"),
+                   ("p6", "religious")]  # fmt: skip
+
+
 def test_surnames_follow_the_sources_name_order(tmp_path: Path) -> None:
     con = duckdb.connect()
     stop = ", ".join(f"'{w}'" for w in derived_facts.STOP)
@@ -977,6 +1029,8 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert [r[:3] + r[5:8] for r in rows("mortgage_later_documents")] == [
         ("M2", "36061-2", "releases_not_loaded", "modifies | partial_release", 2, "P1 | X1")
     ]
+    # k1 went to SMITH HOLDINGS (JOHN A SMITH manages it), which sold 36061-2 on in k5.
+    assert [r[:3] for r in rows("transfer_then_resale")] == [("k1", "k5", 273)]
     # B9 (JOHN A SMITH) after j1 and i1; A2 (ACME's PAUL KING) after i2.
     assert [r[:5] for r in rows("possible_successor_company")] == [
         ("judgment", "j1", "B9", "debtor_officer", 61),
@@ -1089,6 +1143,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "owner_sources_disagree": 1,
         "possible_successor_company": 3,
         "same_lender_refinance": 1,
+        "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
         "unmatched_instruments": 1,
     }
