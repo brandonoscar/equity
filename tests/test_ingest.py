@@ -84,3 +84,36 @@ def test_main(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None: 
     # Same request at the same (fixed) instant = the same fetch: everything is a no-op.
     assert second["inserted"] == 0
     assert second["unchanged"] == 4  # source, fetch_log, source_record, parcel
+
+
+class Owners(Tiny):
+    """Three owners of one parcel: entireties stated, a half share stated, a plain name."""
+
+    NAMES: ClassVar[dict[str, str]] = {
+        "o1": "SMITH JOHN & JANE TEN ENT",
+        "o2": "DOE MARY 1/2 INT",
+        "o3": "ROE RICHARD",
+    }
+
+    def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
+        ctx = RecordContext(fetched, "99001", "p1", "row", {"id": "p1"})
+        yield ctx.source_record()
+        yield ctx.fact("parcel", parcel_uid="99001-p1", parid_raw="p1")
+        for seq, (pid, name) in enumerate(self.NAMES.items(), 1):
+            yield ctx.fact("party", party_id=pid, raw_name=name, party_kind="person",
+                           org_name_norm=None, address_id=None)  # fmt: skip
+            yield ctx.fact("owner_snapshot", parcel_uid="99001-p1", owner_seq=seq,
+                           party_id=pid, deed_book=None, deed_page=None, owner_type=None,
+                           observed_on=AT.date())  # fmt: skip
+
+
+def test_owner_strings_that_state_a_form_or_share_become_title_vesting(tmp_path: Path) -> None:
+    db = str(tmp_path / "x.duckdb")
+    ingest.run(Owners(), db, tmp_path / "raw", [{}], fixed_clock(AT), log=lambda _: None)
+    con = connect(db)
+    rows = con.execute(
+        "SELECT party_id, tenancy_form, CAST(share_pct AS DOUBLE), share_stated, valid_from "
+        "FROM title_vesting ORDER BY party_id").fetchall()  # fmt: skip
+    assert rows == [("o1", "entireties", None, False, AT.date()),
+                    ("o2", "unknown", 50.0, True, AT.date())]  # fmt: skip
+    assert provenance_violations(con, ["title_vesting"]) == []

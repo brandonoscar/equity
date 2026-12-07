@@ -54,12 +54,43 @@ def load_fetched(
     by_table: dict[str, list[dict[str, Any]]] = {}
     for item in adapter.normalize(fetched):
         by_table.setdefault(item.table, []).append(dict(item.row))
+    vesting = list(title_vesting(by_table))
+    if vesting:
+        by_table.setdefault("title_vesting", []).extend(vesting)
     ordered = [t for t in LOAD_ORDER if t in by_table] + sorted(
         t for t in by_table if t not in LOAD_ORDER
     )
     for table in ordered:
         load_bulk(con, table, by_table[table], clock, stats)
     return stats
+
+
+PROVENANCE = ("source_record_id", "source_id", "jurisdiction", "record_key", "source_uri",
+              "retrieved_at", "content_sha256")  # fmt: skip
+
+
+def title_vesting(by_table: dict[str, list[dict[str, Any]]]) -> Iterator[dict[str, Any]]:
+    """title_vesting rows from the owner names of a fetch's owner_snapshot rows: the form of
+    ownership (names.vesting_form) and share (names.stated_share) the owner string states,
+    valid_from the roll's observed_on (the date the roll showed it, not when it began). Only
+    owners whose string states a form or a share get a row; a share not stated is NULL."""
+    from equity.matching.names import stated_share, vesting_form
+
+    names = {p["party_id"]: p.get("raw_name") for p in by_table.get("party", [])}
+    seen: set[tuple[Any, ...]] = set()
+    for snap in by_table.get("owner_snapshot", []):
+        raw = names.get(snap.get("party_id"))
+        key = (snap.get("parcel_uid"), snap.get("party_id"), snap.get("observed_on"))
+        if not raw or key[2] is None or key in seen:
+            continue
+        seen.add(key)
+        form, share = vesting_form(raw), stated_share(raw)
+        if form == "unknown" and share is None:
+            continue
+        yield {"parcel_uid": snap["parcel_uid"], "party_id": snap["party_id"],
+               "tenancy_form": form, "share_pct": share, "share_stated": share is not None,
+               "vesting_raw": raw, "valid_from": snap["observed_on"], "valid_to": None,
+               **{k: snap[k] for k in PROVENANCE}}  # fmt: skip
 
 
 def partitions(adapter: Adapter) -> Iterator[dict[str, str]]:
