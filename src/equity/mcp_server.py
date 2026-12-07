@@ -1,5 +1,5 @@
 """The search tools as an MCP server (stdio), so a Claude session calls search, show, parcel,
-grade, network, leads and facts as tools instead of running the CLI or writing SQL.
+grade, network, leads, facts and category as tools instead of running the CLI or writing SQL.
 
     uv run python -m equity.mcp_server        # .mcp.json starts it as "equity-tools"
 
@@ -100,6 +100,14 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "household", "description": "Leads around the debtor's address: other owners "
      "mailed there, parcels there, the same name owning in other states with the same ZIP.",
      "inputSchema": {"type": "object", "required": ["ref"], "properties": {"ref": _STR}}},
+    {"name": "category", "description": "Records in one opportunity category "
+     "(config/opportunity_categories.yaml: money_judgments, dormant_mortgages, tax_deeds, "
+     "surplus_funds, unclaimed_property, ...), each with the selector rule that put it there "
+     "and its refs (source_id:party_id, parcel_uid, instrument_uid, case_uid); up to limit "
+     "per rule. Rules whose owner parameter is unset are listed under skipped. Without "
+     "category: the list of categories.",
+     "inputSchema": {"type": "object", "properties": {
+         "category": _STR, "state": _STR, "name": _STR, "limit": _INT}}},
     {"name": "creditor_portfolios", "description": "Creditors holding open judgments "
      "against graded (A/B) leads with equity in a state: portfolio-purchase prospects.",
      "inputSchema": {"type": "object", "required": ["state"], "properties": {
@@ -182,6 +190,13 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
             return fx.timeline(con, str(a["ref"]))
         if name == "household":
             return fx.household(con, str(a["ref"]))
+        if name == "category":
+            from equity import opportunities as opp
+
+            if not a.get("category"):
+                return opp.list_categories()
+            return opp.category_rows(con, str(a["category"]), a.get("state"), a.get("name"),
+                                     min(int(a.get("limit") or 25), 500))  # fmt: skip
         if name == "creditor_portfolios":
             return fx.creditor_portfolios(con, str(a["state"]), int(a.get("min_leads") or 3))
         raise ValueError(f"unknown tool {name!r}")
