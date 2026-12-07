@@ -175,7 +175,10 @@ def lake(tmp_path: Path) -> Path:
     s = lk / "zz.sos"
     _write(s / "business" / "0.parquet", [
         {"sos_id": "B9", "name": "Smith Holdings, LLC", "status": "Active",
-         "formed_on": "2020-08-01"}])  # fmt: skip
+         "formed_on": "2020-08-01"},
+        # M0's lender, out of business (as an FDIC institution would be listed).
+        {"sos_id": "FDIC:1", "name": "Old Bank", "status": "Inactive",
+         "formed_on": "1950-01-01"}])  # fmt: skip
     _write(s / "address" / "0.parquet", [_addr("ha9", MAIN, "10001")])
     _write(s / "party" / "0.parquet", [_party("h9", "JOHN A SMITH", addr="ha9")])
     _write(s / "business_role" / "0.parquet", [
@@ -185,8 +188,10 @@ def lake(tmp_path: Path) -> Path:
          "valid_from": "2021-01-01", "valid_to": None}])  # fmt: skip
 
     r = lk / "zz.recorder"
+    # M2's lender is SMITH HOLDINGS LLC, the company JOHN A SMITH manages (zz.sos B9).
     morts = [("M0", "2018-01-01", "2020-01-01", "OLD BANK"),
-             ("M1", "2021-01-15", "2051-01-15", "FIRST BANK")]  # fmt: skip
+             ("M1", "2021-01-15", "2051-01-15", "FIRST BANK"),
+             ("M2", "2021-03-01", None, "SMITH HOLDINGS LLC")]  # fmt: skip
     _write(r / "instrument" / "0.parquet", [
         _inst(u, "zz.recorder", "MORTGAGE", on, amount=100000.0, maturity=mat)
         for u, on, mat, _ in morts])  # fmt: skip
@@ -194,7 +199,7 @@ def lake(tmp_path: Path) -> Path:
         r / "instrument_parcel" / "0.parquet",
         [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, *_ in morts],
     )
-    _write(r / "party" / "0.parquet", [_party(f"L{u}", bank, "org", bank)
+    _write(r / "party" / "0.parquet", [_party(f"L{u}", bank, "org", bank.removesuffix(" LLC"))
                                        for u, _, _, bank in morts]
            + [_party("B1", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
     _write(
@@ -352,6 +357,48 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "lien_age_days",
             num=_days("2021-01-15", AS_OF),
             cites=("M1",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "M2"),
+            None,
+            "lien_age_days",
+            num=_days("2021-03-01", AS_OF),
+            cites=("M2",),
+        ),
+        # Lenders named by exactly one registry entity: M0's is inactive, M2's active.
+        F(
+            "lender_registry_status",
+            (inst, "M0"),
+            ("business", "FDIC:1"),
+            "lender_registry_status",
+            text="inactive",
+            cites=("M0", "LM0", "FDIC:1"),
+        ),
+        F(
+            "lender_registry_status",
+            (inst, "M2"),
+            ("business", "B9"),
+            "lender_registry_status",
+            text="active",
+            cites=("M2", "LM2", "B9"),
+        ),
+        # M2's lender is the company both of JOHN A SMITH's debtor parties are linked to.
+        F(
+            "lender_related_to_debtor",
+            (inst, "M2"),
+            ("party", "d1"),
+            "lender_related_to_debtor",
+            text="debtor_company",
+            cites=("M2", "d1", "LM2"),
+        ),
+        F(
+            "lender_related_to_debtor",
+            (inst, "M2"),
+            ("party", "cp1"),
+            "lender_related_to_debtor",
+            text="debtor_company",
+            cites=("M2", "cp1", "LM2"),
         ),
         F(
             "days_past_maturity",
@@ -643,7 +690,7 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
     assert run_ids[0][0].startswith("derived_facts@1:2021-06-30:")
     facts = result["derived_facts"]
     assert isinstance(facts, dict)
-    assert facts["derived_facts_by_fact"]["lien_age_days"] == 6
+    assert facts["derived_facts_by_fact"]["lien_age_days"] == 7
     assert facts["derived_facts_true"]["instrument_unmatched"] == 1
     # A re-run on the same lake gives the same rows, ids included.
     again = tmp_path / "again"
@@ -760,6 +807,18 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert rows("expired_not_released") == []
     # 36047-3 is held SMITH JOHN A & JANE B H/W and only JOHN A SMITH owes j1.
     assert rows("one_owner_owes_on_shared_title") == [("36047-3", "spouses", "judgment", "j1")]
+    # M2 (lender SMITH HOLDINGS LLC, the debtor's company) has no release matched.
+    assert [r[:2] + r[5:7] for r in rows("insider_lender")] == [
+        ("M2", "36061-2", "cp1", "debtor_company"),
+        ("M2", "36061-2", "d1", "debtor_company"),
+    ]
+    # The two owner layers name different owners of 36061-2; i3 matched no parcel.
+    assert [r[0] for r in rows("owner_sources_disagree")] == ["36061-2"]
+    assert [r[0] for r in rows("unmatched_instruments")] == ["i3"]
+    # M0's lender is inactive in the registry and no release of M0 is matched.
+    assert [r[:2] + r[5:7] for r in rows("lender_not_active")] == [
+        ("M0", "36061-2", "FDIC:1", "inactive")
+    ]
 
 
 def test_expired_not_released_compares_maturity_and_age(tmp_path: Path) -> None:
@@ -812,6 +871,10 @@ def test_every_saved_search_file_is_valid() -> None:
         "more_than_one_home",
         "lien_may_have_survived_sale",
         "one_owner_owes_on_shared_title",
+        "insider_lender",
+        "lender_not_active",
+        "owner_sources_disagree",
+        "unmatched_instruments",
     }
     for f in files:
         name, *_ = searches.validate(searches.load(f))
@@ -842,10 +905,14 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
     assert {x["search"]: x["rows"] for x in lines} == {
         "expired_not_released": 0,
+        "insider_lender": 2,
+        "lender_not_active": 1,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,
         "one_owner_owes_on_shared_title": 1,
+        "owner_sources_disagree": 1,
         "transfer_to_related_party": 1,
+        "unmatched_instruments": 1,
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])

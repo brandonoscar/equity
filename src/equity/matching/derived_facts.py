@@ -88,6 +88,16 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name of the parcel (each joint name of a split owner string) is a
                              debtor name of the judgment; no row when an owner name is a single
                              word
+  lender_related_to_debtor   per recorded mortgage on a debtor's auto-matched parcel and that
+                             debtor: how a lender of the mortgage is tied to the debtor
+                             ('; ' between several): debtor_name (the debtor's own
+                             organization name, or person name key of two or more words),
+                             debtor_company (a company an auto rule links the debtor to,
+                             entities.debtor_companies); no row when neither
+  lender_registry_status     per recorded mortgage on a debtor's auto-matched parcel and
+                             registry entity: when a lender's organization name key names
+                             exactly one entity of the run's registries (FDIC institutions
+                             included), that entity's status as printed, lower case
   owner_tenancy              per auto-matched parcel: the form of ownership its owner string
                              states (equity.matching.names.TENANCY: entireties,
                              joint_survivorship, in_common, life_estate, community, spouses),
@@ -521,6 +531,74 @@ WHERE m.maturity_date IS NOT NULL
 GROUP BY m.instrument_uid;
 """
 
+INSIDER_LENDER_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mp AS (
+    SELECT DISTINCT a.party_id AS debtor_party_id, s.instrument_uid AS mortgage_uid
+    FROM mortgage_status s JOIN df_auto a ON a.parcel_uid = s.parcel_uid
+), lend AS (
+    SELECT DISTINCT ip.instrument_uid, p.party_id,
+           nullif(coalesce(p.org_name_norm, ''), '') AS org, name_key(p.raw_name) AS k
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM mp)
+), deb AS (
+    SELECT DISTINCT party_id, nullif(coalesce(org_name_norm, ''), '') AS org, name_key AS k,
+           party_kind
+    FROM debtors
+), hits AS (
+    -- The lender is the debtor under the same name (organization name, or a person's name
+    -- key of two or more words).
+    SELECT mp.mortgage_uid, mp.debtor_party_id, l.party_id AS lender_party_id,
+           'debtor_name' AS how
+    FROM mp JOIN deb d ON d.party_id = mp.debtor_party_id
+    JOIN lend l ON l.instrument_uid = mp.mortgage_uid
+    WHERE (d.party_kind = 'org' AND d.org IS NOT NULL AND d.org = l.org)
+       OR (coalesce(d.party_kind, '') <> 'org' AND l.org IS NULL
+           AND name_words(d.k) >= 2 AND d.k = l.k)
+    {company}
+)
+SELECT 'derived_facts.lender_related_to_debtor' AS rule_id, 'instrument' AS subject_kind,
+       mortgage_uid AS subject_id, 'party' AS related_kind, debtor_party_id AS related_id,
+       'lender_related_to_debtor' AS fact, string_agg(DISTINCT how, '; ' ORDER BY how)
+           AS value_text,
+       [mortgage_uid, debtor_party_id, min(lender_party_id)] AS citations
+FROM hits GROUP BY mortgage_uid, debtor_party_id;
+"""
+
+# A lender of a mortgage on a debtor's matched parcel that names exactly one registry entity
+# (organization name key, every name the entity has carried): that entity's status as the
+# registry prints it (active, inactive, dissolved, revoked, ...).
+LENDER_REGISTRY_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mp AS (
+    SELECT DISTINCT s.instrument_uid AS mortgage_uid
+    FROM mortgage_status s JOIN df_auto a ON a.parcel_uid = s.parcel_uid
+), lend AS (
+    SELECT DISTINCT ip.instrument_uid, p.party_id, p.org_name_norm AS org
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM mp)
+      AND coalesce(p.org_name_norm, '') <> ''
+)
+SELECT 'derived_facts.lender_registry_status' AS rule_id, 'instrument' AS subject_kind,
+       l.instrument_uid AS subject_id, 'business' AS related_kind, b.sos_id AS related_id,
+       'lender_registry_status' AS fact, lower(b.status) AS value_text,
+       [l.instrument_uid, min(l.party_id), b.sos_id] AS citations
+FROM lend l JOIN biz_by_key k ON k.org_key = l.org AND len(k.ids) = 1
+JOIN biz b ON b.sos_id = k.ids[1]
+WHERE coalesce(b.status, '') <> ''
+GROUP BY l.instrument_uid, b.sos_id, b.status;
+"""
+
+# The lender is a company the debtor is linked to at confirmed level (entities, auto rule).
+INSIDER_COMPANY_SQL = """
+    UNION ALL
+    SELECT mp.mortgage_uid, mp.debtor_party_id, l.party_id, 'debtor_company'
+    FROM mp JOIN lend l ON l.instrument_uid = mp.mortgage_uid
+    JOIN biz_by_key bk ON bk.org_key = l.org
+    JOIN debtor_companies dc ON dc.debtor_party_id = mp.debtor_party_id
+                            AND dc.decision = 'auto' AND list_contains(bk.ids, dc.sos_id)
+"""
+
 PEOPLE_SQL = """
 -- The parcels linked to each person at confirmed level: auto matches, and parcels of the
 -- companies an auto rule links the person to (entities.debtor_company_parcels).
@@ -760,6 +838,14 @@ def compute(
     if mortgages:
         _view(con, "df_maturity", lake, mortgage_sources or [], "instrument", MATURITY_COLS)
         con.execute(MORTGAGE_SQL.format(as_of=on))
+        company = (
+            INSIDER_COMPANY_SQL
+            if _table_exists(con, "debtor_companies") and _table_exists(con, "biz_by_key")
+            else ""
+        )
+        con.execute(INSIDER_LENDER_SQL.format(company=company))
+        if company:
+            con.execute(LENDER_REGISTRY_SQL)
     if deeds:
         stop = ", ".join(f"'{w}'" for w in STOP)
         con.execute(SURNAME_MACRO.format(stop=stop))

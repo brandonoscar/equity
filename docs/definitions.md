@@ -112,6 +112,8 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, with a satisfaction recorded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
+| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself) or `debtor_company` (a company the debtor is linked to at confirmed level) |
+| `lender_registry_status` | instrument × business | text | the registry status (as printed: active, inactive, dissolved, ...) of the one registry entity a mortgage lender's name names |
 | `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
@@ -155,6 +157,10 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | More than one home | `residential_parcels_owned > 1` |
+| Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
+| Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
+| Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
+| Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
