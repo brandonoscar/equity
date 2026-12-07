@@ -1046,6 +1046,48 @@ def test_bankruptcy_screen_flags_debtors_named_in_state_bankruptcy_cases(
     assert sources_for("ZZ", cfg) == []
 
 
+def test_bankruptcy_of_a_debtors_company_is_listed_apart_from_the_flags(
+    lake: Path, tmp_path: Path
+) -> None:
+    """JOHN A SMITH (d1) is an officer of SMITH WIDGETS at his own address; the company, not
+    he, is in bankruptcy: an affiliate row, no flag on him (the gate reads only flags)."""
+    r = lake / "zz.sos"
+    _write(r / "business" / "0.parquet", [
+        {"sos_id": "W1", "name": "Smith Widgets, Inc.", "status": "Active",
+         "jurisdiction": None}])  # fmt: skip
+    _write(r / "address" / "0.parquet", [_addr("ra1", "12 MAIN ST", "10001")])
+    _write(r / "party" / "0.parquet", [
+        {"party_id": "r1", "raw_name": "JOHN A SMITH", "party_kind": "person",
+         "org_name_norm": None, "address_id": "ra1"}])  # fmt: skip
+    _write(
+        r / "business_role" / "0.parquet",
+        [{"sos_id": "W1", "party_id": "r1", "role": "officer", "title": "PRESIDENT"}],
+    )
+    bk = lake / "us.zzb.rss"
+    _write(bk / "court_case" / "0.parquet", [
+        {"case_uid": "zzb:7", "court_id": "zzb", "case_type": "bk",
+         "nature_of_suit": "chapter 11", "filed_on": "2026-10-01"}])  # fmt: skip
+    _write(bk / "party" / "0.parquet", [
+        {"party_id": "b7", "raw_name": "Smith Widgets Inc", "party_kind": "org",
+         "org_name_norm": "SMITH WIDGETS"}])  # fmt: skip
+    _write(bk / "case_party" / "0.parquet", [
+        {"case_uid": "zzb:7", "party_id": "b7", "role": "debtor"}])  # fmt: skip
+    _write(bk / "docket_entry" / "0.parquet", [
+        {"case_uid": "zzb:7", "entry_date": "2026-10-01",
+         "text": "[Voluntary Petition (Chapter 11)]"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], registry_sources=["zz.sos"],
+        bankruptcy_sources=["us.zzb.rss"])  # fmt: skip
+    con = duckdb.connect()
+    aff = con.execute(
+        f"SELECT debtor_party_id, sos_id, case_uid, chapter, status, rule_id, decision "
+        f"FROM '{out.as_posix()}/bankruptcy_affiliates.parquet'").fetchall()  # fmt: skip
+    assert aff == [("d1", "W1", "zzb:7", "11", "open", "company_of_debtor", "review")]
+    assert con.execute(
+        f"SELECT count(*) FROM '{out.as_posix()}/bankruptcy_flags.parquet'"
+    ).fetchone() == (0,)
+
+
 def test_bankruptcy_screen_reads_the_national_docket_history_for_the_state(
     lake: Path, tmp_path: Path
 ) -> None:
