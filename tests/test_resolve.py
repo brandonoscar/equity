@@ -2576,3 +2576,37 @@ def test_coverage_states_what_each_source_holds(lake: Path, tmp_path: Path) -> N
         ("zz.debts", "36061", "RELEASE", date(2024, 2, 1), date(2025, 3, 1), 2),
         ("zz.debts", None, "TAX_LIEN_STATE", date(2025, 1, 1), date(2025, 1, 1), 5),
     ]
+
+
+def _vesting(lake: Path, rows: list[tuple[str, str, float, str]]) -> None:
+    _write(lake / "zz.parcels" / "title_vesting" / "0.parquet", [
+        {"parcel_uid": p, "party_id": o, "share_pct": pct, "share_stated": True,
+         "valid_from": on, "tenancy_form": "unknown"} for p, o, pct, on in rows])  # fmt: skip
+
+
+def test_equity_of_the_debtors_stated_share(lake: Path, tmp_path: Path) -> None:
+    _recorder(lake)
+    # d1's owner o1 holds half of p1 on the latest roll (a third on an older one).
+    _vesting(lake, [("p1", "o1", 50.0, "2026-01-01"), ("p1", "o1", 33.3333, "2024-01-01"),
+                    ("p2", "o9", 25.0, "2026-01-01")])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    rows = {r[0]: r[1:] for r in duckdb.connect().execute(
+        "SELECT debtor_party_id, equity_est, stated_share_pct, equity_share_est "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet'").fetchall()}  # fmt: skip
+    assert rows["d1"] == (130000.0, 50.0, 65000.0)
+    # p2's share is another owner's: d2's own share is not stated.
+    assert rows["d2"][1:] == (None, None)
+
+
+def test_a_stated_share_without_recorder_sources(lake: Path, tmp_path: Path) -> None:
+    _vesting(lake, [("p1", "o1", 50.0, "2026-01-01")])
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    cols = {
+        r[0]
+        for r in duckdb.connect()
+        .execute(f"DESCRIBE SELECT * FROM '{out.as_posix()}/debtor_summary.parquet'")
+        .fetchall()
+    }
+    assert "stated_share_pct" in cols and "equity_share_est" not in cols

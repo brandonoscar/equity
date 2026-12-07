@@ -140,7 +140,8 @@ alias with its org name. Matches record debtor_name_variant ('alias', 'joint' or
 Output (Parquet under data/derived/<state>/, which is git-ignored: it names people):
   matches.parquet   debtor party, its instrument, owner party, parcel, rule, decision, keys
   debtor_summary.parquet   per matched debtor: liens, open amount, parcels, total parcel value,
-                    and with recorder sources open mortgages and equity_est (see .equity)
+                    and with recorder sources open mortgages and equity_est (see .equity);
+                    the owner's stated share and equity_share_est (see SHARE_SQL)
   people.parquet    one row per debtor person or business (parties merged across liens and
                     sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
@@ -1870,6 +1871,7 @@ def run(
         lien_status.compute(con, lake, mortgage_sources)
         tables.append("mortgage_status")
         tables.extend(lien_status.TABLES)
+    stated_share(con, lake, owner_sources, bool(mortgage_sources))
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
@@ -1982,6 +1984,43 @@ def ucc_filings(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) 
     _view(con, "ucc_inst", lake, sources, "instrument", UCC_COLS)
     restricted = restricted_filter().replace(" i.source_id", " source_id")
     con.execute(UCC_SQL.format(restricted=restricted))
+
+
+# The share of the title a matched owner holds, where its roll owner string states one
+# (lake title_vesting, latest roll date per parcel and owner): stated_share_pct when every
+# parcel the debtor is matched to states the same share, and equity_share_est = equity_est
+# times that share. Different or missing shares leave both empty: a share is never assumed.
+VESTING_COLS = {"parcel_uid": "VARCHAR", "party_id": "VARCHAR", "share_pct": "DOUBLE",
+                "share_stated": "BOOLEAN", "valid_from": "DATE"}  # fmt: skip
+SHARE_SQL = """
+CREATE OR REPLACE TEMP TABLE debtor_summary AS
+WITH v AS (
+    SELECT parcel_uid, party_id, share_pct FROM o_vesting WHERE share_stated
+    QUALIFY row_number() OVER (PARTITION BY parcel_uid, party_id
+                               ORDER BY valid_from DESC, share_pct) = 1
+), s AS (
+    SELECT m.debtor_party_id, count(*) AS lots, count(v.share_pct) AS stated,
+           min(v.share_pct) AS lo, max(v.share_pct) AS hi
+    FROM (SELECT DISTINCT debtor_party_id, parcel_uid, owner_party_id FROM matches
+          WHERE parcel_uid IS NOT NULL) m
+    LEFT JOIN v ON v.parcel_uid = m.parcel_uid AND v.party_id = m.owner_party_id
+    GROUP BY m.debtor_party_id
+), one AS (
+    SELECT debtor_party_id, lo AS share FROM s WHERE stated = lots AND lo = hi
+)
+SELECT d.*, one.share AS stated_share_pct{equity}
+FROM debtor_summary d LEFT JOIN one USING (debtor_party_id)
+"""
+
+
+def stated_share(
+    con: duckdb.DuckDBPyConnection, lake: Path, owner_sources: list[str], equity: bool
+) -> None:
+    """debtor_summary.stated_share_pct, and with recorder sources equity_share_est
+    (see SHARE_SQL)."""
+    _view(con, "o_vesting", lake, owner_sources, "title_vesting", VESTING_COLS)
+    col = ", d.equity_est * one.share / 100 AS equity_share_est" if equity else ""
+    con.execute(SHARE_SQL.format(equity=col))
 
 
 COVERAGE_SQL = """
