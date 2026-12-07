@@ -130,7 +130,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
-| `holder_registry_status` | claim holder | text | the holder company's registry status (active, dissolved, revoked) on the as-of date |
+| `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
 
@@ -156,8 +156,7 @@ each computation in full). Points the one-line definitions above leave open:
 - **Not computed yet**, for want of data: `judgment_recorded_in_parcel_county`,
   `parcel_acquired_days_after_judgment_recorded`, `counties_with_judgment_recorded`
   (judgment filings by county are not loaded), the four sale and surplus facts (no forced
-  sales or surplus claims loaded), `holder_registry_status` (no claim holders loaded) and
-  `index_document_mismatch` (no document images).
+  sales or surplus claims loaded) and `index_document_mismatch` (no document images).
 
 ## Searches (where opinion lives)
 Saved searches are files in `config/searches/` (one per search: its parameters and one
@@ -173,6 +172,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
+| Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
 | Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
 | Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
 | Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |

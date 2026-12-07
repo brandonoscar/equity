@@ -54,10 +54,12 @@ def lake(tmp_path: Path) -> Path:
     _write(d / "party" / "0.parquet", [
         _party("d1", "JOHN A SMITH", addr="a1"),
         _party("d2", "ACME HOLDINGS LLC", "org", "ACME HOLDINGS", "a3"),
-        _party("d3", "MARY JONES", addr=None)])  # fmt: skip
+        _party("d3", "MARY JONES", addr=None),
+        _party("c9", "OLD BANK", "org", "OLD BANK")])  # fmt: skip
     _write(
         d / "instrument_party" / "0.parquet",
-        [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in (1, 2, 3)],
+        [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in (1, 2, 3)]
+        + [{"instrument_uid": "i1", "party_id": "c9", "role": "creditor"}],
     )
     _write(d / "instrument" / "0.parquet", [
         _inst("i1", "zz.debts", "TAX_LIEN_STATE", "2020-01-01", amount=1000.0),
@@ -536,6 +538,15 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "same_lender_mortgage_days_from_release",
             num=-11.0,
             cites=("M1", "R1", "M3"),
+        ),
+        # i1's creditor of record, OLD BANK, is one registry entity, now inactive.
+        F(
+            "holder_registry_status",
+            (inst, "i1"),
+            ("business", "FDIC:1"),
+            "holder_registry_status",
+            text="inactive",
+            cites=("i1", "c9", "FDIC:1"),
         ),
         # Lenders named by exactly one registry entity: M0's is inactive, M2's active.
         F(
@@ -1035,6 +1046,10 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
                                                                   ("i3", 700.0, 0)]  # fmt: skip
     # k1 went to SMITH HOLDINGS (JOHN A SMITH manages it), which sold 36061-2 on in k5.
     assert [r[:3] for r in rows("transfer_then_resale")] == [("k1", "k5", 273)]
+    # i1 is unpaid and its creditor of record, OLD BANK, is inactive in the registry.
+    assert [r[:2] + r[5:7] for r in rows("holder_not_active")] == [
+        ("i1", "instrument", "FDIC:1", "inactive")
+    ]
     # B9 (JOHN A SMITH) after j1 and i1; A2 (ACME's PAUL KING) after i2.
     assert [r[:5] for r in rows("possible_successor_company")] == [
         ("judgment", "j1", "B9", "debtor_officer", 61),
@@ -1135,8 +1150,9 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
     assert {x["search"]: x["rows"] for x in lines} == {
-        "claims_by_creditor": 0,  # no claim here names a creditor
+        "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "expired_not_released": 0,
+        "holder_not_active": 1,
         "insider_lender": 2,
         "involuntary_bankruptcy_inputs": 0,
         "lead_minimum": 0,

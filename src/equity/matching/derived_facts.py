@@ -97,6 +97,9 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              organization name, or person name key of two or more words),
                              debtor_company (a company an auto rule links the debtor to,
                              entities.debtor_companies); no row when neither
+  holder_registry_status     per claim and registry entity: when its creditor of record's
+                             organization name key names exactly one entity of the run's
+                             registries, that entity's status as printed, lower case
   lender_registry_status     per recorded mortgage on a debtor's auto-matched parcel and
                              registry entity: when a lender's organization name key names
                              exactly one entity of the run's registries (FDIC institutions
@@ -184,7 +187,6 @@ NOT_YET = {
     "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
     "days_to_surplus_deadline": "forced_sale is not loaded",
     "winning_bid_minus_debt": "forced_sale is not loaded",
-    "holder_registry_status": "claim_holder is not loaded",
     "index_document_mismatch": "no document images or OCR text are loaded",
 }
 
@@ -806,6 +808,23 @@ WHERE coalesce(b.status, '') <> ''
 GROUP BY l.instrument_uid, b.sos_id, b.status;
 """
 
+# A claim whose creditor of record (resolve.CREDITOR_SQL) names exactly one registry entity
+# (organization name key): that entity's status as the registry prints it. Assignees are not
+# loaded, so the holder here is the creditor the record names.
+HOLDER_REGISTRY_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.holder_registry_status' AS rule_id,
+       CASE c.claim_kind WHEN 'judgment' THEN 'judgment' ELSE 'instrument' END AS subject_kind,
+       c.claim_uid AS subject_id, 'business' AS related_kind, b.sos_id AS related_id,
+       'holder_registry_status' AS fact, lower(b.status) AS value_text,
+       [c.claim_uid, min(cc.party_id), b.sos_id] AS citations
+FROM claims c JOIN claim_creditor cc ON cc.claim_uid = c.claim_uid
+JOIN biz_by_key k ON k.org_key = cc.org AND len(k.ids) = 1
+JOIN biz b ON b.sos_id = k.ids[1]
+WHERE cc.org IS NOT NULL AND coalesce(b.status, '') <> ''
+GROUP BY c.claim_uid, c.claim_kind, b.sos_id, b.status;
+"""
+
 # The lender is a company the debtor is linked to at confirmed level (entities, auto rule).
 INSIDER_COMPANY_SQL = """
     UNION ALL
@@ -1077,6 +1096,8 @@ def compute(
         con.execute(INSIDER_LENDER_SQL.format(company=company))
         if company:
             con.execute(LENDER_REGISTRY_SQL)
+    if all(_table_exists(con, t) for t in ("claims", "claim_creditor", "biz_by_key")):
+        con.execute(HOLDER_REGISTRY_SQL)
     if deeds:
         stop = ", ".join(f"'{w}'" for w in STOP)
         con.execute(SURNAME_MACRO.format(stop=stop))

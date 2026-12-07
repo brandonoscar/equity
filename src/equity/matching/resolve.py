@@ -1002,14 +1002,15 @@ GROUP BY d.instrument_uid;
 # same rule that makes the defendants its debtors). Assignments are not read here.
 CREDITOR_SQL = """
 CREATE OR REPLACE TEMP TABLE claim_creditor AS
-SELECT DISTINCT ip.instrument_uid AS claim_uid, ip.party_id, p.raw_name
+SELECT DISTINCT ip.instrument_uid AS claim_uid, ip.party_id, p.raw_name,
+       nullif(p.org_name_norm, '') AS org
 FROM d_ip ip LEFT JOIN d_party p ON p.party_id = ip.party_id
 WHERE ip.role = 'creditor'
   AND ip.instrument_uid IN (SELECT instrument_uid FROM debtors);
 """
 COURT_CREDITOR_SQL = """
 INSERT INTO claim_creditor
-SELECT DISTINCT j.judgment_uid, p.party_id, p.raw_name
+SELECT DISTINCT j.judgment_uid, p.party_id, p.raw_name, nullif(p.org_name_norm, '')
 FROM c_judg j
 JOIN c_cp cp ON cp.case_uid = j.case_uid
  AND (cp.role = 'creditor'
@@ -1022,7 +1023,7 @@ WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
 """
 WRIT_CREDITOR_SQL = """
 INSERT INTO claim_creditor
-SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name
+SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name, nullif(p.org_name_norm, '')
 FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
 WHERE cp.role IN ('creditor', 'plaintiff')
   AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
