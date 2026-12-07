@@ -110,9 +110,10 @@ def lake(tmp_path: Path) -> Path:
     _write(o / "owner_snapshot" / "0.parquet", [
         {"parcel_uid": p, "party_id": who, "source_id": "zz.parcels",
          "observed_on": "2026-11-25"} for p, who, _ in lots])  # fmt: skip
+    # SMITH HOLDINGS' 36061-5 sits at JOHN A SMITH's own address.
     _write(o / "parcel" / "0.parquet", [
-        {"parcel_uid": p, "situs_address_id": None, "source_id": "zz.parcels",
-         "land_use_code": code} for p, _, code in lots])  # fmt: skip
+        {"parcel_uid": p, "situs_address_id": "m1" if p == "36061-5" else None,
+         "source_id": "zz.parcels", "land_use_code": code} for p, _, code in lots])  # fmt: skip
     _write(o / "parcel_assessment" / "0.parquet", [
         {"parcel_uid": "36061-1", "tax_year": 2024, "appraised_total": 1.0, "homestead": False},
         {"parcel_uid": "36061-1", "tax_year": 2025, "appraised_total": 1.0, "homestead": True},
@@ -178,14 +179,39 @@ def lake(tmp_path: Path) -> Path:
          "formed_on": "2020-08-01"},
         # M0's lender, out of business (as an FDIC institution would be listed).
         {"sos_id": "FDIC:1", "name": "Old Bank", "status": "Inactive",
-         "formed_on": "1950-01-01"}])  # fmt: skip
-    _write(s / "address" / "0.parquet", [_addr("ha9", MAIN, "10001")])
-    _write(s / "party" / "0.parquet", [_party("h9", "JOHN A SMITH", addr="ha9")])
+         "formed_on": "1950-01-01"},
+        # ACME HOLDINGS (debtor d2, i2 2019-06-01) is run by PAUL KING; he runs ACME TWO (A2,
+        # formed after i2) at the same address, and KING VENTURES (A3) at another one. An
+        # agent shared with A4 does not count.
+        {"sos_id": "A1", "name": "Acme Holdings, LLC", "status": "Active",
+         "formed_on": "2010-01-01"},
+        {"sos_id": "A2", "name": "Acme Two LLC", "status": "Active", "formed_on": "2019-09-01"},
+        {"sos_id": "A3", "name": "King Ventures LLC", "status": "Active",
+         "formed_on": "2019-10-01"},
+        {"sos_id": "A4", "name": "Agent Client LLC", "status": "Active",
+         "formed_on": "2019-11-01"}])  # fmt: skip
+    _write(s / "address" / "0.parquet", [_addr("ha9", MAIN, "10001"),
+                                         _addr("hk1", "5 OAK ST", "10003"),
+                                         _addr("hk2", "9 ELM ST", "10004")])  # fmt: skip
+    _write(s / "party" / "0.parquet", [
+        _party("h9", "JOHN A SMITH", addr="ha9"),
+        _party("hk", "PAUL KING", addr="hk1"), _party("hk2", "PAUL KING", addr="hk2"),
+        _party("ag", "SAM AGENT", addr="hk1")])  # fmt: skip
     _write(s / "business_role" / "0.parquet", [
         {"sos_id": "B9", "party_id": "h9", "role": "manager", "title": "MANAGER",
          "valid_from": "2020-08-01", "valid_to": None},
         {"sos_id": "B9", "party_id": "h9", "role": "registered_agent", "title": "AGENT",
-         "valid_from": "2021-01-01", "valid_to": None}])  # fmt: skip
+         "valid_from": "2021-01-01", "valid_to": None},
+        {"sos_id": "A1", "party_id": "hk", "role": "member", "title": "MEMBER",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A2", "party_id": "hk", "role": "manager", "title": "MANAGER",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A3", "party_id": "hk2", "role": "manager", "title": "MANAGER",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A1", "party_id": "ag", "role": "registered_agent", "title": "AGENT",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A4", "party_id": "ag", "role": "registered_agent", "title": "AGENT",
+         "valid_from": None, "valid_to": None}])  # fmt: skip
 
     r = lk / "zz.recorder"
     # M2's lender is SMITH HOLDINGS LLC, the company JOHN A SMITH manages (zz.sos B9).
@@ -400,6 +426,77 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "mortgage_later_instrument",
             text="modifies",
             cites=("M2", "X1"),
+        ),
+        # JOHN A SMITH (same name and address as the debtor) manages SMITH HOLDINGS (B9),
+        # formed 2020-08-01: after i1 (2020-01-01) and j1 (2020-06-01).
+        F(
+            "company_formed_after_debt",
+            (inst, "i1"),
+            ("business", "B9"),
+            "company_formed_after_debt.debtor_officer",
+            num=213.0,
+            cites=("i1", "B9", "d1"),
+        ),
+        F(
+            "company_formed_after_debt",
+            (judg, "j1"),
+            ("business", "B9"),
+            "company_formed_after_debt.debtor_officer",
+            num=61.0,
+            cites=("j1", "B9", "cp1"),
+        ),
+        # PAUL KING runs ACME HOLDINGS (A1) and, at the same address, ACME TWO (A2), formed
+        # 92 days after i2. KING VENTURES (other address) and the agent's A4 are not listed.
+        F(
+            "company_formed_after_debt",
+            (inst, "i2"),
+            ("business", "A2"),
+            "company_formed_after_debt.shared_officer",
+            num=92.0,
+            cites=("i2", "A2", "A1"),
+        ),
+        # JOHN A SMITH's address is 36061-5's situs; SMITH HOLDINGS (B9, his company) owns it.
+        F(
+            "debtor_address_at_company_parcel",
+            ("party", "d1"),
+            ("parcel", "36061-5"),
+            "debtor_address_at_company_parcel",
+            yes=True,
+            cites=("d1", "B9", "36061-5"),
+        ),
+        F(
+            "debtor_address_at_company_parcel",
+            ("party", "cp1"),
+            ("parcel", "36061-5"),
+            "debtor_address_at_company_parcel",
+            yes=True,
+            cites=("cp1", "B9", "36061-5"),
+        ),
+        # Latest assessment year with a homestead value: 36061-1 says yes (2025; 2026 has
+        # none), 36061-2 and 36061-5 say no.
+        F(
+            "homestead_exemption_on_parcel",
+            ("parcel", "36061-1"),
+            None,
+            "homestead_exemption_on_parcel",
+            yes=True,
+            cites=("36061-1",),
+        ),
+        F(
+            "homestead_exemption_on_parcel",
+            ("parcel", "36061-2"),
+            None,
+            "homestead_exemption_on_parcel",
+            yes=False,
+            cites=("36061-2",),
+        ),
+        F(
+            "homestead_exemption_on_parcel",
+            ("parcel", "36061-5"),
+            None,
+            "homestead_exemption_on_parcel",
+            yes=False,
+            cites=("36061-5",),
         ),
         # FIRST BANK's M3 was recorded 11 days before its release of M1 (R1).
         F(
@@ -772,7 +869,8 @@ def test_facts_whose_inputs_a_run_lacks_give_no_rows(lake: Path, tmp_path: Path,
     }
     assert facts == {"lien_age_days", "instrument_unmatched", "residential_parcels_owned",
                      "counties_with_parcels", "homestead_exemption_parcels",
-                     "name_frequency_in_state", "owner_tenancy"}  # fmt: skip
+                     "name_frequency_in_state", "owner_tenancy",
+                     "homestead_exemption_on_parcel"}  # fmt: skip
 
 
 def test_surnames_follow_the_sources_name_order(tmp_path: Path) -> None:
@@ -879,6 +977,12 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert [r[:3] + r[5:8] for r in rows("mortgage_later_documents")] == [
         ("M2", "36061-2", "releases_not_loaded", "modifies | partial_release", 2, "P1 | X1")
     ]
+    # B9 (JOHN A SMITH) after j1 and i1; A2 (ACME's PAUL KING) after i2.
+    assert [r[:5] for r in rows("possible_successor_company")] == [
+        ("judgment", "j1", "B9", "debtor_officer", 61),
+        ("instrument", "i2", "A2", "shared_officer", 92),
+        ("instrument", "i1", "B9", "debtor_officer", 213),
+    ]
     # FIRST BANK's M3 came 11 days before its release of M1; not within 10 days.
     assert [r[:7] for r in rows("same_lender_refinance")] == [
         ("M1", "36061-2", "R1", "M3", -11, 100000.0, "releases_not_loaded")
@@ -983,6 +1087,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "mortgage_later_documents": 1,
         "one_owner_owes_on_shared_title": 1,
         "owner_sources_disagree": 1,
+        "possible_successor_company": 3,
         "same_lender_refinance": 1,
         "transfer_to_related_party": 1,
         "unmatched_instruments": 1,

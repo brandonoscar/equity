@@ -79,6 +79,9 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              code from a listed source, no row when there are none
   homestead_exemption_parcels  of those, parcels whose latest assessment year with a homestead
                              value says homestead; no row unless every one has a value
+  homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
+                             when its latest assessment year with a homestead value says
+                             homestead; no row when no year has a value
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released or
@@ -108,6 +111,18 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              of two or more words), the one recorded nearest the release;
                              its recording date minus the release's (negative when recorded
                              before the release)
+  company_formed_after_debt  per debt and registry entity formed after the debt's date: the
+                             formation date minus the debt's date, when a person who runs the
+                             debtor's own registry entity runs the new one under the same name
+                             key (two or more words) at the same address or building
+                             (.shared_officer), or the person debtor runs it, linked by the
+                             auto rule person_officer_address (.debtor_officer); "runs" is a
+                             member, manager, officer or director role (CONTROL_ROLES), never
+                             an agent or organizer
+  debtor_address_at_company_parcel  per debtor party and parcel: yes when the debtor's own
+                             address (street line and ZIP) is the situs address of a parcel
+                             owned by one of the debtor's companies (auto rule); no row
+                             otherwise
   owner_tenancy              per auto-matched parcel: the form of ownership its owner string
                              states (equity.matching.names.TENANCY: entireties,
                              joint_survivorship, in_common, life_estate, community, spouses),
@@ -427,6 +442,69 @@ JOIN (SELECT sos_id, min(formed_on) AS formed_on FROM df_biz WHERE formed_on IS 
       GROUP BY sos_id) f ON f.sos_id = gb.sos_id;
 """
 
+# Registry roles that run a company (not agents, organizers or process addresses, which
+# thousands of companies share).
+CONTROL_ROLES = ("member", "manager", "officer", "director")
+# A company formed after a debt by the same people: per debt and registry entity formed after
+# the debt's date, days from the debt to the formation. shared_officer: a person who runs the
+# debtor's own registry entity (organization debtor, auto rule) also runs the new one under
+# the same name key (two or more words) at the same address (or its building). debtor_officer:
+# the person debtor runs the new one, linked by an auto rule (name and address).
+SUCCESSOR_SQL = """
+INSERT INTO df_rows BY NAME
+WITH formed AS (
+    SELECT sos_id, min(formed_on) AS formed_on FROM df_biz WHERE formed_on IS NOT NULL
+    GROUP BY sos_id
+), boss AS (
+    SELECT DISTINCT sos_id, name_key, party_id, addr_key, base_key FROM company_people
+    WHERE role IN ({roles}) AND coalesce(party_kind, '') <> 'org'
+      AND name_words(name_key) >= 2
+), own AS (
+    SELECT DISTINCT d.instrument_uid AS debt_uid, dc.sos_id
+    FROM debtors d JOIN debtor_companies dc ON dc.debtor_party_id = d.party_id
+    WHERE dc.decision = 'auto' AND dc.rule_id LIKE 'org_name_registry%'
+), hits AS (
+    SELECT o.debt_uid, n.sos_id, 'shared_officer' AS how, o.sos_id AS via
+    FROM own o JOIN boss b ON b.sos_id = o.sos_id
+    JOIN boss n ON n.name_key = b.name_key AND n.sos_id <> o.sos_id
+                AND (n.addr_key = b.addr_key
+                     OR (n.base_key = b.base_key
+                         AND (n.addr_key = n.base_key OR b.addr_key = b.base_key)))
+    UNION ALL
+    SELECT d.instrument_uid, n.sos_id, 'debtor_officer', d.party_id
+    FROM debtors d JOIN debtor_companies dc ON dc.debtor_party_id = d.party_id
+    JOIN boss n ON n.sos_id = dc.sos_id AND n.name_key = d.name_key
+    WHERE dc.decision = 'auto' AND dc.rule_id = 'person_officer_address'
+      AND coalesce(d.party_kind, '') <> 'org'
+)
+SELECT 'derived_facts.company_formed_after_debt.' || h.how AS rule_id,
+       x.debt_kind AS subject_kind, h.debt_uid AS subject_id, 'business' AS related_kind,
+       h.sos_id AS related_id, 'company_formed_after_debt' AS fact,
+       date_diff('day', x.debt_on, f.formed_on) AS value_num,
+       [h.debt_uid, h.sos_id, min(h.via)] AS citations
+FROM hits h JOIN df_debt x ON x.debt_uid = h.debt_uid
+JOIN formed f ON f.sos_id = h.sos_id
+WHERE x.debt_on IS NOT NULL AND f.formed_on > x.debt_on
+  AND h.sos_id NOT IN (SELECT sos_id FROM own WHERE own.debt_uid = h.debt_uid)
+GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, f.formed_on;
+"""
+
+# A debtor's own address (street line and ZIP) is the situs address of a parcel owned by one of
+# the debtor's companies (entities.debtor_company_parcels, auto rule): the debtor may live or
+# work in property held in the company's name.
+COMPANY_SITUS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.debtor_address_at_company_parcel' AS rule_id,
+       'party' AS subject_kind, d.party_id AS subject_id, 'parcel' AS related_kind,
+       cp.parcel_uid AS related_id, 'debtor_address_at_company_parcel' AS fact,
+       true AS value_bool, [d.party_id, min(cp.sos_id), cp.parcel_uid] AS citations
+FROM debtors d JOIN debtor_company_parcels cp ON cp.debtor_party_id = d.party_id
+JOIN owners o ON o.parcel_uid = cp.parcel_uid
+WHERE cp.decision = 'auto' AND d.addr_key IS NOT NULL AND d.addr_key = o.situs_key
+  AND NOT starts_with(d.party_id, 'owner-of:')
+GROUP BY d.party_id, cp.parcel_uid;
+"""
+
 LIEN_PARCEL_SQL = """
 -- Per debt and parcel: the first deed out of the debtor recorded on or after the debt.
 CREATE OR REPLACE TEMP TABLE df_deed_out AS
@@ -715,6 +793,16 @@ SELECT 'derived_facts.homestead_exemption_parcels' AS rule_id, 'entity' AS subje
        person_id AS subject_id, 'homestead_exemption_parcels' AS fact, n_home AS value_num,
        res AS citations
 FROM df_person_res WHERE n_res >= 1 AND home_known;
+-- Per parcel linked at confirmed level: whether its latest assessment year with a homestead
+-- value says homestead (a homestead exemption is on the parcel), any land use.
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.homestead_exemption_on_parcel' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'homestead_exemption_on_parcel' AS fact,
+       arg_max(homestead, tax_year) AS value_bool, [parcel_uid] AS citations
+FROM o_assess
+WHERE homestead IS NOT NULL AND tax_year IS NOT NULL
+  AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+GROUP BY parcel_uid;
 -- Court judgments naming one of each person's parties (each joint name is its own person).
 CREATE OR REPLACE TEMP TABLE df_person_judg AS
 SELECT DISTINCT so.person_id, d.debt_uid, d.released, r.last_on
@@ -943,6 +1031,14 @@ def compute(
         con.execute(LIEN_PARCEL_SQL)
         if mortgages:
             con.execute(NEW_MORTGAGE_SQL)
+    if (registry_sources and _table_exists(con, "company_people")
+            and _table_exists(con, "debtor_companies")):  # fmt: skip
+        if not deeds:
+            _view(con, "df_biz", lake, registry_sources, "business", BIZ_COLS)
+        roles = ", ".join(f"'{r}'" for r in CONTROL_ROLES)
+        con.execute(SUCCESSOR_SQL.format(roles=roles))
+    if _table_exists(con, "debtor_company_parcels"):
+        con.execute(COMPANY_SITUS_SQL)
     _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
     con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR)")
     if residential:
