@@ -1233,3 +1233,23 @@ def test_a_judgment_not_recorded_where_the_court_loads_filings_is_no(
         .fetchall()
     )
     assert got == [("j1", "36047-3", "36047", True)]  # satisfied j1 still listed, last
+
+
+def test_a_lis_pendens_has_an_age_and_no_debt_facts(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "1.parquet",
+           [_inst("lp1", "zz.debts", "LIS_PENDENS", "2019-01-01")])  # fmt: skip
+    _write(d / "instrument_party" / "1.parquet",
+           [{"instrument_uid": "lp1", "party_id": "d1", "role": "debtor"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT subject_id, fact, value_num FROM "
+        f"'{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE subject_id IN ('lp1', 'i1') AND fact LIKE 'li%age_days'").fetchall()  # fmt: skip
+    got = {(r[0], r[1]): r[2] for r in rows}
+    # a notice of suit, not a debt: its own age fact, no lien_age_days
+    assert set(got) == {("lp1", "lis_pendens_age_days"), ("i1", "lien_age_days")}
+    assert got[("lp1", "lis_pendens_age_days")] == got[("i1", "lien_age_days")] + 365

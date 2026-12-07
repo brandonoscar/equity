@@ -95,6 +95,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
 | `lien_age_days` | lien | number | as-of date minus the lien's recording (or entry) date |
+| `lis_pendens_age_days` | lis pendens | number | as-of date minus the lis pendens' recording date (released or not; case activity is not loaded) |
 | `days_past_maturity` | mortgage | number | as-of date minus the maturity date printed on the mortgage |
 | `lien_recorded_during_debtor_ownership` | lien × parcel | yes/no | the lien's recording date falls inside an ownership period of a debtor on the parcel (deed history) |
 | `deed_out_days_after_lien` | lien × parcel | number | days from the lien's recording to the deed conveying the parcel out of the debtor |

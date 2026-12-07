@@ -347,6 +347,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "grantee_company_age_days",
         "grantor_still_mailing_address",
         "lien_age_days",
+        "lis_pendens_age_days",
         "days_past_maturity",
         "lien_recorded_during_debtor_ownership",
         "deed_out_days_after_lien",

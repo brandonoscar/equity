@@ -55,6 +55,8 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              grantor's address; no row unless both are known
   lien_age_days              as_of minus the debt's recording or entry date (the earliest when
                              several), and for each lien_status mortgage its recording date
+  lis_pendens_age_days       as_of minus a debtor's LIS_PENDENS recording date (the earliest
+                             when several), released or not; no case activity is loaded
   days_past_maturity         as_of minus the maturity date on a lien_status mortgage (negative
                              before it); no row when none is printed
   deed_out_days_after_lien   per debt and parcel: the first deed recorded on or after the
@@ -671,6 +673,16 @@ SELECT 'derived_facts.instrument_unmatched' AS rule_id, 'instrument' AS subject_
 FROM df_debt WHERE debt_kind = 'instrument';
 """
 
+LIS_PENDENS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.lis_pendens_age_days' AS rule_id, 'instrument' AS subject_kind,
+       instrument_uid AS subject_id, 'lis_pendens_age_days' AS fact,
+       date_diff('day', min(recorded_on), {as_of}) AS value_num, [instrument_uid] AS citations
+FROM debtors
+WHERE doc_type = 'LIS_PENDENS' AND recorded_on IS NOT NULL
+GROUP BY instrument_uid;
+"""
+
 LOTS_UNMATCHED_SQL = """
 UPDATE df_rows SET value_bool = false
 WHERE fact = 'instrument_unmatched' AND value_bool
@@ -1125,6 +1137,7 @@ def compute(
                       + ([("m_inst", "recorded_on")] if mortgages else []))  # fmt: skip
     on = _date_sql(as_of)
     con.execute(LIEN_SQL.format(as_of=on))
+    con.execute(LIS_PENDENS_SQL.format(as_of=on))
     if _table_exists(con, "lots"):
         con.execute(LOTS_UNMATCHED_SQL)
     if mortgages:
