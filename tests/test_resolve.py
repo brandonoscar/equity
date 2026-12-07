@@ -267,7 +267,7 @@ def test_lien_status_of_recorded_mortgages(lake: Path, tmp_path: Path) -> None:
     assert result["lien_status_release_problems"] == 0
     sql = f"SELECT DISTINCT run_id FROM '{out.as_posix()}/lien_status.parquet'"
     run_ids = duckdb.connect().execute(sql).fetchall()
-    assert len(run_ids) == 1 and run_ids[0][0].startswith("lien_status.recorded_mortgage@1:")
+    assert len(run_ids) == 1 and run_ids[0][0].startswith("lien_status.recorded_mortgage@2:")
 
 
 def test_lien_status_prefers_record_coverage_and_flags_early_releases(
@@ -306,6 +306,25 @@ def test_lien_status_prefers_record_coverage_and_flags_early_releases(
     }  # fmt: skip
     problems = {k for k, v in _lien_status(out).items() if v[4]}
     assert problems == {"m_late"}
+    assert result["lien_status_release_problems"] == 1
+
+
+def test_lien_status_flags_release_signed_by_the_borrower(lake: Path, tmp_path: Path) -> None:
+    """A release whose releasing (lender) party is the mortgage's own borrower still matches,
+    with release_problem set; a release signed by a lender is not flagged."""
+    _recorder(lake)
+    r = lake / "zz.recorder"
+    _write(r / "party" / "1.parquet", [
+        {"party_id": k, "raw_name": v, "party_kind": "unknown", "org_name_norm": None,
+         "address_id": None} for k, v in (("bank", "FIRST TEST BANK NA"),)])  # fmt: skip
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": u, "party_id": p, "role": "lender"}
+        for u, p in (("s_same", "smith"), ("s_cites", "bank"))])  # fmt: skip
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    got = _lien_status(out)
+    assert got["m_payoff"][2:5] == ("release_matched", "s_same", True)
+    assert got["m_ref"][2:5] == ("release_matched", "s_cites", False)
     assert result["lien_status_release_problems"] == 1
 
 

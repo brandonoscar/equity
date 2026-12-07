@@ -11,7 +11,7 @@ Summary table
 | 3 | Health alerts on >10% row drop or field change | partial: field-set check on some adapters; no row counts, no history | M |
 | 4 | Parquet + DuckDB with spatial queries | partial: Parquet/DuckDB done; spatial not used, no geometry loaded | M–L |
 | 5 | CI tests on every adapter | done | — |
-| 6 | Saved criteria queries ("Trey") | missing | S–M |
+| 6 | Saved criteria queries ("the buyer") | missing | S–M |
 | 7 | Debtor scoring | missing (raw inputs exist in debtor_summary/people) | M |
 | 8 | Bankruptcy schedules vs. property ownership | missing | L |
 | 9 | Post-judgment transfers / nominee LLCs | missing (schema + config placeholders only) | M–L |
@@ -122,14 +122,14 @@ Done. `test_registered_adapters` loops over all 183 registered adapters and chec
 ### Gaps
 - CI pass/fail status on the current branch was not checked.
 
-## 6. Saved criteria queries for Trey
+## 6. Saved criteria queries for the buyer
 
 ### Takeaway
 Missing. There is no saved-query, saved-search, report or user-facing filter layer. The only outputs are fixed per-state Parquet files and a counts-only summary.json.
 
 ### Cited Findings
 - `resolve.main()` takes only `--state`, `--lake` and `--out`, and writes `matches.parquet`, `debtor_summary.parquet`, `people.parquet`, `mortgage_status.parquet` (when recorder sources exist) and `summary.json`. It has no filter or threshold arguments. — [src/equity/matching/resolve.py](src/equity/matching/resolve.py) (`run`, `main`)
-- The columns needed for Trey's example query exist. `people`: person_id, name, open_count, open_amount, foreclosure_filings, sources, debt_kinds, parcels, parcel_value. `debtor_summary` adds open_mortgages, open_mortgage_amount and equity_est (where mortgages exist: NY only). — [src/equity/matching/resolve.py](src/equity/matching/resolve.py) (`PEOPLE_SUMMARY_SQL`, `match`), [src/equity/matching/equity.py](src/equity/matching/equity.py)
+- The columns needed for the buyer's example query exist. `people`: person_id, name, open_count, open_amount, foreclosure_filings, sources, debt_kinds, parcels, parcel_value. `debtor_summary` adds open_mortgages, open_mortgage_amount and equity_est (where mortgages exist: NY only). — [src/equity/matching/resolve.py](src/equity/matching/resolve.py) (`PEOPLE_SUMMARY_SQL`, `match`), [src/equity/matching/equity.py](src/equity/matching/equity.py)
 - No module, config dir or CLI for queries/reports was found: no `queries/` or `reports/` code, and `reports/` holds only research markdown. `config/private/` is git-ignored "business settings". — [README.md](README.md), `ls reports config`
 - `people` has no per-person state or county column (it has sources and parcel counts). `equity_est` lives in `debtor_summary` (per party), not in `people` (per merged person). — [src/equity/matching/resolve.py](src/equity/matching/resolve.py)
 
@@ -137,7 +137,7 @@ Missing. There is no saved-query, saved-search, report or user-facing filter lay
 - Suggested approach (S–M): add `config/private/queries/*.yaml`, git-ignored because criteria may be business-sensitive, for example `{name, state(s), min_open_amount, min_equity, debt_kinds, min_parcels, decision: auto}`. Add `python -m equity.queries run <name>`, which compiles the YAML into parameterized DuckDB SQL over `data/derived/*/people.parquet` and `debtor_summary.parquet` and writes CSV/Parquet with a run timestamp. Optionally diff against the last run so it only reports new hits ("new since yesterday"). First add `state` (from the run) and `equity_est` to `people` so one file answers the query. Keep thresholds as config so the no-AI and determinism rules still hold.
 
 ### Gaps
-- Who Trey is and exactly which criteria he wants are not in the repo.
+- Who the buyer is and exactly which criteria he wants are not in the repo.
 
 ## 7. Debtor scoring (worth a PACER pull or a purchase)
 

@@ -1,6 +1,6 @@
-# State rule tables: drafts for Trey's approval
+# State rule tables: drafts for the buyer's approval
 
-**Status: draft. Nothing on this page is applied.** These are proposed rules, researched on 2026-12-02, for Trey (the legal decision-maker) to check, correct and approve. No code reads them. A rule is used only after Trey approves it and it is copied into a confirmed table; until then every rule keeps `approved_by: null` in `config/state_rules_proposed.yaml`, and a test fails if any is set there.
+**Status: draft. Nothing on this page is applied.** These are proposed rules, researched on 2026-12-02, for the buyer (the legal decision-maker) to check, correct and approve. No code reads them. A rule is used only after the buyer approves it and it is copied into a confirmed table; until then every rule keeps `approved_by: null` in `config/state_rules_proposed.yaml`, and a test fails if any is set there.
 
 How to review: mark each row in the last column (OK, or the corrected value and citation). Rows marked **unknown** were not found; rows marked *Sources disagree* need a decision.
 
@@ -10,7 +10,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Federal rules (all states)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Federal tax lien refiling | Notice of federal tax lien must be refiled within the 1-year window ending 30 days after 10 years from assessment, then every 10 years; otherwise the notice lapses | [26 U.S.C. 6323(g)(3)](https://www.law.cornell.edu/uscode/text/26/6323) | high | |
 | Federal tax collection period (years) | 10 (from assessment) | [26 U.S.C. 6502(a)(1)](https://www.law.cornell.edu/uscode/text/26/6502) | high | |
@@ -22,7 +22,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Florida (FL)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [Fla. Stat. 55.10(1)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html) | high | |
 | How the lien is created | Certified copy recorded in the county Official Records (clerk), containing the lienholder's address or with a simultaneous address affidavit; no lien without the address | [Fla. Stat. 55.10(1)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0055/Sections/0055.10.html) | high | |
@@ -53,7 +53,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Lien duration (years).** Text: “a lien in that county for an initial period of 10 years from the date of the recording” Note: Never beyond 20 years from entry of the judgment (55.081: 'no judgment ... shall be a lien upon real or personal property within the state after the expiration of 20 years from the date of the entry').
 - **Judgment enforceable (years).** Text: “WITHIN TWENTY YEARS. — An action on a judgment or decree of a court of record in this state.”
 - **Renewal / revival.** Text: “may be extended for an additional period of 10 years ... by rerecording a certified copy of the judgment, order, or decree prior to the expiration of the lien or the expiration of the extended lien and by simultaneously recording an affidavit with the current address”
-- **Renewal keeps priority.** Text: “The extension shall be effective from the date the certified copy of the judgment, order, or decree is rerecorded.” Note: Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For Trey.
+- **Renewal keeps priority.** Text: “The extension shall be effective from the date the certified copy of the judgment, order, or decree is rerecorded.” Note: Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For the buyer.
 - **Dormancy.** Note: No dormancy rule found in ch. 55; the limits are the 10-year lien (extendable) and 20 years from entry.
 - **Post-judgment interest basis.** Text: “averaging the discount rate of the Federal Reserve Bank of New York for the preceding 12 months, then adding 400 basis points”
 - **Pause: bankruptcy.** Text: “This section shall not be construed to limit the ability of any person to initiate an action within 30 days after the lifting of an automatic stay issued in a bankruptcy action as is provided in 11 U.S.C. s. 108(c).” Note: Applies to statutes of limitation (95.11(1)); 55.10 lien periods have no tolling clause.
@@ -74,7 +74,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Ohio (OH)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | C | [Ohio Rev. Code 2329.02](https://codes.ohio.gov/ohio-revised-code/section-2329.02) | high | |
 | How the lien is created | Certificate of judgment filed with the clerk of the court of common pleas of each county (courts below common pleas use the same procedure); must state the debtor's last known non-PO-box address | [Ohio Rev. Code 2329.02(D); 2329.04](https://codes.ohio.gov/ohio-revised-code/section-2329.04) | high | |
@@ -105,7 +105,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Lien duration (years).** Text: “A judgment that is not in favor of the state is dormant and shall not operate as a lien against the estate of the judgment debtor unless one of the following occurs within five years from the date of the judgment or any renewal of the judgment” Note: State judgments: 10 years, or 15 from the last execution (2329.07(B)(2)).
 - **Judgment enforceable (years).** Note: No fixed outer limit: the judgment stays live while a qualifying act occurs every 5 years; once dormant it can be revived within 10 years (2325.18).
 - **Renewal / revival.** Text: “An action to revive a judgment can only be brought within ten years from the time it became dormant”
-- **Renewal keeps priority.** Note: Not addressed in 2329.02 or 2329.07; for Trey.
+- **Renewal keeps priority.** Note: Not addressed in 2329.02 or 2329.07; for the buyer.
 - **Dormancy.** Text: “interest shall not accrue and shall not be computed from the date the judgment became dormant to the date the judgment is revived”
 - **Post-judgment interest basis.** Text: “the creditor is entitled to interest at the rate per annum determined pursuant to section 5703.47 of the Revised Code, unless a written contract provides a different rate of interest”
 - **Pause: bankruptcy.** Note: No Ohio provision found; see federal.bankruptcy_stay_extension.
@@ -126,7 +126,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Louisiana (LA)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [La. Civ. Code art. 3300](https://legis.la.gov/Legis/Law.aspx?d=110350) | high | |
 | How the lien is created | Judicial mortgage: judgment filed with the parish recorder of mortgages | [La. Civ. Code art. 3300](https://legis.la.gov/Legis/Law.aspx?d=110350) | high | |
@@ -178,7 +178,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## New York (NY)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | D | [N.Y. CPLR 5203(a)](https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203) | high | |
 | How the lien is created | Docketing of the judgment with the county clerk where the land lies (lower-court judgments by transcript, CPLR 5018, not read) | [N.Y. CPLR 5203(a)](https://newyork.public.law/laws/n.y._civil_practice_law_and_rules_section_5203) | high | |
@@ -208,8 +208,8 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **How the lien is created.** Text: “No transfer of an interest of the judgment debtor in real property ... is effective against the judgment creditor either from the time of the docketing of the judgment with the clerk of the county in which the property is located”
 - **Lien duration (years).** Text: “until ten years after filing of the judgment-roll”
 - **Judgment enforceable (years).** Text: “A money judgment is presumed to be paid and satisfied after the expiration of twenty years from the time when the party recovering it was first entitled to enforce it.” Note: Conclusive presumption except against a debtor who acknowledged or paid within the 20 years.
-- **Renewal / revival.** Text: “An action may be commenced under subdivision one of this section during the year prior to the expiration of ten years since the first docketing of the judgment. ... The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment.” **Sources disagree:** 5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For Trey.
-- **Renewal keeps priority.** Text: “The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment.” Note: The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For Trey.
+- **Renewal / revival.** Text: “An action may be commenced under subdivision one of this section during the year prior to the expiration of ten years since the first docketing of the judgment. ... The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment.” **Sources disagree:** 5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For the buyer.
+- **Renewal keeps priority.** Text: “The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment.” Note: The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For the buyer.
 - **Dormancy.** Note: No dormancy concept; 10-year lien and 20-year presumption instead.
 - **Post-judgment interest basis.** Text: “Interest shall be at the rate of nine per centum per annum, except where otherwise provided by statute; provided the annual rate of interest to be paid in an action arising out of a consumer debt where a natural person is a defendant shall be two per centum per annum”
 - **Pause: bankruptcy.** Text: “the court may order that the lien of a money judgment upon real property be effective after the expiration of ten years from the filing of the judgment-roll, for a period no longer than the time during which the judgment creditor was stayed from enforcing the judgment” Note: Requires a motion and a court order filed with the county clerk; not automatic.
@@ -230,7 +230,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## New Jersey (NJ)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | D | [N.J.S.A. 2A:16-1; R. 4:101](https://www.stewart.com/content/dam/stewart/Microsites/new-jersey/pdfs/n2k-judgment-may-9-2023.pdf) | medium | |
 | How the lien is created | Entry on the Superior Court Civil Judgment and Order Docket (statewide) | [N.J.S.A. 2A:16-1, 2A:16-11; R. 4:101](https://www.stewart.com/content/dam/stewart/Microsites/new-jersey/pdfs/n2k-judgment-may-9-2023.pdf) | medium | |
@@ -280,7 +280,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Indiana (IN)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | D | [Ind. Code 34-55-9-2](https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2) | medium | |
 | How the lien is created | Entry and indexing in the judgment docket of the county (circuit and courts of record, state or federal) | [Ind. Code 34-55-9-2(1)](https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2) | medium | |
@@ -314,7 +314,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Renewal keeps priority.** Note: Not found.
 - **Dormancy.** Note: No dormancy rule found.
 - **Post-judgment interest basis.** Note: From sol_proposed.yaml; text not read.
-- **Pause: bankruptcy.** Note: Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for Trey.
+- **Pause: bankruptcy.** Note: Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for the buyer.
 - **Pause: appeal / supersedeas.** Text: “exclusive of any time during which the party was restrained from proceeding on the lien by an appeal, an injunction, the death of the defendant, or the agreement of the parties entered of record”
 - **Pause: debtor absence.** Note: Not listed in 34-55-9-2.
 - **Pause or effect: death.** Text: “the death of the defendant”
@@ -332,7 +332,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Michigan (MI)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [MCL 600.2803](https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2803) | high | |
 | How the lien is created | Notice of judgment lien recorded with the county register of deeds; attaches at recording (or when after-acquired property is acquired) | [MCL 600.2803](https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-2803) | high | |
@@ -384,7 +384,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Georgia (GA)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [O.C.G.A. 9-12-86(b)](https://law.onecle.com/georgia/title-9/9-12-86.html) | medium | |
 | How the lien is created | Judgment or writ of fieri facias recorded with the clerk of superior court of the county where the land is and indexed (general execution docket); as to good-faith buyers the lien dates from GED entry | [O.C.G.A. 9-12-81, 9-12-86](https://law.onecle.com/georgia/title-9/9-12-86.html) | medium | |
@@ -436,7 +436,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Alabama (AL)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [Ala. Code 6-9-210, 6-9-211](https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-211) | medium | |
 | How the lien is created | Certificate of judgment filed and registered with the judge of probate of the county | [Ala. Code 6-9-210, 6-9-211](https://www.lawserver.com/law/state/alabama/al-code/alabama_code_6-9-211) | medium | |
@@ -488,7 +488,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Texas (TX)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [Tex. Prop. Code 52.001](https://texas.public.law/statutes/tex._prop._code_section_52.001) | high | |
 | How the lien is created | Abstract of judgment recorded and indexed by the county clerk; no lien on exempt (homestead) property | [Tex. Prop. Code 52.001](https://texas.public.law/statutes/tex._prop._code_section_52.001) | high | |
@@ -519,7 +519,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Lien duration (years).** Text: “a judgment lien continues for 10 years following the date of recording and indexing the abstract, except that if the judgment becomes dormant during that period the lien ceases to exist” Note: State and state-agency judgments: 20 years, renewable once for 20 (52.006(b)).
 - **Judgment enforceable (years).** Text: “If a writ of execution is not issued within 10 years after the rendition of a judgment of a court of record or a justice court, the judgment is dormant”
 - **Renewal / revival.** Text: “A dormant judgment may be revived by scire facias or by an action of debt brought not later than the second anniversary of the date that the judgment becomes dormant.”
-- **Renewal keeps priority.** Text: “a first or subsequent abstract of judgment, when it is recorded and indexed” Note: A subsequent abstract is a new recording; whether it relates back is not stated. For Trey.
+- **Renewal keeps priority.** Text: “a first or subsequent abstract of judgment, when it is recorded and indexed” Note: A subsequent abstract is a new recording; whether it relates back is not stated. For the buyer.
 - **Dormancy.** Text: “If a writ of execution is issued within 10 years after rendition of a judgment but a second writ is not issued within 10 years after issuance of the first writ, the judgment becomes dormant.”
 - **Post-judgment interest basis.** Text: “the prime rate as published by the Board of Governors of the Federal Reserve System on the date of computation”
 - **Pause: bankruptcy.** Note: Not found; see federal.bankruptcy_stay_extension.
@@ -540,7 +540,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## California (CA)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [Cal. Code Civ. Proc. 697.310(a)](https://california.public.law/codes/code_of_civil_procedure_section_697.310) | high | |
 | How the lien is created | Abstract of judgment recorded with the county recorder | [Cal. Code Civ. Proc. 697.310(a)](https://california.public.law/codes/code_of_civil_procedure_section_697.310) | high | |
@@ -571,7 +571,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Lien duration (years).** Text: “a judgment lien created under this section continues until 10 years from the date of entry of the judgment”
 - **Judgment enforceable (years).** Text: “upon the expiration of 10 years after the date of entry of a money judgment ... (a) The judgment may not be enforced.”
 - **Renewal / revival.** Text: “a judgment creditor may renew the period of enforceability of the following types of money judgments only once”
-- **Renewal keeps priority.** Text: “the duration of the judgment lien is extended until 10 years from the date of the filing of the application for renewal if, before the expiration of the judgment lien, a certified copy of the application for renewal is recorded” Note: Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for Trey.
+- **Renewal keeps priority.** Text: “the duration of the judgment lien is extended until 10 years from the date of the filing of the application for renewal if, before the expiration of the judgment lien, a certified copy of the application for renewal is recorded” Note: Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for the buyer.
 - **Dormancy.** Note: No dormancy concept; 10-year enforceability with renewal.
 - **Post-judgment interest basis.** Text: “interest accrues at the rate of 5 percent per annum on the principal amount of a money judgment remaining unsatisfied in the following cases”
 - **Pause: bankruptcy.** Note: Not researched; see federal.bankruptcy_stay_extension.
@@ -592,7 +592,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## North Carolina (NC)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | D | [N.C.G.S. 1-234](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html) | high | |
 | How the lien is created | Indexed and recorded on the superior court clerk's judgment docket; other counties by transcript; effective against third parties from indexing | [N.C.G.S. 1-234](https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html) | high | |
@@ -626,7 +626,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Renewal keeps priority.** Text: “or have the effect to continue the lien of the original judgment”
 - **Dormancy.** Note: No dormancy concept; 10-year lien and limitation.
 - **Post-judgment interest basis.** Text: “Legal rate is eight percent.”
-- **Pause: bankruptcy.** Text: “the time during which the party recovering or owning such judgment shall be, or shall have been, restrained from proceeding thereon by an order of injunction, or other order, or by the operation of any appeal, or by a statutory prohibition, does not constitute any part of the 10 years aforesaid” Note: Whether the bankruptcy stay counts as a 'statutory prohibition' is for Trey; the exclusion does not run against a purchaser, creditor or mortgagee in good faith.
+- **Pause: bankruptcy.** Text: “the time during which the party recovering or owning such judgment shall be, or shall have been, restrained from proceeding thereon by an order of injunction, or other order, or by the operation of any appeal, or by a statutory prohibition, does not constitute any part of the 10 years aforesaid” Note: Whether the bankruptcy stay counts as a 'statutory prohibition' is for the buyer; the exclusion does not run against a purchaser, creditor or mortgagee in good faith.
 - **Pause: appeal / supersedeas.** Text: “or by the operation of any appeal”
 - **Pause: debtor absence.** Note: Not in 1-234.
 - **Pause or effect: death.** Note: Not in 1-234.
@@ -644,7 +644,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## South Carolina (SC)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | D | [S.C. Code 15-35-810](https://www.scstatehouse.gov/code/t15c035.php) | high | |
 | How the lien is created | Entry on the county book of abstracts of judgments and indexing (other counties by transcript); not a lien on constitutionally exempt property | [S.C. Code 15-35-810, 15-35-820](https://www.scstatehouse.gov/code/t15c035.php) | high | |
@@ -696,7 +696,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## Pennsylvania (PA)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | D | [42 Pa.C.S. 4303(a)](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=43&section=3&subsctn=0) | high | |
 | How the lien is created | Entry of record with the common pleas clerk (prothonotary) of the county where the land lies; other counties by transfer | [42 Pa.C.S. 4303(a); Pa.R.C.P. 3002](https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=42&div=0&chapter=43&section=3&subsctn=0) | high | |
@@ -748,7 +748,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 
 ## West Virginia (WV)
 
-| Rule | Draft value | Citation | Confidence | Trey: OK / change |
+| Rule | Draft value | Citation | Confidence | Buyer: OK / change |
 |---|---|---|---|---|
 | Lien method (D/R/C/E/X) | R | [W. Va. Code 38-3-6, 38-3-7, 38-3-5](https://code.wvlegislature.gov/38-3-7/) | high | |
 | How the lien is created | Judgment is a lien from its date; against good-faith purchasers only after an authenticated abstract is docketed in the county clerk's judgment docket | [W. Va. Code 38-3-6, 38-3-5](https://code.wvlegislature.gov/38-3-6/) | high | |
@@ -782,7 +782,7 @@ Source data: `config/state_rules_proposed.yaml` (this page is generated from it)
 - **Renewal keeps priority.** Note: Not stated.
 - **Dormancy.** Note: No dormancy concept; execution periods instead.
 - **Post-judgment interest basis.** Text: “the rate of post-judgment interest on judgments and decrees for the payment of money is two percentage points above the Fifth Federal Reserve District secondary discount rate in effect on January 2, of the year in which the judgment or decree is entered: Provided, That the rate of post-judgment interest may not exceed nine percent per annum or be less than four percent per annum.”
-- **Pause: bankruptcy.** Text: “any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted from the computation” Note: Whether a bankruptcy stay is 'legal process' here is for Trey.
+- **Pause: bankruptcy.** Text: “any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted from the computation” Note: Whether a bankruptcy stay is 'legal process' here is for the buyer.
 - **Pause: appeal / supersedeas.** Text: “suspended by the terms thereof, or by legal process”
 - **Pause: debtor absence.** Text: “and sections fifteen, sixteen, seventeen and eighteen, article two, chapter fifty-five of this code shall apply” Note: Sections 55-2-15 to -18 (disability, absence, obstruction) not read.
 - **Pause or effect: death.** Text: “if such action, suit or scire facias be against the personal representative of a decedent, it shall be brought within five years from the qualification of such representative”

@@ -1,6 +1,6 @@
-# DRAFT state rule tables for Trey's review (researched 2026-12-02). NOTHING HERE IS APPLIED.
+# DRAFT state rule tables for the buyer's review (researched 2026-12-02). NOTHING HERE IS APPLIED.
 # Every rule carries approved_by: null. Code reads no value from this file; a rule is used only
-# after Trey approves it and Brandon copies it into a confirmed table (config/sol.yaml today, or
+# after the buyer approves it and Brandon copies it into a confirmed table (config/sol.yaml today, or
 # the dated layout proposed in docs/sol_schema_proposal.md). tests/test_state_rules_proposed.py
 # fails if any approved_by is set here, so nothing is applied by accident.
 #
@@ -27,7 +27,7 @@
 schema_version: 1
 status: draft_for_approval
 researched_on: 2026-12-02
-approver: Trey
+approver: the buyer
 rule_keys:
   - judgment_lien_method
   - judgment_lien_creation
@@ -128,7 +128,7 @@ states:
         quote: "The extension shall be effective from the date the certified copy of the judgment, order, or decree is rerecorded."
         confidence: low
         approved_by: null
-        note: "Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For Trey."
+        note: "Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -312,7 +312,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Not addressed in 2329.02 or 2329.07; for Trey."
+        note: "Not addressed in 2329.02 or 2329.07; for the buyer."
       judgment_dormancy:
         value: "Dormant after 5 years without a renewal act (state: 10/15); no interest accrues while dormant if later revived"
         cite: "Ohio Rev. Code 2329.07(B); 2325.18(B)"
@@ -534,7 +534,7 @@ states:
         quote: "An action may be commenced under subdivision one of this section during the year prior to the expiration of ten years since the first docketing of the judgment. ... The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment."
         confidence: high
         approved_by: null
-        disagreement: "5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For Trey."
+        disagreement: "5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For the buyer."
       renewal_keeps_priority:
         value: null
         cite: "N.Y. CPLR 5014"
@@ -542,7 +542,7 @@ states:
         quote: "The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment."
         confidence: medium
         approved_by: null
-        note: "The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For Trey."
+        note: "The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For the buyer."
       judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year lien and 20-year presumption instead."}
       judgment_interest_basis:
         value: "9% a year; 2% for consumer-debt judgments against natural persons entered on or after the 2021 amendment's effective date"
@@ -775,7 +775,7 @@ states:
       renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
       judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No dormancy rule found."}
       judgment_interest_basis: {value: "Up to 8% or the contract rate", cite: "Ind. Code 24-4.6-1-101", url: null, quote: null, confidence: low, approved_by: null, note: "From sol_proposed.yaml; text not read."}
-      tolling_bankruptcy: {value: null, cite: "Ind. Code 34-55-9-2", url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2", quote: null, confidence: low, approved_by: null, note: "Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for Trey."}
+      tolling_bankruptcy: {value: null, cite: "Ind. Code 34-55-9-2", url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2", quote: null, confidence: low, approved_by: null, note: "Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for the buyer."}
       tolling_appeal:
         value: "Time restrained by an appeal is excluded from the 10-year lien period"
         cite: "Ind. Code 34-55-9-2"
@@ -1152,7 +1152,7 @@ states:
         quote: "A dormant judgment may be revived by scire facias or by an action of debt brought not later than the second anniversary of the date that the judgment becomes dormant."
         confidence: high
         approved_by: null
-      renewal_keeps_priority: {value: null, cite: "Tex. Prop. Code 52.001", url: "https://texas.public.law/statutes/tex._prop._code_section_52.001", quote: "a first or subsequent abstract of judgment, when it is recorded and indexed", confidence: low, approved_by: null, note: "A subsequent abstract is a new recording; whether it relates back is not stated. For Trey."}
+      renewal_keeps_priority: {value: null, cite: "Tex. Prop. Code 52.001", url: "https://texas.public.law/statutes/tex._prop._code_section_52.001", quote: "a first or subsequent abstract of judgment, when it is recorded and indexed", confidence: low, approved_by: null, note: "A subsequent abstract is a new recording; whether it relates back is not stated. For the buyer."}
       judgment_dormancy:
         value: "Dormant if no writ issues within 10 years of rendition, or no second writ within 10 years of the first; child support excepted; lien ends on dormancy"
         cite: "Tex. Civ. Prac. & Rem. Code 34.001; Prop. Code 52.006(a)"
@@ -1264,7 +1264,7 @@ states:
         quote: "the duration of the judgment lien is extended until 10 years from the date of the filing of the application for renewal if, before the expiration of the judgment lien, a certified copy of the application for renewal is recorded"
         confidence: medium
         approved_by: null
-        note: "Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for Trey."
+        note: "Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for the buyer."
       judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year enforceability with renewal."}
       judgment_interest_basis:
         value: "10% a year; 5% for judgments entered (or renewed) on or after 2023-01-01 on medical-expense claims under $200,000 or personal-debt claims under $50,000"
@@ -1383,7 +1383,7 @@ states:
         quote: "the time during which the party recovering or owning such judgment shall be, or shall have been, restrained from proceeding thereon by an order of injunction, or other order, or by the operation of any appeal, or by a statutory prohibition, does not constitute any part of the 10 years aforesaid"
         confidence: medium
         approved_by: null
-        note: "Whether the bankruptcy stay counts as a 'statutory prohibition' is for Trey; the exclusion does not run against a purchaser, creditor or mortgagee in good faith."
+        note: "Whether the bankruptcy stay counts as a 'statutory prohibition' is for the buyer; the exclusion does not run against a purchaser, creditor or mortgagee in good faith."
       tolling_appeal:
         value: "Time restrained by an appeal is not counted in the 10-year lien period (not against good-faith purchasers, creditors or mortgagees)"
         cite: "N.C.G.S. 1-234"
@@ -1662,7 +1662,7 @@ states:
         quote: "any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted from the computation"
         confidence: medium
         approved_by: null
-        note: "Whether a bankruptcy stay is 'legal process' here is for Trey."
+        note: "Whether a bankruptcy stay is 'legal process' here is for the buyer."
       tolling_appeal:
         value: "Same 38-3-19 exclusion applies to suspension by legal process (e.g. a supersedeas)"
         cite: "W. Va. Code 38-3-19"

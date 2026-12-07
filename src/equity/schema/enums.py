@@ -366,6 +366,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "judgments_satisfied",
         "days_since_last_satisfaction",
         "co_owner_on_same_judgment",
+        "owner_tenancy",
         "owner_sources_disagree",
         "name_frequency_in_state",
         "holder_registry_status",

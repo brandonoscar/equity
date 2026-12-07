@@ -88,6 +88,10 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name of the parcel (each joint name of a split owner string) is a
                              debtor name of the judgment; no row when an owner name is a single
                              word
+  owner_tenancy              per auto-matched parcel: the form of ownership its owner string
+                             states (equity.matching.names.TENANCY: entireties,
+                             joint_survivorship, in_common, life_estate, community, spouses),
+                             as the record says it; no row when the string states none
   owner_sources_disagree     per matched parcel listed by two or more owner sources: yes when
                              the sources' sets of current (not superseded) owner names differ
                              (person name_key, organization name)
@@ -638,6 +642,15 @@ GROUP BY p.parcel_uid, p.debt_kind, p.debt_uid
 HAVING bool_and(o.who IS NOT NULL);
 """
 
+OWNER_TENANCY_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.owner_tenancy' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'owner_tenancy' AS fact, owner_tenancy AS value_text,
+       [parcel_uid] AS citations
+FROM matches
+WHERE decision = 'auto' AND parcel_uid IS NOT NULL AND owner_tenancy IS NOT NULL;
+"""
+
 OWNER_SOURCES_SQL = """
 INSERT INTO df_rows BY NAME
 WITH s AS (
@@ -779,6 +792,8 @@ def compute(
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
     con.execute(CO_OWNER_SQL)
+    if "owner_tenancy" in {c[0] for c in con.execute("DESCRIBE matches").fetchall()}:
+        con.execute(OWNER_TENANCY_SQL)
     if not deeds:
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
     con.execute(OWNER_SOURCES_SQL)

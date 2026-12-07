@@ -43,7 +43,7 @@ namespaced by FIPS code and court id, and every source is an adapter.
    ($200–$400 each), each as one adapter.
 4. Before step 1 at scale: the set-based loader (see `phase2.md`).
 
-## Claims, liens and clocks (V0025, from Trey's answers 2026-12-01)
+## Claims, liens and clocks (V0025, from the buyer's answers 2026-12-01)
 Facts (loaded from sources, with provenance and both clocks):
 | Table | What it holds |
 |---|---|

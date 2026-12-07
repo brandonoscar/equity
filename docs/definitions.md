@@ -8,7 +8,7 @@ and how it is worked out. The rule for what may be stored (owner decision, 2026-
    definition to the same rows would get. Each row names its rule, version and the rows it
    used. No opinion words ("good", "suspicious", "nominal", "insider", "lead", "expired").
 3. **Searches:** thresholds, rankings and screens (a $30K minimum, "nominal" consideration,
-   Trey's ordering) are saved searches over 1 and 2. They are never stored as data.
+   the buyer's ordering) are saved searches over 1 and 2. They are never stored as data.
 
 Test for a stored category: two people reading its definition would always assign the same
 value. If they could disagree, store the inputs and let a search decide.
@@ -112,6 +112,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, with a satisfaction recorded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
+| `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
 | `holder_registry_status` | claim holder | text | the holder company's registry status (active, dissolved, revoked) on the as-of date |
@@ -146,7 +147,7 @@ each computation in full). Points the one-line definitions above leave open:
 ## Searches (where opinion lives)
 Saved searches are files in `config/searches/` (one per search: its parameters and one
 SELECT over a run's tables), run by `equity.rules.searches` into
-`data/derived/<run>/searches/<name>.parquet`. Examples of Trey's screens, written as searches:
+`data/derived/<run>/searches/<name>.parquet`. Examples of the buyer's screens, written as searches:
 | Screen | Search |
 |---|---|
 | Expired but never released | `lien_status.status = no_release_found` and `days_to_deadline < 0` (or `days_past_maturity > N`) |
@@ -154,6 +155,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | More than one home | `residential_parcels_owned > 1` |
+| One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
 | Lead minimum | claim amount ≥ $30,000 (a search setting, not stored) |

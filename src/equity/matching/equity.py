@@ -72,7 +72,7 @@ WHERE parcel_uid IN (SELECT parcel_uid FROM matches);
 CREATE TEMP TABLE m_names AS
 SELECT DISTINCT ip.instrument_uid, ip.role, name_key(p.raw_name) AS k
 FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
-WHERE ip.role IN ('borrower', 'grantee')
+WHERE ip.role IN ('borrower', 'grantee', 'lender')
   AND ip.instrument_uid IN (SELECT instrument_uid FROM m_docs)
   AND name_words(name_key(p.raw_name)) >= 2;
 CREATE TEMP TABLE cited AS

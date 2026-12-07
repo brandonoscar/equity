@@ -102,7 +102,7 @@ def lake(tmp_path: Path) -> Path:
                                          _addr("m4", "1 FAR RD", "10002")])  # fmt: skip
     _write(o / "party" / "0.parquet", [
         _party("o1", "SMITH JOHN A", addr="m1"), _party("o1b", "SMITH JOHN A", addr="m1"),
-        _party("o1c", "SMITH JOHN A", addr="m1"),
+        _party("o1c", "SMITH JOHN A & JANE B H/W", addr="m1"),
         _party("o4", "ACME HOLDINGS L.L.C.", "org", "ACME HOLDINGS", "m4"),
         _party("o5", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
     lots = [("36061-1", "o1", "210"), ("36061-2", "o1b", "210"), ("36047-3", "o1c", "411"),
@@ -543,7 +543,8 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             num=_days("2021-03-15", AS_OF),
             cites=("j1",),
         ),
-        # j1 is auto-matched to three parcels; 36061-2 also has DOE JANE (zz.parcels2).
+        # j1 is auto-matched to three parcels; 36061-2 also has DOE JANE (zz.parcels2), 36047-3
+        # also JANE B SMITH (a joint owner string).
         F(
             "co_owner_on_same_judgment",
             ("parcel", "36061-1"),
@@ -565,8 +566,17 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             ("parcel", "36047-3"),
             (judg, "j1"),
             "co_owner_on_same_judgment",
-            yes=True,
+            yes=False,
             cites=("36047-3", "j1"),
+        ),
+        # 36047-3's owner string says H/W: owned with a spouse, form not stated.
+        F(
+            "owner_tenancy",
+            ("parcel", "36047-3"),
+            None,
+            "owner_tenancy",
+            text="spouses",
+            cites=("36047-3",),
         ),
         F(
             "owner_sources_disagree",
@@ -584,13 +594,14 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             yes=True,
             cites=("36061-2", "o1b", "q2"),
         ),
-        # Parties named A JOHN SMITH in the run's sources: d1, cp1, o1, o1b, o1c, q1, g1, h9.
+        # Parties named A JOHN SMITH in the run's sources: d1, cp1, o1, o1b, q1, g1, h9 (o1c's
+        # raw name also names JANE B, so its name key differs).
         F(
             "name_frequency_in_state",
             ("party", "d1"),
             None,
             "name_frequency_in_state",
-            num=8.0,
+            num=7.0,
             cites=("d1",),
         ),
         F(
@@ -598,7 +609,7 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             ("party", "cp1"),
             None,
             "name_frequency_in_state",
-            num=8.0,
+            num=7.0,
             cites=("cp1",),
         ),
         # ACME HOLDINGS: d2, o4. MARY JONES: d3 and g5 ("JONES, MARY").
@@ -670,7 +681,7 @@ def test_facts_whose_inputs_a_run_lacks_give_no_rows(lake: Path, tmp_path: Path,
     }
     assert facts == {"lien_age_days", "instrument_unmatched", "residential_parcels_owned",
                      "counties_with_parcels", "homestead_exemption_parcels",
-                     "name_frequency_in_state"}  # fmt: skip
+                     "name_frequency_in_state", "owner_tenancy"}  # fmt: skip
 
 
 def test_surnames_follow_the_sources_name_order(tmp_path: Path) -> None:
@@ -747,6 +758,8 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     ]
     # The mortgages' county has no release loaded: nothing is "no release found".
     assert rows("expired_not_released") == []
+    # 36047-3 is held SMITH JOHN A & JANE B H/W and only JOHN A SMITH owes j1.
+    assert rows("one_owner_owes_on_shared_title") == [("36047-3", "spouses", "judgment", "j1")]
 
 
 def test_expired_not_released_compares_maturity_and_age(tmp_path: Path) -> None:
@@ -798,6 +811,7 @@ def test_every_saved_search_file_is_valid() -> None:
         "transfer_to_related_party",
         "more_than_one_home",
         "lien_may_have_survived_sale",
+        "one_owner_owes_on_shared_title",
     }
     for f in files:
         name, *_ = searches.validate(searches.load(f))
@@ -830,6 +844,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "expired_not_released": 0,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,
+        "one_owner_owes_on_shared_title": 1,
         "transfer_to_related_party": 1,
     }
     with pytest.raises(SystemExit):
