@@ -52,18 +52,39 @@ class CivilConfig:
     judgment_codes: Mapping[str, str]
     garnishment_events: Mapping[str, str]
     filing_party_roles: Mapping[str, str]
+    court_levels: Mapping[str, str]
+    entry_methods: Mapping[str, str]
 
 
 @cache
 def load_config() -> CivilConfig:
     import yaml
 
+    from equity.schema.enums import VOCABULARIES
+
     d = yaml.safe_load((CONFIG_DIR / CONFIG).read_text(encoding="utf-8"))
+    levels = {str(k): str(v) for k, v in d["court_levels"].items()}
+    methods = {str(k): str(v) for k, v in d["entry_methods"].items()}
+    bad = sorted(set(levels.values()) - set(VOCABULARIES[("judgment_detail", "court_level")]))
+    bad += sorted(set(methods.values()) - set(VOCABULARIES[("judgment_detail", "entry_method")]))
+    if bad:
+        raise ValueError(f"{CONFIG}: court_levels or entry_methods name unknown values {bad}")
     return CivilConfig(
         judgment_codes=dict(d["judgment_codes"]),
         garnishment_events=dict(d["garnishment_events"]),
         filing_party_roles=dict(d["filing_party_roles"]),
+        court_levels=levels,
+        entry_methods=methods,
     )
+
+
+_COURT_CODE = re.compile(r"^\d{2}-([A-Z]{2,3})-")
+
+
+def court_level(cfg: CivilConfig, norm: str) -> str | None:
+    """'25-CA-012120' -> the court level its court code names (config court_levels), or None."""
+    m = _COURT_CODE.match(norm)
+    return cfg.court_levels.get(m.group(1)) if m else None
 
 
 def case_norm(raw: str) -> str:
@@ -270,6 +291,17 @@ class HillsboroughCivilCases(_CivilFiles):
                     case_uid=uid, entered_on=entered, principal=None, interest=None, costs=None,
                     rate=None, judgment_type=cfg.judgment_codes[code], lien_instrument_uid=None,
                 )  # fmt: skip
+                level = court_level(cfg, norm)
+                if level is not None:
+                    jtype = cfg.judgment_codes[code]
+                    yield ctx.fact(
+                        "judgment_detail", judgment_uid=f"{uid}:{code}:{entered.isoformat()}",
+                        entry_method=cfg.entry_methods.get(jtype, "unknown"),
+                        court_level=level, service_method=None, served_on=None,
+                        defendant_appeared=None, defendant_represented=None,
+                        vacate_motion_on=None, vacate_result=None, appeal_filed_on=None,
+                        appeal_result=None,
+                    )  # fmt: skip
 
 
 class HillsboroughCivilFilings(_CivilFiles):
