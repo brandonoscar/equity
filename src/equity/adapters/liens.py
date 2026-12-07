@@ -144,6 +144,9 @@ Config keys:
                       one of VOCABULARIES[forced_sale.sale_type], holder of
                       [forced_sale.surplus_holder]
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  lapse_date          optional field: the filing's lapse date as the filing office states it
+                      (a UCC financing statement's), loaded as maturity_date; a year-9999 date
+                      means none (ct.sots.liens)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -1467,6 +1470,10 @@ class LienAdapter(Adapter):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            lapse_field = cfg.get("lapse_date")
+            lapse = _date(first.get(lapse_field)) if lapse_field else None
+            if lapse is not None and lapse.year >= 9999:
+                lapse = None
             price_field = cfg.get("consideration")
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
@@ -1476,7 +1483,7 @@ class LienAdapter(Adapter):
                 "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
                 book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
-                principal_amount=amount, max_secured_amount=None, maturity_date=None,
+                principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,
                 legal_desc_raw=None,
             )  # fmt: skip

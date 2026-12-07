@@ -1136,6 +1136,7 @@ def compute(
                       + ([("deed_inst", "recorded_on")] if deeds else [])
                       + ([("m_inst", "recorded_on")] if mortgages else []))  # fmt: skip
     on = _date_sql(as_of)
+    con.execute(f"CREATE OR REPLACE TEMP TABLE df_as_of AS SELECT {on} AS as_of")
     con.execute(LIEN_SQL.format(as_of=on))
     con.execute(LIS_PENDENS_SQL.format(as_of=on))
     if _table_exists(con, "lots"):

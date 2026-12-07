@@ -160,6 +160,10 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     one-lot deed (basis 'sale', by deed year), the latest per source marked; per
                     parcel, the latest appraisals' source count, low, high and average
                     (parcel_value, used in totals, stays the latest appraisal or assessment)
+  ucc_filings.parquet  each UCC financing statement (FIXTURE_FILING) of the run's lien
+                    sources, debt or not: filing and lapse dates as the filing office states
+                    them, whether the lapse date is before the run's as_of, debtor and secured
+                    party names, people where the debtor is one (see UCC_SQL)
   coverage.parquet  what the run's sources hold, per source, county and record type: first
                     and last dates and record count (loaded, not complete; see coverage())
   review_queue.parquet     evidence and labels for review-only matches (see .review)
@@ -1874,6 +1878,8 @@ def run(
     derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
                           registry_sources, mortgage_sources)  # fmt: skip
     tables.extend(derived_facts.TABLES)
+    ucc_filings(con, lake, debtor_sources)
+    tables.append("ucc_filings")
     coverage(con, lake, run_sources, court_sources or [])
     tables.append("coverage")
     # last: it reads every step's links (and identifiers from every source the run reads)
@@ -1929,6 +1935,53 @@ SELECT s.parcel_uid, s.source_id, s.tax_year, s.basis, s.value,
        a.appraised_sources, a.appraised_min, a.appraised_max, a.appraised_avg
 FROM s LEFT JOIN a USING (parcel_uid)
 """
+
+
+# A UCC financing statement's lapse date is the one the filing office publishes on the
+# filing loaded (or.sos.ucc and ct.sots.liens load original filings only, co.sos.ucc the
+# latest transaction): a continuation not loaded can have moved it, so past_lapse_date reads
+# "past the stated lapse date", not "lapsed". The debtor is not tied to a person here unless
+# the run counts the filing as a debt (person_of).
+UCC_COLS = {"instrument_uid": "VARCHAR", "source_id": "VARCHAR", "doc_type": "VARCHAR",
+            "recorded_on": "DATE", "maturity_date": "DATE"}  # fmt: skip
+UCC_SQL = """
+CREATE OR REPLACE TEMP TABLE ucc_filings AS
+WITH f AS (
+    SELECT instrument_uid, any_value(source_id) AS source_id, min(recorded_on) AS filed_on,
+           max(maturity_date) AS lapse_on
+    FROM ucc_inst WHERE doc_type = 'FIXTURE_FILING' {restricted}
+    GROUP BY instrument_uid
+), names AS (
+    SELECT ip.instrument_uid,
+           list(DISTINCT p.raw_name ORDER BY p.raw_name)
+               FILTER (WHERE ip.role = 'debtor' AND p.raw_name IS NOT NULL) AS debtor_names,
+           list(DISTINCT p.raw_name ORDER BY p.raw_name)
+               FILTER (WHERE ip.role = 'creditor' AND p.raw_name IS NOT NULL)
+               AS secured_party_names,
+           list(DISTINCT po.person_id ORDER BY po.person_id)
+               FILTER (WHERE ip.role = 'debtor' AND po.person_id IS NOT NULL) AS person_ids
+    FROM d_ip ip JOIN f USING (instrument_uid)
+    LEFT JOIN d_party p ON p.party_id = ip.party_id
+    LEFT JOIN person_of po ON po.party_id = ip.party_id
+    GROUP BY ip.instrument_uid
+)
+SELECT f.instrument_uid AS filing_uid, f.source_id, f.filed_on, f.lapse_on,
+       a.as_of, f.lapse_on < a.as_of AS past_lapse_date,
+       EXISTS (SELECT 1 FROM d_ref r WHERE r.to_uid = f.instrument_uid
+               AND r.ref_type = 'releases') AS released,
+       coalesce(n.debtor_names, []) AS debtor_names,
+       coalesce(n.secured_party_names, []) AS secured_party_names,
+       coalesce(n.person_ids, []) AS person_ids
+FROM f LEFT JOIN names n USING (instrument_uid) CROSS JOIN df_as_of a
+ORDER BY f.source_id, f.filed_on NULLS LAST, f.instrument_uid
+"""
+
+
+def ucc_filings(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+    """`ucc_filings` (after derived_facts, whose as_of it reads; see UCC_SQL)."""
+    _view(con, "ucc_inst", lake, sources, "instrument", UCC_COLS)
+    restricted = restricted_filter().replace(" i.source_id", " source_id")
+    con.execute(UCC_SQL.format(restricted=restricted))
 
 
 COVERAGE_SQL = """

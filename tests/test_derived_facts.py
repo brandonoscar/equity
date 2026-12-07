@@ -1187,6 +1187,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "expired_not_released": 0,
         "holder_not_active": 1,
         "insider_lender": 2,
+        "lapsed_ucc_filings": 0,  # no UCC filing in this lake
         "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings
         "involuntary_bankruptcy_inputs": 0,
         "lead_minimum": 0,
@@ -1328,3 +1329,55 @@ def test_a_nominal_price_is_no_sale_value_once_the_limit_is_set(
         f"SELECT value FROM '{(out / 'value_estimates.parquet').as_posix()}' "
         "WHERE basis = 'sale' ORDER BY 1").fetchall()  # fmt: skip
     assert values == [(250000.0,), (300000.0,)]
+
+
+def _ucc(lake: Path) -> None:
+    """zz.ucc: JOHN A SMITH's financing statement to OLD BANK past its 2019 lapse date (u1),
+    one lapsing in 2099 (u2) and one past lapse but terminated (u3)."""
+    u = lake / "zz.ucc"
+    _write(u / "party" / "0.parquet", [_party("ud1", "JOHN A SMITH"),
+                                       _party("us1", "OLD BANK", "org", "OLD BANK")])  # fmt: skip
+    _write(u / "instrument_party" / "0.parquet", [
+        {"instrument_uid": f"u{n}", "party_id": pid, "role": role}
+        for n in (1, 2, 3) for pid, role in (("ud1", "debtor"), ("us1", "creditor"))])  # fmt: skip
+    _write(u / "instrument" / "0.parquet", [
+        _inst("u1", "zz.ucc", "FIXTURE_FILING", "2014-03-01", maturity="2019-03-01"),
+        _inst("u2", "zz.ucc", "FIXTURE_FILING", "2024-03-01", maturity="2099-03-01"),
+        _inst("u3", "zz.ucc", "FIXTURE_FILING", "2014-03-01", maturity="2019-03-01"),
+        _inst("u3r", "zz.ucc", "RELEASE", "2018-01-01"),
+        _inst("u4", "zz.ucc", "TAX_LIEN_FEDERAL", "2014-03-01")])  # fmt: skip
+    _write(u / "instrument_ref" / "0.parquet",
+           [{"from_uid": "u3r", "to_uid": "u3", "ref_type": "releases"}])  # fmt: skip
+
+
+@pytest.mark.parametrize("counted", [True, False])
+def test_ucc_filings_past_their_lapse_date(lake: Path, tmp_path: Path, config: None,
+                                           counted: bool) -> None:  # fmt: skip
+    _ucc(lake)
+    derived = tmp_path / "derived"
+    out = derived / "zz"
+    # CT counts every filing as a debt; CO and OR only their tax and statutory liens.
+    run(lake, out, ["zz.debts", "zz.ucc"], ["zz.parcels", "zz.parcels2"],
+        debtor_doc_types=None if counted else {"zz.ucc": ["TAX_LIEN_FEDERAL"]})  # fmt: skip
+    con = duckdb.connect()
+    rows = con.execute(
+        "SELECT filing_uid, filed_on, lapse_on, past_lapse_date, released, debtor_names, "
+        f"secured_party_names, len(person_ids) > 0 FROM '{out.as_posix()}/ucc_filings.parquet'"
+        " ORDER BY filing_uid").fetchall()  # fmt: skip
+    linked = counted  # person_of covers only the run's debtors
+    assert rows == [
+        ("u1", date(2014, 3, 1), date(2019, 3, 1), True, False, ["JOHN A SMITH"], ["OLD BANK"],
+         linked),
+        ("u2", date(2024, 3, 1), date(2099, 3, 1), False, False, ["JOHN A SMITH"], ["OLD BANK"],
+         linked),
+        ("u3", date(2014, 3, 1), date(2019, 3, 1), True, True, ["JOHN A SMITH"], ["OLD BANK"],
+         linked),
+    ]  # fmt: skip
+    assert searches.main(["--run", "ZZ", "--derived", str(derived),
+                          "--search", "lapsed_ucc_filings"]) == 0  # fmt: skip
+    found = con.execute(
+        "SELECT filing_uid, days_past_lapse > 0, open_claims FROM "
+        f"'{out.as_posix()}/searches/lapsed_ucc_filings.parquet'"
+    ).fetchall()
+    # counted: the same debtor's open u2 is an open claim (u3 is released, u4 names no one)
+    assert found == [("u1", True, 1 if counted else 0)]

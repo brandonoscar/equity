@@ -1543,3 +1543,17 @@ def test_facts_keep_published_status_as_instrument_facts(tmp_path: Path) -> None
     assert ("T2", "penalty_imposed") not in got  # blank: no row
     assert ("T2", "charge_description") not in got  # field missing from the row: no row
     assert all(r["value_date"] is None for r in out)
+
+
+def test_a_lapse_date_is_the_maturity_date_and_9999_is_none(tmp_path: Path) -> None:
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path, lapse_date="lapse")))
+    rows = [{"ticket": "A", "docketed": "2026-01-05T00:00:00", "lapse": "2031-01-05T00:00:00",
+             "last": "X"},
+            {"ticket": "B", "docketed": "2026-01-05T00:00:00", "lapse": "9999-12-31T00:00:00",
+             "last": "Y"},
+            {"ticket": "C", "docketed": "2026-01-05T00:00:00", "last": "Z"}]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    inst = {r.row["instrument_number"]: r.row for r in cls().normalize(
+        Fetched(cls.source_id, "x", AT, 200, body, "")) if r.table == "instrument"}  # fmt: skip
+    assert {k: v["maturity_date"] for k, v in inst.items()} == {
+        "A": datetime(2031, 1, 5, tzinfo=UTC).date(), "B": None, "C": None}  # fmt: skip
