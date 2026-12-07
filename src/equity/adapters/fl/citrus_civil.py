@@ -23,6 +23,11 @@ place a docket states one is the foreclosure-account receipt when a property is 
 the principal of the case's judgment when the case has exactly one judgment and its dockets
 state one amount (judgment_amount); every other judgment keeps no principal.
 
+Clock events: a docket entry dated on or after a judgment that records a suggestion of
+bankruptcy, relief from or lifting of a stay, a notice of appeal or a stay of execution is
+a clock_event of each of the case's judgments (config clock_events; requests and denials are
+not events). A bankruptcy notice before the judgment stayed the suit, not the judgment.
+
 The form is a Livewire page: GET it (session cookie + CSRF token + component snapshot),
 then POST the form's update with a call to submitForm; the JSON answer holds the zip,
 base64-encoded. Both requests go through PoliteClient (robots.txt, spacing, retries).
@@ -79,7 +84,8 @@ DISMISS DISMISSAL DISMISSED DISMISSING DISBURSEMENT E ENTRY EVICTION EXECUTION E
 FILED FILING FINAL FOR FORECLOSURE FROM FUNDS GARNISHMENT GRANTING HEARING IN INTEREST JUDGMENT
 LEVY LIEN MORTGAGE MOTION NOTICE OF ON OR ORDER PARTIAL PLAINTIFF PLAINTIFFS POSSESSION REM
 RECORDED REPLEVIN RESPONSE SATISFACTION SET STIPULATED STIPULATION SUGGESTION SUMMARY THE TO
-UNIFORM VACATE WITH WRIT
+UNIFORM VACATE WITH WRIT APPEAL AUTOMATIC CROSS ENFORCEMENT GRANTED LIFTED LIFTING RELIEF
+STAY STAYING
 """
 DOCKET_WORDS = frozenset(_DOCKET_VOCABULARY.split())
 _OR_REF = re.compile(r"\(OR\.(\d+)\.(\d+)\.?\s*/\s*(\d+)\)")
@@ -108,6 +114,8 @@ class CitrusConfig:
     not_judgment: re.Pattern[str]
     judgment_types: tuple[tuple[re.Pattern[str], str], ...]
     disposition_judgments: Mapping[str, str]
+    clock_events: tuple[tuple[re.Pattern[str], str], ...]
+    clock_not: re.Pattern[str]
     party_roles: Mapping[str, str]
     terms: Mapping[str, Any]
 
@@ -130,12 +138,23 @@ def load_config() -> CitrusConfig:
         not_judgment=re.compile(d["not_judgment"]),
         judgment_types=tuple((re.compile(k), str(v)) for k, v in d["judgment_types"].items()),
         disposition_judgments=dict(d["disposition_judgments"]),
+        clock_events=tuple((re.compile(k), str(v)) for k, v in d["clock_events"].items()),
+        clock_not=re.compile(d["clock_not"]),
         party_roles=dict(d["party_roles"]),
         terms=dict(d["terms"]),
     )
 
 
 # -- parsing helpers -----------------------------------------------------------------------
+def clock_event(cfg: CitrusConfig, text: str) -> str | None:
+    """The clock event a docket entry records (config clock_events), or None: a request or
+    response (clock_not) records none."""
+    t = text.upper()
+    if cfg.clock_not.search(t):
+        return None
+    return next((e for pat, e in cfg.clock_events if pat.search(t)), None)
+
+
 def iso_date(value: str | None) -> date | None:
     """' 2026-11-16 00:00:00' -> date; blank or malformed -> None."""
     head = (value or "").strip()[:10]
@@ -471,6 +490,11 @@ class CitrusCivil(Adapter):
                 principal=principal, interest=None, costs=None, rate=None, judgment_type=jtype,
                 lien_instrument_uid=None,
             )  # fmt: skip
+            for on, text in sorted(entries):
+                event = clock_event(cfg, text)
+                if event is not None and on >= when:
+                    yield ctx.fact("clock_event", judgment_uid=f"{uid}:{key}", event=event,
+                                   event_date=on, related_case_uid=None, note=text)  # fmt: skip
 
     def _party(
         self, ctx: RecordContext, uid: str, role: str, name: str, addr: dict[str, Any] | None

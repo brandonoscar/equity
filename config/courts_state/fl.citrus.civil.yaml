@@ -23,7 +23,7 @@ court_types: [CA, CAM, CC, SC]
 first_month: 2006-01
 # Docket rows kept at fetch time (case-insensitive regex). The rest of the docket (answers,
 # notices of hearing, "JUDGE X: ASSIGNED"...) is dropped to keep raw files small.
-docket_keep: "JUDG(?:E?MENT|METN)|SATISF|GARNISH|\\bWRIT\\b|EXECUTION|\\bLEVY\\b|BANKRUPT|VACAT|SET ASIDE"
+docket_keep: "JUDG(?:E?MENT|METN)|SATISF|GARNISH|\\bWRIT\\b|EXECUTION|\\bLEVY\\b|BANKRUPT|VACAT|SET ASIDE|APPEAL|\\bSTAY"
 # A docket entry is a judgment when its text (upper-cased) carries the clerk's recording
 # marker ("... E - RECORDED (OR.book.page / instrument)", or a bare trailing "E"), contains
 # one of judgment_words and one of judgment_kinds, and none of not_judgment. Its type is the first match of
@@ -43,6 +43,15 @@ judgment_types:
   DEFICIENCY: deficiency
   CONSENT|AGREED|STIPULATED: consent
   DEFAULT: default
+# Docket entries that start or stop a judgment's clock (clock_event), dated on or after the
+# judgment's entry: regex (upper-cased text) -> event, first match wins. Requests and filings
+# that only ask for something (clock_not) are never events.
+clock_events:
+  "SUGGESTION OF BANKRUPTCY|NOTICE OF (?:FILING (?:OF )?)?BANKRUPTCY": bankruptcy_stay_began
+  "RELIEF FROM (?:THE )?(?:AUTOMATIC )?STAY|ORDER LIFTING (?:THE )?STAY|STAY (?:IS )?LIFTED": stay_lifted
+  "NOTICE OF (?:CROSS[- ])?APPEAL": appeal_filed
+  "ORDER (?:GRANTING )?STAY(?:ING)? (?:OF )?(?:EXECUTION|ENFORCEMENT)|STAY OF (?:EXECUTION|ENFORCEMENT) (?:GRANTED|ENTERED)": enforcement_stayed
+clock_not: "MOTION|REQUEST|PROPOSED|RESPONSE|OBJECTION|DENY|DENIED"
 # When a case's docket has no judgment entry, its disposition can still say a judgment was
 # entered (older cases, or dockets the export lacks): disposition -> judgment_type, entered
 # on the disposition date.

@@ -369,3 +369,32 @@ def test_judgment_amount_comes_only_from_a_stated_judgment_amount() -> None:
     ]
     js = _of(_norm(_fetched([CASE], PARTIES, two)), "judgment")
     assert len(js) == 2 and all(j["principal"] is None for j in js)  # which one: unknown
+
+
+def test_docket_entries_after_a_judgment_are_its_clock_events() -> None:
+    from equity.adapters.fl.citrus_civil import clock_event
+
+    cfg = load_config()
+    assert clock_event(cfg, "SUGGESTION OF BANKRUPTCY") == "bankruptcy_stay_began"
+    assert clock_event(cfg, "Notice of Filing Bankruptcy") == "bankruptcy_stay_began"
+    assert clock_event(cfg, "ORDER GRANTING RELIEF FROM AUTOMATIC STAY") == "stay_lifted"
+    assert clock_event(cfg, "NOTICE OF APPEAL") == "appeal_filed"
+    assert clock_event(cfg, "ORDER STAYING EXECUTION") == "enforcement_stayed"
+    # A request is not an event, nor is an order that refuses one.
+    assert clock_event(cfg, "MOTION FOR STAY OF EXECUTION") is None
+    assert clock_event(cfg, "ORDER DENYING RELIEF FROM STAY") is None
+    assert clock_event(cfg, "DEFAULT FINAL JUDGMENT E - RECORDED") is None
+    dockets = [*DOCKETS,
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-09-15 00:00:00",
+                "dockettext": "SUGGESTION OF BANKRUPTCY"},
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-10-30 00:00:00",
+                "dockettext": "NOTICE OF APPEAL"},
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-11-02 00:00:00",
+                "dockettext": "MOTION FOR STAY OF EXECUTION"}]  # fmt: skip
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    (j,) = _of(out, "judgment")
+    events = [(e["judgment_uid"], e["event"], e["event_date"], e["note"])
+              for e in _of(out, "clock_event")]  # fmt: skip
+    # The bankruptcy notice came before the judgment (a stay of the suit, not of the
+    # judgment): only the appeal notice is the judgment's clock event.
+    assert events == [(j["judgment_uid"], "appeal_filed", date(2026, 10, 30), "NOTICE OF APPEAL")]
