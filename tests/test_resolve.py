@@ -2429,13 +2429,19 @@ def test_rule_decisions_are_logged_at_a_level(lake: Path, tmp_path: Path) -> Non
     assert "d4" not in d  # no match, no decision
     levels = {r[2] for r in d.values()}
     assert levels <= set(VOCABULARIES[("match_decision", "level")]) - {"possible", "rejected"}
-    assert result["decisions"] == {"added": 4, "superseded": 0, "under_person_decision": 0}
+    assert result["decisions"] == {
+        "this_run": 4,
+        "log_rows": 4,
+        "log_superseded": 0,
+        "under_person_decision": 0,
+    }
     log = _decisions(out / LOG)
     assert set(log) == set(d) and all(r[5] for r in log.values())
 
-    # The same run again adds nothing and supersedes nothing (same ids).
+    # The same run again adds nothing and supersedes nothing (same ids, same log).
     again = run(lake, out, ["zz.debts"], ["zz.parcels"])
-    assert again["decisions"] == {"added": 0, "superseded": 0, "under_person_decision": 0}
+    assert again["decisions"] == result["decisions"]
+    assert _decisions(out / LOG) == log
 
 
 def test_a_dropped_rule_decision_is_superseded_not_deleted(lake: Path, tmp_path: Path) -> None:
@@ -2455,7 +2461,12 @@ def test_a_dropped_rule_decision_is_superseded_not_deleted(lake: Path, tmp_path:
     """)
     con.execute(f"COPY l TO '{log}' (FORMAT PARQUET)")
     result = run(lake, out, ["zz.debts"], ["zz.parcels"])
-    assert result["decisions"] == {"added": 0, "superseded": 1, "under_person_decision": 1}
+    assert result["decisions"] == {
+        "this_run": 4,
+        "log_rows": 6,
+        "log_superseded": 1,
+        "under_person_decision": 1,
+    }
     rows = {r[0]: r[1:] for r in con.execute(
         f"SELECT decision_id, level, superseded_at IS NULL FROM '{log}'").fetchall()}  # fmt: skip
     assert rows["stale-1"][1] is False  # kept, marked superseded
