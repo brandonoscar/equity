@@ -323,6 +323,7 @@ COLUMNS: dict[str, dict[str, str]] = {
     "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V},
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
+    "judgment_detail": {"judgment_uid": V, "entry_method": V, "defendant_represented": "BOOLEAN"},
     "judgment_event": {"judgment_uid": V, "event": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
     "parcel_assessment": {"parcel_uid": V, "tax_year": "INTEGER", "appraised_total": "DOUBLE",
@@ -723,6 +724,7 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     _view(con, "c_cp", lake, sources, "case_party")
     _view(con, "c_judg", lake, sources, "judgment")
     _view(con, "c_event", lake, sources, "judgment_event")
+    _view(con, "c_jd", lake, sources, "judgment_detail")
     con.execute("""
         INSERT INTO debtors
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
@@ -989,8 +991,11 @@ SELECT d.instrument_uid AS claim_uid,
        list(DISTINCT po.person_id ORDER BY po.person_id)
            FILTER (WHERE po.person_id IS NOT NULL) AS person_ids,
        any_value(cc.creditor_party_ids) AS creditor_party_ids,
-       any_value(cc.creditor_names) AS creditor_names
+       any_value(cc.creditor_names) AS creditor_names,
+       any_value(jd.entry_method) AS entry_method,
+       any_value(jd.defendant_represented) AS defendant_represented
 FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
+LEFT JOIN claim_detail jd ON jd.claim_uid = d.instrument_uid
 LEFT JOIN debt_form f ON f.source_id = d.source_id
 LEFT JOIN person_of po ON po.party_id = d.party_id
 LEFT JOIN (SELECT claim_uid, list(DISTINCT party_id ORDER BY party_id) AS creditor_party_ids,
@@ -1024,6 +1029,15 @@ JOIN c_cp cp ON cp.case_uid = j.case_uid
                           AND x.role IN ('debtor', 'creditor'))))
 JOIN c_party p ON p.party_id = cp.party_id
 WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
+"""
+# How a court judgment was entered (default, consent, trial ...) and whether the defendant
+# had a lawyer, where the court source loads judgment_detail.
+CLAIM_DETAIL_SQL = """
+INSERT INTO claim_detail
+SELECT judgment_uid, min(entry_method), bool_and(defendant_represented)
+FROM c_jd
+WHERE judgment_uid IN (SELECT instrument_uid FROM debtors)
+GROUP BY judgment_uid;
 """
 WRIT_CREDITOR_SQL = """
 INSERT INTO claim_creditor
@@ -1679,6 +1693,12 @@ def match(
         con.execute(COURT_CREDITOR_SQL)
     if _table_exists(con, "w_cp"):
         con.execute(WRIT_CREDITOR_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_detail (claim_uid VARCHAR, entry_method VARCHAR,"
+        " defendant_represented BOOLEAN)"
+    )
+    if _table_exists(con, "c_jd"):
+        con.execute(CLAIM_DETAIL_SQL)
     con.execute(CLAIMS_SQL.format(signal_forms=signal))
 
 

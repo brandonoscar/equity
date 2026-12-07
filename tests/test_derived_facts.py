@@ -1183,6 +1183,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
     assert {x["search"]: x["rows"] for x in lines} == {
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
+        "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
         "holder_not_active": 1,
         "insider_lender": 2,
@@ -1253,3 +1254,29 @@ def test_a_lis_pendens_has_an_age_and_no_debt_facts(
     # a notice of suit, not a debt: its own age fact, no lien_age_days
     assert set(got) == {("lp1", "lis_pendens_age_days"), ("i1", "lien_age_days")}
     assert got[("lp1", "lis_pendens_age_days")] == got[("i1", "lien_age_days")] + 365
+
+
+def test_an_unpaid_default_judgment_on_owned_land_is_listed(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    c = lake / "zz.court"
+    # j1 unpaid this time (the only satisfaction names another judgment), entered by default
+    # against a defendant who filed pro se.
+    _write(c / "judgment_event" / "0.parquet",
+           [{"judgment_uid": "j0", "event": "satisfied", "event_date": "2021-03-15"}])  # fmt: skip
+    _write(c / "judgment_detail" / "0.parquet", [
+        {"judgment_uid": "j1", "entry_method": "default", "court_level": "federal_district",
+         "defendant_represented": False, "source_id": "zz.court"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    claim = duckdb.connect().execute(
+        f"SELECT entry_method, defendant_represented FROM '{(out / 'claims.parquet').as_posix()}'"
+        " WHERE claim_uid = 'j1'").fetchall()  # fmt: skip
+    assert claim == [("default", False)]
+    spec = searches.load(Path(__file__).parents[1] / "config/searches"
+                         / "default_judgments_on_owned_land.yaml")  # fmt: skip
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "default_judgments_on_owned_land.parquet").as_posix()
+    cols = "judgment_uid, amount, defendant_represented"
+    got = duckdb.connect().execute(f"SELECT {cols} FROM '{found}'").fetchall()
+    assert got == [("j1", 5000.0, False)]
