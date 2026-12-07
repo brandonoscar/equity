@@ -94,7 +94,10 @@ def lake(tmp_path: Path) -> Path:
          "judgment_type": "default"}])  # fmt: skip
     _write(
         c / "judgment_event" / "0.parquet",
-        [{"judgment_uid": "j1", "event": "satisfied", "event_date": "2021-03-15"}],
+        [
+            {"judgment_uid": "j1", "event": "satisfied", "event_date": "2021-03-15"},
+            {"judgment_uid": "j1", "event": "assigned", "event_date": "2020-09-01"},
+        ],
     )
 
     o = lk / "zz.parcels"
@@ -533,6 +536,23 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             None,
             "judgments_satisfied",
             num=1.0,
+            cites=("j1",),
+        ),
+        # j1 was assigned before it was satisfied; no renewal is loaded.
+        F(
+            "judgments_assigned",
+            ("entity", smith),
+            None,
+            "judgments_assigned",
+            num=1.0,
+            cites=("j1",),
+        ),
+        F(
+            "judgments_renewed",
+            ("entity", smith),
+            None,
+            "judgments_renewed",
+            num=0.0,
             cites=("j1",),
         ),
         F(

@@ -11,6 +11,9 @@ subscriber file site, which no longer needs an account (config/recorders/fl.hern
 spans many rows). Files go back to 2024-08-02. The index carries no party addresses and no
 amounts.
 
+A satisfaction or release here cannot be tied to the judgment it ends: the legal column
+holds lot / block / subdivision text only, never the cited book, page or instrument number.
+
 Source: https://subscriber.hernandoclerk.com/ (robots.txt 404: no restrictions; checked
 2026-11-23).
 """

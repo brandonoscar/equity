@@ -13,6 +13,12 @@ Three CSV series, each its own source because they overlap in what they describe
 All three use case_uid fl.hillsborough:<case number>, the same number the Official Records
 index carries in its legal column, so a recorded judgment can be tied to its case.
 
+Post-judgment events (judgment_event): none mapped. A case row carries only its latest
+disposition code, so a later code replaces the judgment's: OSAFJ "ORDER SETTING ASIDE FINAL
+JUDGMENT" (2 rows in three months) leaves no judgment row to tie a vacatur to. The files
+have no satisfaction, assignment or renewal code. Recorded satisfactions and assignments
+citing a recorded judgment are read from fl.hillsborough.or (config/claim_citations.yaml).
+
 Source: https://publicrec.hillsclerk.com/Civil/ (robots.txt 404: no restrictions; checked
 2026-11-16). No terms found on the folders.
 """
