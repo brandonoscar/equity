@@ -1198,6 +1198,7 @@ def judgments(
     include_expired: bool = False,
     as_of: date | None = None,
     collect_grades: Iterable[str] = ("A", "B", "C", "D"),
+    min_value: float | None = None,
 ) -> list[dict[str, Any]]:
     """Open judgments backed by the debtor's property, best recoverable first, then largest:
     the stored judgments table (search_index.store_judgments: recorded judgment liens of
@@ -1212,7 +1213,9 @@ def judgments(
     collect grade is in collect_grades are kept (F, a failed check, is left out by default).
     Restricted kinds and
     names on a suppression list are left out. Raises
-    LookupError when the index has no judgments table (compact builds it)."""
+    LookupError when the index has no judgments table (compact builds it). min_amount and
+    min_value (parcel value) are search settings: a row whose amount or value is not in the
+    source is left out by them, never assumed to meet them."""
     src = judgments_from(con)
     conds, params = [f"grade IN {_in(grades)}"], list[Any]()
     if state:
@@ -1221,6 +1224,9 @@ def judgments(
     if min_amount is not None:
         conds.append("amount >= ?")
         params.append(min_amount)
+    if min_value is not None:
+        conds.append("parcel_value >= ?")
+        params.append(min_value)
     if creditor_type:
         conds.append("creditor_type = ?")
         params.append(creditor_type)
@@ -1516,6 +1522,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         help="one judgment's collectability sheet (clock, state law, owners)",
     )
     ap.add_argument("--min-amount", type=float)
+    ap.add_argument("--min-value", type=float, help="with --judgments: minimum parcel value")
     ap.add_argument("--grades", default="A", help="with --judgments: grades, e.g. ABC")
     ap.add_argument(
         "--court-only", action="store_true", help="with --judgments: court money judgments only"
@@ -1592,6 +1599,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
                              limit=args.limit,
                              kinds=("court_judgment",) if args.court_only else None,
                              include_expired=args.include_expired, as_of=args.as_of,
+                             min_value=args.min_value,
                              collect_grades=tuple(args.collect_grades.upper()))  # fmt: skip
         except LookupError as e:
             print(e, file=sys.stderr)

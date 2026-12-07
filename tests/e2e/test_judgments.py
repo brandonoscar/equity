@@ -112,6 +112,10 @@ def test_judgment_rows(con: Any) -> None:
         f"{LIENS}:i1"
     ]
     assert search.judgments(con, "OH", on_parcel_only=True)[0]["recoverable"] == 25000
+    # a minimum parcel value leaves out rows with no parcel value, and rows below it
+    valued = {r["judgment_ref"] for r in search.judgments(con, "OH", min_value=1)}
+    assert f"{LIENS}:i1" in valued and f"{LIENS}:i3" not in valued
+    assert search.judgments(con, "OH", min_value=10**9) == []
     assert search.judgments(con, "TX") == []
     assert mcp_server.TOOLS and any(t["name"] == "judgments" for t in mcp_server.TOOLS)
 

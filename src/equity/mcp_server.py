@@ -68,7 +68,8 @@ TOOLS: list[dict[str, Any]] = [
      "fact it read; F (a failed check: dismissed, satisfied, expired, ...) is left out "
      "unless collect_grades includes it.",
      "inputSchema": {"type": "object", "properties": {
-         "state": _STR, "min_amount": {"type": "number"}, "creditor_type": _STR,
+         "state": _STR, "min_amount": {"type": "number"}, "min_value": {"type": "number"},
+         "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
          "include_expired": {"type": "boolean"},
@@ -167,7 +168,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
                                bool(a.get("include_expired")),
-                               collect_grades=a.get("collect_grades") or "ABCD")  # fmt: skip
+                               collect_grades=a.get("collect_grades") or "ABCD",
+                               min_value=a.get("min_value"))  # fmt: skip
         if name == "judgment":
             from equity.collect import judgment_sheet
 

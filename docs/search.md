@@ -242,7 +242,9 @@ under `data/derived/forensic/`) build on these; the `equity-tools` MCP server ex
 an A or B lead: creditor and its type, grade and rule, name frequency, senior debt itemized,
 value basis and tax year, equity behind the lien and the recoverable amount where the
 county's mortgages are loaded, years left, homestead, deeds after the debt, bankruptcy).
-Filters: `--min-amount`, `--creditor-type`. MCP tool `judgments`.
+Filters: `--min-amount`, `--min-value` (parcel value), `--creditor-type`. A row whose amount or
+parcel value is not in the source is left out by these filters, never assumed to meet them.
+MCP tool `judgments` (`min_amount`, `min_value`).
 
 It also lists `court_judgments` (module `equity.court_judgments`): court money judgments from
 case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal civil, EPA
