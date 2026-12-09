@@ -15,9 +15,11 @@ group's `since` date: their detail pages are fetched; every other entry (and its
 dropped at fetch time, counted by code in the body. The body keeps each kept entry's parsed
 fields only (the page HTML is not stored).
 
-Partitions: one per month, newest first, back to `first_month`; a month runs through
-yesterday. A poll ({"poll": <time>}, config/refresh.yaml, append mode) re-reads the last
-POLL_DAYS days.
+Partitions: one per month, newest first, back to `first_month`; a month runs through the
+last indexed day, INDEX_LAG_DAYS before today. The county adds parcel serials about a week
+after recording (on 2026-12-09 the days from 12-03 on had almost none), and append mode never
+updates a loaded entry, so a day is read only once its index is complete. A poll
+({"poll": <time>}, config/refresh.yaml, append mode) re-reads the POLL_DAYS days before that.
 
 Normalizing. One entry is one source record and one instrument:
   instrument      instrument_uid ut.utah.recorder:<entry>-<year>, doc_type from the config,
@@ -66,6 +68,7 @@ CONFIG = "recorders/ut.utah.recorder.yaml"
 COUNTY = "49049"
 USER_AGENT = "equity-records/0.1 (public records research)"
 POLL_DAYS = 7
+INDEX_LAG_DAYS = 14
 NO_PARCEL = "999999999"
 PARCEL_SPECIFIC = frozenset({"MORTGAGE", "DEED_OF_TRUST", "MECHANICS_LIEN", "HOA_LIEN",
                              "LIS_PENDENS"})  # fmt: skip
@@ -273,31 +276,34 @@ class UtahCountyRecorder(Adapter):
                 "skipped": dict(sorted(skipped.items()))}  # fmt: skip
 
     def partitions(self) -> Iterator[dict[str, str]]:
-        """Months newest first, from this month back to first_month."""
-        today = self.client.now().astimezone(UTC).date()
-        y, m = today.year, today.month
+        """Months newest first, from the last indexed day's month back to first_month."""
+        last = self._last_indexed_day()
+        y, m = last.year, last.month
         first = self.config.first_month
         while (y, m) >= (first.year, first.month):
             yield {"month": f"{y:04d}-{m:02d}"}
             y, m = (y, m - 1) if m > 1 else (y - 1, 12)
 
+    def _last_indexed_day(self) -> date:
+        return self.client.now().astimezone(UTC).date() - timedelta(days=INDEX_LAG_DAYS)
+
     def fetch(self, request: FetchRequest) -> Fetched:
-        """params: month (YYYY-MM: every day of it through yesterday), poll (the last
-        POLL_DAYS days), or day (YYYY-MM-DD, fixtures); limit keeps the first N kept entries
+        """params: month (YYYY-MM: every day of it through the last indexed day), poll (the
+        POLL_DAYS days through it), or day (YYYY-MM-DD, fixtures); limit keeps the first N kept entries
         of each day."""
         p = request.params
         at = self.client.now()
-        yesterday = at.astimezone(UTC).date() - timedelta(days=1)
+        last = self._last_indexed_day()
         if "day" in p:
             days = [date.fromisoformat(p["day"])]
         elif "poll" in p:
-            days = [yesterday - timedelta(days=k) for k in range(POLL_DAYS - 1, -1, -1)]
+            days = [last - timedelta(days=k) for k in range(POLL_DAYS - 1, -1, -1)]
         else:
             y, m = (int(x) for x in p["month"].split("-"))
             first = date(y, m, 1)
             nxt = date(y + (m == 12), m % 12 + 1, 1)
             days = [first + timedelta(days=k) for k in range((nxt - first).days)]
-            days = [d for d in days if d <= yesterday]
+            days = [d for d in days if d <= last]
         limit = int(p["limit"]) if "limit" in p else None
         out = []
         for d in days:
@@ -450,7 +456,12 @@ class UtahCountyRecorder(Adapter):
         for ref_type, key in sorted(set(targets)):
             # A partial release ends the target only for the parcels it names.
             scopes: list[str | None] = [None]
-            if ref_type == "partial_release" and parcels:
+            if ref_type == "partial_release":
+                if not parcels:  # no parcel to scope it to: not a release of anything known
+                    yield ctx.fact("data_issue", issue_code="partial_release_scope_ambiguous",
+                                   target_table="instrument_ref",
+                                   detail={"from_uid": uid, "target": key, "parcels": 0})  # fmt: skip
+                    continue
                 scopes = [f"{COUNTY}-{p}" for p in parcels]
             for scope in scopes:
                 yield ctx.fact("instrument_ref", from_uid=uid, to_uid=self._uid(key),

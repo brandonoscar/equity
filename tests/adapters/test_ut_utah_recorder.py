@@ -160,14 +160,17 @@ def test_fetch_keeps_mapped_codes_in_their_window_only() -> None:
     assert "doc:2" not in client.calls and "doc:5" not in client.calls
 
 
-def test_month_partitions_run_newest_first_through_yesterday() -> None:
+def test_month_partitions_run_newest_first_through_the_last_indexed_day() -> None:
     ad = UtahCountyRecorder(FakeClient({}))  # type: ignore[arg-type]
-    parts = list(ad.partitions())
-    assert parts[0] == {"month": "2026-12"} and parts[1] == {"month": "2026-11"}
+    parts = list(ad.partitions())  # today 2026-12-09: last indexed day 2026-11-25
+    assert parts[0] == {"month": "2026-11"} and parts[1] == {"month": "2026-10"}
     assert parts[-1] == {"month": "2005-01"}
     client = FakeClient({})
-    UtahCountyRecorder(client).fetch(FetchRequest({"month": "2026-12"}))  # type: ignore[arg-type]
-    assert client.calls == [f"day:12/{d}/2026" for d in range(1, 9)]  # through Dec 8
+    UtahCountyRecorder(client).fetch(FetchRequest({"month": "2026-11"}))  # type: ignore[arg-type]
+    assert client.calls == [f"day:11/{d}/2026" for d in range(1, 26)]  # through Nov 25
+    client = FakeClient({})
+    UtahCountyRecorder(client).fetch(FetchRequest({"poll": "x"}))  # type: ignore[arg-type]
+    assert client.calls == [f"day:11/{d}/2026" for d in range(19, 26)]
 
 
 def _norm(entries: list[dict[str, Any]]) -> list[tuple[str, dict[str, Any]]]:
@@ -241,6 +244,15 @@ def test_renewal_extends_its_tie_entry() -> None:
     assert [(r["to_uid"], r["ref_type"]) for r in refs] == [("ut.utah.recorder:777-2019",
                                                               "extends")]  # fmt: skip
 
+
+
+def test_partial_release_without_a_parcel_is_an_issue_not_a_ref() -> None:
+    tie = "<a href='Document.asp?aventry=778&avyear=2019'>778-2019</a>"
+    out = _norm([_entry("21", "PR J LN", doc_page("PR J LN", "PARTIAL RELEASE", ties=tie))])
+    assert _of(out, "instrument_ref") == []
+    assert [i["issue_code"] for i in _of(out, "data_issue")] == [
+        "partial_release_scope_ambiguous"
+    ]
 
 def test_recorded_fixture_normalizes() -> None:
     path = next(FIX.glob("*.json"))
