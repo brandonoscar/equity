@@ -77,7 +77,7 @@ class Cell:
 
     source_id: str
     kind: str
-    record_class: str  # claim / lien_ahead (config/debt_kinds.yaml classes)
+    legal_form: str  # config/debt_kinds.yaml attributes (docs/definitions.md "Debt kinds")
     court: str
     county_fips: str  # 5 digits; SS000 = statewide, 00000 = no place given
     judgments: int
@@ -140,9 +140,13 @@ COUNTY_NAMES = {c.fips5: c.name for c in counties()}
 
 
 def load_kinds(path: Path = DEBT_KINDS) -> tuple[dict[str, str], dict[str, str]]:
-    """(source -> kind, kind -> class) from config/debt_kinds.yaml."""
+    """(source -> kind, kind -> legal form) from config/debt_kinds.yaml (its `attributes`)."""
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    return dict(data["sources"]), dict(data["classes"])
+    forms = {
+        str(k): str((v or {}).get("legal_form", ""))
+        for k, v in (data.get("attributes") or {}).items()
+    }
+    return dict(data["sources"]), forms
 
 
 def judgment_sources(kinds: Mapping[str, str]) -> list[str]:
@@ -413,7 +417,7 @@ def build(
                 Cell(
                     source_id=sid,
                     kind=kind,
-                    record_class=classes.get(kind, ""),
+                    legal_form=classes.get(kind, ""),
                     court=court,
                     county_fips=county,
                     judgments=r["judgments"],
@@ -612,7 +616,7 @@ def render(report: Report, sources: list[str]) -> str:
         "",
         "## State and local sources by county",
         "",
-        "| State | County | FIPS | Source | Court or office | Kind | Class | Judgments "
+        "| State | County | FIPS | Source | Court or office | Kind | Legal form | Judgments "
         "| Earliest | Latest | With amount | Satisfied | Refreshed | History |",
         "|---|---|---|---|---|---|---|---:|---|---|---:|---:|---|---|",
     ]
@@ -620,7 +624,7 @@ def render(report: Report, sources: list[str]) -> str:
         hist = c.history + ("" if c.complete or c.history == "current list" else " (partial)")
         out.append(
             f"| {c.state} | {_county_name(c.county_fips)} | {c.county_fips} | {c.source_id} | "
-            f"{c.court} | {c.kind} | {c.record_class} | {c.judgments:,} | {_d(c.earliest)} | "
+            f"{c.court} | {c.kind} | {c.legal_form} | {c.judgments:,} | {_d(c.earliest)} | "
             f"{_d(c.latest)} | {_pct(c.with_amount, c.judgments)} | "
             f"{_pct(c.satisfied, c.judgments)} | {_d(c.refreshed)} | {hist} |"
         )

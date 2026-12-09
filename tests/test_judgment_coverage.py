@@ -21,8 +21,9 @@ KINDS = {
     "fl.test.taxes": "tax_delinquency",  # not a judgment kind: left out
     "ny.test.deeds": "recorded_judgment_or_lien",  # loaded, but no judgment in it
 }
-CLASSES = {"court_judgment": "claim", "recorded_judgment_or_lien": "claim",
-           "administrative_judgment": "lien_ahead", "tax_warrant": "lien_ahead"}  # fmt: skip
+CLASSES = {"court_judgment": "court_judgment", "recorded_judgment_or_lien": "recorded_lien",
+           "administrative_judgment": "administrative_finding",
+           "tax_warrant": "tax_warrant"}  # fmt: skip
 AT = "TIMESTAMPTZ '2026-11-20 00:00:00+00'"
 
 
@@ -145,7 +146,11 @@ def test_cells_count_judgments_amounts_satisfactions_and_history(tmp_path: Path)
         "fl.13th.civil", 2, 1, 1, 1)  # fmt: skip
     assert (civil.earliest, civil.latest) == (date(2003, 5, 1), date(2019, 2, 3))
     assert civil.refreshed == date(2026, 11, 25)  # from _refreshed.json
-    assert (civil.history, civil.complete, civil.record_class) == ("from 2001", True, "claim")
+    assert (civil.history, civil.complete, civil.legal_form) == (
+        "from 2001",
+        True,
+        "court_judgment",
+    )
     statewide = cells[("ny.test.warrants", "36000")]
     assert (statewide.judgments, statewide.satisfied, statewide.satisfied_from) == (
         1, 1, date(2016, 1, 1))  # fmt: skip
