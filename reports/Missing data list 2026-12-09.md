@@ -110,9 +110,10 @@ other leads the query returned. Three things are missing to say "top 5 in the NB
 | `nv.clark.property_sales` | Clark NV (Las Vegas) sales, 1999-2004 so far | 1,611,968 (local; resumes next build) |
 | `fl.dor.sdf` | Florida statewide sales file (every county, on parcels) | 1,803,049 sales |
 | `us.sba.7a_504_loans` | SBA 7(a) and 504 loans: borrowers, lenders, amounts | 2,207,386 loans |
-| `ut.utah.recorder` | Utah County recorder, newest month first | in progress |
+| `ut.utah.recorder` | Utah County recorder, Nov 1-25 2026 (backfill continues month by month) | 5,020 instruments: 76 judgment liens, 30 federal tax liens, 93 statutory liens, 1,372 mortgages (all on parcels) |
 
 Utah County note: the county adds parcel serials to a recording about a week later (on 12-09, days
 from 12-03 on had almost none). The adapter now reads a day only once it is 14 days old, so every
-mortgage and lien lands on its parcel. Test load of Dec 1-8: 1,429 instruments, 25 judgment liens,
-5 federal tax liens, 23 statutory liens, 138 mortgages with parcels.
+mortgage and lien lands on its parcel. Before the fix, 218 of 356 Dec 1-8 mortgages had no parcel; after it, all 1,372 November
+mortgages do. One month takes about 1.5 hours at one request a second, so the full 2005 backfill
+is roughly two weeks of fetching; judgments since 2014 (Utah's 8-year life) are a few days.
