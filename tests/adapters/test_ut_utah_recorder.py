@@ -245,14 +245,12 @@ def test_renewal_extends_its_tie_entry() -> None:
                                                               "extends")]  # fmt: skip
 
 
-
 def test_partial_release_without_a_parcel_is_an_issue_not_a_ref() -> None:
     tie = "<a href='Document.asp?aventry=778&avyear=2019'>778-2019</a>"
     out = _norm([_entry("21", "PR J LN", doc_page("PR J LN", "PARTIAL RELEASE", ties=tie))])
     assert _of(out, "instrument_ref") == []
-    assert [i["issue_code"] for i in _of(out, "data_issue")] == [
-        "partial_release_scope_ambiguous"
-    ]
+    assert [i["issue_code"] for i in _of(out, "data_issue")] == ["partial_release_scope_ambiguous"]
+
 
 def test_recorded_fixture_normalizes() -> None:
     path = next(FIX.glob("*.json"))

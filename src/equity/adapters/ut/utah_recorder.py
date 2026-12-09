@@ -289,8 +289,8 @@ class UtahCountyRecorder(Adapter):
 
     def fetch(self, request: FetchRequest) -> Fetched:
         """params: month (YYYY-MM: every day of it through the last indexed day), poll (the
-        POLL_DAYS days through it), or day (YYYY-MM-DD, fixtures); limit keeps the first N kept entries
-        of each day."""
+        POLL_DAYS days through it), or day (YYYY-MM-DD, fixtures); limit keeps the first N
+        kept entries of each day."""
         p = request.params
         at = self.client.now()
         last = self._last_indexed_day()
@@ -458,9 +458,9 @@ class UtahCountyRecorder(Adapter):
             scopes: list[str | None] = [None]
             if ref_type == "partial_release":
                 if not parcels:  # no parcel to scope it to: not a release of anything known
+                    detail = {"from_uid": uid, "target": key, "parcels": 0}
                     yield ctx.fact("data_issue", issue_code="partial_release_scope_ambiguous",
-                                   target_table="instrument_ref",
-                                   detail={"from_uid": uid, "target": key, "parcels": 0})  # fmt: skip
+                                   target_table="instrument_ref", detail=detail)  # fmt: skip
                     continue
                 scopes = [f"{COUNTY}-{p}" for p in parcels]
             for scope in scopes:
