@@ -1,0 +1,171 @@
+{
+ "dataset": "aht6-vxai",
+ "rows": [
+  {
+   "attorney_identifier": "5",
+   "block_number": "280",
+   "borough_code": "1",
+   "condominium_high_lot_number": "0",
+   "lot_number": "25",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "251349",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 2663E9 LLC"
+  },
+  {
+   "attorney_identifier": "5",
+   "block_number": "6716",
+   "borough_code": "3",
+   "condominium_high_lot_number": "0",
+   "lot_number": "75",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "401611",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 6F9BCA LLC"
+  },
+  {
+   "attorney_identifier": "14",
+   "block_number": "1291",
+   "borough_code": "4",
+   "condominium_high_lot_number": "0",
+   "lot_number": "34",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "803989",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER C7DB12 CORP"
+  },
+  {
+   "attorney_identifier": "135",
+   "block_number": "2305",
+   "borough_code": "3",
+   "condominium_high_lot_number": "0",
+   "lot_number": "18",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "403755",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 39896F LLC"
+  },
+  {
+   "attorney_identifier": "526",
+   "block_number": "2231",
+   "borough_code": "4",
+   "condominium_high_lot_number": "0",
+   "lot_number": "12",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "727861",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 4C9D53"
+  },
+  {
+   "attorney_identifier": "6",
+   "block_number": "818",
+   "borough_code": "1",
+   "condominium_high_lot_number": "0",
+   "lot_number": "59",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "250323",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER E38BD2 CORP"
+  },
+  {
+   "attorney_identifier": "321",
+   "block_number": "620",
+   "borough_code": "4",
+   "condominium_high_lot_number": "0",
+   "lot_number": "166",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "801824",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 5C2BD5 LLC"
+  },
+  {
+   "attorney_identifier": "512",
+   "block_number": "2602",
+   "borough_code": "3",
+   "condominium_high_lot_number": "0",
+   "lot_number": "21",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "406056",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 568441"
+  },
+  {
+   "attorney_identifier": "321",
+   "block_number": "234",
+   "borough_code": "3",
+   "condominium_high_lot_number": "0",
+   "lot_number": "5",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "404295",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 64F017"
+  },
+  {
+   "attorney_identifier": "538",
+   "block_number": "3974",
+   "borough_code": "2",
+   "condominium_high_lot_number": "0",
+   "lot_number": "50",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "100451",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER C3F7AA"
+  },
+  {
+   "attorney_identifier": "14",
+   "block_number": "466",
+   "borough_code": "1",
+   "condominium_high_lot_number": "0",
+   "lot_number": "54",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "259764",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER CC7701 LLC"
+  },
+  {
+   "attorney_identifier": "42",
+   "block_number": "1121",
+   "borough_code": "1",
+   "condominium_high_lot_number": "0",
+   "lot_number": "57",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "265222",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER FD618E"
+  },
+  {
+   "attorney_identifier": "18",
+   "block_number": "586",
+   "borough_code": "1",
+   "condominium_high_lot_number": "0",
+   "lot_number": "80",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "250622",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER F641E9"
+  },
+  {
+   "attorney_identifier": "18",
+   "block_number": "540",
+   "borough_code": "1",
+   "condominium_high_lot_number": "0",
+   "lot_number": "3",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "252219",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 63A938"
+  },
+  {
+   "attorney_identifier": "5",
+   "block_number": "677",
+   "borough_code": "4",
+   "condominium_high_lot_number": "0",
+   "lot_number": "40",
+   "notice_of_issuance_code": "0",
+   "petition_index_number": "804342",
+   "petition_year": "2026",
+   "petitioner_name": "TESTOWNER 5E4206 LLC"
+  }
+ ],
+ "where": "petition_year >= 2026 AND petition_year < 2027"
+}

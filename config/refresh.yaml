@@ -181,6 +181,14 @@ rules:
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
     every_hours: 720
     mode: rebuild
+  # Overpaid property taxes: refunds issued (NYC DOF), open tax certiorari petitions (NYC),
+  # assessment appeals decided (Cook Board of Review and Assessor, Clermont Board of Revision).
+  # New refunds, petitions and decisions land weekly to yearly: monthly. Listed before the
+  # weekly "*tax_*" rule, which would otherwise rebuild the NYC refund list every week.
+  - match: [ny.nyc.dof_property_tax_refunds, ny.nyc.article7_petitions,
+            il.cook.bor_appeal_decisions, il.cook.assessor_appeals, oh.clermont.bor_appeals]
+    every_hours: 720
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24

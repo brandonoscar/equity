@@ -12,8 +12,8 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 4 | `tax_liens` Tax liens | yes | 165 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 4 | 3 | 1 | — |
-| 7 | `unclaimed_property` Unclaimed property | yes | 13 | 10 | 1 | — |
-| 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 4 | 2 | 2 | — |
+| 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
+| 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | no source yet | 0 | 0 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
 | 11 | `fraudulent_transfers` Fraudulent transfers | yes | 65 | 23 | 2 | — |
@@ -101,20 +101,22 @@ Accounts, refunds or checks a state or local holder reports as unclaimed by the 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `unclaimed_property_list` | source_records | ok | `ca.orange_county.unclaimed_property`, `ca.sco.unclaimed_property`, `ma.framingham.unclaimed_checks`, `mo.treasurer.unclaimed_owners`, `nc.raleigh.uncashed_checks`, `nj.treasury.unclaimed_owners`, `oh.commerce.unclaimed_funds_owners`, `ok.treasurer.unclaimed_insurance`, `ok.treasurer.unclaimed_property`, `ri.providence.unclaimed_property`, `tx.college_station.unclaimed_property`, `tx.comptroller.unclaimed_property` and 1 more | CA, MA, MO, NC, NJ, OH, OK, RI, TX, WI |
+| `unclaimed_property_list` | source_records | ok | `ca.orange_county.unclaimed_property`, `ca.sco.unclaimed_property`, `ma.framingham.unclaimed_checks`, `mo.treasurer.unclaimed_owners`, `nc.raleigh.uncashed_checks`, `nj.treasury.unclaimed_owners`, `oh.commerce.unclaimed_funds_owners`, `ok.treasurer.unclaimed_insurance`, `ok.treasurer.unclaimed_property`, `ri.providence.unclaimed_property`, `tx.austin.unclaimed_property`, `tx.college_station.unclaimed_property` and 2 more | CA, MA, MO, NC, NJ, OH, OK, RI, TX, WI |
 
-il.cook.me_unclaimed_persons is a Medical Examiner list of unclaimed remains (a death list, see inherited_property), not property.
+il.cook.me_unclaimed_persons is a Medical Examiner list of unclaimed remains (a death list, see inherited_property), not property. tx.austin.unclaimed_property prints names only (no address, amount or date): a same-name hit is a grade C lead, never proof.
 
 ## 8. Overpaid property taxes (`overpaid_property_taxes`)
 
-A parcel whose assessment was reduced on appeal, or whose assessment level is above the town's published ratio.
+A parcel whose assessment was reduced on appeal, that has an open tax certiorari petition or a tax refund issued, or whose assessment level is above the town's published ratio.
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `assessment_reduction_granted` | source_records | ok | `ny.nyc.tax_commission_actions` | NY |
+| `assessment_reduction_granted` | source_records | ok | `il.cook.assessor_appeals`, `il.cook.bor_appeal_decisions`, `ny.nyc.tax_commission_actions`, `oh.clermont.bor_appeals` | IL, NY, OH |
+| `tax_certiorari_petition_open` | source_records | ok | `ny.nyc.article7_petitions` | NY |
+| `property_tax_refund_issued` | source_records | ok | `ny.nyc.dof_property_tax_refunds` | NY |
 | `assessed_above_town_ratio` | assessment_ratio | parameter not set: min_gap_points | `ct.opm.equalized_grand_list`, `ny.orpts.equalization_rates`, `ny.orpts.residential_assessment_ratios` | CT, NY |
 
-Whether a refund is owed (and for which years) is a legal question the records do not answer.
+Every hit is a LEAD, NOT PROOF OF A REFUND OWED. A reduction on appeal (NYC Tax Commission, Cook Board of Review and Assessor, Clermont Board of Revision) usually means a refund or credit when the bill was already paid, but no source says whether one was issued or is still owed. An open Article 7 petition is a pending claim that may fail. A NYC DOF refund row is a refund already paid out (its amount): a sign the lot was overpaid, not money still owed. The Cook Assessor and Clermont appeal lists and the NYC refund list name the parcel but no owner (the hit has no name), and the Cook Board of Review appellant is not always the owner: the owner of record is the roll's, shown by --parcel. Whether a refund is owed (and for which years) is a legal question the records do not answer.
 
 ## 9. Mechanic's liens (`mechanics_liens`)
 
