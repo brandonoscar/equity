@@ -1,0 +1,128 @@
+# Deal workflow: the stages a judgment lead goes through from search hit to collection, the
+# facts each stage must establish, and the check that lets a deal move on (equity.deals).
+# Public: no names. The deals themselves live in data/private/deals/ (git-ignored).
+#
+# A check reads a fact recorded on the deal (with its source), an owner decision, or a
+# setting below. A null setting or a missing decision BLOCKS its check: it is never filled
+# with a default. Facts are recorded by whoever established them (tools, Claude, an attorney)
+# with a source (ref, URL or document); decisions are Brandon's.
+#
+# Check forms:
+#   {fact: K, present: true}          the fact is recorded (any value)
+#   {fact: K, eq: V} / {fact: K, in: [..]} / {fact: K, gte: N | setting.NAME}
+#   {decision: K, eq: V} / {decision: K, present: true}
+#   {licensing: true}                 config/action_gate.yaml licensing for the deal's state
+#                                     is licensed or not_required (null or required_unlicensed blocks)
+#   {days_left: deadline_key, gte: N | setting.NAME}   days from today to that deadline
+#   {identifiers: true}               fact identifiers >= action_gate.yaml min_identifiers
+schema_version: 1
+status: draft          # the owner approves the workflow; until then every board says DRAFT
+approved_by: null
+
+settings:
+  min_amount: 100000          # confirmed judgment amount, dollars (Brandon, 2026-12-07)
+  min_parcel_value: 5000      # rule 15 (Brandon, 2026-12-07)
+  min_net_equity: null        # TODO(Brandon): net equity behind our lien needed to go on
+  min_days_left: 365          # days left to enforce before a deal is worth buying; TODO(Brandon) confirm
+
+stages:
+  - id: lead
+    title: Lead found
+    owner: tools
+    actions:
+      - search and collect grade (uv run python -m equity.search --judgments ...)
+      - public-web research (report under data/derived/leads/reports/)
+    checks:
+      - {fact: collect_grade, in: [A, B, C, D]}
+      - {fact: parcel_value, gte: setting.min_parcel_value}
+
+  - id: confirm_judgment
+    title: Confirm the judgment from the court record
+    owner: claude
+    actions:
+      - pull the docket and the entered judgment (PACER under the equity.pacer budget, or a free copy)
+      - record the entered amount, who is liable, entry date, appeal, satisfaction and writs
+    checks:
+      - {fact: amount_confirmed, gte: setting.min_amount}
+      - {fact: amount_source_kind, eq: court_document}
+      - {fact: debtor_liable, eq: true}
+      - {fact: satisfied, eq: false}
+      - {fact: on_appeal, eq: false}
+
+  - id: confirm_debtor
+    title: Confirm the debtor
+    owner: claude
+    actions:
+      - state business registry status and officers
+      - bankruptcy search for the debtor
+      - count the independent identifiers tying the debtor to the parcel owner
+    checks:
+      - {fact: entity_status, present: true}
+      - {fact: bankruptcy, eq: false}
+      - {identifiers: true}
+
+  - id: confirm_property
+    title: Confirm the property and the equity behind us
+    owner: claude
+    actions:
+      - county records - deed chain, mortgages, liens, lis pendens, transfers after the judgment
+      - current value with basis and year; net equity = value minus liens senior to ours
+    checks:
+      - {fact: title_owner_is_debtor, eq: true}
+      - {fact: transfers_after_judgment, eq: false}
+      - {fact: net_equity, gte: setting.min_net_equity}
+
+  - id: clock
+    title: Deadlines and the lien
+    owner: claude
+    actions:
+      - last day to enforce, lien end and renewal date under the state's rule
+      - is a certified judgment recorded in the parcel's county; does it need registering in another district
+    checks:
+      - {days_left: enforce_until, gte: setting.min_days_left}
+      - {fact: lien_recorded, present: true}
+
+  - id: licensing
+    title: Licensing for the state
+    owner: brandon
+    actions:
+      - decide config/action_gate.yaml licensing for the state
+    checks:
+      - {licensing: true}
+
+  - id: decide
+    title: Price and decide
+    owner: brandon
+    actions:
+      - fact sheet and DRAFT rubric score (skill score-rubric)
+      - set go or no-go and the offer
+    checks:
+      - {decision: go, eq: true}
+      - {decision: offer_price, present: true}
+
+  - id: acquire
+    title: Buy the judgment
+    owner: brandon
+    actions:
+      - find the current holder (plaintiff or its counsel, from the docket)
+      - outreach (docs/templates/creditor_outreach.md, attorney review), purchase agreement
+      - assignment of judgment filed with the court and recorded in the county (attorney)
+    checks:
+      - {fact: assignment_filed, eq: true}
+
+  - id: enforce
+    title: Enforce
+    owner: attorney
+    actions:
+      - record the lien if missing; demand; post-judgment discovery; writ of execution and levy, or a payoff
+      - watch the debtor and the parcel for deeds and bankruptcy (equity.watch reads every deal)
+      - renew before the enforce_until deadline
+    checks:
+      - {fact: outcome, in: [paid, settled, written_off]}
+
+  - id: closed
+    title: Closed
+    owner: brandon
+    actions:
+      - file the satisfaction when paid
+    checks: []

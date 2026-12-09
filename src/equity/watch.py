@@ -36,6 +36,7 @@ from equity.search_index import DEFAULT_DB, connect, not_restricted, restricted_
 
 WATCHLIST = Path("config") / "private" / "watchlist.yaml"
 OUT = Path("data") / "derived" / "watch"
+DEALS = Path("data") / "private" / "deals"  # equity.deals: every open deal is watched too
 MAX_NAME_RECORDS = 200  # a name held by more records than this is too common to watch
 
 
@@ -190,19 +191,29 @@ def run(
     out: Path,
     log: Any = print,
     con: duckdb.DuckDBPyConnection | None = None,
+    deals_dir: Path | None = None,
 ) -> list[dict[str, Any]] | None:
-    """Check a watchlist file if there is one (None if not) and write the alerts file. Pass
-    `con` to reuse an open connection (build does: one process may not open the file twice)."""
-    if not watchlist.exists():
+    """Check a watchlist file if there is one, plus the debtor and parcel of every open deal
+    in `deals_dir` (equity.deals), and write the alerts file; None when there is nothing to
+    watch. Pass `con` to reuse an open connection (build does: one process may not open the
+    file twice)."""
+    entries = load(watchlist) if watchlist.exists() else []
+    if deals_dir is not None:
+        from equity.deals import watch_entries
+
+        known = {entry_key(e) for e in entries}
+        entries += [e for e in watch_entries(deals_dir) if entry_key(e) not in known]
+    if not entries and not watchlist.exists():
         return None
     own = con is None
     con = con or connect(db, read_only=True)
     try:
-        results = check(con, load(watchlist), out / "state.json")
+        results = check(con, entries, out / "state.json")
     finally:
         if own:
             con.close()
     now = datetime.now(UTC)
+    out.mkdir(parents=True, exist_ok=True)
     path = out / f"alerts-{now:%Y-%m-%d}.md"
     path.write_text(report(results, now))
     from equity.security import log_action
@@ -219,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     ap.add_argument("--list", type=Path, default=WATCHLIST)
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
-    if run(args.db, args.list, args.out) is None:
+    if run(args.db, args.list, args.out, deals_dir=DEALS) is None:
         print(f"no watchlist at {args.list} (template: docs/watchlist-template.yaml)")
         return 1
     return 0

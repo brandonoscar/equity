@@ -2105,7 +2105,7 @@ def refresh(
         done = build(con, source, workers=workers, remote=remote, log=log)
         states = index_matcher(con, source, log=log)
         supplements = index_supplements(con, source, log=log)
-        watch.run(db, watch.WATCHLIST, watch.OUT, log=log, con=con)
+        watch.run(db, watch.WATCHLIST, watch.OUT, log=log, con=con, deals_dir=watch.DEALS)
         changed = bool(done or states or supplements)
         log(f"{len(done)} sources, {len(states)} matcher states, "
             f"{len(supplements)} supplement sources changed")  # fmt: skip
@@ -2181,7 +2181,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         print(f"{len(loaded)} sources' supplements loaded")
         from equity import watch  # after every build: what is new on the watchlist
 
-        watch.run(args.db, watch.WATCHLIST, watch.OUT, con=con)
+        watch.run(args.db, watch.WATCHLIST, watch.OUT, con=con, deals_dir=watch.DEALS)
     elif args.cmd == "compact":
         compact(con, args.only)
     elif args.cmd == "export":

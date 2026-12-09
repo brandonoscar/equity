@@ -1,0 +1,62 @@
+# Deal pipeline (`equity.deals`)
+
+A deal is one judgment lead being worked from search hit to collection. The stages, the
+facts each stage needs and the checks that let a deal move on are in
+`config/deal_stages.yaml`. Each deal is one YAML file in `data/private/deals/`, which is
+git-ignored because deals name real debtors.
+
+## Rules
+
+- **Facts need a source.** `set` refuses a fact without `--source`, which can be a ref, a URL
+  or a document. Every change is logged on the deal along with the old value.
+- **Decisions are Brandon's.** `decide` needs `--by`. Go/no-go and the offer price are never
+  set by the tools or by Claude.
+- **Nothing is defaulted.** A null setting (such as `min_net_equity`), a missing fact, a
+  missing decision, or a state whose licensing is null in `config/action_gate.yaml` all
+  **block** a check. They never pass it.
+- **A deal advances only when every check of its stage passes.** `advance` says which checks
+  are failing or blocked.
+- **Index facts are leads, not proof.** `new` prefills facts from the search index with the
+  source `index:<judgment_ref>`. These include `fjc_amount`, parcel value and grades. The FJC
+  amount is never treated as `amount_confirmed`, which needs the court's judgment
+  (`amount_source_kind: court_document`).
+- **Every open deal is watched.** `equity.watch`, which also runs after every index build,
+  adds each open deal's debtor ref and parcel to the watchlist, so a new deed, mortgage or
+  bankruptcy on them shows up in the alerts.
+- The workflow is labelled **DRAFT** until Brandon approves `config/deal_stages.yaml`.
+  Scores on a deal follow the same rules as everywhere else: they are DRAFT, they are for
+  recovery only, and they are never a consumer report.
+
+## Commands
+
+```bash
+uv run python -m equity.deals new <judgment_ref> [--id slug]   # from the search index
+uv run python -m equity.deals set <id> <fact> <value> --source <ref|URL|doc> [--note ..]
+uv run python -m equity.deals decide <id> go true --by Brandon
+uv run python -m equity.deals deadline <id> renewal 2027-05-01 --source "<rule or doc>"
+uv run python -m equity.deals check <id>      # this stage's checks: pass / fail / blocked
+uv run python -m equity.deals advance <id>    # moves on only if every check passes
+uv run python -m equity.deals board           # every deal by stage
+uv run python -m equity.deals next [--days 180]   # deadlines due, and what blocks each deal
+uv run python -m equity.deals show <id>       # facts, sources, deadlines, decisions, log
+```
+
+Values are parsed as YAML: `true`, `false`, `null`, numbers, and dates as `2026-01-02`.
+
+## Stages
+
+| Stage | Owner | Passes when |
+|---|---|---|
+| lead | tools | collect grade A–D; parcel value ≥ `min_parcel_value` |
+| confirm_judgment | claude | amount from the court document ≥ `min_amount`; debtor liable; not satisfied; not on appeal |
+| confirm_debtor | claude | entity status recorded; no bankruptcy; identifiers ≥ `min_identifiers` |
+| confirm_property | claude | title owner is the debtor; no transfer after the judgment; net equity ≥ `min_net_equity` |
+| clock | claude | days left to enforce ≥ `min_days_left`; lien recorded (yes or no) |
+| licensing | brandon | the state's licensing in `action_gate.yaml` is `licensed` or `not_required` |
+| decide | brandon | decision `go: true` and an `offer_price` |
+| acquire | brandon | assignment of judgment filed |
+| enforce | attorney | outcome paid, settled or written off |
+| closed | brandon | — |
+
+Outreach to a judgment holder starts from `docs/templates/creditor_outreach.md`. It needs
+attorney review before first use.

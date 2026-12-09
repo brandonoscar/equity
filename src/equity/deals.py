@@ -1,0 +1,464 @@
+"""Deal pipeline: a judgment lead's way from search hit to collection, one private file per
+deal, the stages and their checks in config/deal_stages.yaml.
+
+    uv run python -m equity.deals new <judgment_ref> [--id ID]   # a deal prefilled from the index
+    uv run python -m equity.deals set <id> <fact> <value> --source S [--note N]
+    uv run python -m equity.deals decide <id> <key> <value> --by NAME   # owner decisions
+    uv run python -m equity.deals deadline <id> <key> <YYYY-MM-DD> --source S
+    uv run python -m equity.deals check <id>       # the current stage's checks
+    uv run python -m equity.deals advance <id>     # moves on only when every check passes
+    uv run python -m equity.deals board            # every deal by stage
+    uv run python -m equity.deals next [--days N]  # deadlines and open actions
+    uv run python -m equity.deals show <id>        # the deal file as a dossier
+
+A deal file (data/private/deals/<id>.yaml, git-ignored: it names debtors) holds facts, each
+with its value, source and date; owner decisions, each with who made it; deadlines; and a log.
+Nothing here decides anything: a check compares a recorded fact with the stage's rule and
+answers pass, fail or blocked (the fact, decision or setting it needs is missing). Facts from
+the index are recorded with source index:<ref>; a fact needs a source to be recorded at all.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from equity.config import CONFIG_DIR, _load
+
+DEALS = Path("data") / "private" / "deals"
+DEFAULT_DB = Path("data") / "search_index.duckdb"
+LICENSED = ("licensed", "not_required")
+_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+
+
+def workflow(config_dir: Path | None = None) -> dict[str, Any]:
+    return _load("deal_stages.yaml", config_dir)
+
+
+def gate_rules(config_dir: Path | None = None) -> dict[str, Any]:
+    return _load("action_gate.yaml", config_dir)
+
+
+def _today() -> date:
+    return datetime.now(UTC).date()
+
+
+def _now() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def stage_ids(wf: dict[str, Any]) -> list[str]:
+    return [str(s["id"]) for s in wf["stages"]]
+
+
+def stage(wf: dict[str, Any], sid: str) -> dict[str, Any]:
+    for s in wf["stages"]:
+        if s["id"] == sid:
+            return dict(s)
+    raise KeyError(f"no stage {sid} in deal_stages.yaml")
+
+
+# ---- deal files -------------------------------------------------------------------------
+
+
+def path_of(deal_id: str, root: Path = DEALS) -> Path:
+    if not _ID.match(deal_id):
+        raise ValueError(f"deal id {deal_id!r}: lowercase letters, digits and hyphens only")
+    return root / f"{deal_id}.yaml"
+
+
+def load(deal_id: str, root: Path = DEALS) -> dict[str, Any]:
+    p = path_of(deal_id, root)
+    if not p.exists():
+        raise FileNotFoundError(f"no deal {deal_id} in {root}")
+    return dict(yaml.safe_load(p.read_text()) or {})
+
+
+def save(deal: dict[str, Any], root: Path = DEALS) -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    p = path_of(str(deal["id"]), root)
+    p.write_text(yaml.safe_dump(deal, sort_keys=False, allow_unicode=True))
+    return p
+
+
+def all_deals(root: Path = DEALS) -> list[dict[str, Any]]:
+    if not root.exists():
+        return []
+    return [dict(yaml.safe_load(p.read_text()) or {}) for p in sorted(root.glob("*.yaml"))]
+
+
+def _log(deal: dict[str, Any], event: str) -> None:
+    deal.setdefault("log", []).append({"at": _now(), "event": event})
+
+
+def slug(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    s = re.sub(r"-(llc|inc|corp|co|ltd|et-al|l-l-c)\b", "", s).strip("-")
+    return s[:48] or "deal"
+
+
+def new_deal(deal_id: str, judgment_ref: str, row: dict[str, Any] | None,
+             wf: dict[str, Any]) -> dict[str, Any]:  # fmt: skip
+    """A deal at the first stage; `row` (the index's judgment row, with its collect grade and
+    statute dates) prefills facts and deadlines, each sourced index:<judgment_ref>."""
+    deal: dict[str, Any] = {
+        "id": deal_id, "judgment_ref": judgment_ref, "stage": stage_ids(wf)[0],
+        "created": _now(), "facts": {}, "decisions": {}, "deadlines": {}, "log": [],
+    }  # fmt: skip
+    src = f"index:{judgment_ref}"
+    if row:
+        deal.update({k: row.get(k) for k in ("state", "debtor_name", "debtor_ref",
+                                             "parcel_uid", "court_id", "case_number")})  # fmt: skip
+        for fact, key in (("fjc_amount", "amount"), ("parcel_value", "parcel_value"),
+                          ("value_basis", "value_basis"), ("value_tax_year", "value_tax_year"),
+                          ("collect_grade", "collect_grade"), ("identity_grade", "grade"),
+                          ("identity_rule", "grade_rule"), ("judgment_date", "recorded_on"),
+                          ("homestead", "homestead")):  # fmt: skip
+            if row.get(key) is not None:
+                set_fact(deal, fact, row[key], src)
+        for key in ("enforce_until", "lien_until"):
+            if row.get(key):
+                deal["deadlines"][key] = {"date": str(row[key]), "source": f"{src} (add_clock)"}
+    _log(deal, f"created at stage {deal['stage']}")
+    return deal
+
+
+def _plain(value: Any) -> Any:
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()
+    if isinstance(value, Decimal):  # DECIMAL columns from duckdb
+        return int(value) if value == value.to_integral_value() else float(value)
+    if hasattr(value, "item"):  # numpy scalars
+        return value.item()
+    return value
+
+
+def set_fact(deal: dict[str, Any], key: str, value: Any, source: str,
+             note: str | None = None) -> None:  # fmt: skip
+    if not source or not str(source).strip():
+        raise ValueError(f"fact {key}: a source is required (ref, URL or document)")
+    old = deal.setdefault("facts", {}).get(key)
+    deal["facts"][key] = {"value": _plain(value), "source": source, "at": _now()}
+    if note:
+        deal["facts"][key]["note"] = note
+    _log(deal, f"fact {key} = {value!r}" + (f" (was {old['value']!r})" if old else ""))
+
+
+def decide(deal: dict[str, Any], key: str, value: Any, by: str) -> None:
+    if not by or not by.strip():
+        raise ValueError("a decision needs --by (who decided)")
+    deal.setdefault("decisions", {})[key] = {"value": _plain(value), "by": by, "at": _now()}
+    _log(deal, f"decision {key} = {value!r} by {by}")
+
+
+def set_deadline(deal: dict[str, Any], key: str, when: date, source: str) -> None:
+    if not source:
+        raise ValueError(f"deadline {key}: a source is required")
+    deal.setdefault("deadlines", {})[key] = {"date": when.isoformat(), "source": source}
+    _log(deal, f"deadline {key} = {when.isoformat()}")
+
+
+def parse_value(text: str) -> Any:
+    """A CLI value as YAML (true, 12.5, null, 2026-01-01 stay typed), dates as ISO strings."""
+    return _plain(yaml.safe_load(text))
+
+
+# ---- checks -----------------------------------------------------------------------------
+
+
+def _bound(spec: Any, wf: dict[str, Any]) -> tuple[Any, str | None]:
+    """A check's bound: a number, or setting.NAME (None + the reason when the setting is null)."""
+    if isinstance(spec, str) and spec.startswith("setting."):
+        name = spec.split(".", 1)[1]
+        val = (wf.get("settings") or {}).get(name)
+        return (None, f"setting {name} not set (owner decision)") if val is None else (val, None)
+    return spec, None
+
+
+def _compare(label: str, got: Any, c: dict[str, Any], wf: dict[str, Any]) -> tuple[str, str]:
+    if got is None:
+        return "blocked", f"{label} not recorded"
+    if c.get("present"):
+        return "pass", f"{label} = {got!r}"
+    if "eq" in c:
+        ok = got == c["eq"]
+        return ("pass" if ok else "fail"), f"{label} = {got!r} (needs {c['eq']!r})"
+    if "in" in c:
+        ok = got in c["in"]
+        return ("pass" if ok else "fail"), f"{label} = {got!r} (needs one of {c['in']})"
+    if "gte" in c:
+        bound, why = _bound(c["gte"], wf)
+        if why:
+            return "blocked", why
+        try:
+            ok = float(got) >= float(bound)
+        except (TypeError, ValueError):
+            return "fail", f"{label} = {got!r} is not a number"
+        return ("pass" if ok else "fail"), f"{label} = {got!r} (needs >= {bound})"
+    raise ValueError(f"check {c}: no operator (present, eq, in, gte)")
+
+
+def run_check(deal: dict[str, Any], c: dict[str, Any], wf: dict[str, Any],
+              gate: dict[str, Any], today: date | None = None) -> dict[str, str]:  # fmt: skip
+    today = today or _today()
+    if "fact" in c:
+        f = (deal.get("facts") or {}).get(c["fact"])
+        status, why = _compare(f"fact {c['fact']}", f["value"] if f else None, c, wf)
+        name = f"fact:{c['fact']}"
+    elif "decision" in c:
+        d = (deal.get("decisions") or {}).get(c["decision"])
+        status, why = _compare(f"decision {c['decision']}", d["value"] if d else None, c, wf)
+        name = f"decision:{c['decision']}"
+    elif c.get("licensing"):
+        st = str(deal.get("state") or "").upper()
+        lic = (gate.get("licensing") or {}).get(st)
+        name = "licensing"
+        if lic is None:
+            status, why = (
+                "blocked",
+                f"licensing for {st or '?'} not decided (config/action_gate.yaml)",
+            )
+        else:
+            status = "pass" if lic in LICENSED else "fail"
+            why = f"licensing for {st}: {lic}"
+    elif c.get("identifiers"):
+        need = gate.get("min_identifiers")
+        f = (deal.get("facts") or {}).get("identifiers")
+        name = "identifiers"
+        if need is None:
+            status, why = "blocked", "min_identifiers not set (config/action_gate.yaml)"
+        else:
+            status, why = _compare("fact identifiers", f["value"] if f else None,
+                                   {"gte": need}, wf)  # fmt: skip
+    elif "days_left" in c:
+        key = c["days_left"]
+        dl = (deal.get("deadlines") or {}).get(key)
+        name = f"days_left:{key}"
+        if not dl:
+            status, why = "blocked", f"deadline {key} not recorded"
+        else:
+            left = (date.fromisoformat(str(dl["date"])) - today).days
+            status, why = _compare(f"days left to {key}", left, {"gte": c["gte"]}, wf)
+    else:
+        raise ValueError(f"check {c}: unknown form")
+    return {"check": name, "status": status, "why": why}
+
+
+def checks(deal: dict[str, Any], wf: dict[str, Any], gate: dict[str, Any],
+           today: date | None = None) -> list[dict[str, str]]:  # fmt: skip
+    return [
+        run_check(deal, c, wf, gate, today) for c in stage(wf, deal["stage"]).get("checks") or []
+    ]
+
+
+def advance(deal: dict[str, Any], wf: dict[str, Any], gate: dict[str, Any],
+            today: date | None = None) -> tuple[bool, list[dict[str, str]]]:  # fmt: skip
+    """Moves the deal to the next stage when every check of its stage passes."""
+    res = checks(deal, wf, gate, today)
+    ids = stage_ids(wf)
+    i = ids.index(deal["stage"])
+    if any(r["status"] != "pass" for r in res) or i == len(ids) - 1:
+        return False, res
+    deal["stage"] = ids[i + 1]
+    _log(deal, f"advanced {ids[i]} -> {ids[i + 1]}")
+    return True, res
+
+
+def due(deals: list[dict[str, Any]], within_days: int,
+        today: date | None = None) -> list[dict[str, Any]]:  # fmt: skip
+    """Deadlines within the window (and any already past), soonest first."""
+    today = today or _today()
+    out = []
+    for d in deals:
+        if d.get("stage") == "closed":
+            continue
+        for key, dl in (d.get("deadlines") or {}).items():
+            left = (date.fromisoformat(str(dl["date"])) - today).days
+            if left <= within_days:
+                out.append(
+                    {"deal": d["id"], "deadline": key, "date": dl["date"], "days_left": left}
+                )
+    return sorted(out, key=lambda x: x["days_left"])
+
+
+def watch_entries(root: Path = DEALS) -> list[dict[str, Any]]:
+    """Watchlist entries for every open deal: the debtor record and the parcel (equity.watch)."""
+    out: list[dict[str, Any]] = []
+    for d in all_deals(root):
+        if d.get("stage") == "closed":
+            continue
+        if d.get("debtor_ref"):
+            out.append({"ref": d["debtor_ref"], "deal": d["id"]})
+        if d.get("parcel_uid"):
+            out.append({"parcel": d["parcel_uid"], "deal": d["id"]})
+    return out
+
+
+# ---- index lookup -----------------------------------------------------------------------
+
+
+def index_row(con: Any, judgment_ref: str) -> dict[str, Any] | None:
+    """The judgment row (court_judgments, then judgments_ranked) with its statute dates and
+    collect grade, or None."""
+    from equity.search import _has, add_clock, add_collect_grade
+
+    for table in ("court_judgments", "judgments_ranked"):
+        if not _has(con, table):
+            continue
+        cur = con.cursor().execute(f"SELECT * FROM {table} WHERE judgment_ref = ? LIMIT 1",  # noqa: S608
+                                   [judgment_ref])  # fmt: skip
+        got = cur.fetchone()
+        if got:
+            row = dict(zip([d[0] for d in cur.description], got, strict=True))
+            add_clock([row])
+            add_collect_grade(con, [row])
+            return row
+    return None
+
+
+# ---- output -----------------------------------------------------------------------------
+
+
+def render_board(deals: list[dict[str, Any]], wf: dict[str, Any]) -> str:
+    draft = "" if wf.get("status") == "approved" else " (DRAFT workflow)"
+    lines = [f"Deals{draft}: {len(deals)}"]
+    for sid in stage_ids(wf):
+        here = [d for d in deals if d.get("stage") == sid]
+        if not here:
+            continue
+        lines.append(f"\n{sid} - {stage(wf, sid)['title']} ({len(here)})")
+        for d in here:
+            f = d.get("facts") or {}
+            amt = (f.get("amount_confirmed") or f.get("fjc_amount") or {}).get("value")
+            tag = "confirmed" if f.get("amount_confirmed") else "unconfirmed"
+            amt_s = f"${float(amt):,.0f} {tag}" if amt is not None else "amount ?"
+            lines.append(f"  {d['id']:<36} {d.get('state') or '?':<3} {amt_s}")
+    return "\n".join(lines)
+
+
+def render_checks(deal: dict[str, Any], res: list[dict[str, str]], wf: dict[str, Any]) -> str:
+    st = stage(wf, deal["stage"])
+    lines = [f"{deal['id']}: stage {st['id']} - {st['title']} (owner {st.get('owner')})"]
+    lines += [f"  [{r['status']:<7}] {r['check']}: {r['why']}" for r in res] or ["  (no checks)"]
+    lines.append("  actions:")
+    lines += [f"    - {a}" for a in st.get("actions") or []]
+    return "\n".join(lines)
+
+
+def render_show(deal: dict[str, Any]) -> str:
+    lines = [f"# Deal {deal['id']} (stage {deal['stage']})", "",
+             f"judgment {deal.get('judgment_ref')}", f"debtor {deal.get('debtor_name')} "
+             f"[{deal.get('debtor_ref')}], parcel {deal.get('parcel_uid')}, state "
+             f"{deal.get('state')}", "", "## Facts"]  # fmt: skip
+    for k, f in (deal.get("facts") or {}).items():
+        lines.append(
+            f"- {k}: {f['value']!r} - {f['source']}" + (f" ({f['note']})" if f.get("note") else "")
+        )
+    lines += ["", "## Decisions"]
+    lines += [
+        f"- {k}: {v['value']!r} by {v['by']} {v['at']}"
+        for k, v in (deal.get("decisions") or {}).items()
+    ] or ["- none"]
+    lines += ["", "## Deadlines"]
+    lines += [
+        f"- {k}: {v['date']} - {v['source']}" for k, v in (deal.get("deadlines") or {}).items()
+    ] or ["- none"]
+    lines += ["", "## Log"] + [f"- {e['at']} {e['event']}" for e in deal.get("log") or []]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", type=Path, default=DEALS)
+    ap.add_argument("--config-dir", type=Path, default=CONFIG_DIR)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("new")
+    p.add_argument("judgment_ref")
+    p.add_argument("--id")
+    p.add_argument("--db", type=Path, default=DEFAULT_DB)
+    p = sub.add_parser("set")
+    p.add_argument("id"), p.add_argument("fact"), p.add_argument("value")
+    p.add_argument("--source", required=True)
+    p.add_argument("--note")
+    p = sub.add_parser("decide")
+    p.add_argument("id"), p.add_argument("key"), p.add_argument("value")
+    p.add_argument("--by", required=True)
+    p = sub.add_parser("deadline")
+    p.add_argument("id"), p.add_argument("key"), p.add_argument("date", type=date.fromisoformat)
+    p.add_argument("--source", required=True)
+    for name in ("check", "advance", "show"):
+        sub.add_parser(name).add_argument("id")
+    sub.add_parser("board")
+    p = sub.add_parser("next")
+    p.add_argument("--days", type=int, default=180)
+    a = ap.parse_args(argv)
+    wf, gate = workflow(a.config_dir), gate_rules(a.config_dir)
+
+    if a.cmd == "new":
+        from equity.search_index import connect
+
+        con = connect(a.db, read_only=True)
+        try:
+            row = index_row(con, a.judgment_ref)
+        finally:
+            con.close()
+        if row is None:
+            print(f"no judgment {a.judgment_ref} in the index", file=sys.stderr)
+            return 1
+        deal_id = a.id or slug(str(row.get("debtor_name") or "deal"))
+        if path_of(deal_id, a.root).exists():
+            print(f"deal {deal_id} exists; pass --id", file=sys.stderr)
+            return 1
+        print(f"created {save(new_deal(deal_id, a.judgment_ref, row, wf), a.root)}")
+        return 0
+    if a.cmd == "board":
+        print(render_board(all_deals(a.root), wf))
+        return 0
+    if a.cmd == "next":
+        deals = all_deals(a.root)
+        for x in due(deals, a.days):
+            print(f"{x['days_left']:>6} days  {x['date']}  {x['deal']}: {x['deadline']}")
+        for d in deals:
+            if d.get("stage") != "closed":
+                open_ = [r for r in checks(d, wf, gate) if r["status"] != "pass"]
+                print(
+                    f"\n{d['id']} [{d['stage']}]: "
+                    + ("; ".join(r["why"] for r in open_) or "ready to advance")
+                )
+        return 0
+    deal = load(a.id, a.root)
+    if a.cmd == "show":
+        print(render_show(deal))
+        return 0
+    if a.cmd == "check":
+        print(render_checks(deal, checks(deal, wf, gate), wf))
+        return 0
+    if a.cmd == "advance":
+        moved, res = advance(deal, wf, gate)
+        if not moved:
+            print(render_checks(deal, res, wf))
+            print("not advanced: every check must pass", file=sys.stderr)
+            return 1
+        save(deal, a.root)
+        print(f"{deal['id']} -> {deal['stage']}")
+        return 0
+    if a.cmd == "set":
+        set_fact(deal, a.fact, parse_value(a.value), a.source, a.note)
+    elif a.cmd == "decide":
+        decide(deal, a.key, parse_value(a.value), a.by)
+    elif a.cmd == "deadline":
+        set_deadline(deal, a.key, a.date, a.source)
+    save(deal, a.root)
+    print(f"saved {a.id}")
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())
