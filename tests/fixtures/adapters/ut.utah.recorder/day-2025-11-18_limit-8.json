@@ -1,0 +1,319 @@
+{
+ "days": [
+  {
+   "date": "2025-11-18",
+   "entries": [
+    {
+     "detail": {
+      "consideration": "$10.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER 96C185 LLC"
+       },
+       {
+        "name": "TESTOWNER 57170A"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER 6D7319"
+       }
+      ],
+      "instrument_date": "11/17/2025",
+      "koi": "WD",
+      "koi_desc": "WARRANTY DEED",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "66:915:0358",
+       "66:915:0361",
+       "66:915:0362",
+       "66:915:0364"
+      ]
+     },
+     "entry": "90042",
+     "koi": "WD",
+     "party1": "TESTOWNER EF5CA0",
+     "party2": "TESTOWNER C28A47",
+     "recorded": "11/18/2025 8:31:12 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$0.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER 72B69B"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER 16B606"
+       }
+      ],
+      "instrument_date": "11/17/2025",
+      "koi": "LP",
+      "koi_desc": "LIS PENDENS",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "releases": [
+       {
+        "entry": "45588",
+        "type": "R",
+        "year": "2026"
+       }
+      ],
+      "serials": [
+       "53:625:0043"
+      ]
+     },
+     "entry": "90043",
+     "koi": "LP",
+     "party1": "TESTOWNER 7A9BDA",
+     "party2": "TESTOWNER 047471",
+     "recorded": "11/18/2025 8:32:35 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$0.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER B369E6"
+       },
+       {
+        "name": "TESTOWNER B50BBB"
+       }
+      ],
+      "grantors": [
+       {
+        "capacity": "TEE",
+        "name": "TESTOWNER 8C34BC"
+       }
+      ],
+      "instrument_date": "11/17/2025",
+      "koi": "REC",
+      "koi_desc": "RECONVEYANCE (DEED OF)",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "releases": [
+       {
+        "entry": "7059",
+        "type": "R",
+        "year": "2016"
+       }
+      ],
+      "serials": [
+       "08:022:0016",
+       "30:029:0041"
+      ]
+     },
+     "entry": "90044",
+     "koi": "REC",
+     "party1": "TESTOWNER C7A31D",
+     "party2": "TESTOWNER F41C47",
+     "recorded": "11/18/2025 8:33:27 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$78,100.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER 89A6E0 CORP"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER CEB848"
+       },
+       {
+        "name": "TESTOWNER 9B4EEE"
+       }
+      ],
+      "instrument_date": "11/10/2025",
+      "koi": "D TR",
+      "koi_desc": "DEED OF TRUST",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "48:469:0112"
+      ]
+     },
+     "entry": "90045",
+     "koi": "D TR",
+     "party1": "TESTOWNER EC053A",
+     "party2": "TESTOWNER 854096 CORP",
+     "recorded": "11/18/2025 8:33:38 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$336,951.19",
+      "grantees": [
+       {
+        "name": "TESTOWNER 9ABAF1 LLC"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER 96E5C1"
+       }
+      ],
+      "instrument_date": "11/17/2025",
+      "koi": "J LN",
+      "koi_desc": "JUDGMENT LIEN NOTICE",
+      "serials": [
+       "99:999:9999"
+      ]
+     },
+     "entry": "90046",
+     "koi": "J LN",
+     "party1": "TESTOWNER 907D77",
+     "party2": "TESTOWNER EE8090 LLC",
+     "recorded": "11/18/2025 8:34:21 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$425,900.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER F43953 LLC"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER 171A3C"
+       },
+       {
+        "name": "TESTOWNER F6E5F7"
+       }
+      ],
+      "instrument_date": "11/11/2025",
+      "koi": "D TR",
+      "koi_desc": "DEED OF TRUST",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "68:031:0015"
+      ]
+     },
+     "entry": "90048",
+     "koi": "D TR",
+     "party1": "TESTOWNER EF0FE7",
+     "party2": "TESTOWNER 650611 LLC",
+     "recorded": "11/18/2025 8:35:16 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$168,992.02",
+      "grantees": [
+       {
+        "name": "TESTOWNER CC102F LLC"
+       }
+      ],
+      "grantors": [
+       {
+        "capacity": "AKA",
+        "name": "TESTOWNER FC0D84"
+       },
+       {
+        "name": "TESTOWNER 0C6AA2"
+       },
+       {
+        "capacity": "AKA",
+        "name": "TESTOWNER 1972F0"
+       },
+       {
+        "name": "TESTOWNER 652A62"
+       }
+      ],
+      "instrument_date": "11/14/2025",
+      "koi": "MOD AGR",
+      "koi_desc": "MODIFICATION AGREEMENT",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "releases": [
+       {
+        "entry": "92482",
+        "type": "X",
+        "year": "2010"
+       }
+      ],
+      "serials": [
+       "05:003:0007"
+      ]
+     },
+     "entry": "90049",
+     "koi": "MOD AGR",
+     "party1": "TESTOWNER 23795D",
+     "party2": "TESTOWNER AC0059 LLC",
+     "recorded": "11/18/2025 8:35:21 AM",
+     "year": "2025"
+    },
+    {
+     "detail": {
+      "consideration": "$0.00",
+      "grantees": [
+       {
+        "capacity": "SUBTEE",
+        "name": "TESTOWNER A5300F"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER EBA4C0 INC"
+       }
+      ],
+      "instrument_date": "11/2/2025",
+      "koi": "SUB TEE",
+      "koi_desc": "TRUSTEE-SUBSTITUTION",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "releases": [
+       {
+        "entry": "128199",
+        "type": "X",
+        "year": "2017"
+       }
+      ],
+      "serials": [
+       "51:019:0017"
+      ]
+     },
+     "entry": "90050",
+     "koi": "SUB TEE",
+     "party1": "TESTOWNER 52CB8D INC",
+     "party2": "TESTOWNER 3C3DDB",
+     "recorded": "11/18/2025 8:35:23 AM",
+     "year": "2025"
+    }
+   ],
+   "listed": 379,
+   "skipped": {
+    "ADECCOV": 1,
+    "AF": 1,
+    "AGR": 1,
+    "ASSIGN": 3,
+    "C FN ST": 8,
+    "C SP WD": 1,
+    "CORR AF": 1,
+    "EAS": 1,
+    "EAS AGR": 1,
+    "FARM": 6,
+    "FN ST": 12,
+    "GEO HAZ": 6,
+    "MEM LS": 1,
+    "N": 3,
+    "NI": 2,
+    "ORDIN": 1,
+    "PSUM J": 1,
+    "QCD W": 2,
+    "R NI": 1,
+    "RC": 10,
+    "S PLAT": 1,
+    "SCRIVAF": 3,
+    "SP PA": 1,
+    "T FN ST": 2,
+    "W QCD": 1,
+    "W SP WD": 1
+   }
+  }
+ ],
+ "partition": "2025-11-18"
+}
