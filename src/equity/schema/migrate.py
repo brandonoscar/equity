@@ -40,8 +40,13 @@ class Migration:
 
 def discover() -> list[Migration]:
     """All migration files shipped with the package, in version order."""
+    return discover_in("equity.schema.migrations")
+
+
+def discover_in(package: str) -> list[Migration]:
+    """All migration files in `package`, in version order (contiguous from 1)."""
     found: list[Migration] = []
-    for entry in resources.files("equity.schema.migrations").iterdir():
+    for entry in resources.files(package).iterdir():
         match = _NAME.match(entry.name)
         if match is None:
             continue
@@ -72,9 +77,15 @@ def migrate(con: duckdb.DuckDBPyConnection, clock: Clock) -> list[int]:
     Running it twice is a no-op. A migration that was edited after being applied is an
     error: write a new migration instead.
     """
+    return apply(con, clock, discover())
+
+
+def apply(con: duckdb.DuckDBPyConnection, clock: Clock, migrations: list[Migration]) -> list[int]:
+    """Apply the pending ones of `migrations` (see migrate); for a database other than the
+    lake catalog, such as the ledger (equity.ledger)."""
     done = applied(con)
     newly: list[int] = []
-    for mig in discover():
+    for mig in migrations:
         if mig.version in done:
             if done[mig.version] != mig.checksum:
                 raise MigrationError(

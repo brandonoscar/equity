@@ -1,6 +1,14 @@
-# Purchase and return ledger: proposed schema (audit H5, draft for approval)
+# Purchase and return ledger: schema (audit H5)
 
-Nothing here is built yet. Every category list and the bid inputs are proposals to correct.
+Approved as drafted on 2026-12-09 and built: `src/equity/ledger/` (migration
+`V0001__ledger.sql`, CSV import, `returns`). The answers taken as drafted: the categories
+below; a contingency fee is a cost and recoveries are gross; `acquired_on` is the assignment's
+signing date; a resale is status `resold` with a recovery row; CSV import (the column names
+below are the header). The bid model's numbers are still the owner's to set (see "The bid
+model"); nothing prices a bid yet.
+
+    uv run python -m equity.ledger import acquisition acquisitions.csv
+    uv run python -m equity.ledger returns
 
 ## Where it lives
 
@@ -77,10 +85,11 @@ Money received on an acquisition.
 | reference | VARCHAR | check number, docket entry, closing statement |
 | replaces_id | VARCHAR | |
 
-### acquisition_return (view)
+### returns (`python -m equity.ledger returns`)
 Per acquisition: price paid, total cost, total recovered, net (recovered minus paid minus
 cost), days held (to `closed_on`, or to today while open), and recovered as a share of face
-amount. Only the rows not replaced by a later row count.
+amount. Only the rows not replaced by a later row count; a cost or recovery entered against an
+acquisition that was later replaced counts toward the replacement.
 
 ## The bid model
 
