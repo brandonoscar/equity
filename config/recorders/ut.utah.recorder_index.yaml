@@ -1,0 +1,211 @@
+# Utah County (UT) Recorder land-records pages (www.utahcounty.gov/LandRecords). Read by
+# src/equity/adapters/ut/utah_recorder_index.py. Notes: research_notes/Court judgment
+# survey/recorder_indexes.md, "Utah County, UT".
+#
+# Two pages, plain GET, no login, no CAPTCHA, no cookies:
+#   EntryRecDate.asp?avEntryDate=MM/DD/YYYY   every entry recorded that day: entry number
+#       ("95169-2026"), recorded timestamp, KOI (kind of instrument) code, first grantor and
+#       first grantee. One page per day (393 rows on 2026-12-01, 602 on 2008-06-02).
+#   document.asp?aventry=N&avyear=YYYY        one entry: instrument date, Consideration, KOI
+#       code and description, every grantor and grantee (a name may carry a tag after it:
+#       TEE, SUBTEE, SUCTEE, AKA, DBA, BY ATY ...), Serial Number(s) (the parcel serial,
+#       67:227:0464 = Utah County PARCELID 672270464; 99:999:9999 means none), Tie Entry(s),
+#       Releases (a link to the entry acted on: "Type R Entry 72885 Year 2025"; R on
+#       reconveyances and releases, A on assignments, X on modifications, substitutions of
+#       trustee and notices of default) and the abbreviated taxing description.
+# Entry numbers restart every year: an instrument is <year>-<entry>.
+#
+# KOI codes: the Recorder's "KOI Code Groups" pages (WhatsAKoiGroup.asp, KoisInAGroup.asp,
+# 1,047 codes in 20 groups, read 2026-12-09). Only codes seen on 2026-12-01 and the codes of the
+# Mortgage, Mtge Release/Assign, Judgment Liens, Federal Tax Liens and Lease/Lien groups that
+# act on a debt are mapped; any other code loads as OTHER with the code kept in doc_type_raw
+# (and an unknown_doc_code data_issue).
+#
+# Party direction, read on 2026-12-01 detail pages: deeds, deeds of trust and mortgages have
+# the grantor as seller / borrower and the grantee as buyer / lender; judgment liens, judgments
+# by default, federal tax lien notices and lien notices have the grantor as the debtor (owner)
+# and the grantee as the creditor (lienor, the IRS); releases and reconveyances have the
+# grantor as the lender, trustee or creditor and the grantee as the borrower or debtor.
+# A name tagged TEE / SUBTEE / SUCTEE on the lender side is the trust deed's trustee (role
+# trustee); on the borrower or grantee side it is a trustee of a family trust and keeps the
+# side's role.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - J DEF (judgment by default, in the Recorder's "Conveyance Documents" group) and J LN
+#    (judgment lien notice) are JUDGMENT_LIEN. Under Utah Code 78B-5-201 a judgment is a lien
+#    on real property only once it and a judgment information statement are recorded; J LN IS
+#    (the information statement) is OTHER with debtor/creditor roles and is not checked here.
+#  - N LN ("lien notice") is STATUTORY_LIEN: the index does not say whether it is a
+#    construction (mechanic's) lien, an HOA lien or another lien.
+#  - TX LN (state tax lien) and TXLN P (delinquent property tax lien) are TAX_LIEN_STATE.
+#  - J LN RE (judgment lien renewal) and REFFTLN (federal tax lien refiling) are EXTENSION.
+#  - Corrections and amendments of a trust deed or mortgage are MODIFICATION, so a corrected
+#    trust deed is not counted as a second open mortgage.
+#  - Consideration is principal_amount on the doc types in amount_doc_types and the price on
+#    deeds; $0.00 is no amount.
+#  - exclude_codes: death certificates, divorce decrees, birth and marriage certificates,
+#    medical certificates and military discharges are not loaded at all (data
+#    minimization), not even from the day list.
+
+# First recording day to load. The day list reaches back to 1979 (images from 1957). How far
+# back to build is an owner decision; no sibling recorder config sets a "last N years"
+# precedent (fl.putnam.or loads from 2006, fl.hillsborough.or and fl.hernando.or what the
+# clerk keeps online, ny.nyc.acris.* everything), so the adapter refuses to plan until set.
+first_day: null  # TODO(Brandon): first recording day to load (YYYY-MM-DD); 1979-01-02 is the earliest
+min_interval_s: 1.0
+# Detail pages are fetched only for entries of these doc types (amount, parcel serial, every
+# party, the entry released): about 70% of a day's entries. Other kept codes load from the
+# day list alone (first grantor and grantee, no parcel).
+detail_doc_types: [DEED, DEED_OF_TRUST, MORTGAGE, RELEASE, PARTIAL_RELEASE, ASSIGNMENT,
+                   MODIFICATION, SUBSTITUTE_TRUSTEE, JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT,
+                   TAX_LIEN_FEDERAL, TAX_LIEN_STATE, STATUTORY_LIEN, HOA_LIEN, EXTENSION,
+                   LIS_PENDENS]
+amount_doc_types: [DEED_OF_TRUST, MORTGAGE, JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT,
+                   TAX_LIEN_FEDERAL, TAX_LIEN_STATE, STATUTORY_LIEN, HOA_LIEN]
+consideration_doc_types: [DEED]
+# Name tags that make a lender-side party the trust deed's trustee.
+trustee_tags: [TEE, SUBTEE, SUCTEE]
+# The serial that stands for "no parcel", and the shape of a real one.
+no_serial: "99:999:9999"
+serial_pattern: "^\\d{2}:\\d{3}:\\d{4}$"
+exclude_codes: [DC, DC W, W LN DC, AF DC, A AF DC, W AF DC, M AF DC, MRLAFDC, AF DC W, CEMAFDC,
+                AFDCLET, AFDCWLN, AFDWLNW, PR AFDC, QCDAFDC, PRDEATH, DD, A DD, C DD, DDW,
+                A DDW, DD SAT, MDDCNLN, MED CT, BIRTHCT, CTBIRTH, ABCBRTH, CTMARIG, CMLWMAR,
+                MIL CT, MILCTDS, MIL DIS, CMILDIS, MIL NOT, MIL REL, MIL RPT, MIL RET, MIL SER,
+                HON DIS, MIL GPA]
+# code: {doc_type, grantors: role, grantees: role, ref: instrument_ref type of its Releases link}
+codes:
+  # trust deeds and mortgages
+  D TR: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  TR D: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  S D TR: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  S TR D: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  T TR D: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  F TR D: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  CRDTAGR: {doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  MTGE: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  S MTGE: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  T MTGE: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  A D TR: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  C D TR: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  A TR D: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  C TR D: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  A MTGE: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  MOD AGR: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  TRD MOD: {doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  EXT AGR: {doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  SUB AGR: {doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  SUB TRD: {doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  # releases and assignments of trust deeds and mortgages
+  REC: {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  RSUBTEE: {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  SUB REC: {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  REL: {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  P REC: {doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower, ref: partial_release}
+  P REL: {doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower, ref: partial_release}
+  AS: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  AS MTGE: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  ASSIGN: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  ASSUBTE: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  SUB TEE: {doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  ND: {doc_type: OTHER, grantors: trustee, grantees: borrower}
+  N TEE S: {doc_type: OTHER, grantors: trustee, grantees: borrower}
+  # judgments
+  J LN: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  J DEF: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  J: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  JD: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  AF J: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  F J: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  ABST J: {doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  J LN IS: {doc_type: OTHER, grantors: debtor, grantees: creditor}
+  J LN RE: {doc_type: EXTENSION, grantors: debtor, grantees: creditor, ref: extends}
+  R J LN: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  JS: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  R ABSTJ: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  PR J LN: {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, ref: partial_release}
+  J PREL: {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, ref: partial_release}
+  J AS: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  # federal and state tax liens
+  N FT LN: {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  FED LN: {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  FE TXLN: {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  REFFTLN: {doc_type: EXTENSION, grantors: debtor, grantees: creditor, ref: extends}
+  RELFTLN: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  R FEDLN: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  RFETXLN: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  WNFEDTX: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  PR FTLN: {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, ref: partial_release}
+  DISFTLN: {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, ref: partial_release}
+  TX LN: {doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  TXLN P: {doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  PR TXLN: {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, ref: partial_release}
+  # other liens
+  N LN: {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  ATY LN: {doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  NASMTLN: {doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+  R LN: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  R ATYLN: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  PR LN: {doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, ref: partial_release}
+  LP: {doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  R LP: {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  # deeds
+  WD: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  SP WD: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  QCD: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  DEED: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  GRANT D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  BSALE D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  GIFT D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  TEE D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  PERREPD: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  EXEC D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  ADMIN D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  CONS D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  GRDN D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  SH D: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  TD: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  ATD: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  D FORC: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  WD FORC: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  SPWDFOR: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  QCDFORC: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  WDTRUST: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  # kept from the day list only (no detail page)
+  FN ST: {doc_type: FIXTURE_FILING, grantors: debtor, grantees: creditor}
+  C FN ST: {doc_type: OTHER, grantors: debtor, grantees: creditor}
+  T FN ST: {doc_type: OTHER, grantors: debtor, grantees: creditor}
+  PA: {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  G PA: {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  SP PA: {doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  AFF: {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  AF: {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  CORR AF: {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  SCRIVAF: {doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  O: {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  A O: {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  OD: {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  DECREE: {doc_type: COURT_ORDER, grantors: other, grantees: other}
+  LS: {doc_type: LEASE, grantors: other, grantees: other}
+  MEM LS: {doc_type: LEASE, grantors: other, grantees: other}
+  LPUR CN: {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  NL: {doc_type: OTHER, grantors: other, grantees: other}
+  N: {doc_type: OTHER, grantors: other, grantees: other}
+  NI: {doc_type: OTHER, grantors: other, grantees: other}
+  FARM: {doc_type: OTHER, grantors: other, grantees: other}
+  EAS: {doc_type: OTHER, grantors: other, grantees: other}
+  R/W EAS: {doc_type: OTHER, grantors: other, grantees: other}
+  BLA: {doc_type: OTHER, grantors: other, grantees: other}
+  AGR: {doc_type: OTHER, grantors: other, grantees: other}
+  DECL TR: {doc_type: OTHER, grantors: other, grantees: other}
+  C WD: {doc_type: OTHER, grantors: grantor, grantees: grantee}
+  RC: {doc_type: OTHER, grantors: other, grantees: other}
+  N SPREC: {doc_type: OTHER, grantors: other, grantees: other}
+  TOD: {doc_type: OTHER, grantors: grantor, grantees: grantee}
+terms:
+  url: https://www.utahcounty.gov/disclaimer.html
+  summary: "Utah County Recorder land-records pages, plain GET, no login, CAPTCHA, cookies or fee. Disclaimer: 'Anyone may view, copy or distribute information found within these web pages ... for personal or informational use without owing an obligation to the County if the documents are not modified in any respect'; 'The County may elect to charge a fee for accessing or using information from the County's computer system, or may suspend or discontinue making the information available'; nothing forbids automated access. Access to public records is governed by Utah GRAMA (Utah Code 63G-2). Owner decision 2026-12-09: build it under the 'personal or informational use' terms. www.utahcounty.gov/robots.txt: 'User-agent: * / Disallow:' (allows everything, re-read 2026-12-09). Fetched at most one page a second, detail pages only for the doc types in detail_doc_types."
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free
+  owner_decision: "2026-12-09: owner approved building ut.utah.recorder_index under the site's 'personal or informational use' terms"

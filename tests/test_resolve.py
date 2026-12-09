@@ -218,6 +218,64 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
     assert result["debtors_auto_with_positive_equity"] == 1
 
 
+def test_deeds_of_trust_count_as_mortgages(lake: Path, tmp_path: Path) -> None:
+    """A deed of trust (Utah's security instrument) is netted like a mortgage: open until a
+    release is found, closed by a release that cites it."""
+    _recorder(lake)
+    r = lake / "zz.recorder"
+    docs = [("t_open", "DEED_OF_TRUST", "2022-01-01", 25000.0),
+            ("t_paid", "DEED_OF_TRUST", "2016-01-01", 40000.0),
+            ("t_rec", "RELEASE", "2017-01-01", None)]  # fmt: skip
+    _write(r / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
+         "principal_amount": a} for u, t, d, a in docs])  # fmt: skip
+    _write(r / "instrument_parcel" / "1.parquet",
+           [{"instrument_uid": u, "parcel_uid": "p1"} for u, *_ in docs])  # fmt: skip
+    _write(
+        r / "instrument_party" / "1.parquet",
+        [{"instrument_uid": u, "party_id": "smith", "role": "borrower"} for u, *_ in docs],
+    )
+    _write(r / "instrument_ref" / "1.parquet", [
+        {"from_uid": "t_rec", "to_uid": "t_paid", "ref_type": "releases"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    con = duckdb.connect()
+    status = dict(con.execute(
+        f"SELECT instrument_uid, status FROM '{out.as_posix()}/mortgage_status.parquet'"
+    ).fetchall())  # fmt: skip
+    assert status["t_open"] == "open" and status["t_paid"] == "released_ref"
+    row = con.execute(
+        "SELECT open_mortgages, open_mortgage_amount, equity_est "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
+    ).fetchone()
+    assert row == (5, 395000.0, 105000.0)  # test_open_mortgages_and_equity's 4 + t_open
+
+
+def test_debtor_doc_types_limit_parcel_stand_in_debtors(tmp_path: Path) -> None:
+    """A recorder index names parcels on deeds and trust deeds too: with parcel_on_lien, only
+    the run's debt doc types become a stand-in owner-of debt."""
+    lk = tmp_path / "lake"
+    d, o = lk / "ut.rec", lk / "ut.parcels"
+    _write(d / "instrument" / "0.parquet", [
+        {"instrument_uid": "j1", "source_id": "ut.rec", "doc_type": "TAX_LIEN_STATE",
+         "recorded_on": "2024-01-01", "principal_amount": 500.0},
+        {"instrument_uid": "t1", "source_id": "ut.rec", "doc_type": "DEED_OF_TRUST",
+         "recorded_on": "2024-02-01", "principal_amount": 200000.0}])  # fmt: skip
+    _write(d / "instrument_parcel" / "0.parquet", [
+        {"instrument_uid": "j1", "parcel_uid": "pin1"},
+        {"instrument_uid": "t1", "parcel_uid": "pin1"}])  # fmt: skip
+    _write(d / "instrument_party" / "0.parquet", [
+        {"instrument_uid": "t1", "party_id": "b1", "role": "borrower"}])  # fmt: skip
+    _write(o / "parcel" / "0.parquet", [{"parcel_uid": "pin1", "situs_address_id": None}])
+    out = tmp_path / "out"
+    run(lk, out, ["ut.rec"], ["ut.parcels"], parcel_on_lien=True,
+        debtor_doc_types={"ut.rec": ["TAX_LIEN_STATE"]})  # fmt: skip
+    summary = f"{out.as_posix()}/debtor_summary.parquet"
+    con = duckdb.connect()
+    s = con.execute(f"SELECT debtor_party_id, liens, open_amount FROM '{summary}'").fetchall()
+    assert s == [("owner-of:pin1", 1, 500.0)]
+
+
 LIEN_COLS = ("lien_uid, parcel_uid, county_fips, status, release_uid, release_problem, "
              "legal_form, creditor, attaches_to, restricted, CAST(amount AS DOUBLE), "
              "amount_basis, statutory_deadline, as_of, CAST(citations AS VARCHAR)")  # fmt: skip
@@ -1108,9 +1166,10 @@ def test_a_per_source_doc_type_filter_leaves_other_sources_alone(
 
 
 def test_every_mortgage_source_yields_mortgages_on_parcels() -> None:
-    """A run's mortgage source must give MORTGAGE instruments linked to parcels, or equity
-    netting silently does nothing for that run (the reason the Florida official-records
-    indexes, which carry no parcel ids, are not mortgage sources)."""
+    """A run's mortgage source must give MORTGAGE (or DEED_OF_TRUST, which equity.matching.equity
+    counts as a mortgage) instruments linked to parcels, or equity netting silently does
+    nothing for that run (the reason the Florida official-records indexes, which carry no
+    parcel ids, are not mortgage sources)."""
     from datetime import UTC, datetime
     from pathlib import Path
 
@@ -1127,7 +1186,8 @@ def test_every_mortgage_source_yields_mortgages_on_parcels() -> None:
         rows = list(cls().normalize(Fetched(sid, path.as_uri(), datetime(2025, 12, 31, tzinfo=UTC),
                                             200, path.read_bytes(), "")))  # fmt: skip
         mortgages = {r.row["instrument_uid"] for r in rows
-                     if r.table == "instrument" and r.row["doc_type"] == "MORTGAGE"}  # fmt: skip
+                     if r.table == "instrument"
+                     and r.row["doc_type"] in ("MORTGAGE", "DEED_OF_TRUST")}  # fmt: skip
         linked = {r.row["instrument_uid"] for r in rows if r.table == "instrument_parcel"}
         assert mortgages & linked, f"{sid}: no MORTGAGE linked to a parcel in its fixture"
 

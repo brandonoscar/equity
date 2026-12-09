@@ -22,6 +22,9 @@ Mortgage amounts are the amounts secured when recorded, not today's balance, so 
 an upper bound and equity a lower bound. A mortgage spanning several lots counts once per
 debtor, at its full amount.
 
+A deed of trust (doc_type DEED_OF_TRUST, e.g. the Utah County Recorder's D TR / TR D) counts
+as a mortgage throughout: borrower, release and sale rules are the same.
+
 Equity is only claimed where mortgages were checked: a debtor's equity_est is NULL
 (mortgages_checked false) when any of its matched parcels is in a county (the parcel id's
 FIPS prefix) where the run's recorder sources have no recorded lot at all.
@@ -64,10 +67,12 @@ SELECT * FROM (
     SELECT DISTINCT l.instrument_uid, l.parcel_uid AS lot_uid,
            coalesce(u.to_parcel_uid, l.parcel_uid) AS parcel_uid,
            u.to_parcel_uid IS NOT NULL AS via_unit,
-           i.doc_type, i.recorded_on, i.principal_amount
+           -- A deed of trust (Utah) is the security instrument a mortgage is elsewhere.
+           CASE WHEN i.doc_type = 'DEED_OF_TRUST' THEN 'MORTGAGE' ELSE i.doc_type END
+               AS doc_type, i.recorded_on, i.principal_amount
     FROM m_lot l JOIN m_inst i ON i.instrument_uid = l.instrument_uid
     LEFT JOIN unit_of u ON u.from_parcel_uid = l.parcel_uid
-    WHERE i.doc_type IN ('MORTGAGE', 'RELEASE', 'DEED'))
+    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE', 'DEED'))
 WHERE parcel_uid IN (SELECT parcel_uid FROM matches);
 CREATE TEMP TABLE m_names AS
 SELECT DISTINCT ip.instrument_uid, ip.role, name_key(p.raw_name) AS k
