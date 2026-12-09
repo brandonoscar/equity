@@ -29,14 +29,14 @@ states:
     renewal_keeps_priority: null
     statute: null
     confirmed_by: null
-  AZ:  # TODO(Brandon)
-    judgment_enforceable_years: null
-    lien_years: null
-    renewable: null
-    renewal_years: null
+  AZ:  # accepted 2026-12-09 (statute text read)
+    judgment_enforceable_years: 10
+    lien_years: 10
+    renewable: true
+    renewal_years: 10
     renewal_keeps_priority: null
-    statute: null
-    confirmed_by: null
+    statute: "A.R.S. 12-1551 (10 yrs from entry or renewal; judgments entered on/after 2013-08-03), 12-1612 (renewal affidavit within 90 days before expiry), 12-1611; 33-964(A) (lien 10 yrs from recording under 33-961)"
+    confirmed_by: "Brandon: accepted the statute-checked proposal (config/sol_proposed.yaml, text read 2026-12-09) on 2026-12-09"
   AR:  # TODO(Brandon)
     judgment_enforceable_years: null
     lien_years: null
@@ -277,14 +277,14 @@ states:
     renewal_keeps_priority: null
     statute: "CPLR 5203, 5014 (lien 10 yrs, renewal); 211 (presumed paid at 20)"
     confirmed_by: "Brandon: accepted unverified research (config/sol_proposed.yaml, 2026-11-23) on 2026-11-28; check against the statute"
-  NC:  # promoted from sol_proposed.yaml (unverified research)
-    judgment_enforceable_years: null
+  NC:  # accepted 2026-12-09 (statute text read)
+    judgment_enforceable_years: 10
     lien_years: 10
-    renewable: null
-    renewal_years: null
-    renewal_keeps_priority: null
-    statute: "N.C.G.S. 1-234 (lien 10 yrs from entry); 1-233"
-    confirmed_by: "Brandon: accepted unverified research (config/sol_proposed.yaml, 2026-11-23) on 2026-11-28; check against the statute"
+    renewable: true
+    renewal_years: 10
+    renewal_keeps_priority: false
+    statute: "N.C.G.S. 1-306 (no execution after 10 yrs from entry), 1-47(1) (one action on the judgment within 10 yrs; does not continue the original lien), 1-234 (lien 10 yrs from entry; appeal/stay time excluded); 1-233"
+    confirmed_by: "Brandon: accepted the statute-checked proposal (config/sol_proposed.yaml, text read 2026-12-09) on 2026-12-09"
   ND:  # TODO(Brandon)
     judgment_enforceable_years: null
     lien_years: null
@@ -309,14 +309,14 @@ states:
     renewal_keeps_priority: null
     statute: null
     confirmed_by: null
-  OR:  # TODO(Brandon)
-    judgment_enforceable_years: null
-    lien_years: null
-    renewable: null
-    renewal_years: null
+  OR:  # accepted 2026-12-09 (statute text read)
+    judgment_enforceable_years: 10
+    lien_years: 10
+    renewable: true
+    renewal_years: 10
     renewal_keeps_priority: null
-    statute: null
-    confirmed_by: null
+    statute: "ORS 18.180(3) (civil judgment remedies expire 10 yrs after entry), 18.182 (one extension by certificate, 10 yrs from filing); lien per 18.150/18.152 lasts with the judgment remedies"
+    confirmed_by: "Brandon: accepted the statute-checked proposal (config/sol_proposed.yaml, text read 2026-12-09) on 2026-12-09"
   PA:  # promoted from sol_proposed.yaml (unverified research)
     judgment_enforceable_years: null
     lien_years: 5
