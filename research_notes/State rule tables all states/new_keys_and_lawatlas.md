@@ -69,7 +69,7 @@ Count of non-null values: 15 federal (11 H, 4 M), 15 religious (1 H, 8 M, 6 L "N
   updated Oct. 3, 2025). The corporation may not sell, mortgage or lease (over 5 years) its real property without court
   or AG leave under N-PCL 511/511-a. The text speaks to the corporation's own sale or mortgage. Whether an execution sale,
   or a foreclosure of a judgment lien, against religious-corporation land also needs leave is **not stated**. Case law
-  was not read; this is open for Trey.
+  was not read; this is open for the buyer.
 - **Detroit (MCL 117.4q, 117.4r; official PDFs rendered Dec. 3, 2026).** A blight decision "may be enforced in the same
   manner as a judgment". The city may record it as a lien with the register of deeds. The lien is enforced by charter,
   like a delinquent-tax lien, or by ordinance; it lasts 10 years unless enforcement is begun; and it outranks most later
@@ -127,7 +127,7 @@ Federal sources:
   chapters were not read for FL 617, OH 1715, MI 458, GA 14-5, AL 10A-20, IN, NC 61, SC 33-31, PA 10 P.S. 81 /
   15 Pa.C.S. 5547 or TX. "No statute found" is therefore a low-confidence absence.
 
-### Open questions for Trey
+### Open questions for the buyer
 
 1. NY: does RCL 12 / N-PCL 511 leave apply to a creditor's execution sale or lien foreclosure against
    religious-corporation land, or only to the corporation's own conveyances?

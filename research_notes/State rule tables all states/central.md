@@ -1,6 +1,6 @@
 # State rule tables: Central states (IL, MO, WI, KY, TN, OK)
 
-Research notes for the draft fragments of the state judgment-enforcement rule table (26 rule keys per state, drafts for Trey's approval; every `approved_by` is null). All sources were accessed on 2026-12-05. Every `quote` in the fragments was checked by script against the downloaded text it came from.
+Research notes for the draft fragments of the state judgment-enforcement rule table (26 rule keys per state, drafts for the buyer's approval; every `approved_by` is null). All sources were accessed on 2026-12-05. Every `quote` in the fragments was checked by script against the downloaded text it came from.
 
 Confidence counts per state (out of 26 rules):
 
@@ -56,7 +56,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 - From 1-1-2027, judgments for unpaid medical debt cannot create a lien on the patient's primary residence (12-101 as amended by P.A. 104-490).
 - 12-101 lets a recorded judgment lien be foreclosed like a mortgage, with a 6-month redemption period.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - Does a revived judgment keep its original lien priority? 12-101 says it is a lien "from the time" the revival memorandum is recorded.
 - What is the effective date of P.A. 104-0553? It "takes effect upon becoming law", but the approval date was not read. How does the surplus equity fund interact with liens?
 - Does 13-216 (stay by statutory prohibition) extend the 7-year lien or the 20-year revival limit during a bankruptcy stay?
@@ -85,7 +85,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** nothing blocked. Not read: Supreme Court Rules 74.09 (revival) and 74.12 (assignment of judgments), Kansas City and St. Louis city codes, and Missouri case law on tenancy by the entirety.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Homestead amount.** revisor.mo.gov now shows 513.475 at $40,000, "Effective - 01 Jan 2027" (A.L. 2026 H.B. 1870 merged with S.B. 835 & 1111). `exemptions_proposed.yaml` still says signing is not confirmed. The fragment keeps 15000 (today's amount) and records this in `disagreement`.
 - Does a judgment revived by scire facias (511.370) keep its original lien priority?
 - 516.200 (absence tolling) is annotated as unconstitutional as applied to defendants who leave the state (Bloomquist, Mo. banc 2008). Should it be treated as dead?
@@ -110,7 +110,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 - Wisconsin is a marital property (community property) state under ch. 766. `community_property` is set to true, with a note.
 - No tenancy by the entirety.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - The mirror is dated 2024. Re-check 75.36 (tax deed proceeds) for any later amendment before approval.
 - Does a stay during appeal ("secured on appeal", 806.15(2)(b)) extend the 10-year lien, or only suspend it?
 - Is a bankruptcy stay a delay "by law" under 806.15(2)(a)?
@@ -144,7 +144,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 - `sol_proposed.yaml` gives only the 15-year action-on-judgment period, so a `disagreement` is recorded.
 - Local code enforcement liens outrank all liens except taxes (65.8835), subject to the lienholder-notification system in 65.8836.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - Is there any assignment-of-judgment statute or recording rule? None was found.
 - Does 426.500 (execution-sale excess to the defendant) apply to certificate-of-delinquency foreclosure sales?
 - KRS 381.050 allows survivorship only where it is expressly created. Confirm that this is treated as tenancy by the entirety, and the extent of the creditor-of-one-spouse rule ("Partial").
@@ -176,7 +176,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 - Rule 69.04 lets the judgment be extended for further 10-year periods by motion. No text read extends the lien with it.
 - Condominium associations have a limited priority: 6 months of assessments, capped at 1% of the first mortgage's maximum principal. It is not transferable and ends if assigned (66-27-415(b)(2)(C)). This matters for anyone buying association liens.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - After a Rule 69.04 extension, can the judgment be re-registered for a new lien, and with what priority?
 - 25-5-106 (appeal) refers to "the time for sale" under 25-5-105, which now speaks of lien duration. How do they fit together?
 - Is the bankruptcy automatic stay an "injunction" under 28-1-109?
@@ -205,7 +205,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 - Mortgages cease to be liens 7 years after final maturity unless a Notice of Extension is recorded (46 O.S. 301(B)).
 - County resale surplus: an assignment of the owner's right to excess proceeds made on or after the resale date is invalid (68 O.S. 3131).
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - 706 gives no lien term. The 5-year lien period is read from 735 and 759(C).
 - Does an extended lien keep its original priority?
 - Does a supersedeas stay (990.4) or a bankruptcy stay stop the 735 clock?

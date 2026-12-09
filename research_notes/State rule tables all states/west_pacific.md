@@ -1,6 +1,6 @@
 # State rule tables: West and Pacific states (AK, AZ, HI, NV, OR, WA)
 
-Research notes for the draft fragments of `config/state_rules_proposed.yaml` (26 rule keys per state). All sources were accessed on 2026-12-05. Nothing here is approved: every rule has `approved_by: null` and waits for Trey.
+Research notes for the draft fragments of `config/state_rules_proposed.yaml` (26 rule keys per state). All sources were accessed on 2026-12-05. Nothing here is approved: every rule has `approved_by: null` and waits for the buyer.
 
 Every `quote` in the fragments was checked by script against the statute text downloaded in this session, after whitespace and quote-mark normalization. No mirror was needed: all quotes are from official legislature hosts.
 
