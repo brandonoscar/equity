@@ -148,14 +148,14 @@ def set_fact(deal: dict[str, Any], key: str, value: Any, source: str,
     deal["facts"][key] = {"value": _plain(value), "source": source, "at": _now()}
     if note:
         deal["facts"][key]["note"] = note
-    _log(deal, f"fact {key} = {value!r}" + (f" (was {old['value']!r})" if old else ""))
+    _log(deal, f"fact {key} = {_plain(value)!r}" + (f" (was {old['value']!r})" if old else ""))
 
 
 def decide(deal: dict[str, Any], key: str, value: Any, by: str) -> None:
     if not by or not by.strip():
         raise ValueError("a decision needs --by (who decided)")
     deal.setdefault("decisions", {})[key] = {"value": _plain(value), "by": by, "at": _now()}
-    _log(deal, f"decision {key} = {value!r} by {by}")
+    _log(deal, f"decision {key} = {_plain(value)!r} by {by}")
 
 
 def set_deadline(deal: dict[str, Any], key: str, when: date, source: str) -> None:
@@ -304,16 +304,23 @@ def watch_entries(root: Path = DEALS) -> list[dict[str, Any]]:
 # ---- index lookup -----------------------------------------------------------------------
 
 
-def index_row(con: Any, judgment_ref: str) -> dict[str, Any] | None:
+def index_row(con: Any, judgment_ref: str, parcel_uid: str | None = None) -> dict[str, Any] | None:
     """The judgment row (court_judgments, then judgments_ranked) with its statute dates and
-    collect grade, or None."""
+    collect grade, or None. A judgment matched to several parcels has one row per parcel:
+    take `parcel_uid` when given, else the parcel with the highest value."""
     from equity.search import _has, add_clock, add_collect_grade
 
+    where, args = "judgment_ref = ?", [judgment_ref]
+    if parcel_uid:
+        where, args = where + " AND parcel_uid = ?", [*args, parcel_uid]
     for table in ("court_judgments", "judgments_ranked"):
         if not _has(con, table):
             continue
-        cur = con.cursor().execute(f"SELECT * FROM {table} WHERE judgment_ref = ? LIMIT 1",  # noqa: S608
-                                   [judgment_ref])  # fmt: skip
+        cur = con.cursor().execute(
+            f"SELECT * FROM {table} WHERE {where} "  # noqa: S608
+            "ORDER BY parcel_value DESC NULLS LAST, parcel_uid LIMIT 1",
+            args,
+        )
         got = cur.fetchone()
         if got:
             row = dict(zip([d[0] for d in cur.description], got, strict=True))
@@ -337,7 +344,12 @@ def render_board(deals: list[dict[str, Any]], wf: dict[str, Any]) -> str:
         for d in here:
             f = d.get("facts") or {}
             amt = (f.get("amount_confirmed") or f.get("fjc_amount") or {}).get("value")
-            tag = "confirmed" if f.get("amount_confirmed") else "unconfirmed"
+            kind = (f.get("amount_source_kind") or {}).get("value")
+            tag = (
+                "confirmed"
+                if f.get("amount_confirmed") and kind == "court_document"
+                else "unconfirmed"
+            )
             amt_s = f"${float(amt):,.0f} {tag}" if amt is not None else "amount ?"
             lines.append(f"  {d['id']:<36} {d.get('state') or '?':<3} {amt_s}")
     return "\n".join(lines)
@@ -382,6 +394,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     p = sub.add_parser("new")
     p.add_argument("judgment_ref")
     p.add_argument("--id")
+    p.add_argument("--parcel", help="parcel_uid, when the judgment matches several parcels")
     p.add_argument("--db", type=Path, default=DEFAULT_DB)
     p = sub.add_parser("set")
     p.add_argument("id"), p.add_argument("fact"), p.add_argument("value")
@@ -406,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
 
         con = connect(a.db, read_only=True)
         try:
-            row = index_row(con, a.judgment_ref)
+            row = index_row(con, a.judgment_ref, a.parcel)
         finally:
             con.close()
         if row is None:

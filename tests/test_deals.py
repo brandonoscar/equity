@@ -202,9 +202,13 @@ def test_index_row_reads_court_judgments(tmp_path: Path) -> None:
         'OH' AS state, 'TESTOWNER ALPHA LLC' AS debtor_name, 'C' AS grade,
         'same_name_same_state' AS grade_rule, 'court_judgment' AS debt_kind,
         'COURT_JUDGMENT' AS doc_type, DATE '2024-01-02' AS recorded_on, 250000.0 AS amount,
-        NULL::VARCHAR AS parcel_uid, 'us.fjc.idb.direct.civil_judgments' AS source_id""")
+        p AS parcel_uid, v AS parcel_value, 'us.fjc.idb.direct.civil_judgments' AS source_id
+        FROM (VALUES ('39049-0001', NULL), ('39049-0002', 90000.0),
+                     ('39049-0003', 5000.0)) t(p, v)""")
     row = deals.index_row(con, "us.t:case1")
     assert row and row["debtor_name"] == "TESTOWNER ALPHA LLC" and row["collect_grade"]
+    assert row["parcel_uid"] == "39049-0002"  # one row per parcel: the most valuable one
+    assert deals.index_row(con, "us.t:case1", "39049-0003")["parcel_value"] == 5000.0  # type: ignore[index]
     assert deals.index_row(con, "us.t:none") is None
     d = deals.new_deal(deals.slug(row["debtor_name"]), "us.t:case1", row, deals.workflow())
     assert d["id"] == "testowner-alpha" and yaml.safe_dump(d)  # plain YAML types only
