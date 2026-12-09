@@ -16,6 +16,8 @@ import gzip
 import json
 import sys
 from collections.abc import Callable, Iterator
+from datetime import date, datetime
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -54,9 +56,10 @@ def load_fetched(
     by_table: dict[str, list[dict[str, Any]]] = {}
     for item in adapter.normalize(fetched):
         by_table.setdefault(item.table, []).append(dict(item.row))
-    vesting = list(title_vesting(by_table))
-    if vesting:
-        by_table.setdefault("title_vesting", []).extend(vesting)
+    for table, derive in (("title_vesting", title_vesting), ("value_estimate", value_estimate)):
+        rows = list(derive(by_table))
+        if rows:
+            by_table.setdefault(table, []).extend(rows)
     ordered = [t for t in LOAD_ORDER if t in by_table] + sorted(
         t for t in by_table if t not in LOAD_ORDER
     )
@@ -91,6 +94,55 @@ def title_vesting(by_table: dict[str, list[dict[str, Any]]]) -> Iterator[dict[st
                "tenancy_form": form, "share_pct": share, "share_stated": share is not None,
                "vesting_raw": raw, "valid_from": snap["observed_on"], "valid_to": None,
                **{k: snap[k] for k in PROVENANCE}}  # fmt: skip
+
+
+def _day(value: Any) -> date | None:
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value)[:10]) if value else None
+    except ValueError:
+        return None
+
+
+def value_estimate(by_table: dict[str, list[dict[str, Any]]]) -> Iterator[dict[str, Any]]:
+    """value_estimate rows, as the source gives them (provider = the source): each
+    parcel_assessment's appraised_total (basis appraised) and assessed_value (assessed) as of
+    its valid_from, the source's valuation date; and each DEED's stated price (sale_price, as
+    of its recording) when the fetch names exactly one lot for it. Nominal prices stay: the
+    run drops them (rules.yaml nominal_consideration_max). A valuation date after retrieval
+    is left out; of two values with the same parcel, basis, source and date the first kept is
+    the assessment row loaded first, or the deed with the lowest instrument_uid."""
+    out: dict[tuple[Any, ...], dict[str, Any]] = {}
+
+    def add(parcel: Any, basis: str, as_of: Any, value: Any, prov: dict[str, Any]) -> None:
+        day = _day(as_of)
+        if not parcel or day is None or value is None or Decimal(str(value)) < 0:
+            return
+        retrieved = _day(prov.get("retrieved_at"))
+        if retrieved is not None and day > retrieved:
+            return
+        key = (parcel, basis, prov["source_id"], day)
+        out.setdefault(key, {"parcel_uid": parcel, "basis": basis, "provider": prov["source_id"],
+                             "as_of": day, "value": value,
+                             **{k: prov[k] for k in PROVENANCE}})  # fmt: skip
+
+    for a in by_table.get("parcel_assessment", []):
+        add(a.get("parcel_uid"), "appraised", a.get("valid_from"), a.get("appraised_total"), a)
+        add(a.get("parcel_uid"), "assessed", a.get("valid_from"), a.get("assessed_value"), a)
+    lots: dict[str, set[str]] = {}
+    for link in by_table.get("instrument_parcel", []):
+        lots.setdefault(link["instrument_uid"], set()).add(link["parcel_uid"])
+    deeds = sorted((i for i in by_table.get("instrument", [])
+                    if i.get("doc_type") == "DEED" and i.get("consideration")),
+                   key=lambda i: str(i["instrument_uid"]))  # fmt: skip
+    for d in deeds:
+        lot = lots.get(d["instrument_uid"], set())
+        if len(lot) == 1 and Decimal(str(d["consideration"])) > 0:
+            add(next(iter(lot)), "sale_price", d.get("recorded_on"), d["consideration"], d)
+    yield from out.values()
 
 
 def partitions(adapter: Adapter) -> Iterator[dict[str, str]]:

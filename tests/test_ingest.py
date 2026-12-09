@@ -5,7 +5,7 @@ from __future__ import annotations
 import gzip
 import json
 from collections.abc import Iterator, Mapping
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -117,3 +117,46 @@ def test_owner_strings_that_state_a_form_or_share_become_title_vesting(tmp_path:
     assert rows == [("o1", "entireties", None, False, AT.date()),
                     ("o2", "unknown", 50.0, True, AT.date())]  # fmt: skip
     assert provenance_violations(con, ["title_vesting"]) == []
+
+
+class Values(Tiny):
+    """p1's 2025 roll (appraised and assessed), a 2027 roll after retrieval, a one-lot deed
+    with a price, a two-lot deed and a deed with no price."""
+
+    def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
+        ctx = RecordContext(fetched, "99001", "p1", "row", {"id": "p1"})
+        yield ctx.source_record()
+        yield ctx.fact("parcel", parcel_uid="99001-p1", parid_raw="p1")
+        for year, total, assessed in ((2025, 300000, 120000), (2027, 310000, None)):
+            yield ctx.fact("parcel_assessment", parcel_uid="99001-p1", tax_year=year,
+                           appraised_land=None, appraised_bldg=None, appraised_total=total,
+                           assessed_value=assessed, tax_class=None,
+                           valid_from=f"{year}-01-01", valid_to=None)  # fmt: skip
+        for uid, price, lots in (("k1", 250000, ["99001-p1"]),
+                                 ("k2", 900000, ["99001-p1", "99001-p2"]),
+                                 ("k3", None, ["99001-p1"])):  # fmt: skip
+            yield ctx.fact("instrument", instrument_uid=uid, instrument_number=uid,
+                           book_type=None, book=None, page=None, doc_type_raw="DEED",
+                           doc_type="DEED", recorded_on="2024-05-01", recorded_seq=None,
+                           executed_on=None, consideration=price, principal_amount=None,
+                           max_secured_amount=None, maturity_date=None,
+                           amount_source=None, legal_desc_raw=None)  # fmt: skip
+            for lot in lots:
+                yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=lot,
+                               method="index_parcel_id",
+                               evidence={"source_fields": "lot"})  # fmt: skip
+
+
+def test_rolls_and_one_lot_deed_prices_become_value_estimates(tmp_path: Path) -> None:
+    db = str(tmp_path / "x.duckdb")
+    ingest.run(Values(), db, tmp_path / "raw", [{}], fixed_clock(AT), log=lambda _: None)
+    con = connect(db)
+    rows = con.execute(
+        "SELECT basis, provider, as_of, CAST(value AS DOUBLE) FROM value_estimate "
+        "ORDER BY as_of, basis").fetchall()  # fmt: skip
+    assert rows == [
+        ("sale_price", "test.tiny", date(2024, 5, 1), 250000.0),
+        ("appraised", "test.tiny", date(2025, 1, 1), 300000.0),
+        ("assessed", "test.tiny", date(2025, 1, 1), 120000.0),
+    ]  # the 2027 value is dated after retrieval; k2 names two lots; k3 has no price
+    assert provenance_violations(con, ["value_estimate"]) == []
