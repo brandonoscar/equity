@@ -2610,3 +2610,45 @@ def test_a_stated_share_without_recorder_sources(lake: Path, tmp_path: Path) -> 
         .fetchall()
     }
     assert "stated_share_pct" in cols and "equity_share_est" not in cols
+
+
+def test_recorded_assignments_name_the_latest_assignee(lake: Path, tmp_path: Path) -> None:
+    from equity.rules import searches
+
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": "zz.debts", "doc_type": "ASSIGNMENT",
+         "recorded_on": on, "principal_amount": None}
+        for u, on in (("a1", "2025-03-01"), ("a2", "2025-06-01"),
+                      ("a3", "2025-04-01"))])  # fmt: skip
+    _write(d / "instrument_ref" / "1.parquet", [
+        {"from_uid": "a1", "to_uid": "i1", "ref_type": "assigns"},
+        {"from_uid": "a2", "to_uid": "i1", "ref_type": "assigns"},
+        {"from_uid": "a3", "to_uid": "i3", "ref_type": "assigns"}])  # fmt: skip
+    _write(d / "party" / "1.parquet", [
+        {"party_id": f"x{n}", "raw_name": name, "party_kind": "org", "org_name_norm": name,
+         "address_id": None}
+        for n, name in ((1, "FIRST BUYER LLC"), (2, "NEW HOLDER LLC"),
+                        (3, "LIEN TRUST"))])  # fmt: skip
+    # a3's parties are labeled only PARTY 1 / PARTY 2 (role other): no assignee.
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "a1", "party_id": "x1", "role": "assignee"},
+        {"instrument_uid": "a2", "party_id": "x1", "role": "assignor"},
+        {"instrument_uid": "a2", "party_id": "x2", "role": "assignee"},
+        {"instrument_uid": "a3", "party_id": "x3", "role": "other"}])  # fmt: skip
+    derived = tmp_path / "derived"
+    out = derived / "zz"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    got = {r[0]: r[1:] for r in duckdb.connect().execute(
+        "SELECT claim_uid, assignments, last_assigned_on, assignee_names "
+        f"FROM '{out.as_posix()}/claims.parquet' WHERE claim_uid IN ('i1', 'i2', 'i3')"
+    ).fetchall()}  # fmt: skip
+    assert got == {"i1": (2, date(2025, 6, 1), ["NEW HOLDER LLC"]),
+                   "i2": (0, None, None),
+                   "i3": (1, date(2025, 4, 1), [])}  # fmt: skip
+    spec = searches.load(Path(__file__).parents[1] / "config/searches/open_claims.yaml")
+    searches.run_search(spec, "zz", derived)
+    found = (derived / "zz/searches/open_claims.parquet").as_posix()
+    assert duckdb.connect().execute(
+        f"SELECT assignee_names FROM '{found}' WHERE claim_uid = 'i1'").fetchone() == (
+        ["NEW HOLDER LLC"],)  # fmt: skip

@@ -147,8 +147,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
   claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
-                    signal, date, amount, released, debtor parties and people, and the
-                    creditor of record (see CREDITOR_SQL; assignments not read)
+                    signal, date, amount, released, debtor parties and people, the
+                    creditor of record (see CREDITOR_SQL) and recorded assignments with
+                    the latest assignees (see CLAIM_ASSIGNMENT_SQL)
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -1004,8 +1005,12 @@ SELECT d.instrument_uid AS claim_uid,
        any_value(cc.creditor_names) AS creditor_names,
        any_value(jd.entry_method) AS entry_method,
        any_value(jd.defendant_represented) AS defendant_represented,
-       any_value(ca.attorney_names) AS attorney_names
+       any_value(ca.attorney_names) AS attorney_names,
+       coalesce(any_value(asg.assignments), 0) AS assignments,
+       any_value(asg.last_assigned_on) AS last_assigned_on,
+       any_value(asg.assignee_names) AS assignee_names
 FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
+LEFT JOIN claim_assignment asg ON asg.claim_uid = d.instrument_uid
 LEFT JOIN claim_detail jd ON jd.claim_uid = d.instrument_uid
 LEFT JOIN claim_attorney ca ON ca.claim_uid = d.instrument_uid
 LEFT JOIN debt_form f ON f.source_id = d.source_id
@@ -1020,7 +1025,7 @@ GROUP BY d.instrument_uid;
 # The creditor of record on each debt: the parties a recorded lien names as creditor; for a
 # court judgment, the case's creditors, or, in a court that records only plaintiff and
 # defendant, the plaintiffs of a judgment that runs against the defendant by its type (the
-# same rule that makes the defendants its debtors). Assignments are not read here.
+# same rule that makes the defendants its debtors). Assignments: CLAIM_ASSIGNMENT_SQL.
 CREDITOR_SQL = """
 CREATE OR REPLACE TEMP TABLE claim_creditor AS
 SELECT DISTINCT ip.instrument_uid AS claim_uid, ip.party_id, p.raw_name,
@@ -1059,6 +1064,31 @@ SELECT h.claim_uid, list(DISTINCT p.raw_name ORDER BY p.raw_name)
 FROM c_holder h JOIN c_party p ON p.party_id = h.attorney_party_id
 WHERE h.claim_uid IN (SELECT instrument_uid FROM debtors) AND p.raw_name IS NOT NULL
 GROUP BY h.claim_uid;
+"""
+# Recorded assignments of a debt (an ASSIGNMENT whose index cites it, instrument_ref
+# 'assigns': ACRIS assignments of tax liens and mortgages): how many, the latest one's
+# recording date and the assignees it names (role assignee; none when the index labels its
+# parties only PARTY 1 / PARTY 2). Assignments the index does not tie to the debt (the
+# Florida OR indexes) are not read.
+CLAIM_ASSIGNMENT_SQL = """
+CREATE OR REPLACE TEMP TABLE claim_assignment AS
+WITH a AS (
+    SELECT DISTINCT r.to_uid AS claim_uid, r.from_uid AS assignment_uid, i.recorded_on
+    FROM d_ref r JOIN d_inst i ON i.instrument_uid = r.from_uid
+    WHERE r.ref_type = 'assigns' AND r.to_uid IN (SELECT instrument_uid FROM debtors)
+), last AS (
+    SELECT claim_uid, assignment_uid, recorded_on,
+           count(*) OVER (PARTITION BY claim_uid) AS assignments
+    FROM a
+    QUALIFY row_number() OVER (PARTITION BY claim_uid
+                               ORDER BY recorded_on DESC NULLS LAST, assignment_uid DESC) = 1
+)
+SELECT l.claim_uid, l.assignments, l.recorded_on AS last_assigned_on,
+       coalesce((SELECT list(DISTINCT p.raw_name ORDER BY p.raw_name)
+                 FROM d_ip ip JOIN d_party p ON p.party_id = ip.party_id
+                 WHERE ip.instrument_uid = l.assignment_uid AND ip.role = 'assignee'
+                   AND p.raw_name IS NOT NULL), []) AS assignee_names
+FROM last l;
 """
 WRIT_CREDITOR_SQL = """
 INSERT INTO claim_creditor
@@ -1725,6 +1755,7 @@ def match(
     )
     if _table_exists(con, "c_holder"):
         con.execute(CLAIM_ATTORNEY_SQL)
+    con.execute(CLAIM_ASSIGNMENT_SQL)
     con.execute(CLAIMS_SQL.format(signal_forms=signal))
 
 
