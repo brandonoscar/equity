@@ -1747,6 +1747,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Allegheny's parcel layer has no owner names, but its liens name the parcel (PIN).
     "PA-ALLEGHENY": {"debtors": ["pa.allegheny.sheriff_sales",
                     "pa.allegheny.delinquent_real_estate_taxes",
+                                 "pa.allegheny.conservatorship_filings",
                                  "pa.allegheny.foreclosures", "pa.allegheny.tax_liens",
                                  "pa.pittsburgh.tax_delinquency", "pa.pittsburgh.treasury_sales",
                                  "pa.pittsburgh.pli_violation_citations"],
@@ -1850,7 +1851,9 @@ STATES: dict[str, dict[str, Any]] = {
     "FL": {"debtors": ["fl.hillsborough.or", "fl.dor.tax_warrants", "fl.hernando.or",
                        "fl.putnam.or", "fl.broward.tax_certificates", "fl.lee.nuisance_liens",
                        "fl.miami_dade.code_liens", "fl.miami_dade.code_collections",
-                       "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens"],
+                       "fl.miami_dade.waste_judgments", "fl.miami_dade.building_liens",
+                       "fl.palm_beach.county_held_certificates",
+                       "fl.sarasota.county_held_certificates"],
            # DOR's NAL roll adds homestead flags, values and mailing line 2 to the statewide
            # layer's owners; NAP (tangible personal property) names business owners.
            "owners": ["fl.statewide.parcels", "fl.dor.nal"],
@@ -2158,7 +2161,7 @@ STATES: dict[str, dict[str, Any]] = {
                                 "oh.allen.sheriff_sales",
                                 "oh.cuyahoga.delinquent_taxes", "oh.cuyahoga.forfeited_land_sale",
                                 "oh.franklin.tax_lien_sale", "oh.franklin.delinquent_taxes",
-                                "oh.greene.delinquent_taxes",
+                                "oh.greene.delinquent_taxes", "oh.geauga.delinquent_taxes",
                                 "oh.lorain.delinquent_taxes", "oh.lorain.forfeited_land_sale",
                                 "oh.stark.delinquent_taxes", "oh.stark.foreclosures",
                                 "oh.stark.civil_sales", "oh.summit.delinquent_taxes"],
