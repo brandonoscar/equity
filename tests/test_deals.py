@@ -251,3 +251,35 @@ def test_pacer_list_orders_by_deadline_and_skips_dead_deals() -> None:
     assert plan["max_total"] == 9.0 and plan["max_dockets"] == 6.0
     text = deals.render_pacer(plan, TODAY)
     assert "never by party name" in text and "at most $6.00" in text and "testowner-gamma" in text
+
+
+def test_drop_takes_a_deal_off_the_board_and_reopen_puts_it_back(tmp_path: Path) -> None:
+    root, wf = tmp_path / "deals", _wf()
+    d = _deal()
+    deals.set_deadline(d, "enforce_until", date(2027, 1, 1), "rule")
+    with pytest.raises(ValueError, match="--reason"):
+        deals.drop(d, " ", "Brandon")
+    with pytest.raises(ValueError, match="--by"):
+        deals.drop(d, "paid", "")
+    deals.drop(d, "reported paid (DE 96)", "Brandon")
+    with pytest.raises(ValueError, match="already dropped"):
+        deals.drop(d, "again", "Brandon")
+    assert not deals.is_open(d) and d["dropped"]["stage"] == "lead"
+    assert d["facts"]["fjc_amount"]["value"] == 250000.0  # evidence kept
+    deals.save(d, root)
+    assert deals.watch_entries(root) == []
+    assert deals.due(deals.all_deals(root), 400, TODAY) == []
+    assert deals.pacer_list(deals.all_deals(root), wf, GATE, TODAY)["pulls"] == []
+    board = deals.render_board(deals.all_deals(root), wf)
+    assert "Deals (DRAFT workflow): 0 (+1 dropped)" in board and "reported paid (DE 96)" in board
+    assert "DROPPED" in deals.render_show(d)
+    moved, res = deals.advance(d, wf, GATE, TODAY)
+    assert not moved and res[-1]["check"] == "dropped" and d["stage"] == "lead"
+    with pytest.raises(ValueError, match="--by"):
+        deals.reopen(d, "")
+    deals.reopen(d, "Brandon")
+    assert deals.is_open(d) and "dropped" not in d
+    assert "reopened at stage lead by Brandon" in d["log"][-1]["event"]
+    with pytest.raises(ValueError, match="not dropped"):
+        deals.reopen(d, "Brandon")
+    assert deals.advance(d, wf, GATE, TODAY)[0]

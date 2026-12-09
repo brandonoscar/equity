@@ -40,7 +40,14 @@ uv run python -m equity.deals board           # every deal by stage
 uv run python -m equity.deals next [--days 180]   # deadlines due, and what blocks each deal
 uv run python -m equity.deals show <id>       # facts, sources, deadlines, decisions, log
 uv run python -m equity.deals pacer [--out data/private/deals/pacer-list.md]
+uv run python -m equity.deals drop <id> --reason "<why, with the source>" --by Brandon
+uv run python -m equity.deals reopen <id> --by Brandon
 ```
+
+`drop` takes a deal off the board without deleting anything. The facts, sources and log
+stay, the board lists the deal under "dropped" with its reason, and it leaves the watchlist,
+`next` and `pacer`. Dropping is a decision, so it needs `--by`. `reopen` puts the deal back
+at the stage it was dropped from.
 
 `pacer` reads the deal files and fetches nothing. For each open deal, soonest deadline
 first, it lists the court records (docket report, judgment) that would settle the facts

@@ -11,6 +11,8 @@ deal, the stages and their checks in config/deal_stages.yaml.
     uv run python -m equity.deals next [--days N]  # deadlines and open actions
     uv run python -m equity.deals show <id>        # the deal file as a dossier
     uv run python -m equity.deals pacer [--out F]  # what to pull from PACER, soonest first
+    uv run python -m equity.deals drop <id> --reason R --by NAME   # off the board, kept on file
+    uv run python -m equity.deals reopen <id> --by NAME            # back on the board
 
 A deal file (data/private/deals/<id>.yaml, git-ignored: it names debtors) holds facts, each
 with its value, source and date; owner decisions, each with who made it; deadlines; and a log.
@@ -97,6 +99,33 @@ def all_deals(root: Path = DEALS) -> list[dict[str, Any]]:
 
 def _log(deal: dict[str, Any], event: str) -> None:
     deal.setdefault("log", []).append({"at": _now(), "event": event})
+
+
+def is_open(deal: dict[str, Any]) -> bool:
+    """Neither closed nor dropped: the deal is worked, watched and on the deadline list."""
+    return deal.get("stage") != "closed" and not deal.get("dropped")
+
+
+def drop(deal: dict[str, Any], reason: str, by: str) -> None:
+    """Take a deal off the board without deleting it: its facts, sources and log stay, and
+    reopen() puts it back at the same stage. Dropping is a decision, so it needs who made it."""
+    if not reason or not reason.strip():
+        raise ValueError("a drop needs --reason")
+    if not by or not by.strip():
+        raise ValueError("a drop needs --by (who decided)")
+    if deal.get("dropped"):
+        raise ValueError(f"deal {deal['id']} is already dropped")
+    deal["dropped"] = {"reason": reason, "by": by, "at": _now(), "stage": deal.get("stage")}
+    _log(deal, f"dropped at stage {deal.get('stage')} by {by}: {reason}")
+
+
+def reopen(deal: dict[str, Any], by: str) -> None:
+    if not by or not by.strip():
+        raise ValueError("a reopen needs --by (who decided)")
+    was = deal.pop("dropped", None)
+    if not was:
+        raise ValueError(f"deal {deal['id']} is not dropped")
+    _log(deal, f"reopened at stage {deal.get('stage')} by {by} (dropped for: {was['reason']})")
 
 
 def slug(text: str) -> str:
@@ -265,6 +294,9 @@ def advance(deal: dict[str, Any], wf: dict[str, Any], gate: dict[str, Any],
     res = checks(deal, wf, gate, today)
     ids = stage_ids(wf)
     i = ids.index(deal["stage"])
+    if deal.get("dropped"):
+        why = f"deal is dropped: {deal['dropped'].get('reason')} (reopen it first)"
+        return False, [*res, {"check": "dropped", "status": "blocked", "why": why}]
     if any(r["status"] != "pass" for r in res) or i == len(ids) - 1:
         return False, res
     deal["stage"] = ids[i + 1]
@@ -278,7 +310,7 @@ def due(deals: list[dict[str, Any]], within_days: int,
     today = today or _today()
     out = []
     for d in deals:
-        if d.get("stage") == "closed":
+        if not is_open(d):
             continue
         for key, dl in (d.get("deadlines") or {}).items():
             left = (date.fromisoformat(str(dl["date"])) - today).days
@@ -315,7 +347,7 @@ def pacer_list(deals: list[dict[str, Any]], wf: dict[str, Any], gate: dict[str, 
     hosts = list(cfg.get("court_record_hosts") or [])
     pulls, skipped = [], []
     for d in deals:
-        if d.get("stage") == "closed":
+        if not is_open(d):
             continue
         open_facts: dict[str, str] = {}
         dead = None
@@ -394,7 +426,7 @@ def watch_entries(root: Path = DEALS) -> list[dict[str, Any]]:
     """Watchlist entries for every open deal: the debtor record and the parcel (equity.watch)."""
     out: list[dict[str, Any]] = []
     for d in all_deals(root):
-        if d.get("stage") == "closed":
+        if not is_open(d):
             continue
         if d.get("debtor_ref"):
             out.append({"ref": d["debtor_ref"], "deal": d["id"]})
@@ -437,9 +469,12 @@ def index_row(con: Any, judgment_ref: str, parcel_uid: str | None = None) -> dic
 
 def render_board(deals: list[dict[str, Any]], wf: dict[str, Any]) -> str:
     draft = "" if wf.get("status") == "approved" else " (DRAFT workflow)"
-    lines = [f"Deals{draft}: {len(deals)}"]
+    gone = [d for d in deals if d.get("dropped")]
+    lines = [
+        f"Deals{draft}: {len(deals) - len(gone)}" + (f" (+{len(gone)} dropped)" if gone else "")
+    ]
     for sid in stage_ids(wf):
-        here = [d for d in deals if d.get("stage") == sid]
+        here = [d for d in deals if d.get("stage") == sid and not d.get("dropped")]
         if not here:
             continue
         lines.append(f"\n{sid} - {stage(wf, sid)['title']} ({len(here)})")
@@ -454,6 +489,13 @@ def render_board(deals: list[dict[str, Any]], wf: dict[str, Any]) -> str:
             )
             amt_s = f"${float(amt):,.0f} {tag}" if amt is not None else "amount ?"
             lines.append(f"  {d['id']:<36} {d.get('state') or '?':<3} {amt_s}")
+    if gone:
+        lines.append(f"\ndropped ({len(gone)})")
+        for d in gone:
+            x = d["dropped"]
+            lines.append(
+                f"  {d['id']:<36} at {x.get('stage')}, by {x.get('by')}: {x.get('reason')}"
+            )
     return "\n".join(lines)
 
 
@@ -470,7 +512,11 @@ def render_show(deal: dict[str, Any]) -> str:
     lines = [f"# Deal {deal['id']} (stage {deal['stage']})", "",
              f"judgment {deal.get('judgment_ref')}", f"debtor {deal.get('debtor_name')} "
              f"[{deal.get('debtor_ref')}], parcel {deal.get('parcel_uid')}, state "
-             f"{deal.get('state')}", "", "## Facts"]  # fmt: skip
+             f"{deal.get('state')}", ""]  # fmt: skip
+    if deal.get("dropped"):
+        x = deal["dropped"]
+        lines += [f"DROPPED {x.get('at')} by {x.get('by')}: {x.get('reason')}", ""]
+    lines.append("## Facts")
     for k, f in (deal.get("facts") or {}).items():
         lines.append(
             f"- {k}: {f['value']!r} - {f['source']}" + (f" ({f['note']})" if f.get("note") else "")
@@ -513,6 +559,13 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     sub.add_parser("board")
     p = sub.add_parser("next")
     p.add_argument("--days", type=int, default=180)
+    p = sub.add_parser("drop")
+    p.add_argument("id")
+    p.add_argument("--reason", required=True)
+    p.add_argument("--by", required=True)
+    p = sub.add_parser("reopen")
+    p.add_argument("id")
+    p.add_argument("--by", required=True)
     p = sub.add_parser("pacer")
     p.add_argument("--out", type=Path, help="also write the list here (keep it under data/private)")
     a = ap.parse_args(argv)
@@ -550,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         for x in due(deals, a.days):
             print(f"{x['days_left']:>6} days  {x['date']}  {x['deal']}: {x['deadline']}")
         for d in deals:
-            if d.get("stage") != "closed":
+            if is_open(d):
                 open_ = [r for r in checks(d, wf, gate) if r["status"] != "pass"]
                 print(
                     f"\n{d['id']} [{d['stage']}]: "
@@ -579,6 +632,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         decide(deal, a.key, parse_value(a.value), a.by)
     elif a.cmd == "deadline":
         set_deadline(deal, a.key, a.date, a.source)
+    elif a.cmd == "drop":
+        drop(deal, a.reason, a.by)
+    elif a.cmd == "reopen":
+        reopen(deal, a.by)
     save(deal, a.root)
     print(f"saved {a.id}")
     return 0
