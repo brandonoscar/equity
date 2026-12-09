@@ -297,14 +297,20 @@ def pull_snapshots(store: Store, lake: Path, sources: list[str]) -> int:
     return sum(pull_dir(store, f"{src}/_snapshots", lake / src / "_snapshots") for src in sources)
 
 
-def push_dir(store: Store, local: Path, prefix: str) -> int:
+def push_dir(store: Store, local: Path, prefix: str, too_big: list[str] | None = None) -> int:
     """Upload every file under `local` to <prefix>/<relative path> (match results for a state,
-    built on a machine that keeps nothing). Returns files uploaded."""
+    built on a machine that keeps nothing). Returns files uploaded. A file over MAX_BYTES is
+    not sent (storage refuses it): its path is added to `too_big`, as push() reports them."""
     if not re.fullmatch(r"[a-z0-9_]+(/[a-z0-9_-]+)*", prefix):
         raise ValueError(f"bad storage prefix {prefix!r}")
     n = 0
     for path in sorted(p for p in local.rglob("*") if p.is_file()):
-        store.upload(f"{prefix}/{path.relative_to(local).as_posix()}", path)
+        key = f"{prefix}/{path.relative_to(local).as_posix()}"
+        if path.stat().st_size > MAX_BYTES:
+            if too_big is not None:
+                too_big.append(key)
+            continue
+        store.upload(key, path)
         n += 1
     return n
 
@@ -350,7 +356,11 @@ def main(argv: list[str]) -> int:
         print(f"pulled {pull_snapshots(store, lake, args.sources)} snapshot files")
         return 0
     if args.cmd == "push-dir":
-        print(f"uploaded {push_dir(store, Path(args.local), args.prefix)} files")
+        big: list[str] = []
+        print(f"uploaded {push_dir(store, Path(args.local), args.prefix, big)} files, "
+              f"too big {len(big)}", flush=True)  # fmt: skip
+        for name in big:
+            print(f"too big for storage: {name}", flush=True)
         return 0
     if args.cmd == "pull-state":
         print(f"pulled {pull_state(store, lake, only)} state files")

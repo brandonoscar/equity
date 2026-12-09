@@ -209,6 +209,17 @@ def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None 
         "flags": flags,
     }
     sheet["unknown"] = unknowns(sheet)
+    from equity.collect_grade import add_collect_grade
+    from equity.search import add_clock
+
+    graded = add_collect_grade(con, add_clock([dict(r) for r in rows], as_of))
+    best = min(graded, key=lambda r: "ABCDF".index(r["collect_grade"]))
+    sheet["collect"] = {
+        "grade": best["collect_grade"],
+        "rubric": best["collect_rubric"],
+        "parcel_uid": best.get("parcel_uid"),
+        "checks": best["collect_checks"],
+    }
     return sheet
 
 
@@ -305,3 +316,10 @@ def print_sheet(s: dict[str, Any]) -> None:  # pragma: no cover - CLI output
           f"{f['same_name_bankruptcies']}, deceased {f['deceased_flag']}, gate "
           f"{f['gate_eligible']}")  # fmt: skip
     print("  unknown  " + "\n           ".join(s["unknown"]))
+    col = s.get("collect")
+    if col:
+        draft = " DRAFT" if col["rubric"] != "approved" else ""
+        print(f"  collect  grade {col['grade']}{draft} (config/collect_grade.yaml), "
+              f"best parcel {col['parcel_uid'] or '-'}")  # fmt: skip
+        for c in col["checks"]:
+            print(f"           {c['status']:<8} {c['check']:<15} {c['fact']}")

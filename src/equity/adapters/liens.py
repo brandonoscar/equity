@@ -116,7 +116,9 @@ Config keys:
                       <prefix>line1/city/state/zip (the whole text stays line1 when it does
                       not split that way)
   zip_member          file apis: the download is a zip; read this member (matched on its file
-                      name, any case) as the file
+                      name, any case; shell wildcards allowed for a name that carries the
+                      issue date, e.g. 'OpenCertificates*.xlsx': the first match in name order) as
+                      the file
   positive_amount     file apis: true drops rows whose amount is blank or zero (a list that
                       keeps paid-off parcels at 0.00)
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
@@ -202,6 +204,7 @@ parcel was entered) names no lot.
 from __future__ import annotations
 
 import csv
+import fnmatch
 import html
 import io
 import json
@@ -1169,8 +1172,9 @@ class LienAdapter(Adapter):
         member = cfg.get("zip_member")
         if member:
             with zipfile.ZipFile(io.BytesIO(content)) as z:
-                names = [n for n in z.namelist()
-                         if n.rsplit("/", 1)[-1].lower() == str(member).lower()]  # fmt: skip
+                names = sorted(n for n in z.namelist()
+                               if fnmatch.fnmatchcase(n.rsplit("/", 1)[-1].lower(),
+                                                      str(member).lower()))  # fmt: skip
                 if not names:
                     raise LienConfigError(f"{self.source_id}: {member} not in the zip")
                 content = z.read(names[0])

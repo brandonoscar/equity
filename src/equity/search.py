@@ -1176,6 +1176,13 @@ def judgments_from(con: duckdb.DuckDBPyConnection) -> str:
     return "judgments_ranked"
 
 
+def add_collect_grade(con: duckdb.DuckDBPyConnection,
+                      rows: list[dict[str, Any]]) -> list[dict[str, Any]]:  # fmt: skip
+    from equity.collect_grade import add_collect_grade as add
+
+    return add(con, rows)
+
+
 def add_clock(rows: list[dict[str, Any]], as_of: date | None = None) -> list[dict[str, Any]]:
     """Each row's last day to enforce and last day of the lien under the confirmed state rule
     (config/sol.yaml, equity.collect.clock), and days left to each; null with no rule."""
@@ -1202,6 +1209,8 @@ def judgments(
     include_satisfied: bool = False,
     include_expired: bool = False,
     as_of: date | None = None,
+    collect_grades: Iterable[str] = ("A", "B", "C", "D"),
+    min_value: float | None = None,
 ) -> list[dict[str, Any]]:
     """Open judgments backed by the debtor's property, best recoverable first, then largest:
     the stored judgments table (search_index.store_judgments: recorded judgment liens of
@@ -1211,9 +1220,14 @@ def judgments(
     and refs. kinds filters debt_kind (court_judgment: court money judgments only). A court
     judgment whose docket records a satisfaction or a vacatur is left out unless
     include_satisfied; one whose last day to enforce (add_clock, as of as_of or today) has
-    passed is left out unless include_expired (no confirmed rule: kept). Restricted kinds and
+    passed is left out unless include_expired (no confirmed rule: kept). Each row carries its
+    collect grade and checklist (equity.collect_grade, a DRAFT search setting); only rows whose
+    collect grade is in collect_grades are kept (F, a failed check, is left out by default).
+    Restricted kinds and
     names on a suppression list are left out. Raises
-    LookupError when the index has no judgments table (compact builds it)."""
+    LookupError when the index has no judgments table (compact builds it). min_amount and
+    min_value (parcel value) are search settings: a row whose amount or value is not in the
+    source is left out by them, never assumed to meet them."""
     src = judgments_from(con)
     conds, params = [f"grade IN {_in(grades)}"], list[Any]()
     if state:
@@ -1222,6 +1236,9 @@ def judgments(
     if min_amount is not None:
         conds.append("amount >= ?")
         params.append(min_amount)
+    if min_value is not None:
+        conds.append("parcel_value >= ?")
+        params.append(min_value)
     if creditor_type:
         conds.append("creditor_type = ?")
         params.append(creditor_type)
@@ -1233,7 +1250,9 @@ def judgments(
         conds.append("satisfied_on IS NULL AND vacated_on IS NULL")
     where = " AND ".join(conds) + not_restricted("source_id")
     keys = suppression_keys()
-    cur = con.execute(f"""
+    wanted = {g.upper() for g in collect_grades}
+    # its own cursor: the collect grade queries con between batches
+    cur = con.cursor().execute(f"""
         SELECT * FROM {src} WHERE {where}
         ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST,
                  parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
@@ -1242,7 +1261,8 @@ def judgments(
     while len(out) < limit and (rows := cur.fetchmany(500)):
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
-        out += [r for r in batch if include_expired or (r.get("enforce_days_left") or 0) >= 0]
+        batch = [r for r in batch if include_expired or (r.get("enforce_days_left") or 0) >= 0]
+        out += [r for r in add_collect_grade(con, batch) if r["collect_grade"] in wanted]
     return out[:limit]
 
 
@@ -1273,6 +1293,15 @@ def _print_judgments(rows: list[dict[str, Any]]) -> None:
             f"homestead {r['homestead']}; deeds after {r['deeds_after_debt']}; "
             f"name records {r['name_records_in_state']}"
         )
+        if r.get("collect_grade"):
+            draft = " DRAFT" if r.get("collect_rubric") != "approved" else ""
+            fails = [c["check"] + ": " + c["fact"] for c in r["collect_checks"]
+                     if c["status"] == "fail"]  # fmt: skip
+            print(
+                f"     collect grade {r['collect_grade']}{draft}; "
+                + (f"fails {'; '.join(fails)}; " if fails else "")
+                + f"missing {', '.join(r['collect_missing']) or 'nothing'}"
+            )
         print(f"     -> {r['judgment_ref']}  debtor {r['debtor_ref']}")
 
 
@@ -1505,9 +1534,15 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         help="one judgment's collectability sheet (clock, state law, owners)",
     )
     ap.add_argument("--min-amount", type=float)
+    ap.add_argument("--min-value", type=float, help="with --judgments: minimum parcel value")
     ap.add_argument("--grades", default="A", help="with --judgments: grades, e.g. ABC")
     ap.add_argument(
         "--court-only", action="store_true", help="with --judgments: court money judgments only"
+    )
+    ap.add_argument(
+        "--collect-grades",
+        default="ABCD",
+        help="with --judgments: collect grades to keep (A-D, F for failed checks)",
     )
     ap.add_argument(
         "--include-expired",
@@ -1597,7 +1632,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
                              args.min_amount, args.creditor_type, tuple(args.grades.upper()),
                              limit=args.limit,
                              kinds=("court_judgment",) if args.court_only else None,
-                             include_expired=args.include_expired, as_of=args.as_of)  # fmt: skip
+                             include_expired=args.include_expired, as_of=args.as_of,
+                             min_value=args.min_value,
+                             collect_grades=tuple(args.collect_grades.upper()))  # fmt: skip
         except LookupError as e:
             print(e, file=sys.stderr)
             return 1
