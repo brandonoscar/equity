@@ -1,7 +1,9 @@
 """Mortgage status on matched parcels, and estimated equity per debtor (exact rules, no AI).
 
 Runs after equity.matching.resolve has built `matches`, `parcel_value` and `debtor_summary`
-on the same connection. Recorder sources (ACRIS) give mortgages, satisfactions and deeds with
+on the same connection. A deed of trust (the security instrument in Texas, California and
+other deed-of-trust states) is a mortgage here: every rule below treats DEED_OF_TRUST as
+MORTGAGE. Recorder sources (ACRIS) give mortgages, satisfactions and deeds with
 their lots and parties. Only a recorded release closes a mortgage (decision 2026-12-01,
 replacing the 2026-11-22 payoff and sale rules), matched to it in one of two ways:
 
@@ -67,12 +69,12 @@ SELECT * FROM (
            i.doc_type, i.recorded_on, i.principal_amount
     FROM m_lot l JOIN m_inst i ON i.instrument_uid = l.instrument_uid
     LEFT JOIN unit_of u ON u.from_parcel_uid = l.parcel_uid
-    WHERE i.doc_type IN ('MORTGAGE', 'RELEASE', 'DEED'))
+    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE', 'DEED'))
 WHERE parcel_uid IN (SELECT parcel_uid FROM matches);
 CREATE TEMP TABLE m_names AS
 SELECT DISTINCT ip.instrument_uid, ip.role, name_key(p.raw_name) AS k
 FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
-WHERE ip.role IN ('borrower', 'grantee')
+WHERE ip.role IN ('borrower', 'grantee', 'lender')
   AND ip.instrument_uid IN (SELECT instrument_uid FROM m_docs)
   AND name_words(name_key(p.raw_name)) >= 2;
 CREATE TEMP TABLE cited AS
@@ -82,7 +84,8 @@ FROM m_ref r WHERE r.ref_type = 'releases';
 -- borrower name and that no release cites: one mortgage per release.
 CREATE TEMP TABLE party_release AS
 SELECT s.instrument_uid AS release_uid, m.instrument_uid AS mortgage_uid
-FROM m_docs s JOIN m_docs m ON m.lot_uid = s.lot_uid AND m.doc_type = 'MORTGAGE'
+FROM m_docs s JOIN m_docs m ON m.lot_uid = s.lot_uid
+                           AND m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
                            AND m.recorded_on <= s.recorded_on
 WHERE s.doc_type = 'RELEASE'
   AND s.instrument_uid NOT IN (SELECT release_uid FROM cited)
@@ -110,7 +113,7 @@ SELECT m.instrument_uid, m.lot_uid, m.parcel_uid, m.via_unit, m.recorded_on, m.p
                              AND b.k = g.k
               WHERE g.instrument_uid = d.instrument_uid AND g.role = 'grantee'))
          THEN 'sold_since' END AS signal
-FROM m_docs m WHERE m.doc_type = 'MORTGAGE';
+FROM m_docs m WHERE m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST');
 CREATE TEMP TABLE debtor_mortgages AS
 SELECT x.debtor_party_id, count(*) AS open_mortgages,
        sum(x.principal_amount) AS open_mortgage_amount,

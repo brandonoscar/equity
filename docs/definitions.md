@@ -8,7 +8,7 @@ and how it is worked out. The rule for what may be stored (owner decision, 2026-
    definition to the same rows would get. Each row names its rule, version and the rows it
    used. No opinion words ("good", "suspicious", "nominal", "insider", "lead", "expired").
 3. **Searches:** thresholds, rankings and screens (a $30K minimum, "nominal" consideration,
-   Trey's ordering) are saved searches over 1 and 2. They are never stored as data.
+   the buyer's ordering) are saved searches over 1 and 2. They are never stored as data.
 
 Test for a stored category: two people reading its definition would always assign the same
 value. If they could disagree, store the inputs and let a search decide.
@@ -19,13 +19,16 @@ stored. The dates and the cited statute are, so a search can compare them.
 ## Categories
 
 ### Debt kinds (`config/debt_kinds.yaml`)
-Each source has one kind; each kind has three attributes:
+Each source has one kind; each kind has three attributes. Claim totals (`people.open_claim_count`,
+`open_claim_amount`) leave out the pointer and signal forms `compiled_list`, `loan_record` and
+`court_case` (counted in `open_signal_count`); `open_amount` still adds every unreleased debt.
 | Attribute | Values | Meaning |
 |---|---|---|
 | `legal_form` | `court_judgment` | a money judgment entered by a court |
 | | `administrative_finding` | liability found by an administrative hearing body |
 | | `administrative_order` | an agency order assessing a penalty or debt |
-| | `tax_warrant` | a state tax (or child-support) warrant docketed with a judgment's effect |
+| | `tax_warrant` | a state tax warrant docketed with a judgment's effect |
+| | `child_support_warrant` | a state warrant for past-due child support (restricted) |
 | | `recorded_lien` | a lien recorded in land records or a lien registry |
 | | `recorded_mortgage` | a mortgage or deed of trust |
 | | `municipal_charge` | a city charge on a property, not stated to be recorded as a lien |
@@ -35,9 +38,11 @@ Each source has one kind; each kind has three attributes:
 | `creditor` | `private` / `government` / `any` | who the source's creditors are: only private parties, only government bodies, or either (then read the creditor party) |
 | `attaches_to` | `person` / `property` / `both` | whether the debt is stated against a person, a parcel, or either |
 
-`restricted_kinds`: kinds in a privacy category (child support, medical). Shown on a parcel's
-lien list only; never in exports, letters or searches across people (the search tooling's
-filters: docs/search.md "Restricted debt kinds").
+`restricted_kinds`: kinds in a privacy category (child support, medical); now
+`child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
+searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
+and the search tooling's filters keep them out of searches (docs/search.md "Restricted debt
+kinds").
 
 ### Lien status (`lien_status.status`)
 | Value | Definition |
@@ -58,13 +63,16 @@ life under the cited, owner-approved state rule. Empty when no rule is loaded.
 | `possible` | same normalized name only |
 | `rejected` | a person or rule decided the records are different parties |
 Each decision stores which fields agreed (`evidence`) and who or what decided.
+A run writes one decision per match (`equity.matching.decisions`): a rule's `auto` is `confirmed`, its `review` is `likely`; no rule writes `possible` or `rejected`. `match_decision_log.parquet` keeps every run's decisions append-only: a rule decision a later run no longer makes gets `superseded_at`, and a person's decision is never superseded by a rule.
 
 ### Other stored categories
 | Column | Definition |
 |---|---|
-| `title_vesting.tenancy_form` | the form of ownership the deed or roll states: `entireties`, `joint_survivorship`, `in_common`, `community`, `community_survivorship`, `life_estate`, `remainder`, `trust`, `company`, `estate`, `sole`; `spouses` when it says the owners are married (H/W, ET UX) without naming a form; `unknown` when it states nothing |
-| `title_vesting.share_stated` | the deed states the owner's share; `share_pct` is empty otherwise (never an assumed equal split) |
+| `title_vesting.tenancy_form` | the form of ownership the deed or roll states: `entireties`, `joint_survivorship`, `in_common`, `community`, `community_survivorship`, `life_estate`, `remainder`, `trust`, `company`, `estate`, `sole`; `spouses` when it says the owners are married (H/W, ET UX) without naming a form; `unknown` when it states nothing. From a roll's owner string (ingest.title_vesting) one plain name is `unknown`, never `sole`, and `valid_from` is the roll's date |
+| `title_vesting.share_stated` | the deed or owner string states the owner's share ("1/2 INT", "UND 1/3", "25%"); `share_pct` is empty otherwise (never an assumed equal split) |
+| `debtor_summary.equity_share_est` | `equity_est` times `stated_share_pct`: the share every parcel the debtor is matched to states for the matched owner (latest roll); empty when any parcel states none or the shares differ (never an assumed split) |
 | `instrument_terms.amount_basis` | `actual`: the amount is printed in the record; `estimated`: computed from printed numbers, method in `amount_method`; `unknown`: no amount printed |
+| `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge) |
 | `value_estimate.basis` | `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, as the source labels it; never converted or adjusted |
 | `judgment_detail.entry_method` | as the docket states it: `default`, `consent`, `agreed`, `summary`, `trial`, `arbitration_award`, `confession`, `other`, `unknown` |
 | `judgment_detail.court_level` | the court's level from its name: `small_claims`, `justice`, `municipal`, `county`, `district`, `circuit`, `superior`, `federal_district`, `federal_bankruptcy`, `administrative`, `other` |
@@ -90,12 +98,13 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
 | `lien_age_days` | lien | number | as-of date minus the lien's recording (or entry) date |
+| `lis_pendens_age_days` | lis pendens | number | as-of date minus the lis pendens' recording date (released or not; case activity is not loaded) |
 | `days_past_maturity` | mortgage | number | as-of date minus the maturity date printed on the mortgage |
 | `lien_recorded_during_debtor_ownership` | lien × parcel | yes/no | the lien's recording date falls inside an ownership period of a debtor on the parcel (deed history) |
 | `deed_out_days_after_lien` | lien × parcel | number | days from the lien's recording to the deed conveying the parcel out of the debtor |
 | `release_after_deed_out` | lien × parcel | yes/no | a release of the lien was recorded after that deed |
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
-| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, abstract, certificate or transcript recorded in the parcel's county |
+| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written only for counties whose land-record filings the judgment's source loads (elsewhere: unknown, no row) |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
 | `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
 | `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
@@ -108,14 +117,25 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
-| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded |
+| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings) |
 | `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, satisfied, released or vacated by the docket or a recorded document |
 | `judgments_assigned` / `judgments_renewed` | entity | number | of those judgments, the ones a record says were assigned to a new holder, or renewed or revived; zero means none is loaded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
+| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself) or `debtor_company` (a company the debtor is linked to at confirmed level) |
+| `lender_registry_status` | instrument × business | text | the registry status (as printed: active, inactive, dissolved, ...) of the one registry entity a mortgage lender's name names |
+| `mortgage_later_instrument` | instrument × instrument | text | the ref type of a document recorded against a mortgage that does not close it: `partial_release`, `assigns`, `modifies`, `extends`, `subordinates`, `corrects`, `re_records`, `substitutes_trustee` |
+| `same_lender_mortgage_days_from_release` | instrument × instrument | number | for a released mortgage: the later mortgage on one of its lots from a lender with the same name key, the one nearest the release; its recording date minus the release's (negative when recorded first) |
+| `company_formed_after_debt` | debt × business | number | days from a debt to the formation of a registry entity run (member, manager, officer, director) by the person debtor (auto rule) or by a person who runs the debtor's own company at the same address; rule suffix `debtor_officer` / `shared_officer` |
+| `debtor_address_at_company_parcel` | party × parcel | yes | the debtor's own address is the situs address of a parcel one of the debtor's companies (auto rule) owns |
+| `homestead_exemption_on_parcel` | parcel | yes/no | the latest assessment year with a homestead value says homestead, for a parcel linked to a person at confirmed level |
+| `grantee_resold_days_after` | instrument × instrument | number | for a deed a debtor granted: days to the first later deed of the same parcel in which one of its grantees is a grantor |
+| `company_control_people` | business | number | distinct people (name key of two or more words) a registry lists as member, manager, officer or director of a debtor's company (auto rule); 1 is a single-person company as far as the registry shows |
+| `obligor_class` | party | text | `public`, `religious` or `nonprofit`: the first class in `config/derived_facts.yaml` `obligor_class` whose pattern is in a non-person debtor's name |
+| `owner_tenancy` | parcel | text | the form of ownership the owner string states (entireties, joint_survivorship, in_common, life_estate, community, spouses), as written; no row when it states none |
 | `owner_sources_disagree` | parcel | yes/no | two owner sources give different owner names for the same date |
 | `name_frequency_in_state` | party | number | distinct parties in the state's loaded sources with the same normalized name |
-| `holder_registry_status` | claim holder | text | the holder company's registry status (active, dissolved, revoked) on the as-of date |
+| `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
 
@@ -138,23 +158,38 @@ each computation in full). Points the one-line definitions above leave open:
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.
 - **as_of** is the latest recording or entry date among the run's debts, deeds and mortgages.
-- **Not computed yet**, for want of data: `judgment_recorded_in_parcel_county`,
-  `parcel_acquired_days_after_judgment_recorded`, `counties_with_judgment_recorded`
-  (judgment filings by county are not loaded), the four sale and surplus facts (no forced
-  sales or surplus claims loaded), `holder_registry_status` (no claim holders loaded) and
-  `index_document_mismatch` (no document images).
+- **Not computed yet**, for want of data: `parcel_acquired_days_after_judgment_recorded`
+  (the debtor's deed into the parcel: the Florida indexes that record Citrus judgments carry no
+  parcel id), the four sale and surplus facts (no forced
+  sales or surplus claims loaded) and `index_document_mismatch` (no document images).
 
 ## Searches (where opinion lives)
 Saved searches are files in `config/searches/` (one per search: its parameters and one
 SELECT over a run's tables), run by `equity.rules.searches` into
-`data/derived/<run>/searches/<name>.parquet`. Examples of Trey's screens, written as searches:
+`data/derived/<run>/searches/<name>.parquet`. Examples of the buyer's screens, written as searches:
 | Screen | Search |
 |---|---|
 | Expired but never released | `lien_status.status = no_release_found` and `days_to_deadline < 0` (or `days_past_maturity > N`) |
 | Lien that may have survived a sale | `lien_recorded_during_debtor_ownership` and `deed_out_days_after_lien > 0` and not `release_after_deed_out` |
-| Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel |
+| Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
 | More than one home | `residential_parcels_owned > 1` |
+| Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
+| Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
+| Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
+| Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
+| Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
+| Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
+| Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
+| Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |
+| Transferred, then sold on | `grantee_resold_days_after` on a deed to a tied grantee (`transfer_then_resale`) |
+| Claim-per-row lead list | unpaid claims in `claims.parquet` (`is_claim`, not `released`), largest balance then oldest (`open_claims`; `min_amount` a setting) |
+| One creditor's claims summed | unpaid claims grouped by the creditor of record's name as written (`claims_by_creditor`; `min_total` a setting) |
+| Default judgment on owned land | unpaid court judgment with `entry_method = default` (from `judgment_detail`) and an auto-matched parcel, largest first, with `defendant_represented` (`default_judgments_on_owned_land`; `min_amount` a setting) |
+| Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; a continuation the source does not load can have moved the date; `min_days_past_lapse` a setting) |
+| Review queue by value | review-only matches (`likely`), largest parcel value first, then lien amount (`review_by_value`; `min_value` a setting) |
+| One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
-| Lead minimum | claim amount ≥ $30,000 (a search setting, not stored) |
+| Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
+| Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

@@ -9,7 +9,8 @@ as one bz2 CSV per snapshot on a public S3 bucket (config/courts_federal/...yaml
 Kept: judgments for the plaintiff that are monetary awards with an amount, and a parseable
 termination date (the filter in `kept`). The plaintiff is the judgment creditor and the
 defendant the debtor. Each kept IDB record becomes one court_case, its two parties and one
-money judgment entered on the termination date.
+money judgment entered on the termination date, with its entry method (default, consent,
+trial...) read from the disposition code.
 
 The FJC publishes the same IDB itself (fjc_idb_direct.py, us.fjc.idb.direct.civil_judgments),
 with judgments terminated after CourtListener's copy stops. That source wins: a kept row whose
@@ -47,10 +48,13 @@ from equity.adapters.http import PoliteClient
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
 from equity.matching.orgs import classify, clean
+from equity.schema.enums import VOCABULARIES
 from equity.schema.ids import stable_id
 
 CONFIG = "courts_federal/us.fjc.idb.civil_judgments.yaml"
 SNAPSHOT = re.compile(r"fjc-integrated-database-(\d{4})-(\d{2})-(\d{2})\.csv\.bz2$")
+# IDB pro se codes that name pro se defendants: 2 defendants only, 3 both sides.
+PRO_SE_DEFENDANTS = frozenset({"2", "3"})
 _ISO = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
 # "SMITH, ET AL" / "ACME CO ETAL" / "DOE, ET. AL." / "ROE, ET ALS", and the same marker cut
 # short by the ~30-character name limit when a comma leads it ("..., ET" / "..., ET A").
@@ -70,6 +74,7 @@ class IDBConfig:
     amount_unit: int
     amount_floor_code: str
     terms: Mapping[str, Any]
+    entry_methods: Mapping[str, str]
 
 
 @cache
@@ -87,7 +92,40 @@ def load_config() -> IDBConfig:
         amount_unit=int(d["amount_unit"]),
         amount_floor_code=str(d["amount_floor_code"]),
         terms=dict(d["terms"]),
+        entry_methods=_entry_methods(d.get("entry_methods") or {}),
     )
+
+
+def _entry_methods(raw: Mapping[Any, Any]) -> dict[str, str]:
+    known = VOCABULARIES[("judgment_detail", "entry_method")]
+    out = {str(k): str(v) for k, v in raw.items()}
+    bad = sorted(v for v in out.values() if v not in known)
+    if bad:
+        raise ValueError(f"{CONFIG}: unknown entry_methods {bad}")
+    return out
+
+
+def judgment_detail(
+    ctx: RecordContext,
+    judgment_uid: str,
+    disposition: str | None,
+    pro_se: str | None,
+    cfg: IDBConfig,
+) -> NormalizedRow:
+    """The judgment's entry method, read from the IDB disposition code (config
+    entry_methods; a code not listed is 'unknown'), in a federal district court. A pro se
+    code naming pro se defendants (2 defendants, 3 both) is defendant_represented false; the
+    other codes say only that no defendant filed pro se (represented, or never appeared), so
+    they leave it unknown."""
+    code = (disposition or "").strip()
+    alone = (pro_se or "").strip() in PRO_SE_DEFENDANTS
+    return ctx.fact(
+        "judgment_detail", judgment_uid=judgment_uid,
+        entry_method=cfg.entry_methods.get(code, "unknown"), court_level="federal_district",
+        service_method=None, served_on=None, defendant_appeared=None,
+        defendant_represented=False if alone else None, vacate_motion_on=None,
+        vacate_result=None, appeal_filed_on=None, appeal_result=None,
+    )  # fmt: skip
 
 
 @cache
@@ -381,6 +419,9 @@ class FJCCivilJudgments(Adapter):
                 principal=principal(amount, cfg), interest=None, costs=None, rate=None,
                 judgment_type="money", lien_instrument_uid=None,
             )  # fmt: skip
+            yield judgment_detail(
+                ctx, f"{uid}:judgment", r.get("disposition"), r.get("pro_se"), cfg
+            )
 
     def _party(self, ctx: RecordContext, uid: str, role: str, raw: str) -> Iterator[NormalizedRow]:
         name = strip_et_al(raw) or raw

@@ -8,8 +8,16 @@ import zlib
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from equity.adapters.base import Fetched
-from equity.adapters.liens import LIENS_DIR, lien_adapter_for, load_lien_config, pdf_block_rows
+from equity.adapters.liens import (
+    LIENS_DIR,
+    LienConfigError,
+    lien_adapter_for,
+    load_lien_config,
+    pdf_block_rows,
+)
 from equity.adapters.pdf_table import page_texts
 
 from .test_liens import AT, _cfg, _pdf, _rows_of
@@ -320,3 +328,24 @@ def test_gwinnett_excess_funds_fixture_reads_columns_by_position() -> None:
     lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
     assert "13135-R3003683" in lots  # ga.gwinnett.parcels TAXPIN 'R3003 683'
     assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+
+def test_excess_funds_rows_are_forced_sales_with_surplus_held() -> None:
+    out = _fixture_rows("ga.gwinnett.excess_funds")
+    inst = {r["instrument_uid"]: r for t, r in out if t == "instrument"}
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert len(sales) == len(inst) == 15
+    assert {(r["sale_type"], r["status"], r["surplus_holder"], r["surplus_status"])
+            for r in sales} == {("tax_deed", "held", "county", "held")}  # fmt: skip
+    for s in sales:  # one sale a row: the excess is the row's amount, on the row's lot
+        assert s["surplus_amount"] == inst[s["sale_uid"]]["principal_amount"]
+        assert s["surplus_claim_deadline"] is None and s["redemption_deadline"] is None
+    lots = {r["instrument_uid"]: r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert all(s["parcel_uid"] == lots.get(s["sale_uid"]) for s in sales)
+
+
+def test_a_surplus_list_needs_a_known_sale_type_and_holder(tmp_path: Path) -> None:
+    for bad in ({"sale_type": "auction", "holder": "county"},
+                {"sale_type": "tax_deed", "holder": "bank"}):  # fmt: skip
+        with pytest.raises(LienConfigError, match="surplus needs"):
+            load_lien_config(_cfg(tmp_path, surplus=bad))

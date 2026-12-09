@@ -35,6 +35,7 @@ Debtor names (debtor_name_variants) also print aliases, each the same debtor:
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 
 from equity.matching.orgs import _ORG_WORDS, classify
 
@@ -63,6 +64,49 @@ def tenancy_tag(raw: str | None) -> str | None:
     """The form of ownership an owner string states, or None when it states none."""
     s = (raw or "").upper()
     return next((tag for tag, pat in _TENANCY if pat.search(s)), None)
+
+
+# A share of the title an owner string states: "50%", "1/2 INT", "UND 1/3", "UNDIV 25%".
+# A fraction needs INT/INTEREST/SH/SHARE after it or UND/UNDIV/UNDIVIDED before it, so a date
+# ("DTD 01/02/2003") is never a share.
+_SHARE_PCT = re.compile(r"(?<![\d.])(\d{1,3}(?:\.\d{1,4})?)\s*(?:%|PCT\b|PERCENT\b)")
+_SHARE_FRAC = re.compile(
+    r"(?:\bUND(?:IV(?:IDED)?)?\.?\s+(\d{1,3})\s*/\s*(\d{1,3})\b"
+    r"|(?<![\d/])(\d{1,3})\s*/\s*(\d{1,3})\s*(?:INT|INTEREST|SH|SHARE)\b)"
+)
+
+
+def stated_share(raw: str | None) -> Decimal | None:
+    """The percent of the title an owner string states (0 < share <= 100), or None."""
+    s = (raw or "").upper()
+    m = _SHARE_FRAC.search(s)
+    if m:
+        num, den = (int(g) for g in (m.group(1, 2) if m.group(1) else m.group(3, 4)))
+        pct = (Decimal(100) * num / den).quantize(Decimal("0.0001")) if den else None
+    else:
+        p = _SHARE_PCT.search(s)
+        pct = Decimal(p.group(1)) if p else None
+    return pct if pct is not None and 0 < pct <= 100 else None
+
+
+def vesting_form(raw: str | None) -> str:
+    """How an owner string says title is held (VOCABULARIES[title_vesting.tenancy_form]): the
+    tenancy it states (tenancy_tag), else company, estate or trust by its words, else
+    'unknown'. A single plain name is 'unknown', not 'sole': rolls often print only the first
+    owner."""
+    tag = tenancy_tag(raw)
+    if tag:
+        return tag
+    name = _clean(raw or "")
+    if not name:
+        return "unknown"
+    if _business(name):
+        return "company"
+    if _estate(raw or "") is not None:
+        return "estate"
+    if _trust(name) is not None:
+        return "trust"
+    return "unknown"
 
 
 # Words that make a string a trust and are not part of the person's name.

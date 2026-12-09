@@ -26,6 +26,7 @@ from equity.adapters.fl.citrus_civil import (
     default_client,
     event_rules,
     iso_date,
+    judgment_amount,
     judgment_event_of,
     judgment_type,
     load_config,
@@ -149,6 +150,13 @@ def test_normalize_case_parties_judgments() -> None:
     assert j["entered_on"] == date(2026, 10, 14) and j["judgment_type"] == "default"
     assert j["principal"] is None and j["judgment_uid"].startswith(uid + ":2026-10-14:default:")
     assert len(_of(out, "docket_entry")) == 2
+    # The judgment entry prints its Official Records reference: a recorded filing in the
+    # county's land records (the kind is a config setting).
+    (f,) = _of(out, "judgment_lien_filing")
+    assert (f["judgment_uid"], f["county_fips"], f["venue"], f["filing_kind"], f["filed_on"],
+            f["index_reference"]) == (j["judgment_uid"], "12017", "land_records",
+                                      "certified_copy", date(2026, 10, 14),
+                                      "OR 3725/1856 instrument 2026069564")  # fmt: skip
 
 
 @pytest.mark.parametrize(
@@ -461,3 +469,71 @@ def test_scrub_fixture() -> None:
     assert data["dockets"][0]["dockettext"] == (
         "FINAL JUDGMENT AGAINST TESTOWNER TESTOWNER E - RECORDED (OR.1.2. / 3)"
     )
+
+
+def test_judgment_amount_comes_only_from_a_stated_judgment_amount() -> None:
+    receipt = ("DEPOSIT IN MORTGAGE FORECLOSURE ACCOUNT PROPERTY REDEEMED JUDGMENT AMOUNT "
+               "$147,385.87 INTEREST $2180.05 REGISTRY FEES $2,250.99 PAID")  # fmt: skip
+    assert str(judgment_amount([receipt])) == "147385.87"
+    assert str(judgment_amount(["JUDGMENT AMOUNT $217,708 INTEREST $5,669.91"])) == "217708"
+    assert judgment_amount(["FINAL JUDGMENT E - RECORDED (OR.3174.1264. / 2021040165)"]) is None
+    assert judgment_amount(["JUDGMENT AMOUNT $1.00", "JUDGMENT AMOUNT $2.00"]) is None
+    assert judgment_amount(["JUDGMENT AMOUNT $74.098.03"]) is None  # misprinted: not read
+    assert judgment_amount(["PAID $7,797.18", "AFFIDAVIT OF AMOUNTS DUE AND OWING"]) is None
+    dockets = [*DOCKETS, {"UniformCaseNumber": UCN, "DocketDate": " 2026-10-20 00:00:00",
+                          "dockettext": receipt}]  # fmt: skip
+    (j,) = _of(_norm(_fetched([CASE], PARTIES, dockets)), "judgment")
+    assert str(j["principal"]) == "147385.87"
+    two = [
+        *dockets,
+        {
+            "UniformCaseNumber": UCN,
+            "DocketDate": " 2026-10-21 00:00:00",
+            "dockettext": "FINAL JUDGMENT OF FORECLOSURE E - RECORDED (OR.1.2. / 3)",
+        },
+    ]
+    js = _of(_norm(_fetched([CASE], PARTIES, two)), "judgment")
+    assert len(js) == 2 and all(j["principal"] is None for j in js)  # which one: unknown
+
+
+def test_docket_entries_after_a_judgment_are_its_clock_events() -> None:
+    from equity.adapters.fl.citrus_civil import clock_event
+
+    cfg = load_config()
+    assert clock_event(cfg, "SUGGESTION OF BANKRUPTCY") == "bankruptcy_stay_began"
+    assert clock_event(cfg, "Notice of Filing Bankruptcy") == "bankruptcy_stay_began"
+    assert clock_event(cfg, "ORDER GRANTING RELIEF FROM AUTOMATIC STAY") == "stay_lifted"
+    assert clock_event(cfg, "NOTICE OF APPEAL") == "appeal_filed"
+    assert clock_event(cfg, "ORDER STAYING EXECUTION") == "enforcement_stayed"
+    # A request is not an event, nor is an order that refuses one.
+    assert clock_event(cfg, "MOTION FOR STAY OF EXECUTION") is None
+    assert clock_event(cfg, "ORDER DENYING RELIEF FROM STAY") is None
+    assert clock_event(cfg, "DEFAULT FINAL JUDGMENT E - RECORDED") is None
+    dockets = [*DOCKETS,
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-09-15 00:00:00",
+                "dockettext": "SUGGESTION OF BANKRUPTCY"},
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-10-30 00:00:00",
+                "dockettext": "NOTICE OF APPEAL"},
+               {"UniformCaseNumber": UCN, "DocketDate": " 2026-11-02 00:00:00",
+                "dockettext": "MOTION FOR STAY OF EXECUTION"}]  # fmt: skip
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    (j,) = _of(out, "judgment")
+    events = [(e["judgment_uid"], e["event"], e["event_date"], e["note"])
+              for e in _of(out, "clock_event")]  # fmt: skip
+    # The bankruptcy notice came before the judgment (a stay of the suit, not of the
+    # judgment): only the appeal notice is the judgment's clock event.
+    assert events == [(j["judgment_uid"], "appeal_filed", date(2026, 10, 30), "NOTICE OF APPEAL")]
+
+
+def test_a_judgment_has_its_court_level_and_entry_method() -> None:
+    circuit = {**CASE, "UniformCaseNumber": "X4", "CourtType": "CA"}
+    other = {**CASE, "UniformCaseNumber": "X5", "CourtType": "PR"}
+    out = _norm(_fetched([CASE, circuit, other], [], []))
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    detail = {judgments[d["judgment_uid"]]: d for d in _of(out, "judgment_detail")}
+    # the default disposition reads as a default; a court type not listed gives no row
+    assert {k: (d["court_level"], d["entry_method"]) for k, d in detail.items()} == {
+        "fl.citrus:" + UCN: ("county", "default"),
+        "fl.citrus:X4": ("circuit", "default"),
+    }
+    assert len(judgments) == 3

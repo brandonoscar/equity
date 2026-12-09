@@ -19,6 +19,9 @@ doc_type: OTHER
 doc_type_raw: Washoe County 2026 tax sale excess proceeds
 amount: proceeds
 consideration: sale_price
+# Each row is also a forced_sale (tax sale, excess held by the Treasurer; the claim
+# deadline is a statute, so it waits on the approved state rules).
+surplus: {sale_type: tax_deed, holder: county, winning_bid: sale_price}
 parties:
   - role: creditor
     name: owner_prior_to_trustee

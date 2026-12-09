@@ -140,11 +140,15 @@ alias with its org name. Matches record debtor_name_variant ('alias', 'joint' or
 Output (Parquet under data/derived/<state>/, which is git-ignored: it names people):
   matches.parquet   debtor party, its instrument, owner party, parcel, rule, decision, keys
   debtor_summary.parquet   per matched debtor: liens, open amount, parcels, total parcel value,
-                    and with recorder sources open mortgages and equity_est (see .equity)
+                    and with recorder sources open mortgages and equity_est (see .equity);
+                    the owner's stated share and equity_share_est (see SHARE_SQL)
   people.parquet    one row per debtor person or business (parties merged across liens and
                     sources, see PEOPLE_SQL): open judgments, open amount, matched parcels.
                     A lien naming several people ("JOHN & MARY DOE") is in each one's row.
   person_of.parquet debtor party -> person (several rows for a party that names several people)
+  claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
+                    signal, date, amount, released, debtor parties and people, and the
+                    creditor of record (see CREDITOR_SQL; assignments not read)
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -152,7 +156,21 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
   derived_fact.parquet     numbers, dates and yes/no values about the run's debts, deeds,
                     parcels and people, each with its rule and citations (see .derived_facts;
                     saved searches over them: equity.rules.searches)
+  value_estimates.parquet  every appraised and assessed value of each auto-matched parcel, by
+                    source and tax year, and with deed sources each stated sale price of a
+                    one-lot deed (basis 'sale', by deed year), the latest per source marked; per
+                    parcel, the latest appraisals' source count, low, high and average
+                    (parcel_value, used in totals, stays the latest appraisal or assessment)
+  ucc_filings.parquet  each UCC financing statement (FIXTURE_FILING) of the run's lien
+                    sources, debt or not: filing and lapse dates as the filing office states
+                    them, whether the lapse date is before the run's as_of, debtor and secured
+                    party names, people where the debtor is one (see UCC_SQL)
+  coverage.parquet  what the run's sources hold, per source, county and record type: first
+                    and last dates and record count (loaded, not complete; see coverage())
   review_queue.parquet     evidence and labels for review-only matches (see .review)
+  match_decision.parquet   each match as a decision: auto -> confirmed, review -> likely,
+                    with its evidence and rule; match_decision_log.parquet keeps every run's
+                    decisions, append-only (see .decisions)
   graph_edges / graph_nodes / person_reach.parquet  every link as one graph, its connected
                     sets and the parcels each person reaches through chains (see .graph)
 and a summary with counts only, printed and written to summary.json.
@@ -192,6 +210,17 @@ def memory_limit() -> str | None:
 DEBT_KINDS = CONFIG_DIR / "debt_kinds.yaml"
 
 
+def restricted_filter() -> str:
+    """SQL keeping debts of a restricted kind (config/debt_kinds.yaml restricted_kinds: child
+    support, medical) out of a people run: they never reach matches, people, searches or
+    exports. They stay in the lake for a parcel's own lien list."""
+    _attrs, restricted = kind_attributes()
+    sources = sorted(s for s, k in debt_kinds().items() if k in restricted)
+    if not sources:
+        return ""
+    return f" AND i.source_id NOT IN ({', '.join(_q(s) for s in sources)})"
+
+
 def debt_kinds() -> dict[str, str]:
     """source_id -> kind of debt (court_judgment, tax_lien, ...), from config/debt_kinds.yaml."""
     data = yaml.safe_load(DEBT_KINDS.read_text())
@@ -206,6 +235,9 @@ def debt_kinds() -> dict[str, str]:
 LEGAL_FORMS = ("court_judgment", "administrative_finding", "administrative_order", "tax_warrant",
                "recorded_lien", "recorded_mortgage", "municipal_charge", "compiled_list",
                "court_case", "loan_record")  # fmt: skip
+# Legal forms that are pointers or signals, not claims: kept on the debtor's profile, never in
+# claim totals (open_claim_count / open_claim_amount).
+SIGNAL_FORMS = ("compiled_list", "loan_record", "court_case")
 CREDITORS = ("private", "government", "any")
 ATTACHES_TO = ("person", "property", "both")
 
@@ -299,10 +331,12 @@ COLUMNS: dict[str, dict[str, str]] = {
     "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V},
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
+    "judgment_detail": {"judgment_uid": V, "entry_method": V, "defendant_represented": "BOOLEAN"},
+    "claim_holder": {"claim_uid": V, "holder_party_id": V, "attorney_party_id": V},
     "judgment_event": {"judgment_uid": V, "event": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
     "parcel_assessment": {"parcel_uid": V, "tax_year": "INTEGER", "appraised_total": "DOUBLE",
-                          "assessed_value": "DOUBLE", "homestead": "BOOLEAN"},
+                          "assessed_value": "DOUBLE", "homestead": "BOOLEAN", "source_id": V},
 }  # fmt: skip
 
 
@@ -399,7 +433,7 @@ def connect(
     if limit:
         con.execute(f"SET memory_limit = '{limit}'")
     # Only these instrument types count as debts (e.g. liens but not UCC financing statements).
-    doc_filter = doc_type_filter(debtor_doc_types)
+    doc_filter = doc_type_filter(debtor_doc_types) + restricted_filter()
     stop = ", ".join(f"'{w}'" for w in STOP)
     con.execute(f"""
         CREATE MACRO name_key(n) AS array_to_string(list_sort(list_distinct(list_filter(
@@ -699,6 +733,8 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     _view(con, "c_cp", lake, sources, "case_party")
     _view(con, "c_judg", lake, sources, "judgment")
     _view(con, "c_event", lake, sources, "judgment_event")
+    _view(con, "c_jd", lake, sources, "judgment_detail")
+    _view(con, "c_holder", lake, sources, "claim_holder")
     con.execute("""
         INSERT INTO debtors
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
@@ -929,12 +965,107 @@ SELECT j.person_id, mode(j.raw_name) AS name,
        sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS' THEN j.amount END)
            AS open_amount,
        count(*) FILTER (WHERE j.doc_type = 'LIS_PENDENS') AS foreclosure_filings,
+       -- Claims only: compiled lists, loan records and court-case filings are pointers or
+       -- signals and never count toward debt totals (docs/definitions.md "Debt kinds").
+       count(*) FILTER (WHERE j.doc_type <> 'LIS_PENDENS' AND NOT j.released
+                        AND coalesce(f.legal_form, '') NOT IN ({signal_forms}))
+           AS open_claim_count,
+       sum(CASE WHEN NOT j.released AND j.doc_type <> 'LIS_PENDENS'
+                     AND coalesce(f.legal_form, '') NOT IN ({signal_forms})
+                THEN j.amount END) AS open_claim_amount,
+       count(*) FILTER (WHERE NOT j.released AND f.legal_form IN ({signal_forms}))
+           AS open_signal_count,
        list_sort(list_distinct(list(j.source_id))) AS sources,
        list_sort(list_distinct(list(coalesce(k.kind, 'unlabeled')))) AS debt_kinds,
        (SELECT count(*) FROM lots l WHERE l.person_id = j.person_id) AS parcels,
        (SELECT sum(v.value) FROM lots l JOIN parcel_value v ON v.parcel_uid = l.parcel_uid
         WHERE l.person_id = j.person_id) AS parcel_value
-FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id GROUP BY j.person_id;
+FROM j LEFT JOIN debt_kind k ON k.source_id = j.source_id
+LEFT JOIN debt_form f ON f.source_id = j.source_id GROUP BY j.person_id;
+"""
+# One row per debt of the run (lis pendens excepted, as in the people totals): what it is, its
+# date and amount, whether a release or satisfaction was found, whether it is a claim or only a
+# signal (compiled list, loan record, court-case filing), and the people it names.
+CLAIMS_SQL = """
+CREATE TEMP TABLE claims AS
+SELECT d.instrument_uid AS claim_uid,
+       CASE WHEN bool_or(d.doc_type = 'COURT_JUDGMENT') THEN 'judgment' ELSE 'instrument' END
+           AS claim_kind,
+       min(d.source_id) AS source_id, any_value(k.kind) AS debt_kind,
+       any_value(f.legal_form) AS legal_form,
+       coalesce(any_value(f.legal_form), '') NOT IN ({signal_forms}) AS is_claim,
+       min(d.recorded_on) AS claim_on, any_value(d.principal_amount) AS amount,
+       bool_or(d.released) AS released,
+       list(DISTINCT d.party_id ORDER BY d.party_id)
+           FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_ids,
+       list(DISTINCT po.person_id ORDER BY po.person_id)
+           FILTER (WHERE po.person_id IS NOT NULL) AS person_ids,
+       any_value(cc.creditor_party_ids) AS creditor_party_ids,
+       any_value(cc.creditor_names) AS creditor_names,
+       any_value(jd.entry_method) AS entry_method,
+       any_value(jd.defendant_represented) AS defendant_represented,
+       any_value(ca.attorney_names) AS attorney_names
+FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
+LEFT JOIN claim_detail jd ON jd.claim_uid = d.instrument_uid
+LEFT JOIN claim_attorney ca ON ca.claim_uid = d.instrument_uid
+LEFT JOIN debt_form f ON f.source_id = d.source_id
+LEFT JOIN person_of po ON po.party_id = d.party_id
+LEFT JOIN (SELECT claim_uid, list(DISTINCT party_id ORDER BY party_id) AS creditor_party_ids,
+                  list(DISTINCT raw_name ORDER BY raw_name)
+                      FILTER (WHERE raw_name IS NOT NULL) AS creditor_names
+           FROM claim_creditor GROUP BY claim_uid) cc ON cc.claim_uid = d.instrument_uid
+WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
+GROUP BY d.instrument_uid;
+"""
+# The creditor of record on each debt: the parties a recorded lien names as creditor; for a
+# court judgment, the case's creditors, or, in a court that records only plaintiff and
+# defendant, the plaintiffs of a judgment that runs against the defendant by its type (the
+# same rule that makes the defendants its debtors). Assignments are not read here.
+CREDITOR_SQL = """
+CREATE OR REPLACE TEMP TABLE claim_creditor AS
+SELECT DISTINCT ip.instrument_uid AS claim_uid, ip.party_id, p.raw_name,
+       nullif(p.org_name_norm, '') AS org
+FROM d_ip ip LEFT JOIN d_party p ON p.party_id = ip.party_id
+WHERE ip.role = 'creditor'
+  AND ip.instrument_uid IN (SELECT instrument_uid FROM debtors);
+"""
+COURT_CREDITOR_SQL = """
+INSERT INTO claim_creditor
+SELECT DISTINCT j.judgment_uid, p.party_id, p.raw_name, nullif(p.org_name_norm, '')
+FROM c_judg j
+JOIN c_cp cp ON cp.case_uid = j.case_uid
+ AND (cp.role = 'creditor'
+      OR (cp.role = 'plaintiff'
+          AND j.judgment_type IN ('default', 'money', 'deficiency', 'consent')
+          AND NOT EXISTS (SELECT 1 FROM c_cp x WHERE x.case_uid = j.case_uid
+                          AND x.role IN ('debtor', 'creditor'))))
+JOIN c_party p ON p.party_id = cp.party_id
+WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
+"""
+# How a court judgment was entered (default, consent, trial ...) and whether the defendant
+# had a lawyer, where the court source loads judgment_detail.
+CLAIM_DETAIL_SQL = """
+INSERT INTO claim_detail
+SELECT judgment_uid, min(entry_method), bool_and(defendant_represented)
+FROM c_jd
+WHERE judgment_uid IN (SELECT instrument_uid FROM debtors)
+GROUP BY judgment_uid;
+"""
+# The creditor's attorney of record on a court judgment, where the court source names one
+# (claim_holder.attorney_party_id).
+CLAIM_ATTORNEY_SQL = """
+INSERT INTO claim_attorney
+SELECT h.claim_uid, list(DISTINCT p.raw_name ORDER BY p.raw_name)
+FROM c_holder h JOIN c_party p ON p.party_id = h.attorney_party_id
+WHERE h.claim_uid IN (SELECT instrument_uid FROM debtors) AND p.raw_name IS NOT NULL
+GROUP BY h.claim_uid;
+"""
+WRIT_CREDITOR_SQL = """
+INSERT INTO claim_creditor
+SELECT DISTINCT 'writ:' || cp.case_uid, p.party_id, p.raw_name, nullif(p.org_name_norm, '')
+FROM w_cp cp JOIN w_party p ON p.party_id = cp.party_id
+WHERE cp.role IN ('creditor', 'plaintiff')
+  AND 'writ:' || cp.case_uid IN (SELECT instrument_uid FROM debtors);
 """
 PEOPLE_PASSES = 12  # star edges: two hops per group
 PARCEL_ON_LIEN_SQL = """
@@ -1509,6 +1640,31 @@ def match(
         CREATE TEMP TABLE parcel_value AS
         SELECT parcel_uid, arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value
         FROM o_assess GROUP BY parcel_uid;
+        CREATE TEMP TABLE value_estimates AS
+        WITH lots AS (
+            SELECT DISTINCT parcel_uid FROM matches
+            WHERE decision = 'auto' AND parcel_uid IS NOT NULL
+        ), v AS (
+            SELECT parcel_uid, source_id, tax_year, 'appraised' AS basis, appraised_total AS value
+            FROM o_assess WHERE appraised_total IS NOT NULL
+            UNION ALL
+            SELECT parcel_uid, source_id, tax_year, 'assessed', assessed_value
+            FROM o_assess WHERE assessed_value IS NOT NULL
+        ), d AS (
+            SELECT DISTINCT v.* FROM v JOIN lots USING (parcel_uid)
+        ), latest AS (
+            SELECT *, tax_year = max(tax_year) OVER (PARTITION BY parcel_uid, source_id, basis)
+                       AS latest
+            FROM d
+        )
+        SELECT l.*,
+               count(DISTINCT source_id) FILTER (WHERE latest AND basis = 'appraised')
+                   OVER w AS appraised_sources,
+               min(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_min,
+               max(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_max,
+               avg(value) FILTER (WHERE latest AND basis = 'appraised') OVER w AS appraised_avg
+        FROM latest l
+        WINDOW w AS (PARTITION BY parcel_uid);
         CREATE TEMP TABLE debtor_summary AS
         WITH liens AS (
             SELECT party_id, any_value(raw_name) AS debtor_name,
@@ -1546,7 +1702,30 @@ def match(
     kinds = sorted(debt_kinds().items())
     if kinds:
         con.executemany("INSERT INTO debt_kind VALUES (?, ?)", kinds)
-    con.execute(PEOPLE_SUMMARY_SQL)
+    attrs, _restricted = kind_attributes()
+    con.execute("CREATE OR REPLACE TEMP TABLE debt_form (source_id VARCHAR, legal_form VARCHAR)")
+    forms = sorted((s, attrs[k]["legal_form"]) for s, k in kinds if k in attrs)
+    if forms:
+        con.executemany("INSERT INTO debt_form VALUES (?, ?)", forms)
+    signal = ", ".join(f"'{f}'" for f in SIGNAL_FORMS)
+    con.execute(PEOPLE_SUMMARY_SQL.format(signal_forms=signal))
+    con.execute(CREDITOR_SQL)
+    if _table_exists(con, "c_cp"):
+        con.execute(COURT_CREDITOR_SQL)
+    if _table_exists(con, "w_cp"):
+        con.execute(WRIT_CREDITOR_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_detail (claim_uid VARCHAR, entry_method VARCHAR,"
+        " defendant_represented BOOLEAN)"
+    )
+    if _table_exists(con, "c_jd"):
+        con.execute(CLAIM_DETAIL_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_attorney (claim_uid VARCHAR, attorney_names VARCHAR[])"
+    )
+    if _table_exists(con, "c_holder"):
+        con.execute(CLAIM_ATTORNEY_SQL)
+    con.execute(CLAIMS_SQL.format(signal_forms=signal))
 
 
 # A debt list that links more than this share of a run's owner parcels (and at least
@@ -1650,6 +1829,7 @@ def run(
 ) -> dict[str, object]:
     from equity.matching import (
         bankruptcy,
+        decisions,
         derived_facts,
         entities,
         equity,
@@ -1664,7 +1844,17 @@ def run(
                   out_of_state, link_sources)  # fmt: skip
     match(con, street_town, parcel_on_lien, bool(court_sources))
     review.build(con)
-    tables = ["matches", "debtor_summary", "people", "person_of", "review_queue"]
+    decisions.build(con)
+    tables = [
+        "matches",
+        "debtor_summary",
+        "people",
+        "person_of",
+        "claims",
+        "review_queue",
+        "value_estimates",
+    ]
+    tables.extend(decisions.TABLES)
     if registry_sources:
         entities.compute(con, lake, registry_sources, state_fips)
         tables.extend(entities.TABLES)
@@ -1674,11 +1864,14 @@ def run(
     if deed_sources:  # after entities: the nominee check reads company_people
         transfers.compute(con, lake, deed_sources)
         tables.extend(transfers.TABLES)
+        limit = transfers.nominal_max()
+        con.execute(SALE_VALUE_SQL.format(above=0.0 if limit is None else limit))
     if mortgage_sources:
         equity.compute(con, lake, mortgage_sources, link_sources or [])
         lien_status.compute(con, lake, mortgage_sources)
         tables.append("mortgage_status")
         tables.extend(lien_status.TABLES)
+    stated_share(con, lake, owner_sources, bool(mortgage_sources))
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
         *debtor_sources, *owner_sources, *(registry_sources or []), *(court_sources or []),
@@ -1687,6 +1880,10 @@ def run(
     derived_facts.compute(con, lake, run_sources, owner_sources, deed_sources, court_sources,
                           registry_sources, mortgage_sources)  # fmt: skip
     tables.extend(derived_facts.TABLES)
+    ucc_filings(con, lake, debtor_sources)
+    tables.append("ucc_filings")
+    coverage(con, lake, run_sources, court_sources or [])
+    tables.append("coverage")
     # last: it reads every step's links (and identifiers from every source the run reads)
     graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
@@ -1696,6 +1893,7 @@ def run(
                     "(FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
     result = summary(con)
     result["review"] = review.summary(con)
+    result["decisions"] = decisions.append_log(con, out)
     if registry_sources:
         result["registries"] = entities.summary(con)
     if bankruptcy_sources:
@@ -1709,6 +1907,146 @@ def run(
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
     return result
+
+
+# A deed's stated price as a value of the one auto-matched lot it conveys (a price for
+# several lots is no one lot's value), by deed year: basis 'sale', the latest marked per
+# parcel and source. Prices at or under rules.yaml nominal_consideration_max (once set) are no
+# sale value. The appraisal figures of the parcel's other rows are repeated.
+SALE_VALUE_SQL = """
+INSERT INTO value_estimates BY NAME
+WITH one AS (
+    SELECT instrument_uid, any_value(parcel_uid) AS parcel_uid FROM deed_lot
+    GROUP BY instrument_uid HAVING count(DISTINCT parcel_uid) = 1
+), s AS (
+    SELECT DISTINCT o.parcel_uid, i.source_id, year(i.recorded_on) AS tax_year,
+           'sale' AS basis, i.consideration AS value, i.recorded_on
+    FROM one o JOIN deed_inst i USING (instrument_uid)
+    WHERE i.consideration > {above!r}
+      AND o.parcel_uid IN (SELECT parcel_uid FROM matches
+                           WHERE decision = 'auto' AND parcel_uid IS NOT NULL)
+), a AS (
+    SELECT parcel_uid, any_value(appraised_sources) AS appraised_sources,
+           any_value(appraised_min) AS appraised_min, any_value(appraised_max) AS appraised_max,
+           any_value(appraised_avg) AS appraised_avg
+    FROM value_estimates GROUP BY parcel_uid
+)
+SELECT s.parcel_uid, s.source_id, s.tax_year, s.basis, s.value,
+       s.recorded_on = max(s.recorded_on) OVER (PARTITION BY s.parcel_uid, s.source_id)
+           AS latest,
+       a.appraised_sources, a.appraised_min, a.appraised_max, a.appraised_avg
+FROM s LEFT JOIN a USING (parcel_uid)
+"""
+
+
+# A UCC financing statement's lapse date is the one the filing office publishes on the
+# filing loaded (or.sos.ucc and ct.sots.liens load original filings only, co.sos.ucc the
+# latest transaction): a continuation not loaded can have moved it, so past_lapse_date reads
+# "past the stated lapse date", not "lapsed". The debtor is not tied to a person here unless
+# the run counts the filing as a debt (person_of).
+UCC_COLS = {"instrument_uid": "VARCHAR", "source_id": "VARCHAR", "doc_type": "VARCHAR",
+            "recorded_on": "DATE", "maturity_date": "DATE"}  # fmt: skip
+UCC_SQL = """
+CREATE OR REPLACE TEMP TABLE ucc_filings AS
+WITH f AS (
+    SELECT instrument_uid, any_value(source_id) AS source_id, min(recorded_on) AS filed_on,
+           max(maturity_date) AS lapse_on
+    FROM ucc_inst WHERE doc_type = 'FIXTURE_FILING' {restricted}
+    GROUP BY instrument_uid
+), names AS (
+    SELECT ip.instrument_uid,
+           list(DISTINCT p.raw_name ORDER BY p.raw_name)
+               FILTER (WHERE ip.role = 'debtor' AND p.raw_name IS NOT NULL) AS debtor_names,
+           list(DISTINCT p.raw_name ORDER BY p.raw_name)
+               FILTER (WHERE ip.role = 'creditor' AND p.raw_name IS NOT NULL)
+               AS secured_party_names,
+           list(DISTINCT po.person_id ORDER BY po.person_id)
+               FILTER (WHERE ip.role = 'debtor' AND po.person_id IS NOT NULL) AS person_ids
+    FROM d_ip ip JOIN f USING (instrument_uid)
+    LEFT JOIN d_party p ON p.party_id = ip.party_id
+    LEFT JOIN person_of po ON po.party_id = ip.party_id
+    GROUP BY ip.instrument_uid
+)
+SELECT f.instrument_uid AS filing_uid, f.source_id, f.filed_on, f.lapse_on,
+       a.as_of, f.lapse_on < a.as_of AS past_lapse_date,
+       EXISTS (SELECT 1 FROM d_ref r WHERE r.to_uid = f.instrument_uid
+               AND r.ref_type = 'releases') AS released,
+       coalesce(n.debtor_names, []) AS debtor_names,
+       coalesce(n.secured_party_names, []) AS secured_party_names,
+       coalesce(n.person_ids, []) AS person_ids
+FROM f LEFT JOIN names n USING (instrument_uid) CROSS JOIN df_as_of a
+ORDER BY f.source_id, f.filed_on NULLS LAST, f.instrument_uid
+"""
+
+
+def ucc_filings(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+    """`ucc_filings` (after derived_facts, whose as_of it reads; see UCC_SQL)."""
+    _view(con, "ucc_inst", lake, sources, "instrument", UCC_COLS)
+    restricted = restricted_filter().replace(" i.source_id", " source_id")
+    con.execute(UCC_SQL.format(restricted=restricted))
+
+
+# The share of the title a matched owner holds, where its roll owner string states one
+# (lake title_vesting, latest roll date per parcel and owner): stated_share_pct when every
+# parcel the debtor is matched to states the same share, and equity_share_est = equity_est
+# times that share. Different or missing shares leave both empty: a share is never assumed.
+VESTING_COLS = {"parcel_uid": "VARCHAR", "party_id": "VARCHAR", "share_pct": "DOUBLE",
+                "share_stated": "BOOLEAN", "valid_from": "DATE"}  # fmt: skip
+SHARE_SQL = """
+CREATE OR REPLACE TEMP TABLE debtor_summary AS
+WITH v AS (
+    SELECT parcel_uid, party_id, share_pct FROM o_vesting WHERE share_stated
+    QUALIFY row_number() OVER (PARTITION BY parcel_uid, party_id
+                               ORDER BY valid_from DESC, share_pct) = 1
+), s AS (
+    SELECT m.debtor_party_id, count(*) AS lots, count(v.share_pct) AS stated,
+           min(v.share_pct) AS lo, max(v.share_pct) AS hi
+    FROM (SELECT DISTINCT debtor_party_id, parcel_uid, owner_party_id FROM matches
+          WHERE parcel_uid IS NOT NULL) m
+    LEFT JOIN v ON v.parcel_uid = m.parcel_uid AND v.party_id = m.owner_party_id
+    GROUP BY m.debtor_party_id
+), one AS (
+    SELECT debtor_party_id, lo AS share FROM s WHERE stated = lots AND lo = hi
+)
+SELECT d.*, one.share AS stated_share_pct{equity}
+FROM debtor_summary d LEFT JOIN one USING (debtor_party_id)
+"""
+
+
+def stated_share(
+    con: duckdb.DuckDBPyConnection, lake: Path, owner_sources: list[str], equity: bool
+) -> None:
+    """debtor_summary.stated_share_pct, and with recorder sources equity_share_est
+    (see SHARE_SQL)."""
+    _view(con, "o_vesting", lake, owner_sources, "title_vesting", VESTING_COLS)
+    col = ", d.equity_est * one.share / 100 AS equity_share_est" if equity else ""
+    con.execute(SHARE_SQL.format(equity=col))
+
+
+COVERAGE_SQL = """
+CREATE OR REPLACE TEMP TABLE coverage AS
+SELECT source_id, jurisdiction AS county_fips, record_type, min(on_) AS first_on,
+       max(on_) AS last_on, count(DISTINCT uid) AS records
+FROM (SELECT source_id, jurisdiction, coalesce(doc_type, 'UNKNOWN') AS record_type,
+             recorded_on AS on_, instrument_uid AS uid FROM cov_inst
+      UNION ALL
+      SELECT source_id, jurisdiction, 'COURT_JUDGMENT', entered_on, judgment_uid FROM cov_judg)
+WHERE source_id IS NOT NULL AND on_ IS NOT NULL
+GROUP BY ALL
+ORDER BY source_id, county_fips NULLS LAST, record_type
+"""
+
+
+def coverage(
+    con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], court_sources: list[str]
+) -> None:
+    """`coverage`: what the run's sources hold, per source, county (the record's jurisdiction)
+    and record type (doc type, or COURT_JUDGMENT): first and last dates and distinct records.
+    What was loaded, not whether it is complete: nothing reads it to decide a status
+    (lien_status reads only the lake's record_coverage, which a source must state)."""
+    _view(con, "cov_inst", lake, sources, "instrument")
+    _view(con, "cov_judg", lake, court_sources, "judgment")
+    con.execute(COVERAGE_SQL)
 
 
 # Docket sources with no judgments of their own, only the full party names of dockets a
@@ -1845,7 +2183,10 @@ STATES: dict[str, dict[str, Any]] = {
                   "owners": ["tx.statewide.parcels", "tx.harris.cad_roll"],
                   "parcel_on_lien": True,
                   "courts": ["tx.harris.jp.civil_judgments", "tx.harris.district.civil_judgments",
-                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS]},
+                             "tx.fort_bend.constable_sales", *FEDERAL_COURTS],
+                  # County Clerk real property index: deeds for the transfer facts. Its deeds
+                  # of trust and releases are not tied to parcels yet, so not "mortgages".
+                  "deeds": ["tx.harris.clerk.rp"]},
     # Hillsborough: recorded judgments and liens (Official Records index), civil judgments,
     # and judgment debtors under a writ of garnishment (with their address).
     "FL": {"debtors": ["fl.hillsborough.or", "fl.dor.tax_warrants", "fl.hernando.or",

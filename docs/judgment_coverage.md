@@ -20,15 +20,14 @@ named only us.district, under the state of the county given).
 | LA | 1 | 14,758 | 2009 | 8,919 |
 | MI | 1 | 587,954 | 2005 | 25,307 |
 | NJ | 2 | 1,725 | 2022 | 17,861 |
-| NY | 5 | 4,578,645 | 1982 | 48,189 |
-| OK | 1 | 79 | 2026 | 6,061 |
-| TX | 7 | 1,512,495 | 1984 | 28,851 |
+| NY | 2 | 4,470,736 | 1982 | 48,189 |
+| TX | 8 | 1,512,869 | 1984 | 28,851 |
 
-## States with no state or local judgment source (41)
+## States with no state or local judgment source (42)
 
 Federal district courts cover these states only through the federal sources below.
 
-AK, AL, AR, AZ, CA, CO, DC, DE, GA, HI, ID, IN, KS, KY, MA, MD, ME, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, OH, OR, PA, RI, SC, SD, TN, UT, VA, VT, WA, WI, WV, WY
+AK, AL, AR, AZ, CA, CO, DC, DE, GA, HI, ID, IN, KS, KY, MA, MD, ME, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, OH, OK, OR, PA, RI, SC, SD, TN, UT, VA, VT, WA, WI, WV, WY
 
 ## Federal courts by district
 
@@ -137,7 +136,7 @@ AK, AL, AR, AZ, CA, CO, DC, DE, GA, HI, ID, IN, KS, KY, MA, MD, ME, MN, MO, MS, 
 
 | State | County | FIPS | Source | Court or office | Kind | Legal form | Judgments | Earliest | Latest | With amount | Satisfied | Refreshed | History |
 |---|---|---|---|---|---|---|---:|---|---|---:|---:|---|---|
-| CT | statewide | 09000 | ct.sots.liens | ct.sots.liens | recorded_judgment_or_lien | recorded_lien | 214 | 2010-09-10 | 2026-11-04 | 0% | 0% | 2026-11-25 | from 1888 |
+| CT | statewide | 09000 | ct.sots.liens | ct.sots.liens | recorded_judgment_or_lien | recorded_lien | 214 | 2010-09-10 | 2026-11-04 | 0% | 0% | 2026-11-25 | from 1888 (partial) |
 | FL | statewide | 12000 | fl.dor.tax_warrants | fl.dor.tax_warrants | tax_warrant | tax_warrant | 1 | 2026-12-04 | 2026-12-04 | 100% | 0% | 2026-12-09 | current list |
 | FL | Alachua County | 12001 | fl.dor.tax_warrants | fl.dor.tax_warrants | tax_warrant | tax_warrant | 15 | 2026-12-04 | 2026-12-04 | 100% | 0% | 2026-12-09 | current list |
 | FL | Baker County | 12003 | fl.dor.tax_warrants | fl.dor.tax_warrants | tax_warrant | tax_warrant | 3 | 2026-12-04 | 2026-12-04 | 100% | 0% | 2026-12-09 | current list |
@@ -247,162 +246,72 @@ AK, AL, AR, AZ, CA, CO, DC, DE, GA, HI, ID, IN, KS, KY, MA, MD, ME, MN, MO, MS, 
 | NJ | Sussex County | 34037 | nj.dol.wall | nj.dol.wall | administrative_judgment | administrative_finding | 3 | 2023-09-07 | 2025-11-05 | 100% | 0% | 2026-11-26 | start not stated (partial) |
 | NJ | Union County | 34039 | nj.dol.wall | nj.dol.wall | administrative_judgment | administrative_finding | 30 | 2023-09-07 | 2026-11-05 | 100% | 0% | 2026-11-26 | start not stated (partial) |
 | NJ | Warren County | 34041 | nj.dol.wall | nj.dol.wall | administrative_judgment | administrative_finding | 2 | 2023-09-07 | 2026-05-05 | 100% | 0% | 2026-11-26 | start not stated (partial) |
-| NY | Albany County | 36001 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 13,390 | 2005-06-29 | 2026-11-24 | 100% | 56% | 2026-11-26 | from 2004 |
 | NY | Albany County | 36001 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 109,298 | 2003-08-06 | 2026-11-25 | 100% | 24% | 2026-11-26 | from 1982 |
-| NY | Albany County | 36001 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 18 | 2015-02-10 | 2025-04-02 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Albany County | 36001 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 23 | 2011-12-20 | 2025-05-21 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Allegany County | 36003 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 275 | 2005-08-19 | 2026-10-13 | 100% | 79% | 2026-11-26 | from 2004 |
 | NY | Allegany County | 36003 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 624 | 2005-09-08 | 2026-11-25 | 100% | 34% | 2026-11-26 | from 1982 |
-| NY | Bronx County | 36005 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 12,750 | 2004-09-21 | 2026-11-24 | 100% | 78% | 2026-11-26 | from 2004 |
 | NY | Bronx County | 36005 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 67,785 | 2004-02-19 | 2026-11-25 | 100% | 25% | 2026-11-26 | from 1982 |
-| NY | Bronx County | 36005 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 5 | 2016-05-17 | 2025-06-19 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Bronx County | 36005 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 7 | 2008-04-15 | 2018-12-13 | 100% | 0% | 2026-12-03 | start not stated (partial) |
 | NY | Bronx County | 36005 | ny.nyc.oath.judgments | ny.nyc.oath.judgments | administrative_judgment | administrative_finding | 877,402 | 1987-08-11 | 2026-11-30 | 34% | 0% | 2026-12-06 | from 1987 |
-| NY | Broome County | 36007 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 1,024 | 2005-07-07 | 2026-11-24 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Broome County | 36007 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 3,072 | 2005-07-18 | 2026-11-25 | 100% | 25% | 2026-11-26 | from 1982 |
-| NY | Cattaraugus County | 36009 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 613 | 2005-07-05 | 2026-11-10 | 100% | 71% | 2026-11-26 | from 2004 |
 | NY | Cattaraugus County | 36009 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,199 | 2002-08-09 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Cayuga County | 36011 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 443 | 2005-07-05 | 2026-10-13 | 100% | 72% | 2026-11-26 | from 2004 |
 | NY | Cayuga County | 36011 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,228 | 2005-07-20 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Chautauqua County | 36013 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 880 | 2005-06-30 | 2026-11-24 | 100% | 75% | 2026-11-26 | from 2004 |
 | NY | Chautauqua County | 36013 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 2,001 | 2005-08-25 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Chemung County | 36015 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 525 | 2005-06-29 | 2026-10-13 | 100% | 73% | 2026-11-26 | from 2004 |
 | NY | Chemung County | 36015 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,466 | 2005-07-18 | 2026-11-25 | 100% | 25% | 2026-11-26 | from 1982 |
-| NY | Chenango County | 36017 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 176 | 2005-07-08 | 2026-10-13 | 100% | 58% | 2026-11-26 | from 2004 |
 | NY | Chenango County | 36017 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 639 | 2005-09-12 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Clinton County | 36019 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 362 | 2005-07-05 | 2026-10-13 | 100% | 73% | 2026-11-26 | from 2004 |
 | NY | Clinton County | 36019 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,400 | 2005-06-29 | 2026-11-25 | 100% | 30% | 2026-11-26 | from 1982 |
-| NY | Columbia County | 36021 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 198 | 2005-08-11 | 2026-10-13 | 100% | 74% | 2026-11-26 | from 2004 |
 | NY | Columbia County | 36021 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,379 | 2003-01-14 | 2026-11-25 | 100% | 30% | 2026-11-26 | from 1982 |
-| NY | Cortland County | 36023 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 386 | 2005-07-20 | 2026-10-13 | 100% | 84% | 2026-11-26 | from 2004 |
 | NY | Cortland County | 36023 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 753 | 2005-08-08 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Delaware County | 36025 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 171 | 2005-08-18 | 2026-11-17 | 100% | 77% | 2026-11-26 | from 2004 |
 | NY | Delaware County | 36025 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 739 | 2005-07-29 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Dutchess County | 36027 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 1,181 | 2005-07-19 | 2026-10-27 | 100% | 77% | 2026-11-26 | from 2004 |
 | NY | Dutchess County | 36027 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 7,450 | 2005-07-08 | 2026-11-25 | 100% | 30% | 2026-11-26 | from 1982 |
-| NY | Dutchess County | 36027 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 4 | 2024-02-28 | 2025-04-09 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Erie County | 36029 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 7,375 | 2005-07-07 | 2026-11-24 | 100% | 71% | 2026-11-26 | from 2004 |
 | NY | Erie County | 36029 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 19,651 | 2005-07-14 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Erie County | 36029 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 7 | 2017-11-08 | 2019-10-30 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Essex County | 36031 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 87 | 2005-11-01 | 2026-10-13 | 100% | 63% | 2026-11-26 | from 2004 |
 | NY | Essex County | 36031 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 737 | 2005-07-18 | 2026-11-25 | 100% | 33% | 2026-11-26 | from 1982 |
-| NY | Franklin County | 36033 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 344 | 2005-06-29 | 2026-11-03 | 100% | 76% | 2026-11-26 | from 2004 |
 | NY | Franklin County | 36033 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 771 | 2005-07-08 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Fulton County | 36035 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 281 | 2005-07-25 | 2026-10-13 | 100% | 70% | 2026-11-26 | from 2004 |
 | NY | Fulton County | 36035 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,076 | 2005-06-22 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Genesee County | 36037 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 216 | 2005-07-13 | 2026-10-13 | 100% | 72% | 2026-11-26 | from 2004 |
 | NY | Genesee County | 36037 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 866 | 2005-06-27 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Greene County | 36039 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 278 | 2005-07-15 | 2026-10-13 | 100% | 80% | 2026-11-26 | from 2004 |
 | NY | Greene County | 36039 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,090 | 2005-08-23 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Hamilton County | 36041 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 21 | 2006-05-09 | 2026-04-14 | 100% | 90% | 2026-11-26 | from 2004 |
 | NY | Hamilton County | 36041 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 64 | 2006-01-06 | 2026-11-25 | 100% | 20% | 2026-11-26 | from 1982 |
-| NY | Herkimer County | 36043 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 210 | 2005-08-24 | 2026-10-13 | 100% | 64% | 2026-11-26 | from 2004 |
 | NY | Herkimer County | 36043 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 987 | 2005-08-29 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Jefferson County | 36045 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 476 | 2005-07-06 | 2026-10-13 | 100% | 66% | 2026-11-26 | from 2004 |
 | NY | Jefferson County | 36045 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,684 | 2005-07-20 | 2026-11-25 | 100% | 24% | 2026-11-26 | from 1982 |
-| NY | Jefferson County | 36045 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 2 | 2024-02-28 | 2025-03-12 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Kings County | 36047 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 12,294 | 2005-07-01 | 2026-11-24 | 100% | 72% | 2026-11-26 | from 2004 |
 | NY | Kings County | 36047 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 107,895 | 1983-11-08 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Kings County | 36047 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 80 | 2006-08-07 | 2025-06-12 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Kings County | 36047 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 31 | 2015-01-21 | 2025-06-26 | 100% | 0% | 2026-12-03 | start not stated (partial) |
 | NY | Kings County | 36047 | ny.nyc.oath.judgments | ny.nyc.oath.judgments | administrative_judgment | administrative_finding | 1,126,543 | 1987-11-27 | 2026-11-30 | 31% | 0% | 2026-12-06 | from 1987 |
-| NY | Lewis County | 36049 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 72 | 2006-03-06 | 2026-11-10 | 100% | 65% | 2026-11-26 | from 2004 |
 | NY | Lewis County | 36049 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 256 | 2005-08-31 | 2026-11-25 | 100% | 25% | 2026-11-26 | from 1982 |
-| NY | Livingston County | 36051 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 286 | 2005-07-26 | 2026-10-13 | 100% | 72% | 2026-11-26 | from 2004 |
 | NY | Livingston County | 36051 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 833 | 2005-08-22 | 2026-11-25 | 100% | 31% | 2026-11-26 | from 1982 |
-| NY | Madison County | 36053 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 201 | 2005-08-10 | 2026-10-13 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Madison County | 36053 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,008 | 2005-07-15 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Monroe County | 36055 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 5,830 | 2005-06-30 | 2026-11-17 | 100% | 70% | 2026-11-26 | from 2004 |
 | NY | Monroe County | 36055 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 17,469 | 2005-06-16 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Monroe County | 36055 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 18 | 2006-08-18 | 2023-12-13 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Montgomery County | 36057 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 379 | 2005-10-26 | 2026-10-13 | 100% | 77% | 2026-11-26 | from 2004 |
 | NY | Montgomery County | 36057 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,197 | 2005-06-22 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Nassau County | 36059 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 3,836 | 2005-06-29 | 2026-11-10 | 100% | 67% | 2026-11-26 | from 2004 |
 | NY | Nassau County | 36059 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 43,053 | 2004-12-08 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Nassau County | 36059 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 35 | 2009-10-15 | 2025-06-18 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Nassau County | 36059 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 32 | 2010-09-27 | 2025-05-21 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | New York County | 36061 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 6,120 | 2005-07-05 | 2026-11-24 | 100% | 75% | 2026-11-26 | from 2004 |
 | NY | New York County | 36061 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 78,663 | 1986-04-30 | 2026-11-25 | 100% | 25% | 2026-11-26 | from 1982 |
-| NY | New York County | 36061 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 167 | 2010-11-30 | 2025-06-26 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | New York County | 36061 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 68 | 2007-08-28 | 2025-06-26 | 100% | 0% | 2026-12-03 | start not stated (partial) |
 | NY | New York County | 36061 | ny.nyc.oath.judgments | ny.nyc.oath.judgments | administrative_judgment | administrative_finding | 978,111 | 1987-05-19 | 2026-11-30 | 27% | 0% | 2026-12-06 | from 1987 |
-| NY | Niagara County | 36063 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 2,453 | 2005-07-05 | 2026-10-20 | 100% | 74% | 2026-11-26 | from 2004 |
 | NY | Niagara County | 36063 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 3,995 | 2005-07-25 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Oneida County | 36065 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 947 | 2005-07-07 | 2026-11-17 | 100% | 62% | 2026-11-26 | from 2004 |
 | NY | Oneida County | 36065 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 4,115 | 2005-08-03 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Onondaga County | 36067 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 3,919 | 2005-06-29 | 2026-11-17 | 100% | 65% | 2026-11-26 | from 2004 |
 | NY | Onondaga County | 36067 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 9,369 | 2005-07-21 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Ontario County | 36069 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 374 | 2005-07-11 | 2026-10-20 | 100% | 73% | 2026-11-26 | from 2004 |
 | NY | Ontario County | 36069 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,774 | 2005-05-04 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Ontario County | 36069 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 2 | 2022-08-25 | 2023-04-13 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Orange County | 36071 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 1,081 | 2005-07-01 | 2026-11-10 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Orange County | 36071 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 11,775 | 2005-04-27 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Orange County | 36071 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 8 | 2008-11-05 | 2023-03-27 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Orleans County | 36073 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 280 | 2005-07-13 | 2026-10-13 | 100% | 79% | 2026-11-26 | from 2004 |
 | NY | Orleans County | 36073 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 614 | 2005-09-19 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Oswego County | 36075 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 670 | 2005-08-15 | 2026-11-10 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Oswego County | 36075 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 2,086 | 2005-07-14 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Otsego County | 36077 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 180 | 2005-08-02 | 2026-10-13 | 100% | 68% | 2026-11-26 | from 2004 |
 | NY | Otsego County | 36077 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 749 | 2005-06-02 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Putnam County | 36079 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 118 | 2005-11-10 | 2026-08-11 | 100% | 77% | 2026-11-26 | from 2004 |
 | NY | Putnam County | 36079 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 2,734 | 2005-07-22 | 2026-11-25 | 100% | 30% | 2026-11-26 | from 1982 |
-| NY | Queens County | 36081 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 6,934 | 2005-07-05 | 2026-11-24 | 100% | 71% | 2026-11-26 | from 2004 |
 | NY | Queens County | 36081 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 85,735 | 2004-08-30 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Queens County | 36081 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 96 | 2013-01-23 | 2025-03-13 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Queens County | 36081 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 17 | 2008-02-26 | 2025-06-19 | 100% | 0% | 2026-12-03 | start not stated (partial) |
 | NY | Queens County | 36081 | ny.nyc.oath.judgments | ny.nyc.oath.judgments | administrative_judgment | administrative_finding | 756,470 | 1987-02-25 | 2026-11-30 | 34% | 0% | 2026-12-06 | from 1987 |
-| NY | Rensselaer County | 36083 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 993 | 2005-07-26 | 2026-11-03 | 100% | 73% | 2026-11-26 | from 2004 |
 | NY | Rensselaer County | 36083 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 3,581 | 2002-10-04 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Rensselaer County | 36083 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 2 | 2025-01-22 | 2025-04-09 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Richmond County | 36085 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 1,234 | 2005-07-05 | 2026-11-10 | 100% | 72% | 2026-11-26 | from 2004 |
 | NY | Richmond County | 36085 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 15,544 | 2002-12-17 | 2026-11-25 | 100% | 26% | 2026-11-26 | from 1982 |
-| NY | Richmond County | 36085 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 20 | 2009-02-27 | 2025-04-24 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Rockland County | 36087 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 498 | 2005-07-20 | 2026-10-13 | 100% | 67% | 2026-11-26 | from 2004 |
 | NY | Rockland County | 36087 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 10,683 | 2004-02-09 | 2026-11-25 | 100% | 31% | 2026-11-26 | from 1982 |
-| NY | Rockland County | 36087 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 4 | 2007-12-12 | 2014-11-10 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | St. Lawrence County | 36089 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 443 | 2005-07-01 | 2026-10-13 | 100% | 68% | 2026-11-26 | from 2004 |
 | NY | St. Lawrence County | 36089 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,394 | 2005-05-24 | 2026-11-25 | 100% | 25% | 2026-11-26 | from 1982 |
-| NY | Saratoga County | 36091 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 502 | 2005-07-19 | 2026-11-03 | 100% | 66% | 2026-11-26 | from 2004 |
 | NY | Saratoga County | 36091 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 4,056 | 2004-07-21 | 2026-11-25 | 100% | 30% | 2026-11-26 | from 1982 |
-| NY | Schenectady County | 36093 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 1,117 | 2005-06-29 | 2026-11-24 | 100% | 68% | 2026-11-26 | from 2004 |
 | NY | Schenectady County | 36093 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 3,577 | 2005-08-19 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Schoharie County | 36095 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 87 | 2005-10-21 | 2026-10-13 | 100% | 49% | 2026-11-26 | from 2004 |
 | NY | Schoharie County | 36095 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 498 | 2005-09-12 | 2026-11-25 | 100% | 30% | 2026-11-26 | from 1982 |
-| NY | Schuyler County | 36097 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 81 | 2005-11-17 | 2026-10-13 | 100% | 74% | 2026-11-26 | from 2004 |
 | NY | Schuyler County | 36097 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 258 | 2005-08-25 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Seneca County | 36099 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 156 | 2005-07-21 | 2026-08-11 | 100% | 74% | 2026-11-26 | from 2004 |
 | NY | Seneca County | 36099 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 487 | 2005-08-08 | 2026-11-25 | 100% | 24% | 2026-11-26 | from 1982 |
-| NY | Steuben County | 36101 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 367 | 2005-06-29 | 2026-10-13 | 100% | 73% | 2026-11-26 | from 2004 |
 | NY | Steuben County | 36101 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,271 | 2005-08-26 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Suffolk County | 36103 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 7,955 | 2005-07-13 | 2026-11-17 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Suffolk County | 36103 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 45,813 | 1982-08-25 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Suffolk County | 36103 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 22 | 2015-08-10 | 2025-05-07 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Suffolk County | 36103 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 67 | 2011-07-29 | 2025-04-17 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Sullivan County | 36105 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 467 | 2005-08-18 | 2026-11-24 | 100% | 75% | 2026-11-26 | from 2004 |
 | NY | Sullivan County | 36105 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 2,120 | 2005-03-10 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Sullivan County | 36105 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 1 | 2023-03-21 | 2023-03-21 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Sullivan County | 36105 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 5 | 2018-07-13 | 2025-01-03 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Tioga County | 36107 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 179 | 2005-08-24 | 2026-10-13 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Tioga County | 36107 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 774 | 2005-07-18 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Tompkins County | 36109 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 326 | 2005-10-20 | 2026-11-03 | 100% | 72% | 2026-11-26 | from 2004 |
 | NY | Tompkins County | 36109 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,349 | 2005-06-20 | 2026-11-25 | 100% | 24% | 2026-11-26 | from 1982 |
-| NY | Tompkins County | 36109 | ny.dtf.top100_businesses | ny.dtf.top100_businesses | tax_warrant | tax_warrant | 6 | 2018-04-24 | 2025-05-16 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Ulster County | 36111 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 552 | 2005-07-19 | 2026-10-13 | 100% | 74% | 2026-11-26 | from 2004 |
 | NY | Ulster County | 36111 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 4,354 | 2005-07-25 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Warren County | 36113 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 286 | 2005-07-07 | 2026-09-29 | 100% | 65% | 2026-11-26 | from 2004 |
 | NY | Warren County | 36113 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,324 | 2005-07-13 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Washington County | 36115 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 290 | 2005-06-30 | 2026-10-13 | 100% | 66% | 2026-11-26 | from 2004 |
 | NY | Washington County | 36115 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,188 | 2005-07-13 | 2026-11-25 | 100% | 24% | 2026-11-26 | from 1982 |
-| NY | Wayne County | 36117 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 530 | 2005-08-03 | 2026-10-13 | 100% | 68% | 2026-11-26 | from 2004 |
 | NY | Wayne County | 36117 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 1,476 | 2005-07-27 | 2026-11-25 | 100% | 27% | 2026-11-26 | from 1982 |
-| NY | Westchester County | 36119 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 3,125 | 2005-04-14 | 2026-11-24 | 100% | 75% | 2026-11-26 | from 2004 |
 | NY | Westchester County | 36119 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 32,418 | 2005-06-29 | 2026-11-25 | 100% | 29% | 2026-11-26 | from 1982 |
-| NY | Westchester County | 36119 | ny.dtf.top100_individuals | ny.dtf.top100_individuals | tax_warrant | tax_warrant | 27 | 2017-10-26 | 2025-02-26 | 100% | 0% | 2026-12-03 | start not stated (partial) |
-| NY | Wyoming County | 36121 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 200 | 2005-11-09 | 2026-10-13 | 100% | 71% | 2026-11-26 | from 2004 |
 | NY | Wyoming County | 36121 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 482 | 2005-07-27 | 2026-11-25 | 100% | 28% | 2026-11-26 | from 1982 |
-| NY | Yates County | 36123 | ny.dtf.child_support_warrants | ny.dtf.child_support_warrants | tax_warrant | tax_warrant | 111 | 2006-02-21 | 2026-10-13 | 100% | 69% | 2026-11-26 | from 2004 |
 | NY | Yates County | 36123 | ny.dtf.tax_warrants | ny.dtf.tax_warrants | tax_warrant | tax_warrant | 284 | 2005-10-11 | 2026-11-25 | 100% | 33% | 2026-11-26 | from 1982 |
-| OK | statewide | 40000 | ok.otc.top100_delinquencies | ok.otc.top100_delinquencies | tax_warrant | tax_warrant | 79 | 2026-12-02 | 2026-12-02 | 100% | 0% | 2026-12-02 | current list |
 | TX | statewide | 48000 | tx.tceq.civil_judgments | tx.tceq.civil_judgments | court_judgment | court_judgment | 10 | 2016-08-15 | 2022-07-28 | 90% | 0% | 2026-11-27 | from 2015 |
 | TX | Angelina County | 48005 | tx.tceq.civil_judgments | tx.tceq.civil_judgments | court_judgment | court_judgment | 4 | 2023-03-02 | 2026-05-06 | 100% | 0% | 2026-11-27 | from 2015 |
 | TX | Atascosa County | 48013 | tx.tceq.civil_judgments | tx.tceq.civil_judgments | court_judgment | court_judgment | 1 | 2017-05-04 | 2017-05-04 | 100% | 0% | 2026-11-27 | from 2015 |
@@ -439,6 +348,7 @@ AK, AL, AR, AZ, CA, CO, DC, DE, GA, HI, ID, IN, KS, KY, MA, MD, ME, MN, MO, MS, 
 | TX | Grayson County | 48181 | tx.tceq.civil_judgments | tx.tceq.civil_judgments | court_judgment | court_judgment | 2 | 2015-09-29 | 2016-02-05 | 50% | 0% | 2026-11-27 | from 2015 |
 | TX | Guadalupe County | 48187 | tx.tceq.civil_judgments | tx.tceq.civil_judgments | court_judgment | court_judgment | 1 | 2022-06-06 | 2022-06-06 | 100% | 0% | 2026-11-27 | from 2015 |
 | TX | Hardin County | 48199 | tx.tceq.civil_judgments | tx.tceq.civil_judgments | court_judgment | court_judgment | 1 | 2019-04-11 | 2019-04-11 | 100% | 0% | 2026-11-27 | from 2015 |
+| TX | Harris County | 48201 | tx.harris.clerk.rp | tx.harris.clerk.rp | recorded_judgment_or_lien | recorded_lien | 374 | 2026-11-30 | 2026-12-03 | 0% | 0% | 2026-12-06 | start not stated (partial) |
 | TX | Harris County | 48201 | tx.harris.district.civil_judgments | tx.harris.district.11 | court_judgment | court_judgment | 974 | 2015-01-20 | 2026-11-18 | 0% | 0% | 2026-11-27 | from 2015 |
 | TX | Harris County | 48201 | tx.harris.district.civil_judgments | tx.harris.district.113 | court_judgment | court_judgment | 1,055 | 2015-04-20 | 2026-11-05 | 0% | 0% | 2026-11-27 | from 2015 |
 | TX | Harris County | 48201 | tx.harris.district.civil_judgments | tx.harris.district.125 | court_judgment | court_judgment | 1,110 | 2015-04-17 | 2026-11-20 | 0% | 0% | 2026-11-27 | from 2015 |
@@ -581,4 +491,4 @@ scheduled, or a bad date). They are not counted above.
 
 ## Every judgment source
 
-ct.sots.liens, fl.citrus.civil, fl.dor.tax_warrants, fl.duval.sheriff_writ_sales, fl.hernando.or, fl.hillsborough.civil.cases, fl.hillsborough.garnishment, fl.hillsborough.or, fl.miami_dade.waste_judgments, fl.palm_beach.sheriff_writ_sales, fl.putnam.or, ia.polk.sheriff_writs, il.chicago.doah_judgments, il.chicago.doe_judgments, il.chicago.vacant_building_judgments, la.nola.code_hearing_judgments, mi.detroit.blight_judgments, nj.dol.wage_watchlist, nj.dol.wall, ny.dtf.child_support_warrants, ny.dtf.tax_warrants, ny.dtf.top100_businesses, ny.dtf.top100_individuals, ny.nyc.acris.personal, ny.nyc.acris.real, ny.nyc.oath.judgments, ok.otc.top100_delinquencies, tx.fort_bend.constable_sales, tx.harris.district.civil_judgments, tx.harris.jp.civil_judgments, tx.harris.jp.judgments, tx.harris.tax_judgments, tx.tarrant.constable3_writ_sales, tx.tceq.civil_judgments, us.courtlistener.dockets, us.epa.echo.judicial_cases, us.fjc.idb.civil_judgments, us.fjc.idb.direct.civil_judgments
+ct.sots.liens, fl.citrus.civil, fl.dor.tax_warrants, fl.duval.sheriff_writ_sales, fl.hernando.or, fl.hillsborough.civil.cases, fl.hillsborough.garnishment, fl.hillsborough.or, fl.miami_dade.waste_judgments, fl.palm_beach.sheriff_writ_sales, fl.putnam.or, ia.polk.sheriff_writs, il.chicago.doah_judgments, il.chicago.doe_judgments, il.chicago.vacant_building_judgments, la.nola.code_hearing_judgments, mi.detroit.blight_judgments, nj.dol.wage_watchlist, nj.dol.wall, ny.dtf.tax_warrants, ny.nyc.acris.personal, ny.nyc.acris.real, ny.nyc.oath.judgments, tx.fort_bend.constable_sales, tx.harris.clerk.rp, tx.harris.district.civil_judgments, tx.harris.jp.civil_judgments, tx.harris.jp.judgments, tx.harris.tax_judgments, tx.tarrant.constable3_writ_sales, tx.tceq.civil_judgments, us.courtlistener.dockets, us.epa.echo.judicial_cases, us.fjc.idb.civil_judgments, us.fjc.idb.direct.civil_judgments

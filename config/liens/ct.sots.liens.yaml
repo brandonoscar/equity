@@ -8,6 +8,7 @@ dataset: xfev-8smz
 where: "cd_flng_type in ('ORIG FIN STMT', 'JUDGMENT LIEN', 'ATTACHMENT', 'VESSEL LIEN')"
 order_by: [id_lien_flng_nbr, ":id"]
 date_field: dt_accept
+lapse_date: dt_lapse      # 9999-12-31 on filings with no lapse date (IRS liens here)
 partition: year
 first_year: 1888
 uid: id_lien_flng_nbr

@@ -122,7 +122,7 @@ FACT_TABLES: dict[str, FactTable] = {
             event_date="event_date",
             not_after_retrieval=("event_date",),
         ),
-        # V0025: claims, liens and clocks (Trey's answers, 2026-12-01).
+        # V0025: claims, liens and clocks (the buyer's answers, 2026-12-01).
         FactTable(
             "record_coverage",
             ("county_fips", "record_class"),
@@ -144,6 +144,7 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("claim_holder", ("claim_uid", "claim_kind", "holder_party_id")),
         FactTable("judgment_detail", ("judgment_uid",)),
         FactTable("instrument_terms", ("instrument_uid",)),
+        FactTable("instrument_fact", ("instrument_uid", "fact")),  # V0029
         FactTable(
             "title_vesting",
             ("parcel_uid", "party_id", "valid_from"),

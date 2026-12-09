@@ -32,6 +32,10 @@ when polling began, so a case first seen mid-way shows only the entries since.
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   bankruptcy_flags   person, debtor party, bankruptcy case, court, chapter, first/last entry
                      seen, filed/closed dates, status, match rule
+  bankruptcy_affiliates  a person debtor's company (entities, auto rule) that is a bankruptcy
+                     debtor under its registry name (org key = the case debtor's
+                     org_name_norm): person, company, case, status, rule company_of_debtor.
+                     Not a flag on the person: the action gate does not read it.
 """
 
 from __future__ import annotations
@@ -183,6 +187,45 @@ def compute(
     name_variant_table(con, "bk_name_variant", "SELECT raw_name FROM bk_debtor")
     con.execute(BK_VARIANT_SQL)
     con.execute("CREATE TEMP TABLE bankruptcy_flags" + flags)
+    if _has(con, "debtor_companies") and _has(con, "biz"):
+        con.execute(AFFILIATE_SQL)
+    else:
+        con.execute(AFFILIATE_EMPTY_SQL)
+
+
+def _has(con: duckdb.DuckDBPyConnection, name: str) -> bool:
+    row = con.execute(
+        "SELECT count(*) FROM information_schema.tables WHERE table_name = ?", [name]
+    ).fetchone()
+    return bool(row and row[0])
+
+
+# A person debtor's company (entities.debtor_companies, auto rule) that is the debtor of a
+# bankruptcy case under the company's registry name. Kept apart from bankruptcy_flags: the
+# company's case does not stay collection from the person, so the action gate does not read
+# it. Every row is `review`, as the name rules above.
+AFFILIATE_SQL = """
+CREATE TEMP TABLE bankruptcy_affiliates AS
+SELECT DISTINCT po.person_id, pe.name AS person_name, dc.debtor_party_id, dc.sos_id,
+       dc.business_name, b.case_uid, c.court_id, c.chapter, c.filed_on, c.closed_on,
+       CASE WHEN s.dismissed THEN 'dismissed' WHEN s.discharged THEN 'discharged'
+            WHEN c.closed_on IS NOT NULL THEN 'closed' ELSE 'open' END AS status,
+       'company_of_debtor' AS rule_id, 'review' AS decision
+FROM debtor_companies dc JOIN biz z ON z.sos_id = dc.sos_id
+JOIN bk_debtor b ON b.party_kind = 'org' AND b.org_name_norm = z.org_key
+JOIN bk_case c ON c.case_uid = b.case_uid
+LEFT JOIN bk_status s ON s.case_uid = b.case_uid
+JOIN person_of po ON po.party_id = dc.debtor_party_id
+JOIN people pe ON pe.person_id = po.person_id
+WHERE dc.decision = 'auto' AND dc.rule_id = 'person_officer_address'
+  AND coalesce(z.org_key, '') <> '';
+"""
+AFFILIATE_EMPTY_SQL = """
+CREATE TEMP TABLE bankruptcy_affiliates (person_id VARCHAR, person_name VARCHAR,
+    debtor_party_id VARCHAR, sos_id VARCHAR, business_name VARCHAR, case_uid VARCHAR,
+    court_id VARCHAR, chapter VARCHAR, filed_on DATE, closed_on DATE, status VARCHAR,
+    rule_id VARCHAR, decision VARCHAR);
+"""
 
 
 BK_VARIANT_SQL = """
@@ -193,7 +236,7 @@ FROM bk_debtor b JOIN bk_name_variant v ON v.raw_name = b.raw_name
 WHERE v.kind NOT IN ('trust', 'estate')
   AND (v.party_kind = 'org' OR name_words(name_key(v.variant)) >= 2);
 """
-TABLES = ("bankruptcy_flags",)
+TABLES = ("bankruptcy_flags", "bankruptcy_affiliates")
 
 
 def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:

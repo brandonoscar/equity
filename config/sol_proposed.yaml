@@ -14,7 +14,7 @@
 # the owner); docs/sol_schema_proposal.md proposes the dated rule layout sol.yaml needs.
 # Cited detail (statute quote, URL, confidence, approved_by) for FL OH LA NY NJ IN MI GA AL TX
 # CA NC SC PA WV, plus tolling, old-mortgage, TBE, HOA, surplus and assignment rules, is in
-# config/state_rules_proposed.yaml (draft for Trey; docs/state_rules_draft.md). Where a row
+# config/state_rules_proposed.yaml (draft for the buyer; docs/state_rules_draft.md). Where a row
 # here differs from it, the difference is noted there under `disagreement`.
 # Fields added 2026-12-01 (research_notes/State by state gaps and risks/judgment_lien_law_by_state.md):
 #   lien_created_by codes C (certificate with the court clerk, OH) and E (recorded execution, ME);
