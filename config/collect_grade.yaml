@@ -1,0 +1,56 @@
+# Collect grade: a search setting, not a fact. equity.collect_grade applies it at query time
+# to the facts on each judgment row (judgments_ranked, court_judgments) and nothing it decides
+# is stored. Each check reads stored facts and answers pass, fail or unknown with the fact it
+# used; unknown means the fact is not collected yet, never that it is fine.
+#   F  any check fails
+#   otherwise the worse of the identity cap and the unknown-count grade
+# The owner sets these; while status is draft every collect grade is labelled DRAFT.
+status: draft
+approved_by: null
+
+# Case status text that ends a judgment (regex, case-insensitive, on case_status).
+dismissed_status: 'DISMISS'
+bankruptcy_status: 'BANKRUPTCY'
+# Debt kinds (config/debt_kinds.yaml) that are court money judgments against the debtor; any
+# other kind (tax lien or warrant, administrative finding or order, code lien, foreclosure)
+# fails the money_judgment check.
+money_judgment_kinds: [court_judgment]
+# Recorder indexes mix judgments and liens (recorded_judgment_or_lien): such a row passes only
+# when its document is a recorded court judgment (doc types, config/doc_types.yaml); any other
+# document (a lien, notice or tax filing) fails.
+recorded_kinds: [recorded_judgment_or_lien]
+recorded_judgment_doc_types: [JUDGMENT, JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT,
+                              CERTIFICATE_OF_JUDGMENT, TRANSCRIPT_OF_JUDGMENT]
+# Sources labelled court_judgment whose judgments are not money judgments against the debtor
+# (source -> why).
+non_money_sources:
+  tx.harris.tax_judgments: property-tax suit judgment (taxing units; lien foreclosure and tax sale)
+# Nature of suit / case type text of a case that is not a money judgment against the debtor
+# (regex): foreclosures (the judgment is a sale of the parcel), eminent domain, quiet title,
+# evictions, non-monetary, declaratory. Florida's civil cover sheet files mortgage foreclosures
+# as "REAL PROPERTY <value band>" and lien foreclosures as "MECHANICS LIEN". Such a case fails
+# the money_judgment check.
+non_money_suit: 'FORECL|\bFC\b|FC ?[<>]|EMINENT|QUIET TITLE|EVICTION|REMOVAL OF TENANT|NON.?MONETARY|REPLEVIN|PARTITION|^TFC$|REAL PROPERTY|MECHANICS LIEN|DECLARATORY'
+# Nature-of-suit codes, per source, of cases that are not money judgments against the debtor.
+# Federal (FJC IDB codebook): 210 land condemnation, 220 foreclosure.
+non_money_suit_codes:
+  us.fjc.idb.direct.civil_judgments: ['210', '220']
+  us.fjc.idb.civil_judgments: ['210', '220']
+# Case status text that shows a judgment was entered (regex); other statuses are unknown.
+# "DISPOSED BY JUDGE" is left out: a judge's disposition can be a dismissal, a settlement or a
+# defence verdict, so it stays unknown until the judgment itself is read.
+disposed_status: 'DISPOSED BY DEFAULT|JUDGMENT'
+
+# States whose homestead protects the home from a judgment creditor whatever its value
+# (proposed, unverified: config/exemptions_proposed.yaml). A homestead parcel there fails.
+unlimited_homestead_states: [FL, TX, IA, KS, OK, SD, AR]
+
+# Identity grade (matcher rules) -> best collect grade it allows.
+identity_cap: {A: A, B: C, C: D}
+
+# Unknown checks allowed for each grade (after any fail and the identity cap).
+max_unknown: {A: 0, B: 2, C: 5}   # more than C's -> D
+
+# Checks that count. Remove one here to stop it counting (it is still shown).
+checks: [identity, money_judgment, amount, standing, enforce_window, lien_recorded, holder,
+         senior_debt, title, homestead, transfers, bankruptcy, deceased, licensing]

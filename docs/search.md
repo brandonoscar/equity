@@ -242,7 +242,9 @@ under `data/derived/forensic/`) build on these; the `equity-tools` MCP server ex
 an A or B lead: creditor and its type, grade and rule, name frequency, senior debt itemized,
 value basis and tax year, equity behind the lien and the recoverable amount where the
 county's mortgages are loaded, years left, homestead, deeds after the debt, bankruptcy).
-Filters: `--min-amount`, `--creditor-type`. MCP tool `judgments`.
+Filters: `--min-amount`, `--min-value` (parcel value), `--creditor-type`. A row whose amount or
+parcel value is not in the source is left out by these filters, never assumed to meet them.
+MCP tool `judgments` (`min_amount`, `min_value`).
 
 It also lists `court_judgments` (module `equity.court_judgments`): court money judgments from
 case records (Citrus and Hillsborough FL civil, Harris TX district, FJC federal civil, EPA
@@ -256,6 +258,39 @@ first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens t
 enforce, and court judgments with a recorded satisfaction or vacatur, are hidden unless
 `--include-expired` (MCP `include_expired`) or MCP `include_satisfied`. `--as-of DATE` moves
 the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+
+### Collect grade (A-F, DRAFT)
+
+The identity grade (A, B, C above) says only that the debtor and the owner are the same. Every
+judgment row also carries a **collect grade** (module `equity.collect_grade`): a checklist of
+what must be true before the judgment can be acted on, applied at query time to the row's
+stored facts. Nothing it decides is stored; its settings are in `config/collect_grade.yaml`
+(owner-set, DRAFT until approved). Each check is pass, fail or unknown and names the fact it
+read; unknown means the fact is not collected yet, never that it is fine.
+
+| Check | Pass | Fail | Unknown today when |
+|---|---|---|---|
+| identity | identity grade A | no owner matched | B or C (they cap the grade at C and D) |
+| money_judgment | a court money judgment (debt kind court_judgment), or a recorded judgment from a recorder index | tax suits (Harris tax judgments), tax liens and warrants, administrative fines, code liens, foreclosure, eminent domain, quiet title, eviction (federal suit codes 210 condemnation, 220 foreclosure) | the source has no debt kind, or the case type is not given |
+| amount | amount in the source | | the source gives none (Citrus, Harris) |
+| standing | default judgment or judgment entered, or a recorded lien with no release | satisfied, vacated, dismissed, closed for bankruptcy | case status says neither |
+| enforce_window | before the last day to enforce | past it | no confirmed state rule |
+| lien_recorded | a recorded judgment lien names the debtor | its lien period ended | a court case with no recorded lien linked |
+| holder | | | always (assignments are not collected) |
+| senior_debt | equity behind the lien > 0 | equity <= 0 | the county's mortgages are not loaded |
+| title | the debtor is the only owner of record | | co-owners (tenancy by the entireties possible) |
+| homestead | no exemption on the roll | exemption in an unlimited-homestead state | exemption elsewhere, or not on the roll |
+| transfers | no deed out after the debt | a deed out after the debt | the county's deeds are not loaded |
+| bankruptcy | no bankruptcy with this name | linked by the matcher | same-name bankruptcy records |
+| deceased | no death record matched | | a death record matched, or not checked |
+| licensing | the action gate allows it | the gate blocks it | licensing not set (`config/action_gate.yaml`) |
+
+Grade: **F** when any check fails; otherwise the worse of the identity cap and the number of
+unknown checks (A none, B up to 2, C up to 5, else D). `--judgments` keeps A-D by default
+(`--collect-grades ABCDF` shows the failures too) and prints each row's grade, its failed
+checks and what is missing; `--judgment <ref>` prints the whole checklist; the MCP tools
+carry `collect_grade`, `collect_checks` and `collect_missing`. Filling the unknowns is the
+data session's work (official records, assignments, tax certificates, dockets).
 
 `--judgment <judgment_ref> [--as-of DATE]` (MCP tool `judgment`, module `equity.collect`) is
 one judgment's collectability sheet: the confirmed state rule (`config/sol.yaml`) applied to
