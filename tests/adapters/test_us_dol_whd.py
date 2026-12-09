@@ -34,7 +34,7 @@ CSV = (HEAD
          "N/A,0,0,0,0,0,2025-07-01\n"
        + "1003,Bobs Bakery,Bobs Bakery,3 Oak Ave,Reno,NV,89501,311811,250,1,0,2023-02-01,"
          "2023-03-01,N/A,250,0,0,0,0,2025-07-01\n"
-       + "1004,Future Co,Future Co,4 Pine Rd,Austin,TX,78701,1,100,1,0,2026-01-01,2027-01-01,"
+       + "1004,Future Co,Future Co,4 Pine Rd,Austin,TX,78701,1,100,1,0,2099-01-01,2099-12-31,"
          "N/A,100,0,0,0,0,2025-07-01\n"
        + "1005,Overseas Ltd,Overseas Ltd,9 Rue,Paris,ZZ,,1,0,0,500,2020-01-01,2020-12-31,N/A,"
          "0,0,0,0,500,2025-07-01\n")  # fmt: skip

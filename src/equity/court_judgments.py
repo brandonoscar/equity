@@ -17,12 +17,13 @@ Per judgment (one row per matched parcel, or one row with no parcel):
   satisfied_on  the first docket entry that mentions a satisfaction of the judgment, with its
                 text; vacated_on likewise for a vacatur (facts; the search decides what to hide)
   grade         against each owner with the debtor's exact name key in the same state:
-                A same_name_same_address (street key and ZIP equal the owner's mailing address
-                  or the parcel's situs)
+                A same_name_same_address (the debtor's address is the owner's mailing address
+                  or the parcel's situs: the same address_id, as search --grade compares)
                 B same_name_same_zip; same_business_same_county (an organization's name, on a
                   parcel in the county of the court; county courts only)
                 C same_name_same_state
-                Names of one word are not matched (surname only); a debtor whose name matches
+                Names of one word are not matched (surname only), nor names whose suffixes
+                conflict (JR and SR); a debtor whose name matches
                 more than MAX_PARCELS parcels in the state keeps one row with no parcel and
                 owned_parcels counted, since a name that common says nothing.
   state         the source's state; a federal source's from its court id (us.nysd -> NY)
@@ -84,7 +85,8 @@ WITH p AS (
 SELECT p.source_id, p.case_uid, p.party_id,
        CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
             WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
-       n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5
+       n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
+       n.address_id, name_suffix(n.raw_name) AS suffix
 FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
 LEFT JOIN addresses a ON a.address_id = n.address_id
 WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
@@ -97,11 +99,11 @@ WHERE d.side = 'debtor' AND d.name_key IS NOT NULL AND len(string_split(d.name_k
 CREATE OR REPLACE TEMP TABLE _cj_keys AS SELECT DISTINCT name_key FROM _cj_debtors;
 
 CREATE OR REPLACE TEMP TABLE _cj_names AS  -- staged: each join builds on the small side
-SELECT n.source_id, n.party_id, n.name_key, n.address_id
+SELECT n.source_id, n.party_id, n.name_key, n.address_id, name_suffix(n.raw_name) AS suffix
 FROM names n JOIN _cj_keys k USING (name_key);
 
 CREATE OR REPLACE TEMP TABLE _cj_own AS
-SELECT n.name_key, o.source_id, o.party_id, o.parcel_uid, n.address_id
+SELECT n.name_key, o.source_id, o.party_id, o.parcel_uid, n.address_id, n.suffix
 FROM owners o JOIN _cj_names n ON o.source_id = n.source_id AND o.party_id = n.party_id;
 
 CREATE OR REPLACE TEMP TABLE _cj_owners AS
@@ -115,7 +117,8 @@ WITH pc AS (
     SELECT a.address_id, a.street_key, a.zip5 FROM addresses a JOIN ids USING (address_id)
 )
 SELECT o.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
-       ma.street_key AS m_street, ma.zip5 AS m_zip, sa.street_key AS s_street, sa.zip5 AS s_zip
+       o.address_id AS m_addr, ma.zip5 AS m_zip, pc.situs_address_id AS s_addr, sa.zip5 AS s_zip,
+       o.suffix
 FROM _cj_own o JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
 LEFT JOIN ad ma ON ma.address_id = o.address_id
 LEFT JOIN pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
@@ -124,18 +127,17 @@ LEFT JOIN ad sa ON sa.address_id = pc.situs_address_id;
 CREATE OR REPLACE TEMP TABLE _cj_match AS
 WITH m AS (
     SELECT d.source_id, d.case_uid, d.party_id, o.parcel_uid,
-           max(CASE WHEN d.street_key IS NOT NULL AND d.zip5 IS NOT NULL
-                     AND ((d.street_key = o.m_street AND d.zip5 = o.m_zip)
-                          OR (d.street_key = o.s_street AND d.zip5 = o.s_zip)) THEN 3
+           max(CASE WHEN d.address_id IS NOT NULL
+                     AND d.address_id IN (o.m_addr, o.s_addr) THEN 3
                     WHEN d.zip5 IS NOT NULL AND d.zip5 IN (o.m_zip, o.s_zip) THEN 2
                     WHEN (d.party_kind = 'org' OR d.org_form IS NOT NULL)
                          AND left(o.parcel_uid, 5) = cj.county_fips THEN 1
                     ELSE 0 END) AS level,
-           bool_or(d.street_key IS NOT NULL AND d.street_key = o.s_street
-                   AND d.zip5 = o.s_zip) AS at_situs,
+           bool_or(d.address_id IS NOT NULL AND d.address_id = o.s_addr) AS at_situs,
            list(DISTINCT o.source_id || ':' || o.party_id) AS owner_refs
     FROM _cj_debtors d JOIN _cj cj USING (source_id, case_uid)
     JOIN _cj_owners o ON o.name_key = d.name_key AND o.state = d.state
+    WHERE d.suffix IS NULL OR o.suffix IS NULL OR d.suffix = o.suffix  -- JR vs SR: no match
     GROUP BY ALL
 )
 SELECT *, count(*) OVER (PARTITION BY source_id, case_uid, party_id) AS owned_parcels FROM m;
