@@ -1,0 +1,535 @@
+{
+ "export": "https://download.hcad.org/data/CAMA/2026/Real_acct_owner.zip",
+ "file_date": "2026-11-29",
+ "rows": [
+  {
+   "account": "0241840000002",
+   "assessed": "919031",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2006-01-25",
+     "note": "date of sale; clerk year 2006",
+     "number": "Z095206",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2019-12-03",
+     "note": "date of sale; clerk year 2019",
+     "number": "RP-019-534597",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "397191",
+   "land": "521840",
+   "mail_address1": "2692 TEST ST",
+   "mail_address2": "",
+   "mail_city": "SPRING",
+   "mail_state": "TX",
+   "mail_zip": "77386-4943",
+   "market": "919031",
+   "owners": [
+    {
+     "name": "TESTOWNER F15200 LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5102 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241840010001",
+   "assessed": "0",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "3295 TEST ST",
+   "mail_address2": "",
+   "mail_city": "HOUSTON",
+   "mail_state": "TX",
+   "mail_zip": "77092-8601",
+   "market": "0",
+   "owners": [
+    {
+     "name": "TESTOWNER 533FEB",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "X1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241840010002",
+   "assessed": "1697855",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "1457230",
+   "land": "240625",
+   "mail_address1": "7416 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-2638",
+   "market": "1697855",
+   "owners": [
+    {
+     "name": "TESTOWNER C21BFE CORP",
+     "seq": 1
+    }
+   ],
+   "situs_address": "6248 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241840010017",
+   "assessed": "144507",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2019-01-29",
+     "note": "date of sale; clerk year 2019",
+     "number": "RP-2019-037569",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2018-07-19",
+     "note": "date of sale; clerk year 2018",
+     "number": "RP-2018-327611",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2025-03-03",
+     "note": "date of sale; clerk year 2026",
+     "number": "RP-2026-65713",
+     "page": null
+    }
+   ],
+   "homestead": true,
+   "improvement": "107007",
+   "land": "37500",
+   "mail_address1": "6847 TEST ST",
+   "mail_address2": "",
+   "mail_city": "LA PORTE",
+   "mail_state": "TX",
+   "mail_zip": "77571-6202",
+   "market": "144507",
+   "owners": [
+    {
+     "name": "TESTOWNER 5C878D",
+     "seq": 1
+    }
+   ],
+   "situs_address": "1716 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "A1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241840010020",
+   "assessed": "68750",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "68750",
+   "mail_address1": "7416 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-2638",
+   "market": "68750",
+   "owners": [
+    {
+     "name": "TESTOWNER C21BFE CORP",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "C2",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241840010022",
+   "assessed": "137500",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "137500",
+   "mail_address1": "7416 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-2638",
+   "market": "137500",
+   "owners": [
+    {
+     "name": "TESTOWNER C21BFE CORP",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5280 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "C2",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241840020001",
+   "assessed": "0",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "0",
+   "land": "0",
+   "mail_address1": "3950 TEST ST",
+   "mail_address2": "",
+   "mail_city": "DALLAS",
+   "mail_state": "TX",
+   "mail_zip": "75266-",
+   "market": "0",
+   "owners": [
+    {
+     "name": "TESTOWNER 6142AC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "X1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241850030001",
+   "assessed": "1224935",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2008-07-31",
+     "note": "date of sale; clerk year 2008",
+     "number": "0422304",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "107",
+   "land": "1224828",
+   "mail_address1": "2715 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-2262",
+   "market": "1224935",
+   "owners": [
+    {
+     "name": "TESTOWNER AFBD9F LP",
+     "seq": 1
+    }
+   ],
+   "situs_address": "8450 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241850030017",
+   "assessed": "61875",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2008-09-30",
+     "note": "date of sale; clerk year 2008",
+     "number": "0500697",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2005-03-23",
+     "note": "date of sale; clerk year 2005",
+     "number": "Y565513",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "61875",
+   "mail_address1": "2715 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-2262",
+   "market": "61875",
+   "owners": [
+    {
+     "name": "TESTOWNER AFBD9F LP",
+     "seq": 1
+    }
+   ],
+   "situs_address": "1647 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "C2",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241850040008",
+   "assessed": "78125",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-01-21",
+     "note": "date of sale; clerk year 2021",
+     "number": "RP-2021-037007",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "78125",
+   "mail_address1": "5092 TEST ST",
+   "mail_address2": "",
+   "mail_city": "FRIENDSWOOD",
+   "mail_state": "TX",
+   "mail_zip": "77546-3746",
+   "market": "78125",
+   "owners": [
+    {
+     "name": "TESTOWNER 113C8A LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "C2",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241850040023",
+   "assessed": "658000",
+   "deeds": [],
+   "homestead": false,
+   "improvement": "383000",
+   "land": "275000",
+   "mail_address1": "1127 TEST ST",
+   "mail_address2": "",
+   "mail_city": "SEABROOK",
+   "mail_state": "TX",
+   "mail_zip": "77586-3333",
+   "market": "658000",
+   "owners": [
+    {
+     "name": "TESTOWNER FCB373",
+     "seq": 1
+    }
+   ],
+   "situs_address": "3879 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241860050001",
+   "assessed": "910827",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2021-11-23",
+     "note": "date of sale; clerk year 2021",
+     "number": "RP-2021-681741",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2017-05-24",
+     "note": "date of sale; clerk year 2017",
+     "number": "RP-2017-232137",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2011-09-01",
+     "note": "date of sale; clerk year 2011",
+     "number": "0366448",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2011-02-07",
+     "note": "date of sale; clerk year 2011",
+     "number": "0366447",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2020-05-22",
+     "note": "date of sale; clerk year 2020",
+     "number": "RP-2020-224606",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "567077",
+   "land": "343750",
+   "mail_address1": "8235 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-4344",
+   "market": "910827",
+   "owners": [
+    {
+     "name": "TESTOWNER 8B3AD2 LP",
+     "seq": 1
+    }
+   ],
+   "situs_address": "5314 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241860050002",
+   "assessed": "109375",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2001-05-18",
+     "note": "date of sale; clerk year 2001",
+     "number": "V111913",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "109375",
+   "mail_address1": "7717 TEST ST",
+   "mail_address2": "",
+   "mail_city": "PASADENA",
+   "mail_state": "TX",
+   "mail_zip": "77505-2619",
+   "market": "109375",
+   "owners": [
+    {
+     "name": "TESTOWNER 5E1832",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "C2",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241860050012",
+   "assessed": "78125",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2015-02-03",
+     "note": "date of sale; clerk year 2015",
+     "number": "0101566",
+     "page": null
+    },
+    {
+     "book": null,
+     "date": "2022-04-11",
+     "note": "date of sale; clerk year 2022",
+     "number": "RP-2022-220473",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "0",
+   "land": "78125",
+   "mail_address1": "5092 TEST ST",
+   "mail_address2": "",
+   "mail_city": "FRIENDSWOOD",
+   "mail_state": "TX",
+   "mail_zip": "77546-3746",
+   "market": "78125",
+   "owners": [
+    {
+     "name": "TESTOWNER 113C8A LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "C2",
+   "tax_year": 2026,
+   "withheld": false
+  },
+  {
+   "account": "0241860050029",
+   "assessed": "453386",
+   "deeds": [
+    {
+     "book": null,
+     "date": "2014-01-16",
+     "note": "date of sale; clerk year 2014",
+     "number": "0024437",
+     "page": null
+    }
+   ],
+   "homestead": false,
+   "improvement": "281511",
+   "land": "171875",
+   "mail_address1": "7832 TEST ST",
+   "mail_address2": "",
+   "mail_city": "HOUSTON",
+   "mail_state": "TX",
+   "mail_zip": "77014-1043",
+   "market": "453386",
+   "owners": [
+    {
+     "name": "TESTOWNER 02D57C LLC",
+     "seq": 1
+    }
+   ],
+   "situs_address": "8850 TEST ST",
+   "situs_city": "LA PORTE",
+   "situs_zip": "77571",
+   "state_class": "F1",
+   "tax_year": 2026,
+   "withheld": false
+  }
+ ],
+ "slice": [
+  1,
+  32
+ ]
+}

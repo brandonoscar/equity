@@ -44,3 +44,13 @@ def scratch_db() -> Iterator[duckdb.DuckDBPyConnection]:
     con = run_manifest(":memory:", SYNTHETIC_MANIFEST)
     yield con
     con.close()
+
+
+@pytest.fixture(autouse=True)
+def _action_log_in_tmp(tmp_path_factory: pytest.TempPathFactory,
+                       monkeypatch: pytest.MonkeyPatch) -> None:  # fmt: skip
+    """Exports in tests write their action-log lines to a temporary file, never data/audit."""
+    import equity.security
+
+    log = tmp_path_factory.mktemp("audit") / "actions.jsonl"
+    monkeypatch.setattr(equity.security, "ACTION_LOG", log)

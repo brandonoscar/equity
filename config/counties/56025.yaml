@@ -1,0 +1,31 @@
+source_id: wy.natrona.parcels
+state: WY
+# Natrona County (WY) ownership table on the City of Casper's ArcGIS Online account
+# ('Natrona County Ownership Data', layer NatronaCountyOwnershipAugust2024; 42,718 rows on
+# 2026-12-01, OWN1 filled on 42,691): one row per tax parcel with the GEOCODE (the same
+# 14-digit parcel number wy.statewide.parcels calls parcelnb, so both give 56025-<GEOCODE>),
+# the tax year, up to two owner lines and the owner mailing address in three lines. A
+# snapshot: the item says 'Updated August 13th, 2024' and the layer was last edited
+# 2024-08-13, though TAXYR reads 2025 on every dated row. It fills the Natrona rows that
+# wy.statewide.parcels leaves blank (1,845 of its 42,723 Natrona rows had no ownername1 on
+# 2026-12-01). No values: ACRES and the legal lines only (not mapped).
+layer_url: https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Natrona_County_Ownership_Data/FeatureServer/0
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "025"}
+fields:
+  parcel_id: GEOCODE        # '33791410504100' (= wy.statewide.parcels parcelnb)
+  owner1: OWN1
+  owner2: OWN2
+  mail_line1: ADDR1         # street or PO box
+  mail_line2: ADDR2         # usually blank
+  mail_city_state_zip: ADDR3   # 'CASPER,WY 82601-1234' or 'CASPER,WY 82601-'
+  tax_year: TAXYR
+value_basis: "No value fields: the table carries owners, mailing addresses, legal description lines and ACRES only, so no assessment rows are written. TAXYR ('2025' on 42,691 rows, blank on 27) is the county's tax-year field, kept as tax_year; the snapshot itself dates from 2024-08-13 per the item and layer edit dates."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=56f6c75753c8490b838dbabc7c86cd8a
+  summary: "City of Casper (ArcGIS Online user dwyskup_CityofCasper7) public hosted layer 'Natrona County Ownership Data', free, no login, token or fee; item modified 2024-08-13. licenseInfo (read 2026-12-01): Natrona Regional Geospatial Cooperative (NRGC) data 'provided without warranty or any representation of accuracy, timeliness or completeness ... to be used for reference purpose only', and 'for display purposes only' with Natrona County disclaiming liability. A disclaimer only: no license grant, resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

@@ -1,0 +1,42 @@
+source_id: ks.sedgwick.parcels
+state: KS
+# Sedgwick County (KS; Wichita) parcels published by the City of Wichita GIS ('City of Wichita
+# Parcels', item owner cowgis_admin; 'updated in real time as the City or County updates their
+# records', hard refresh monthly): layer 4 of the city's COWGIS/Property_and_Location
+# MapServer, countywide (Wichita 145,466 rows, the other Sedgwick County cities and
+# unincorporated land; Andover's Butler County parcels are a separate layer, not read).
+# 241,705 rows on 2026-12-02 (object ids 1-241,705), owner on all but 11: owner name, owner
+# mailing address, property address, land use and appraised values. This is not the county's
+# own GIS host (whose firewall refused range and statistics queries, docs/sources/gap-states.md)
+# nor the county's ArcGIS Online 'Sedgwick County Land Records' layer (no owner fields): this
+# server answered count, object-id range, statistics and paged queries on 2026-12-02.
+layer_url: https://gismaps.wichita.gov/ageweb/rest/services/COWGIS/Property_and_Location/MapServer/4
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "173"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  # AIN is the 18-digit Kansas uniform parcel number with the county prefix 087
+  # ('087134200210600400'; published with a trailing space, stripped). PIN (the county's 8-digit
+  # control number), GEOCODE and QuickRef ('R136423') are not mapped; all four were unique in
+  # the first 2,000 rows.
+  parcel_id: AIN
+  owner1: Owner              # one field; co-owners joined with '&'
+  mail_line1: Owner_madd
+  mail_city: Owner_City
+  mail_state: Owner_Stat
+  mail_zip: Owner_zip        # '67212-4628'
+  situs_line1: Prop_Addr     # Prop_AddrUnit (unit) not mapped
+  situs_city: Prop_City      # blank on 59,537 rows (mostly unincorporated)
+  situs_state: {const: KS}
+  situs_zip: Prop_zip
+  land_use_code: FunctionCD  # LBCS function code '1101'
+  land_use_desc: FunctionDs  # 'Single family residence (detached)'
+value_basis: "LandVal / ImprVal / TotVal (appraised land, improvement and total values; TotVal > 0 on 232,938 rows) carry no tax year or appraisal date in the layer, so they are not mapped and no assessment rows are written. Class (R, C, A ...), TaxUnit and building characteristics are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cc370e96c9944bb2be62fe15964f9cba
+  summary: "City of Wichita GIS (ArcGIS Online item 'City of Wichita Parcels', owner cowgis_admin, modified 2026-10-23) pointing at the city's public MapServer gismaps.wichita.gov/ageweb, no login, token or fee. licenseInfo (read 2026-12-02): 'This Parcel Database is made available under the Public Domain Dedication and License v1.0' (opendatacommons.org PDDL 1.0) and 'Data users must comply with K.S.A. 45-230, which restricts knowingly selling, giving, or receiving lists of names and addresses contained in or derived from public records for sales solicitation, except as authorized by law.' Recorded as no_mailing_list, no_resale. gismaps.wichita.gov/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

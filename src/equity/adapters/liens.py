@@ -8,7 +8,8 @@ becomes a RELEASE instrument that `releases` the lien.
 Config keys:
   source_id, state, portal, dataset, where (optional base filter), order_by (default :id)
   api                 socrata (default), ckan (+ resource_id), arcgis (+ layer_url, no portal or
-                      dataset) or xlsx (+ url: one workbook, read whole; sheet = 0-based index;
+                      dataset) or xlsx (+ url: one workbook, read whole with python-calamine:
+                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order;
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
                       (+ url: one page; table = 0-based index of its <table>, default 0),
@@ -34,12 +35,42 @@ Config keys:
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
+  pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
+                      (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
+                      the two can split text into runs differently, so a source switches only
+                      after its rows are checked
   pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
                       file (a sheriff's sale notice), read as one row: each field is the
                       regex's first group in the document text, whose runs are joined line by
                       line with no space added inside a line (a word processor splits words
                       across runs and prints its own spaces); a file missing a required field
                       (a scan with no text layer) gives no row
+  pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
+                      printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
+                      record per block: a block begins at each line matching `start` and runs
+                      to the next; its lines' runs at x >= min_x (default all) are joined with
+                      run_sep (default none, as pdf_fields: the producer prints its own spaces),
+                      its lines with line_sep (default ' '; e.g. ' // ' keeps one owner per
+                      line apart), and each field is its regex's groups (those that matched,
+                      space-joined) in that text; doc_fields are read the same way once from
+                      the whole document text (the county or sale date of a notice) and put
+                      on every row; a block missing a `require` field (default all fields)
+                      is dropped. Layout options: columns (a regex: on each page the runs
+                      matching it, e.g. a 'Prop No.' header repeated over each newspaper
+                      column, give the columns' left edges, and lines are read column by
+                      column), rotate (true: a page printed sideways, lines running down the
+                      page), drop (a regex: lines matching it, e.g. a repeated header, are
+                      not read), carry ({name: regex}: a section heading such as 'City of
+                      X'; each block gets the groups of the last line matching it before
+                      the block's start, and those lines are not read), regions ({name:
+                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
+                      line_sep, as another text: a field written {region, pattern} is read
+                      from it), join_wrapped (true: a line whose text ends in a space ran
+                      over onto the next, so the two are joined with a space),
+                      doc_run_sep (run_sep for the text doc_fields read, default run_sep:
+                      '' where a scanned cover page's text layer is one run per glyph) and
+                      keep_spaces (true: a fixed-width report printed as text lines, whose
+                      spaces between columns are kept so fields can be cut by position)
   html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
                       with one value per <br>-separated line; a paragraph with exactly
                       len(names) lines whose `require` columns match their regexes is a row
@@ -167,7 +198,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from html.parser import HTMLParser
@@ -175,13 +206,14 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import yaml
+from python_calamine import CalamineWorkbook
 
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
-from equity.adapters.pdf_lists import pdf_lines, pdf_rows
-from equity.adapters.pdf_table import pdf_table, pdf_text
+from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
+from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.sale_listings import PARSERS, json_rows
 from equity.adapters.socrata import SocrataQuery, fetch_all
@@ -204,7 +236,11 @@ ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pd
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
-LONG_DATE = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})\b", re.IGNORECASE)
+# 'Sep 30, 2021' and 'Sept. 30, 2021' as well as 'September 30, 2021'
+MONTH_ABBR = {**{m[:3]: i for m, i in MONTHS.items()}, "sept": 9}
+MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
+LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER) + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+                       re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 EXCEL_EPOCH = date(1899, 12, 30)
@@ -378,34 +414,32 @@ def _xml(part: bytes) -> ET.Element:
     return ET.fromstring(part)  # noqa: S314 - DTDs refused above; repo-configured gov host
 
 
+def _cell_text(value: Any) -> str:
+    """A workbook cell as text: whole numbers without '.0', other numbers in their shortest
+    form, date cells as ISO dates (with the time only when it is not midnight), booleans as
+    1/0 (as the file stores them)."""
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    if isinstance(value, float):
+        return str(int(value)) if value.is_integer() else repr(value)
+    if isinstance(value, datetime):
+        return value.date().isoformat() if value.time() == time() else value.isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    return str(value)
+
+
 def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
-    """One worksheet as a list of rows of cell text, read with the standard library: the
-    workbook is a zip of XML parts."""
-    with zipfile.ZipFile(io.BytesIO(content)) as z:
-        names = z.namelist()
-        shared = []
-        if "xl/sharedStrings.xml" in names:
-            for si in _xml(z.read("xl/sharedStrings.xml")).iter(f"{XLSX_NS}si"):
-                shared.append("".join(t.text or "" for t in si.iter(f"{XLSX_NS}t")))
-        sheet_xml = _xml(z.read(f"xl/worksheets/sheet{sheet + 1}.xml"))
-    table: list[list[str]] = []
-    for row in sheet_xml.iter(f"{XLSX_NS}row"):
-        cells: dict[int, str] = {}
-        for c in row.iter(f"{XLSX_NS}c"):
-            ref = re.match(r"[A-Z]+", c.get("r", ""))
-            col = 0
-            for ch in ref.group(0) if ref else "":
-                col = col * 26 + ord(ch) - 64
-            v = c.find(f"{XLSX_NS}v")
-            if c.get("t") == "s" and v is not None and v.text:
-                text = shared[int(v.text)]
-            elif c.get("t") == "inlineStr":
-                text = "".join(t.text or "" for t in c.iter(f"{XLSX_NS}t"))
-            else:
-                text = v.text or "" if v is not None else ""
-            cells[col - 1 if col else len(cells)] = text
-        table.append([cells.get(i, "") for i in range(max(cells, default=-1) + 1)])
-    return table
+    """One worksheet (0-based, in the workbook's own tab order) as a list of rows of cell
+    text, read with python-calamine: .xlsx, .xlsm, .xlsb, .xls and .ods. Date-formatted cells
+    come out as ISO dates (excel_dates passes those through unchanged); rows that are empty
+    in every cell are dropped, as rows absent from the file always were."""
+    book = CalamineWorkbook.from_filelike(io.BytesIO(content))
+    rows = book.get_sheet_by_index(sheet).to_python(skip_empty_area=False)
+    table = [[_cell_text(v) for v in row] for row in rows]
+    return [r for r in table if any(c != "" for c in r)]
 
 
 def xlsx_rows(content: bytes, sheet: int = 0, header_row: int = 0) -> list[dict[str, str]]:
@@ -434,14 +468,18 @@ def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
 
 
 class _TableParser(HTMLParser):
-    """Every <table> on a page as rows of cell text (th and td), plus the page's text."""
+    """Every <table> on a page as rows of cell text (th and td), plus the page's text. A cell
+    with rowspan=N is repeated in its column on the N - 1 rows below it (a list that prints a
+    taxpayer's rank and total once over that taxpayer's warrants)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.tables: list[list[list[str]]] = []
         self.text: list[str] = []
-        self._row: list[str] | None = None
+        self._row: list[tuple[str, int]] | None = None
         self._cell: list[str] | None = None
+        self._span = 1
+        self._down: dict[int, tuple[int, str]] = {}  # column -> (rows still to fill, text)
         self._skip = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -449,10 +487,13 @@ class _TableParser(HTMLParser):
             self._skip += 1
         elif tag == "table":
             self.tables.append([])
+            self._down = {}
         elif tag == "tr" and self.tables:
             self._row = []
         elif tag in ("td", "th") and self._row is not None:
             self._cell = []
+            span = dict(attrs).get("rowspan") or "1"
+            self._span = min(int(span), 1000) if span.strip().isdigit() else 1
         elif tag == "br" and self._cell is not None:
             self._cell.append(" ")
 
@@ -460,11 +501,33 @@ class _TableParser(HTMLParser):
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
-            self._row.append(" ".join("".join(self._cell).split()))
+            self._row.append((" ".join("".join(self._cell).split()), self._span))
             self._cell = None
         elif tag == "tr" and self._row is not None:
-            self.tables[-1].append(self._row)
+            self.tables[-1].append(self._place(self._row))
             self._row = None
+
+    def _place(self, cells: list[tuple[str, int]]) -> list[str]:
+        """The row's cells with the cells spanning down from rows above put in their columns."""
+        row: list[str] = []
+        todo = list(cells)
+        while todo or any(c >= len(row) for c in self._down):
+            col = len(row)
+            if col in self._down:
+                left, text = self._down[col]
+                row.append(text)
+                if left > 1:
+                    self._down[col] = (left - 1, text)
+                else:
+                    del self._down[col]
+            elif todo:
+                text, span = todo.pop(0)
+                row.append(text)
+                if span > 1:
+                    self._down[col] = (span - 1, text)
+            else:
+                row.append("")
+        return row
 
     def handle_data(self, data: str) -> None:
         if self._skip:
@@ -543,6 +606,120 @@ def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
     return [list(fields), row] if all(row[i] for i in need) else [list(fields)]
 
 
+def _groups(m: re.Match[str] | None) -> str:
+    """A match's groups (those that matched) joined with spaces, whitespace collapsed."""
+    return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
+
+
+def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
+    fields: dict[str, tuple[str | None, re.Pattern[str]]] = {}
+    for k, v in spec["fields"].items():
+        if isinstance(v, Mapping):  # {region, pattern}: read from that region's text
+            fields[str(k)] = (str(v["region"]), re.compile(str(v["pattern"]), re.IGNORECASE))
+        else:
+            fields[str(k)] = (None, re.compile(str(v), re.IGNORECASE))
+    docs = {str(k): re.compile(str(v), re.IGNORECASE)
+            for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
+    carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
+    regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
+    start = re.compile(str(spec["start"]))
+    drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
+    min_x = float(spec.get("min_x", float("-inf")))
+    run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
+    wrapped = bool(spec.get("join_wrapped"))
+    spaced = bool(spec.get("keep_spaces"))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+
+    def text_of(chunk: list[str]) -> str:
+        parts: list[str] = []
+        for ln in (c for c in chunk if c.strip()):
+            if parts:
+                parts.append(" " if wrapped and parts[-1].endswith(" ") else line_sep)
+            if spaced:  # a fixed-width report: the spaces between columns are kept
+                parts.append(ln.rstrip())
+                continue
+            parts.append(" ".join(ln.split()) + (" " if wrapped and ln.endswith(" ") else ""))
+        return "".join(parts) if spaced else " ".join("".join(parts).split())
+
+    doc_sep = str(spec.get("doc_run_sep", run_sep))
+    whole = text_of([doc_sep.join(t.text for t in runs) for runs in lines])
+    on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
+    held = dict.fromkeys(carry, "")
+    blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    for runs in lines:
+        line = "".join(t.text for t in runs)
+        if drop is not None and drop.search(line):
+            continue
+        heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
+        if heads:
+            held.update(heads)
+            continue
+        if start.search(line):
+            blocks.append(([], dict(held)))
+        if blocks:
+            blocks[-1][0].append(runs)
+    names = [*fields, *carry, *docs]
+    need = [names.index(str(n)) for n in spec.get("require") or fields]
+    out = [names]
+    for block, heads in blocks:
+        texts: dict[str | None, str] = {
+            None: text_of([run_sep.join(t.text for t in runs if t.x >= min_x) for runs in block])
+        }
+        for name, (x0, x1) in regions.items():
+            texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
+                                   for runs in block])  # fmt: skip
+        row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row += [heads[k] for k in carry] + on_doc
+        if all(row[i] for i in need):
+            out.append(row)
+    return out
+
+
+COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
+
+
+def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+    """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
+    page is printed sideways (a report turned to landscape), so each run's position is turned
+    back first. columns: a regex; on a page with runs matching it, their x positions are the
+    columns' left edges and the page is read column by column (a page without any is one
+    column)."""
+    texts = page_texts(pdf)
+    if rotate:
+        texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
+    head = re.compile(str(columns)) if columns else None
+    edges: dict[int, list[float]] = {}
+    if head is not None:
+        for t in texts:
+            if head.search(t.text):
+                edges.setdefault(t.page, []).append(t.x)
+    # a page whose headings miss some columns (one printed in an unreadable font, or a short
+    # last page) takes the edges of the page with the most, when all its own edges are among them
+    most: list[float] = max(edges.values(), key=len) if edges else []
+    full = sorted(most)
+    for page, own in edges.items():
+        if len(own) < len(full) and all(min(abs(x - f) for f in full) <= COLUMN_SLACK for x in own):
+            edges[page] = full
+    groups: dict[tuple[int, int], list[Text]] = {}
+    for t in texts:
+        cuts = sorted(edges.get(t.page, []))
+        col = max((i for i, x in enumerate(cuts) if x - COLUMN_SLACK <= t.x), default=0)
+        groups.setdefault((t.page, col), []).append(t)
+    out: list[list[Text]] = []
+    for key in sorted(groups):
+        lines: list[list[Text]] = []
+        top = 0.0  # baseline of the line being built
+        for t in sorted(groups[key], key=lambda t: -t.y):
+            if lines and top - t.y <= TOLERANCE:
+                lines[-1].append(t)
+            else:
+                lines.append([t])
+                top = t.y
+        out += [sorted(ln, key=lambda t: t.x) for ln in lines]
+    return out
+
+
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
     """(tables, page text) of an HTML page, read with the standard library parser."""
     p = _TableParser()
@@ -564,7 +741,7 @@ def text_date(text: str | None, after: str = "") -> str | None:
         if us and (long is None or us.start() < long.start()):
             return date(int(us[3]), int(us[1]), int(us[2])).isoformat()
         if long:
-            return date(int(long[3]), MONTHS[long[1].lower()], int(long[2])).isoformat()
+            return date(int(long[3]), MONTH_NUMBER[long[1].lower()], int(long[2])).isoformat()
     except ValueError:
         return None
     return None
@@ -980,17 +1157,8 @@ class LienAdapter(Adapter):
                 table = html_blocks(content, [str(n) for n in blocks["names"]],
                                     blocks.get("require"))  # fmt: skip
         elif self.api == "pdf":
-            cols = cfg.get("pdf_columns")
-            if cfg.get("pdf_fields"):
-                table = pdf_field_rows(content, cfg["pdf_fields"])
-            elif cols:
-                names = [str(n) for n in cols["names"]]
-                found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                                 str(cfg["header"]), require=cols.get("require"))  # fmt: skip
-                table = [names, *([r[n] for n in names] for r in found)]
-            else:
-                table = pdf_table(content, str(cfg["header"]))
-            banner = pdf_text(content)
+            with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
+                table, banner = self._pdf_table(content)
         elif self.api == "csv":
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
@@ -1338,6 +1506,24 @@ class LienAdapter(Adapter):
         if len(parts) != 2:
             return row
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
+
+    def _pdf_table(self, content: bytes) -> tuple[list[list[str]], str]:
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_columns or header) and
+        its whole text, read with the config's pdf_engine."""
+        cfg = self.config
+        cols = cfg.get("pdf_columns")
+        if cfg.get("pdf_fields"):
+            table = pdf_field_rows(content, cfg["pdf_fields"])
+        elif cfg.get("pdf_blocks"):
+            table = pdf_block_rows(content, cfg["pdf_blocks"])
+        elif cols:
+            names = [str(n) for n in cols["names"]]
+            found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
+                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+            table = [names, *([r[n] for n in names] for r in found)]
+        else:
+            table = pdf_table(content, str(cfg["header"]))
+        return table, pdf_text(content)
 
     def _row_amount(self, row: Mapping[str, Any]) -> Decimal | None:
         """The row's amount field, or the sum of a list of fields (None if all are blank)."""

@@ -1,0 +1,110 @@
+name: gate_and_death_flags_on_hits_and_leads
+doc: 'The action gate (equity.matching.gate) and death list flags (equity.matching.deaths) show on
+  the debtor''s search hit and lead: eligible when any gated row is, the union of blocks, and the
+  deceased flag with its date.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH
+      address_id: a1
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+      observed_on: '2026-11-01'
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+      situs_address_id: a2
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      assessed_value: 70000
+    address:
+    - address_id: a1
+      line1: 1 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+    - address_id: a2
+      line1: 2 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+  oh.testcounty.liens:
+    party:
+    - party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+      address_id: a9
+    instrument:
+    - instrument_uid: i1
+      doc_type: JUDGMENT_LIEN
+      recorded_on: '2025-01-15'
+      principal_amount: 25000
+    - instrument_uid: m1
+      doc_type: MORTGAGE
+      recorded_on: '2018-05-01'
+      principal_amount: 20000
+    instrument_party:
+    - instrument_uid: i1
+      party_id: d1
+      role: debtor
+    address:
+    - address_id: a9
+      line1: 9 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '44999'
+    instrument_parcel:
+    - instrument_uid: m1
+      parcel_uid: 39001-0001
+derived:
+  oh:
+    action_gate:
+    - debtor_party_id: d1
+      instrument_uid: i1
+      parcel_uid: 39001-0001
+      blocks:
+      - stale
+      - homestead_unknown
+      eligible: false
+      as_of: '2026-11-27'
+    - debtor_party_id: d1
+      instrument_uid: i1
+      parcel_uid: 39001-0002
+      blocks:
+      - deceased_flag
+      eligible: false
+      as_of: '2026-11-27'
+    death_flags:
+    - debtor_party_id: d1
+      death_date: '2026-03-01'
+      source_id: oh.testcounty.deaths
+      debt_after_death: false
+expect:
+- search:
+    query: TESTOWNER ALPHA SMITH
+    state: OH
+    hits:
+      oh.testcounty.liens:d1:
+        gate: 'blocked: deceased_flag, homestead_unknown, stale'
+        deceased: true
+      oh.testcounty.parcels:o1:
+        gate: null
+        deceased: false
+- lead:
+    name: TESTOWNER ALPHA SMITH
+    state: OH
+    fields:
+      gate_eligible: false
+      gate_blocks:
+      - deceased_flag
+      - homestead_unknown
+      - stale
+      deceased_flag: true
+      death_date: '2026-03-01'
+- facts:
+    name: TESTOWNER ALPHA SMITH
+    state: OH
+    gaps_exclude:
+    - action gate not run

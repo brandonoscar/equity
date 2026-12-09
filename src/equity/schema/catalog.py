@@ -190,7 +190,7 @@ OTHER_TABLES: dict[str, str] = {
     # V0025 derived rows of a rule run, and the append-only match decision log.
     "lien_status": "row_id",
     "judgment_clock": "row_id",
-    "flag": "row_id",
+    "derived_fact": "row_id",  # V0026: replaces flag
     "match_decision": "decision_id",
 }
 

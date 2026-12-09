@@ -11,9 +11,37 @@ Config keys (see config/states/README.md):
   fields: {parcel_id, owner1, owner2, mail_line1, mail_line2, mail_city, mail_state, mail_zip,
            land_value, bldg_value, total_value, assessed_value, tax_year, deed_book, deed_page}
            each value a source field name, {const: value}, {year_of: date field},
-           [key parts] (joined with '-') or {join: [fields]} (non-empty parts, space-joined)
+           [key parts] (joined with '-'), {join: [fields]} (non-empty parts, space-joined)
+           or {first_of: [fields]} (the first non-empty one);
+           tax_year may also be {as_retrieved: true}: the layer has no roll-year field and
+           publishes current values, so the values are recorded as observed on the retrieval
+           date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
+           or {present: field} ('Y' when the field holds any code, else unknown: an exemption
+           code column that is blank for everyone who has none)
   value_basis: what the source's value fields mean (free text, recorded in source terms)
   assessment_valid_from: tax_year_jan1 | prior_july1
+  parcel_id_prefix: text put before every parcel id (town code for town-unique ids)
+
+The last recorded document (deed) of a parcel:
+  fields.deed_book / deed_page / deed_ref (book and page, also written on owner rows),
+  fields.deed_number (the recorder's document number) and fields.deed_date (its recording date).
+  A config that maps deed_date gets one instrument row per parcel (doc_type DEED unless
+  deed_types says otherwise) linked to the parcel by an instrument_parcel row (method
+  assessor_deed_ref), whether or not the parcel has an owner name; a reference without a
+  number or a full book and page, or without a valid date, writes nothing. deed_date is one of
+    field name           ISO text 'YYYY-MM-DD' (anything after the 10th character ignored)
+    {date_of: field}     an ArcGIS date field (epoch milliseconds, UTC)
+    {mmddyy: field, century_pivot: P}
+                         six-digit text MMDDYY. The two-digit year rule is fixed per config,
+                         never chosen per row: YY < P is 20YY, YY >= P is 19YY (P = 40 reads
+                         '122019' as 2019-12-20 and '081766' as 1966-08-17). A date that does
+                         not exist, or is later than the day the row was fetched, is no date.
+  deed_types: {code: [DOC_TYPE, label]} for fields.deed_type: the source's document-type codes
+    (documented by the publisher) with the canonical doc_type and a label for doc_type_raw;
+    a code that is not listed (unrecorded, blank) writes no instrument.
+  deed_label: doc_type_raw for a config without deed_type (default 'last deed of record').
+  deed_date_min: ISO date; earlier dates are the source's placeholder (Henrico's 1800-01-01)
+    and write nothing. A number, book or page of only zeros ('0', '0000') is no reference.
 """
 
 from __future__ import annotations
@@ -36,6 +64,7 @@ from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
 from equity.geo import County, counties_in, county_by_fips, county_by_name, state_fips
 from equity.matching.orgs import classify, clean
+from equity.schema.enums import DOC_TYPES
 from equity.schema.ids import stable_id
 
 STATES_DIR = CONFIG_DIR / "states"
@@ -45,9 +74,11 @@ CANONICAL = (
     "parcel_id", "owner1", "owner2", "mail_line1", "mail_line2", "mail_full",
     "mail_city_state_zip", "mail_city", "mail_state", "mail_zip", "land_value", "bldg_value",
     "total_value", "assessed_value", "tax_year", "deed_book", "deed_page", "deed_ref",
-    "situs_line1", "situs_full", "situs_city", "situs_state", "situs_zip",
-    "owner_type", "homestead", "land_use_code", "land_use_desc", "zoning",
+    "deed_number", "deed_date", "deed_type", "situs_line1", "situs_full", "situs_city",
+    "situs_state", "situs_zip", "owner_type", "homestead", "land_use_code", "land_use_desc",
+    "zoning",
 )  # fmt: skip
+VALUE_FIELDS = ("land_value", "bldg_value", "total_value", "assessed_value")
 # Situs addresses are often the owner's home: pseudonymized in fixtures like mailing addresses.
 PII_CANONICAL = ("owner1", "owner2", "mail_line1", "mail_line2", "mail_full",
                  "situs_line1", "situs_full")  # fmt: skip
@@ -205,6 +236,14 @@ class StateConfig:
     # Split each county into object-id windows of this many ids (one stats query per county
     # at plan time), so a big county is many small fetches instead of one long one.
     county_window: int | None = None
+    # Text put before every parcel id, for a town layer whose ids are unique only within the
+    # town (Rhode Island plat-lot numbers): "CR " + "22-94-0" = the statewide PlatLot.
+    parcel_id_prefix: str = ""
+    # Document-type code -> (canonical doc_type, label) for fields.deed_type; see the module
+    # docstring. Empty: every dated reference is a DEED labelled deed_label.
+    deed_types: Mapping[str, tuple[str, str]] = field(default_factory=dict)
+    deed_label: str = "last deed of record"
+    deed_date_min: date | None = None
 
     def layer(self, index: int) -> LayerSpec:
         return self.layers[index] if self.layers else LayerSpec(self.layer_url)
@@ -233,8 +272,14 @@ class StateConfig:
                   if isinstance(v, dict) and "year_of" in v}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "join" in v for x in v["join"]}  # fmt: skip
+        names |= {str(x) for v in self.fields.values()
+                  if isinstance(v, dict) and "first_of" in v for x in v["first_of"]}  # fmt: skip
         names |= {str(v["nyc_bbl10"]) for v in self.fields.values()
                   if isinstance(v, dict) and "nyc_bbl10" in v}  # fmt: skip
+        names |= {str(v["present"]) for v in self.fields.values()
+                  if isinstance(v, dict) and "present" in v}  # fmt: skip
+        names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
+                  for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
         for i in range(self.layer_count):
             spec = self.county_spec(i)
             if "field" in spec:
@@ -276,12 +321,24 @@ def load_config(path: Path) -> StateConfig:
         raise StateConfigError(f"{path.name}: unknown canonical fields {sorted(unknown)}")
     if "parcel_id" not in data["fields"]:
         raise StateConfigError(f"{path.name}: fields.parcel_id is required")
+    # Values without a tax year are never written (no assessment row), so mapping them alone
+    # silently loses them; a layer with no year field says so with {as_retrieved: true}.
+    if set(data["fields"]) & set(VALUE_FIELDS) and "tax_year" not in data["fields"]:
+        raise StateConfigError(
+            f"{path.name}: value fields need fields.tax_year "
+            "(a field, {const: year}, {year_of: date} or {as_retrieved: true})"
+        )
+    ty = data["fields"].get("tax_year")
+    if isinstance(ty, dict) and "as_retrieved" in ty and ty["as_retrieved"] is not True:
+        raise StateConfigError(f"{path.name}: tax_year.as_retrieved must be true")
     pattern = data.get("deed_ref_pattern")
     if "deed_ref" in data["fields"]:
         if not pattern:
             raise StateConfigError(f"{path.name}: fields.deed_ref needs deed_ref_pattern")
         if not {"book", "page"} <= set(re.compile(pattern).groupindex):
             raise StateConfigError(f"{path.name}: deed_ref_pattern needs named groups book, page")
+    deed_types = _deed_types(path.name, data)
+    _check_deed_date(path.name, data["fields"].get("deed_date"))
     county = data["county"]
     if not ("constant" in county or ("field" in county and "format" in county)):
         raise StateConfigError(f"{path.name}: county needs constant, or field + format")
@@ -313,7 +370,63 @@ def load_config(path: Path) -> StateConfig:
         deed_ref_pattern=data.get("deed_ref_pattern"),
         partition_window=int(data["partition_window"]) if "partition_window" in data else None,
         county_window=int(data["county_window"]) if "county_window" in data else None,
+        parcel_id_prefix=str(data.get("parcel_id_prefix", "")),
+        deed_types=deed_types,
+        deed_label=str(data.get("deed_label", "last deed of record")),
+        deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
     )
+
+
+def _deed_types(name: str, data: Mapping[str, Any]) -> dict[str, tuple[str, str]]:
+    raw = data.get("deed_types") or {}
+    if not isinstance(raw, dict):
+        raise StateConfigError(f"{name}: deed_types is a mapping of code -> [DOC_TYPE, label]")
+    if raw and "deed_type" not in data["fields"]:
+        raise StateConfigError(f"{name}: deed_types needs fields.deed_type")
+    out: dict[str, tuple[str, str]] = {}
+    for code, spec in raw.items():
+        if not (isinstance(spec, list) and len(spec) == 2 and spec[0] in DOC_TYPES):
+            raise StateConfigError(f"{name}: deed_types[{code!r}] must be [DOC_TYPE, label]")
+        out[str(code)] = (str(spec[0]), str(spec[1]))
+    return out
+
+
+def _iso_date(name: str, value: Any) -> date | None:
+    if value is None or isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError as exc:
+        raise StateConfigError(f"{name}: deed_date_min must be an ISO date") from exc
+
+
+def _check_deed_date(name: str, spec: Any) -> None:
+    if spec is None or isinstance(spec, str):
+        return
+    if isinstance(spec, dict) and "date_of" in spec:
+        return
+    if isinstance(spec, dict) and "mmddyy" in spec:
+        pivot = spec.get("century_pivot")
+        if isinstance(pivot, int) and not isinstance(pivot, bool) and 0 <= pivot <= 100:
+            return
+        raise StateConfigError(f"{name}: deed_date mmddyy needs century_pivot (0-100)")
+    raise StateConfigError(
+        f"{name}: deed_date is a field, {{date_of}} or {{mmddyy, century_pivot}}"
+    )
+
+
+def parse_mmddyy(text: Any, century_pivot: int) -> date | None:
+    """'122019' -> 2019-12-20 with century_pivot 40 (YY < pivot is 20YY, else 19YY). Anything
+    but six digits naming a real date is None."""
+    raw = _text(text)
+    if raw is None or not re.fullmatch(r"\d{6}", raw):
+        return None
+    yy = int(raw[4:])
+    year = (2000 if yy < century_pivot else 1900) + yy
+    try:
+        return date(year, int(raw[:2]), int(raw[2:4]))
+    except ValueError:
+        return None
 
 
 def _text(value: Any) -> str | None:
@@ -584,6 +697,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         return matches[0] if matches else 0
 
     # -- normalization ------------------------------------------------------------------
+    @property
+    def _as_retrieved(self) -> bool:
+        spec = self.config.fields.get("tax_year")
+        return isinstance(spec, dict) and spec.get("as_retrieved") is True
+
     def _get(self, attrs: Mapping[str, Any], canonical: str) -> Any:
         spec = self.config.fields.get(canonical)
         if isinstance(spec, dict) and "const" in spec:
@@ -594,8 +712,16 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             if ms is None:
                 return None
             return datetime.fromtimestamp(int(ms) / 1000, tz=UTC).year
+        if isinstance(spec, dict) and "first_of" in spec:
+            # Fallback columns: the first non-empty one (e.g. a district id that a compiled
+            # layer leaves blank in some counties and carries in another column).
+            return next((v for f in spec["first_of"] if _text(v := attrs.get(str(f)))), None)
         if isinstance(spec, dict) and "nyc_bbl10" in spec:
             return nyc_parcel_id(attrs.get(str(spec["nyc_bbl10"])))
+        if isinstance(spec, dict) and "present" in spec:
+            # An exemption code column (e.g. Pierce's senior exemption 'SA'): any code means
+            # yes; a blank means only that no code is on file, so it stays unknown.
+            return "Y" if _text(attrs.get(str(spec["present"]))) else None
         if isinstance(spec, dict) and "join" in spec:
             # Name parts in separate fields (e.g. [LASTNAME, FIRSTNAME]): the non-empty ones,
             # space-joined; None when all are empty.
@@ -617,7 +743,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         for attrs in self.attributes(fetched):
             pid = _text(self._get(attrs, "parcel_id"))
             if pid is not None:
-                groups.setdefault(norm_parcel_id(pid), []).append(attrs)
+                groups.setdefault(norm_parcel_id(cfg.parcel_id_prefix + pid), []).append(attrs)
         for local_id in sorted(groups):
             # Multipart/duplicate rows: the lowest order_by value wins, deterministically.
             a = min(
@@ -656,7 +782,9 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                 yield ctx.fact("owner_snapshot", parcel_uid=uid, owner_seq=seq,
                                party_id=party_id, deed_book=book, deed_page=page,
                                owner_type=owner_type, observed_on=observed)  # fmt: skip
-            year_raw = _text(self._get(a, "tax_year"))
+            yield from self._last_deed(ctx, a, uid, local_id, observed)
+            as_retrieved = self._as_retrieved
+            year_raw = str(observed.year) if as_retrieved else _text(self._get(a, "tax_year"))
             values = {
                 "appraised_land": _money(self._get(a, "land_value")),
                 "appraised_bldg": _money(self._get(a, "bldg_value")),
@@ -666,8 +794,11 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             if year_raw and year_raw.split(".")[0].isdigit() and any(values.values()):
                 year = int(year_raw.split(".")[0])
                 if 1800 <= year <= 2200:
+                    start = (
+                        observed if as_retrieved else _valid_from(year, cfg.assessment_valid_from)
+                    )
                     yield ctx.fact("parcel_assessment", parcel_uid=uid, tax_year=year,
-                                   valid_from=_valid_from(year, cfg.assessment_valid_from),
+                                   valid_from=start,
                                    homestead=parse_homestead(self._get(a, "homestead")),
                                    **values)  # fmt: skip
 
@@ -679,6 +810,62 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             if m:  # no match: leave both empty rather than guess
                 book, page = m.group("book"), m.group("page")
         return book, page
+
+    def _deed_date(self, a: Mapping[str, Any]) -> date | None:
+        spec = self.config.fields.get("deed_date")
+        if isinstance(spec, str):
+            m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(a.get(spec) or ""))
+            try:
+                return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+            except ValueError:
+                return None
+        if isinstance(spec, dict) and "date_of" in spec:
+            ms = a.get(str(spec["date_of"]))
+            if not isinstance(ms, int | float) or isinstance(ms, bool):
+                return None
+            return datetime.fromtimestamp(ms / 1000, tz=UTC).date()
+        if isinstance(spec, dict) and "mmddyy" in spec:
+            return parse_mmddyy(a.get(str(spec["mmddyy"])), int(spec["century_pivot"]))
+        return None
+
+    def _last_deed(
+        self, ctx: RecordContext, a: Mapping[str, Any], uid: str, local_id: str, observed: date
+    ) -> Iterator[NormalizedRow]:
+        """The parcel's last recorded document as an instrument (no parties, no price) linked
+        to the parcel, for configs that map deed_date; owner or no owner."""
+        cfg = self.config
+        if "deed_date" not in cfg.fields:
+            return
+        recorded = self._deed_date(a)
+        if recorded is None or recorded > observed:
+            return  # no date, or one the source cannot have recorded yet: not guessed
+        if cfg.deed_date_min is not None and recorded < cfg.deed_date_min:
+            return  # the source's placeholder date
+        raw = (_text(self._get(a, "deed_number")), *self._deed(a))
+        number, book, page = (None if x is None or not x.strip("0") else x for x in raw)
+        if not (number or (book and page)):
+            return
+        doc_type, raw_type = "DEED", cfg.deed_label
+        if "deed_type" in cfg.fields:
+            code = _text(self._get(a, "deed_type"))
+            if code is None or code not in cfg.deed_types:
+                return  # unrecorded or undocumented document type
+            doc_type, label = cfg.deed_types[code]
+            raw_type = f"{label} (type {code})"
+        ref = number or f"{book}/{page}"
+        iuid = stable_id(self.source_id, "deed", local_id, ref, recorded.isoformat())
+        has_book = bool(book and page)
+        yield ctx.fact(
+            "instrument", instrument_uid=iuid, instrument_number=number,
+            book_type=None,
+            book=book if has_book else None, page=page if has_book else None,
+            doc_type_raw=raw_type, doc_type=doc_type, recorded_on=recorded, recorded_seq=None,
+            executed_on=None, consideration=None, principal_amount=None,
+            max_secured_amount=None, maturity_date=None, amount_source=None, legal_desc_raw=None,
+        )  # fmt: skip
+        yield ctx.fact("instrument_parcel", instrument_uid=iuid, parcel_uid=uid,
+                       method="assessor_deed_ref",
+                       evidence={"parcel": local_id, "deed": ref})  # fmt: skip
 
     def _situs(self, a: Mapping[str, Any]) -> dict[str, Any] | None:
         """The property's own address. A one-string situs is split only when it carries the

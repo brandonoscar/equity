@@ -1,0 +1,38 @@
+source_id: ny.nyc.hpd_violations
+state: NY
+county_fips: "36061"
+# NYC Department of Housing Preservation and Development "Housing Maintenance Code Violations"
+# (data.cityofnewyork.us wvxf-dwi5, 11,491,498 violations on 2026-12-01, 2,948,813 open,
+# updated daily): every violation HPD has issued against a residential building since the
+# 1960s, with the lot (bbl), building and registration ids, the class (A non-hazardous, B
+# hazardous, C immediately hazardous, I information order), the inspection, approval, NOV and
+# certify-by dates, the order number, the current status (open / closed) and whether it
+# impairs rent. No owner or respondent is named: each violation is an OTHER instrument on the
+# lot (the building's owner of record answers for it; its HPD registration contacts are
+# ny.nyc.hpd_registration_contacts), dated by the inspection (always set; the NOV date is
+# blank on 873k rows). A violation is not a debt; HPD's charges for curing them are
+# ny.nyc.hpd_omo_charges and ny.nyc.hpd_hwo_charges, its suits ny.nyc.hpd_litigation. The
+# NOV text (novdescription: code section and the apartment's location) is not read.
+portal: https://data.cityofnewyork.us
+dataset: wvxf-dwi5
+order_by: [violationid, ":id"]
+select: [violationid, buildingid, registrationid, boroid, block, lot, bbl, bin, housenumber,
+         streetname, zip, apartment, class, inspectiondate, approveddate, novissueddate,
+         originalcertifybydate, certifieddate, ordernumber, novid, novtype, currentstatus,
+         currentstatusdate, violationstatus, rentimpairing]
+date_field: inspectiondate
+partition: month     # 70-90k violations a month since 2021
+first_year: 1960     # ~20 rows carry mistyped earlier years (0217, 1903): not read
+uid: violationid
+doc_type: OTHER
+doc_type_raw: {field: class}
+parties:
+  - {role: creditor, const: "NYC DEPARTMENT OF HOUSING PRESERVATION AND DEVELOPMENT", person_names: false}
+parcel: {kind: nyc_bbl10, field: bbl}
+extra_pii: [housenumber, streetname, apartment]
+terms:
+  url: https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5
+  summary: "NYC Open Data (Socrata), HPD, free, no login; NYC Open Data terms of use (no license field on the dataset, views API read 2026-12-01). data.cityofnewyork.us/robots.txt (200, read 2026-12-01; Crawl-delay 1) allows /resource/."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free

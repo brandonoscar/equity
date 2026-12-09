@@ -56,6 +56,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import IO, Any, ClassVar
 
+from equity.adapters import fixed_width
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient, Response
 from equity.adapters.rows import RecordContext, canonical_json
@@ -722,10 +723,7 @@ def iter_fixed_rows(
     lines: Iterable[str], spec: tuple[tuple[str, int, int], ...]
 ) -> Iterator[dict[str, str]]:
     """Fixed-width lines: spec = (column, start, end), 0-based, end exclusive."""
-    for line in lines:
-        line = line.rstrip("\r\n")
-        if line.strip():
-            yield {name: line[a:b].strip() for name, a, b in spec}
+    yield from fixed_width.rows(lines, spec)
 
 
 def _xlsx_col(ref: str) -> int:

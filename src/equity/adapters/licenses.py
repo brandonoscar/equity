@@ -33,10 +33,20 @@ text in every dataset so ranges agree.
            is planned as byte windows found by 1-byte Range probes (never by downloading
            it) and a window holds the lines that start inside it, so a large file is read
            a part at a time. A fixture (`limit`) reads the file's first bytes with a Range
-           request (all of it if ranges are ignored).
+           request (all of it if ranges are ignored). With `zip_member`, each url is a zip
+           downloaded whole (once per adapter) and the file is its member of that name (any
+           case); `chunk_bytes` windows are then over the member's uncompressed bytes.
+           `overflow: {into, sep}` repairs rows with more cells than the header (a tab
+           typed inside a name, in a tab-delimited file): the surplus cells are joined back
+           into column `into` with `sep`.
 
 Every row becomes a dict of text keyed by column name, so the license mapping is the same
-for both. Terms: `cost_model` (default free), `use_restrictions` (tags as in the parcel
+for both. `derived: {column: {join: [columns], sep, when, unless}}` adds columns to each row
+before it is mapped: the non-empty `join` values joined with `sep` (default ' '), only on rows
+where every `when` column holds one of its values and no `unless` column does (values
+compared case-insensitively), else empty. E.g. a corporation's name printed over two
+columns, read only on corporation rows, so person rows fall through to name parts.
+Terms: `cost_model` (default free), `use_restrictions` (tags as in the parcel
 configs, e.g. internal_use_only, no_redistribution; shown as RESTRICTED[...] in the source
 row) and `robots_checked_on` (default `checked_on`).
 
@@ -52,9 +62,10 @@ import csv
 import io
 import json
 import re
+import zipfile
 from collections import defaultdict
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from functools import cache
 from pathlib import Path
@@ -285,6 +296,42 @@ def holder_of(row: Mapping[str, Any], spec: HolderSpec) -> tuple[str, dict[str, 
     return None
 
 
+def _values(spec: Mapping[str, Any] | None) -> dict[str, frozenset[str]]:
+    return {str(k): frozenset(str(x).strip().upper() for x in _cols(v) or ("",))
+            for k, v in (spec or {}).items()}  # fmt: skip
+
+
+@dataclass(frozen=True)
+class Derived:
+    """A column added to each row: `join` columns' non-empty values joined with `sep`, on
+    rows that pass `when` (each column holds one of its values) and `unless` (no column
+    does), else ''."""
+
+    join: tuple[str, ...]
+    sep: str = " "
+    when: Mapping[str, frozenset[str]] = field(default_factory=dict)
+    unless: Mapping[str, frozenset[str]] = field(default_factory=dict)
+
+    @staticmethod
+    def parse(where: str, name: str, data: Mapping[str, Any]) -> Derived:
+        if not isinstance(data, Mapping) or set(data) - {"join", "sep", "when", "unless"}:
+            raise LicenseConfigError(f"{where}: derived {name!r} is {{join, sep, when, unless}}")
+        if not _cols(data.get("join")):
+            raise LicenseConfigError(f"{where}: derived {name!r} needs join columns")
+        return Derived(_cols(data["join"]), str(data.get("sep", " ")), _values(data.get("when")),
+                       _values(data.get("unless")))  # fmt: skip
+
+    def value(self, row: Mapping[str, Any]) -> str:
+        def cell(col: str) -> str:
+            return (_text(row.get(col)) or "").upper()
+
+        if any(cell(c) not in vs for c, vs in self.when.items()):
+            return ""
+        if any(cell(c) in vs for c, vs in self.unless.items()):
+            return ""
+        return self.sep.join(v for v in (_text(row.get(c)) for c in self.join) if v)
+
+
 @dataclass(frozen=True)
 class Related:
     dataset: str
@@ -329,6 +376,10 @@ class LicenseConfig:
     delimiter: str = ","
     encoding: str = "utf-8-sig"
     chunk_bytes: int | None = None
+    zip_member: str | None = None
+    overflow_into: str | None = None
+    overflow_sep: str = " "
+    derived: Mapping[str, Derived] = field(default_factory=dict)
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
     robots_checked_on: date | None = None
@@ -350,8 +401,8 @@ class LicenseConfig:
 _TOP = {"source_id", "state", "jurisdiction", "portal", "dataset", "key", "key_is_number",
         "record_key", "id_prefix", "terms_url", "terms_summary", "checked_on", "license",
         "holders", "related", "pii_fields", "fetch", "urls", "columns", "delimiter",
-        "encoding", "chunk_bytes", "cost_model", "use_restrictions",
-        "robots_checked_on"}  # fmt: skip
+        "encoding", "chunk_bytes", "zip_member", "overflow", "derived", "cost_model",
+        "use_restrictions", "robots_checked_on"}  # fmt: skip
 FETCHES = {"socrata": "api", "csv": "bulk"}  # fetch -> access_method
 COST_MODELS = frozenset({"free", "fee", "paid"})
 _LICENSE = {"name", "number", "type", "type_value", "status", "status_value", "issued_on",
@@ -391,6 +442,11 @@ def load_license(path: Path) -> LicenseConfig:
         raise LicenseConfigError(f"{path.name}: a socrata source needs portal and dataset")
     if fetch != "socrata" and (not urls or related):
         raise LicenseConfigError(f"{path.name}: a {fetch} source needs urls and no related")
+    if d.get("zip_member") and fetch != "csv":
+        raise LicenseConfigError(f"{path.name}: zip_member needs fetch csv")
+    overflow = d.get("overflow") or {}
+    if overflow and (set(overflow) - {"into", "sep"} or not overflow.get("into")):
+        raise LicenseConfigError(f"{path.name}: overflow is {{into: column, sep: text}}")
     if str(d.get("cost_model", "free")) not in COST_MODELS:
         raise LicenseConfigError(f"{path.name}: cost_model must be one of {sorted(COST_MODELS)}")
     return LicenseConfig(
@@ -408,6 +464,11 @@ def load_license(path: Path) -> LicenseConfig:
         fetch=fetch, urls=urls, columns=_cols(d.get("columns")),
         delimiter=str(d.get("delimiter", ",")), encoding=str(d.get("encoding", "utf-8-sig")),
         chunk_bytes=int(d["chunk_bytes"]) if d.get("chunk_bytes") else None,
+        zip_member=str(d["zip_member"]) if d.get("zip_member") else None,
+        overflow_into=str(overflow["into"]) if overflow else None,
+        overflow_sep=str(overflow.get("sep", " ")) if overflow else " ",
+        derived={str(k): Derived.parse(path.name, str(k), v)
+                 for k, v in (d.get("derived") or {}).items()},
         cost_model=str(d.get("cost_model", "free")),
         use_restrictions=tuple(sorted(d.get("use_restrictions") or ())),
         robots_checked_on=d.get("robots_checked_on"),
@@ -426,6 +487,7 @@ class LicenseAdapter(Adapter):
 
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.client = client or RangeClient(min_interval_s=1.0, timeout_s=300.0)
+        self._members: dict[str, bytes] = {}  # zip_member: url -> the member's bytes
 
     def source_row(self) -> Mapping[str, Any]:
         c = self.config
@@ -479,10 +541,29 @@ class LicenseAdapter(Adapter):
         rows, _ = fetch_all(self.client, q, max_pages=1 if limit else 10_000, sample=bool(limit))
         return rows
 
+    def _member(self, url: str) -> bytes:
+        """The `zip_member` file inside the zip at url (downloaded once per adapter)."""
+        if url not in self._members:
+            resp = self.client.get(url)
+            if resp.status != 200:
+                raise RuntimeError(f"HTTP {resp.status} from {url}")
+            want = str(self.config.zip_member).lower()
+            with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+                names = [n for n in zf.namelist() if n.rsplit("/", 1)[-1].lower() == want]
+                if not names:
+                    raise RuntimeError(f"{url}: no member {self.config.zip_member!r}")
+                self._members[url] = zf.read(names[0])
+        return self._members[url]
+
     def _file_windows(self, url: str) -> Iterator[dict[str, str]]:
         chunk = self.config.chunk_bytes
         if chunk is None:
             yield {"url": url}
+            return
+        if self.config.zip_member:  # windows over the member, not the zip
+            size = len(self._member(url))
+            for lo in range(0, max(size, 1), chunk):
+                yield {"url": url, "lo": str(lo), "hi": str(lo + chunk)}
             return
         if self._get_range(url, 0, 0).status != 206:  # no byte ranges here: the whole file
             yield {"url": url}
@@ -503,12 +584,15 @@ class LicenseAdapter(Adapter):
         """The lines of the file that start in [lo, hi) (the header line excluded)."""
         start = max(lo - 1, 0)
         want = hi + OVERLAP - 1
-        resp = self._get_range(url, start, want)
-        if resp.status == 416:  # the window starts past the end
-            return b""
-        if resp.status not in (200, 206):
-            raise RuntimeError(f"HTTP {resp.status} from {url}")
-        data = resp.content if resp.status == 206 else resp.content[start : want + 1]
+        if self.config.zip_member:
+            data = self._member(url)[start : want + 1]
+        else:
+            resp = self._get_range(url, start, want)
+            if resp.status == 416:  # the window starts past the end
+                return b""
+            if resp.status not in (200, 206):
+                raise RuntimeError(f"HTTP {resp.status} from {url}")
+            data = resp.content if resp.status == 206 else resp.content[start : want + 1]
         lines = window_lines(data, lo, hi, start, len(data) < want - start + 1)
         if lo == 0 and lines and not self.config.columns:
             lines = lines[1:]
@@ -517,10 +601,14 @@ class LicenseAdapter(Adapter):
     def _header(self, url: str) -> list[str]:
         if self.config.columns:
             return list(self.config.columns)
-        head = self._get_range(url, 0, 65_535)
-        if head.status not in (200, 206):
-            raise RuntimeError(f"HTTP {head.status} from {url}")
-        first = head.content.split(b"\n", 1)[0].decode(self.config.encoding, "replace")
+        if self.config.zip_member:
+            content = self._member(url)[:65_536]
+        else:
+            head = self._get_range(url, 0, 65_535)
+            if head.status not in (200, 206):
+                raise RuntimeError(f"HTTP {head.status} from {url}")
+            content = head.content
+        first = content.split(b"\n", 1)[0].decode(self.config.encoding, "replace")
         return [h.strip() for h in next(csv.reader([first], delimiter=self.config.delimiter))]
 
     def _csv_rows(
@@ -530,6 +618,11 @@ class LicenseAdapter(Adapter):
         if window is not None:
             header = self._header(url)
             data = self._window(url, *window)
+        elif c.zip_member:
+            data = self._member(url)
+            if limit and len(data) > FIXTURE_BYTES and b"\n" in data[:FIXTURE_BYTES]:
+                data = data[: data.rindex(b"\n", 0, FIXTURE_BYTES)]  # a fixture: the start
+            header = []
         else:
             get_range = getattr(self.client, "get_range", None)
             if limit and callable(get_range):
@@ -547,7 +640,12 @@ class LicenseAdapter(Adapter):
         if window is None:
             header = list(c.columns) or [h.strip() for h in next(reader, [])]
         rows = []
+        into = header.index(c.overflow_into) if c.overflow_into in header else None
         for r in reader:
+            if into is not None and len(r) > len(header):  # a delimiter typed inside a cell
+                extra = len(r) - len(header)
+                joined = c.overflow_sep.join(v.strip() for v in r[into : into + extra + 1])
+                r = [*r[:into], joined, *r[into + extra + 1 :]]
             if any(v.strip() for v in r):
                 rows.append(dict(zip(header, (v.strip() for v in r), strict=False)))
             if limit and len(rows) >= limit:
@@ -608,7 +706,8 @@ class LicenseAdapter(Adapter):
         c = self.config
         data = json.loads(fetched.content)
         records: dict[tuple[str, ...], list[dict[str, Any]]] = defaultdict(list)
-        for r in data["rows"]:
+        for raw_row in data["rows"]:
+            r = {**raw_row, **{k: d.value(raw_row) for k, d in c.derived.items()}}
             rk = tuple(_text(r.get(k)) or "" for k in c.record_key)
             if all(rk) and _text(r.get(c.key)):
                 records[rk].append(r)

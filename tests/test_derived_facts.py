@@ -1,0 +1,856 @@
+"""Derived facts of a match run (equity.matching.derived_facts) and the saved searches over
+them (equity.rules.searches), on a tiny synthetic lake with exact expected rows."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import pytest
+
+from equity.matching import derived_facts
+from equity.matching.resolve import run
+from equity.rules import searches
+
+from .test_resolve import _addr, _write
+
+AS_OF = date(2021, 6, 30)  # the latest record date in the lake below (deed k4)
+MAIN = "12 MAIN ST"
+
+
+def _days(a: str, b: str | date) -> float:
+    """Days from a to b."""
+    end = b if isinstance(b, date) else date.fromisoformat(b)
+    return float((end - date.fromisoformat(a)).days)
+
+
+def _party(pid: str, name: str, kind: str = "person", org: str | None = None,
+           addr: str | None = None) -> dict[str, Any]:  # fmt: skip
+    return {"party_id": pid, "raw_name": name, "party_kind": kind, "org_name_norm": org,
+            "address_id": addr}  # fmt: skip
+
+
+def _inst(uid: str, source: str, doc_type: str, on: str, *, amount: float | None = None,
+          price: float | None = None, county: str = "36061",
+          maturity: str | None = None) -> dict[str, Any]:  # fmt: skip
+    return {"instrument_uid": uid, "source_id": source, "doc_type": doc_type, "recorded_on": on,
+            "principal_amount": amount, "consideration": price, "jurisdiction": county,
+            "maturity_date": maturity}  # fmt: skip
+
+
+@pytest.fixture
+def lake(tmp_path: Path) -> Path:
+    """JOHN A SMITH owes a state tax lien (i1) and a federal court judgment (j1, case c1),
+    owns three parcels on the roll at his mailing address, conveys 36061-2 to a company he
+    manages (k1) and bought it in 2015 (k0). ACME owes a released lien (i2). MARY JONES owes
+    i3 in 36047, matches no owner and conveys 36047-9 to PETER JONES (k2)."""
+    lk = tmp_path / "lake"
+    d = lk / "zz.debts"
+    _write(d / "address" / "0.parquet", [_addr("a1", MAIN, "10001"),
+                                         _addr("a3", "1 FAR RD", "10002")])  # fmt: skip
+    _write(d / "party" / "0.parquet", [
+        _party("d1", "JOHN A SMITH", addr="a1"),
+        _party("d2", "ACME HOLDINGS LLC", "org", "ACME HOLDINGS", "a3"),
+        _party("d3", "MARY JONES", addr=None)])  # fmt: skip
+    _write(
+        d / "instrument_party" / "0.parquet",
+        [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in (1, 2, 3)],
+    )
+    _write(d / "instrument" / "0.parquet", [
+        _inst("i1", "zz.debts", "TAX_LIEN_STATE", "2020-01-01", amount=1000.0),
+        _inst("i2", "zz.debts", "TAX_LIEN_STATE", "2019-06-01", amount=500.0),
+        _inst("i3", "zz.debts", "TAX_LIEN_STATE", "2020-01-01", amount=700.0, county="36047"),
+        _inst("r2", "zz.debts", "RELEASE", "2021-03-01")])  # fmt: skip
+    _write(d / "instrument_ref" / "0.parquet",
+           [{"from_uid": "r2", "to_uid": "i2", "ref_type": "releases"}])  # fmt: skip
+
+    c = lk / "zz.court"
+    _write(c / "address" / "0.parquet", [_addr("ca1", MAIN, "10001")])
+    _write(c / "party" / "0.parquet", [
+        _party("cp1", "JOHN A SMITH", addr="ca1"),
+        _party("cp2", "BIG LENDER INC", "org", "BIG LENDER")])  # fmt: skip
+    _write(
+        c / "court_case" / "0.parquet",
+        [
+            {
+                "case_uid": "c1",
+                "source_id": "zz.court",
+                "court_id": "nysd",
+                "case_number_norm": "1:19-cv-1",
+                "filed_on": "2019-01-15",
+                "jurisdiction": "36061",
+            }
+        ],
+    )
+    _write(c / "case_party" / "0.parquet", [
+        {"case_uid": "c1", "party_id": "cp1", "role": "defendant"},
+        {"case_uid": "c1", "party_id": "cp2", "role": "plaintiff"}])  # fmt: skip
+    _write(c / "judgment" / "0.parquet", [
+        {"judgment_uid": "j1", "case_uid": "c1", "source_id": "zz.court",
+         "entered_on": "2020-06-01", "principal": 5000.0, "jurisdiction": "36061",
+         "judgment_type": "default"}])  # fmt: skip
+    _write(
+        c / "judgment_event" / "0.parquet",
+        [
+            {"judgment_uid": "j1", "event": "satisfied", "event_date": "2021-03-15"},
+            {"judgment_uid": "j1", "event": "assigned", "event_date": "2020-09-01"},
+        ],
+    )
+
+    o = lk / "zz.parcels"
+    _write(o / "address" / "0.parquet", [_addr("m1", MAIN, "10001"),
+                                         _addr("m4", "1 FAR RD", "10002")])  # fmt: skip
+    _write(o / "party" / "0.parquet", [
+        _party("o1", "SMITH JOHN A", addr="m1"), _party("o1b", "SMITH JOHN A", addr="m1"),
+        _party("o1c", "SMITH JOHN A", addr="m1"),
+        _party("o4", "ACME HOLDINGS L.L.C.", "org", "ACME HOLDINGS", "m4"),
+        _party("o5", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
+    lots = [("36061-1", "o1", "210"), ("36061-2", "o1b", "210"), ("36047-3", "o1c", "411"),
+            ("36061-4", "o4", "464"), ("36061-5", "o5", "220")]  # fmt: skip
+    _write(o / "owner_snapshot" / "0.parquet", [
+        {"parcel_uid": p, "party_id": who, "source_id": "zz.parcels",
+         "observed_on": "2026-11-25"} for p, who, _ in lots])  # fmt: skip
+    _write(o / "parcel" / "0.parquet", [
+        {"parcel_uid": p, "situs_address_id": None, "source_id": "zz.parcels",
+         "land_use_code": code} for p, _, code in lots])  # fmt: skip
+    _write(o / "parcel_assessment" / "0.parquet", [
+        {"parcel_uid": "36061-1", "tax_year": 2024, "appraised_total": 1.0, "homestead": False},
+        {"parcel_uid": "36061-1", "tax_year": 2025, "appraised_total": 1.0, "homestead": True},
+        {"parcel_uid": "36061-1", "tax_year": 2026, "appraised_total": 1.0, "homestead": None},
+        {"parcel_uid": "36061-2", "tax_year": 2025, "appraised_total": 1.0, "homestead": False},
+        {"parcel_uid": "36061-5", "tax_year": 2025, "appraised_total": 1.0, "homestead": False},
+    ])  # fmt: skip
+    # A second owner layer: the same owner of 36061-1, a different one of 36061-2.
+    o2 = lk / "zz.parcels2"
+    _write(o2 / "party" / "0.parquet", [_party("q1", "JOHN A SMITH"),
+                                        _party("q2", "DOE JANE")])  # fmt: skip
+    _write(
+        o2 / "owner_snapshot" / "0.parquet",
+        [
+            {
+                "parcel_uid": p,
+                "party_id": who,
+                "source_id": "zz.parcels2",
+                "observed_on": "2026-11-20",
+            }
+            for p, who in (("36061-1", "q1"), ("36061-2", "q2"))
+        ],
+    )
+    _write(o2 / "parcel" / "0.parquet", [
+        {"parcel_uid": p, "situs_address_id": None, "source_id": "zz.parcels2",
+         "land_use_code": "999"} for p in ("36061-1", "36061-2")])  # fmt: skip
+
+    k = lk / "zz.deeds"
+    deeds = [
+        ("k0", "2015-03-01", 250000.0, "36061-2"),
+        ("k1", "2020-09-01", 10.0, "36061-2"),
+        ("k2", "2021-02-01", None, "36047-9"),
+        ("k4", "2021-06-30", 1.0, "99999-1"),
+    ]
+    _write(
+        k / "instrument" / "0.parquet",
+        [_inst(u, "zz.deeds", "DEED", on, price=p, county=lot[:5]) for u, on, p, lot in deeds],
+    )
+    _write(k / "instrument_parcel" / "0.parquet",
+           [{"instrument_uid": u, "parcel_uid": lot} for u, *_, lot in deeds])  # fmt: skip
+    _write(k / "address" / "0.parquet", [_addr("ga1", MAIN, "10001"),
+                                         _addr("ga2", "12 Main Street", "10001")])  # fmt: skip
+    _write(
+        k / "party" / "0.parquet",
+        [
+            _party("g1", "SMITH JOHN A", addr="ga1"),
+            _party("g2", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS", "ga2"),
+            _party("g3", "ROE RICHARD"),
+            _party("g5", "JONES, MARY"),
+            _party("g6", "JONES PETER"),
+        ],
+    )
+    _write(k / "instrument_party" / "0.parquet", [
+        {"instrument_uid": u, "party_id": p, "role": r} for u, p, r in (
+            ("k0", "g3", "grantor"), ("k0", "g1", "grantee"),
+            ("k1", "g1", "grantor"), ("k1", "g2", "grantee"),
+            ("k2", "g5", "grantor"), ("k2", "g6", "grantee"),
+            ("k4", "g1", "grantor"), ("k4", "g3", "grantee"))])  # fmt: skip
+
+    s = lk / "zz.sos"
+    _write(s / "business" / "0.parquet", [
+        {"sos_id": "B9", "name": "Smith Holdings, LLC", "status": "Active",
+         "formed_on": "2020-08-01"}])  # fmt: skip
+    _write(s / "address" / "0.parquet", [_addr("ha9", MAIN, "10001")])
+    _write(s / "party" / "0.parquet", [_party("h9", "JOHN A SMITH", addr="ha9")])
+    _write(s / "business_role" / "0.parquet", [
+        {"sos_id": "B9", "party_id": "h9", "role": "manager", "title": "MANAGER",
+         "valid_from": "2020-08-01", "valid_to": None},
+        {"sos_id": "B9", "party_id": "h9", "role": "registered_agent", "title": "AGENT",
+         "valid_from": "2021-01-01", "valid_to": None}])  # fmt: skip
+
+    r = lk / "zz.recorder"
+    morts = [("M0", "2018-01-01", "2020-01-01", "OLD BANK"),
+             ("M1", "2021-01-15", "2051-01-15", "FIRST BANK")]  # fmt: skip
+    _write(r / "instrument" / "0.parquet", [
+        _inst(u, "zz.recorder", "MORTGAGE", on, amount=100000.0, maturity=mat)
+        for u, on, mat, _ in morts])  # fmt: skip
+    _write(
+        r / "instrument_parcel" / "0.parquet",
+        [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, *_ in morts],
+    )
+    _write(r / "party" / "0.parquet", [_party(f"L{u}", bank, "org", bank)
+                                       for u, _, _, bank in morts]
+           + [_party("B1", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
+    _write(
+        r / "instrument_party" / "0.parquet",
+        [{"instrument_uid": u, "party_id": f"L{u}", "role": "lender"} for u, *_ in morts]
+        + [{"instrument_uid": u, "party_id": "B1", "role": "borrower"} for u, *_ in morts],
+    )
+    return lk
+
+
+@pytest.fixture
+def config(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        derived_facts, "debt_kinds", lambda: {"zz.debts": "tax_lien", "zz.court": "court_judgment"}
+    )
+    monkeypatch.setattr(derived_facts, "classifications", lambda config_dir=None: (
+        {"zz.parcels": "2[0-9]{2}"}, {"zz.deeds": "last_first"}))  # fmt: skip
+
+
+def _run(lake: Path, out: Path) -> dict[str, object]:
+    return run(lake, out, ["zz.debts"], ["zz.parcels", "zz.parcels2"],
+               mortgage_sources=["zz.recorder"], court_sources=["zz.court"],
+               registry_sources=["zz.sos"], deed_sources=["zz.deeds"])  # fmt: skip
+
+
+COLS = ("fact, subject_kind, subject_id, related_kind, related_id, rule_id, value_num, "
+        "value_bool, value_text, CAST(citations AS VARCHAR)")  # fmt: skip
+
+
+def _facts(out: Path) -> set[tuple[Any, ...]]:
+    rows = duckdb.connect().execute(
+        f"SELECT {COLS} FROM '{out.as_posix()}/derived_fact.parquet'").fetchall()  # fmt: skip
+    return {(*r[:-1], tuple(json.loads(r[-1]))) for r in rows}
+
+
+def F(fact: str, subject: tuple[str, str], related: tuple[str, str] | None, rule: str,
+      *, num: float | None = None, yes: bool | None = None, text: str | None = None,
+      cites: tuple[str, ...]) -> tuple[Any, ...]:  # fmt: skip
+    rk, rid = related or (None, None)
+    return (fact, *subject, rk, rid, f"derived_facts.{rule}", num, yes, text, cites)
+
+
+def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> None:
+    out = tmp_path / "out"
+    result = _run(lake, out)
+    deed, judg, inst = "instrument", "judgment", "instrument"
+    smith = "cp1"  # JOHN A SMITH's person id: his court and lien parties merged, smallest id
+    expected = {
+        # Transfers: k1 (2020-09-01) by JOHN A SMITH, auto-matched to its parcel 36061-2.
+        F(
+            "deed_days_after_judgment",
+            (deed, "k1"),
+            (judg, "j1"),
+            "deed_days_after_judgment.matched_parcel",
+            num=_days("2020-06-01", "2020-09-01"),
+            cites=("k1", "j1"),
+        ),
+        F(
+            "deed_days_after_suit_filed",
+            (deed, "k1"),
+            ("case", "c1"),
+            "deed_days_after_suit_filed.matched_parcel",
+            num=_days("2019-01-15", "2020-09-01"),
+            cites=("k1", "c1"),
+        ),
+        F("deed_consideration", (deed, "k1"), None, "deed_consideration", num=10.0, cites=("k1",)),
+        # "12 MAIN ST" and "12 Main Street" are one street line.
+        F(
+            "grantee_shares_mailing_address",
+            (deed, "k1"),
+            None,
+            "grantee_shares_mailing_address",
+            yes=True,
+            cites=("k1",),
+        ),
+        F(
+            "grantor_holds_grantee_registry_role",
+            (deed, "k1"),
+            ("business", "B9"),
+            "grantor_holds_grantee_registry_role",
+            text="manager",
+            cites=("k1", "B9", "h9"),
+        ),
+        F(
+            "grantee_company_age_days",
+            (deed, "k1"),
+            ("business", "B9"),
+            "grantee_company_age_days",
+            num=_days("2020-08-01", "2020-09-01"),
+            cites=("k1", "B9"),
+        ),
+        # The roll (observed 2026) still mails 36061-2's bill to the grantor's address.
+        F(
+            "grantor_still_mailing_address",
+            (deed, "k1"),
+            ("parcel", "36061-2"),
+            "grantor_still_mailing_address",
+            yes=True,
+            cites=("k1", "36061-2"),
+        ),
+        # k2: MARY JONES (printed "JONES, MARY") in i3's county; the grantee is a JONES.
+        F(
+            "grantee_shares_surname",
+            (deed, "k2"),
+            None,
+            "grantee_shares_surname",
+            yes=True,
+            cites=("k2",),
+        ),
+        # Liens.
+        F(
+            "lien_age_days",
+            (inst, "i1"),
+            None,
+            "lien_age_days",
+            num=_days("2020-01-01", AS_OF),
+            cites=("i1",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "i2"),
+            None,
+            "lien_age_days",
+            num=_days("2019-06-01", AS_OF),
+            cites=("i2",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "i3"),
+            None,
+            "lien_age_days",
+            num=_days("2020-01-01", AS_OF),
+            cites=("i3",),
+        ),
+        F(
+            "lien_age_days",
+            (judg, "j1"),
+            None,
+            "lien_age_days",
+            num=_days("2020-06-01", AS_OF),
+            cites=("j1",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "M0"),
+            None,
+            "lien_age_days",
+            num=_days("2018-01-01", AS_OF),
+            cites=("M0",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "M1"),
+            None,
+            "lien_age_days",
+            num=_days("2021-01-15", AS_OF),
+            cites=("M1",),
+        ),
+        F(
+            "days_past_maturity",
+            (inst, "M0"),
+            None,
+            "days_past_maturity",
+            num=_days("2020-01-01", AS_OF),
+            cites=("M0",),
+        ),
+        F(
+            "days_past_maturity",
+            (inst, "M1"),
+            None,
+            "days_past_maturity",
+            num=_days("2051-01-15", AS_OF),
+            cites=("M1",),
+        ),
+        F(
+            "instrument_unmatched",
+            (inst, "i1"),
+            None,
+            "instrument_unmatched",
+            yes=False,
+            cites=("i1",),
+        ),
+        F(
+            "instrument_unmatched",
+            (inst, "i2"),
+            None,
+            "instrument_unmatched",
+            yes=False,
+            cites=("i2",),
+        ),
+        F(
+            "instrument_unmatched",
+            (inst, "i3"),
+            None,
+            "instrument_unmatched",
+            yes=True,
+            cites=("i3",),
+        ),
+        # Liens and parcels: k1 conveys 36061-2 out of JOHN A SMITH, who bought it (k0) in
+        # 2015, before i1 and j1; the first mortgage after k1 is M1 (M0 came before it).
+        F(
+            "deed_out_days_after_lien",
+            (inst, "i1"),
+            ("parcel", "36061-2"),
+            "deed_out_days_after_lien.matched_parcel",
+            num=_days("2020-01-01", "2020-09-01"),
+            cites=("i1", "k1"),
+        ),
+        F(
+            "deed_out_days_after_lien",
+            (judg, "j1"),
+            ("parcel", "36061-2"),
+            "deed_out_days_after_lien.matched_parcel",
+            num=_days("2020-06-01", "2020-09-01"),
+            cites=("j1", "k1"),
+        ),
+        F(
+            "deed_out_days_after_lien",
+            (inst, "i3"),
+            ("parcel", "36047-9"),
+            "deed_out_days_after_lien.same_county",
+            num=_days("2020-01-01", "2021-02-01"),
+            cites=("i3", "k2"),
+        ),
+        # zz.debts has a released debt (i2): releases are loaded; i1 and i3 have none.
+        F(
+            "release_after_deed_out",
+            (inst, "i1"),
+            ("parcel", "36061-2"),
+            "release_after_deed_out.matched_parcel",
+            yes=False,
+            cites=("i1", "k1"),
+        ),
+        F(
+            "release_after_deed_out",
+            (inst, "i3"),
+            ("parcel", "36047-9"),
+            "release_after_deed_out.same_county",
+            yes=False,
+            cites=("i3", "k2"),
+        ),
+        # j1 was satisfied on 2021-03-15, after k1.
+        F(
+            "release_after_deed_out",
+            (judg, "j1"),
+            ("parcel", "36061-2"),
+            "release_after_deed_out.matched_parcel",
+            yes=True,
+            cites=("j1", "k1"),
+        ),
+        F(
+            "new_mortgage_after_deed_out",
+            (inst, "i1"),
+            ("parcel", "36061-2"),
+            "new_mortgage_after_deed_out.matched_parcel",
+            text="FIRST BANK",
+            cites=("i1", "k1", "M1"),
+        ),
+        F(
+            "new_mortgage_after_deed_out",
+            (judg, "j1"),
+            ("parcel", "36061-2"),
+            "new_mortgage_after_deed_out.matched_parcel",
+            text="FIRST BANK",
+            cites=("j1", "k1", "M1"),
+        ),
+        F(
+            "lien_recorded_during_debtor_ownership",
+            (inst, "i1"),
+            ("parcel", "36061-2"),
+            "lien_recorded_during_debtor_ownership.matched_parcel",
+            yes=True,
+            cites=("i1", "k0"),
+        ),
+        F(
+            "lien_recorded_during_debtor_ownership",
+            (judg, "j1"),
+            ("parcel", "36061-2"),
+            "lien_recorded_during_debtor_ownership.matched_parcel",
+            yes=True,
+            cites=("j1", "k0"),
+        ),
+        # People: JOHN A SMITH's residential parcels are 36061-1, 36061-2 (roll) and 36061-5
+        # (his company's); 36047-3 is class 411. 36061-1's latest homestead value is 2025's.
+        F(
+            "residential_parcels_owned",
+            ("entity", smith),
+            None,
+            "residential_parcels_owned",
+            num=3.0,
+            cites=("36061-1", "36061-2", "36061-5"),
+        ),
+        F(
+            "counties_with_parcels",
+            ("entity", smith),
+            None,
+            "counties_with_parcels",
+            num=1.0,
+            cites=("36061-1", "36061-2", "36061-5"),
+        ),
+        F(
+            "homestead_exemption_parcels",
+            ("entity", smith),
+            None,
+            "homestead_exemption_parcels",
+            num=1.0,
+            cites=("36061-1", "36061-2", "36061-5"),
+        ),
+        F(
+            "residential_parcels_owned",
+            ("entity", "d2"),
+            None,
+            "residential_parcels_owned",
+            num=0.0,
+            cites=("36061-4",),
+        ),
+        F(
+            "counties_with_parcels",
+            ("entity", "d2"),
+            None,
+            "counties_with_parcels",
+            num=0.0,
+            cites=("36061-4",),
+        ),
+        F(
+            "judgments_against",
+            ("entity", smith),
+            None,
+            "judgments_against",
+            num=1.0,
+            cites=("j1",),
+        ),
+        F(
+            "judgments_satisfied",
+            ("entity", smith),
+            None,
+            "judgments_satisfied",
+            num=1.0,
+            cites=("j1",),
+        ),
+        # j1 was assigned before it was satisfied; no renewal is loaded.
+        F(
+            "judgments_assigned",
+            ("entity", smith),
+            None,
+            "judgments_assigned",
+            num=1.0,
+            cites=("j1",),
+        ),
+        F(
+            "judgments_renewed",
+            ("entity", smith),
+            None,
+            "judgments_renewed",
+            num=0.0,
+            cites=("j1",),
+        ),
+        F(
+            "days_since_last_satisfaction",
+            ("entity", smith),
+            None,
+            "days_since_last_satisfaction",
+            num=_days("2021-03-15", AS_OF),
+            cites=("j1",),
+        ),
+        # j1 is auto-matched to three parcels; 36061-2 also has DOE JANE (zz.parcels2).
+        F(
+            "co_owner_on_same_judgment",
+            ("parcel", "36061-1"),
+            (judg, "j1"),
+            "co_owner_on_same_judgment",
+            yes=True,
+            cites=("36061-1", "j1"),
+        ),
+        F(
+            "co_owner_on_same_judgment",
+            ("parcel", "36061-2"),
+            (judg, "j1"),
+            "co_owner_on_same_judgment",
+            yes=False,
+            cites=("36061-2", "j1"),
+        ),
+        F(
+            "co_owner_on_same_judgment",
+            ("parcel", "36047-3"),
+            (judg, "j1"),
+            "co_owner_on_same_judgment",
+            yes=True,
+            cites=("36047-3", "j1"),
+        ),
+        F(
+            "owner_sources_disagree",
+            ("parcel", "36061-1"),
+            None,
+            "owner_sources_disagree",
+            yes=False,
+            cites=("36061-1", "o1", "q1"),
+        ),
+        F(
+            "owner_sources_disagree",
+            ("parcel", "36061-2"),
+            None,
+            "owner_sources_disagree",
+            yes=True,
+            cites=("36061-2", "o1b", "q2"),
+        ),
+        # Parties named A JOHN SMITH in the run's sources: d1, cp1, o1, o1b, o1c, q1, g1, h9.
+        F(
+            "name_frequency_in_state",
+            ("party", "d1"),
+            None,
+            "name_frequency_in_state",
+            num=8.0,
+            cites=("d1",),
+        ),
+        F(
+            "name_frequency_in_state",
+            ("party", "cp1"),
+            None,
+            "name_frequency_in_state",
+            num=8.0,
+            cites=("cp1",),
+        ),
+        # ACME HOLDINGS: d2, o4. MARY JONES: d3 and g5 ("JONES, MARY").
+        F(
+            "name_frequency_in_state",
+            ("party", "d2"),
+            None,
+            "name_frequency_in_state",
+            num=2.0,
+            cites=("d2",),
+        ),
+        F(
+            "name_frequency_in_state",
+            ("party", "d3"),
+            None,
+            "name_frequency_in_state",
+            num=2.0,
+            cites=("d3",),
+        ),
+    }
+    got = _facts(out)
+    assert got - expected == set()
+    assert expected - got == set()
+    con = duckdb.connect()
+    path = f"'{out.as_posix()}/derived_fact.parquet'"
+    meta = con.execute(f"SELECT count(DISTINCT row_id), count(*), min(as_of), max(as_of), "
+                       f"count(DISTINCT run_id), min(rule_version) FROM {path}"
+                       ).fetchone()  # fmt: skip
+    assert meta == (len(expected), len(expected), AS_OF, AS_OF, 1, "1")
+    run_ids = con.execute(f"SELECT DISTINCT run_id FROM {path}").fetchall()
+    assert run_ids[0][0].startswith("derived_facts@1:2021-06-30:")
+    facts = result["derived_facts"]
+    assert isinstance(facts, dict)
+    assert facts["derived_facts_by_fact"]["lien_age_days"] == 6
+    assert facts["derived_facts_true"]["instrument_unmatched"] == 1
+    # A re-run on the same lake gives the same rows, ids included.
+    again = tmp_path / "again"
+    _run(lake, again)
+    sql = "SELECT * FROM '{}' ORDER BY row_id"
+    assert con.execute(sql.format(f"{out.as_posix()}/derived_fact.parquet")).fetchall() == (
+        con.execute(sql.format(f"{again.as_posix()}/derived_fact.parquet")).fetchall()
+    )
+
+
+def test_every_value_obeys_the_schema(lake: Path, tmp_path: Path, config: None) -> None:
+    from datetime import UTC, datetime
+
+    from equity.schema.clock import fixed_clock
+    from equity.schema.migrate import connect, migrate
+
+    out = tmp_path / "out"
+    _run(lake, out)
+    con = connect()
+    migrate(con, fixed_clock(datetime(2026, 12, 1, tzinfo=UTC)))
+    con.execute(f"INSERT INTO derived_fact SELECT * FROM '{out.as_posix()}/derived_fact.parquet'")
+    row = con.execute("SELECT count(*) FROM derived_fact").fetchone()
+    assert row is not None and row[0] > 0
+
+
+def test_facts_whose_inputs_a_run_lacks_give_no_rows(lake: Path, tmp_path: Path,
+                                                     config: None) -> None:  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    facts = {
+        r[0]
+        for r in duckdb.connect()
+        .execute(f"SELECT DISTINCT fact FROM '{out.as_posix()}/derived_fact.parquet'")
+        .fetchall()
+    }
+    assert facts == {"lien_age_days", "instrument_unmatched", "residential_parcels_owned",
+                     "counties_with_parcels", "homestead_exemption_parcels",
+                     "name_frequency_in_state"}  # fmt: skip
+
+
+def test_surnames_follow_the_sources_name_order(tmp_path: Path) -> None:
+    con = duckdb.connect()
+    stop = ", ".join(f"'{w}'" for w in derived_facts.STOP)
+    con.execute(derived_facts.SURNAME_MACRO.format(stop=stop))
+    rows = [("SMITH JOHN A", "last_first", "SMITH"), ("JOHN A SMITH JR", "first_last", "SMITH"),
+            ("DE LA CRUZ, MARIA", "first_last", "DELACRUZ"), ("O'BRIEN, PAT", "last_first",
+            "OBRIEN"), ("JOHN SMITH ET AL", "first_last", "SMITH"),
+            ("JOHN SMITH", None, None), ("JOHN SMITH", "comma_only", None),
+            ("SMITH, JOHN", "comma_only", "SMITH")]  # fmt: skip
+    for raw, order, want in rows:
+        got = con.execute("SELECT df_surname(?, ?)", [raw, order]).fetchone()
+        assert got is not None and got[0] == want, raw
+
+
+def test_the_repos_classifications_load() -> None:
+    residential, order = derived_facts.classifications()
+    assert residential["ny.statewide.parcels"] == "2[0-9]{2}"
+    assert order["ny.nyc.acris.real"] == "comma_only"
+    con = duckdb.connect()
+    nyc = residential["ny.nyc.parcels"]
+    for code, want in (("A1", True), ("D4", True), ("R4", True), ("S1", True), ("R5", False),
+                       ("R0", False), ("K1", False), ("O4", False)):  # fmt: skip
+        row = con.execute("SELECT regexp_full_match(?, ?)", [code, nyc]).fetchone()
+        assert row is not None and row[0] is want, code
+
+
+def test_not_yet_names_only_defined_facts() -> None:
+    from equity.schema.enums import VOCABULARIES
+
+    defined = set(VOCABULARIES[("derived_fact", "fact")])
+    assert set(derived_facts.NOT_YET) <= defined
+
+
+# --- searches ------------------------------------------------------------------------------
+
+
+def _search(name: str) -> dict[str, Any]:
+    return searches.load(searches.SEARCH_DIR / f"{name}.yaml")
+
+
+def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -> None:
+    derived = tmp_path / "derived"
+    _run(lake, derived / "zz")
+
+    def rows(name: str, spec: dict[str, Any] | None = None) -> list[tuple[Any, ...]]:
+        res = searches.run_search(spec or _search(name), "ZZ", derived)
+        assert res.get("skipped") is None, res
+        path = derived / "zz" / "searches" / f"{name}.parquet"
+        got = duckdb.connect().execute(f"SELECT * FROM '{path.as_posix()}'").fetchall()
+        assert res["rows"] == len(got)
+        return got
+
+    # k1 is 92 days after j1 and 595 after case c1 was filed (outside the 365-day window),
+    # to a company the grantor manages at his own address.
+    got = rows("transfer_to_related_party")
+    assert got == [("k1", "deed_days_after_judgment", "judgment", "j1", 92.0, "matched_parcel",
+                    True, False, "manager", 10.0)]  # fmt: skip
+    # k2's only tie is the grantee's surname; with a wider suit window nothing changes (k2 has
+    # no suit), and a consideration limit set by the owner adds nothing either.
+    spec = _search("transfer_to_related_party")
+    spec["params"] = {**spec["params"], "suit_days_max": 1000, "max_consideration": 100}
+    assert [r[:2] for r in rows("transfer_to_related_party", spec)] == [
+        ("k1", "deed_days_after_judgment"),
+        ("k1", "deed_days_after_suit_filed"),
+    ]
+    # JOHN A SMITH has three residential parcels (two of his three roll parcels are assessed).
+    assert rows("more_than_one_home") == [("cp1", 3.0, 1.0, 1.0, 1.0, 1, 1000.0, 3, 2.0)]
+    # i1 and j1 were recorded while he owned 36061-2 and k1 deeded it away; j1 was satisfied
+    # after the deed, i1 shows no release.
+    assert rows("lien_may_have_survived_sale") == [
+        ("instrument", "i1", "36061-2", 244.0, "matched_parcel", False, "FIRST BANK")
+    ]
+    # The mortgages' county has no release loaded: nothing is "no release found".
+    assert rows("expired_not_released") == []
+
+
+def test_expired_not_released_compares_maturity_and_age(tmp_path: Path) -> None:
+    folder = tmp_path / "derived" / "zz"
+    folder.mkdir(parents=True)
+    con = duckdb.connect()
+    con.execute(f"""
+        COPY (SELECT * FROM (VALUES
+            ('m_mat', 'instrument', 'p1', '36061', 'no_release_found', false, 'recorded_mortgage',
+             'any', 100.0, 'actual', DATE '2021-06-30'),
+            ('m_old', 'instrument', 'p1', '36061', 'no_release_found', false, 'recorded_mortgage',
+             'any', NULL, 'unknown', DATE '2021-06-30'),
+            ('m_young', 'instrument', 'p1', '36061', 'no_release_found', false,
+             'recorded_mortgage', 'any', 5.0, 'actual', DATE '2021-06-30'),
+            ('m_rel', 'instrument', 'p1', '36061', 'release_matched', false, 'recorded_mortgage',
+             'any', 5.0, 'actual', DATE '2021-06-30'))
+            t(lien_uid, lien_kind, parcel_uid, county_fips, status, restricted, legal_form,
+              creditor, amount, amount_basis, as_of))
+        TO '{(folder / "lien_status.parquet").as_posix()}' (FORMAT PARQUET);
+        COPY (SELECT * FROM (VALUES
+            ('lien_age_days', 'instrument', 'm_mat', 100.0),
+            ('days_past_maturity', 'instrument', 'm_mat', 10.0),
+            ('lien_age_days', 'instrument', 'm_old', 20000.0),
+            ('lien_age_days', 'instrument', 'm_young', 20000.0),
+            ('days_past_maturity', 'instrument', 'm_young', -5.0),
+            ('lien_age_days', 'instrument', 'm_rel', 20000.0))
+            t(fact, subject_kind, subject_id, value_num))
+        TO '{(folder / "derived_fact.parquet").as_posix()}' (FORMAT PARQUET);
+    """)
+    res = searches.run_search(_search("expired_not_released"), "zz", tmp_path / "derived")
+    got = con.execute(f"SELECT lien_uid, lien_age_days, days_past_maturity FROM "
+                      f"'{(folder / 'searches' / 'expired_not_released.parquet').as_posix()}'"
+                      ).fetchall()  # fmt: skip
+    # m_old: no maturity printed, older than the set age; m_mat: past maturity; m_young: has a
+    # maturity date not yet reached (its age does not count); m_rel: released.
+    assert got == [("m_old", 20000.0, None), ("m_mat", 100.0, 10.0)]
+    assert res == {"search": "expired_not_released", "run": "ZZ", "rows": 2}
+    # A run without lien_status skips the search instead of failing.
+    other = tmp_path / "derived" / "yy"
+    other.mkdir()
+    skipped = searches.run_search(_search("expired_not_released"), "YY", tmp_path / "derived")
+    assert skipped["skipped"] == "missing derived_fact, lien_status"
+
+
+def test_every_saved_search_file_is_valid() -> None:
+    files = sorted(searches.SEARCH_DIR.glob("*.yaml"))
+    assert {f.stem for f in files} >= {
+        "expired_not_released",
+        "transfer_to_related_party",
+        "more_than_one_home",
+        "lien_may_have_survived_sale",
+    }
+    for f in files:
+        name, *_ = searches.validate(searches.load(f))
+        assert name == f.stem
+
+
+@pytest.mark.parametrize(("change", "error"), [
+    ({"name": "bad name"}, "letters, digits"),
+    ({"sql": "DELETE FROM derived_fact"}, "one SELECT"),
+    ({"sql": "SELECT 1; SELECT 2"}, "one SELECT"),
+    ({"params": {}}, "not given"),
+    ({"params": {"n": 1, "extra": 2}}, "not used"),
+    ({"params": {"n": {"a": 1}}}, "must be a number"),
+    ({"requires": ["Bad-Table"]}, "requires"),
+    ({"order": "x"}, "unknown keys"),
+])  # fmt: skip
+def test_search_files_are_checked(change: dict[str, Any], error: str) -> None:
+    spec = {"name": "ok", "sql": "SELECT $n AS n", "params": {"n": 1}, **change}
+    with pytest.raises(ValueError, match=error):
+        searches.validate(spec)
+
+
+def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
+                                   capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
+    derived = tmp_path / "derived"
+    _run(lake, derived / "zz")
+    assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
+    lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
+    assert {x["search"]: x["rows"] for x in lines} == {
+        "expired_not_released": 0,
+        "lien_may_have_survived_sale": 1,
+        "more_than_one_home": 1,
+        "transfer_to_related_party": 1,
+    }
+    with pytest.raises(SystemExit):
+        searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])

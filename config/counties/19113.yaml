@@ -32,7 +32,7 @@ fields:
 value_basis: "ValueLand/ValueImproved/ValueTotal = assessor's assessed (100% market) value for AssessmentYear (2026 on all 105,937 rows); ValueAssessed* = assessed after exemptions; ValueTaxableTotal = taxable value after Iowa rollback for TaxYear (2025 on sampled row, taxes payable the following year), so assessed_value and tax_year come from different years. AssessmentYear1-5 / TaxYear1-5 hold history, not mapped. OwnerAttention (c/o) not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=7c99f1a69ce14bdbaed102439cadc70e
-  summary: "Linn County GIS item 'Real Estate Parcel', public, no token, 105,937 rows on 2026-11-18 (OwnerDeed filled on 105,641). licenseInfo: 'No person shall sell, give, reproduce, or receive for the purpose of selling or offering for sale, any portion of the data provided herein.' plus a no-warranty clause. Recorded as no_resale. services*.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; the repo PoliteClient currently treats 401/403 as disallow-all, see states_midwest.md blocker 1)."
+  summary: "Linn County GIS item 'Real Estate Parcel', public, no token, 105,937 rows on 2026-11-18 (OwnerDeed filled on 105,641). licenseInfo: 'No person shall sell, give, reproduce, or receive for the purpose of selling or offering for sale, any portion of the data provided herein.' plus a no-warranty clause. Recorded as no_resale. services*.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; PoliteClient allows it, docs/ops/robots_policy.md)."
   checked_on: 2026-11-18
   robots_checked_on: 2026-11-18
   cost_model: free

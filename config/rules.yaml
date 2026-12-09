@@ -3,7 +3,8 @@
 schema_version: 1
 
 matching:
-  # rapidfuzz token_sort_ratio cutoff (0-100) for a name to count as a candidate match.
+  # Name-similarity cutoff (0-100, e.g. a token_sort_ratio) for a name to count as a
+  # candidate match. No code reads it yet; the string-similarity library is added with the rule.
   name_similarity_cutoff: null  # TODO(Brandon): proposed starting value 92, review after gold cases
   # Corroborating signals required before an automatic link (same mailing address, same
   # registered agent, same parcel, same case).
@@ -11,7 +12,7 @@ matching:
 
 transfer_flags:
   # A conveyance at or below this consideration is "nominal".
-  nominal_consideration_max: null  # TODO(Brandon): e.g. 100.00
+  nominal_consideration_max: 100.00  # Brandon, 2026-11-28
   # Or below this fraction of the appraised value at the time.
   nominal_fraction_of_appraised: null  # TODO(Brandon): e.g. 0.10
   # Which related-party tests are on. Each is a separate deterministic rule.
@@ -28,3 +29,15 @@ priority:
   # Ordering rule for the lien stack. Only 'recording_date' is planned for v1.
   method: recording_date
   same_day_tiebreak: null  # TODO(Brandon): recorded_seq (book/page order) or instrument number?
+  # Classes that do not simply take their recording date's place (equity.rules.priority).
+  # A null here makes the ordering 'unknown' whenever a lien of that class is in the stack.
+  property_tax_first: null  # TODO(Brandon): true if unpaid property tax outranks every lien
+  # A purchase-money mortgage (recorded with the deed that bought the parcel) outranks
+  # judgment liens against the buyer recorded earlier.
+  purchase_money_over_prior_judgments: null  # TODO(Brandon): true/false
+  # Per state: months of HOA assessments that outrank the first mortgage (0 or a number);
+  # null: not decided. Only states listed here are known.
+  hoa_superpriority_months: {}  # TODO(Brandon), e.g. {NV: ..., CO: ...}
+  # Per state: true if a mechanics lien dates from the first work on the site (relation
+  # back), false if from its recording; null or absent: not decided.
+  mechanics_relation_back: {}  # TODO(Brandon)

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import runpy
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -142,29 +143,31 @@ def test_cli_runs_a_state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 
 
 def _recorder(lake: Path) -> None:
-    """Mortgages on p1 (owned by the matched debtor d1, value 500,000)."""
+    """Mortgages on p1 (owned by the matched debtor d1, value 500,000), and one on p3 (owned
+    by d3's review match), whose county ('p3' here) has no recorded release."""
     r = lake / "zz.recorder"
-    docs = [  # uid, doc_type, recorded_on, amount
-        ("m_payoff", "MORTGAGE", "2010-01-01", 300000.0),  # released by s_same (same borrower)
-        ("m_open", "MORTGAGE", "2018-01-01", 200000.0),  # nothing closes it
-        ("m_sold", "MORTGAGE", "2005-01-01", 100000.0),  # lot sold to d1 in 2008: open, signal
-        ("m_ref", "MORTGAGE", "2019-01-01", 50000.0),  # a release cites it
-        ("m_self", "MORTGAGE", "2020-01-01", 70000.0),  # deed to self, other-name SAT
-        ("m_partial", "MORTGAGE", "2021-01-01", None),  # partial release only: open, no amount
-        ("s_same", "RELEASE", "2015-01-01", None),
-        ("s_other", "RELEASE", "2022-01-01", None),
-        ("s_cites", "RELEASE", "2023-01-01", None),
-        ("p_rel", "PARTIAL_RELEASE", "2022-06-01", None),
-        ("d_sale", "DEED", "2008-01-01", None),
-        ("d_self", "DEED", "2021-06-01", None),
+    docs = [  # uid, doc_type, recorded_on, amount, lot
+        ("m_payoff", "MORTGAGE", "2010-01-01", 300000.0, "p1"),  # released by s_same (borrower)
+        ("m_open", "MORTGAGE", "2018-01-01", 200000.0, "p1"),  # nothing closes it
+        ("m_sold", "MORTGAGE", "2005-01-01", 100000.0, "p1"),  # sold to d1 in 2008: open, signal
+        ("m_ref", "MORTGAGE", "2019-01-01", 50000.0, "p1"),  # a release cites it
+        ("m_self", "MORTGAGE", "2020-01-01", 70000.0, "p1"),  # deed to self, other-name SAT
+        ("m_partial", "MORTGAGE", "2021-01-01", None, "p1"),  # partial release only: open
+        ("m_far", "MORTGAGE", "2023-06-01", 60000.0, "p3"),  # no release in its county
+        ("s_same", "RELEASE", "2015-01-01", None, "p1"),
+        ("s_other", "RELEASE", "2022-01-01", None, "p1"),
+        ("s_cites", "RELEASE", "2023-01-01", None, "p1"),
+        ("p_rel", "PARTIAL_RELEASE", "2022-06-01", None, "p1"),
+        ("d_sale", "DEED", "2008-01-01", None, "p1"),
+        ("d_self", "DEED", "2021-06-01", None, "p1"),
     ]
     _write(r / "instrument" / "0.parquet", [
         {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
-         "principal_amount": a} for u, t, d, a in docs])  # fmt: skip
+         "principal_amount": a} for u, t, d, a, _ in docs])  # fmt: skip
     _write(r / "instrument_parcel" / "0.parquet",
-           [{"instrument_uid": u, "parcel_uid": "p1"} for u, *_ in docs])  # fmt: skip
+           [{"instrument_uid": u, "parcel_uid": lot} for u, *_, lot in docs])  # fmt: skip
     names = {"smith": "JOHN A SMITH", "smith2": "SMITH JOHN A", "old": "OLD OWNER CORP",
-             "doe": "JANE DOE"}  # fmt: skip
+             "doe": "JANE DOE", "jones": "MARY JONES"}  # fmt: skip
     _write(r / "party" / "0.parquet", [
         {"party_id": k, "raw_name": v, "party_kind": "unknown", "org_name_norm": None,
          "address_id": None} for k, v in names.items()])  # fmt: skip
@@ -173,7 +176,7 @@ def _recorder(lake: Path) -> None:
              ("m_self", "smith", "borrower"), ("m_partial", "smith", "borrower"),
              ("s_same", "smith2", "borrower"), ("s_other", "doe", "borrower"),
              ("p_rel", "smith", "borrower"), ("d_sale", "smith", "grantee"),
-             ("d_self", "smith2", "grantee")]  # fmt: skip
+             ("d_self", "smith2", "grantee"), ("m_far", "jones", "borrower")]  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": p, "role": role} for u, p, role in roles],
@@ -191,7 +194,8 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
         f"SELECT instrument_uid, status FROM '{out.as_posix()}/mortgage_status.parquet'"
     ).fetchall())  # fmt: skip
     assert status == {"m_payoff": "released_parties", "m_open": "open", "m_sold": "open",
-                      "m_ref": "released_ref", "m_self": "open", "m_partial": "open"}  # fmt: skip
+                      "m_ref": "released_ref", "m_self": "open", "m_partial": "open",
+                      "m_far": "open"}  # fmt: skip
     signal = dict(con.execute(
         f"SELECT instrument_uid, signal FROM '{out.as_posix()}/mortgage_status.parquet' "
         "WHERE signal IS NOT NULL").fetchall())  # fmt: skip
@@ -208,10 +212,101 @@ def test_open_mortgages_and_equity(lake: Path, tmp_path: Path) -> None:
     ).fetchone()
     # p2's county has no recorded lot in the recorder sources: equity is unknown, not 90,000.
     assert d2 == (0, False, None)
-    assert result["mortgage_lots_by_status"] == {"open": 4, "released_parties": 1,
+    assert result["mortgage_lots_by_status"] == {"open": 5, "released_parties": 1,
                                                  "released_ref": 1}  # fmt: skip
     # d1 only: d2's county has no recorder data, d5's parcel has no assessment.
     assert result["debtors_auto_with_positive_equity"] == 1
+
+
+LIEN_COLS = ("lien_uid, parcel_uid, county_fips, status, release_uid, release_problem, "
+             "legal_form, creditor, attaches_to, restricted, CAST(amount AS DOUBLE), "
+             "amount_basis, statutory_deadline, as_of, CAST(citations AS VARCHAR)")  # fmt: skip
+
+
+def _lien_status(out: Path) -> dict[str, tuple[Any, ...]]:
+    con = duckdb.connect()
+    rows = con.execute(
+        f"SELECT {LIEN_COLS} FROM '{out.as_posix()}/lien_status.parquet' ORDER BY lien_uid"
+    ).fetchall()
+    return {r[0]: r[1:] for r in rows}
+
+
+def test_lien_status_of_recorded_mortgages(lake: Path, tmp_path: Path) -> None:
+    _recorder(lake)
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    on = date(2023, 6, 1)  # as_of: the latest recording in the recorder sources
+
+    def row(lot: str, status: str, release: str | None, amount: float | None,
+            cites: list[str]) -> tuple[Any, ...]:  # fmt: skip
+        basis = "unknown" if amount is None else "actual"
+        cited = json.dumps(cites, separators=(",", ":"))
+        return (lot, None, status, release, False, "recorded_mortgage", "any", "property",
+                False, amount, basis, None, on, cited)  # fmt: skip
+
+    assert _lien_status(out) == {
+        # matched by a release naming the same borrower, and by a release citing it
+        "m_payoff": row("p1", "release_matched", "s_same", 300000.0,
+                        ["m_payoff", "s_same"]),
+        "m_ref": row("p1", "release_matched", "s_cites", 50000.0,
+                     ["m_ref", "s_cites"]),
+        # no release, and p1's county has releases recorded since 2015: no release found
+        "m_open": row("p1", "no_release_found", None, 200000.0, ["m_open"]),
+        "m_self": row("p1", "no_release_found", None, 70000.0, ["m_self"]),
+        "m_partial": row("p1", "no_release_found", None, None, ["m_partial"]),
+        # recorded (2005) before the first release loaded for its county (2015): not loaded
+        "m_sold": row("p1", "releases_not_loaded", None, 100000.0, ["m_sold"]),
+        # p3's county has no release at all: releases not loaded, never "no release found"
+        "m_far": row("p3", "releases_not_loaded", None, 60000.0, ["m_far"]),
+    }  # fmt: skip
+    assert result["lien_status_by_status"] == {
+        "no_release_found": 3,
+        "release_matched": 2,
+        "releases_not_loaded": 2,
+    }
+    assert result["lien_status_release_problems"] == 0
+    sql = f"SELECT DISTINCT run_id FROM '{out.as_posix()}/lien_status.parquet'"
+    run_ids = duckdb.connect().execute(sql).fetchall()
+    assert len(run_ids) == 1 and run_ids[0][0].startswith("lien_status.recorded_mortgage@1:")
+
+
+def test_lien_status_prefers_record_coverage_and_flags_early_releases(
+    lake: Path, tmp_path: Path
+) -> None:
+    _recorder(lake)
+    r = lake / "zz.recorder"
+    # A release citing a mortgage recorded after it: released, with a release problem.
+    _write(r / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
+         "principal_amount": a}
+        for u, t, d, a in (("m_late", "MORTGAGE", "2023-03-01", 10000.0),
+                           ("s_early", "RELEASE", "2023-02-01", None))])  # fmt: skip
+    _write(r / "instrument_parcel" / "1.parquet", [
+        {"instrument_uid": u, "parcel_uid": "p1"} for u in ("m_late", "s_early")])  # fmt: skip
+    _write(r / "instrument_ref" / "1.parquet", [
+        {"from_uid": "s_early", "to_uid": "m_late", "ref_type": "releases"}])  # fmt: skip
+    # Coverage rows win over the interim rule: p3's releases are complete since 2000, p1's
+    # only since 2019 (m_open, 2018, is no longer covered).
+    _write(r / "record_coverage" / "0.parquet", [
+        {"county_fips": c, "record_class": "release", "covered_from": f, "covered_to": None,
+         "complete": True, "superseded_at": None}
+        for c, f in (("p3", "2000-01-01"), ("p1", "2019-01-01"))])  # fmt: skip
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    got = {k: v[2:4] for k, v in _lien_status(out).items()}
+    assert got == {
+        "m_late": ("release_matched", "s_early"),
+        "m_payoff": ("release_matched", "s_same"),
+        "m_ref": ("release_matched", "s_cites"),
+        "m_open": ("releases_not_loaded", None),
+        "m_sold": ("releases_not_loaded", None),
+        "m_self": ("no_release_found", None),
+        "m_partial": ("no_release_found", None),
+        "m_far": ("no_release_found", None),
+    }  # fmt: skip
+    problems = {k for k, v in _lien_status(out).items() if v[4]}
+    assert problems == {"m_late"}
+    assert result["lien_status_release_problems"] == 1
 
 
 def test_condo_unit_mortgages_count_only_for_their_borrower(lake: Path, tmp_path: Path) -> None:
@@ -786,11 +881,14 @@ def test_list_sources_names_every_source_a_state_reads(
                                           "ny.nyc.acris.real",
                                           "ny.nyc.dof.condo_units",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
+                                          "us.courtlistener.bankruptcy_dockets",
                                           "us.sba.chargeoffs",
                                           "us.sba.ppp_chargeoffs"})  # fmt: skip
     assert main(["--state", "TX-TRAVIS", "--list-sources"]) == 0
     got = json.loads(capsys.readouterr().out)
-    assert got == {"sources": ["tx.statewide.parcels", "tx.travis.tax_delinquent",
+    assert got == {"sources": ["tx.statewide.parcels", "tx.travis.cad_roll",
+                               "tx.travis.tax_delinquent",
+                               "us.courtlistener.bankruptcy_dockets",
                                "us.sba.chargeoffs", "us.sba.ppp_chargeoffs",
                                "us.txeb.rss", "us.txnb.rss", "us.txwb.rss"],
                    "tables": list(TABLES_READ),
@@ -865,8 +963,104 @@ def test_bankruptcy_screen_flags_debtors_named_in_state_bankruptcy_cases(
     (cfg / "courts.yaml").write_text(
         "enabled: [ohnb, ohsb, ohnd]\ncourts:\n  OH: [ohnd, ohsd, ohnb, ohsb]\n"
     )
-    assert sources_for("oh", cfg) == ["us.ohnb.rss", "us.ohsb.rss"]
+    # The state's enabled feeds, then the national docket history (every state with a court).
+    assert sources_for("oh", cfg) == ["us.ohnb.rss", "us.ohsb.rss",
+                                      "us.courtlistener.bankruptcy_dockets"]  # fmt: skip
     assert sources_for("ZZ", cfg) == []
+
+
+def test_bankruptcy_screen_reads_the_national_docket_history_for_the_state(
+    lake: Path, tmp_path: Path
+) -> None:
+    """CourtListener's dockets count for the run state's bankruptcy courts only. A docket's
+    termination date makes a case 'closed', never 'discharged' or 'dismissed'; an RSS docket
+    entry on the same case still decides."""
+    from equity.matching.bankruptcy import NATIONAL, sources_for, state_courts, state_of_fips
+    from equity.matching.resolve import bankruptcy_sources
+
+    nat, rss = lake / NATIONAL[0], lake / "us.mdb.rss"
+    _write(nat / "court_case" / "0.parquet", [
+        {"case_uid": "mdb:0:25-bk-00001", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2025-01-02", "closed_on": None},
+        {"case_uid": "mdb:0:20-bk-00002", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2020-01-02", "closed_on": "2021-03-01"},
+        {"case_uid": "azb:2:25-bk-00003", "court_id": "azb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2025-02-03", "closed_on": None},
+        {"case_uid": "mdb:0:24-bk-00004", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": None, "filed_on": "2024-05-06", "closed_on": "2025-02-01"}])  # fmt: skip
+    _write(nat / "party" / "0.parquet", [
+        {"party_id": "n1", "raw_name": "John A Smith", "party_kind": "person",
+         "org_name_norm": None},
+        {"party_id": "n2", "raw_name": "Mary Jones aka Mary Kim", "party_kind": "person",
+         "org_name_norm": None},
+        {"party_id": "n3", "raw_name": "Pat Kim", "party_kind": "person", "org_name_norm": None},
+        {"party_id": "n4", "raw_name": "Acme Holdings, LLC", "party_kind": "org",
+         "org_name_norm": "ACME HOLDINGS"}])  # fmt: skip
+    _write(nat / "case_party" / "0.parquet", [
+        {"case_uid": "mdb:0:25-bk-00001", "party_id": "n1", "role": "debtor"},
+        {"case_uid": "mdb:0:20-bk-00002", "party_id": "n2", "role": "debtor"},
+        {"case_uid": "mdb:0:20-bk-00002", "party_id": "n3", "role": "debtor"},
+        {"case_uid": "azb:2:25-bk-00003", "party_id": "n4", "role": "debtor"},
+        {"case_uid": "mdb:0:24-bk-00004", "party_id": "n4", "role": "debtor"}])  # fmt: skip
+    # The RSS feed saw case 4 too (same case_uid): its chapter and its discharge order.
+    _write(rss / "court_case" / "0.parquet", [
+        {"case_uid": "mdb:0:24-bk-00004", "court_id": "mdb", "case_type": "bk",
+         "nature_of_suit": "chapter 13"}])  # fmt: skip
+    _write(rss / "party" / "0.parquet", [
+        {"party_id": "r1", "raw_name": "ACME HOLDINGS LLC", "party_kind": "org",
+         "org_name_norm": "ACME HOLDINGS"}])  # fmt: skip
+    _write(rss / "case_party" / "0.parquet",
+           [{"case_uid": "mdb:0:24-bk-00004", "party_id": "r1", "role": "debtor"}])  # fmt: skip
+    _write(rss / "docket_entry" / "0.parquet", [
+        {"case_uid": "mdb:0:24-bk-00004", "entry_date": "2025-01-20",
+         "text": "[Order of Discharge]"}])  # fmt: skip
+    sources = ["us.mdb.rss", NATIONAL[0]]
+    q = "SELECT debtor_party_id, case_uid, court_id, chapter, status, CAST(filed_on AS VARCHAR), "
+    q += "CAST(closed_on AS VARCHAR), rule_id, decision FROM '{}/bankruptcy_flags.parquet'"
+
+    out = tmp_path / "md"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], bankruptcy_sources=sources,
+                 state_fips="24")  # fmt: skip
+    flags = sorted(duckdb.connect().execute(q.format(out.as_posix())).fetchall())
+    assert flags == [
+        ("d1", "mdb:0:25-bk-00001", "mdb", None, "open", "2025-01-02", None, "person_name",
+         "review"),
+        ("d2", "mdb:0:24-bk-00004", "mdb", "13", "discharged", "2024-05-06", "2025-02-01",
+         "org_name", "review"),
+        ("d3", "mdb:0:20-bk-00002", "mdb", None, "closed", "2020-01-02", "2021-03-01",
+         "person_name", "review"),  # MARY JONES, through the alias split
+        ("d5", "mdb:0:20-bk-00002", "mdb", None, "closed", "2020-01-02", "2021-03-01",
+         "person_name", "review"),
+    ]  # fmt: skip
+    assert result["bankruptcy"]["bankruptcy_cases_seen"] == 3  # Arizona's case is not MD's
+    assert result["bankruptcy"]["people_flagged_by_status"] == {
+        "closed": 2, "discharged": 1, "open": 1}  # fmt: skip
+
+    # Without a run state the national source is read whole.
+    out = tmp_path / "all"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], bankruptcy_sources=[NATIONAL[0]])
+    flags = sorted(duckdb.connect().execute(q.format(out.as_posix())).fetchall())
+    assert [(f[0], f[1], f[4]) for f in flags] == [
+        ("d1", "mdb:0:25-bk-00001", "open"), ("d2", "azb:2:25-bk-00003", "open"),
+        ("d2", "mdb:0:24-bk-00004", "closed"), ("d3", "mdb:0:20-bk-00002", "closed"),
+        ("d5", "mdb:0:20-bk-00002", "closed")]  # fmt: skip
+    # A state with no bankruptcy court in courts.yaml reads none of the national rows.
+    cfg = tmp_path / "cfg"
+    cfg.mkdir()
+    (cfg / "courts.yaml").write_text("courts:\n  ZZ: [zzd]\n")
+    import equity.matching.bankruptcy as bk
+
+    con = duckdb.connect()
+    bk.compute_views(con, lake, [NATIONAL[0]], [])
+    assert con.execute("SELECT count(*) FROM bk_court_case").fetchone() == (0,)
+    # Every mapped state gets the national source, the four without a feed included.
+    for st in ("AR", "MD", "NM", "UT"):
+        assert bankruptcy_sources(st) == [NATIONAL[0]], st
+        assert state_courts(st)
+    assert sources_for("ZZ", cfg) == [] and state_courts("ZZ", cfg) == []
+    assert state_of_fips("24") == "MD"
+    with pytest.raises(KeyError):
+        state_of_fips("99")
 
 
 def test_federal_debt_lists_count_whatever_the_state_doc_type_filter(

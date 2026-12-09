@@ -1,0 +1,356 @@
+# Opportunity categories: the 18 kinds of recoverable value the owner wants findable in search.
+# Each category lists OBJECTIVE selectors over what the repo already loads: a record is in a
+# category when a selector's written rule holds for it, and every hit names that rule. A
+# selector never ranks, scores or guesses; whether a hit is worth anything is a search the
+# owner runs over these tags (docs/definitions.md "Searches").
+#
+# Read by equity.opportunities (uv run python -m equity.search --category <id>; --show and
+# --parcel list each record's categories; docs/categories.md is generated from this file and
+# the adapter registry: uv run python -m equity.opportunities --coverage > docs/categories.md).
+#
+# Selector kinds (equity.opportunities.KINDS; each row carries its rule id):
+#   source_records   records of the listed sources (globs over source_id) and/or of every
+#                    source whose config/debt_kinds.yaml kind is listed: instruments, cases,
+#                    parties on neither (person lists) and registered businesses
+#   doc_type         recorded instruments of these doc types (src/equity/schema/enums.py
+#                    DOC_TYPES); open_only: no instrument_refs release or satisfaction points
+#                    at it and the index does not mark it satisfied
+#   judgment         court cases with an entered judgment (optionally of these judgment_type
+#                    values, as the court's config maps them)
+#   docket_text      cases with a docket entry matching the pattern (case-insensitive regex)
+#   bankruptcy       bankruptcy cases (bankruptcies supplement); asset_case: the feed says so
+#   gate_block       the action gate (equity.matching.gate) put one of these blocks on a
+#                    (debtor, debt, parcel) row; sol_renewable: only states whose confirmed
+#                    config/sol.yaml rule says renewable: true
+#   death_flag       the matcher's death-list flag on a debtor (equity.matching.deaths)
+#   transfer_flag    the matcher's deed-after-debt rows (equity.matching.transfers)
+#   lead_column      a stored leads column compared with a value (op: > >= = < <=)
+#   open_mortgage_age  parcels with a mortgage or deed of trust no recorded release points at,
+#                    the oldest recorded at least min_years before the as-of date
+#   land_use         parcels whose land use (desc, else code) matches the pattern
+#   tax_delinquency_listed  parcels on a delinquent-tax listing (tax_delinquencies supplement)
+#   owner_type       owner records whose roll owner type matches the pattern
+#   owner_name       owner records whose printed name matches the pattern
+#   assessment_ratio NY/CT parcels whose own assessed / appraised ratio (%) exceeds the town's
+#                    published assessment ratio for the year by at least min_gap_points
+#
+# Coverage (docs/categories.md) counts the registered sources that feed each selector:
+# source_records from its sources and debt kinds, doc_type from the configs that map to the
+# doc type, other kinds from `feeds` (source globs, or @runs: every match run's state,
+# @run_deeds / @run_mortgages: the deed and mortgage sources the match runs read,
+# @death_lists: the death-list sources equity.matching.deaths covers, @parcel_rolls: every
+# parcel or owner roll, listed apart because a pattern hits only rolls that print it).
+#
+# A selector whose parameter the owner has not set is skipped and reported as "parameter not
+# set"; code never fills one in.
+status: draft
+
+# Parties in these roles hold the debt (the creditor side, equity.search.HUB_ROLES); a record's
+# creditor is never tagged, and names flagged 'government' (cities, treasurers, the state:
+# usually the creditor) are left off source_records rows.
+exclude_roles: [creditor, lender, plaintiff, trustee, assignee]
+
+categories:
+  - id: money_judgments
+    label: Money judgments
+    definition: A court (or administrative body with a judgment's effect) awarded money against the debtor.
+    selectors:
+      - rule: judgment_source
+        kind: source_records
+        debt_kinds: [court_judgment, administrative_judgment]
+      - rule: judgment_lien_open
+        kind: doc_type
+        doc_types: [JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT]
+        open_only: true
+      - rule: judgment_entered
+        kind: judgment
+        feeds: [fl.citrus.civil, fl.hillsborough.civil.*, tx.harris.*civil_judgments, us.fjc.idb.*, us.epa.echo.judicial_cases]
+    note: >-
+      "Uncollected" is not proven by a listing: open_only drops recorded judgment liens with a
+      matched release, and the gate's `released` block (satisfaction, vacatur) shows on --show.
+
+  - id: dormant_mortgages
+    label: Lapsed or dormant mortgages (zombie seconds)
+    definition: A recorded mortgage or deed of trust with no recorded release, older than the owner's dormancy age.
+    selectors:
+      - rule: open_mortgage_older_than
+        kind: open_mortgage_age
+        params:
+          min_years: null  # TODO(Brandon): years since recording that make an unreleased mortgage dormant
+        feeds_doc_types: [MORTGAGE, DEED_OF_TRUST]
+    note: >-
+      "Paid but never released" cannot be read from the records: no payoff data is loaded. The
+      rule lists unreleased mortgages by age only, in counties with recorder data.
+
+  - id: deficiency_judgments
+    label: Deficiency judgments
+    definition: A judgment for what was still owed after a foreclosure or repossession sale.
+    selectors:
+      - rule: deficiency_judgment_type
+        kind: judgment
+        judgment_types: [deficiency]
+        feeds: [fl.citrus.civil, fl.hillsborough.civil.*]
+      - rule: deficiency_docket_entry
+        kind: docket_text
+        pattern: '\bDEFICIENCY\s+(FINAL\s+)?JUDG'
+        feeds: [fl.citrus.civil, fl.hillsborough.*, us.courtlistener.*]
+    note: Only courts whose config maps a deficiency judgment type (FL Citrus FJD/DEFICIENCY, Hillsborough FJD) or whose docket text is loaded.
+
+  - id: tax_liens
+    label: Tax liens
+    definition: Unpaid property or other taxes, as a lien certificate, a docketed warrant or a county delinquency list.
+    selectors:
+      - rule: tax_debt_source
+        kind: source_records
+        debt_kinds: [tax_lien, tax_warrant, tax_delinquency]
+      - rule: tax_lien_recorded_open
+        kind: doc_type
+        doc_types: [TAX_LIEN_STATE, TAX_LIEN_FEDERAL]
+        open_only: true
+      - rule: tax_delinquency_listing
+        kind: tax_delinquency_listed
+        feeds: [wv.statewide.delinquent]
+
+  - id: tax_deeds
+    label: Tax deeds
+    definition: A county or state sale, forfeiture or taking that conveys title for unpaid taxes.
+    selectors:
+      - rule: tax_deed_sale_source
+        kind: source_records
+        sources:
+          - '*.tax_deed_*'
+          - '*.forfeited_*'
+          - '*.tax_forfeited_*'
+          - '*.forfeited_property'
+          - '*.back_tax_auction'
+          - '*.tax_auction*'
+          - '*.tax_takings'
+          - '*.tax_foreclosure*'
+          - '*.adjudicated_*'
+          - '*.in_rem_*'
+          - '*.upset_sale*'
+          - '*.judicial_sale*'
+          - '*.repository_sales'
+          - '*.treasury_sales'
+          - '*.post_third_sale'
+          - '*.state_held_tax_land'
+          - '*.unsold_tax_parcels'
+          - ny.tompkins.foreclosure_parcels
+    note: >-
+      Sources are chosen by what their names say the sale is (deed, forfeiture, taking, tax
+      foreclosure, upset or judicial sale, repository). A plain "tax_sale" list is a lien
+      certificate sale in some states and a deed sale in others; those stay in tax_liens until
+      the owner classifies them by state (TODO(Brandon)).
+
+  - id: surplus_funds
+    label: Surplus funds
+    definition: Excess proceeds of a tax or foreclosure sale held for the former owner or junior lienholders.
+    selectors:
+      - rule: excess_proceeds_list
+        kind: source_records
+        sources: ['*.excess_proceeds', '*.excess_funds']
+    note: >-
+      Lists published by the holder (county) only; rows often name the parcel, not the former
+      owner. Surplus computed from a sale price minus the debt (derived facts
+      surplus_minus_junior_liens, winning_bid_minus_debt) is not computed: forced_sale is not
+      loaded. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are
+      surplus government land, not money, and are left out.
+
+  - id: unclaimed_property
+    label: Unclaimed property
+    definition: Accounts, refunds or checks a state or local holder reports as unclaimed by the named owner.
+    selectors:
+      - rule: unclaimed_property_list
+        kind: source_records
+        sources:
+          - '*.unclaimed_property'
+          - '*.unclaimed_owners'
+          - '*.unclaimed_funds_owners'
+          - '*.unclaimed_insurance'
+          - '*.unclaimed_checks'
+          - '*.uncashed_checks'
+          - '*.outstanding_checks'
+    note: il.cook.me_unclaimed_persons is a Medical Examiner list of unclaimed remains (a death list, see inherited_property), not property.
+
+  - id: overpaid_property_taxes
+    label: Overpaid property taxes
+    definition: A parcel whose assessment was reduced on appeal, or whose assessment level is above the town's published ratio.
+    selectors:
+      - rule: assessment_reduction_granted
+        kind: source_records
+        sources: [ny.nyc.tax_commission_actions]
+      - rule: assessed_above_town_ratio
+        kind: assessment_ratio
+        params:
+          min_gap_points: null  # TODO(Brandon): percentage points above the town's ratio that count as over-assessed
+        feeds: [ny.orpts.residential_assessment_ratios, ny.orpts.equalization_rates, ct.opm.equalized_grand_list]
+    note: Whether a refund is owed (and for which years) is a legal question the records do not answer.
+
+  - id: mechanics_liens
+    label: Mechanic's liens
+    definition: A lien recorded by a contractor, subcontractor or supplier for unpaid work or materials on a parcel.
+    selectors:
+      - rule: mechanics_lien_open
+        kind: doc_type
+        doc_types: [MECHANICS_LIEN]
+        open_only: true
+    note: >-
+      No loaded source maps any record to MECHANICS_LIEN (NYC mechanic's liens are filed with the
+      County Clerk, not ACRIS). md.mhic.guaranty_fund_awards is a contractor's debt to the
+      Guaranty Fund, not a lien on a parcel.
+
+  - id: bankruptcy_claims
+    label: Bankruptcy claims and payouts
+    definition: A bankruptcy case of the debtor; an asset case is one the feed marks as having assets to distribute.
+    selectors:
+      - rule: bankruptcy_asset_case
+        kind: bankruptcy
+        asset_case: true
+        feeds: ['us.*b.rss', us.courtlistener.bankruptcy_dockets]
+      - rule: bankruptcy_case
+        kind: bankruptcy
+        feeds: ['us.*b.rss', us.courtlistener.bankruptcy_dockets]
+    note: Unclaimed distributions (funds a trustee paid into the court registry) are in no loaded source.
+
+  - id: fraudulent_transfers
+    label: Fraudulent transfers
+    definition: A deed out of the debtor's name recorded after a debt against the debtor (a reason to review, not a finding).
+    selectors:
+      - rule: matcher_transfer_after_debt
+        kind: transfer_flag
+        feeds: ['@run_deeds']
+      - rule: lead_deeds_after_debt
+        kind: lead_column
+        column: deeds_after_debt
+        op: '>'
+        value: 0
+        feeds_doc_types: [DEED]
+    note: >-
+      The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address,
+      grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet,
+      not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists
+      them with the deed badges.
+
+  - id: abandoned_property
+    label: Abandoned or vacant property
+    definition: A parcel the records show as vacant, condemned, under code enforcement, held by a land bank, or listed delinquent on taxes.
+    selectors:
+      - rule: vacant_or_code_source
+        kind: source_records
+        debt_kinds: [code_enforcement_charge, code_enforcement_lien]
+        sources:
+          - '*.vacant_*'
+          - '*.abandoned_property_registry'
+          - '*.blight_judgments'
+          - '*.vacant_building_judgments'
+          - '*.condemn*'
+          - '*.unfit_properties'
+          - '*.dangerous_buildings'
+          - '*.conservatorship_filings'
+          - '*.land_bank'
+          - '*.code_cases*'
+          - '*.code_violations'
+          - '*.code_enforcement*'
+          - '*.code_compliance'
+          - '*.code_complaints'
+          - '*.building_violations'
+          - '*.hpd_violations'
+          - '*.dbi_violations'
+          - '*.npd_violations'
+          - '*.building_scofflaws'
+      - rule: tax_delinquency_listing
+        kind: tax_delinquency_listed
+        feeds: [wv.statewide.delinquent]
+      - rule: owner_of_record_is_estate
+        kind: owner_name
+        pattern: '\bESTATE OF\b|\bHEIRS?\b|\bDECEASED\b|\bDEC''?D\b'
+        feeds: ['@parcel_rolls']
+    note: >-
+      A deceased debtor is in inherited_property (death lists). Delinquency lists of every
+      kind are in tax_liens; here only the parcel-level delinquency supplement is used.
+
+  - id: inherited_property
+    label: Inherited property
+    definition: Property whose owner of record, or a debtor, the records show as deceased or an estate.
+    selectors:
+      - rule: debtor_on_death_list
+        kind: death_flag
+        feeds: ['@death_lists']
+      - rule: owner_of_record_is_estate
+        kind: owner_name
+        pattern: '\bESTATE OF\b|\bHEIRS?\b|\bDECEASED\b|\bDEC''?D\b'
+        feeds: ['@parcel_rolls']
+      - rule: owner_type_estate
+        kind: owner_type
+        pattern: '\bESTATE\b|\bHEIRS?\b|\bDECEDENT\b'
+        feeds: ['@parcel_rolls']
+    note: >-
+      No probate court records are loaded (record_coverage class 'probate' has no source), so
+      heirs cannot be named. The death lists' own rows (death_record, il.cook.me_*) are not in
+      the search index; the matcher's death flags on debtors are. A same-name death record is a
+      reason to check probate, not a finding.
+
+  - id: mineral_rights
+    label: Mineral and royalty rights
+    definition: A mineral or royalty interest appraised or taxed as its own parcel or account.
+    selectors:
+      - rule: mineral_roll_source
+        kind: source_records
+        sources: [tx.tarrant.mineral_interests, '*.mineral_tax_delinquent']
+      - rule: mineral_land_use
+        kind: land_use
+        pattern: '\bMINERALS?\b|\bROYALT|\bOIL (AND|&) GAS\b|\bOIL/GAS\b'
+        feeds: ['@parcel_rolls', tx.tarrant.mineral_interests]
+    note: >-
+      No West Virginia or Pennsylvania source is a mineral roll; the land-use pattern finds
+      mineral parcels only in rolls that label them.
+
+  - id: revivable_liens
+    label: Expired liens that can be revived
+    definition: A judgment past its confirmed time limit in a state whose confirmed rule allows renewal, or with a renewal or revival on record.
+    selectors:
+      - rule: expired_in_renewable_state
+        kind: gate_block
+        blocks: [expired]
+        sol_renewable: true
+        feeds: ['@runs']
+      - rule: renewal_seen
+        kind: gate_block
+        blocks: [renewal_seen]
+        feeds: ['@runs']
+    note: >-
+      States whose config/sol.yaml renewable is null are not selected by expired_in_renewable_state
+      (TODO(Brandon) per state). Whether a lapsed lien can still be revived is a legal question;
+      the rule lists the dates and the state's confirmed rule only.
+
+  - id: charged_off_business_loans
+    label: Charged-off business loans
+    definition: A federally guaranteed business loan the lender charged off, or a federal loan sale notice.
+    selectors:
+      - rule: charged_off_loan_source
+        kind: source_records
+        debt_kinds: [charged_off_loan]
+      - rule: federal_loan_sale_notice
+        kind: source_records
+        sources: [us.federalregister.loan_sales]
+
+  - id: government_receivables
+    label: Government receivables
+    definition: Federal awards (contracts, grants, loans, direct payments) to the debtor, which may be owed or paid to it.
+    selectors:
+      - rule: federal_award_recipient
+        kind: source_records
+        sources: [us.usaspending.recipients]
+    note: An award is not proof money is still owed. No state contract or vendor-payment source is loaded.
+
+  - id: patents_trademarks
+    label: Patents and trademarks
+    definition: A trademark the debtor owns or a patent assigned to or by the debtor.
+    selectors:
+      - rule: uspto_record
+        kind: source_records
+        sources: ['us.uspto.*']
+    note: >-
+      Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners,
+      us.uspto.patent_assignments) but are not registered: the files must be saved by hand from
+      data.uspto.gov first.

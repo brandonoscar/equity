@@ -26,6 +26,13 @@ recorded after the debt:
 These are leads for a fraudulent-transfer review (e.g. the Uniform Voidable Transactions
 Act's badges of fraud), not findings: names alone are matched, and a sale may be genuine.
 
+Superseded: the labels here (nominal, grantee_org, nominee_llc, the auto/review decision) are
+opinions under the owner's rule of 2026-12-01 (docs/definitions.md). The objective facts are
+derived from the same rows (deed_inst, deed_party, deed_lot) by equity.matching.derived_facts
+(deed_days_after_judgment, deed_consideration, grantor_holds_grantee_registry_role, ...), and
+the screens are saved searches (config/searches/transfer_to_related_party.yaml). This output
+stays until its readers (equity.rules.score, matching.graph) move to those.
+
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   transfer_flags  debtor, debt (instrument, date), deed (instrument, date, source, price),
                   parcel, grantees, the flags above, rule and decision

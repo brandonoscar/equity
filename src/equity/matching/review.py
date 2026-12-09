@@ -41,7 +41,24 @@ counts in summary.json under "review".
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import duckdb
+
+PUB28 = Path(__file__).parent / "data" / "usps_pub28.tsv"
+
+
+def pub28_words(path: Path = PUB28) -> dict[str, str]:
+    """Every street-suffix (Appendix C1) and secondary-unit (C2) spelling in USPS
+    Publication 28, mapped to the Postal Service standard abbreviation."""
+    out: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        _table, word, standard = line.split("\t")
+        out[word] = standard
+    return out
+
 
 # One spelling for street suffix and direction words (USPS Publication 28 abbreviations).
 # A numbered street also loses its ordinal suffix: 88TH = 88, 1ST = 1 (approved by the project
@@ -61,6 +78,9 @@ WORDS = {
     "ELEVENTH": "11TH", "TWELFTH": "12TH",
     "SAINT": "ST", "MOUNT": "MT", "FORT": "FT",
 }  # fmt: skip
+# The full Publication 28 tables (548 street-suffix spellings, 40 unit words) under the
+# entries above, which win where both name a word (none differ today; tests check it).
+WORDS = {**pub28_words(), **WORDS}
 
 
 def street_macro(con: duckdb.DuckDBPyConnection) -> None:

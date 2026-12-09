@@ -40,8 +40,23 @@ rules:
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
     every_hours: 168
     mode: append
+  # Erie County in rem lists and Wayne County forfeited-property lists: each page links the
+  # current proceeding's or year's list and drops or archives older ones, so they are polled
+  # weekly in append mode (one file per proceeding or year, rows already stored dropped).
+  - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property]
+    every_hours: 168
+    mode: append
+  # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
+  # address (Sedgwick KS real estate and personal property, North Bergen NJ, Gwinnett GA
+  # excess funds): a weekly dated snapshot.
+  - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
+            nj.north_bergen.tax_sale, ga.gwinnett.excess_funds]
+    every_hours: 168
+    mode: listing
+    listing_table: instrument
   # Government sale lists: daily dated snapshot of what is listed.
   - match: [pa.washington.sheriff_sales, ms.harrison.tax_sale_parcels,
+            tx.bexar.mortgage_foreclosures, tx.bexar.tax_foreclosures, nm.ptd.tax_auctions,
             wi.milwaukee.foreclosure_sales, oh.lucas.forfeited_land_sale, co.lake.tax_lien_sale,
             in.st_joseph.tax_sale, ks.wyandotte.tax_sale, ca.sonoma.defaulted_tax,
             us.hud.fha_reo, az.cochise.tax_deed_auction, oh.lucas.land_bank,
@@ -64,7 +79,8 @@ rules:
             # judicial, upset and repository sale lists, and current vacant lists
             "*.sheriff_sales", "*.constable_sales",
             md.baltimore_city.in_rem_candidates, ny.tompkins.foreclosure_parcels,
-            pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.montgomery.upset_sale,
+            pa.berks.upset_sale_unsold, pa.montgomery.judicial_sale, pa.pike.judicial_sale, pa.carbon.judicial_sale,
+            pa.montgomery.upset_sale,
             pa.pittsburgh.treasury_sales, pa.washington.judicial_sales,
             pa.washington.repository_sales, pa.washington.upset_sales, pa.west_chester.upset_sale,
             dc.otr.vacant_blighted, pa.pittsburgh.condemned_properties,
@@ -93,7 +109,8 @@ rules:
     listing_table: tax_delinquency_snapshot
   # Current debt lists whose names the patterns below miss: weekly, as the other debt lists.
   - match: [fl.miami_dade.code_collections, tn.hamilton.personal_property_taxes,
-            tx.tarrant.mineral_interests]
+            tx.tarrant.mineral_interests, il.cook.scavenger_sale, la.ebr.adjudicated_parcels,
+            md.mhic.guaranty_fund_awards, ny.nyc.hpd_hwo_charges, ny.nyc.hpd_omo_charges]
     every_hours: 168
     mode: rebuild
   # FHFA ZIP5 house price index: a new year is published once a year; check monthly.
@@ -125,9 +142,43 @@ rules:
             oh.columbus.code_enforcement, oh.cuyahoga.parcel_sales, oh.franklin.auditor_permits,
             oh.franklin.rental_contacts, oh.franklin.transfers_010,
             oh.franklin.transfers_020_277, oh.franklin.transfers_410_610,
-            oh.stark.property_sales]
+            oh.stark.property_sales, il.chicago.building_violations,
+            oh.cincinnati.code_enforcement, mo.atc.county_clerk_licenses,
+            mo.atc.renewed_licenses, mo.atc.not_renewed_licenses,
+            mo.atc.out_of_business_licenses, mo.atc.temporary_licenses,
+            pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
     every_hours: 168
     mode: rebuild
+  # State licence lists republished whole on a schedule: Virginia DPOR regulant lists (every
+  # 5 business days) and the California DRE licensee file (daily), read weekly.
+  - match: ["va.dpor.*", ca.dre.licensees]
+    every_hours: 168
+    mode: rebuild
+  # Yearly lists: Boston tax takings (one ~670 KB PDF per parcel), the DC tax lien sale
+  # (July-August) and Jefferson KY delinquent tangible bills (June).
+  - match: [ma.boston.tax_takings, dc.otr.tax_lien_sale, ky.jefferson.delinquent_tangible_bills]
+    every_hours: 8760
+    mode: rebuild
+  # CourtListener's docket file is regenerated at each quarter end: rebuild quarterly.
+  - match: [us.courtlistener.bankruptcy_dockets]
+    every_hours: 2208
+    mode: rebuild
+  # Kansas City NPD violations (last refreshed 2026-04-30) and Cook exempt parcels (one year
+  # added each year): monthly.
+  # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
+  # board; DOR keeps only the current version, so a monthly rebuild catches each one.
+  - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
+            fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
+            tx.harris.cad_roll, ny.dtf.top100_individuals,
+            ny.dtf.top100_businesses,
+            pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
+    every_hours: 720
+    mode: rebuild
+  # Kansas City dangerous buildings: a short current list, kept day by day.
+  - match: [mo.kansas_city.dangerous_buildings]
+    every_hours: 24
+    mode: listing
+    listing_table: instrument
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",

@@ -1,0 +1,33 @@
+source_id: hi.maui.parcels
+state: HI
+# Maui County (HI) 'Maui County Certified Parcels 2026' (MauiCountyGIS; accessInformation 'Maui
+# County Real Property Tax Division of the Department of Finance, 2026'; 51,245 rows, Owner
+# filled on 51,228; layer edited 2026-04-10): one polygon per TMK with the owner of record,
+# land and building values and exemptions, the property class (PittCode) and the homeowner
+# exemption flag. TMK_txt is the 9-digit TMK (county digit 2 + zone, section, plat, parcel) that
+# hi.statewide.parcels calls tmk_txt, so both give 15009-<TMK>. Kalawao County's parcels are in
+# Maui's TMK data (see config/states/hi.yaml). One owner per TMK (the first of record); the
+# related tables RPFOWNER (81,786 owner rows) and RPFMAIL (141,149 mailing rows, keyed by the
+# 13-digit TMK with CPR unit) carry every owner, CPR units and the MAILING address but need a
+# code adapter to join (like hi.honolulu.owners) and are not read. A new certified layer is
+# published each year (2018-2026 items exist): repoint layer_url when the 2027 one appears.
+layer_url: https://services3.arcgis.com/fsrDo0QMPlK9CkZD/arcgis/rest/services/Maui_County_Certified_Parcels_2026/FeatureServer/7
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "009"}
+fields:
+  parcel_id: TMK_txt     # '211001001' (6 TMKs have two polygons: the lowest OBJECTID is kept)
+  owner1: Owner          # 'STATE OF HAWAII'; people as 'LAST,FIRST M' (some '/etal', '&' co-owners)
+  land_value: LandValue
+  bldg_value: BldgValue
+  homestead: Homeowner   # 'Y' (home exemption; 23,764 rows) / 'N' (27,397); blank on 84 = unknown
+  land_use_code: PittCode   # real property tax class code (600 on government land, 900 / 999 on homes)
+  tax_year: {const: 2026}
+value_basis: "LandValue / BldgValue = Real Property Assessment Division's certified land and building assessed values on the 2026 certified roll (the layer does not say more; Maui's tax year runs July 1 to June 30). LandExempt / BldgExempt (exemption amounts) and TaxAcres are not mapped. No tax-year field: tax_year is the const 2026 from the item title 'Certified Parcels 2026' (the 2025 item described itself as parcel data 'for 1/1/2024-12/31/2024'). Homeowner Y/N is the home (owner-occupant) exemption flag, mapped as homestead."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=15179781b53c460aba32ba92f4fd4d39
+  summary: "County of Maui GIS (ArcGIS Online user MauiCountyGIS) public hosted feature service 'Maui County Certified Parcels 2026', 'Real Property Tax certified parcels for 2026', free, no login, token or fee; item modified 2026-04-10. licenseInfo (read 2026-12-02): 'Provided for general use. Data should not be used in place of a professional survey. No warrantees implied or given.' No resale, redistribution, commercial-use or mailing-list clause. Not read through geodata.hawaii.gov (whose county copy has no owner field and falls under the State of Hawaii web Terms of Use). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

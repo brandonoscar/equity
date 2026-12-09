@@ -1,0 +1,278 @@
+{
+ "key": "bulk-data/dockets-2026-09-30.csv.bz2",
+ "note": "rows picked from the first 8 MB of the snapshot",
+ "rows": [
+  {
+   "case_name": "TESTOWNER A90D06",
+   "case_name_full": "",
+   "court_id": "utb",
+   "date_filed": "2026-06-26",
+   "date_terminated": "",
+   "docket_number": "26-23882",
+   "id": "73540338"
+  },
+  {
+   "case_name": "TESTOWNER 1A70C7",
+   "case_name_full": "",
+   "court_id": "utb",
+   "date_filed": "2016-10-28",
+   "date_terminated": "2017-01-19",
+   "docket_number": "16-29589",
+   "id": "67314820"
+  },
+  {
+   "case_name": "TESTOWNER 78334C",
+   "case_name_full": "",
+   "court_id": "mdb",
+   "date_filed": "2025-12-19",
+   "date_terminated": "",
+   "docket_number": "25-21909",
+   "id": "72063986"
+  },
+  {
+   "case_name": "TESTOWNER 75A678",
+   "case_name_full": "",
+   "court_id": "mdb",
+   "date_filed": "2017-12-12",
+   "date_terminated": "2018-10-03",
+   "docket_number": "17-26619",
+   "id": "6609971"
+  },
+  {
+   "case_name": "TESTOWNER 7FB42E",
+   "case_name_full": "",
+   "court_id": "nmb",
+   "date_filed": "2025-11-26",
+   "date_terminated": "",
+   "docket_number": "25-11504",
+   "id": "71971523"
+  },
+  {
+   "case_name": "TESTOWNER D29DBD",
+   "case_name_full": "",
+   "court_id": "nmb",
+   "date_filed": "2015-05-31",
+   "date_terminated": "2015-09-14",
+   "docket_number": "15-11455",
+   "id": "36240429"
+  },
+  {
+   "case_name": "TESTOWNER 091C5C",
+   "case_name_full": "",
+   "court_id": "areb",
+   "date_filed": "2026-03-06",
+   "date_terminated": "",
+   "docket_number": "4:26-bk-10866",
+   "id": "72375602"
+  },
+  {
+   "case_name": "TESTOWNER 2E77B1",
+   "case_name_full": "",
+   "court_id": "areb",
+   "date_filed": "2015-02-17",
+   "date_terminated": "2015-10-30",
+   "docket_number": "4:15-bk-10762",
+   "id": "42187857"
+  },
+  {
+   "case_name": "TESTOWNER 6252AE",
+   "case_name_full": "",
+   "court_id": "arwb",
+   "date_filed": "2025-12-22",
+   "date_terminated": "",
+   "docket_number": "5:25-bk-72213",
+   "id": "72065617"
+  },
+  {
+   "case_name": "TESTOWNER A164F1 and TESTOWNER C635B4",
+   "case_name_full": "",
+   "court_id": "arwb",
+   "date_filed": "2014-09-26",
+   "date_terminated": "2015-02-10",
+   "docket_number": "2:14-bk-72843",
+   "id": "35944763"
+  },
+  {
+   "case_name": "TESTOWNER 1708B2",
+   "case_name_full": "",
+   "court_id": "arb",
+   "date_filed": "2025-12-19",
+   "date_terminated": "",
+   "docket_number": "2:25-bk-12320",
+   "id": "72063594"
+  },
+  {
+   "case_name": "TESTOWNER 140CAF",
+   "case_name_full": "",
+   "court_id": "arb",
+   "date_filed": "2016-10-26",
+   "date_terminated": "2017-04-25",
+   "docket_number": "4:16-bk-12299",
+   "id": "67313902"
+  },
+  {
+   "case_name": "TESTOWNER AD6FBF and TESTOWNER 63EC79",
+   "case_name_full": "",
+   "court_id": "nebraskab",
+   "date_filed": "2026-06-26",
+   "date_terminated": "",
+   "docket_number": "26-40707",
+   "id": "73539263"
+  },
+  {
+   "case_name": "TESTOWNER 999ECE and TESTOWNER 01F899",
+   "case_name_full": "",
+   "court_id": "nebraskab",
+   "date_filed": "2010-04-13",
+   "date_terminated": "2015-08-31",
+   "docket_number": "10-81089",
+   "id": "34232294"
+  },
+  {
+   "case_name": "TESTOWNER 86FE15",
+   "case_name_full": "",
+   "court_id": "nyeb",
+   "date_filed": "2026-01-30",
+   "date_terminated": "",
+   "docket_number": "1-26-40528",
+   "id": "72210146"
+  },
+  {
+   "case_name": "TESTOWNER 1EB461",
+   "case_name_full": "",
+   "court_id": "nyeb",
+   "date_filed": "2018-03-14",
+   "date_terminated": "2018-06-13",
+   "docket_number": "1-18-41391",
+   "id": "7148721"
+  },
+  {
+   "case_name": "TESTOWNER 669998",
+   "case_name_full": "",
+   "court_id": "ohnb",
+   "date_filed": "2025-12-19",
+   "date_terminated": "",
+   "docket_number": "25-41554",
+   "id": "72063563"
+  },
+  {
+   "case_name": "TESTOWNER DCD011",
+   "case_name_full": "",
+   "court_id": "ohnb",
+   "date_filed": "2001-06-27",
+   "date_terminated": "2001-12-17",
+   "docket_number": "01-52507",
+   "id": "24839512"
+  },
+  {
+   "case_name": "TESTOWNER 0FF937",
+   "case_name_full": "",
+   "court_id": "cacb",
+   "date_filed": "2025-12-19",
+   "date_terminated": "",
+   "docket_number": "6:25-bk-19104",
+   "id": "72063485"
+  },
+  {
+   "case_name": "TESTOWNER 3A2E1A",
+   "case_name_full": "",
+   "court_id": "cacb",
+   "date_filed": "2013-10-15",
+   "date_terminated": "2014-01-29",
+   "docket_number": "2:13-bk-35100",
+   "id": "59488622"
+  },
+  {
+   "case_name": "TESTOWNER F32026 and TESTOWNER 731273",
+   "case_name_full": "",
+   "court_id": "flsb",
+   "date_filed": "2017-10-30",
+   "date_terminated": "2018-09-14",
+   "docket_number": "17-23137",
+   "id": "55526834"
+  },
+  {
+   "case_name": "TESTOWNER 352EEB and TESTOWNER 444C3A",
+   "case_name_full": "",
+   "court_id": "kyeb",
+   "date_filed": "2026-03-05",
+   "date_terminated": "",
+   "docket_number": "26-60317",
+   "id": "72370090"
+  },
+  {
+   "case_name": "TESTOWNER FA536D and TESTOWNER 5914C6",
+   "case_name_full": "",
+   "court_id": "ilnb",
+   "date_filed": "2010-05-13",
+   "date_terminated": "2010-09-13",
+   "docket_number": "10-21808",
+   "id": "15238175"
+  },
+  {
+   "case_name": "TESTOWNER 6D797F v. TESTOWNER 301FCD CORP fka TESTOWNER 61039E INC",
+   "case_name_full": "",
+   "court_id": "deb",
+   "date_filed": "2001-10-12",
+   "date_terminated": "2002-04-04",
+   "docket_number": "01-07564",
+   "id": "24839680"
+  },
+  {
+   "case_name": "TESTOWNER 01AFF4 v. TESTOWNER B968C6 dba TESTOWNER DA7421",
+   "case_name_full": "",
+   "court_id": "arb",
+   "date_filed": "2016-10-27",
+   "date_terminated": "2017-02-13",
+   "docket_number": "2:16-ap-00526",
+   "id": "67314271"
+  },
+  {
+   "case_name": "TESTOWNER 7571B2",
+   "case_name_full": "",
+   "court_id": "txsb",
+   "date_filed": "2025-07-28",
+   "date_terminated": "",
+   "docket_number": "25-90271",
+   "id": "70937523"
+  },
+  {
+   "case_name": "TESTOWNER FE3916 v. TESTOWNER 37DD28",
+   "case_name_full": "",
+   "court_id": "wieb",
+   "date_filed": "2026-01-23",
+   "date_terminated": "",
+   "docket_number": "26-02009",
+   "id": "72179829"
+  },
+  {
+   "case_name": "TESTOWNER FC6360 v. TESTOWNER 1C7909",
+   "case_name_full": "",
+   "court_id": "arb",
+   "date_filed": "2026-01-06",
+   "date_terminated": "",
+   "docket_number": "2:26-ap-00004",
+   "id": "72109393"
+  },
+  {
+   "case_name": "",
+   "case_name_full": "",
+   "court_id": "insb",
+   "date_filed": "2014-11-13",
+   "date_terminated": "2016-03-03",
+   "docket_number": "68-RLM-7",
+   "id": "54469052"
+  },
+  {
+   "case_name": "TESTOWNER E9D4F0 INC v. TESTOWNER 368171",
+   "case_name_full": "",
+   "court_id": "ttab",
+   "date_filed": "",
+   "date_terminated": "",
+   "docket_number": "91122064",
+   "id": "72992537"
+  }
+ ],
+ "shard": 0,
+ "year": 2025
+}

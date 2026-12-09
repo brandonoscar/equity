@@ -12,6 +12,12 @@ business day, kept online for at least two months:
 or by correction date for corrected records; a later file's row for the same instrument
 supersedes the earlier one in the store.
 
+Satisfactions, releases and assignments cite what they act on in the legal column ("CLK#
+2022112035", "INST N", "OR BK 15904 PG 1963"). The adapter does not write instrument_ref
+for them, because the cited record is usually in another file; the citation is resolved
+over all loaded files at match time (equity.matching.claim_events,
+config/claim_citations.yaml).
+
 Source: https://publicrec.hillsclerk.com/OfficialRecords/DailyIndexes/ (robots.txt 404, so
 no restrictions; hillsclerk.com robots allows all; checked 2026-11-16). No terms found.
 """

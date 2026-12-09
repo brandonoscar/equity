@@ -1,0 +1,29 @@
+# Trey's "lien that may have survived a sale" screen (docs/definitions.md "Searches"): a debt
+# recorded while its debtor owned a parcel (deed history), the debtor then deeded the parcel
+# away, and no release of the debt was recorded after that deed. Whether the lien attached
+# and survived is a legal question this search does not answer.
+# require_release_checked: true keeps only debts whose source has releases loaded (a stated
+# "no release after the deed"); false also keeps debts where that is unknown.
+name: lien_may_have_survived_sale
+description: Debts recorded during the debtor's ownership, then the parcel deeded away unreleased
+requires: [derived_fact]
+params:
+  min_days_lien_to_deed_out: 0
+  require_release_checked: true
+  links: [matched_parcel, same_county]
+sql: |
+  SELECT o.subject_kind, o.subject_id AS lien_uid, o.related_id AS parcel_uid,
+         o.value_num AS deed_out_days_after_lien, split_part(o.rule_id, '.', 3) AS link,
+         r.value_bool AS release_after_deed_out, n.value_text AS new_mortgage_lender
+  FROM derived_fact o
+  JOIN derived_fact d ON d.fact = 'lien_recorded_during_debtor_ownership'
+   AND d.subject_id = o.subject_id AND d.related_id = o.related_id AND d.value_bool
+  LEFT JOIN derived_fact r ON r.fact = 'release_after_deed_out'
+   AND r.subject_id = o.subject_id AND r.related_id = o.related_id
+  LEFT JOIN derived_fact n ON n.fact = 'new_mortgage_after_deed_out'
+   AND n.subject_id = o.subject_id AND n.related_id = o.related_id
+  WHERE o.fact = 'deed_out_days_after_lien'
+    AND o.value_num > $min_days_lien_to_deed_out
+    AND list_contains($links, split_part(o.rule_id, '.', 3))
+    AND (r.value_bool = false OR (r.value_bool IS NULL AND NOT $require_release_checked))
+  ORDER BY o.value_num DESC, o.subject_id, o.related_id

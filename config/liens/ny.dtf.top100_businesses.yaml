@@ -1,0 +1,43 @@
+source_id: ny.dtf.top100_businesses
+state: NY
+county_fips: "36001"            # fallback when the county name does not match
+county_name_field: county
+# NYS Department of Taxation and Finance "New York State delinquent taxpayers: Top 100
+# businesses": the 100 businesses with the largest unpaid, fixed and final tax debts on which a
+# tax warrant was filed, one table row per warrant: rank, taxpayer name, tax type, warrant ID,
+# filed amount, the taxpayer's total filed balance, filed date and the county where the warrant
+# was docketed. A warrant docketed with a county clerk has the effect of a docketed judgment
+# against the debtor's real and personal property there. The page is replaced in full
+# ("Updated: July 1, 2026" on 2026-12-02). A warrant can sit under two ranks (joint filers):
+# rows sharing a warrant ID are one lien. Warrants filed from 2025-07-01 are filed with the
+# Department of State and are already in ny.dtf.tax_warrants (data.ny.gov v7ua-z23v: 329 of the
+# 331 such warrants on these two pages, checked 2026-12-02, under the ID form
+# 'E-002887146-W015-4'), so only warrants filed before 2025-07-01 are read here (774 on both
+# pages, 3 of them also in v7ua-z23v), which the open dataset does not hold. Debt kind:
+# tax_warrant.
+api: html
+url: https://www.tax.ny.gov/enforcement/delinquent-taxpayers-businesses.htm
+table: 0
+skip_rows:   # filed on or after 2025-07-01: already in ny.dtf.tax_warrants
+  filed_date: '^(Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? [0-9]{1,2}, 2025$|, 20(2[6-9]|[3-9][0-9])$'
+regex_fields:   # 'X INDIVIDUALLY AND AS A RESPONSIBLE PERSON OF Y INC' (also misspelt): X owes it
+  debtor: {field: taxpayer_name, pattern: '^(.+?)\s+IND[A-Z]*LY AND AS\b'}
+text_dates: [filed_date]
+date_field: filed_date
+uid: warrant_id
+doc_type: TAX_LIEN_STATE
+doc_type_raw: {field: tax_type_description}
+amount: filed_amount
+skip_names: ["AND/OR", "AND", "OR", "&"]
+extra_pii: [taxpayer_name]   # the printed name, read into debtor
+parties:
+  - role: debtor
+    split: [" AND/OR ", " AND/ OR "]
+    name: debtor
+  - {role: creditor, const: "NEW YORK STATE DEPARTMENT OF TAXATION AND FINANCE", person_names: false}
+terms:
+  url: https://www.tax.ny.gov/enforcement/delinquent-taxpayers-businesses.htm
+  summary: "NYS Department of Taxation and Finance public Top 100 delinquent taxpayers page, free HTML, no login, CAPTCHA or fee; published by the Department to collect the debts; no license or reuse restriction stated. tax.ny.gov/robots.txt disallows /config/, /e-services/, /web/ and a few other paths, not /enforcement/."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

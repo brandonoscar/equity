@@ -32,6 +32,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from equity.adapters import fixed_width
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
 from equity.adapters.rows import RecordContext, canonical_json
@@ -56,7 +57,7 @@ FIELDS = (("account", 1, 34), ("year", 35, 38), ("jurisdiction", 39, 42),
 
 
 def parse_record(line: str) -> dict[str, str]:
-    return {name: line[a - 1 : b].strip() for name, a, b in FIELDS}
+    return fixed_width.cut(line, fixed_width.inclusive(FIELDS))
 
 
 def _ymd(v: str) -> date | None:

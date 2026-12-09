@@ -23,6 +23,9 @@ downloaded by hand to manual_path and read from there. Partitions are years of T
 streaming pass writes the kept rows, split by year, to a local extract, and the sorted list of
 kept keys (which the CourtListener adapter uses to drop its copies of these records) to a
 keys file beside it; the extract is deleted after the last year.
+
+Post-judgment events (judgment_event): none mapped; the IDB stops at termination (see
+equity.adapters.federal.fjc_idb).
 """
 
 from __future__ import annotations

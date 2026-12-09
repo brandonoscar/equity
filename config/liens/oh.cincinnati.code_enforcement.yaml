@@ -1,0 +1,56 @@
+source_id: oh.cincinnati.code_enforcement
+state: OH
+county_fips: "39061"   # Hamilton County (City of Cincinnati, and county cases)
+# City of Cincinnati "Code Enforcement" (data.cincinnati-oh.gov cncm-znd6, 773,912 rows for
+# 625,609 cases 1999-09 to 2026-11 on 2026-12-01, updated daily): every code enforcement case
+# (property maintenance, building, zoning, vacated and condemned buildings, demolition,
+# abandoned vehicles) with its type, status and the cited address; a case citing several
+# buildings has one row per address, merged into one instrument (uid number_key). No owner
+# and no parcel id are published: the property is found by its address (CITED PROPERTY;
+# city_county CNTY rows are outside the city, so no city is given for them).
+# The city's cleaning, barricading and demolition costs are certified to the county auditor
+# and collected on the tax bill: cases whose status is ASSESSED or TAX BILL ('Costs have been
+# Assessed on Tax Bill') or HZASSESS ('Demolition Cost Tax Assessed') are STATUTORY_LIEN on
+# the parcel, like oh.cincinnati.lot_abatement (whose lot cleanings are among the ASSESSED
+# 'Trash/Litter/Tall Grass Cleaning' cases); every other case is OTHER. No amount is published.
+# TODO(Brandon): confirm assessed costs stay a lien on the tax duplicate until paid.
+portal: https://data.cincinnati-oh.gov
+dataset: cncm-znd6
+order_by: [number_key, ":id"]
+select: [number_key, work_type, work_subtype, display_agency, comp_type, comp_type_desc,
+         sub_type, sub_type_desc, entered_date, data_status, data_status_display,
+         status_class, last_updated, neighborhood, full_address, city_county]
+date_field: entered_date
+partition: year
+first_year: 1999
+uid: number_key
+doc_type:
+  field: data_status
+  map: {ASSESSED: STATUTORY_LIEN, TAX BILL: STATUTORY_LIEN, HZASSESS: STATUTORY_LIEN}
+  default: OTHER
+doc_type_raw: {field: comp_type_desc}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: full_address, city_const: CINCINNATI, state_const: OH}
+    when: {city_county: CITY}
+  - role: other
+    const: CITED PROPERTY
+    address: {line1: full_address, state_const: OH}
+    when: {city_county: CNTY}
+  - role: creditor
+    const: City of Cincinnati
+    when: {data_status: ASSESSED}
+  - role: creditor
+    const: City of Cincinnati
+    when: {data_status: TAX BILL}
+  - role: creditor
+    const: City of Cincinnati
+    when: {data_status: HZASSESS}
+extra_pii: [full_address]
+terms:
+  url: https://data.cincinnati-oh.gov/d/cncm-znd6
+  summary: "City of Cincinnati Open Data (Socrata, data.cincinnati-oh.gov), code enforcement agencies via CAGIS, public, no login; dataset license Public Domain (read 2026-12-01). data.cincinnati-oh.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
+  cost_model: free
