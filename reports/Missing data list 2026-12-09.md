@@ -108,6 +108,8 @@ other leads the query returned. Three things are missing to say "top 5 in the NB
 | `oh.stark.property_sales` | Stark OH sales | 300,173 |
 | `oh.clermont.property_sales` | Clermont OH sales 2026 | 63,309 |
 | `nv.clark.property_sales` | Clark NV (Las Vegas) sales, 1999-2004 so far | 1,611,968 (local; resumes next build) |
+| `fl.dor.sdf` | Florida statewide sales file (every county, on parcels) | 1,803,049 sales |
+| `us.sba.7a_504_loans` | SBA 7(a) and 504 loans: borrowers, lenders, amounts | 2,207,386 loans |
 | `ut.utah.recorder` | Utah County recorder, newest month first | in progress |
 
 Utah County note: the county adds parcel serials to a recording about a week later (on 12-09, days
