@@ -35,6 +35,13 @@ rules:
     every_hours: 24
     mode: listing
     listing_table: court_case
+  # Vermont probate court calendars: estate hearings in a rolling window of the next few
+  # weeks (a hearing drops off once held), so the 14 unit pages are snapshotted daily and
+  # every estate seen stays in the lake.
+  - match: [vt.courts.probate_calendars]
+    every_hours: 24
+    mode: listing
+    listing_table: court_case
   # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
   # weekly in append mode so each judgment stays in the lake after its sale.
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]

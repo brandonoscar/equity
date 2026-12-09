@@ -284,11 +284,18 @@ categories:
         kind: owner_type
         pattern: '\bESTATE\b|\bHEIRS?\b|\bDECEDENT\b'
         feeds: ['@parcel_rolls']
+      - rule: probate_estate_hearing
+        kind: source_records
+        sources: [vt.courts.probate_calendars]
     note: >-
-      No probate court records are loaded (record_coverage class 'probate' has no source), so
-      heirs cannot be named. The death lists' own rows (death_record, il.cook.me_*) are not in
-      the search index; the matcher's death flags on debtors are. A same-name death record is a
-      reason to check probate, not a finding.
+      Probate records: only Vermont's probate court calendars (vt.courts.probate_calendars,
+      estate hearings set in the next few weeks, snapshotted daily). Each estate case lists the
+      decedent (case_party role 'debtor') and the petitioners, beneficiaries and relatives
+      ('other'); fiduciaries ('trustee') and creditors are left out as creditor roles. No
+      address is printed, so a decedent name is a lead to check (grade C at best), not proof.
+      The death lists' own rows (death_record, il.cook.me_*) are not in the search index; the
+      matcher's death flags on debtors are. A same-name death record is a reason to check
+      probate, not a finding.
 
   - id: mineral_rights
     label: Mineral and royalty rights

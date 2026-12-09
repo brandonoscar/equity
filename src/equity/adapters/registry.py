@@ -125,6 +125,7 @@ from equity.adapters.tx.tarrant_taxroll import (
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
+from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -252,6 +253,8 @@ _ALL: tuple[type[Adapter], ...] = (
     TarrantConstable3Writs,
     FortBendConstableSales,
     PolkSheriffWrits,
+    # Court calendars: Vermont probate estate hearings (a rolling window, snapshotted daily)
+    VermontProbateCalendars,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),

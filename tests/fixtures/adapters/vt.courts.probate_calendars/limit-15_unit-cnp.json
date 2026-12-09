@@ -1,0 +1,283 @@
+{
+ "as_of": "12/9/2026 3:31:48 AM",
+ "court": "Chittenden Probate Division",
+ "hearings": [
+  {
+   "decedent": "TESTOWNER 6AFF7B",
+   "division": "Probate",
+   "docket": "24-PR-02946",
+   "hearing_date": "12/09/2026",
+   "hearing_time": "10:45 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 138ED4",
+     "name": "TESTOWNER D9BEA3",
+     "role": "Administrator"
+    },
+    {
+     "attorney": "",
+     "name": "TESTOWNER 92CAE3 LTD",
+     "role": "Creditor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER 1A1258",
+   "division": "Probate",
+   "docket": "26-PR-00204",
+   "hearing_date": "12/09/2026",
+   "hearing_time": "11:00 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 03CE25",
+     "name": "TESTOWNER 81331C",
+     "role": "Co-Administrator"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER 1F9977",
+   "division": "Probate",
+   "docket": "25-PR-01747",
+   "hearing_date": "12/09/2026",
+   "hearing_time": "2:30 PM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 11ACD9",
+     "name": "TESTOWNER 00E44D",
+     "role": "Petitioner"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER 0A7BCC",
+   "division": "Probate",
+   "docket": "25-PR-03120",
+   "hearing_date": "12/10/2026",
+   "hearing_time": "10:45 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 7AFC8C",
+     "name": "TESTOWNER 1C4EC5",
+     "role": "Co-Executor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 3 - Third Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER D958EE",
+   "division": "Probate",
+   "docket": "24-PR-07681",
+   "hearing_date": "12/10/2026",
+   "hearing_time": "11:00 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "",
+     "name": "TESTOWNER 1D2B8D",
+     "role": "Creditor"
+    },
+    {
+     "attorney": "TESTOWNER 39B9E6",
+     "name": "TESTOWNER 5FE77F",
+     "role": "Executor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 3 - Third Floor",
+   "proceeding": "Show Cause Hearing"
+  },
+  {
+   "decedent": "TESTOWNER 4BF24F",
+   "division": "Probate",
+   "docket": "24-PR-05626",
+   "hearing_date": "12/10/2026",
+   "hearing_time": "11:15 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 810E9E",
+     "name": "TESTOWNER C6DAC7",
+     "role": "Executor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 3 - Third Floor",
+   "proceeding": "Show Cause Hearing"
+  },
+  {
+   "decedent": "TESTOWNER 539740",
+   "division": "Probate",
+   "docket": "25-PR-02267",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "10:00 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "",
+     "name": "TESTOWNER A2E175",
+     "role": "Administrator"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Show Cause Hearing"
+  },
+  {
+   "decedent": "TESTOWNER FD5118",
+   "division": "Probate",
+   "docket": "24-PR-06792",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "10:15 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 5835D8",
+     "name": "TESTOWNER C5B733",
+     "role": "Administrator"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER 1FA80E",
+   "division": "Probate",
+   "docket": "24-PR-06739",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "10:30 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "",
+     "name": "TESTOWNER E00244",
+     "role": "Petitioner"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER 15C927",
+   "division": "Probate",
+   "docket": "25-PR-04580",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "10:45 AM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 810E9E",
+     "name": "TESTOWNER AF88B3",
+     "role": "Administrator"
+    },
+    {
+     "attorney": "",
+     "name": "TESTOWNER F7B6E8",
+     "role": "Creditor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Status Conference"
+  },
+  {
+   "decedent": "TESTOWNER 7C2F5E",
+   "division": "Probate",
+   "docket": "25-PR-01394",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "1:00 PM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER A97EAE",
+     "name": "TESTOWNER 856718",
+     "role": "Executor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Motion Hearing"
+  },
+  {
+   "decedent": "TESTOWNER 012330",
+   "division": "Probate",
+   "docket": "25-PR-04432",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "2:00 PM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "",
+     "name": "TESTOWNER 5691D7",
+     "role": "Co-Administrator"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Show Cause Hearing"
+  },
+  {
+   "decedent": "TESTOWNER F96915",
+   "division": "Probate",
+   "docket": "25-PR-04876",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "2:15 PM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "",
+     "name": "TESTOWNER A96FA3",
+     "role": "Administrator"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Show Cause Hearing"
+  },
+  {
+   "decedent": "TESTOWNER 8B4443",
+   "division": "Probate",
+   "docket": "22-PR-03791",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "2:30 PM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "TESTOWNER 81924F",
+     "name": "TESTOWNER 71F1CC",
+     "role": "Executor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Show Cause Hearing"
+  },
+  {
+   "decedent": "TESTOWNER 3B6C31",
+   "division": "Probate",
+   "docket": "22-PR-07705",
+   "hearing_date": "12/16/2026",
+   "hearing_time": "2:45 PM",
+   "judge": "TESTOWNER F09E97",
+   "parties": [
+    {
+     "attorney": "",
+     "name": "TESTOWNER 96B595",
+     "role": "Beneficiary"
+    },
+    {
+     "attorney": "TESTOWNER 138ED4",
+     "name": "TESTOWNER CA9914",
+     "role": "Executor"
+    }
+   ],
+   "place": "Civil/Probate Courtroom 1 - First Floor",
+   "proceeding": "Show Cause Hearing"
+  }
+ ],
+ "unit": "cnp",
+ "url": "https://www.vtcourts.gov/courts/court-calendars/cnp_cal.htm"
+}

@@ -18,7 +18,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
 | 11 | `fraudulent_transfers` Fraudulent transfers | yes | 65 | 23 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 59 | 20 | 3 | 1 |
-| 13 | `inherited_property` Inherited property | yes | 4 | 1 | 3 | 2 |
+| 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
 | 16 | `charged_off_business_loans` Charged-off business loans | yes | 3 | 1 | 2 | — |
@@ -169,8 +169,9 @@ Property whose owner of record, or a debtor, the records show as deceased or an 
 | `debtor_on_death_list` | death_flag | ok | `il.cook.me_burials`, `il.cook.me_heights_crematory`, `il.cook.me_indigent_cremations`, `il.cook.me_unclaimed_persons` | IL |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 | `owner_type_estate` | owner_type | ok | every parcel and owner roll | — |
+| `probate_estate_hearing` | source_records | ok | `vt.courts.probate_calendars` | VT |
 
-No probate court records are loaded (record_coverage class 'probate' has no source), so heirs cannot be named. The death lists' own rows (death_record, il.cook.me_*) are not in the search index; the matcher's death flags on debtors are. A same-name death record is a reason to check probate, not a finding.
+Probate records: only Vermont's probate court calendars (vt.courts.probate_calendars, estate hearings set in the next few weeks, snapshotted daily). Each estate case lists the decedent (case_party role 'debtor') and the petitioners, beneficiaries and relatives ('other'); fiduciaries ('trustee') and creditors are left out as creditor roles. No address is printed, so a decedent name is a lead to check (grade C at best), not proof. The death lists' own rows (death_record, il.cook.me_*) are not in the search index; the matcher's death flags on debtors are. A same-name death record is a reason to check probate, not a finding.
 
 ## 14. Mineral and royalty rights (`mineral_rights`)
 
