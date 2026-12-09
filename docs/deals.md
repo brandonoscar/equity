@@ -30,7 +30,7 @@ git-ignored because deals name real debtors.
 ## Commands
 
 ```bash
-uv run python -m equity.deals new <judgment_ref> [--id slug]   # from the search index
+uv run python -m equity.deals new <judgment_ref> [--id slug] [--parcel <parcel_uid>]  # from the index
 uv run python -m equity.deals set <id> <fact> <value> --source <ref|URL|doc> [--note ..]
 uv run python -m equity.deals decide <id> go true --by Brandon
 uv run python -m equity.deals deadline <id> renewal 2027-05-01 --source "<rule or doc>"
