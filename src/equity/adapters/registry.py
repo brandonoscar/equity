@@ -124,6 +124,7 @@ from equity.adapters.tx.tarrant_taxroll import (
 )
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
+from equity.adapters.ut.utah_recorder import UtahCountyRecorder
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wv.delinquent import WVDelinquentProperties
@@ -200,6 +201,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoOfficialRecords,
     HernandoCivilFilings,
     PutnamOfficialRecords,
+    UtahCountyRecorder,
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,

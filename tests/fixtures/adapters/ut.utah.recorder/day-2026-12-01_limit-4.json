@@ -1,0 +1,160 @@
+{
+ "days": [
+  {
+   "date": "2026-12-01",
+   "entries": [
+    {
+     "detail": {
+      "consideration": "$10.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER 84333B"
+       },
+       {
+        "capacity": "JT",
+        "name": "TESTOWNER 7B4F19"
+       }
+      ],
+      "grantors": [
+       {
+        "capacity": "BY",
+        "name": "TESTOWNER 06A1F1 LLC"
+       },
+       {
+        "name": "TESTOWNER C687E7 INC"
+       }
+      ],
+      "instrument_date": "11/2/2026",
+      "koi": "SP WD",
+      "koi_desc": "WARRANTY DEED-SPECIAL",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "67:227:0464"
+      ]
+     },
+     "entry": "95151",
+     "koi": "SP WD",
+     "party1": "TESTOWNER F4352B",
+     "party2": "TESTOWNER 66DC4C",
+     "recorded": "12/1/2026 8:31:27 AM",
+     "year": "2026"
+    },
+    {
+     "detail": {
+      "consideration": "$426,903.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER DEF541 CORP"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER 6CFC98"
+       },
+       {
+        "name": "TESTOWNER F72E8D"
+       }
+      ],
+      "instrument_date": "11/25/2026",
+      "koi": "D TR",
+      "koi_desc": "DEED OF TRUST",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "67:227:0464"
+      ]
+     },
+     "entry": "95152",
+     "koi": "D TR",
+     "party1": "TESTOWNER B5159C",
+     "party2": "TESTOWNER 6FBA81 CORP",
+     "recorded": "12/1/2026 8:31:27 AM",
+     "year": "2026"
+    },
+    {
+     "detail": {
+      "consideration": "$10.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER 77BF68 LLC"
+       }
+      ],
+      "grantors": [
+       {
+        "name": "TESTOWNER 348C20 LLC"
+       }
+      ],
+      "instrument_date": "11/2/2026",
+      "koi": "SP WD",
+      "koi_desc": "WARRANTY DEED-SPECIAL",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "71:058:0609"
+      ]
+     },
+     "entry": "95153",
+     "koi": "SP WD",
+     "party1": "TESTOWNER D80957 LLC",
+     "party2": "TESTOWNER 93AAD0 LLC",
+     "recorded": "12/1/2026 8:31:51 AM",
+     "year": "2026"
+    },
+    {
+     "detail": {
+      "consideration": "$10.00",
+      "grantees": [
+       {
+        "name": "TESTOWNER 3E8F98"
+       }
+      ],
+      "grantors": [
+       {
+        "capacity": "BY",
+        "name": "TESTOWNER A73176 LLC"
+       },
+       {
+        "name": "TESTOWNER 95FB1C INC"
+       }
+      ],
+      "instrument_date": "11/2/2026",
+      "koi": "SP WD",
+      "koi_desc": "WARRANTY DEED-SPECIAL",
+      "legal": "Lot 1 - TEST SUBDIVISION",
+      "serials": [
+       "71:058:0609"
+      ]
+     },
+     "entry": "95154",
+     "koi": "SP WD",
+     "party1": "TESTOWNER 6E6ADF",
+     "party2": "TESTOWNER 4FA60B",
+     "recorded": "12/1/2026 8:31:51 AM",
+     "year": "2026"
+    }
+   ],
+   "listed": 393,
+   "skipped": {
+    "A O": 1,
+    "AF": 1,
+    "AFF": 1,
+    "AGR": 1,
+    "ASSIGN": 4,
+    "BLA": 2,
+    "C FN ST": 1,
+    "CORR AF": 4,
+    "DECL TR": 1,
+    "EAS": 1,
+    "FARM": 3,
+    "FN ST": 14,
+    "N": 3,
+    "N SPREC": 1,
+    "NI": 1,
+    "NL": 63,
+    "R/W EAS": 3,
+    "RC": 2,
+    "SCRIVAF": 2,
+    "T FN ST": 1
+   }
+  }
+ ],
+ "partition": "2026-12-01"
+}

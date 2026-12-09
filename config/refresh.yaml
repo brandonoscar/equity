@@ -27,6 +27,11 @@ rules:
   - match: [ia.polk.sheriff_writs]
     every_hours: 24
     mode: append
+  # Utah County (UT) Recorder: the first load is the month-by-month backfill (newest first);
+  # then a daily poll re-reads the last 7 recording days (ut/utah_recorder.py).
+  - match: [ut.utah.recorder]
+    every_hours: 24
+    mode: append
   # Sheriff and constable sales under a writ (court judgments being enforced): open notices
   # only, so the cases are snapshotted daily. Before the generic "*.constable_sales" rule,
   # whose listings are instruments.
