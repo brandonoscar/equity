@@ -10,6 +10,7 @@ deal, the stages and their checks in config/deal_stages.yaml.
     uv run python -m equity.deals board            # every deal by stage
     uv run python -m equity.deals next [--days N]  # deadlines and open actions
     uv run python -m equity.deals show <id>        # the deal file as a dossier
+    uv run python -m equity.deals pacer [--out F]  # what to pull from PACER, soonest first
 
 A deal file (data/private/deals/<id>.yaml, git-ignored: it names debtors) holds facts, each
 with its value, source and date; owner decisions, each with who made it; deadlines; and a log.
@@ -288,6 +289,107 @@ def due(deals: list[dict[str, Any]], within_days: int,
     return sorted(out, key=lambda x: x["days_left"])
 
 
+_CASE = re.compile(r":us\.([a-z]+):(\d+):(\d{2})(\d{5}):")
+
+
+def case_label(deal: dict[str, Any]) -> tuple[str, str | None]:
+    """The docket number as courts write it (office:yy-cv-nnnnn) and the court's CM/ECF host,
+    from an FJC judgment ref; the stored case number when the ref has another form."""
+    m = _CASE.search(str(deal.get("judgment_ref") or ""))
+    if not m:
+        return str(deal.get("case_number") or "?"), None
+    court, office, yy, num = m.groups()
+    return f"{office}:{yy}-cv-{num}", f"https://ecf.{court}.uscourts.gov"
+
+
+def pacer_list(deals: list[dict[str, Any]], wf: dict[str, Any], gate: dict[str, Any],
+               today: date | None = None) -> dict[str, Any]:  # fmt: skip
+    """For each open deal, the court records (docket report, judgment) that would close the
+    facts still open in the PACER stages (config pacer.stages), with the worst-case fee at
+    the per-document cap; deals a failed fact has put off (pacer.skip_when_failed) are listed
+    apart. Soonest deadline first. Reads deal files only: it fetches nothing."""
+    today = today or _today()
+    cfg = wf.get("pacer") or {}
+    read_from, kill = cfg.get("read_from") or {}, set(cfg.get("skip_when_failed") or [])
+    cap = float((cfg.get("fees") or {}).get("cap_per_document") or 0)
+    hosts = list(cfg.get("court_record_hosts") or [])
+    pulls, skipped = [], []
+    for d in deals:
+        if d.get("stage") == "closed":
+            continue
+        open_facts: dict[str, str] = {}
+        dead = None
+        for sid in cfg.get("stages") or []:
+            for c in stage(wf, sid).get("checks") or []:
+                fact = c.get("fact")
+                if fact not in read_from:
+                    continue
+                r = run_check(d, c, wf, gate, today)
+                if r["status"] == "fail" and fact in kill:
+                    dead = r["why"]
+                elif r["status"] != "pass":
+                    open_facts[fact] = r["why"]
+        if dead:
+            skipped.append({"deal": d["id"], "why": dead})
+            continue
+        if not open_facts:
+            continue
+        docs = sorted({read_from[f] for f in open_facts})
+        dls = sorted(((str(v["date"]), k) for k, v in (d.get("deadlines") or {}).items()))
+        case, ecf = case_label(d)
+        free = {k: f["source"] for k, f in (d.get("facts") or {}).items()
+                if _host_in(str(f.get("source", "")), hosts)}  # fmt: skip
+        pulls.append({"deal": d["id"], "state": d.get("state"), "court": d.get("court_id"),
+                      "case": case, "ecf": ecf, "deadlines": dls, "docs": docs,
+                      "open_facts": open_facts, "max_fee": round(cap * len(docs), 2),
+                      "free_copies": sorted(set(free.values()))})  # fmt: skip
+    pulls.sort(key=lambda x: (x["deadlines"][0][0] if x["deadlines"] else "9999", x["deal"]))
+    dockets = sum("docket report" in p["docs"] for p in pulls)
+    return {"pulls": pulls, "skipped": skipped, "fees": cfg.get("fees") or {},
+            "max_total": round(sum(p["max_fee"] for p in pulls), 2),
+            "max_dockets": round(cap * dockets, 2)}  # fmt: skip
+
+
+def _host_in(url: str, hosts: list[str]) -> bool:
+    m = re.match(r"https?://([^/]+)", url)
+    if m is None:
+        return False
+    host = m.group(1)
+    return any(host == h or host.endswith("." + h) for h in hosts)
+
+
+def render_pacer(plan: dict[str, Any], today: date | None = None) -> str:
+    fees = plan["fees"]
+    lines = [
+        f"# PACER pull list ({(today or _today()).isoformat()}, DRAFT workflow)",
+        "",
+        f"Worst case: ${plan['max_total']:.2f} for {sum(len(p['docs']) for p in plan['pulls'])}"
+        f" documents at the ${float(fees.get('cap_per_document') or 0):.2f} per-document cap"
+        f" (${float(fees.get('per_page') or 0):.2f} a page). PACER bills only when a quarter's"
+        f" charges pass ${float(fees.get('billed_over_per_quarter') or 0):.2f}.",
+        f"Docket reports first: at most ${plan['max_dockets']:.2f}. Each one lists the document"
+        " numbers, so a judgment is then bought by number, or skipped when a free copy exists.",
+        "Open each case by its number, never by party name: name searches have no fee cap.",
+        "Record what each document shows on the deal: equity.deals set <id> <fact> <value>"
+        " --source '<court> <case> ECF <n>'.",
+    ]
+    for i, p in enumerate(plan["pulls"], 1):
+        lines += ["", f"## {i}. {p['deal']} ({p['state']}): {p['court']} {p['case']}"]
+        if p["ecf"]:
+            lines.append(f"- CM/ECF: {p['ecf']}")
+        for when, key in p["deadlines"]:
+            lines.append(f"- deadline {when}: {key}")
+        lines.append(f"- buy: {', '.join(p['docs'])} (at most ${p['max_fee']:.2f})")
+        for fact, why in p["open_facts"].items():
+            lines.append(f"- answers {fact}: {why}")
+        for url in p["free_copies"]:
+            lines.append(f"- free copy already held: {url}")
+    if plan["skipped"]:
+        lines += ["", "## Not worth a pull"]
+        lines += [f"- {s['deal']}: {s['why']}" for s in plan["skipped"]]
+    return "\n".join(lines)
+
+
 def watch_entries(root: Path = DEALS) -> list[dict[str, Any]]:
     """Watchlist entries for every open deal: the debtor record and the parcel (equity.watch)."""
     out: list[dict[str, Any]] = []
@@ -411,6 +513,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     sub.add_parser("board")
     p = sub.add_parser("next")
     p.add_argument("--days", type=int, default=180)
+    p = sub.add_parser("pacer")
+    p.add_argument("--out", type=Path, help="also write the list here (keep it under data/private)")
     a = ap.parse_args(argv)
     wf, gate = workflow(a.config_dir), gate_rules(a.config_dir)
 
@@ -433,6 +537,13 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         return 0
     if a.cmd == "board":
         print(render_board(all_deals(a.root), wf))
+        return 0
+    if a.cmd == "pacer":
+        text = render_pacer(pacer_list(all_deals(a.root), wf, gate))
+        print(text)
+        if a.out:
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_text(text + "\n")
         return 0
     if a.cmd == "next":
         deals = all_deals(a.root)

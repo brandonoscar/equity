@@ -218,3 +218,36 @@ def test_parse_value_and_slug() -> None:
     assert deals.parse_value("true") is True and deals.parse_value("12.5") == 12.5
     assert deals.parse_value("2026-01-02") == "2026-01-02" and deals.parse_value("null") is None
     assert deals.slug("Son of Polisi, Inc., et al") == "son-of-polisi"
+
+
+def test_pacer_list_orders_by_deadline_and_skips_dead_deals() -> None:
+    wf = _wf()
+    soon = _deal()
+    soon["judgment_ref"] = (
+        "us.fjc.idb.direct.civil_judgments:us.azd:2:1603660:2016-10-21#2017-05-25"
+    )
+    deals.set_deadline(soon, "enforce_until", date(2027, 5, 25), "rule")
+    deals.set_fact(soon, "fjc_note", 1, "https://www.govinfo.gov/content/pkg/X/pdf/X-0.pdf")
+    deals.set_fact(soon, "news", 1, "https://news.example.test/story")
+    later = _deal()
+    later["id"] = "testowner-beta"
+    for k, v in (("amount_confirmed", 200000), ("amount_source_kind", "court_document"),
+                 ("debtor_liable", True)):  # fmt: skip
+        deals.set_fact(later, k, v, "https://ecf.ohsd.uscourts.gov/doc1")
+    deals.set_deadline(later, "enforce_until", date(2040, 1, 1), "rule")
+    dead = _deal()
+    dead["id"] = "testowner-gamma"
+    deals.set_fact(dead, "satisfied", True, "docket")
+    plan = deals.pacer_list([later, dead, soon], wf, GATE, TODAY)
+    assert [p["deal"] for p in plan["pulls"]] == ["testowner-alpha", "testowner-beta"]
+    first, second = plan["pulls"]
+    assert first["case"] == "2:16-cv-03660" and first["ecf"] == "https://ecf.azd.uscourts.gov"
+    assert first["docs"] == ["docket report", "judgment"] and first["max_fee"] == 6.0
+    assert first["free_copies"] == ["https://www.govinfo.gov/content/pkg/X/pdf/X-0.pdf"]
+    assert second["docs"] == ["docket report"] and second["ecf"] is None
+    assert plan["skipped"] == [
+        {"deal": "testowner-gamma", "why": "fact satisfied = True (needs False)"}
+    ]
+    assert plan["max_total"] == 9.0 and plan["max_dockets"] == 6.0
+    text = deals.render_pacer(plan, TODAY)
+    assert "never by party name" in text and "at most $6.00" in text and "testowner-gamma" in text

@@ -126,3 +126,22 @@ stages:
     actions:
       - file the satisfaction when paid
     checks: []
+
+# PACER pull list (uv run python -m equity.deals pacer): for every open deal, the court
+# record documents that close its still-open facts, soonest deadline first. Fees from
+# https://pacer.uscourts.gov/pacer-pricing-how-fees-work (read 2026-12-09).
+pacer:
+  fees:
+    per_page: 0.10
+    cap_per_document: 3.00       # "You won't be charged more than $3 per document"
+    billed_over_per_quarter: 30  # billed only when a quarter's charges exceed $30
+  stages: [confirm_judgment, clock]   # stages whose open facts a PACER pull can close
+  read_from:                          # fact -> the court record that shows it
+    satisfied: docket report
+    on_appeal: docket report
+    lien_recorded: docket report
+    amount_confirmed: judgment
+    amount_source_kind: judgment
+    debtor_liable: judgment
+  court_record_hosts: [govinfo.gov, uscourts.gov, cases.justia.com, law.justia.com, dockets.justia.com]
+  skip_when_failed: [satisfied, debtor_liable, amount_confirmed]   # the deal is off: don't buy

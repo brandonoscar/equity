@@ -39,7 +39,15 @@ uv run python -m equity.deals advance <id>    # moves on only if every check pas
 uv run python -m equity.deals board           # every deal by stage
 uv run python -m equity.deals next [--days 180]   # deadlines due, and what blocks each deal
 uv run python -m equity.deals show <id>       # facts, sources, deadlines, decisions, log
+uv run python -m equity.deals pacer [--out data/private/deals/pacer-list.md]
 ```
+
+`pacer` reads the deal files and fetches nothing. For each open deal, soonest deadline
+first, it lists the court records (docket report, judgment) that would settle the facts
+still open in the `confirm_judgment` and `clock` stages. It also lists the free court copies
+already held, so they aren't bought twice, and a worst-case fee at PACER's $3 per-document
+cap. Deals already ruled out (for example, satisfied) are listed apart. The fees and the
+fact-to-document map are in `config/deal_stages.yaml` under `pacer`.
 
 Values are parsed as YAML: `true`, `false`, `null`, numbers, and dates as `2026-01-02`.
 
