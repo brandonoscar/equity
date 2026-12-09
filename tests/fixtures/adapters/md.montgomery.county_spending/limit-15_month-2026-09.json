@@ -1,0 +1,179 @@
+{
+ "dataset": "vpf9-6irq",
+ "label": "2026-09",
+ "part": {
+  "month": "2026-09"
+ },
+ "portal": "https://data.montgomerycountymd.gov",
+ "rows": [
+  {
+   "amount": "21159.52",
+   "contract_num": "1175683",
+   "department": "Transportation",
+   "payment_date": "2026-09-02T00:00:00.000",
+   "payment_id": "886460",
+   "payment_status": "RECONCILED",
+   "po_num": "1200384",
+   "vendor": "TESTOWNER BD5930 LLC",
+   "vendor_id": "29321",
+   "vendor_zip": "20837"
+  },
+  {
+   "amount": "18603.14",
+   "contract_num": "1170054",
+   "department": "Fire and Rescue Service",
+   "payment_date": "2026-09-24T00:00:00.000",
+   "payment_id": "6119157",
+   "payment_status": "RECONCILED",
+   "po_num": "1197125",
+   "vendor": "TESTOWNER AD8FFB LLC",
+   "vendor_id": "51844",
+   "vendor_zip": "21638"
+  },
+  {
+   "amount": "1314.8",
+   "contract_num": "1150542",
+   "department": "General Services",
+   "payment_date": "2026-09-11T00:00:00.000",
+   "payment_id": "887295",
+   "payment_status": "RECONCILED",
+   "po_num": "1198577",
+   "vendor": "TESTOWNER BB1866 INC",
+   "vendor_id": "69984",
+   "vendor_zip": "21061"
+  },
+  {
+   "amount": "3.92",
+   "department": "Health and Human Services",
+   "payment_date": "2026-09-01T00:00:00.000",
+   "payment_id": "2782335",
+   "payment_status": "RECONCILED",
+   "vendor": "TESTOWNER 150061",
+   "vendor_id": "102953"
+  },
+  {
+   "amount": "715.14",
+   "department": "Alcohol Beverage Services",
+   "payment_date": "2026-09-04T00:00:00.000",
+   "payment_id": "886696",
+   "payment_status": "RECONCILED",
+   "vendor": "TESTOWNER 57585D",
+   "vendor_id": "34863",
+   "vendor_zip": "20068-0001"
+  },
+  {
+   "amount": "289",
+   "department": "Alcohol Beverage Services",
+   "payment_date": "2026-09-09T00:00:00.000",
+   "payment_id": "887051",
+   "payment_status": "RECONCILED",
+   "vendor": "TESTOWNER 1B6296",
+   "vendor_id": "50766",
+   "vendor_zip": "60197-4471"
+  },
+  {
+   "amount": "7569.75",
+   "contract_num": "1181365",
+   "department": "Environmental Protection",
+   "payment_date": "2026-09-14T00:00:00.000",
+   "payment_id": "887550",
+   "payment_status": "RECONCILED",
+   "po_num": "1198608",
+   "vendor": "TESTOWNER 83F4E6 LLC",
+   "vendor_id": "100555",
+   "vendor_zip": "20904"
+  },
+  {
+   "amount": "5703.47",
+   "contract_num": "1072955",
+   "department": "Health and Human Services",
+   "payment_date": "2026-09-18T00:00:00.000",
+   "payment_id": "888461",
+   "payment_status": "RECONCILED",
+   "po_num": "1198026",
+   "vendor": "TESTOWNER BF0CD7 INC",
+   "vendor_id": "15737",
+   "vendor_zip": "20850"
+  },
+  {
+   "amount": "2293.78",
+   "department": "Recreation",
+   "payment_date": "2026-09-24T00:00:00.000",
+   "payment_id": "889733",
+   "payment_status": "RECONCILED",
+   "vendor": "TESTOWNER 57585D",
+   "vendor_id": "34863",
+   "vendor_zip": "20068-0001"
+  },
+  {
+   "amount": "124.44",
+   "department": "Fire and Rescue Service",
+   "payment_date": "2026-09-22T00:00:00.000",
+   "payment_id": "888784",
+   "payment_status": "RECONCILED",
+   "vendor": "TESTOWNER 52AFFF",
+   "vendor_id": "94918",
+   "vendor_zip": "20842"
+  },
+  {
+   "amount": "91.21",
+   "contract_num": "1157573",
+   "department": "Health and Human Services",
+   "payment_date": "2026-09-08T00:00:00.000",
+   "payment_id": "886875",
+   "payment_status": "RECONCILED",
+   "po_num": "1198233",
+   "vendor": "TESTOWNER 4057DC LLC",
+   "vendor_id": "10843",
+   "vendor_zip": "20850"
+  },
+  {
+   "amount": "149790.29",
+   "department": "Public Libraries",
+   "payment_date": "2026-09-11T00:00:00.000",
+   "payment_id": "2782989",
+   "payment_status": "RECONCILED",
+   "po_num": "1200278",
+   "vendor": "TESTOWNER 7F7963 LLC",
+   "vendor_id": "12203",
+   "vendor_zip": "45271-5733"
+  },
+  {
+   "amount": "321.36",
+   "contract_num": "1157530",
+   "department": "Correction and Rehabilitation",
+   "payment_date": "2026-09-03T00:00:00.000",
+   "payment_id": "886554",
+   "payment_status": "RECONCILED",
+   "po_num": "1199058",
+   "vendor": "TESTOWNER 52A0A8 LLC",
+   "vendor_id": "89241",
+   "vendor_zip": "31193-6279"
+  },
+  {
+   "amount": "18375",
+   "contract_num": "4287722673",
+   "department": "Non-Departmental Accounts",
+   "payment_date": "2026-09-24T00:00:00.000",
+   "payment_id": "171095999",
+   "payment_status": "RECONCILED",
+   "po_num": "3797413224",
+   "vendor": "TESTOWNER 359DDA",
+   "vendor_id": "4287722673",
+   "vendor_zip": "20016"
+  },
+  {
+   "amount": "1450",
+   "contract_num": "4064162084",
+   "department": "Health and Human Services",
+   "payment_date": "2026-09-18T00:00:00.000",
+   "payment_id": "1424782173",
+   "payment_status": "RECONCILED",
+   "po_num": "1986476894",
+   "vendor": "TESTOWNER B30416",
+   "vendor_id": "4064162084",
+   "vendor_zip": "20850"
+  }
+ ],
+ "where": "payment_date >= '2026-09-01T00:00:00' AND payment_date < '2026-10-01T00:00:00'"
+}

@@ -100,6 +100,9 @@ Config keys:
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  year_number         socrata: true when date_field is a year held as a number (tax_year
+                      2025, with year_dates): the year windows compare numbers
+                      (tax_year >= 2025 AND tax_year < 2026), not dates
   listed_on           a field name: set to the fetch date on every row (a current list with no
                       per-row date); use it as date_field
   list_date           with listed_on: the list's own as-of date (YYYY-MM-DD) instead of the
@@ -161,7 +164,8 @@ Config keys:
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
                                list with one row per party and a party-type column)}
-  parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field}
+  parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field, strip
+                         (optional characters removed first, e.g. '-': '1-01553-0104')}
                       | {kind: pin, field (or a list of fields, one lot each), county_fips
                          (or none: the row's county from county_name_field), strip (optional
                          characters removed from the id, e.g. '-'), zfill (optional width:
@@ -945,6 +949,9 @@ class LienAdapter(Adapter):
                 else (f"DATE '{params['from']}'", f"DATE '{params['to']}'")
             )
             clauses.append(f"{f} >= {lo} AND {f} < {hi}")
+        elif "from" in params and self.config.get("year_number"):
+            # A year held as a number: the window's years (from repo config, never fetched data).
+            clauses.append(f"{f} >= {int(params['from'][:4])} AND {f} < {int(params['to'][:4])}")
         elif "from" in params:
             t = "" if self.api in ("ckan", "carto") else "T00:00:00"  # SQL: plain dates
             if self.ckan and not re.fullmatch(r"[a-z_][a-z0-9_]*", f):
@@ -1379,6 +1386,8 @@ class LienAdapter(Adapter):
             return f"{county}-{swis}{b}", county
         if spec.get("kind") == "nyc_bbl10":
             raw = str(row.get(spec["field"]) or "").strip().split(".")[0]
+            if spec.get("strip"):  # '1-01553-0104' -> '1015530104'
+                raw = "".join(ch for ch in raw if ch not in str(spec["strip"]))
             b = nyc_bbl(raw[:1], raw[1:6], raw[6:]) if len(raw) == 10 and raw.isdigit() else None
             if b is None:
                 return None, None

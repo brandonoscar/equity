@@ -54,6 +54,7 @@ def test_append_rules_name_polled_feeds_only() -> None:
 # Debtor sources a match run reads that are loaded once on purpose: recorder indexes (big,
 # refreshed by hand) and closed lists of past years that no longer change.
 LOADED_ONCE = ("fl.hernando.or", "fl.hillsborough.or", "fl.putnam.or", "ny.nyc.acris.real",
+               "ut.utah.recorder_index",
                "ny.nyc.acris.personal", "mi.kalamazoo.foreclosed_*",
                "mi.kalamazoo.forfeited_20*", "il.cook.recorder_foreclosures_201*",
                "nv.las_vegas.foreclosure_notices_2020")  # fmt: skip

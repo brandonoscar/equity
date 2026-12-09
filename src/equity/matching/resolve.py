@@ -531,7 +531,9 @@ def connect(
         con.execute(LOTS_SQL)
         # A lien that names a parcel but no debtor (Allegheny tax liens, foreclosures) is owed
         # by whoever owns that parcel: one stand-in debtor per parcel, "owner-of:<parcel_uid>".
-        con.execute("""
+        # debtor_doc_types limits these too: a recorder index's deeds and trust deeds name a
+        # parcel and no debtor, and are not debts.
+        con.execute(f"""
             INSERT INTO debtors
             SELECT DISTINCT 'owner-of:' || l.parcel_uid, NULL, 'unknown', NULL,
                    i.instrument_uid, i.source_id, i.doc_type, i.recorded_on,
@@ -543,8 +545,8 @@ def connect(
             FROM d_inst i JOIN lots l ON l.instrument_uid = i.instrument_uid
             WHERE i.doc_type <> 'RELEASE' AND NOT EXISTS (
                 SELECT 1 FROM d_ip ip WHERE ip.instrument_uid = i.instrument_uid
-                  AND ip.role = 'debtor');
-        """)
+                  AND ip.role = 'debtor') {doc_filter};
+        """)  # noqa: S608 - doc types come from STATES (repo config), quoted
     _debtor_name_variants(con)
     return con
 
@@ -576,8 +578,8 @@ WITH named AS (
     JOIN ro_lot l ON l.instrument_uid = ip.instrument_uid
     JOIN roll_lot rl ON rl.k = parcel_key(l.parcel_uid)
     WHERE (ip.role = 'owner' OR (ip.role = 'grantee' AND i.doc_type = 'DEED')
-           -- a mortgage's borrower owned the lot when it was recorded
-           OR (ip.role = 'borrower' AND i.doc_type = 'MORTGAGE'))
+           -- a mortgage's (trust deed's) borrower owned the lot when it was recorded
+           OR (ip.role = 'borrower' AND i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')))
       AND i.recorded_on IS NOT NULL
       AND rl.parcel_uid NOT IN (SELECT parcel_uid FROM o_snap)
 ), latest AS (
@@ -2471,9 +2473,17 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["tn.davidson.parcels", "tn.hamilton.parcels", "tn.rutherford.parcels",
                       "tn.washington.parcels", "tn.williamson.parcels", "tn.owners.parcels"],
            "deeds": ["tn.rutherford.last_sale"]},
-    "UT": {"debtors": ["ut.box_elder.tax_sale"], "courts": FEDERAL_COURTS, "parcel_on_lien": True,
+    # Utah County Recorder index: recorded judgment liens, federal and state tax liens and
+    # lien notices are debts; its deeds, trust deeds and releases give the open mortgages and
+    # the transfers on Utah County parcels (serial = ut.utah.parcels PARCELID).
+    "UT": {"debtors": ["ut.box_elder.tax_sale", "ut.utah.recorder_index"],
+           "debtor_doc_types": {"ut.utah.recorder_index": [
+               "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "TAX_LIEN_FEDERAL", "TAX_LIEN_STATE",
+               "STATUTORY_LIEN", "HOA_LIEN"]},
+           "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "owners": ["ut.salt_lake.parcels", "ut.utah.parcels", "ut.weber.parcels",
-                      "ut.iron.parcels"]},
+                      "ut.iron.parcels"],
+           "deeds": ["ut.utah.recorder_index"], "mortgages": ["ut.utah.recorder_index"]},
     "WA": {"debtors": ["wa.king.tax_foreclosure_parcels", "wa.king.rp_tax_receivables",
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",

@@ -1,0 +1,39 @@
+source_id: il.cook.assessor_appeals
+state: IL
+county_fips: "17031"
+# Cook County Assessor "Assessor - Appeals" (datacatalog.cookcountyil.gov y282-6ig3,
+# 2,202,762 appeal rows on 2026-12-09, years 1999-2004 and 2020-2026): appeals filed with the
+# Assessor (before the Board of Review), with the 14-digit PIN, year, case number, hearing and
+# appeal type, status, the mailed (first-notice) and certified building, land and total
+# assessed values, change / no change and the reasons. Only the 433,469 rows the Assessor
+# changed to a certified total below the mailed total are read (`where`). No owner is
+# published (agent_name is the filer's tax representative and is not selected). One OTHER
+# instrument per row (row_id) on the PIN, dated January 1 of the year, no parties: the owner is
+# the roll's (il.cook.parcels). Values are assessed values, not money, so no amount is loaded.
+# A LEAD, NOT PROOF OF A REFUND OWED: an Assessor reduction usually lands before the bill, so it
+# lowers the tax rather than refunding it; hearing types naming a 'certificate of error' cover
+# prior years, whose refunds the data does not show. In no match run.
+portal: https://datacatalog.cookcountyil.gov
+dataset: y282-6ig3
+where: "change = 'change' AND certified_tot < mailed_tot"
+order_by: [row_id]
+select: [row_id, pin, year, class, township_code, case_no, hearing_type, subkey, appeal_type,
+         status, mailed_bldg, mailed_land, mailed_tot, certified_bldg, certified_land,
+         certified_tot, change, reason_code1, reason_desc1, reason_code2, reason_desc2,
+         agent_code]
+year_dates: [year]
+year_number: true
+date_field: year
+partition: year
+first_year: 1999
+uid: row_id
+doc_type: OTHER
+doc_type_raw: {field: hearing_type}
+parties: []
+parcel: {kind: pin, field: pin, county_fips: "17031"}   # = il.cook.parcels pin
+terms:
+  url: https://datacatalog.cookcountyil.gov/d/y282-6ig3
+  summary: "Cook County Assessor on the Cook County open data portal (Socrata), free, no login; no license tag on the dataset (Cook County open data terms: disclaimers of liability and warranty, no commercial-use restriction). datacatalog.cookcountyil.gov/robots.txt allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free

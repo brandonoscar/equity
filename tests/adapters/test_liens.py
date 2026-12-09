@@ -269,6 +269,28 @@ def test_ten_digit_bbl_and_extra_pii(tmp_path: Path) -> None:
     assert juris == {"E1": "36005", "E2": "36005"}
 
 
+def test_dashed_bbl_is_stripped_before_it_is_read(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, parcel={"kind": "nyc_bbl10", "field": "bbl", "strip": "-"}, parties=[])
+    cls = lien_adapter_for(load_lien_config(cfg))
+    rows = [{"ticket": "R1", "docketed": "2025-03-01T00:00:00", "bbl": "1-01553-0104"}]
+    body = json.dumps({"rows": rows}).encode()
+    out = [
+        (r.table, r.row) for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200, body, ""))
+    ]
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "36061-6201001015530104"]  # fmt: skip
+
+
+def test_year_number_windows_compare_numbers(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, date_field="tax_year", year_dates=["tax_year"], year_number=True,
+               first_year=2024, where="result = 'Decrease'")  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))()
+    assert next(iter(a.partitions())) == {"from": "2024-01-01", "to": "2025-01-01"}
+    assert a.where({"from": "2024-01-01", "to": "2025-01-01"}) == (
+        "(result = 'Decrease') AND tax_year >= 2024 AND tax_year < 2025"
+    )
+
+
 def test_rows_sharing_a_uid_are_one_lien(tmp_path: Path) -> None:
     """NY warrants repeat per status change; CT repeats per debtor; foreclosures per lot."""
     cfg = _cfg(tmp_path, parcel={"kind": "pin", "field": "pin", "county_fips": "42003"},

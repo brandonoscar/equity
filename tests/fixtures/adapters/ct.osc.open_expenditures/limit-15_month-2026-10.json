@@ -1,0 +1,177 @@
+{
+ "dataset": "ajdm-rvz7",
+ "label": "2026-10",
+ "part": {
+  "month": "2026-10"
+ },
+ "portal": "https://data.ct.gov",
+ "rows": [
+  {
+   "amount": "6199",
+   "department": "NEW & REPLACEMENT INSTRUCTION",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020333653",
+   "payment_status": "Paid-Reconciled",
+   "vendor": "TESTOWNER 62660F",
+   "vendor_id": "0000231929",
+   "vendor_type": "LLC - Partnership"
+  },
+  {
+   "amount": "39974.7",
+   "department": "NEW & REPLACEMENT INSTRUCTION",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332430",
+   "payment_status": "Paid-Unreconciled",
+   "vendor": "TESTOWNER 3CDA60 LLC",
+   "vendor_id": "0000210041",
+   "vendor_type": "LLC - Corporation"
+  },
+  {
+   "amount": "36377",
+   "department": "Deferred Maintenance all Univ",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332020",
+   "payment_status": "Paid-Unreconciled",
+   "vendor": "TESTOWNER 130E7C INC",
+   "vendor_id": "0000010211",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "22912",
+   "department": "Non-Budgeted Operating Approp",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332020",
+   "payment_status": "Paid-Unreconciled",
+   "vendor": "TESTOWNER 130E7C INC",
+   "vendor_id": "0000010211",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "5180",
+   "department": "Non-Budgeted Operating Approp",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332152",
+   "payment_status": "Paid-Unreconciled",
+   "vendor": "TESTOWNER 5B5B8D INC",
+   "vendor_id": "0000034533",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "991000",
+   "department": "Non-Budgeted Operating Approp",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332613",
+   "payment_status": "Paid-Unreconciled",
+   "vendor": "TESTOWNER 0E40CA",
+   "vendor_id": "BORWU",
+   "vendor_type": "Governmental"
+  },
+  {
+   "amount": "1122.6",
+   "contract_number": "23PSX0261AE",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020331993",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CMEM10000007392",
+   "vendor": "TESTOWNER 1DF4A2 LLC",
+   "vendor_id": "0000010029",
+   "vendor_type": "LLC - Corporation"
+  },
+  {
+   "amount": "1122.6",
+   "contract_number": "23PSX0261AE",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020331993",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CMEM10000007392",
+   "vendor": "TESTOWNER 1DF4A2 LLC",
+   "vendor_id": "0000010029",
+   "vendor_type": "LLC - Corporation"
+  },
+  {
+   "amount": "1060",
+   "contract_number": "23PSX0261AE",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020331993",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CMEM10000007392",
+   "vendor": "TESTOWNER 1DF4A2 LLC",
+   "vendor_id": "0000010029",
+   "vendor_type": "LLC - Corporation"
+  },
+  {
+   "amount": "96.95",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332162",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CMEM10000007405",
+   "vendor": "TESTOWNER A8F2C4 INC",
+   "vendor_id": "0000049066",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "94.95",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332162",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CMEM10000007405",
+   "vendor": "TESTOWNER A8F2C4 INC",
+   "vendor_id": "0000049066",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "13.59",
+   "contract_number": "23PSX0022AB",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-02T00:00:00.000",
+   "payment_id": "0020337064",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CSLM10000012648",
+   "vendor": "TESTOWNER 33C826 CO",
+   "vendor_id": "0000010950",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "17.92",
+   "contract_number": "24PSX0231AA",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-02T00:00:00.000",
+   "payment_id": "0020337023",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CSLM10000012727",
+   "vendor": "TESTOWNER B410D6 CORP",
+   "vendor_id": "0000010455",
+   "vendor_type": "Corporation"
+  },
+  {
+   "amount": "3440",
+   "contract_number": "26CSL0007AU",
+   "department": "Connecticut Digital Newspaper",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020332394",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "CSLM10000013084",
+   "vendor": "TESTOWNER 29B976",
+   "vendor_id": "0000191712",
+   "vendor_type": "Individual - Sole Proprietor"
+  },
+  {
+   "amount": "46",
+   "contract_number": "17PSX0002AA",
+   "department": "Other Expenses",
+   "payment_date": "2026-10-01T00:00:00.000",
+   "payment_id": "0020331770",
+   "payment_status": "Paid-Unreconciled",
+   "purchase_order_number": "DAGM10000008264",
+   "vendor": "TESTOWNER D1E853 LLC",
+   "vendor_id": "0000010007",
+   "vendor_type": "Corporation"
+  }
+ ],
+ "where": "(payment_date >= '2026-10-01T00:00:00' AND payment_date < '2026-11-01T00:00:00') AND (vendor != 'Undisclosed')"
+}

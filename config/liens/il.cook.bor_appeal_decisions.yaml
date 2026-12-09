@@ -1,0 +1,44 @@
+source_id: il.cook.bor_appeal_decisions
+state: IL
+county_fips: "17031"
+# Cook County Board of Review "Appeal Decision History" (datacatalog.cookcountyil.gov
+# 7pny-nedm, 6,933,428 decisions for tax years 2010-2025 on 2026-12-09, last updated 2026-06):
+# every appeal the Board of Review decided, with the 14-digit PIN, tax year, appeal type, the
+# Assessor's land/improvement/total assessed values and the Board's, the result (Decrease,
+# No Change, Increase), the reason, and the appellant's name and mailing address. Only the
+# 3,194,842 decisions whose result is 'Decrease' are read (`where`): an assessment reduced on
+# appeal. One OTHER instrument per decision (rowid), dated January 1 of the tax year; the
+# appellant (usually the taxpayer, sometimes a tenant or an agent) is a party of role other,
+# with the appellant's address. Values are assessed values, not money, so no amount is loaded
+# (they stay in the source record). Attorney names are not selected.
+# A LEAD, NOT PROOF OF A REFUND OWED: a reduction after the bill was paid usually produces a
+# refund (or a lower second-installment bill), but the data does not say whether a refund was
+# issued or is still owed (Cook Certificate of Error refunds are search-only). In no match run.
+portal: https://datacatalog.cookcountyil.gov
+dataset: 7pny-nedm
+where: "result = 'Decrease'"
+order_by: [rowid]
+select: [rowid, pin, tax_year, appealid, appealtype, appealtypedescription, class, majorclass,
+         assessor_landvalue, assessor_improvementvalue, assessor_totalvalue, bor_landvalue,
+         bor_improvementvalue, bor_totalvalue, result, changereason, changereasondescription,
+         appellant, appellant_address, appellant_city, appellant_state, appellant_zip]
+year_dates: [tax_year]
+year_number: true
+date_field: tax_year
+partition: year
+first_year: 2010
+uid: rowid
+doc_type: OTHER
+doc_type_raw: Cook County Board of Review assessment reduction
+parties:
+  - role: other
+    name: appellant
+    address: {line1: appellant_address, city: appellant_city, state: appellant_state,
+              zip: appellant_zip}
+parcel: {kind: pin, field: pin, county_fips: "17031"}   # = il.cook.parcels pin
+terms:
+  url: https://datacatalog.cookcountyil.gov/d/7pny-nedm
+  summary: "Cook County Board of Review on the Cook County open data portal (Socrata), free, no login; dataset license 'See Terms of Use' (Cook County open data terms: disclaimers of liability and warranty, no commercial-use restriction). datacatalog.cookcountyil.gov/robots.txt allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free

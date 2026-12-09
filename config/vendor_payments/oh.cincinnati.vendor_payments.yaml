@@ -1,0 +1,27 @@
+# City of Cincinnati, "City of Cincinnati Vendor Payments" (data.cincinnati-oh.gov qrj9-83t8,
+# ~1.26M rows, 2008-08 to date; updated daily). One row per payment line: vendor name,
+# record date, amount, department, check number. No vendor id or address. MISCELLANEOUS
+# (~49K rows: one-time payees not named) is skipped.
+# Names individuals as payees: likely (no payee-type column; 1,614 of 3,000 sampled distinct
+# vendor names are not classified as organizations, 2026-12-09).
+source_id: oh.cincinnati.vendor_payments
+state: OH
+jurisdiction: "39061"
+portal: https://data.cincinnati-oh.gov
+dataset: qrj9-83t8
+id_prefix: "CIN-PAY:"
+payee:
+  name: vendor_name
+amount: amount
+date: record_date
+partition: {by: month, field: record_date}
+keep: [dept_desc, check_no, trans_id]
+skip_names: [MISCELLANEOUS]
+pii_fields: [vendor_name]
+terms:
+  url: https://data.cincinnati-oh.gov/d/qrj9-83t8
+  summary: >-
+    Public Domain (dataset license field, read 2026-12-09). City of Cincinnati open data
+    portal (Socrata); free, no login. robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

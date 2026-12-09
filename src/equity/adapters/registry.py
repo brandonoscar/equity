@@ -125,7 +125,10 @@ from equity.adapters.tx.tarrant_taxroll import (
 )
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
+from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
+from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
+from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
@@ -201,6 +204,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoOfficialRecords,
     HernandoCivilFilings,
     PutnamOfficialRecords,
+    UtahRecorderIndex,
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
@@ -220,7 +224,7 @@ _ALL: tuple[type[Adapter], ...] = (
     IRSExemptOrgs,
     IRS990Officers,
     SECFormD,
-    SECInsiders,  # USPTO trademark/patent adapters join once hand-saved fixtures exist
+    SECInsiders,  # USPTO adapters (federal/uspto.py) join once a recorded fixture exists
     SECInvestmentAdvisers,
     CMSNPPES,
     CMSOpenPayments,
@@ -254,9 +258,12 @@ _ALL: tuple[type[Adapter], ...] = (
     TarrantConstable3Writs,
     FortBendConstableSales,
     PolkSheriffWrits,
+    # Court calendars: Vermont probate estate hearings (a rolling window, snapshotted daily)
+    VermontProbateCalendars,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),
+    *all_vendor_payment_adapters(),
     # NDWV keeps its original source ids; config/courts.yaml adds every other court.
     *[c for c in court_adapters() if c.court_id not in ("wvnd", "wvnb")],
 )

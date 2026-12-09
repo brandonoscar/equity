@@ -1,0 +1,29 @@
+# City of Chicago Department of Finance, "Payments" (data.cityofchicago.org s4vu-giwb, ~493K
+# rows; updated daily). One row per voucher paid: vendor name, amount, check date, department,
+# contract number ('DV' = direct voucher, no contract). check_date is text: 'MM/DD/YYYY', or
+# the bare year on some rows (about 4K a year, 2002-2024), so partitions are years matched on
+# the text's ending (2002 onward; no other form on 2026-12-09). No address.
+# Names individuals as payees: likely (refunds and claims are paid by direct voucher; no
+# payee-type column; 1,834 of 3,000 sampled distinct vendor names are not classified as
+# organizations, 2026-12-09).
+source_id: il.chicago.payments
+state: IL
+jurisdiction: "17031"
+portal: https://data.cityofchicago.org
+dataset: s4vu-giwb
+id_prefix: "CHI-PAY:"
+payee:
+  name: vendor_name
+amount: amount
+date: check_date
+partition: {by: year_text, field: check_date, first_year: 2002}
+keep: [department_name, contract_number, voucher_number]
+pii_fields: [vendor_name]
+terms:
+  url: https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html
+  summary: >-
+    City of Chicago data portal terms of use (dataset license field: See Terms of Use, read
+    2026-12-09): data provided as is, free to use, used at one's own risk; the City may
+    change or remove data. No login. robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

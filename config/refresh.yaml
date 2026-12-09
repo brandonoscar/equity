@@ -1,7 +1,10 @@
 # How often each loaded source is fetched again (equity.refresh). First matching rule wins;
 # `match` and `exclude` are shell patterns on source_id. A source no rule matches is loaded
 # once and never refreshed on a schedule (statewide parcel layers, recorder indexes, business
-# registries: big, slow-changing, refreshed by hand).
+# registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
+# one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
+# day at one request a second), so a rebuild would fetch every day again; later days are added
+# by re-planning it by hand.
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)
@@ -32,6 +35,13 @@ rules:
   # whose listings are instruments.
   - match: [fl.duval.sheriff_writ_sales, fl.palm_beach.sheriff_writ_sales,
             tx.tarrant.constable3_writ_sales, tx.fort_bend.constable_sales]
+    every_hours: 24
+    mode: listing
+    listing_table: court_case
+  # Vermont probate court calendars: estate hearings in a rolling window of the next few
+  # weeks (a hearing drops off once held), so the 14 unit pages are snapshotted daily and
+  # every estate seen stays in the lake.
+  - match: [vt.courts.probate_calendars]
     every_hours: 24
     mode: listing
     listing_table: court_case
@@ -173,6 +183,26 @@ rules:
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
             pa.allegheny.conservatorship_filings, ny.nyc.hpd_violations]
+    every_hours: 720
+    mode: rebuild
+  # Overpaid property taxes: refunds issued (NYC DOF), open tax certiorari petitions (NYC),
+  # assessment appeals decided (Cook Board of Review and Assessor, Clermont Board of Revision).
+  # New refunds, petitions and decisions land weekly to yearly: monthly. Listed before the
+  # weekly "*tax_*" rule, which would otherwise rebuild the NYC refund list every week.
+  - match: [ny.nyc.dof_property_tax_refunds, ny.nyc.article7_petitions,
+            il.cook.bor_appeal_decisions, il.cook.assessor_appeals, oh.clermont.bor_appeals]
+    every_hours: 720
+    mode: rebuild
+  # Government payee lists (state, county and city checkbooks, NY authority procurement
+  # reports; config/vendor_payments): updated daily to yearly, rebuilt monthly. The plan is
+  # made again each time, so a new month, fiscal year or quarter becomes a new partition.
+  - match: [ny.abo.procurement_state_authorities, ny.abo.procurement_local_authorities,
+            ct.osc.open_expenditures, de.dof.checkbook, vt.finance.vendor_payments,
+            or.das.agency_expenditures, md.comptroller.payments, mo.oa.state_expenditures_2025,
+            nj.treasury.agency_purchasing, il.chicago.payments, il.cook.check_register,
+            oh.cincinnati.vendor_payments, ca.los_angeles.checkbook, tx.austin.echeckbook,
+            md.montgomery.county_spending, la.baton_rouge.open_checkbook,
+            ga.fulton.vendor_payments]
     every_hours: 720
     mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
