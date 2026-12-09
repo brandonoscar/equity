@@ -349,8 +349,13 @@ categories:
     selectors:
       - rule: uspto_record
         kind: source_records
-        sources: ['us.uspto.*']
+        sources: [us.uspto.trademark_owners, us.uspto.patent_assignments,
+                  us.uspto.trademark_assignments]
     note: >-
       Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners,
-      us.uspto.patent_assignments) but are not registered: the files must be saved by hand from
-      data.uspto.gov first.
+      us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files
+      through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not
+      registered yet: on 2026-12-09 the route answered this project's client with the
+      portal's HTML page instead of the JSON file link, so no fixture could be recorded.
+      Register them once a fixture is recorded (or a daily zip is saved by hand into
+      data/manual/<source_id>/).

@@ -219,7 +219,7 @@ _ALL: tuple[type[Adapter], ...] = (
     IRSExemptOrgs,
     IRS990Officers,
     SECFormD,
-    SECInsiders,  # USPTO trademark/patent adapters join once hand-saved fixtures exist
+    SECInsiders,  # USPTO adapters (federal/uspto.py) join once a recorded fixture exists
     SECInvestmentAdvisers,
     CMSNPPES,
     CMSOpenPayments,
