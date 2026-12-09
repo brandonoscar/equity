@@ -51,6 +51,13 @@ states:
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
     homestead_blocks_lien: false  # lien attaches since 2022-01-01; the homestead is paid first on sale, refinance cash pays the creditor: A.R.S. 33-964(B),(C),(G),(H), 33-1103(A)(4) (statute text read); before 2022 the lien did not attach
     verified: false
+    proposed_sol:  # 2026-12-09, statute text read at azleg.gov; for sol.yaml once Brandon accepts
+      judgment_enforceable_years: 10   # 12-1551(A),(B): within 10 yrs after entry or renewal (judgments entered on/after 2013-08-03, 12-1551(D))
+      lien_years: 10                   # 33-964(A): lien for 10 yrs after the date given, from recording under 33-961
+      renewable: true                  # 12-1612 affidavit (within 90 days before the 10 yrs end; USDC judgments included), 12-1611 action
+      renewal_years: 10                # 12-1551(A): 10 yrs after any renewal
+      renewal_keeps_priority: null     # not read
+      urls: ["https://www.azleg.gov/ars/12/01551.htm", "https://www.azleg.gov/ars/12/01612.htm", "https://www.azleg.gov/ars/33/00964.htm"]
   AR:  # TODO(Brandon): review
     lien_created_by: "D"
     lien_instrument: "Automatic in county of circuit/federal court; other counties by filing (16-65-117)"
@@ -185,6 +192,13 @@ states:
     homestead: "$6,000 (CJP 11-504)"
     post_judgment_interest: "10% (CJP 11-107); 6% for rent"
     verified: false
+    proposed_sol:  # 2026-12-09; CJP 5-102 read at mgaleg.maryland.gov; Rule 2-625 NOT read (every source blocked)
+      judgment_enforceable_years: 12   # CJP 5-102(a)(3): action on a judgment within 12 yrs; (b) a payment suspends it for 3 yrs
+      lien_years: 12                   # UNVERIFIED: Rule 2-625 (judgment expires 12 yrs from entry or renewal); CJP 11-402(c) gives the lien from the date of judgment, no term read
+      renewable: true                  # UNVERIFIED: Rule 2-625 notice of renewal before expiry
+      renewal_years: 12                # UNVERIFIED
+      renewal_keeps_priority: null
+      urls: ["https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=5-102", "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=11-402"]
   MA:  # TODO(Brandon): review
     lien_created_by: "X"
     lien_instrument: "No general judgment lien; levy of execution / attachment recorded (MGL c.236 § 4)"
@@ -216,6 +230,12 @@ states:
     homestead: "$75,000 (85-3-21)"
     post_judgment_interest: "Rate set by judge (75-17-7)"
     verified: false
+    proposed_sol:  # 2026-12-09: NOT read. Justia (403) and FindLaw (404) blocked; MS publishes no free official code. Needs a person to read 15-1-43 and 15-1-47.
+      judgment_enforceable_years: 7    # UNVERIFIED (15-1-43, chart)
+      lien_years: 7                    # UNVERIFIED (15-1-47)
+      renewable: true                  # UNVERIFIED: action on the judgment within 7 yrs
+      renewal_years: 7                 # UNVERIFIED
+      renewal_keeps_priority: null
   MO:  # TODO(Brandon): review
     lien_created_by: "D"
     lien_instrument: "Entry in circuit court, county; transcript elsewhere (RSMo 511.350)"
@@ -285,6 +305,13 @@ states:
     post_judgment_interest: "8% legal rate (24-1)"
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
     verified: false
+    proposed_sol:  # 2026-12-09, statute text read at ncleg.gov; sol.yaml already has lien_years 10
+      judgment_enforceable_years: 10   # 1-306: no execution for money after 10 yrs from entry; 1-47(1): action within 10 yrs
+      lien_years: 10                   # 1-234: 10 yrs from entry; appeal, injunction or stay time does not count (except against good-faith purchasers, creditors, mortgagees)
+      renewable: true                  # 1-47(1): one new action on the judgment within 10 yrs
+      renewal_years: 10                # the new judgment runs its own 10 yrs (inference, not quoted)
+      renewal_keeps_priority: false    # 1-47(1): the action may not "continue the lien of the original judgment"
+      urls: ["https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-306.html", "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-47.html", "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_1/GS_1-234.html"]
   ND:  # TODO(Brandon): review
     lien_created_by: "D"
     lien_instrument: "Docketing in county; transcript elsewhere (28-20-13)"
@@ -319,6 +346,13 @@ states:
     statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
     homestead_blocks_lien: true  # exempt "from the lien of every judgment" up to the 18.395 amount; lien attaches to value over it: ORS 18.395(1), 18.412; Mendenhall, 263 Or 104 (1972) (statute text read)
     verified: false
+    proposed_sol:  # 2026-12-09, statute text read at oregonlegislature.gov (ORS ch. 18)
+      judgment_enforceable_years: 10   # 18.180(3): civil judgment remedies expire 10 yrs after entry; (1) and on full satisfaction
+      lien_years: 10                   # the judgment lien is a judgment remedy and ends with them (18.005 definition not re-read)
+      renewable: true                  # 18.182(1): certificate of extension before expiry; (5) only once; (2) limits after a bankruptcy discharge
+      renewal_years: 10                # 18.182(5): 10 yrs after the certificate is filed
+      renewal_keeps_priority: null     # not read
+      urls: ["https://www.oregonlegislature.gov/bills_laws/ors/ors018.html"]
   PA:  # TODO(Brandon): review
     lien_created_by: "D"
     lien_instrument: "Entry in prothonotary's judgment index, county (42 Pa.C.S. 4303)"
