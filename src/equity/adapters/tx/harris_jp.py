@@ -25,6 +25,11 @@ it sometimes holds dollar amounts, not rates.
 Partitions are half months of judgment date, newest first (the form allows up to 90 days
 per request, but a whole month can outlast the server's 100 s gateway timeout).
 A case with judgments in two months appears in both months' parts.
+
+Post-judgment events (judgment_event): none mapped. "Judgment Text" holds only the kind of
+judgment (Default, Final, Agreed, Summary Disposition, ...) and the only status is "Appeal
+Filed" (checked 2026-12-07 on ten days of rows); the extract has no satisfaction,
+assignment, abstract or revival column, so nothing is emitted.
 """
 
 from __future__ import annotations

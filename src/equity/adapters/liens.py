@@ -133,7 +133,7 @@ Config keys:
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
-  facts               {fact: field}: published status facts kept as instrument_fact rows (V0028),
+  facts               {fact: field}: published status facts kept as instrument_fact rows (V0029),
                       one per fact the row fills (the first filled row of the lien in content
                       order); fact is one of VOCABULARIES[instrument_fact.fact]. Money facts
                       (FACT_MONEY) are stored as value_num, the rest as value_text, as given

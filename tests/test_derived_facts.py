@@ -96,7 +96,10 @@ def lake(tmp_path: Path) -> Path:
          "judgment_type": "default"}])  # fmt: skip
     _write(
         c / "judgment_event" / "0.parquet",
-        [{"judgment_uid": "j1", "event": "satisfied", "event_date": "2021-03-15"}],
+        [
+            {"judgment_uid": "j1", "event": "satisfied", "event_date": "2021-03-15"},
+            {"judgment_uid": "j1", "event": "assigned", "event_date": "2020-09-01"},
+        ],
     )
     # j1 is recorded in New York County's land records (36061) only; the court loads no
     # filings for Kings (36047).
@@ -796,6 +799,23 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             num=1.0,
             cites=("j1",),
         ),
+        # j1 was assigned before it was satisfied; no renewal is loaded.
+        F(
+            "judgments_assigned",
+            ("entity", smith),
+            None,
+            "judgments_assigned",
+            num=1.0,
+            cites=("j1",),
+        ),
+        F(
+            "judgments_renewed",
+            ("entity", smith),
+            None,
+            "judgments_renewed",
+            num=0.0,
+            cites=("j1",),
+        ),
         F(
             "days_since_last_satisfaction",
             ("entity", smith),
@@ -1301,8 +1321,12 @@ def test_a_claim_lists_the_creditors_attorney_where_the_court_names_one(
 
 
 def test_a_one_lot_deeds_price_is_a_sale_value_of_the_matched_parcel(
-    lake: Path, tmp_path: Path, config: None
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    from equity.matching import transfers
+
+    # rules.yaml sets nominal_consideration_max; this test reads the rule with it unset.
+    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: None)
     out = tmp_path / "out"
     _run(lake, out)
     rows = duckdb.connect().execute(

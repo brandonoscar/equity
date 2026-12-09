@@ -1,0 +1,307 @@
+"""One judgment's collectability sheet: everything the index and the state rule tables hold
+that bears on whether a judgment can still be collected from the debtor's property, in one
+place, every fact with its ref or its config file. Deterministic and read-only; it states
+dates, amounts, rules and what is unknown, never a conclusion ("collectable", "expired").
+
+    uv run python -m equity.search --judgment <judgment_ref> [--json]
+
+Sections:
+  record     the judgment row (judgments_ranked): source, type, date, amount owed as the source
+             states it, creditor and its type, identity grade and rule, name frequency
+  clock      the confirmed state rule (config/sol.yaml: statute, who confirmed it) applied to
+             the record's date: the last day to enforce, the last day of the lien, and days
+             left to each from the as-of date; null where no rule is confirmed
+  state_law  the draft, unapproved rule detail for the state (config/state_rules_proposed.yaml:
+             value, cite, confidence; approved_by is null for every rule) and the proposed
+             homestead exemption (config/exemptions_proposed.yaml, verified: false)
+  property   each parcel the judgment row names: county, situs, land use, value with basis and
+             tax year, the roll's homestead flag, owners with their names and owner type and
+             whether each owner's name key equals the debtor's, tax delinquency listings, and
+             the documents recorded against it (released or not)
+  money      senior liens itemized, equity behind the lien, recoverable (smaller of the amount
+             and that equity), each null where the county's mortgages are not loaded
+  flags      bankruptcy, death, deeds after the debt, the action gate
+  unknown    every input above that is null, named, so a reader sees what was not checked
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, date, datetime
+from functools import cache
+from pathlib import Path
+from typing import Any
+
+import duckdb
+
+from equity.search import _rows, judgments_from, show_parcel
+from equity.search_index import not_restricted
+
+# The draft rules shown per state, in this order (state_rules_proposed.yaml rule keys).
+RULES = ("judgment_enforceable_years", "judgment_lien_years", "judgment_lien_method",
+         "judgment_lien_creation", "judgment_renewal", "renewal_keeps_priority",
+         "judgment_dormancy", "judgment_interest_basis", "judgment_assignment",
+         "tolling_bankruptcy", "tolling_death", "tolling_debtor_absence",
+         "homestead_exemption", "homestead_declaration_required",
+         "tenancy_by_entirety_exists", "tbe_creditor_of_one_spouse")  # fmt: skip
+
+
+@cache
+def _config(name: str, config_dir: Path | None = None) -> dict[str, Any]:
+    from equity.config import _load
+
+    try:
+        return _load(name, config_dir)
+    except FileNotFoundError:
+        return {}
+
+
+def add_years(d: date, years: float) -> date:
+    """d plus whole years (Feb 29 falls back to Feb 28); a fractional part adds days."""
+    whole = int(years)
+    try:
+        out = d.replace(year=d.year + whole)
+    except ValueError:
+        out = d.replace(year=d.year + whole, day=28)
+    return date.fromordinal(out.toordinal() + round((years - whole) * 365))
+
+
+def clock(state: str, start: date | None, as_of: date,
+          config_dir: Path | None = None) -> dict[str, Any]:  # fmt: skip
+    """The confirmed rule (sol.yaml) for the state applied to start. A rule counts only with a
+    statute and a confirmer, as the gate and the judgments table read it."""
+    e = (_config("sol.yaml", config_dir).get("states") or {}).get(state) or {}
+    confirmed = bool(e.get("statute") and e.get("confirmed_by"))
+    out: dict[str, Any] = {
+        "rule_file": "config/sol.yaml", "state": state, "starts_on": start,
+        "starts_from": "the record's date as the source gives it (docketing or recording)",
+        "confirmed": confirmed, "statute": e.get("statute"), "confirmed_by": e.get("confirmed_by"),
+        "renewable": e.get("renewable"), "renewal_years": e.get("renewal_years"),
+        "renewal_keeps_priority": e.get("renewal_keeps_priority"),
+    }  # fmt: skip
+    for key, years in (("enforce", e.get("judgment_enforceable_years")),
+                       ("lien", e.get("lien_years"))):  # fmt: skip
+        until = add_years(start, float(years)) if confirmed and years and start else None
+        out[f"{key}_years"] = years if confirmed else None
+        out[f"{key}_until"] = until
+        out[f"{key}_days_left"] = (until - as_of).days if until else None
+    return out
+
+
+def state_law(state: str, config_dir: Path | None = None) -> dict[str, Any]:
+    """Draft rule detail and the proposed homestead exemption for the state, as filed."""
+    drafts = _config("state_rules_proposed.yaml", config_dir)
+    rules = ((drafts.get("states") or {}).get(state) or {}).get("rules") or {}
+    shown = {k: {f: rules[k].get(f) for f in ("value", "cite", "url", "confidence",
+                                              "approved_by", "note")}
+             for k in RULES if isinstance(rules.get(k), dict)}  # fmt: skip
+    ex = (_config("exemptions_proposed.yaml", config_dir).get("states") or {}).get(state) or {}
+    return {
+        "rules_file": "config/state_rules_proposed.yaml",
+        "rules_status": drafts.get("status") if rules else None,
+        "rules": shown,
+        "homestead_file": "config/exemptions_proposed.yaml",
+        "homestead": {k: ex.get(k) for k in ("homestead_vs_judgment_creditor", "kind",
+                                             "cap_usd", "declaration_required",
+                                             "tenancy_by_entirety", "statute", "verified")}
+        if ex else None,
+    }  # fmt: skip
+
+
+def _county(fips5: str, state: str) -> str | None:
+    from equity.geo import county_by_fips
+
+    try:
+        return county_by_fips(state, fips5).name
+    except (KeyError, ValueError):
+        return None
+
+
+def _property(con: duckdb.DuckDBPyConnection, uid: str, debtor_key: str | None,
+              state: str) -> dict[str, Any]:  # fmt: skip
+    recs = show_parcel(con, uid)
+    owners: dict[str, dict[str, Any]] = {}
+    types: dict[str, str] = {}
+    for r in recs:
+        for t in r.get("owner_types") or []:
+            types[t["ref"]] = t["owner_type"]
+        for o in r["owners"]:
+            owners.setdefault(o["ref"], o)
+    names = sorted({str(o["raw_name"]) for o in owners.values() if o["raw_name"]})
+    keys = dict(con.execute(
+        "SELECT n, name_key(n) FROM unnest(?::VARCHAR[]) AS t(n)", [names]).fetchall()
+    ) if names else {}  # fmt: skip
+    docs = {(d["source_id"], d["instrument_uid"]): d for r in recs for d in r["documents"]}
+    first = recs[0] if recs else {}
+    return {
+        "parcel_uid": uid,
+        "county": _county(uid[:5], state) if uid[:5].isdigit() else None,
+        "county_fips": uid[:5] if uid[:5].isdigit() else None,
+        "situs": ", ".join(str(first.get(k)) for k in ("situs_line1", "situs_city",
+                                                       "situs_zip") if first.get(k)) or None,
+        "land_use": first.get("land_use_desc"),
+        "values": [{k: r.get(k) for k in ("source_id", "tax_year", "appraised_total",
+                                           "assessed_value", "homestead")} for r in recs],
+        "owners": [{"ref": o["ref"], "name": o["raw_name"], "observed_on": o["observed_on"],
+                    "owner_type": types.get(o["ref"]),
+                    "same_name_key_as_debtor": None if debtor_key is None or not o["raw_name"]
+                    else keys.get(str(o["raw_name"])) == debtor_key}
+                   for o in sorted(owners.values(), key=lambda o: o["ref"])],
+        "tax_delinquency": [t for r in recs for t in r.get("tax_delinquency") or []],
+        "documents": sorted(({k: d.get(k) for k in ("source_id", "instrument_uid", "doc_type",
+                                                    "doc_type_raw", "recorded_on", "amount",
+                                                    "released", "restricted")}
+                             for d in docs.values()),
+                            key=lambda d: (str(d["recorded_on"]), d["instrument_uid"])),
+    }  # fmt: skip
+
+
+def judgment_sheet(con: duckdb.DuckDBPyConnection, ref: str, as_of: date | None = None,
+                   config_dir: Path | None = None) -> dict[str, Any] | None:  # fmt: skip
+    """The collectability sheet for one judgment_ref (judgments_ranked), or None when there
+    is no such judgment (or it is a restricted kind). Raises LookupError without the table."""
+    src = judgments_from(con)
+    rows = _rows(con, f"SELECT * FROM {src} WHERE judgment_ref = ?"  # noqa: S608
+                      f"{not_restricted('source_id')} ORDER BY parcel_uid", [ref])  # fmt: skip
+    if not rows:
+        return None
+    j = rows[0]
+    as_of = as_of or datetime.now(UTC).date()
+    record = {k: j.get(k) for k in (
+        "judgment_ref", "state", "source_id", "debt_kind", "doc_type", "doc_type_raw",
+        "recorded_on", "age_days", "amount", "creditors", "creditor_type", "debtor_ref",
+        "debtor_name", "name_key", "name_records_in_state", "grade", "grade_rule", "lead_id",
+        "owner_refs")}  # fmt: skip
+    record["amount_note"] = "the amount the source states as owed at its last extract"
+    for k in (
+        "court_id",
+        "case_number",
+        "case_type",
+        "nature_of_suit",
+        "case_status",
+        "amount_basis",
+        "satisfied_on",
+        "satisfaction_text",
+        "vacated_on",
+    ):
+        if k in j:
+            record[k] = j[k]
+    money = [{k: r.get(k) for k in ("parcel_uid", "parcel_value", "value_basis",
+                                    "value_tax_year", "mortgages_recorded", "senior_items",
+                                    "senior_known", "senior_unknown", "equity_behind_lien",
+                                    "recoverable")} for r in rows]  # fmt: skip
+    flags = {k: j.get(k) for k in (
+        "homestead", "homestead_any", "owner_occupied_any", "deeds_after_debt", "last_deed_on",
+        "matcher_bankruptcy", "same_name_bankruptcies", "deceased_flag", "owned_parcels",
+        "gate_eligible", "gate_blocks")}  # fmt: skip
+    if j.get("gate_eligible") is None:
+        flags["gate_note"] = "the action gate has not been run for this row (no matcher gate)"
+    sheet: dict[str, Any] = {
+        "as_of": as_of,
+        "record": record,
+        "clock": clock(j["state"], j["recorded_on"], as_of, config_dir),
+        "state_law": state_law(j["state"], config_dir),
+        "property": [
+            _property(con, r["parcel_uid"], j.get("name_key"), j["state"])
+            for r in rows
+            if r.get("parcel_uid")
+        ],
+        "money": money,
+        "flags": flags,
+    }
+    sheet["unknown"] = unknowns(sheet)
+    return sheet
+
+
+def unknowns(sheet: dict[str, Any]) -> list[str]:
+    """The inputs the sheet could not fill, named so they are not read as 'none found'."""
+    out = []
+    c, law = sheet["clock"], sheet["state_law"]
+    if not c["confirmed"]:
+        out.append(f"no confirmed enforcement rule for {c['state']} (config/sol.yaml)")
+    elif c["lien_until"] is None:
+        out.append(f"lien length for {c['state']} not confirmed (config/sol.yaml lien_years)")
+    if not law["rules"]:
+        out.append(f"no drafted rule detail for {c['state']} (state_rules_proposed.yaml)")
+    if law["homestead"] is None:
+        out.append(f"no proposed homestead exemption for {c['state']}")
+    elif not law["homestead"].get("verified"):
+        out.append("homestead exemption is proposed research, not verified")
+    for m in sheet["money"]:
+        if m["equity_behind_lien"] is None:
+            why = ("the county's mortgages are not loaded" if m["mortgages_recorded"] is False
+                   else "no parcel value or no parcel")  # fmt: skip
+            out.append(f"equity behind the lien on {m['parcel_uid'] or 'no parcel'}: {why}")
+        if m["parcel_uid"] and m["value_tax_year"] is None:
+            out.append(f"tax year of the value of {m['parcel_uid']}")
+    if not sheet["property"]:
+        out.append("no parcel tied to this judgment")
+    for p in sheet["property"]:
+        if not p["owners"]:
+            out.append(f"owners of {p['parcel_uid']}")
+        elif not any(o["same_name_key_as_debtor"] for o in p["owners"]):
+            out.append(
+                f"no owner of {p['parcel_uid']} has the debtor's name key "
+                "(the record names the parcel; ownership is not shown by name)"
+            )
+    f = sheet["flags"]
+    if f.get("gate_eligible") is None:
+        out.append("action gate (licensing, identifiers) not run")
+    if f.get("matcher_bankruptcy") is None:
+        out.append("bankruptcy check by the matcher not run (same-name count only)")
+    if not sheet["record"].get("creditors"):
+        out.append("creditor name")
+    out.append("payment or vacatur after the source's last extract (re-pull before acting)")
+    return out
+
+
+def print_sheet(s: dict[str, Any]) -> None:  # pragma: no cover - CLI output
+    def money(x: Any) -> str:
+        return "unknown" if x is None else f"${x:,.0f}"
+
+    r, c, law, f = s["record"], s["clock"], s["state_law"], s["flags"]
+    print(f"{r['debtor_name']}  [{r['state']}]  {r['judgment_ref']}  (as of {s['as_of']})")
+    print(f"  record   {r['doc_type_raw'] or r['doc_type']} {r['recorded_on']}, "
+          f"{money(r['amount'])} owed per source; creditor "
+          f"{', '.join(r['creditors'] or ['unknown'])} ({r['creditor_type']}); "
+          f"grade {r['grade']} {r['grade_rule']}; {r['name_records_in_state']} records "
+          f"with this name in {r['state']}")  # fmt: skip
+    if c["confirmed"]:
+        print(f"  clock    enforce until {c['enforce_until'] or '?'} "
+              f"({c['enforce_days_left']} days); lien until {c['lien_until'] or '?'} "
+              f"({c['lien_days_left'] if c['lien_days_left'] is not None else '?'} days); "
+              f"renewable {c['renewable']}; {c['statute']}")  # fmt: skip
+        print(f"           confirmed: {c['confirmed_by']}")
+    else:
+        print(f"  clock    no confirmed rule for {r['state']}")
+    h = law["homestead"]
+    if h:
+        print(
+            f"  homestd  {h['homestead_vs_judgment_creditor']} ({h['statute']}; "
+            f"verified {h['verified']}); declaration required {h['declaration_required']}"
+        )
+    for k, v in law["rules"].items():
+        if v["value"] is not None:
+            print(f"  law      {k}: {v['value']} [{v['cite']}; {v['confidence']}; draft]")
+    for p, m in zip(s["property"], [m for m in s["money"] if m["parcel_uid"]], strict=False):
+        print(f"  parcel   {p['parcel_uid']} {p['county'] or ''}: {p['situs'] or '?'}; "
+              f"{p['land_use'] or 'land use ?'}")  # fmt: skip
+        print(f"           value {money(m['parcel_value'])} {m['value_basis'] or ''} "
+              f"{m['value_tax_year'] or ''}; senior {money(m['senior_known'])} "
+              f"({len(m['senior_items'] or [])} items); equity behind lien "
+              f"{money(m['equity_behind_lien'])}; "
+              f"recoverable {money(m['recoverable'])}")  # fmt: skip
+        for o in p["owners"]:
+            print(
+                f"           owner {o['name']} ({o['owner_type'] or 'type ?'}) "
+                f"same name as debtor: {o['same_name_key_as_debtor']}  {o['ref']}"
+            )
+        open_docs = [d for d in p["documents"] if not d["released"]]
+        print(
+            f"           {len(p['documents'])} documents on the parcel, {len(open_docs)} "
+            f"not released; {len(p['tax_delinquency'])} tax delinquency listings"
+        )
+    print(f"  flags    homestead {f['homestead']}, owner-occupied {f['owner_occupied_any']}, "
+          f"deeds after debt {f['deeds_after_debt']}, same-name bankruptcies "
+          f"{f['same_name_bankruptcies']}, deceased {f['deceased_flag']}, gate "
+          f"{f['gate_eligible']}")  # fmt: skip
+    print("  unknown  " + "\n           ".join(s["unknown"]))

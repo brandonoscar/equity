@@ -16,6 +16,10 @@ names the plaintiff 'creditor' and the defendant 'debtor'; other cases keep 'pla
 Files are fetched through the page's Download button (an ASP.NET form post), and only kept
 rows are stored. A case can be in a historical file and again in the current one, so all
 files load into one store in order (single_store), the newer row superseding the older.
+
+Post-judgment events (judgment_event): none mapped. The current file (22,342 kept rows,
+checked 2026-12-07) carries the case's latest disposition text only, and no text says a
+judgment was satisfied, assigned, abstracted, renewed or revived, so nothing is emitted.
 """
 
 from __future__ import annotations

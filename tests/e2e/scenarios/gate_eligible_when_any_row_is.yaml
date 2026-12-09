@@ -1,0 +1,94 @@
+derived:
+  oh:
+    action_gate:
+    - as_of: '2026-11-27'
+      blocks:
+      - stale
+      - homestead_unknown
+      debtor_party_id: d1
+      eligible: false
+      instrument_uid: i1
+      parcel_uid: 39001-0001
+    - debtor_party_id: d1
+      instrument_uid: i1
+      parcel_uid: 39001-0002
+      blocks: []
+      eligible: true
+      as_of: '2026-11-27'
+doc: 'One eligible gate row makes the debtor eligible; blocks of the other rows are still listed.
+  No death flag: deceased is false.'
+expect:
+- search:
+    query: TESTOWNER ALPHA SMITH
+    state: OH
+    hits:
+      oh.testcounty.liens:d1:
+        gate: eligible
+        deceased: false
+- lead:
+    name: TESTOWNER ALPHA SMITH
+    state: OH
+    fields:
+      gate_eligible: true
+      gate_blocks:
+      - homestead_unknown
+      - stale
+      deceased_flag: false
+      death_date: null
+name: gate_eligible_when_any_row_is
+sources:
+  oh.testcounty.liens:
+    address:
+    - address_id: a9
+      city: TESTVILLE
+      line1: 9 ELM TEST ST
+      state: OH
+      zip5: '44999'
+    instrument:
+    - doc_type: JUDGMENT_LIEN
+      instrument_uid: i1
+      principal_amount: 25000
+      recorded_on: '2025-01-15'
+    - doc_type: MORTGAGE
+      instrument_uid: m1
+      principal_amount: 20000
+      recorded_on: '2018-05-01'
+    instrument_parcel:
+    - instrument_uid: m1
+      parcel_uid: 39001-0001
+    instrument_party:
+    - instrument_uid: i1
+      party_id: d1
+      role: debtor
+    party:
+    - address_id: a9
+      party_id: d1
+      raw_name: TESTOWNER ALPHA SMITH
+  oh.testcounty.parcels:
+    address:
+    - address_id: a1
+      city: TESTVILLE
+      line1: 1 ELM TEST ST
+      state: OH
+      zip5: '43001'
+    - address_id: a2
+      city: TESTVILLE
+      line1: 2 ELM TEST ST
+      state: OH
+      zip5: '43001'
+    owner_snapshot:
+    - observed_on: '2026-11-01'
+      parcel_uid: 39001-0001
+      party_id: o1
+    parcel:
+    - jurisdiction: '39001'
+      parcel_uid: 39001-0001
+      situs_address_id: a2
+    parcel_assessment:
+    - assessed_value: 70000
+      parcel_uid: 39001-0001
+      tax_year: 2025
+    party:
+    - address_id: a1
+      party_id: o1
+      raw_name: TESTOWNER ALPHA SMITH

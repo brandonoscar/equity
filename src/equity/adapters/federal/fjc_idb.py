@@ -22,6 +22,10 @@ Partitions are years of date_terminated. The snapshot is downloaded once into da
 one streaming pass writes the kept rows, split by year, into a small local extract; the bz2
 is then deleted. Each partition reads its year from the extract (the stored raw bytes are that
 year's kept rows), and the extract is deleted after the last year.
+
+Post-judgment events (judgment_event): none mapped. The IDB records a case's termination
+(disposition, judgment for, amount) and nothing after it: no satisfaction, assignment,
+registration or renewal field.
 """
 
 from __future__ import annotations

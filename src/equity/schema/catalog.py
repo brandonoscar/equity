@@ -144,7 +144,7 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("claim_holder", ("claim_uid", "claim_kind", "holder_party_id")),
         FactTable("judgment_detail", ("judgment_uid",)),
         FactTable("instrument_terms", ("instrument_uid",)),
-        FactTable("instrument_fact", ("instrument_uid", "fact")),  # V0028
+        FactTable("instrument_fact", ("instrument_uid", "fact")),  # V0029
         FactTable(
             "title_vesting",
             ("parcel_uid", "party_id", "valid_from"),

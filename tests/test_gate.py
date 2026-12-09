@@ -63,9 +63,19 @@ GOLDEN: list[tuple[str, dict[str, object], dict[str, object]]] = [
     ("expiry_rule_missing", {"debt_kind": "tax_lien"}, {}),
     ("debt_date_unknown", {"debt_date": None}, {}),
     ("expired", {"debt_date": dt.date(2016, 11, 30)}, {}),
+    # Renewed, but the renewal itself has run out under the confirmed renewal length.
+    (
+        "expired",
+        {"debt_date": dt.date(2006, 1, 1), "renewed_on": dt.date(2016, 1, 1)},
+        {"renewal_years": 10},
+    ),
+    # Renewed, and the state has no confirmed renewal length: no length is assumed.
+    ("renewal_seen", {"debt_date": dt.date(2016, 11, 30), "renewed_on": dt.date(2016, 6, 1)}, {}),
     ("released", {"release_basis": "docket"}, {}),
     ("released", {"release_basis": "recorded", "terminators_covered": False}, {}),
     ("release_unknown", {"terminators_covered": False}, {}),
+    ("assigned", {"assigned_basis": "docket"}, {}),
+    ("assigned", {"assigned_basis": "recorded"}, {}),
     ("equity_unknown", {"equity_est": None}, {}),
     ("homestead_unknown", {"homestead": None}, {}),
     ("homestead_blocks_lien", {}, {"homestead_blocks_lien": True}),
@@ -99,6 +109,18 @@ def test_boundaries() -> None:
     assert check(_with(debt_date=dt.date(2016, 12, 1)), RULES_OK, AS_OF) == ()
     # Leap day: 2016-02-29 + 10 years is 2026-02-28.
     assert check(_with(debt_date=dt.date(2016, 2, 29)), RULES_OK, AS_OF) == ("expired",)
+    # A renewal within the confirmed length keeps an old judgment alive; its last day counts.
+    old = _with(debt_date=dt.date(2006, 1, 1), renewed_on=dt.date(2016, 12, 1))
+    assert check(old, _rules(renewal_years=10), AS_OF) == ()
+    assert check(_with(debt_date=dt.date(2006, 1, 1), renewed_on=dt.date(2016, 11, 30)),
+                 _rules(renewal_years=10), AS_OF) == ("expired",)  # fmt: skip
+    # A renewal of a judgment still inside its first limit changes nothing.
+    assert check(_with(renewed_on=dt.date(2021, 1, 1)), RULES_OK, AS_OF) == ()
+    # A renewal with no date cannot be weighed against the renewal length.
+    undated = _with(debt_date=dt.date(2006, 1, 1), renewed=True)
+    assert check(undated, _rules(renewal_years=10), AS_OF) == ("renewal_seen",)
+    # No judgment limit: the renewal cannot be weighed either.
+    assert check(old, _rules(judgment_years=None), AS_OF) == ("expiry_rule_missing",)
     # A dismissed case does not block; a non-homestead parcel needs no exemption.
     assert check(_with(bankruptcy_statuses=("dismissed",)), RULES_OK, AS_OF) == ()
     assert check(_with(homestead=False), _rules(exemption_kind=None), AS_OF) == ()
@@ -160,16 +182,26 @@ def test_freshness_check_can_be_turned_off(tmp_path: Path) -> None:
 
 
 def test_shipped_config_is_undecided_and_unverified_values_are_ignored() -> None:
-    """The repo's config leaves every owner decision null, so nothing is eligible, and the
-    research drafts (sol_proposed, unverified exemptions) never feed the gate."""
+    """The repo's config leaves the gate's own owner decisions null, so nothing is eligible;
+    a state's judgment limit feeds the gate only where sol.yaml cites the statute and names
+    who confirmed it (the owner promoted some states' research that way), and the research
+    drafts (sol_proposed, unverified exemptions) never feed it."""
     data = yaml.safe_load((CONFIG_DIR / "action_gate.yaml").read_text())
     assert data["freshness"]["max_age_days"] is None
-    assert set(data["licensing"]) == set(yaml.safe_load(
-        (CONFIG_DIR / "sol.yaml").read_text())["states"])  # fmt: skip
-    for st in ("TX", "NY", "CA"):
+    sol = yaml.safe_load((CONFIG_DIR / "sol.yaml").read_text())["states"]
+    assert set(data["licensing"]) == set(sol)
+    exemptions = yaml.safe_load(
+        (CONFIG_DIR / "exemptions_proposed.yaml").read_text()).get("states") or {}  # fmt: skip
+    for st, entry in sol.items():
+        entry = entry or {}
+        confirmed = bool(entry.get("statute") and entry.get("confirmed_by"))
         r = gate.load_rules(st)
-        assert r.licensing is None and r.max_age_days is None and r.judgment_years is None
-        assert r.homestead_blocks_lien is None and r.exemption_kind is None
+        assert r.licensing is None and r.max_age_days is None
+        assert r.judgment_years == (entry.get("judgment_enforceable_years") if confirmed else None)
+        assert r.homestead_blocks_lien == (entry.get("homestead_blocks_lien") if confirmed
+                                           else None)  # fmt: skip
+        if (exemptions.get(st) or {}).get("verified") is not True:
+            assert r.exemption_kind is None and r.exemption_cap_usd is None
 
 
 def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:
@@ -184,8 +216,16 @@ def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:
                         "judgment_enforceable_years": 20,
                         "statute": "CPLR 211(b)",
                         "confirmed_by": "test 2026-12-01",
+                        "renewable": True,
+                        "renewal_years": 10,
                     },
-                    "TX": {"judgment_enforceable_years": 10, "statute": None, "confirmed_by": None},
+                    "TX": {
+                        "judgment_enforceable_years": 10,
+                        "statute": None,
+                        "confirmed_by": None,
+                        "renewable": True,
+                        "renewal_years": 10,
+                    },
                 }
             }
         )
@@ -205,6 +245,7 @@ def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:
     assert (ny.max_age_days, ny.licensing) == (45, "licensed")
     tx = gate.load_rules("TX", tmp_path)  # no citation, unverified: ignored
     assert (tx.judgment_years, tx.exemption_kind, tx.licensing) == (None, None, None)
+    assert (ny.renewal_years, tx.renewal_years) == (10, None)
     (tmp_path / "action_gate.yaml").write_text("min_identifiers: 2\nlicensing: {NY: maybe}\n")
     with pytest.raises(ValueError, match="licensing"):
         gate.load_rules("NY", tmp_path)
@@ -235,8 +276,13 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
             TO '{(d / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
     ev = lake / "xx.test.court" / "judgment_event"
     ev.mkdir(parents=True)
-    con.execute(f"""COPY (SELECT 'j1' AS judgment_uid, 'satisfied' AS event)
-        TO '{(ev / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
+    con.execute(f"""COPY (SELECT * FROM (VALUES ('j1', 'satisfied'), ('j1', 'assigned'))
+        t(judgment_uid, event)) TO '{(ev / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
+    clock = lake / "xx.test.court" / "clock_event"
+    clock.mkdir(parents=True)
+    con.execute(f"""COPY (SELECT * FROM (VALUES ('j1', 'renewal_motion_filed', DATE '2021-01-04'),
+        ('j1', 'renewal_granted', DATE '2021-02-01')) t(judgment_uid, event, event_date))
+        TO '{(clock / "part.parquet").as_posix()}' (FORMAT PARQUET)""")
     kinds = {"xx.test.liens": "tax_lien", "xx.test.court": "court_judgment"}
     con.execute(f"""COPY (SELECT * FROM (VALUES ('p2', 'DOE, JANE Q', 1000.0))
         t(debtor_party_id, debtor_name, equity_est))
@@ -268,6 +314,10 @@ def test_candidates_read_a_run(tmp_path: Path) -> None:
     assert c2.debt_kind == "court_judgment" and c2.bankruptcy_statuses == ("open",)
     assert c2.homestead is None and c2.equity_est == 1000.0
     assert c2.release_basis == "docket" and c1.release_basis is None
+    # The docket's assignment and granted renewal (a motion alone is not a renewal).
+    assert c2.assigned_basis == "docket" and c1.assigned_basis is None
+    assert c2.renewed and c2.renewed_on == dt.date(2021, 2, 1)
+    assert not c1.renewed and c1.renewed_on is None
     assert not c1.terminators_covered
     # Tags carried from the debt source and the owner roll naming the parcel; the debtor's
     # name (middle initial dropped) is on a suppression list.
