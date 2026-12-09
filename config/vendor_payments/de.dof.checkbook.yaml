@@ -1,0 +1,31 @@
+# Delaware Department of Finance, "State of Delaware Checkbook" (data.delaware.gov 5s6n-7hpx,
+# ~18.4M rows, 2014-07 to date; updated weekly). One row per payment: vendor name, check
+# date, amount, department, division, expense category. No vendor id or address.
+# Payroll lines (check_number PAYROLL, ~4.6M rows named EMPLOYEE COMPENSATION or OTHER
+# EMPLOYMENT COSTS BENEFITS) are dropped by the query; RESTITUTION (payees withheld) and the
+# two payroll labels are skipped where they appear on checks.
+# Names individuals as payees: likely (no payee-type column; 1,688 of 3,000 sampled distinct
+# vendor names are not classified as organizations, 2026-12-09).
+source_id: de.dof.checkbook
+state: DE
+jurisdiction: "10"
+portal: https://data.delaware.gov
+dataset: 5s6n-7hpx
+id_prefix: "DE-DOF:"
+payee:
+  name: vendor
+amount: amount
+date: check_date
+partition: {by: month, field: check_date}
+where: "check_number IS NULL OR check_number != 'PAYROLL'"
+keep: [department, division, category, check_number]
+skip_names: [EMPLOYEE COMPENSATION, OTHER EMPLOYMENT COSTS BENEFITS, RESTITUTION]
+pii_fields: [vendor]
+terms:
+  url: https://data.delaware.gov/d/5s6n-7hpx
+  summary: >-
+    Public Domain (dataset license field, read 2026-12-09). Delaware open data portal
+    (Socrata), Department of Finance; free, no login. robots.txt allows /resource/
+    (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

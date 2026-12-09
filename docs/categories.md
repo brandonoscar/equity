@@ -22,7 +22,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
 | 16 | `charged_off_business_loans` Charged-off business loans | yes | 3 | 1 | 2 | — |
-| 17 | `government_receivables` Government receivables | yes | 1 | 1 | 1 | — |
+| 17 | `government_receivables` Government receivables | yes | 18 | 15 | 2 | — |
 | 18 | `patents_trademarks` Patents and trademarks | no source yet | 0 | 0 | 1 | — |
 
 ## Gaps
@@ -208,13 +208,14 @@ A federally guaranteed business loan the lender charged off, or a federal loan s
 
 ## 17. Government receivables (`government_receivables`)
 
-Federal awards (contracts, grants, loans, direct payments) to the debtor, which may be owed or paid to it.
+Federal awards (contracts, grants, loans, direct payments) and state, county, city or public-authority payments and contracts to the debtor, which may be owed or paid to it.
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `federal_award_recipient` | source_records | ok | `us.usaspending.recipients` | US |
+| `government_payee` | source_records | ok | `ca.los_angeles.checkbook`, `ct.osc.open_expenditures`, `de.dof.checkbook`, `ga.fulton.vendor_payments`, `il.chicago.payments`, `il.cook.check_register`, `la.baton_rouge.open_checkbook`, `md.comptroller.payments`, `md.montgomery.county_spending`, `mo.oa.state_expenditures_2025`, `nj.treasury.agency_purchasing`, `ny.abo.procurement_local_authorities` and 5 more | CA, CT, DE, GA, IL, LA, MD, MO, NJ, NY, OH, OR, TX, VT |
 
-An award is not proof money is still owed. No state contract or vendor-payment source is loaded.
+An award or payment is not proof money is still owed: checkbooks show money paid (a payee a government keeps paying), and only the NY authority procurement reports publish a contract's outstanding balance. Payee lists come from config/vendor_payments (Socrata).
 
 ## 18. Patents and trademarks (`patents_trademarks`)
 

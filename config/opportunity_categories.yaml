@@ -363,12 +363,24 @@ categories:
 
   - id: government_receivables
     label: Government receivables
-    definition: Federal awards (contracts, grants, loans, direct payments) to the debtor, which may be owed or paid to it.
+    definition: Federal awards (contracts, grants, loans, direct payments) and state, county, city or public-authority payments and contracts to the debtor, which may be owed or paid to it.
     selectors:
       - rule: federal_award_recipient
         kind: source_records
         sources: [us.usaspending.recipients]
-    note: An award is not proof money is still owed. No state contract or vendor-payment source is loaded.
+      - rule: government_payee
+        kind: source_records
+        sources: [ny.abo.procurement_state_authorities, ny.abo.procurement_local_authorities,
+                  ct.osc.open_expenditures, de.dof.checkbook, vt.finance.vendor_payments,
+                  or.das.agency_expenditures, md.comptroller.payments,
+                  mo.oa.state_expenditures_2025, nj.treasury.agency_purchasing,
+                  il.chicago.payments, il.cook.check_register, oh.cincinnati.vendor_payments,
+                  ca.los_angeles.checkbook, tx.austin.echeckbook, md.montgomery.county_spending,
+                  la.baton_rouge.open_checkbook, ga.fulton.vendor_payments]
+    note: >-
+      An award or payment is not proof money is still owed: checkbooks show money paid (a payee
+      a government keeps paying), and only the NY authority procurement reports publish a
+      contract's outstanding balance. Payee lists come from config/vendor_payments (Socrata).
 
   - id: patents_trademarks
     label: Patents and trademarks

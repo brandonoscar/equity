@@ -192,6 +192,18 @@ rules:
             il.cook.bor_appeal_decisions, il.cook.assessor_appeals, oh.clermont.bor_appeals]
     every_hours: 720
     mode: rebuild
+  # Government payee lists (state, county and city checkbooks, NY authority procurement
+  # reports; config/vendor_payments): updated daily to yearly, rebuilt monthly. The plan is
+  # made again each time, so a new month, fiscal year or quarter becomes a new partition.
+  - match: [ny.abo.procurement_state_authorities, ny.abo.procurement_local_authorities,
+            ct.osc.open_expenditures, de.dof.checkbook, vt.finance.vendor_payments,
+            or.das.agency_expenditures, md.comptroller.payments, mo.oa.state_expenditures_2025,
+            nj.treasury.agency_purchasing, il.chicago.payments, il.cook.check_register,
+            oh.cincinnati.vendor_payments, ca.los_angeles.checkbook, tx.austin.echeckbook,
+            md.montgomery.county_spending, la.baton_rouge.open_checkbook,
+            ga.fulton.vendor_payments]
+    every_hours: 720
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24

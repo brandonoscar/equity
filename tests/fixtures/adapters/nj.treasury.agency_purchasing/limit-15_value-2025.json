@@ -1,0 +1,131 @@
+{
+ "dataset": "ubnu-tqu7",
+ "label": "V-2025",
+ "part": {
+  "value": "2025"
+ },
+ "portal": "https://data.nj.gov",
+ "rows": [
+  {
+   "commodity_sector_desc": "Addressing, Copying, Mimeograph, And Duplicating Machine Supplies: Chemicals, Inks, Paper, Etc.",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER E9D386 CORP",
+   "ytd_amt": "25840.44"
+  },
+  {
+   "commodity_sector_desc": "Air Conditioning, Heating, And Ventilating Equipment, Parts And Accessories",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 748884",
+   "ytd_amt": "3634.74"
+  },
+  {
+   "commodity_sector_desc": "Building Maintenance, Installation And Repair Services",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 47234D",
+   "ytd_amt": "78.7"
+  },
+  {
+   "commodity_sector_desc": "Chemical Raw Materials (In Large Quantities Primarily For Manufacturing Janitorial And Laundry Produ",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 748884",
+   "ytd_amt": "349.56"
+  },
+  {
+   "commodity_sector_desc": "Clothing, Textiles, Laundry Equipment, And Supplies",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 6C4A39",
+   "ytd_amt": "616"
+  },
+  {
+   "commodity_sector_desc": "Communications And Media Related Services",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 43A5F9",
+   "ytd_amt": "45902"
+  },
+  {
+   "commodity_sector_desc": "Communications And Media Related Services",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER DBD13E LLC",
+   "ytd_amt": "117000"
+  },
+  {
+   "commodity_sector_desc": "Communications And Media Related Services",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER C3AA33 LLC",
+   "ytd_amt": "509447.41"
+  },
+  {
+   "commodity_sector_desc": "Computer Hardware And Peripherals For Microcomputers",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER CF2946 LP",
+   "ytd_amt": "83013.31"
+  },
+  {
+   "commodity_sector_desc": "Computer Software For Mainframes And Servers, Preprogrammed",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 7D5629 INC",
+   "ytd_amt": "32246.39"
+  },
+  {
+   "commodity_sector_desc": "Computer Software For Microcomputers, Systems, Including Cloud-Based (Preprogrammed)",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER CF2946 LP",
+   "ytd_amt": "357544.59"
+  },
+  {
+   "commodity_sector_desc": "Computer Software For Microcomputers, Systems, Including Cloud-Based (Preprogrammed)",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 86AC03 INC",
+   "ytd_amt": "93054.69"
+  },
+  {
+   "commodity_sector_desc": "Computer Software For Microcomputers, Systems, Including Cloud-Based (Preprogrammed)",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 553491 CORP",
+   "ytd_amt": "146994.44"
+  },
+  {
+   "commodity_sector_desc": "Consulting Services",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER E1F6D2 INC",
+   "ytd_amt": "1486025.27"
+  },
+  {
+   "commodity_sector_desc": "Controlling, Indicating, Measuring, Monitoring, And Recording Instruments And Supplies",
+   "department_agency_desc": "AGRICULTURE",
+   "fiscal_year": "2025",
+   "fy_through_date": "30-Jun-25",
+   "vendor_name": "TESTOWNER 748884",
+   "ytd_amt": "486.72"
+  }
+ ],
+ "where": "fiscal_year = 2025"
+}

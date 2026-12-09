@@ -1,0 +1,131 @@
+{
+ "dataset": "fzgp-ixr3",
+ "label": "ALL",
+ "part": {
+  "all": "1"
+ },
+ "portal": "https://data.mo.gov",
+ "rows": [
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "BUILDING LEASE PAYMENTS",
+   "detail_description": "LEASEHOLD IMPROVEMENTS, OPERATING",
+   "fiscal_year": "2025",
+   "payments_total": "17234",
+   "vendor_name": "TESTOWNER 47CFA0 LLC"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "BUILDING LEASE PAYMENTS",
+   "detail_description": "MEETING ROOM/EXHIBIT SPACE RENTALS",
+   "fiscal_year": "2025",
+   "payments_total": "450",
+   "vendor_name": "TESTOWNER 4DCFDF LLC"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "BUILDING LEASE PAYMENTS",
+   "detail_description": "MEETING ROOM/EXHIBIT SPACE RENTALS",
+   "fiscal_year": "2025",
+   "payments_total": "400",
+   "vendor_name": "TESTOWNER 8FCBBD"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "BUILDING LEASE PAYMENTS",
+   "detail_description": "MEETING ROOM/EXHIBIT SPACE RENTALS",
+   "fiscal_year": "2025",
+   "payments_total": "17650",
+   "vendor_name": "TESTOWNER F83984"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "BUILDING LEASE PAYMENTS",
+   "detail_description": "MEETING ROOM/EXHIBIT SPACE RENTALS",
+   "fiscal_year": "2025",
+   "payments_total": "2519.92",
+   "vendor_name": "PROCUREMENT CARD PAYMENT"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "AUDIO/VIDEO CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "391.39",
+   "vendor_name": "PROCUREMENT CARD PAYMENT"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "240",
+   "vendor_name": "TESTOWNER 3339A4"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "240",
+   "vendor_name": "TESTOWNER 2D7EDE"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "240",
+   "vendor_name": "TESTOWNER D75624"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "240",
+   "vendor_name": "TESTOWNER 23A51E"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "100",
+   "vendor_name": "TESTOWNER FE10A1"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "220",
+   "vendor_name": "TESTOWNER FCAF8A"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "240",
+   "vendor_name": "TESTOWNER 527DD4"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "220",
+   "vendor_name": "TESTOWNER E44CC0"
+  },
+  {
+   "agency_name": "AGRICULTURE",
+   "category_description": "COMMUNICATION SERVICE & SUPPLIES",
+   "detail_description": "INTERNET CHARGES",
+   "fiscal_year": "2025",
+   "payments_total": "180",
+   "vendor_name": "TESTOWNER 846A09"
+  }
+ ],
+ "where": "1=1"
+}
