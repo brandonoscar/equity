@@ -73,7 +73,8 @@ PARCEL_SPECIFIC = frozenset({"MORTGAGE", "DEED_OF_TRUST", "MECHANICS_LIEN", "HOA
 # or the amount it releases or assigns, which is the target's principal, not its own).
 NO_PRINCIPAL = frozenset({"RELEASE", "PARTIAL_RELEASE", "ASSIGNMENT", "SUBSTITUTE_TRUSTEE",
                           "COURT_ORDER", "AFFIDAVIT"})  # fmt: skip
-PII_FIELDS: tuple[str, ...] = ("party1", "party2", "grantors", "grantees", "legal")
+# legal descriptions are scrubbed to a placeholder lot in scrub_fixture
+PII_FIELDS: tuple[str, ...] = ("party1", "party2", "grantors", "grantees")
 
 _DAY_ROW = re.compile(
     r"avEntry=(\d+)&avYear=(\d{4})\"[^>]*>[^<]*</a>.*?<td>([^<]*)<br></td>\s*"

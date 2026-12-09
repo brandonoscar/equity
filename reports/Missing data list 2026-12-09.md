@@ -61,11 +61,19 @@ Still failing every 6 hours (configs need fixing, not new data):
 
 - **Loaded today:** EIA-860 (every US power plant of 1 MW+, its operator and its owners with
   addresses, 24,295 records).
-- **Not loaded, free, worth checking next** (licences not yet read):
-  - EIA-860M monthly: planned and proposed plants (where new generation is going).
-  - LBNL "Queued Up": every generation project in a grid interconnection queue, by county.
-  - PNNL IM3 data center atlas: US data center locations.
-  - FEMA flood zones (NFHL), Opportunity Zones, EPA FRS facility registry.
+- **Checked 2026-12-09, not loaded yet:**
+
+  | Dataset | Free, no login | Terms | Rows | Owner / street / county / lat-lon |
+  |---|---|---|---|---|
+  | EIA-860M (planned and operating generators, monthly XLSX) | yes | public domain | 2,325 planned, 28,552 operating | owner yes / no / yes / yes |
+  | EPA FRS national facility registry (1.37 GB zip) | yes | public domain (data licence) | 5.4M facilities | org file / yes / yes / yes (4.3M); its CONTACT file has personal names: leave out |
+  | CDFI Opportunity Zones 2026 tract list (XLSX) | yes | no licence stated | 6,576 tracts | tract, county only |
+  | FEMA flood zones (county zips) | yes | "acknowledgement appreciated" | 2,676 county packages | polygons; robots disallows the REST service and `?` links, not the direct zips |
+  | PNNL data center atlas | GeoJSON copy only; official files need a CLI | ODbL (share-alike: owner decision) | 1,850 sites | operator on 1,199 / no / yes / yes |
+  | LBNL interconnection queues | no: Cloudflare challenge | CC BY 4.0 | ~8,200 active projects | not confirmed |
+
+  Best next build: EIA-860M (planned plants) and EPA FRS (every regulated facility, by
+  operator, with coordinates).
 - What these enable: "a parcel within N miles of a planned plant or data center whose owner has
   an open judgment or tax delinquency". The geometry joins need parcel centroids, which most
   parcel layers have.
