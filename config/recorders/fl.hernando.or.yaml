@@ -25,19 +25,22 @@
 #    debt buyer) against a consumer, but the index does not say what the paper is.
 #  - LIEN is STATUTORY_LIEN; Department of Revenue tax warrants are filed under it too.
 #  - GOVERNMENT (county development services against owners: code liens?) is OTHER.
-#  - Every X-suffixed description, marriage, death and probate records are not loaded at
-#    all (data minimization, as Hillsborough's family-law codes).
+#  - Death certificates and military discharges are not loaded at all (data minimization).
+#  - X-suffixed (family-law) descriptions, marriage and probate records are kept (owner
+#    decision 2026-12-09) as OTHER with role 'other' on every party: never a debt.
 consideration_doc_types: []
 # A description that is a known one plus this suffix (JUDGMENTX, ORDERX2, COURT PAPER X2) is a
-# family-law filing: not loaded.
+# family-law filing: loaded as OTHER with role 'other'.
 family_suffix: "\\s*X\\s*\\d*$"
 # A trailing variant number (DEED1, MORTGAGE2) is dropped before the lookup.
 variant_suffix: "\\d+$"
 exclude_patterns:
-  - "^MARRIAGE"
   - "^DEATH CERTIFICATE"
-  - "^PROBATE DOCUMENTS"
   - "^MILITARY DISCHARGE"
+# Loaded as OTHER with role 'other' on every party.
+other_patterns:
+  - "^MARRIAGE"
+  - "^PROBATE DOCUMENTS"
 # Legal-description placeholder the clerk writes when no lot/block/subdivision was indexed.
 empty_legal: "L Blk Un Sub S T R"
 descriptions:

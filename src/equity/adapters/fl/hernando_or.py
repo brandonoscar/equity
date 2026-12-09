@@ -60,6 +60,7 @@ class HernandoConfig:
     family_suffix: re.Pattern[str]
     variant_suffix: re.Pattern[str]
     exclude_patterns: tuple[re.Pattern[str], ...]
+    other_patterns: tuple[re.Pattern[str], ...]
     empty_legal: str
     terms: Mapping[str, Any]
 
@@ -78,21 +79,31 @@ def load_config() -> HernandoConfig:
         family_suffix=re.compile(d["family_suffix"]),
         variant_suffix=re.compile(d["variant_suffix"]),
         exclude_patterns=tuple(re.compile(p) for p in d["exclude_patterns"]),
+        other_patterns=tuple(re.compile(p) for p in d.get("other_patterns") or ()),
         empty_legal=" ".join(str(d["empty_legal"]).split()),
         terms=dict(d["terms"]),
     )
 
 
+OTHER = OrCode("OTHER", "other", "other")
+
+
 def lookup(cfg: HernandoConfig, description: str) -> OrCode | str | None:
-    """A description's mapping; 'excluded' when it is never loaded; None when unknown."""
+    """A description's mapping; 'excluded' when it is never loaded; None when unknown.
+
+    Marriage, probate and family-law filings (a known description plus the family suffix)
+    load as OTHER with role 'other', so they never carry a debtor role.
+    """
     desc = " ".join(description.upper().split())
     if desc in cfg.descriptions:
         return cfg.descriptions[desc]
     if any(p.search(desc) for p in cfg.exclude_patterns):
         return "excluded"
+    if any(p.search(desc) for p in cfg.other_patterns):
+        return OTHER
     base = cfg.family_suffix.sub("", desc)
     if base != desc and cfg.variant_suffix.sub("", base).strip() in cfg.descriptions:
-        return "excluded"
+        return OTHER
     return cfg.descriptions.get(cfg.variant_suffix.sub("", desc).strip())
 
 
@@ -245,7 +256,7 @@ class HernandoOfficialRecords(Adapter):
             return
         if spec is None:
             yield issue("unknown_doc_code", description=desc)
-            spec = OrCode("OTHER", "other", "other")
+            spec = OTHER
         legal = sorted({r["LegalDescription"] for r in group} - {"", cfg.empty_legal})
         uid = f"{self.source_id}:{inst}"
         yield ctx.fact(

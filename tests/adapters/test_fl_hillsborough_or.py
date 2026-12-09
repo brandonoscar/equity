@@ -1,4 +1,4 @@
-"""Hillsborough Official Records daily index: parsing, mapping, exclusions. Offline."""
+"""Hillsborough Official Records daily index: parsing, mapping, kept and excluded rows. Offline."""
 
 from __future__ import annotations
 
@@ -58,8 +58,20 @@ def test_fixture() -> None:
     assert t["instrument"] > 0 and t["party"] == t["instrument_party"]
     types = Counter(r.row["doc_type"] for r in rows if r.table == "instrument")
     assert types["JUDGMENT_LIEN"] > 0
+    family = {
+        r.row["instrument_uid"]: r.row["doc_type"]
+        for r in rows
+        if r.table == "instrument" and r.row["doc_type_raw"] in {"DRCP", "DRJUD", "ODNPFL"}
+    }
+    assert family and set(family.values()) == {"OTHER"}  # family-law papers load as OTHER
+    roles = {
+        r.row["role"]
+        for r in rows
+        if r.table == "instrument_party" and r.row["instrument_uid"] in family
+    }
+    assert roles <= {"other"}  # and never carry a debtor role
     raw = {r.row["doc_type_raw"] for r in rows if r.table == "instrument"}
-    assert not raw & {"DRCP", "DRJUD", "DC"}  # family and vital records are never loaded
+    assert "DC" not in raw  # death certificates are never loaded
 
 
 def test_judgment_roles_seq_and_dedup() -> None:
@@ -82,11 +94,14 @@ def test_deed_consideration_and_exclusions() -> None:
                   _d("13", "MTG", consideration="5")],
                  [_p("11", 1, "FRM", "A B"), _p("12", 1, "FRM", "C D")])  # fmt: skip
     inst = {r["instrument_number"]: r for t, r in rows if t == "instrument"}
-    assert set(inst) == {"10", "13"}
+    assert set(inst) == {"10", "11", "13"}  # the death certificate (12) is never loaded
     assert inst["10"]["consideration"] == Decimal("185000.00")
     assert inst["13"]["consideration"] is None  # amounts are read only for deeds
-    assert not [r for t, r in rows if t == "party"]
-    assert [r["record_key"] for t, r in rows if t == "source_record"] == ["10", "13"]
+    assert inst["11"]["doc_type"] == "OTHER"  # a marriage record, whatever its code
+    assert [r["raw_name"] for t, r in rows if t == "party"] == ["A B"]
+    assert [r["role"] for t, r in rows if t == "instrument_party"] == ["other"]
+    assert [r["record_key"] for t, r in rows if t == "source_record"] == ["10", "11", "13"]
+    assert not [r for t, r in rows if t == "data_issue"]
 
 
 def test_bad_rows_become_issues() -> None:

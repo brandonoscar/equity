@@ -14,8 +14,13 @@
 source_id: fl.citrus.civil
 base_url: https://apps.citrusclerk.org/BulkDataExport/
 # Court types requested: circuit civil, circuit civil miscellaneous, county civil, small
-# claims. (Probate, family, criminal and traffic types are never requested.)
-court_types: [CA, CAM, CC, SC]
+# claims, probate (CP) and domestic relations (DR). Criminal and traffic types are never
+# requested.
+court_types: [CA, CAM, CC, SC, CP, DR]
+# Probate and domestic relations cases (owner decision 2026-12-09) load as a case with every
+# party 'other' and nothing else: no docket entries, judgments or clock events, so they never
+# make a debtor or a suit before a transfer.
+other_role_court_types: [CP, DR]
 # Lake partitions: one per calendar month of DISPOSITION date, first_month to yesterday,
 # newest first. Each case appears once, in the month of its (latest) disposition.
 # TODO(Brandon): Florida judgment liens last 10 years, re-recordable for 20 (Fla. Stat.

@@ -12,9 +12,11 @@
 # These are new filings (no judgments). They give the parties' street addresses, so a
 # judgment debtor named in the Official Records index can be tied to a mailing address.
 #
-# Only these case type codes are loaded; DR (domestic relations) rows are dropped at fetch
-# time and never stored (data minimization).
-case_type_codes: [CA, CC, SC]
+# Only these case type codes are loaded; other rows are dropped at fetch time and never
+# stored (data minimization). DR (domestic relations) is kept (owner decision 2026-12-09)
+# with every party as 'other': a divorce never makes a debtor or a suit before a transfer.
+case_type_codes: [CA, CC, SC, DR]
+other_role_case_types: [DR]
 # Party Type -> case_party role; other types become 'other'.
 # TODO(Brandon): confirm "Third Party" -> other.
 party_roles:

@@ -15,9 +15,12 @@
 # and mortgages FROM is the grantor / borrower.
 #
 # TODO(Brandon): confirm every mapping. In particular:
-#  - JUD and CCJ are JUDGMENT_LIEN (Fla. Stat. 55.10 conditions not checked). JUD rows whose
-#    description is a family-court case number (FD/DR) are not loaded; neither are CJD/CS
-#    (criminal judgments and cost liens: State of Florida v. defendant, CF case numbers).
+#  - JUD and CCJ are JUDGMENT_LIEN (Fla. Stat. 55.10 conditions not checked). Documents whose
+#    description is a family-court case number (FD/DR) and marriage records (MAR) are kept
+#    (owner decision 2026-12-09) as OTHER with role 'other' on every party: never a debt.
+#    Dependency (DP) case papers, death certificates (DC), military discharges (MIL) and
+#    CJD/CS (criminal judgments and cost liens: State of Florida v. defendant, CF case
+#    numbers) are not loaded.
 #  - CCP (certified copy, county civil case numbers in the samples) is OTHER with
 #    creditor/debtor roles.
 #  - The "$amount" in a judgment's or lien's description becomes principal_amount
@@ -25,13 +28,19 @@
 first_history_year: 2006
 amount_doc_types: [JUDGMENT_LIEN, STATUTORY_LIEN]
 consideration_doc_types: []
-exclude_codes: [DC, MAR, MIL, CJD, CS, PAS, MFS, BIL, INT, CPY, MSC, DDS, TD1, TDP, FM1, FM2,
+exclude_codes: [DC, MIL, CJD, CS, PAS, MFS, BIL, INT, CPY, MSC, DDS, TD1, TDP, FM1, FM2,
                 NSF, HRS, ADS, FCS, FJW, CBD, POS, TDU]
-# Family-court case numbers (e.g. 25-885-FD-54, 2019-FD-1109, 2024-DR-12): such documents
-# are not loaded at all (data minimization).
+# Dependency case numbers (e.g. 2024-DP-12): such documents are not loaded at all (data
+# minimization).
 exclude_description_patterns:
-  - "\\b\\d{2,4}-?(?:\\d+-?)?(?:FD|DR|DP)\\b"
-  - "\\b\\d{2,4}-?(?:\\d+-?)?(?:FD|DR|DP)-?\\d+"
+  - "\\b\\d{2,4}-?(?:\\d+-?)?DP\\b"
+  - "\\b\\d{2,4}-?(?:\\d+-?)?DP-?\\d+"
+# Marriage records and family-court case numbers (e.g. 25-885-FD-54, 2019-FD-1109,
+# 2024-DR-12): loaded as OTHER with role 'other' on every party.
+other_codes: [MAR]
+other_description_patterns:
+  - "\\b\\d{2,4}-?(?:\\d+-?)?(?:FD|DR)\\b"
+  - "\\b\\d{2,4}-?(?:\\d+-?)?(?:FD|DR)-?\\d+"
 codes:
   JUD: {doc_type: JUDGMENT_LIEN, frm: creditor, to: debtor}
   CCJ: {doc_type: JUDGMENT_LIEN, frm: creditor, to: debtor}

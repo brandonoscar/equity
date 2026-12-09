@@ -59,6 +59,9 @@ class OrConfig:
     consideration_doc_types: frozenset[str]
     exclude_codes: frozenset[str]
     exclude_descriptions: frozenset[str]
+    # Descriptions loaded as OTHER with role 'other' whatever their code, so a row such as a
+    # marriage record can never carry a debtor role.
+    other_descriptions: frozenset[str]
 
 
 @cache
@@ -74,6 +77,7 @@ def load_config() -> OrConfig:
         consideration_doc_types=frozenset(data["consideration_doc_types"]),
         exclude_codes=frozenset(data["exclude_codes"]),
         exclude_descriptions=frozenset(data["exclude_descriptions"]),
+        other_descriptions=frozenset(data.get("other_descriptions") or ()),
     )
 
 
@@ -234,14 +238,15 @@ class HillsboroughOfficialRecords(Adapter):
             yield issue("non_add_action", "instrument", action=d["action"])
             return
         recorded_on = _date(d["date"])
-        if not d["code"] or recorded_on is None:
+        other = d["description"] in cfg.other_descriptions
+        if (not d["code"] and not other) or recorded_on is None:
             yield issue("missing_doc_type_or_recorded_date", "instrument",
                         code=d["code"], date=d["date"])  # fmt: skip
             return
         if recorded_on > today:
             yield issue("recorded_after_retrieval", "instrument", recorded=str(recorded_on))
             return
-        spec = cfg.codes.get(d["code"])
+        spec = OrCode("OTHER", "other", "other") if other else cfg.codes.get(d["code"])
         if spec is None:
             yield issue("unknown_doc_code", "instrument", code=d["code"],
                         description=d["description"])  # fmt: skip

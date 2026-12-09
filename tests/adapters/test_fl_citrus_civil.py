@@ -255,7 +255,7 @@ def test_fetch_posts_the_livewire_form_and_keeps_the_zip_tables() -> None:
     comp = payload["components"][0]
     assert payload["_token"] == "tok123" and comp["snapshot"]  # noqa: S105 - test token == '{"data":{}}'
     assert comp["updates"]["form.start_date"] == "2026-10-01"
-    assert comp["updates"]["form.selected_court_types"] == ["CA", "CAM", "CC", "SC"]
+    assert comp["updates"]["form.selected_court_types"] == ["CA", "CAM", "CC", "SC", "CP", "DR"]
     assert comp["calls"][0]["method"] == "submitForm"
     data = json.loads(f.content)
     assert data["from"] == "2026-10-01" and len(data["cases"]) == 1
@@ -419,3 +419,27 @@ def test_a_judgment_has_its_court_level_and_entry_method() -> None:
         "fl.citrus:X4": ("circuit", "default"),
     }
     assert len(judgments) == 3
+
+
+@pytest.mark.parametrize("court_type", ["CP", "DR"])
+def test_probate_and_family_cases_load_without_roles_or_judgments(court_type: str) -> None:
+    case = {**CASE, "UniformCaseNumber": "X6", "CourtType": court_type}
+    dockets = [
+        {
+            "UniformCaseNumber": "X6",
+            "DocketDate": " 2026-10-15 00:00:00",
+            "dockettext": "FINAL JUDGMENT E - RECORDED (OR.3300.100 / 2026069564)",
+        }
+    ]
+    parties = [{**p, "UniformCaseNumber": "X6"} for p in PARTIES]
+    out = _norm(_fetched([case], parties, dockets))
+    assert [c["case_uid"] for c in _of(out, "court_case")] == ["fl.citrus:X6"]
+    assert _of(out, "case_party") and {c["role"] for c in _of(out, "case_party")} == {"other"}
+    for table in (
+        "judgment",
+        "judgment_detail",
+        "judgment_lien_filing",
+        "clock_event",
+        "docket_entry",
+    ):
+        assert not _of(out, table), table

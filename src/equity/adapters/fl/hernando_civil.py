@@ -51,6 +51,9 @@ class CivilConfig:
     case_type_codes: frozenset[str]
     party_roles: Mapping[str, str]
     terms: Mapping[str, Any]
+    # Case types loaded with every party as 'other' (domestic relations): never a defendant,
+    # so such a case never makes a debtor or a suit before a transfer.
+    other_role_case_types: frozenset[str] = frozenset()
 
 
 @cache
@@ -58,7 +61,8 @@ def load_config() -> CivilConfig:
     import yaml
 
     d = yaml.safe_load((CONFIG_DIR / CONFIG).read_text(encoding="utf-8"))
-    return CivilConfig(frozenset(d["case_type_codes"]), dict(d["party_roles"]), dict(d["terms"]))
+    return CivilConfig(frozenset(d["case_type_codes"]), dict(d["party_roles"]), dict(d["terms"]),
+                       frozenset(d.get("other_role_case_types") or ()))  # fmt: skip
 
 
 def us_date(value: str | None) -> date | None:
@@ -190,6 +194,8 @@ class HernandoCivilFilings(Adapter):
             for r in group:
                 name = r.get("PartyName", "")
                 role = cfg.party_roles.get(r.get("PartyType", ""), "other")
+                if r.get("CaseTypeCode") in cfg.other_role_case_types:
+                    role = "other"
                 if not name or (role, clean(name)) in seen:
                     continue
                 seen.add((role, clean(name)))

@@ -17,10 +17,13 @@
 #    satisfactions alike.
 #  - The index has no parcel id: instruments link to parcels only through a later
 #    legal-description or owner-name step.
-#  - exclude: family-law and vital records are not loaded at all (data minimization).
+#  - exclude: death certificates are not loaded at all (data minimization).
+#  - Marriage records and family-law court papers are kept (owner decision 2026-12-09) as
+#    OTHER with role 'other' on every party, so they never count as a debt.
 consideration_doc_types: [DEED]
-exclude_codes: [DC, DRCP, DRJUD, ODNPFL]
-exclude_descriptions: [MARRIAGE RECORD, DEATH CERTIFICATE]
+exclude_codes: [DC]
+exclude_descriptions: [DEATH CERTIFICATE]
+other_descriptions: [MARRIAGE RECORD]
 codes:
   JUD: {doc_type: JUDGMENT_LIEN, frm: creditor, to: debtor}
   CCJ: {doc_type: JUDGMENT_LIEN, frm: creditor, to: debtor}
@@ -44,6 +47,9 @@ codes:
   ORD: {doc_type: COURT_ORDER, frm: other, to: other}
   COHOME: {doc_type: COURT_ORDER, frm: other, to: other}
   CP: {doc_type: OTHER, frm: other, to: other}
+  DRCP: {doc_type: OTHER, frm: other, to: other}
+  DRJUD: {doc_type: OTHER, frm: other, to: other}
+  ODNPFL: {doc_type: OTHER, frm: other, to: other}
   AFF: {doc_type: AFFIDAVIT, frm: other, to: other}
   POA: {doc_type: POWER_OF_ATTORNEY, frm: other, to: other}
   EAS: {doc_type: OTHER, frm: grantor, to: grantee}

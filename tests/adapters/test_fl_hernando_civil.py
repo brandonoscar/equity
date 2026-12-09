@@ -56,7 +56,7 @@ def test_helpers() -> None:
     assert us_date("11/19/2026") == date(2026, 11, 19)
     assert us_date("") is None and us_date("2026-11-19") is None and us_date("13/40/2026") is None
     rows = parse_rows(TEXT, load_config().case_type_codes)
-    assert len(rows) == 5 and all(r["CaseTypeCode"] != "DR" for r in rows)
+    assert len(rows) == 6 and [r["CaseTypeCode"] for r in rows].count("DR") == 1
     assert "Address2" not in rows[0] and rows[1]["PartyName"] == "Ann B Doe"
     names = ["2026-01-02.csv", "Civil Data 2024-04-01 - 2024-07-11.csv", "2024-01-01.csv"]
     assert sorted(names, key=file_key) == [names[1], names[2], names[0]]
@@ -65,15 +65,18 @@ def test_helpers() -> None:
 def test_normalize() -> None:
     out = _norm()
     cases = {c["case_uid"]: c for c in _of(out, "court_case")}
-    assert set(cases) == {"fl.hernando:26000500SCAXMX", "fl.hernando:26000700CAAXMX"}
+    assert set(cases) == {"fl.hernando:26000500SCAXMX", "fl.hernando:26000600DRAXMX",
+                          "fl.hernando:26000700CAAXMX"}  # fmt: skip
     sc = cases["fl.hernando:26000500SCAXMX"]
     assert sc["filed_on"] == date(2026, 11, 19) and sc["status"] == "OPEN"
     assert sc["nature_of_suit"] == "SMALL CLAIMS $500-$2500"
     assert cases["fl.hernando:26000700CAAXMX"]["filed_on"] is None  # after retrieval
     names = {p["party_id"]: p for p in _of(out, "party")}
     roles = sorted((names[c["party_id"]]["raw_name"], c["role"]) for c in _of(out, "case_party"))
+    # A divorce petitioner is 'other': domestic relations cases never name a defendant.
     assert roles == [("Acme Funding LLC", "plaintiff"), ("Ann B Doe", "defendant"),
-                     ("Roe Co", "other"), ("Sam Driver", "plaintiff")]  # fmt: skip
+                     ("Pat Private", "other"), ("Roe Co", "other"),
+                     ("Sam Driver", "plaintiff")]  # fmt: skip
     doe = next(p for p in names.values() if p["raw_name"] == "Ann B Doe")
     addr = {a["address_id"]: a for a in _of(out, "address")}[doe["address_id"]]
     assert addr["zip5"] == "34608" and "APT 3" in addr["line1"]
@@ -113,7 +116,7 @@ def test_fetch_partitions_health() -> None:
     with pytest.raises(ValueError, match="not a civil data"):
         a.fetch(FetchRequest({"file": "../../etc.csv"}))
     report = a.health()
-    assert report.ok and report.detail == "2026-11-20.csv: 5 rows"
+    assert report.ok and report.detail == "2026-11-20.csv: 6 rows"
     assert not _adapter({SITE: (200, "")}).health().ok
     assert not _adapter({SITE: (503, "")}).health().ok
     back = SITE + "data_files/civil_data/Civil%20Data%202024-04-01%20-%202024-07-11.csv"

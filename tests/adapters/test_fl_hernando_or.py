@@ -70,10 +70,13 @@ def test_helpers() -> None:
     assert lookup(cfg, "JUDGMENT") == OrCode("JUDGMENT_LIEN", "creditor", "debtor")
     assert lookup(cfg, "DEED1") == OrCode("DEED", "grantor", "grantee")
     assert lookup(cfg, "AGREEMENT/CONTR DEED3") == OrCode("LAND_CONTRACT", "grantor", "grantee")
+    other = OrCode("OTHER", "other", "other")  # loaded, never with a debtor role
     for family in ("JUDGMENTX", "ORDERX2", "COURT PAPER X2", "AFFIDAVITX1", "RELEASEX1"):
-        assert lookup(cfg, family) == "excluded", family
-    assert lookup(cfg, "MARRIAGE RECORD W/O COURSE") == "excluded"
-    assert lookup(cfg, "PROBATE DOCUMENTS1") == "excluded"
+        assert lookup(cfg, family) == other, family
+    assert lookup(cfg, "MARRIAGE RECORD W/O COURSE") == other
+    assert lookup(cfg, "PROBATE DOCUMENTS1") == other
+    assert lookup(cfg, "DEATH CERTIFICATE") == "excluded"
+    assert lookup(cfg, "MILITARY DISCHARGE") == "excluded"
     assert lookup(cfg, "NEW KIND") is None
     assert {c.doc_type for c in cfg.descriptions.values()} <= set(DOC_TYPES)
 
@@ -81,7 +84,7 @@ def test_helpers() -> None:
 def test_normalize() -> None:
     out = _norm()
     inst = {i["instrument_number"]: i for i in _of(out, "instrument")}
-    assert set(inst) == {"2026076273", "2026076275", "2026076276"}
+    assert set(inst) == {"2026076273", "2026076274", "2026076275", "2026076276", "2026076279"}
     j = inst["2026076273"]
     assert j["doc_type"] == "JUDGMENT_LIEN" and j["recorded_on"] == date(2026, 11, 6)
     assert j["book"] == "4783" and j["page"] == "483" and j["book_type"] == "OR"
@@ -97,9 +100,13 @@ def test_normalize() -> None:
     issues = sorted(i["issue_code"] for i in _of(out, "data_issue"))
     assert issues == ["missing_doc_type_or_recorded_date", "recorded_after_retrieval",
                       "unknown_doc_code"]  # fmt: skip
-    # Family-law and marriage records are not loaded at all: no source record either.
-    assert "ROE JOHN" not in names.values() and "MARRIED" not in names.values()
-    assert len(_of(out, "source_record")) == 5
+    # Family-law and marriage records load as OTHER, every party with role 'other'.
+    for kept in ("2026076274", "2026076279"):
+        assert inst[kept]["doc_type"] == "OTHER"
+        assert {p["role"] for p in _of(out, "instrument_party")
+                if p["instrument_uid"].endswith(kept)} == {"other"}  # fmt: skip
+    assert {"ROE JOHN", "ROE JANE", "MARRIED", "PERSON"} <= set(names.values())
+    assert len(_of(out, "source_record")) == 7
 
 
 class FakeTransport:

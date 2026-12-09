@@ -125,6 +125,9 @@ class CitrusConfig:
     terms: Mapping[str, Any]
     court_levels: Mapping[str, str]
     entry_methods: Mapping[str, str]
+    # Court types loaded as a case with every party 'other' and nothing else (no docket
+    # entries, judgments or clock events): probate and domestic relations.
+    other_role_court_types: frozenset[str] = frozenset()
 
 
 @cache
@@ -167,6 +170,7 @@ def load_config() -> CitrusConfig:
         terms=dict(d["terms"]),
         court_levels={str(k): str(v) for k, v in d["court_levels"].items()},
         entry_methods={str(k): str(v) for k, v in d["entry_methods"].items()},
+        other_role_court_types=frozenset(str(c) for c in d.get("other_role_court_types") or ()),
     )
 
 
@@ -480,14 +484,17 @@ class CitrusCivil(Adapter):
             nature_of_suit=" ".join(case.get("CaseType", "").split()) or None,
             filed_on=filed, closed_on=closed, status=status or None,
         )  # fmt: skip
+        family = case.get("CourtType", "").strip() in cfg.other_role_court_types
         seen: set[tuple[str, str]] = set()
         for p in sorted(party_rows, key=canonical_json):
             name = party_name(p)
-            role = cfg.party_roles.get(p.get("Description", ""), "other")
+            role = "other" if family else cfg.party_roles.get(p.get("Description", ""), "other")
             if not name or (role, clean(name)) in seen:
                 continue
             seen.add((role, clean(name)))
             yield from self._party(ctx, uid, role, name, party_address(p.get("ActiveAddress")))
+        if family:
+            return  # probate and family cases: never a judgment, docket entries not kept
         found: dict[str, tuple[date, str, str | None]] = {}
         entries: set[tuple[date, str]] = set()
         for d in docket_rows:

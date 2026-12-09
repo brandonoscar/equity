@@ -66,13 +66,19 @@ def test_helpers() -> None:
     cfg = load_config()
     assert {c.doc_type for c in cfg.codes.values()} <= set(DOC_TYPES)
     assert not set(cfg.codes) & cfg.exclude_codes
+    assert "MAR" in cfg.other_codes and not cfg.other_codes & cfg.exclude_codes
+    for desc, kept in (("25-885-FD-54", True), ("2019-FD-1109", True), ("2024-DR-12", True),
+                       ("2024-DP-12", False), ("LT 29 BLK 11 ILE", False)):  # fmt: skip
+        assert any(p.search(desc) for p in cfg.other_description_patterns) is kept, desc
+    assert any(p.search("2024-DP-12") for p in cfg.exclude_description_patterns)
+    assert not any(p.search("2024-DR-12") for p in cfg.exclude_description_patterns)
 
 
 def test_normalize() -> None:
     out = _norm()
     inst = {i["instrument_number"]: i for i in _of(out, "instrument")}
-    assert set(inst) == {"202654000006", "202654000001", "202654000102", "202654000105",
-                         "202554000105"}  # fmt: skip
+    assert set(inst) == {"202654000006", "202654000001", "202654000100", "202654000102",
+                         "202654000105", "202554000105"}  # fmt: skip
     j = inst["202654000006"]
     assert j["doc_type"] == "JUDGMENT_LIEN" and j["principal_amount"] == Decimal("1622.55")
     assert j["amount_source"] == "index" and j["recorded_on"] == date(2026, 1, 2)
@@ -91,7 +97,15 @@ def test_normalize() -> None:
     roles = sorted((names[p["party_id"]], p["role"]) for p in _of(out, "instrument_party")
                    if p["instrument_uid"].endswith("4000006"))  # fmt: skip
     assert roles == [("DOE ANN", "debtor"), ("LVNV FUNDING LLC", "creditor")]
-    assert "ROE JOHN" not in names.values() and "FLORIDA STATE OF" not in names.values()
+    # A JUD paper in a family-court case loads as OTHER: no debtor role, no amount.
+    fam = inst["202654000100"]
+    assert fam["doc_type"] == "OTHER" and fam["principal_amount"] is None
+    assert sorted(
+        (names[p["party_id"]], p["role"])
+        for p in _of(out, "instrument_party")
+        if p["instrument_uid"].endswith("4000100")
+    ) == [("ROE JOHN", "other")]
+    assert "FLORIDA STATE OF" not in names.values()  # criminal judgments are never loaded
     issues = sorted(i["issue_code"] for i in _of(out, "data_issue"))
     assert issues == ["missing_doc_type_or_recorded_date", "recorded_after_retrieval",
                       "unknown_doc_code"]  # fmt: skip

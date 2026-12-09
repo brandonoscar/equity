@@ -62,6 +62,9 @@ class PutnamConfig:
     amount_doc_types: frozenset[str]
     exclude_codes: frozenset[str]
     exclude_description_patterns: tuple[re.Pattern[str], ...]
+    # Loaded as OTHER with role 'other' on every party (marriage, family-court papers).
+    other_codes: frozenset[str]
+    other_description_patterns: tuple[re.Pattern[str], ...]
     terms: Mapping[str, Any]
 
 
@@ -80,6 +83,10 @@ def load_config() -> PutnamConfig:
         exclude_codes=frozenset(d["exclude_codes"]),
         exclude_description_patterns=tuple(
             re.compile(p) for p in d["exclude_description_patterns"]
+        ),
+        other_codes=frozenset(d.get("other_codes") or ()),
+        other_description_patterns=tuple(
+            re.compile(p) for p in d.get("other_description_patterns") or ()
         ),
         terms=dict(d["terms"]),
     )
@@ -239,11 +246,21 @@ class PutnamOfficialRecords(Adapter):
                 p.search(d) for p in cfg.exclude_description_patterns for d in descs
             ):
                 continue  # never loaded, parties included
-            yield from self._document(fetched, today, inst, group)
+            other = code in cfg.other_codes or any(
+                p.search(d) for p in cfg.other_description_patterns for d in descs
+            )
+            yield from self._document(fetched, today, inst, group, other=other)
 
     def _document(
-        self, fetched: Fetched, today: date, inst: str, group: list[dict[str, str]]
+        self,
+        fetched: Fetched,
+        today: date,
+        inst: str,
+        group: list[dict[str, str]],
+        *,
+        other: bool = False,
     ) -> Iterator[NormalizedRow]:
+        """One instrument. other=True: OTHER with role 'other', never a debtor role."""
         cfg = self.config
         first = group[0]
         ctx = RecordContext(fetched, COUNTY, inst, "or_document", group)
@@ -261,7 +278,7 @@ class PutnamOfficialRecords(Adapter):
         if recorded_on > today:
             yield issue("recorded_after_retrieval", recorded=str(recorded_on))
             return
-        spec = cfg.codes.get(code)
+        spec = OrCode("OTHER", "other", "other") if other else cfg.codes.get(code)
         if spec is None:
             yield issue("unknown_doc_code", code=code)
             spec = OrCode("OTHER", "other", "other")
