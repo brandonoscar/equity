@@ -1,6 +1,6 @@
 # State rule tables: New England (CT, MA, ME, NH, RI, VT)
 
-Research for the draft rule fragments (26 keys per state), done 2026-12-05. These are drafts for Trey to approve. Every rule has `approved_by: null`. The fragments are in the session scratchpad (`sr/frag/<ST>.yaml`) and pass `check_frag.py`. Every quote in CT, MA, ME, RI and VT was checked by script against the statute text downloaded that day. NH is the exception (see below).
+Research for the draft rule fragments (26 keys per state), done 2026-12-05. These are drafts for the buyer to approve. Every rule has `approved_by: null`. The fragments are in the session scratchpad (`sr/frag/<ST>.yaml`) and pass `check_frag.py`. Every quote in CT, MA, ME, RI and VT was checked by script against the statute text downloaded that day. NH is the exception (see below).
 
 ## Summary of lien method codes
 
@@ -34,7 +34,7 @@ In five of the six states (all but MA and NH), scope is the town or the registry
 - Fix: the missing GoDaddy G2 intermediate was fetched from certs.godaddy.com and added to a local CA bundle. TLS verification stayed on.
 - Justia, FindLaw and syfert returned 403 to curl. FindLaw was read once through WebFetch (current as of 2025-01-01), but no quote in the file comes from it.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - Is 37-3a post-judgment interest discretionary ("may be recovered")? That is case law, not read.
 - Does 52-590 (absence tolling, capped at 7 years) reach the 52-598 execution periods?
 - Federal judgments: the only authority found is the 52-380a annotation citing 78 Conn. App. 305 (procedures apply to federal liens under 28 U.S.C. 1962). The case was not read.
@@ -55,7 +55,7 @@ In five of the six states (all but MA and NH), scope is the town or the registry
 
 **Not reached or not researched:** c. 197 (estate claims), c. 231 s. 6I, Boston ordinances, and a judgment-assignment rule.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Homestead amount.** The current c. 188 s. 1 text defines the declared homestead exemption as **$1,000,000**. exemptions_proposed.yaml and sol_proposed.yaml say $500,000. The amending act was not traced. The automatic $125,000 matches.
 - Should MA be X or E? I chose X: a deposited execution copy starts a levy, not a standing lien.
 - Does c. 36 s. 24 ("any other federal lien") cover a private party's federal judgment?
@@ -73,7 +73,7 @@ In five of the six states (all but MA and NH), scope is the town or the registry
 
 **Not researched:** judgment assignment, Title 18-C death rules, Portland ordinances, Title 13 religious-society chapters (searched by web only), and the CPI-adjusted 4422 figures (the Supreme Judicial Court publication was not read).
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Lien term.** Execution liens created on or after 2020-09-01 last **10 years**, renewable once for 10 (4651-A(9-A), P.L. 2019 c. 622). Liens from 2001-2020 last 20 years. This settles the gap left in sol_proposed.yaml.
 - A lien is void if the debtor is not sent notice within 20 days (4651-A(5)). Recorded data alone may not show this.
 - Homestead stays a conflict. Statute base amounts are $80,000 / $160,000, with the higher amount for 60+ or disabled debtors, CPI-adjusted every 3 years from 2024. NCLC's tiers ($94,300 / $188,550, minor dependents in the higher tier) do not match the statute's grouping: minor dependents fall in paragraph A. Paragraph E caps the exemption at the amount in force when the lien was recorded.
@@ -95,7 +95,7 @@ In five of the six states (all but MA and NH), scope is the town or the registry
 
 **Not found or not researched:** a foreclosure-surplus statute (none in RSA 479 per the tool), judgment assignment, municipal administrative judgments, and bankruptcy tolling.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - The 356-B:46 six-month condo priority depends on notice conditions that were summarised, not quoted.
 - Does RSA 306:7 (church consent to convey church lands) limit an execution sale?
 - RSA 480:1 now says $400,000 and requires 12 months' residence. It matches exemptions_proposed.yaml.
@@ -115,7 +115,7 @@ In five of the six states (all but MA and NH), scope is the town or the registry
 - A religious-property statute (web search found only the general nonprofit rule, 7-6-49, not read).
 - Judgment assignment and Providence ordinances.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - Should RI be E rather than X? (See the table.)
 - A levy against one spouse in entireties property is excluded from the 20-year discharge (9-26-33). How long does such a levy last?
 - **New rule:** from 2026-01-01, no execution may be filed against a principal residence for medical debt (9-25-3, P.L. 2025 ch. 300/301).
@@ -135,7 +135,7 @@ In five of the six states (all but MA and NH), scope is the town or the registry
 - Religious-property or burial-lot exemptions.
 - Judgment assignment. TBE is from case law via exemptions_proposed.yaml; no statute was read.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - The lien runs 8 years from the final judgment. A renewed judgment relates back if the renewal complaint was recorded within the 8 years (2903(b)). That matches sol_proposed.yaml.
 - Vermont has no tax-sale surplus statute in the text read. What is its post-Tyler status?
 - Does 12 V.S.A. 556 (stay by injunction) reach a bankruptcy stay?
