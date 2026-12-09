@@ -1,26 +1,19 @@
 # Virginia Department of Professional and Occupational Regulation (DPOR) regulant lists
 # (dpor.virginia.gov/RegulantLists, refreshed every 5 business days, last 2026-11-30): one
-# tab-delimited file with a header per board and licence type (contractors, real estate,
-# appraisers, architects and engineers, tradesmen, cosmetology...). Columns: board,
-# occupation, certificate number, individual name ('FIRST M LAST'), business name, address
-# of record, expiration and certification dates, licence rank and specialty, e-mail. The
-# "__crnt" and "_act" files are current and active licences; the "_inact" (inactive real
-# estate and fair-housing) files are left out because the file carries no status column.
+# tab-delimited file with a header per board and licence type (appraisers, architects and
+# engineers, cosmetology, ...). Columns: board, occupation, certificate number, individual
+# name ('FIRST M LAST'), business name, address of record, expiration and certification
+# dates, licence rank and specialty, e-mail. The "__crnt" and "_act" files are current and
+# active licences; the "_inact" (inactive real estate and fair-housing) files are left out
+# because the file carries no status column. The Board for Contractors, Real Estate Board and
+# Common Interest Community Board files are read by va.dpor.contractors, va.dpor.real_estate
+# and va.dpor.common_interest, so they are not listed here (no licence is loaded twice).
 source_id: va.dpor.regulants
 state: VA
 jurisdiction: "51"
 fetch: csv
 urls:
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0211__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225a_act.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225o_act.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225p_act.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225s_act.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226b__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226f__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226l__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226o__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0227__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0230__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0401__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0402__crnt.txt
@@ -32,14 +25,10 @@ urls:
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0408__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0412__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0413__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0501__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0510__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0515__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0516__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0517__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0524__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0525__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0550__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0631__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0632__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0701__crnt.txt
@@ -111,14 +100,7 @@ urls:
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/1965__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2101__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2102__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2701__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2703__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2705a__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2705b__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2705c__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2707__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2709__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2710__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2717__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2718__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/2719__crnt.txt
@@ -154,15 +136,9 @@ urls:
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/3380__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/3401__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/3402__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4001c_act__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4001g_act__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4001l_act__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4002__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4003__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4004__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4005__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4008__crnt.txt
-  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4009__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4101__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4102__crnt.txt
   - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4103__crnt.txt
@@ -184,6 +160,8 @@ urls:
 delimiter: "\t"
 encoding: latin-1
 chunk_bytes: 16000000
+# A tab typed inside a business name leaves one cell too many: joined back into the name.
+overflow: {into: BUSINESS NAME, sep: " "}
 key: "CERTIFICATE #"
 record_key: [BOARD, OCCUPATION, "CERTIFICATE #"]
 id_prefix: "VA-DPOR:"

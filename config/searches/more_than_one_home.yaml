@@ -1,0 +1,25 @@
+# Trey's "more than one home" screen (docs/definitions.md "Searches"): a person behind the
+# run's debts linked at confirmed level (auto matches, or companies an auto rule ties them to)
+# to more than one residential parcel. Only one home can be a homestead, so the rest may be
+# reachable; that conclusion is the reader's, not stored.
+name: more_than_one_home
+description: People linked to more residential parcels than a set number
+requires: [derived_fact, people]
+params:
+  min_residential_parcels: 2
+sql: |
+  WITH f AS (
+      SELECT subject_id AS person_id,
+             max(value_num) FILTER (WHERE fact = 'residential_parcels_owned') AS residential,
+             max(value_num) FILTER (WHERE fact = 'counties_with_parcels') AS counties,
+             max(value_num) FILTER (WHERE fact = 'homestead_exemption_parcels') AS homestead,
+             max(value_num) FILTER (WHERE fact = 'judgments_against') AS judgments_against
+      FROM derived_fact WHERE subject_kind = 'entity'
+      GROUP BY subject_id
+  )
+  SELECT f.person_id, f.residential AS residential_parcels, f.counties AS counties_with_parcels,
+         f.homestead AS homestead_exemption_parcels, f.judgments_against,
+         p.open_count, p.open_amount, p.parcels, p.parcel_value
+  FROM f JOIN people p USING (person_id)
+  WHERE f.residential >= $min_residential_parcels
+  ORDER BY f.residential DESC, p.open_amount DESC NULLS LAST, f.person_id

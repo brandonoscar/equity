@@ -1,0 +1,59 @@
+# Virginia Department of Professional and Occupational Regulation (DPOR) regulant lists
+# (www.dpor.virginia.gov/RegulantLists, page updated 2026-11-30): one tab-delimited text file
+# per board and occupation, all in one layout with a header row: board and occupation codes,
+# certificate number, individual name (first middle last, one column) or business name,
+# mailing address (two lines, P O box, city, state, ZIP and extension, province, country,
+# postal code), expiration and certification (first issue) dates, license rank (SALP, BRKR,
+# FIRM, A/B/C...), specialty and an e-mail address (not mapped; scrubbed from fixtures).
+# A license is (board, occupation, certificate #); no certificate repeats within or across
+# the files read on 2026-12-02. No status column is published (the file a row is in is its
+# status), so status is left empty; the inactive lists (0225 *_inact, 4001 *_inact) are not
+# read. One partition per file.
+# Real Estate Board and Real Estate Appraiser Board lists (rows on 2026-12-02): active
+# associate brokers (5,466), sole proprietors (812), principal brokers (5,026) and
+# salespersons (43,139); branch offices (697), firms (5,023), sole proprietorships (819) and
+# business entities (4,582); settlement agents (0 rows); certified residential (1,377),
+# certified general (1,171) and licensed residential (285) active appraisers, appraiser
+# trainees (113), appraisal businesses (378) and appraisal management companies (113).
+# Not offered: real estate businesses with their affiliated licensees (DPOR provides that
+# list only on request).
+source_id: va.dpor.real_estate
+state: VA
+jurisdiction: "51"
+urls:
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225a_act.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225o_act.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225p_act.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0225s_act.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226b__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226f__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226o__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0226l__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/0227__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4001c_act__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4001g_act__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4001l_act__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4004__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4008__crnt.txt
+  - https://www.dpor.virginia.gov/sites/default/files/Records%20and%20Documents/Regulant%20List/4009__crnt.txt
+key: "CERTIFICATE #"
+record_key: [BOARD, OCCUPATION, "CERTIFICATE #"]
+id_prefix: "VA-DPOR-RE:"
+terms_url: https://www.dpor.virginia.gov/RegulantLists
+terms_summary: "DPOR Regulant Lists page: 'Regulant lists are provided free of charge in electronic format' (ASCII tab-delimited .txt, phone numbers not included, refreshed every 5 business days, usually Mondays), to be opened in any spreadsheet and 'manipulate[d] however you choose'; no login, fee or agreement. The DPOR Web Policy sets no reuse restriction. www.dpor.virginia.gov/robots.txt disallows only /core/, /profiles/ and Drupal paths, not /sites/default/files/."
+checked_on: 2026-12-02
+robots_checked_on: 2026-12-02
+fetch: csv
+delimiter: "\t"
+encoding: utf-8
+# About 30 rows in 150K have a tab typed inside the business name ('MOMENTUM REALTY<tab>LLC'),
+# one cell too many: the surplus cell is joined back into the name.
+overflow: {into: BUSINESS NAME, sep: " "}
+license:
+  name: [BUSINESS NAME, INDIVIDUAL NAME]
+  type: LICENSE RANK
+  issued_on: CERTIFICATION DATE
+  address: {street: [FIRST LINE ADDRESS, SECOND LINE ADDRESS, "P O BOX #"], city: CITY, state: STATE, zip: FIVE DIGIT ZIP CODE}
+holders:
+  - {role: other, title: LICENSEE, name: [BUSINESS NAME, INDIVIDUAL NAME], address: {street: [FIRST LINE ADDRESS, SECOND LINE ADDRESS, "P O BOX #"], city: CITY, state: STATE, zip: FIVE DIGIT ZIP CODE}}
+pii_fields: [INDIVIDUAL NAME, BUSINESS NAME, FIRST LINE ADDRESS, SECOND LINE ADDRESS, "P O BOX #", EMAILADDRESS]

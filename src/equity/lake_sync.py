@@ -30,19 +30,31 @@ from pathlib import Path
 
 DEFAULT_URL = "https://xxdygfwpeijrrpggqpbi.supabase.co/storage/v1"
 BUCKET = "lake"
-# Supabase's default per-object limit is 50 MB; larger files are reported, not sent.
-MAX_BYTES = 45_000_000
+# The project's global file size limit is 5 GB (5,368,709,120 bytes), the most a standard
+# (non-resumable) upload takes. Larger files are reported, not sent.
+MAX_BYTES = 4_900_000_000
 # Small files that describe a source's build state; push also bundles them, with every
 # finished-part marker, into one _state.json per source so a fresh machine needs one download.
 STATE_FILES = ("_plan.json", "_counts.json", "_offloaded", "_refreshed.json")
 BUNDLE = "_state.json"
 OFFLOADED_NOTE = "parquet parts are in object storage under this source id\n"
 
-Transport = Callable[[str, str, bytes | None, dict[str, str]], bytes]
+# A request body is bytes, or a Path whose file is streamed from disk (opened afresh on each
+# attempt, so a retry resends it whole).
+Body = bytes | Path | None
+Transport = Callable[[str, str, Body, dict[str, str]], bytes]
 
 
-def urllib_transport(method: str, url: str, data: bytes | None, headers: dict[str, str]) -> bytes:
-    req = urllib.request.Request(url, data=data, method=method, headers=headers)  # noqa: S310
+def urllib_transport(method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
+    if isinstance(data, Path):
+        with data.open("rb") as fh:
+            sized = {**headers, "Content-Length": str(data.stat().st_size)}
+            req = urllib.request.Request(url, data=fh, method=method, headers=sized)  # noqa: S310
+            return _send(req)
+    return _send(urllib.request.Request(url, data=data, method=method, headers=headers))  # noqa: S310
+
+
+def _send(req: urllib.request.Request) -> bytes:
     with urllib.request.urlopen(req, timeout=600) as resp:  # noqa: S310
         body: bytes = resp.read()
         return body
@@ -65,7 +77,7 @@ class Store:
             h["Authorization"] = f"Bearer {self.key}"
         return h
 
-    def _call(self, method: str, url: str, data: bytes | None, headers: dict[str, str]) -> bytes:
+    def _call(self, method: str, url: str, data: Body, headers: dict[str, str]) -> bytes:
         for attempt in range(self.retries + 1):
             try:
                 return self.transport(method, url, data, self._headers(headers))
@@ -95,7 +107,8 @@ class Store:
                 return files, dirs
             offset += 1000
 
-    def upload(self, key: str, data: bytes) -> None:
+    def upload(self, key: str, data: bytes | Path) -> None:
+        """Store data under key. A Path is streamed from disk, never read whole into memory."""
         self._call("POST", f"{self.base_url}/object/{self.bucket}/{key}", data,
                    {"Content-Type": "application/octet-stream", "x-upsert": "true"})  # fmt: skip
 
@@ -178,7 +191,7 @@ def push(
             if size > MAX_BYTES:
                 report.too_big.append(f"{rel}/{p.name}")
                 continue
-            store.upload(f"{rel}/{p.name}", p.read_bytes())
+            store.upload(f"{rel}/{p.name}", p)
             have[p.name] = size
             report.uploaded += 1
     if mirror:
@@ -297,7 +310,7 @@ def push_dir(store: Store, local: Path, prefix: str, too_big: list[str] | None =
             if too_big is not None:
                 too_big.append(key)
             continue
-        store.upload(key, path.read_bytes())
+        store.upload(key, path)
         n += 1
     return n
 

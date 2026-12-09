@@ -31,6 +31,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
 from typing import Any, ClassVar
 
+from equity.adapters import fixed_width
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
 from equity.adapters.rows import RecordContext, canonical_json
@@ -54,7 +55,7 @@ REC: Spec = (("account", 1, 30), ("year", 31, 34), ("unit", 35, 37), ("amount_du
 
 
 def _slice(line: str, spec: Spec) -> dict[str, str]:
-    return {name: line[a - 1 : b].strip() for name, a, b in spec}
+    return fixed_width.cut(line, fixed_width.inclusive(spec))
 
 
 def _mdy(v: str) -> date | None:

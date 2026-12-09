@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from equity.matching.names import debtor_name_variants, owner_name_variants
+from equity.matching.names import debtor_name_variants, owner_name_variants, tenancy_tag
 
 CASES = [
     ("SMITH JOHN A & JANE B", [("SMITH JOHN A", "joint"), ("SMITH JANE B", "joint")]),
@@ -79,3 +79,36 @@ def test_a_suffix_only_part_is_not_a_surname() -> None:
     assert debtor_name_variants("JOHN & JR SR") == []
     assert owner_name_variants("JOHN A & JANE B SMITH JR") == [
         ("JOHN A SMITH", "joint"), ("JANE B SMITH JR", "joint")]  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("raw", "tag"),
+    [
+        ("SMITH JOHN & MARY TEN ENT", "entireties"),
+        ("JOHN SMITH AND MARY SMITH TENANTS BY THE ENTIRETY", "entireties"),
+        ("SMITH JOHN & JANE JTWROS", "joint_survivorship"),
+        ("SMITH JOHN JT TEN", "joint_survivorship"),
+        ("DOE JANE & ROE RICK TEN COM", "in_common"),
+        ("SMITH MARY L/E", "life_estate"),
+        ("SMITH JOHN H/W", "spouses"),
+        ("SMITH JOHN ET UX", "spouses"),
+        ("SMITH JOHN & MARY H/W TEN ENT", "entireties"),  # strongest form wins
+        ("ACME HOLDINGS LLC", None),
+        ("TICONDEROGA LLC", None),  # TIC only as a whole word
+        (None, None),
+    ],
+)
+def test_tenancy_tag(raw: str | None, tag: str | None) -> None:
+    assert tenancy_tag(raw) == tag
+
+
+def test_an_estate_names_its_deceased() -> None:
+    assert owner_name_variants("ESTATE OF JOHN SMITH") == [("JOHN SMITH", "estate")]
+    assert owner_name_variants("SMITH JOHN EST") == [("SMITH JOHN", "estate")]
+    assert owner_name_variants("JOHN SMITH DECEASED") == [("JOHN SMITH", "estate")]
+    assert owner_name_variants("HEIRS OF JOHN SMITH") == [("JOHN SMITH", "estate")]
+    assert owner_name_variants("ESTATE OF JOHN & MARY SMITH") == [
+        ("JOHN SMITH", "estate"), ("MARY SMITH", "estate")]  # fmt: skip
+    # A life estate is a tenancy; REAL ESTATE is a business word.
+    assert owner_name_variants("SMITH JOHN L/E") == []
+    assert owner_name_variants("SMITH REAL ESTATE") == []

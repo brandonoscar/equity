@@ -18,11 +18,39 @@ kinds:
   housing_court_case: housing court litigation against an owner
   eviction: eviction executed by a city marshal
   charged_off_loan: federally guaranteed loan the lender charged off (a default, not a judgment)
+  mortgage: recorded mortgage on a parcel (lien_status rows; no source is labeled with it)
+# Objective attributes of each kind (docs/definitions.md, "Debt kinds"); what a kind is
+# worth to a buyer is a saved search over these, never stored:
+#   legal_form   what the record legally is
+#   creditor     private, government, or any (then read the creditor party)
+#   attaches_to  person, property, or both
+attributes:
+  court_judgment: {legal_form: court_judgment, creditor: any, attaches_to: person}
+  recorded_judgment_or_lien: {legal_form: recorded_lien, creditor: any, attaches_to: both}
+  administrative_judgment: {legal_form: administrative_finding, creditor: government, attaches_to: person}
+  administrative_order: {legal_form: administrative_order, creditor: government, attaches_to: person}
+  tax_warrant: {legal_form: tax_warrant, creditor: government, attaches_to: person}
+  tax_lien: {legal_form: recorded_lien, creditor: government, attaches_to: both}
+  tax_delinquency: {legal_form: compiled_list, creditor: government, attaches_to: property}
+  code_enforcement_charge: {legal_form: municipal_charge, creditor: government, attaches_to: property}
+  code_enforcement_lien: {legal_form: recorded_lien, creditor: government, attaches_to: property}
+  statutory_lien: {legal_form: recorded_lien, creditor: any, attaches_to: both}
+  foreclosure: {legal_form: court_case, creditor: any, attaches_to: property}
+  housing_court_case: {legal_form: court_case, creditor: any, attaches_to: property}
+  eviction: {legal_form: court_case, creditor: any, attaches_to: property}
+  charged_off_loan: {legal_form: loan_record, creditor: any, attaches_to: person}
+  mortgage: {legal_form: recorded_mortgage, creditor: any, attaches_to: property}
+# Kinds in a privacy category (child support, medical): shown on a parcel's lien list only,
+# never in exports, letters or searches across people. None of the loaded kinds is one yet.
+restricted_kinds: []
 sources:
   # courts
   us.fjc.idb.civil_judgments: court_judgment
   us.fjc.idb.direct.civil_judgments: court_judgment
   us.epa.echo.judicial_cases: court_judgment
+  # No debts of its own: full defendant names for the FJC judgments on the same docket
+  # (resolve.DOCKET_NAME_SOURCES); listed because it is one of every run's court sources.
+  us.courtlistener.dockets: court_judgment
   tx.harris.jp.civil_judgments: court_judgment
   tx.harris.district.civil_judgments: court_judgment
   tx.harris.tax_judgments: court_judgment            # district-court tax-suit judgments
@@ -30,6 +58,13 @@ sources:
   fl.hillsborough.civil.cases: court_judgment
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
+  # sheriff / constable sales under a writ of execution or order of sale (the judgment
+  # creditor levying on the debtor's property)
+  fl.duval.sheriff_writ_sales: court_judgment
+  fl.palm_beach.sheriff_writ_sales: court_judgment
+  tx.tarrant.constable3_writ_sales: court_judgment
+  tx.fort_bend.constable_sales: court_judgment
+  ia.polk.sheriff_writs: court_judgment            # every writ the sheriff received (executions, sales)
   # recorder indexes
   ny.nyc.acris.real: recorded_judgment_or_lien
   ny.nyc.acris.personal: recorded_judgment_or_lien
@@ -54,10 +89,9 @@ sources:
   md.mhic.guaranty_fund_awards: administrative_order   # contractor owes the Guaranty Fund
   # taxes
   ny.dtf.tax_warrants: tax_warrant
-  ny.dtf.top_delinquent_individuals: tax_warrant
-  ny.dtf.top_delinquent_businesses: tax_warrant
   ny.dtf.child_support_warrants: tax_warrant
   fl.dor.tax_warrants: tax_warrant
+  ok.otc.top100_delinquencies: tax_warrant        # a tax warrant is filed on each listed delinquency
   pa.allegheny.tax_liens: tax_lien
   pa.dli.uc_liens: tax_lien
   ne.dor.delinquent_taxpayers: tax_lien
@@ -82,12 +116,12 @@ sources:
   fl.palm_beach.county_held_certificates: tax_lien
   fl.sarasota.county_held_certificates: tax_lien
   oh.geauga.delinquent_taxes: tax_delinquency
-  pa.pike.judicial_sale: tax_delinquency
   pa.allegheny.conservatorship_filings: housing_court_case
   # code enforcement
   pa.philadelphia.li_fines: code_enforcement_charge
   oh.cincinnati.lot_abatement: code_enforcement_charge
   az.tucson.code_liens: code_enforcement_lien
+  ky.louisville.code_liens: code_enforcement_lien
   fl.lee.nuisance_liens: code_enforcement_lien
   fl.miami_dade.code_liens: code_enforcement_lien
   fl.miami_dade.code_collections: code_enforcement_lien
@@ -207,6 +241,17 @@ sources:
   in.delaware.tax_sale_results: tax_delinquency
   mn.carlton.tax_forfeited_land_sale: tax_delinquency
   mn.dakota.sheriff_sales: foreclosure
+  # sheriff and commissioner sales naming the judgment's parties (2026-12-01)
+  ok.okcounties.sheriff_sales: foreclosure          # 26 OKCounties.org county sites
+  ok.bryan.sheriff_sales: foreclosure
+  ky.jefferson.commissioner_sales: foreclosure      # Louisville circuit court commissioner
+  ky.jefferson.commissioner_sale_results: foreclosure
+  ia.county_sites.sheriff_sales: foreclosure        # 9 Iowa county websites
+  ia.johnson.sheriff_sales: foreclosure
+  in.grant.sheriff_sales: foreclosure               # sheriff sale under a judgment and decree of sale
+  in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
+  co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
+  co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency
@@ -250,3 +295,62 @@ sources:
   il.cook.recorder_foreclosures_2012: foreclosure
   il.chicago.building_scofflaws: housing_court_case
   oh.cleveland.civil_tickets: code_enforcement_charge
+
+  # wired into match runs 2026-12-01 (sheriff sales, adjudicated / delinquent lists, NYC HPD charges)
+  de.new_castle.sheriff_sales: foreclosure
+  de.sussex.sheriff_sales: foreclosure
+  ks.linn.tax_sale: tax_delinquency
+  la.ebr.adjudicated_parcels: tax_delinquency
+  la.shreveport.adjudicated_property: tax_delinquency
+  nj.atlantic.sheriff_sales: foreclosure
+  nj.bergen.sheriff_sales: foreclosure
+  nj.burlington.sheriff_sales: foreclosure
+  nj.camden.sheriff_sales: foreclosure
+  nj.cape_may.sheriff_sales: foreclosure
+  nj.cumberland.sheriff_sales: foreclosure
+  nj.essex.sheriff_sales: foreclosure
+  nj.gloucester.sheriff_sales: foreclosure
+  nj.hudson.sheriff_sales: foreclosure
+  nj.hunterdon.sheriff_sales: foreclosure
+  nj.middlesex.sheriff_sales: foreclosure
+  nj.monmouth.sheriff_sales: foreclosure
+  nj.morris.sheriff_sales: foreclosure
+  nj.passaic.sheriff_sales: foreclosure
+  nj.salem.sheriff_sales: foreclosure
+  nj.union.sheriff_sales: foreclosure
+  nm.valencia.tax_auction: tax_delinquency
+  nv.las_vegas.foreclosure_notices_2020: foreclosure
+  ny.nyc.hpd_hwo_charges: code_enforcement_charge
+  ny.nyc.hpd_omo_charges: code_enforcement_charge
+  pa.allegheny.sheriff_sales: foreclosure
+  pa.lehigh.sheriff_sales: foreclosure
+  pa.montgomery.sheriff_sales: foreclosure
+  pa.philadelphia.sheriff_sales: foreclosure
+  va.norfolk.tax_delinquent: tax_delinquency
+  wa.king.tax_foreclosure_parcels: tax_delinquency
+  # Cincinnati code cases whose costs were assessed on the tax bill (run filter STATUTORY_LIEN)
+  oh.cincinnati.code_enforcement: code_enforcement_charge
+  # Pittsburgh code-violation cases taken to magistrate court (casefile with docket)
+  pa.pittsburgh.pli_violation_citations: housing_court_case
+  pa.pike.judicial_sale: tax_delinquency
+  pa.carbon.judicial_sale: tax_delinquency
+  # Bexar County Clerk foreclosure notices; King County unpaid real-property tax receivables
+  tx.bexar.mortgage_foreclosures: foreclosure
+  tx.bexar.tax_foreclosures: tax_delinquency
+  wa.king.rp_tax_receivables: tax_delinquency
+  # Tax and sale lists parsed from PDF and HTML (to-do item 5)
+  nm.ptd.tax_auctions: tax_delinquency
+  ny.dtf.top100_individuals: tax_warrant
+  ny.dtf.top100_businesses: tax_warrant
+  ma.boston.tax_takings: tax_lien
+  dc.otr.tax_lien_sale: tax_lien
+  ky.jefferson.delinquent_tangible_bills: tax_delinquency
+  # this branch's debt lists with no successor on main (verified 2026-11-25)
+  al.shelby.tax_sale_parcels: tax_delinquency
+  ky.jefferson.tax_sale_bills: tax_delinquency
+  # County and municipal tax lists parsed from PDF and HTML (Erie, Sedgwick, North Bergen, Wayne)
+  ny.erie.in_rem_delinquent_taxes: tax_lien
+  ks.sedgwick.delinquent_real_estate: tax_delinquency
+  ks.sedgwick.delinquent_personal_property: tax_delinquency
+  nj.north_bergen.tax_sale: tax_lien
+  mi.wayne.forfeited_property: tax_delinquency

@@ -1,0 +1,256 @@
+{
+ "dataset": "ax3m-jhxx",
+ "rows": [
+  {
+   "address": "8118 TEST ST",
+   "case_opened": "2021-03-11T00:00:00.000",
+   "casenumber": "2021-00002",
+   "council_district": "3",
+   "neighborhood": "IVANHOE SOUTHWEST",
+   "pin": "135414",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64110"
+  },
+  {
+   "address": "6283 TEST ST",
+   "case_opened": "2018-01-16T00:00:00.000",
+   "casenumber": "2021-00087",
+   "council_district": "5",
+   "neighborhood": "MARLBOROUGH EAST",
+   "pin": "5015",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64132"
+  },
+  {
+   "address": "9062 TEST ST",
+   "case_opened": "2021-07-01T00:00:00.000",
+   "casenumber": "2021-00088",
+   "council_district": "5",
+   "neighborhood": "NORTH TOWN FORK CREEK",
+   "pin": "37129",
+   "statusofcase": "Notice to Proceed Issued (Demolition)",
+   "zip_code": "64130"
+  },
+  {
+   "address": "5448 TEST ST",
+   "case_opened": "2021-02-01T00:00:00.000",
+   "casenumber": "2021-00127",
+   "council_district": "5",
+   "neighborhood": "PARK FARMS",
+   "pin": "53448",
+   "statusofcase": "Notice to Proceed Issued (Demolition)",
+   "zip_code": "64138"
+  },
+  {
+   "address": "1469 TEST ST",
+   "case_opened": "2021-02-01T00:00:00.000",
+   "casenumber": "2021-00160",
+   "council_district": "3",
+   "neighborhood": "EAST BLUE VALLEY",
+   "pin": "6659",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64126"
+  },
+  {
+   "address": "5378 TEST ST",
+   "case_opened": "2020-03-02T00:00:00.000",
+   "casenumber": "2021-00161",
+   "council_district": "3",
+   "neighborhood": "WEST BLUE VALLEY",
+   "pin": "6586",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64126"
+  },
+  {
+   "address": "6169 TEST ST",
+   "case_opened": "2021-02-17T00:00:00.000",
+   "casenumber": "2021-00163",
+   "council_district": "3",
+   "neighborhood": "EAST BLUE VALLEY",
+   "pin": "6807",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64126"
+  },
+  {
+   "address": "3913 TEST ST",
+   "case_opened": "2019-10-07T00:00:00.000",
+   "casenumber": "2021-00167",
+   "council_district": "3",
+   "neighborhood": "INGLESIDE",
+   "pin": "24064",
+   "statusofcase": "Rehab By Owner In Progress",
+   "zip_code": "64128"
+  },
+  {
+   "address": "7184 TEST ST",
+   "case_opened": "2020-03-09T00:00:00.000",
+   "casenumber": "2021-00224",
+   "council_district": "4",
+   "neighborhood": "SCARRITT POINT",
+   "pin": "41244",
+   "statusofcase": "Pre-Bid Process Ongoing",
+   "zip_code": "64124"
+  },
+  {
+   "address": "4002 TEST ST",
+   "case_opened": "2018-01-22T00:00:00.000",
+   "casenumber": "2021-00235",
+   "council_district": "3",
+   "neighborhood": "BLUE VALLEY INDUSTRIAL",
+   "pin": "46531",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64126"
+  },
+  {
+   "address": "933 TEST ST",
+   "case_opened": "2020-06-22T00:00:00.000",
+   "casenumber": "2021-00249",
+   "council_district": "3",
+   "neighborhood": "EASTWOOD HILLS EAST",
+   "pin": "51600",
+   "statusofcase": "Pre-Bid Process Ongoing",
+   "zip_code": "64129"
+  },
+  {
+   "address": "425 TEST ST",
+   "case_opened": "2020-05-26T00:00:00.000",
+   "casenumber": "2021-00250",
+   "council_district": "5",
+   "neighborhood": "PARK FARMS",
+   "pin": "53562",
+   "statusofcase": "Notice to Proceed Issued (Asbestos Removal)",
+   "zip_code": "64138"
+  },
+  {
+   "address": "8319 TEST ST",
+   "case_opened": "2020-08-31T00:00:00.000",
+   "casenumber": "2021-00273",
+   "council_district": "3",
+   "neighborhood": "EAST BLUE VALLEY",
+   "pin": "7274",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64126"
+  },
+  {
+   "address": "2551 TEST ST",
+   "case_opened": "2019-10-31T00:00:00.000",
+   "casenumber": "2021-00281",
+   "council_district": "4",
+   "neighborhood": "UNKNOWN",
+   "pin": "123111",
+   "statusofcase": "Rehab By Owner In Progress",
+   "zip_code": "64101"
+  },
+  {
+   "address": "644 TEST ST",
+   "case_opened": "2017-10-27T00:00:00.000",
+   "casenumber": "2021-00288",
+   "council_district": "4",
+   "neighborhood": "NORTH HYDE PARK",
+   "pin": "128145",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64109"
+  },
+  {
+   "address": "8450 TEST ST",
+   "case_opened": "2019-08-28T00:00:00.000",
+   "casenumber": "2021-00295",
+   "council_district": "3",
+   "neighborhood": "WENDELL PHILLIPS",
+   "pin": "13242",
+   "statusofcase": "On Hold",
+   "zip_code": "64108"
+  },
+  {
+   "address": "2596 TEST ST",
+   "case_opened": "2019-08-28T00:00:00.000",
+   "casenumber": "2021-00297",
+   "council_district": "3",
+   "neighborhood": "WENDELL PHILLIPS",
+   "pin": "13246",
+   "statusofcase": "On Hold",
+   "zip_code": "64108"
+  },
+  {
+   "address": "6818 TEST ST",
+   "case_opened": "2019-08-28T00:00:00.000",
+   "casenumber": "2021-00298",
+   "council_district": "3",
+   "neighborhood": "WENDELL PHILLIPS",
+   "pin": "13251",
+   "statusofcase": "On Hold",
+   "zip_code": "64108"
+  },
+  {
+   "address": "7075 TEST ST",
+   "case_opened": "2017-04-04T00:00:00.000",
+   "casenumber": "2021-00299",
+   "council_district": "3",
+   "neighborhood": "WENDELL PHILLIPS",
+   "pin": "13253",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64108"
+  },
+  {
+   "address": "5978 TEST ST",
+   "case_opened": "2021-04-19T00:00:00.000",
+   "casenumber": "2021-00301",
+   "council_district": "3",
+   "neighborhood": "LINWOOD HOMEOWNERS-IVANHOE",
+   "pin": "134120",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64109"
+  },
+  {
+   "address": "8386 TEST ST",
+   "case_opened": "2020-11-17T00:00:00.000",
+   "casenumber": "2021-00362",
+   "council_district": "3",
+   "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+   "pin": "20273",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64127"
+  },
+  {
+   "address": "6868 TEST ST",
+   "case_opened": "2018-03-12T00:00:00.000",
+   "casenumber": "2021-00380",
+   "council_district": "3",
+   "neighborhood": "KNOCHES PARK",
+   "pin": "22981",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64128"
+  },
+  {
+   "address": "1079 TEST ST",
+   "case_opened": "2018-05-29T00:00:00.000",
+   "casenumber": "2021-00387",
+   "council_district": "3",
+   "neighborhood": "SANTA FE",
+   "pin": "24533",
+   "statusofcase": "On Hold",
+   "zip_code": "64128"
+  },
+  {
+   "address": "403 TEST ST",
+   "case_opened": "2019-08-28T00:00:00.000",
+   "casenumber": "2021-00389",
+   "council_district": "3",
+   "neighborhood": "WENDELL PHILLIPS",
+   "pin": "245571",
+   "statusofcase": "On Hold",
+   "zip_code": "64108"
+  },
+  {
+   "address": "5447 TEST ST",
+   "case_opened": "2017-09-19T00:00:00.000",
+   "casenumber": "2021-00400",
+   "council_district": "3",
+   "neighborhood": "KEY COALITION",
+   "pin": "26685",
+   "statusofcase": "Ongoing Case",
+   "zip_code": "64109"
+  }
+ ],
+ "where": "1=1"
+}

@@ -1,7 +1,6 @@
 {
  "attributes": [
   {
-   "Business_Name": "TESTOWNER 10AE72",
    "City_State": "TACOMA, WA",
    "Delivery_Address": "3578 TEST ST",
    "Improvement_Value": 0,
@@ -10,12 +9,12 @@
    "OBJECTID": 1,
    "Site_Address": "8317 TEST ST",
    "TaxParcelNumber": "0019012000",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 0,
    "Use_Code": "9100",
    "Zipcode": "98402"
   },
   {
-   "Business_Name": null,
    "City_State": "ROSEVILLE, CA",
    "Delivery_Address": "8328 TEST ST",
    "Improvement_Value": 0,
@@ -24,12 +23,12 @@
    "OBJECTID": 2,
    "Site_Address": "1810 TEST ST",
    "TaxParcelNumber": "0019014000",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 40600,
    "Use_Code": "9100",
    "Zipcode": "95678"
   },
   {
-   "Business_Name": "TESTOWNER 10AE72",
    "City_State": "TACOMA, WA",
    "Delivery_Address": "3578 TEST ST",
    "Improvement_Value": 0,
@@ -38,12 +37,12 @@
    "OBJECTID": 3,
    "Site_Address": "300 TEST ST",
    "TaxParcelNumber": "0019021000",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 0,
    "Use_Code": "9100",
    "Zipcode": "98402"
   },
   {
-   "Business_Name": null,
    "City_State": "SEATTLE, WA",
    "Delivery_Address": "7126 TEST ST",
    "Improvement_Value": 894700,
@@ -52,12 +51,12 @@
    "OBJECTID": 4,
    "Site_Address": "6486 TEST ST",
    "TaxParcelNumber": "0019121002",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 1226300,
    "Use_Code": "1101",
    "Zipcode": "98103"
   },
   {
-   "Business_Name": null,
    "City_State": "LAKEWOOD, WA",
    "Delivery_Address": "8400 TEST ST",
    "Improvement_Value": 7900,
@@ -66,12 +65,12 @@
    "OBJECTID": 5,
    "Site_Address": "3322 TEST ST",
    "TaxParcelNumber": "0019121003",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 258200,
    "Use_Code": "1800",
    "Zipcode": "98499-4066"
   },
   {
-   "Business_Name": null,
    "City_State": "WOODINVILLE, WA",
    "Delivery_Address": "2219 TEST ST",
    "Improvement_Value": 0,
@@ -80,12 +79,12 @@
    "OBJECTID": 6,
    "Site_Address": "8027 TEST ST",
    "TaxParcelNumber": "0019121004",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 134600,
    "Use_Code": "9100",
    "Zipcode": "98072-9173"
   },
   {
-   "Business_Name": null,
    "City_State": "CAMARILLO, CA",
    "Delivery_Address": "5127 TEST ST",
    "Improvement_Value": 417000,
@@ -94,12 +93,12 @@
    "OBJECTID": 7,
    "Site_Address": "7986 TEST ST",
    "TaxParcelNumber": "0019121006",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 771500,
    "Use_Code": "1101",
    "Zipcode": "93010"
   },
   {
-   "Business_Name": null,
    "City_State": "STEILACOOM, WA",
    "Delivery_Address": "5775 TEST ST",
    "Improvement_Value": 0,
@@ -108,12 +107,12 @@
    "OBJECTID": 8,
    "Site_Address": "6838 TEST ST",
    "TaxParcelNumber": "0019121007",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 200900,
    "Use_Code": "9100",
    "Zipcode": "98388"
   },
   {
-   "Business_Name": null,
    "City_State": "SEATTLE, WA",
    "Delivery_Address": "2685 TEST ST",
    "Improvement_Value": 0,
@@ -122,12 +121,12 @@
    "OBJECTID": 9,
    "Site_Address": "431 TEST ST",
    "TaxParcelNumber": "0019121008",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 155400,
    "Use_Code": "9100",
    "Zipcode": "98117"
   },
   {
-   "Business_Name": null,
    "City_State": "FIRCREST, WA",
    "Delivery_Address": "5394 TEST ST",
    "Improvement_Value": 82900,
@@ -136,12 +135,12 @@
    "OBJECTID": 10,
    "Site_Address": "6886 TEST ST",
    "TaxParcelNumber": "0019121009",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 568800,
    "Use_Code": "1800",
    "Zipcode": "98466-5830"
   },
   {
-   "Business_Name": null,
    "City_State": "LACEY, WA",
    "Delivery_Address": "6889 TEST ST",
    "Improvement_Value": 201600,
@@ -150,12 +149,12 @@
    "OBJECTID": 11,
    "Site_Address": "3657 TEST ST",
    "TaxParcelNumber": "0019121010",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 708000,
    "Use_Code": "1101",
    "Zipcode": "98503"
   },
   {
-   "Business_Name": null,
    "City_State": "LAKEWOOD, WA",
    "Delivery_Address": "2982 TEST ST",
    "Improvement_Value": 177900,
@@ -164,12 +163,12 @@
    "OBJECTID": 12,
    "Site_Address": "6593 TEST ST",
    "TaxParcelNumber": "0019121011",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 627800,
    "Use_Code": "1101",
    "Zipcode": "98499-1227"
   },
   {
-   "Business_Name": null,
    "City_State": "GRAHAM, WA",
    "Delivery_Address": "5341 TEST ST",
    "Improvement_Value": 0,
@@ -178,12 +177,12 @@
    "OBJECTID": 13,
    "Site_Address": "7497 TEST ST",
    "TaxParcelNumber": "0020011002",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 71900,
    "Use_Code": "9100",
    "Zipcode": "98338"
   },
   {
-   "Business_Name": null,
    "City_State": "PORTLAND, OR",
    "Delivery_Address": "5863 TEST ST",
    "Improvement_Value": 0,
@@ -192,12 +191,12 @@
    "OBJECTID": 14,
    "Site_Address": "6886 TEST ST",
    "TaxParcelNumber": "0020011003",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 79600,
    "Use_Code": "9100",
    "Zipcode": "97224-7624"
   },
   {
-   "Business_Name": null,
    "City_State": "LAKEBAY, WA",
    "Delivery_Address": "4007 TEST ST",
    "Improvement_Value": 139800,
@@ -206,12 +205,12 @@
    "OBJECTID": 15,
    "Site_Address": "6406 TEST ST",
    "TaxParcelNumber": "0020011004",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 338600,
    "Use_Code": "1155",
    "Zipcode": "98349-0218"
   },
   {
-   "Business_Name": null,
    "City_State": "AUBURN, WA",
    "Delivery_Address": "1278 TEST ST",
    "Improvement_Value": 0,
@@ -220,12 +219,12 @@
    "OBJECTID": 16,
    "Site_Address": "4483 TEST ST",
    "TaxParcelNumber": "0020011007",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 24100,
    "Use_Code": "9100",
    "Zipcode": "98001-2358"
   },
   {
-   "Business_Name": null,
    "City_State": "OLYMPIA, WA",
    "Delivery_Address": "6388 TEST ST",
    "Improvement_Value": 0,
@@ -234,12 +233,12 @@
    "OBJECTID": 17,
    "Site_Address": "5312 TEST ST",
    "TaxParcelNumber": "0020011009",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 0,
    "Use_Code": "9100",
    "Zipcode": "98504-2650"
   },
   {
-   "Business_Name": null,
    "City_State": "AUBURN, WA",
    "Delivery_Address": "1278 TEST ST",
    "Improvement_Value": 0,
@@ -248,12 +247,12 @@
    "OBJECTID": 18,
    "Site_Address": "4483 TEST ST",
    "TaxParcelNumber": "0020011011",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 56800,
    "Use_Code": "9100",
    "Zipcode": "98001-2358"
   },
   {
-   "Business_Name": null,
    "City_State": "AUBURN, WA",
    "Delivery_Address": "1278 TEST ST",
    "Improvement_Value": 1000,
@@ -262,12 +261,12 @@
    "OBJECTID": 19,
    "Site_Address": "4483 TEST ST",
    "TaxParcelNumber": "0020011012",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 55800,
    "Use_Code": "1800",
    "Zipcode": "98001-2358"
   },
   {
-   "Business_Name": null,
    "City_State": "PORTLAND, OR",
    "Delivery_Address": "5863 TEST ST",
    "Improvement_Value": 0,
@@ -276,12 +275,12 @@
    "OBJECTID": 20,
    "Site_Address": "209 TEST ST",
    "TaxParcelNumber": "0020011013",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 83700,
    "Use_Code": "9100",
    "Zipcode": "97224-7624"
   },
   {
-   "Business_Name": null,
    "City_State": "OLYMPIA, WA",
    "Delivery_Address": "6388 TEST ST",
    "Improvement_Value": 0,
@@ -290,12 +289,12 @@
    "OBJECTID": 21,
    "Site_Address": "3211 TEST ST",
    "TaxParcelNumber": "0020012003",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 0,
    "Use_Code": "7600",
    "Zipcode": "98504-2650"
   },
   {
-   "Business_Name": null,
    "City_State": "LAKEBAY, WA",
    "Delivery_Address": "5732 TEST ST",
    "Improvement_Value": 47800,
@@ -304,12 +303,12 @@
    "OBJECTID": 22,
    "Site_Address": "8764 TEST ST",
    "TaxParcelNumber": "0020012004",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 258900,
    "Use_Code": "1152",
    "Zipcode": "98349-9396"
   },
   {
-   "Business_Name": null,
    "City_State": "VAUGHN, WA",
    "Delivery_Address": "5987 TEST ST",
    "Improvement_Value": 94800,
@@ -318,12 +317,12 @@
    "OBJECTID": 23,
    "Site_Address": "1010 TEST ST",
    "TaxParcelNumber": "0020012009",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 284800,
    "Use_Code": "1101",
    "Zipcode": "98394"
   },
   {
-   "Business_Name": null,
    "City_State": "LAKEBAY, WA",
    "Delivery_Address": "526 TEST ST",
    "Improvement_Value": 573700,
@@ -332,12 +331,12 @@
    "OBJECTID": 24,
    "Site_Address": "6699 TEST ST",
    "TaxParcelNumber": "0020012012",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 962900,
    "Use_Code": "1101",
    "Zipcode": "98349-9693"
   },
   {
-   "Business_Name": null,
    "City_State": "LAKEBAY, WA",
    "Delivery_Address": "526 TEST ST",
    "Improvement_Value": 4900,
@@ -346,11 +345,12 @@
    "OBJECTID": 25,
    "Site_Address": "8404 TEST ST",
    "TaxParcelNumber": "0020012013",
+   "Tax_Senior_Exemption": null,
    "Taxable_Value": 11400,
    "Use_Code": "1800",
    "Zipcode": "98349-9693"
   }
  ],
  "layer": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
- "where": "1=1"
+ "where": "(RetiredDate IS NULL) AND (1=1)"
 }

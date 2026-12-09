@@ -16,7 +16,10 @@ name's words, so "SMITH JOHN A & JANE B" (words A B JANE JOHN SMITH) never equal
           the settlor's (or trustee's) own name; "SMITH FAMILY TRUST" names no person.
 
 Tenancy and marital tags (ET UX, ET VIR, ET AL, JTWROS, JT TEN, TEN COM, H/W, L/E, LIFE
-ESTATE, C/O) are dropped first. A part keeps only if it has at least two words. Names that
+ESTATE, C/O) are dropped from the name first. They are kept, not lost: tenancy_tag reads the
+form of ownership a string states (TENANCY, strongest first) and matches carry it as
+owner_tenancy, so entireties, survivorship and life-estate parcels can be flagged.
+A part keeps only if it has at least two words. Names that
 split into nothing new give no variants. A business name (one that ends in an entity form
 such as LLC or INC, or carries an organization word other than a trust's) is never split:
 "SMITH & JONES LLC" names no person. Pure string rules, no lookup tables of people.
@@ -39,6 +42,29 @@ TAGS = re.compile(
     r"\b(ET\s*UX|ETUX|ET\s*VIR|ETVIR|ET\s*AL|ETAL|JTWROS|JT\s*TEN|JTRS|TEN\s*COM|TEN\s*ENT|"
     r"H/W|W/H|L/E|LIFE\s+ESTATE|LIFE\s+EST|C/O|ATTN|DECD|DEC'D|DECEASED|HEIRS)\b"
 )
+# Forms of ownership an owner string can state, strongest first: (tag, pattern). A string
+# that states several gets the first. 'spouses' says the owners are married without naming
+# the form (H/W, ET UX); entireties and community property depend on the state, so the tag is
+# what the record says, not a conclusion.
+TENANCY: tuple[tuple[str, str], ...] = (
+    ("entireties", r"\b(TEN\s*ENT|TBE|T/E|TENANTS?\s+BY\s+(THE\s+)?ENTIRET(Y|IES))\b"),
+    ("joint_survivorship", r"\b(JTWROS|JT\s*TEN|JTRS|JT\s*WROS|WROS|JOINT\s+TENANTS?|"
+                           r"RIGHT\s+OF\s+SURVIVORSHIP)\b"),
+    ("in_common", r"\b(TEN\s*COM|TIC|TENANTS?\s+IN\s+COMMON)\b"),
+    ("life_estate", r"\b(L/E|LIFE\s+ESTATE|LIFE\s+EST|LIFE\s+TENANT)\b"),
+    ("community", r"\b(COMMUNITY\s+PROPERTY|COMM\s+PROP)\b"),
+    ("spouses", r"\b(H/W|W/H|H&W|ET\s*UX|ETUX|ET\s*VIR|ETVIR|HUSBAND\s+(AND|&)\s+WIFE|"
+                r"HUSB\s*(AND|&)\s*WIFE|HIS\s+WIFE|HER\s+HUSBAND|MARRIED)\b"),
+)  # fmt: skip
+_TENANCY = [(tag, re.compile(pat)) for tag, pat in TENANCY]
+
+
+def tenancy_tag(raw: str | None) -> str | None:
+    """The form of ownership an owner string states, or None when it states none."""
+    s = (raw or "").upper()
+    return next((tag for tag, pat in _TENANCY if pat.search(s)), None)
+
+
 # Words that make a string a trust and are not part of the person's name.
 TRUST_WORDS = {
     "TRUST", "TR", "TRS", "TRST", "TRUSTEE", "TRUSTEES", "TTEE", "TTEES", "TRSTE",
@@ -47,6 +73,11 @@ TRUST_WORDS = {
     "THE", "OF", "FBO", "SURVIVORS", "SURVIVOR", "SEPARATE", "PROPERTY", "JOINT",
     "MARITAL", "BYPASS", "EXEMPT", "QTIP", "GST", "ESTATE", "EST", "NO", "NUMBER", "1", "2",
 }  # fmt: skip
+# An estate (a deceased owner or debtor): "ESTATE OF JOHN SMITH", "SMITH JOHN EST", "JOHN SMITH
+# DECEASED", "HEIRS OF JOHN SMITH". A life estate is a tenancy and REAL ESTATE a business word,
+# neither an estate.
+ESTATE_MARK = re.compile(r"\b(ESTATE|EST|DECEASED|DECD|DEC'D|HEIRS)\b")
+ESTATE_WORDS = {"ESTATE", "EST", "OF", "THE", "HEIRS", "UNKNOWN", "DECEASED", "DECD"}
 TRUST_MARK = re.compile(r"\b(TRUST|TR|TRS|TRUSTEE|TRUSTEES|TTEE|TTEES|TRST)\b")
 SPLIT = re.compile(r"\s*(?:&|\bAND\b|/|;|\+)\s*")
 SUFFIX = {"JR", "SR", "II", "III", "IV", "V", "2ND", "3RD"}
@@ -95,6 +126,19 @@ def _joint(name: str) -> list[str]:
     return names
 
 
+def _estate(raw: str) -> list[str] | None:
+    """The deceased named by an estate's string, or None when it is not an estate."""
+    text = re.sub(r"\bLIFE\s+EST(ATE)?\b|\bREAL\s+ESTATE\b", " ", raw.upper())
+    if not ESTATE_MARK.search(text):
+        return None
+    name = " ".join(w for w in _clean(text).split() if w not in ESTATE_WORDS)
+    joint = _joint(name)
+    if joint:
+        return joint
+    one = SPLIT.sub(" ", name).split()
+    return [" ".join(one)] if len([w for w in one if w not in SUFFIX]) >= 2 else []
+
+
 def _trust(name: str) -> list[str] | None:
     """The person names inside a trust's name, or None when the string is not a trust."""
     if not TRUST_MARK.search(name):
@@ -109,16 +153,19 @@ def _trust(name: str) -> list[str] | None:
 
 def owner_name_variants(raw: str | None) -> list[tuple[str, str]]:
     """(name, kind) for each person inside an owner string: kind 'joint' (one of several
-    owners printed together) or 'trust' (the settlor or trustee of a trust). Empty when the
-    string is one plain name or names no person."""
+    owners printed together), 'trust' (the settlor or trustee of a trust) or 'estate' (the
+    deceased of an estate). Empty when the string is one plain name or names no person."""
     if not raw:
         return []
     name = _clean(raw)
     if not name or _business(name):
         return []
     found: list[tuple[str, str]] = []
+    deceased = _estate(raw)
     settlors = _trust(name)
-    if settlors is not None:  # a trust: its settlors (both, for 'JOHN & JANE SMITH TRUST')
+    if deceased is not None:  # an estate: the deceased ('ESTATE OF JOHN SMITH')
+        found += [(n, "estate") for n in deceased]
+    elif settlors is not None:  # a trust: its settlors (both, for 'JOHN & JANE SMITH TRUST')
         found += [(n, "trust") for n in settlors]
     else:
         found += [(n, "joint") for n in _joint(name)]
@@ -127,7 +174,9 @@ def owner_name_variants(raw: str | None) -> list[tuple[str, str]]:
     out = []
     for n, kind in found:
         key = " ".join(sorted(set(n.split())))
-        if n and n != plain and key not in seen:
+        # An estate's deceased is kept even when the cleaned string is the bare name
+        # ("JOHN SMITH DECEASED"): the printed string's own key carries the marker.
+        if n and (n != plain or kind == "estate") and key not in seen:
             seen.add(key)
             out.append((n, kind))
     return out

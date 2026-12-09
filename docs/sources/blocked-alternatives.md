@@ -38,7 +38,7 @@ dataset, joined) and `use_restrictions` for lien configs.
 
 | Item | Alternative found | Status | Notes |
 |---|---|---|---|
-| CourtListener bulk dockets | None with a clear licence; the courts' own RSS feeds are being built by another helper | not available | Licence still unresolved (CC BY-ND vs public domain mark) |
+| CourtListener bulk dockets | Licence resolved 2026-12-01: the Bulk Legal Data page (https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data, section Copyright) says "Our bulk data files are free of known copyright restrictions" under the Creative Commons Public Domain Mark 1.0 | built (`us.courtlistener.dockets`) | Full case names for the dockets of the FJC IDB money judgments (see judgment-sources.md). The CC BY-ND footer covers site content "except where" noted, and the bulk page notes the mark; www.courtlistener.com/terms/ still answers 403 |
 | Harris County TX Clerk foreclosure notices (FRCL_R.aspx) | None (no open-data or ArcGIS copy found) | not available | Existing `tx.harris.delinquent_taxes`, `tx.harris.tax_judgments` cover the tax side only |
 | Statewide public-notice sites (PNRC, FL 50.0211) | None | not available | Search portals, no bulk file |
 | Detroit DAH blight archive (629,962 tickets) | The current DAH layer on services2.arcgis.com already holds 915,638 tickets back to 2004 | built (`mi.detroit.blight_judgments`) | The opengis.detroitmi.gov archive service now answers 404 "Service not found" |
@@ -305,27 +305,53 @@ The owner approved four held sources (API keys stay on hold):
 | Palm Beach County FL county-held tax certificates | **Built:** `fl.palm_beach.county_held_certificates` (spreadsheet replaced with each update; 831 certificates on 2026-12-02), parcel-linked to `fl.statewide.parcels` (PIN without dashes), in the FL run. |
 | Geauga County OH delinquent land list (Auditor real estate site, CSV export) | **Built:** `oh.geauga.delinquent_taxes` (868 parcels, tax year 2025, $17.67M), in the OH-COUNTIES run, matched by owner name (no Geauga owner layer loaded). The same vendor site serves Logan and Guernsey (exports empty on 2026-12-02) and Lorain (already loaded from its GIS layer). Geauga also publishes a daily full-county extract (PublicRecordsExtract.zip, 366 MB of XML: owners, appraisal, transfers, payments); a reader for it would add Geauga owners and values. Logan, Guernsey and Lorain answer 404 for that extract. |
 | Lee, Pinellas, St. Lucie FL county-held certificate lists | Lee's list is on LienHub (Cloudflare); Pinellas's tax portal (pinellas.floridatax.us) is a per-account search with no list; St. Lucie's site links no certificate list. |
-| NYS DTF Top 100 delinquent taxpayers (individuals, businesses) | **Built:** `ny.dtf.top_delinquent_individuals` (530 warrants, $279.1M) and `ny.dtf.top_delinquent_businesses` (585 warrants, $258.6M), updated July 1, 2026, in the NY run. The HTML reader now repeats rowspan cells down, and file sources can read 'Sep 30, 2021' dates (`text_dates`). |
-| Pike County PA 2026 judicial sale | **Built:** `pa.pike.judicial_sale` (7 parcels, owner and mailing address), in the PA run. |
+| NYS DTF Top 100 delinquent taxpayers (individuals, businesses) | **Built:** `ny.dtf.top100_individuals` and `ny.dtf.top100_businesses` (the same pages, updated July 1, 2026; warrants filed from 2025-07-01 are skipped because `ny.dtf.tax_warrants` already holds them), in the NY run. The HTML reader repeats rowspan cells down and file sources read 'Sep 30, 2021' dates (`text_dates`). |
+| Pike County PA 2026 judicial sale | **Built:** `pa.pike.judicial_sale` (7 parcels; the owner as listed for the sale, with the roll's mailing address on unsold repository parcels), in the PA run. |
 | Allegheny County PA conservatorship filings (WPRDC) | **Built:** `pa.allegheny.conservatorship_filings` (582 Act 135 petitions; only petitioners are named, the owner comes from the parcel), in the PA-ALLEGHENY run. |
-| King County WA Real Property Tax Receivables (dkna-i698) | Unpaid bills (about $61M for tax years 2025 and earlier) per account with no taxpayer name; the county's public parcel layer (PARCEL_ADDRESS_PUB_AREA) has values and the taxpayer mailing address but no taxpayer name either. Nothing names the debtor: not loaded. |
-| Carbon County PA judicial sale layer | The only published layer is the 2019 judicial sale (stale). |
+| King County WA Real Property Tax Receivables (dkna-i698) | **Built:** `wa.king.rp_tax_receivables` (receivables still owed, per tax account; see its config for how the account is tied to a parcel and owner). |
+| Carbon County PA judicial sale layer | **Built:** `pa.carbon.judicial_sale` (the county's 'Judicial_Sale_Parcels' layer; its service description says 2019, see the config). |
 | Cincinnati Vacant & Foreclosed Property Registration (w3jp-dfxy) | Address and case status only: no owner name and no parcel id. Not loaded. |
-| Pierce County WA Tax Parcels (PCWA_OpenData) | **Built:** `wa.pierce.parcels` (340,482 parcels: values, site and mailing address; business owners named, individual owners not published), in the WA run. |
+| Pierce County WA Tax Parcels (PCWA_OpenData) | **Built:** `wa.pierce.parcels` (340,482 parcels: values, site and mailing address, senior / disability exemption; no owner or taxpayer names, as Business_Name is the business on site, not the owner), in the WA run. |
 | Arkansas COSL post-sale results (cosl.org/Home/PostSaleResult) | Sold parcels with sale number, date, parcel and bidder, rendered without an HTML table, and no former owner: adds little to `ar.cosl.unsold_tax_parcels`. Not loaded. |
-| Bexar County TX Clerk foreclosure notices (ForeclosuresProd MapServer) | Address and document number only, no owner or borrower names, current month only. Not loaded. |
-| Florida DOR NAL/SDF/NAP tax-roll files (floridarevenue.com PTO Data Portal) | The file directory is a SharePoint page rendered by JavaScript; reading its listing needs the site's REST API, which this session's permission rules did not allow. Pending the owner's go-ahead; no site rule found against it. |
+| Bexar County TX Clerk foreclosure notices (ForeclosuresProd MapServer) | **Built:** `tx.bexar.mortgage_foreclosures` and `tx.bexar.tax_foreclosures` (notices of foreclosure sale by document number and address). |
+| Florida DOR NAL/SDF/NAP tax-roll files (floridarevenue.com PTO Data Portal) | **Built:** `fl.dor.nal`, `fl.dor.sdf` and `fl.dor.nap`, in the FL run. |
 | Hamilton County TN Assessor export (AssessorExportCSV.zip) | Redundant: `tn.hamilton.parcels` already loads owners and mailing addresses from the county GIS. |
-| Alameda County CA Parcels, Clark County WA Taxlots for Public Use | No owner names in either layer (mailing address, exemptions, sales only). Not loaded. |
-| Cook County Assessor tax-exempt parcels (vgzx-68gb), commercial valuation (csik-bsws) | The exempt list names exempt owners (governments, churches, nonprofits), not debtors; the commercial valuation table has no owner names. Low value: not loaded. |
+| Alameda County CA Parcels, Clark County WA Taxlots for Public Use | **Built:** `ca.alameda.parcels` and `wa.clark.taxlot_sales` (no owner names in either layer; values, mailing addresses, exemptions and sales). |
+| Cook County Assessor tax-exempt parcels (vgzx-68gb), commercial valuation (csik-bsws) | **Built:** `il.cook.tax_exempt_parcels`. The commercial valuation table has no owner names: not loaded. |
 | Buffalo NY 2026 Final Assessment Roll (data.buffalony.gov 4t8s-9yih) | Redundant: `ny.local_rolls.parcels` already carries every Erie County city and town roll, Buffalo included. |
 | NJ Treasury SR-1A sales files | Grantee names blank (Daniel's Law), as recorded in docs/sources/recorder-sources.md: cannot show a debtor's transfers. Not loaded. |
-| Dallas, Travis, Harris CAD bulk exports (dallascad.org DataProducts, traviscad.org largefiles, hcad.org pdata) | Free, no login, robots allow (Travis Crawl-delay 10, Harris 3). Redundant for now: `tx.statewide.parcels` (TxGIO StratMap 2026) already carries these districts' owner, mailing address and land/improvement/market values. Dallas's `DCAD2027_CURRENT.zip` ("most current ownership") is a possible freshness upgrade later; Harris's file list renders only in a browser. Not loaded. |
+| Dallas, Travis, Harris CAD bulk exports (dallascad.org DataProducts, traviscad.org largefiles, hcad.org pdata) | **Built:** `tx.dallas.cad_roll`, `tx.travis.cad_roll` and `tx.harris.cad_roll` (monthly rebuild). |
 | Denton CAD data downloads (dentoncad.com) | The site serves a "Public Portal" shell to plain HTTP (even /robots.txt), so terms and robots cannot be read. Owners already come from `tx.statewide.parcels`. Not loaded. |
 | Missouri DNR asbestos abatement project notifications (data.mo.gov 6kbj-tfd9) | Project notices naming the building owner and contractor; not a debt, licence or ownership record. Not loaded. |
 | Oregon SOS campaign finance penalty notices (data.oregon.gov fku5-vh2b) | Penalties owed by political committees, not people or property owners. Not loaded. |
-| Virginia DPOR regulant lists (dpor.virginia.gov/RegulantLists) | **Built:** `va.dpor.regulants` (170 current and active board files, refreshed every 5 business days: contractors, real estate, appraisers, tradesmen...). Inactive files left out (no status column). |
-| California DRE licensee list (secure.dre.ca.gov/datafile/CurrList.zip) | **Built:** `ca.dre.licensees` (402,781 salespersons, brokers, corporations and officers, updated daily); the licence CSV reader now reads a zip member in row windows. |
-| Missouri county clerk liquor licences (data.mo.gov hbmv-rqk9) | Three weeks of new county liquor licences (288 rows), already in `mo.atc.liquor`. Not loaded. |
+| Virginia DPOR regulant lists (dpor.virginia.gov/RegulantLists) | **Built:** `va.dpor.contractors`, `va.dpor.real_estate` and `va.dpor.common_interest` (26 files), and `va.dpor.regulants` (the other 144 current and active board files: appraisers, architects and engineers, cosmetology and more), refreshed every 5 business days. Inactive files left out (no status column). |
+| California DRE licensee list (secure.dre.ca.gov/datafile/CurrList.zip) | **Built:** `ca.dre.licensees` (salespersons, brokers, corporations and officers, updated daily); the licence CSV reader reads a zip member in byte windows of the uncompressed file. |
+| Missouri county clerk liquor licences (data.mo.gov hbmv-rqk9) | **Built:** `mo.atc.county_clerk_licenses`. |
 | Cincinnati business licences (data.cincinnati-oh.gov 7dk3-gngs) | `business_name` is empty on all 35,383 rows: names no licensee. Not loaded. |
-| Code enforcement: Chicago 22u3-xenr, NYC HPD wvxf-dwi5, KCMO vq3e-m9ge/ax3m-jhxx, Cincinnati cncm-znd6, Cambridge f8su-kv88, Montgomery MD k9nj-z35d/qdey-wt67 | Free and fresh, but no owner names and no amounts owed: only parcel or address distress signals. Needs a new parcel-signal table: owner decision. Not loaded. |
+| Code enforcement: Chicago 22u3-xenr, NYC HPD wvxf-dwi5, KCMO vq3e-m9ge/ax3m-jhxx, Cincinnati cncm-znd6, Cambridge f8su-kv88, Montgomery MD k9nj-z35d/qdey-wt67 | **Built:** `il.chicago.building_violations`, `ny.nyc.hpd_violations`, `mo.kansas_city.npd_violations` and `mo.kansas_city.dangerous_buildings`, `oh.cincinnati.code_enforcement`. Cambridge and Montgomery MD: no owner names and no amounts owed; not loaded. |
+
+### Sales under writs of execution (2026-12-01)
+
+| Source | Result |
+|---|---|
+| Jacksonville Sheriff (Duval FL) public auction notices | **Built:** `fl.duval.sheriff_writ_sales`. Only open notices are linked (1 on 2026-12-01); taken-down notice pages answer 404 (search-engine URLs from 2023-2025 all gone), so history accrues from the daily snapshot only. |
+| PBSO (Palm Beach FL) sheriff's sale list and notice PDFs | **Built:** `fl.palm_beach.sheriff_writ_sales`: 33 notices (26 cases, about 18 months) from Word PDFs with a text layer, read by the in-house PDF reader (`flow_text`). PBSO terms allow viewing and copying for informational use; reproduction or distribution needs permission, so read internally only (owner approved internal use, 2026-12-01). |
+| Tarrant County Constable Pct. 3 monthly listings, "Writs of Execution" | **Built:** `tx.tarrant.constable3_writ_sales`: 25 writs over 5 monthly pages (Sep 2026 to Jan 2027), cause, plaintiff vs. defendant, property address. Crawl-delay 30 honored; the directory URL answers 403, the `.html` page serves. No judgment or writ date printed. Other precincts not checked. |
+| Fort Bend County Constables Pcts. 1 and 3 property-sale notices | **Built:** `tx.fort_bend.constable_sales`: 9 of 15 linked notices have a text layer (judgment date, amount, rate); the other 6 are scans and are skipped. |
+| Fort Bend County Constable Pct. 2 property-sale PDFs | Not read: scanned images with no text layer (no OCR). |
+
+### Sheriff and commissioner sale pages naming the parties (2026-12-01)
+
+Added: `ok.okcounties.sheriff_sales` (26 OKCounties.org county sites, current and archived
+pages), `ok.bryan.sheriff_sales`, `ky.jefferson.commissioner_sales` and
+`ky.jefferson.commissioner_sale_results`, `ia.county_sites.sheriff_sales` (Boone, Cedar,
+Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson.sheriff_sales`.
+
+| Lead | Status |
+|---|---|
+| Muskogee OK sheriff sales | Its OKCounties.org pages list none (the archive's pager counts 0 events) and no other sheriff list was found; kept in the OKCounties config so a posting is read. |
+| Bryan OK on OKCounties.org | Empty there too; the sheriff posts the list on bryancountyso.com (now `ok.bryan.sheriff_sales`). |
+| 14 other OKCounties.org counties (Coal, Grant, Greer, Jefferson, Johnston, Kingfisher, Latimer, McCurtain, Osage, Sequoyah, Texas, Tillman, Woodward; Marshall has one 2018 sale) | No sales posted on 2026-12-01; kept in the config. |
+| Humboldt IA | humboldtcounty.iowa.gov has no sheriff-sales page (the module path answers "not found"). |
+| Jefferson KY commissioner results 2011-2015, and the newest sale dates | 2011-2015 workbooks name no parties (2011-2013 are .xls); the latest sale dates are posted as RTF until merged into a quarterly workbook. Neither is read. |
+| Iowa County IA and Chickasaw IA | Iowa County's notice files are numbered only and its page has no caption; Chickasaw shows no case or parties: their sales load with no parties (property address only). |

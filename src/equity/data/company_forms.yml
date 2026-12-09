@@ -1,0 +1,56 @@
+# Legal forms of companies in the United States and common-law countries: each canonical
+# abbreviation ("main") and the spellings records use for it ("forms"). org_key drops them so
+# "Acme Holdings Limited Liability Company" and "ACME HOLDINGS, L.L.C." compare equal.
+#
+# Selected from the company-type table of fingerprints 1.3.1 (fingerprints/types/types.yml),
+# https://github.com/opensanctions/fingerprints, MIT License:
+#   Copyright (c) 2025 OpenSanctions Datenbanken GmbH
+#   Copyright (c) 2018 Journalism Development Network, Inc.
+#   Copyright (c) 2016 Friedrich Lindenberg
+# Full license text: licenses/fingerprints-LICENSE.txt. Only the English forms of these types are
+# kept; "unlimited" is left out (it is a common word inside US business names).
+types:
+- main: co
+  forms:
+  - company
+- main: corp
+  forms:
+  - corporation
+- main: gp
+  forms:
+  - general partnership
+- main: inc
+  forms:
+  - incorp
+  - incorporated
+- main: llc
+  forms:
+  - limited liability company
+- main: llp
+  forms:
+  - limited liability partnership
+- main: lp
+  forms:
+  - limited partnership
+- main: ltd
+  forms:
+  - limited
+  - limited by guarantee
+  - limited by shares
+  - limited company
+  - ltd.
+  - ltd. co.
+  - private company with limited liability
+  - private limited company
+  - private limited liability company
+- main: na
+  forms:
+  - national association
+- main: plc
+  forms:
+  - public limited company
+- main: pty
+  forms:
+  - proprietary limited
+  - proprietary limited company
+  - pty ltd

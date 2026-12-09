@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "CPR_UNIT": "0002",
+   "OBJECTID": 1,
+   "OWN1": "TESTOWNER 54986D",
+   "TMK": 412009019
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 2,
+   "OWN1": "TESTOWNER B6FA64",
+   "TMK": 413003015
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 3,
+   "OWN1": "TESTOWNER C61277",
+   "TMK": 413003016
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 4,
+   "OWN1": "TESTOWNER 9792D3",
+   "TMK": 413003017
+  },
+  {
+   "CPR_UNIT": "0002",
+   "OBJECTID": 5,
+   "OWN1": "TESTOWNER 290142",
+   "TMK": 413003018
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 6,
+   "OWN1": "TESTOWNER 657EFE",
+   "TMK": 413003019
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 7,
+   "OWN1": "TESTOWNER 2B46D9",
+   "TMK": 413003020
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 8,
+   "OWN1": "TESTOWNER E9D715",
+   "TMK": 413003021
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 9,
+   "OWN1": "TESTOWNER 8CC6C7 LLLP",
+   "TMK": 413003022
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 10,
+   "OWN1": "TESTOWNER 81D545 LLC",
+   "TMK": 413003023
+  },
+  {
+   "CPR_UNIT": "0002",
+   "OBJECTID": 11,
+   "OWN1": "TESTOWNER 95ECD4",
+   "TMK": 413003024
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 12,
+   "OWN1": "TESTOWNER 49CF7C",
+   "TMK": 413003025
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 13,
+   "OWN1": "TESTOWNER F0BC52",
+   "TMK": 413003026
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 14,
+   "OWN1": "TESTOWNER 16541C",
+   "TMK": 413003027
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 15,
+   "OWN1": "TESTOWNER B56AB4",
+   "TMK": 413003028
+  },
+  {
+   "CPR_UNIT": "0002",
+   "OBJECTID": 16,
+   "OWN1": "TESTOWNER 2074EF",
+   "TMK": 413003073
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 17,
+   "OWN1": "TESTOWNER 145BBE",
+   "TMK": 413004084
+  },
+  {
+   "CPR_UNIT": "0002",
+   "OBJECTID": 18,
+   "OWN1": "TESTOWNER C95270",
+   "TMK": 413004086
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 19,
+   "OWN1": "TESTOWNER FAE56D",
+   "TMK": 413005044
+  },
+  {
+   "CPR_UNIT": "0004",
+   "OBJECTID": 20,
+   "OWN1": "TESTOWNER A8A4DF",
+   "TMK": 413005045
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 21,
+   "OWN1": "TESTOWNER 2C1E92",
+   "TMK": 413005052
+  },
+  {
+   "CPR_UNIT": "0003",
+   "OBJECTID": 22,
+   "OWN1": "TESTOWNER 0B74B3",
+   "TMK": 413009019
+  },
+  {
+   "CPR_UNIT": "0002",
+   "OBJECTID": 23,
+   "OWN1": "TESTOWNER 6407A0",
+   "TMK": 413010004
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 24,
+   "OWN1": "TESTOWNER 6E99F4",
+   "TMK": 413010024
+  },
+  {
+   "CPR_UNIT": "0001",
+   "OBJECTID": 25,
+   "OWN1": "TESTOWNER 1207F7",
+   "TMK": 413010086
+  }
+ ],
+ "layer": "https://services1.arcgis.com/0DaVqrPt2eyXUS9g/arcgis/rest/services/Parcels_and_CPRs/FeatureServer/0",
+ "where": "(TYPE LIKE 'CPR Unit%') AND (1=1)"
+}

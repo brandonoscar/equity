@@ -16,6 +16,7 @@ from equity.adapters.base import Adapter, register
 from equity.adapters.business_registry import all_registry_adapters
 from equity.adapters.co_ucc import ColoradoUCC
 from equity.adapters.code_links import NJMunicipalCodeLinks
+from equity.adapters.csv_parcels import all_csv_parcel_adapters
 from equity.adapters.dc_business import DCBusiness
 from equity.adapters.death_records import (
     CookBurials,
@@ -27,6 +28,8 @@ from equity.adapters.deeds import all_deed_adapters
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
 from equity.adapters.federal.cms_open_payments import CMSOpenPayments
+from equity.adapters.federal.courtlistener_bankruptcy import CourtListenerBankruptcyDockets
+from equity.adapters.federal.courtlistener_dockets import CourtListenerDockets
 from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
@@ -55,6 +58,8 @@ from equity.adapters.federal.sec_submissions import SECSubmissions
 from equity.adapters.federal.senate_lda import LDAClients, LDALobbyists, LDARegistrants
 from equity.adapters.federal.usaspending import USASpendingRecipients
 from equity.adapters.fl.citrus_civil import CitrusCivil
+from equity.adapters.fl.dor_rolls import FL_DOR_ROLLS
+from equity.adapters.fl.duval_sheriff_sales import DuvalSheriffWritSales
 from equity.adapters.fl.hernando_civil import HernandoCivilFilings
 from equity.adapters.fl.hernando_or import HernandoOfficialRecords
 from equity.adapters.fl.hillsborough_civil import (
@@ -63,9 +68,14 @@ from equity.adapters.fl.hillsborough_civil import (
     HillsboroughGarnishment,
 )
 from equity.adapters.fl.hillsborough_or import HillsboroughOfficialRecords
+from equity.adapters.fl.palm_beach_sheriff_sales import PalmBeachSheriffWritSales
 from equity.adapters.fl.putnam_or import PutnamOfficialRecords
 from equity.adapters.hi.honolulu_owners import HonoluluOwners
+from equity.adapters.hi.maui_owners import MauiOwners
+from equity.adapters.ia.polk_parcels import PolkCountyParcels
+from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
+from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
@@ -86,6 +96,7 @@ from equity.adapters.tn.hamilton_delinquent import (
     HamiltonTNDelinquentTaxes,
     HamiltonTNPersonalPropertyTaxes,
 )
+from equity.adapters.tx.cad_roll_sources import CAD_ROLLS
 from equity.adapters.tx.collin_taxroll import (
     CollinPersonalPropertyDelinquent,
     CollinTaxRollDelinquent,
@@ -100,10 +111,12 @@ from equity.adapters.tx.denton_taxroll import (
     DentonPersonalPropertyDelinquent,
     DentonTaxRollDelinquent,
 )
+from equity.adapters.tx.fort_bend_constable_sales import FortBendConstableSales
 from equity.adapters.tx.harris_district import HarrisDistrictCivilJudgments
 from equity.adapters.tx.harris_jp import HarrisJPCivilJudgments
 from equity.adapters.tx.mineral_interests import TarrantMineralInterests
 from equity.adapters.tx.stratmap import TexasStratMapParcels
+from equity.adapters.tx.tarrant_constable_writs import TarrantConstable3Writs
 from equity.adapters.tx.tarrant_taxroll import (
     TarrantMineralTaxDelinquent,
     TarrantPersonalPropertyDelinquent,
@@ -128,6 +141,7 @@ _ALL: tuple[type[Adapter], ...] = (
     NDWVBankruptcyRSS,
     *all_state_adapters(),
     *all_api_parcel_adapters(),
+    *all_csv_parcel_adapters(),
     *all_zoning_adapters(),
     *all_lien_adapters(),
     *all_deed_adapters(),
@@ -138,11 +152,15 @@ _ALL: tuple[type[Adapter], ...] = (
     BaltimoreCitationLiens,
     DouglasTaxLiens,
     TexasStratMapParcels,
+    *CAD_ROLLS,  # Dallas, Harris and Travis appraisal district roll exports
     CookCountyParcels,
+    IndianaDLGFParcels,
+    PolkCountyParcels,
     AcrisRealProperty,
     NycCondoUnits,
     NYCPastDueCharges,
     HonoluluOwners,
+    MauiOwners,
     AcrisPersonalProperty,
     PhiladelphiaRTT,
     IndianaSalesDisclosures,
@@ -182,8 +200,11 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoOfficialRecords,
     HernandoCivilFilings,
     PutnamOfficialRecords,
+    *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
+    CourtListenerDockets,
+    CourtListenerBankruptcyDockets,
     EPAJudicialCases,
     HudFhaReo,
     FederalRegisterRealty,
@@ -225,6 +246,12 @@ _ALL: tuple[type[Adapter], ...] = (
     NYNameHistory,
     HarrisJPCivilJudgments,
     HarrisDistrictCivilJudgments,
+    # Sheriff / constable sales under a writ of execution (court judgments being enforced)
+    DuvalSheriffWritSales,
+    PalmBeachSheriffWritSales,
+    TarrantConstable3Writs,
+    FortBendConstableSales,
+    PolkSheriffWrits,
     *all_registry_adapters(),
     *all_license_adapters(),
     *all_person_list_adapters(),

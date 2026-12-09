@@ -42,3 +42,29 @@ namespaced by FIPS code and court id, and every source is an adapter.
 3. County-by-county states: buy single counties only when a live file needs them
    ($200–$400 each), each as one adapter.
 4. Before step 1 at scale: the set-based loader (see `phase2.md`).
+
+## Claims, liens and clocks (V0025, from Trey's answers 2026-12-01)
+Facts (loaded from sources, with provenance and both clocks):
+| Table | What it holds |
+|---|---|
+| `record_coverage` | per source, county and record class: years loaded, complete or not, last refresh. "No release found" counts only where releases were covered. |
+| `judgment_obligor` | every party who owes a judgment, with role (principal, guarantor, co-defendant, spouse, successor) and liability (joint and several, several, partial). The debt counts once. |
+| `judgment_lien_filing` | each docketing, certified copy, abstract, certificate, renewal, revival, registration, assignment or satisfaction, by county, in court and in land records separately |
+| `clock_event` | events that may toll or extend a judgment's clocks (renewal motions, stays, appeals, death, registration elsewhere) |
+| `claim_holder` | who holds each claim, from when, how they got it, holder type, attorney of record |
+| `judgment_detail` | entry method (default, consent, summary, trial), court level, service, appearance, vacate motions, appeals, commercial or consumer |
+| `instrument_terms` | amount actual, estimated or unknown (and how), future-advance and open-end clauses, rate |
+| `title_vesting` | how each owner held title over time (entireties, survivorship, in common, community, life estate, trust, company), shares only as stated |
+| `value_estimate` | every value from every source, as given, with basis (assessed, appraised, estimate, sale price) |
+| `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
+| `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
+
+Derived (rows of a rule run, each citing its evidence):
+| Table | What it holds |
+|---|---|
+| `lien_status` | released, open, expired not released, or unknown, with reason, matching release, release problem, record class (claim, lien ahead, signal, pointer), restricted |
+| `judgment_clock` | judgment life, lien life per county, execution: deadline and status (current, approaching, looks expired: check tolling) |
+| `derived_fact` | numbers, dates, yes/no values and short text defined in `docs/definitions.md` (V0026 replaced `flag`), each with its rule, version and citations; screens are saved searches (`config/searches/`) |
+| `match_decision` | append-only match log: confirmed, likely, possible, rejected, by rule or person, with reason |
+
+Record class and restricted kinds per debt kind live in `config/debt_kinds.yaml` (`classes`, `restricted_kinds`).

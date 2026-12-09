@@ -1,0 +1,44 @@
+source_id: pa.carbon.judicial_sale
+state: PA
+county_fips: "42025"   # Carbon County PA
+# Carbon County PA GIS 'Judicial_Sale_Parcels' map service (gis.carboncounty.com, ArcGIS
+# Server 10.81; service description and keywords 'Carbon County 2019 Judicial Sale Parcels';
+# 137 rows on 2026-12-02, no edit date published): parcels on the Tax Claim Bureau's judicial
+# sale list (72 P.S. 5860.610, unsold at the upset sale for delinquent real estate taxes),
+# each with the tax claim control number, the tax claim owner (TC_Owner, the owner the claim
+# was filed against), the parcel and map number, a property description, the minimum bid and
+# a status: Eligble (sic, 133), Agreement (an installment agreement), Paid (redeemed), Sold,
+# Repository Transitioned. The assessment roll's owner, mailing address, values and deed book
+# come from the county parcel layer joined in when the layer was built (Owner equals
+# TC_Owner up to estate and co-owner wording on 112 rows). The list is the 2019 sale's and
+# its statuses were last kept up at an unknown date, so this is a historical list: no per-row
+# date, the date is the day the list was read. The minimum bid is the sale's upset price,
+# not the taxes owed, so no amount is read. A 'Paid' status marks the claim satisfied (no
+# date published). TC_Owner flags some names with a trailing '*' (cut). Carbon has no parcel
+# layer configured; ParcelID (= TC_Map_Number) is the county's map number.
+api: arcgis
+layer_url: https://gis.carboncounty.com/arcgis/rest/services/Judicial_Sale_Parcels/MapServer/0
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, Location, Control_Number, TC_Owner, Address1, Address2, City,
+         State, Zip_Code, Description, Status]
+listed_on: listed_on
+date_field: listed_on
+uid: Control_Number
+doc_type: TAX_LIEN_STATE
+doc_type_raw: Carbon County PA judicial tax sale parcel (2019 list)
+satisfied_flag: Status
+satisfied_values: [paid]
+parties:
+  - role: debtor
+    name: TC_Owner
+    cut_at: "*"
+    address: {line1: [Address1, Address2], city: City, state: State, zip: Zip_Code}
+  - {role: creditor, const: Carbon County Tax Claim Bureau, person_names: false}
+parcel: {kind: pin, field: ParcelID, county_fips: "42025"}
+terms:
+  url: https://www.carboncountypa.gov/how_do_i/view/terms_of_use.php
+  summary: "Carbon County PA GIS ArcGIS Server map service, public, no login, token or fee; the service has no description, copyright text or licence (read 2026-12-02) and its ArcGIS Online item is not public. The county website Terms of Use (carboncountypa.gov) are a warranty disclaimer and site copyright notice with no data-use restriction; tax sale lists are statutory public notices. gis.carboncounty.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

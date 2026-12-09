@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "deliquent_amount": "$7,992.53",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67208",
+   "mail_street": "TESTOWNER EE24EA",
+   "owner": "TESTOWNER EBAB85 LLC",
+   "property": "TESTOWNER CA47A5"
+  },
+  {
+   "deliquent_amount": "$109.05",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67209",
+   "mail_street": "TESTOWNER 872B9A",
+   "owner": "TESTOWNER F37445 INC",
+   "property": "TESTOWNER 85E109"
+  },
+  {
+   "deliquent_amount": "$38.36",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67211",
+   "mail_street": "TESTOWNER 869E75",
+   "owner": "TESTOWNER 07A6E8",
+   "property": "TESTOWNER 5273DC"
+  },
+  {
+   "deliquent_amount": "$35.58",
+   "list_date": "2026-10-08",
+   "mail_csz": "MAIZE KS 67101",
+   "mail_street": "TESTOWNER 37DF15",
+   "owner": "TESTOWNER EFAB37",
+   "property": "TESTOWNER DEB69B"
+  },
+  {
+   "deliquent_amount": "$37.41",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67208",
+   "mail_street": "TESTOWNER 7605C1",
+   "owner": "TESTOWNER 8C33F2",
+   "property": "TESTOWNER 413495"
+  },
+  {
+   "deliquent_amount": "$45.12",
+   "list_date": "2026-10-08",
+   "mail_csz": "SALINA KS 67401",
+   "mail_street": "TESTOWNER ABF733",
+   "owner": "TESTOWNER FD40F6",
+   "property": "TESTOWNER 03C899"
+  },
+  {
+   "deliquent_amount": "$285.27",
+   "list_date": "2026-10-08",
+   "mail_csz": "ARLINGTON TX 76011",
+   "mail_street": "TESTOWNER EB62FB",
+   "owner": "TESTOWNER 4AC675 INC",
+   "property": "TESTOWNER 4E8A83"
+  },
+  {
+   "deliquent_amount": "$31.12",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67217",
+   "mail_street": "TESTOWNER A45C9C",
+   "owner": "TESTOWNER B1B8C9",
+   "property": "TESTOWNER FA28D1"
+  },
+  {
+   "deliquent_amount": "$31.62",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67214",
+   "mail_street": "TESTOWNER F93972",
+   "owner": "TESTOWNER 2C956D",
+   "property": "TESTOWNER 834415"
+  },
+  {
+   "deliquent_amount": "$28.87",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67203",
+   "mail_street": "TESTOWNER B5769E",
+   "owner": "TESTOWNER A10FBA",
+   "property": "TESTOWNER EE9EB9"
+  },
+  {
+   "deliquent_amount": "$37.41",
+   "list_date": "2026-10-08",
+   "mail_csz": "WICHITA KS 67208",
+   "mail_street": "TESTOWNER C418A7",
+   "owner": "TESTOWNER 50C139",
+   "property": "TESTOWNER 6F99DA"
+  },
+  {
+   "deliquent_amount": "$35.68",
+   "list_date": "2026-10-08",
+   "mail_csz": "LADERA RANCH CA 92694",
+   "mail_street": "TESTOWNER AD6191",
+   "owner": "TESTOWNER 938A0F LLC",
+   "property": "TESTOWNER A1B80E"
+  },
+  {
+   "deliquent_amount": "$143.05",
+   "list_date": "2026-10-08",
+   "mail_csz": "LADERA RANCH CA 92694",
+   "mail_street": "TESTOWNER C4D75B",
+   "owner": "TESTOWNER B447FB LLC",
+   "property": "TESTOWNER 595569"
+  },
+  {
+   "deliquent_amount": "$80.86",
+   "list_date": "2026-10-08",
+   "mail_csz": "LADERA RANCH CA 92694",
+   "mail_street": "TESTOWNER C4D75B",
+   "owner": "TESTOWNER B447FB LLC",
+   "property": "TESTOWNER 595569"
+  },
+  {
+   "deliquent_amount": "$30.82",
+   "list_date": "2026-10-08",
+   "mail_csz": "ATLANTA KS 67008",
+   "mail_street": "TESTOWNER E2C639",
+   "owner": "TESTOWNER 383A44",
+   "property": "TESTOWNER 17C57D"
+  }
+ ],
+ "url": "https://www.sedgwick.gov/treasurer/delinquent-tax-lists/delinquent-personal-property-tax/"
+}

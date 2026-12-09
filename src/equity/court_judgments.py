@@ -1,0 +1,304 @@
+"""Court money judgments from case records (judgments, case_parties, cases, docket text), matched
+by name to property owners in the same state and graded by the matcher's rules, stored as
+court_judgments with the same columns as judgments_ranked (so --judgments, the MCP tool and the
+collectability sheet read both) plus the case's own facts.
+
+judgments_ranked starts from leads, whose debtors are parties on recorded documents; a court
+judgment is a case, so its debtors never reach leads. This table covers every source whose debt
+kind's legal_form is court_judgment (config/debt_kinds.yaml) and that has judgment rows.
+
+Per judgment (one row per matched parcel, or one row with no parcel):
+  debtor        the case's debtor parties, or its defendants when it names no debtor
+  creditors     the other side (creditor, plaintiff); creditor_type government when a name is
+                flagged government or matches search_index.GOVERNMENT, else private
+  amount        the judgment's principal; else the judgment terms' principal; else the largest
+                dollar figure in a docket entry that mentions a judgment (amount_basis says
+                which: judgment, judgment_terms, docket_text)
+  satisfied_on  the first docket entry that mentions a satisfaction of the judgment, with its
+                text; vacated_on likewise for a vacatur (facts; the search decides what to hide)
+  grade         against each owner with the debtor's exact name key in the same state:
+                A same_name_same_address (street key and ZIP equal the owner's mailing address
+                  or the parcel's situs)
+                B same_name_same_zip; same_business_same_county (an organization's name, on a
+                  parcel in the county of the court; county courts only)
+                C same_name_same_state
+                Names of one word are not matched (surname only); a debtor whose name matches
+                more than MAX_PARCELS parcels in the state keeps one row with no parcel and
+                owned_parcels counted, since a name that common says nothing.
+  state         the source's state; a federal source's from its court id (us.nysd -> NY)
+  money         as judgments_ranked: senior open mortgages, deeds of trust and debts recorded on
+                the parcel before the judgment's date, and equity behind it and recoverable only
+                where the county's mortgages are in the index (recorder_counties)
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+import duckdb
+
+MAX_PARCELS = 25
+
+_SQL = """
+CREATE OR REPLACE TEMP TABLE _cj AS
+WITH j AS (
+    SELECT source_id, case_uid, min(entered_on) AS entered_on, max(principal) AS principal,
+           string_agg(DISTINCT judgment_type, ', ' ORDER BY judgment_type) AS judgment_type
+    FROM judgments WHERE source_id IN (SELECT source_id FROM _cj_src)
+    GROUP BY ALL
+), jt AS (
+    SELECT source_id, case_uid, max(principal) AS principal FROM judgment_terms
+    WHERE source_id IN (SELECT source_id FROM _cj_src) GROUP BY ALL
+), dk AS (
+    SELECT source_id, case_uid,
+           max(TRY_CAST(replace(regexp_extract(text, '\\$\\s*([0-9][0-9,]*(\\.[0-9]{2})?)', 1),
+                                ',', '') AS DECIMAL(14, 2)))
+             FILTER (WHERE text ILIKE '%judgment%' AND text NOT ILIKE '%motion%') AS amount,
+           min(entry_date) FILTER (WHERE text ILIKE '%satisf%') AS satisfied_on,
+           arg_min(text, entry_date) FILTER (WHERE text ILIKE '%satisf%') AS satisfaction_text,
+           min(entry_date) FILTER (WHERE text ILIKE '%judgment%' AND text ILIKE '%vacat%'
+                                   AND text NOT ILIKE '%motion%' AND text NOT ILIKE '%deny%'
+                                   AND text NOT ILIKE '%denied%') AS vacated_on
+    FROM docket_entries WHERE source_id IN (SELECT source_id FROM _cj_src) GROUP BY ALL
+)
+SELECT j.source_id, j.case_uid, j.entered_on, j.judgment_type,
+       coalesce(j.principal, jt.principal, dk.amount) AS amount,
+       CASE WHEN j.principal IS NOT NULL THEN 'judgment'
+            WHEN jt.principal IS NOT NULL THEN 'judgment_terms'
+            WHEN dk.amount IS NOT NULL THEN 'docket_text' END AS amount_basis,
+       dk.satisfied_on, dk.satisfaction_text, dk.vacated_on,
+       c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.status AS case_status,
+       CASE WHEN s.state = 'US' THEN upper(substr(c.court_id, 4, 2)) ELSE s.state END AS state,
+       src.county_fips
+FROM j LEFT JOIN jt USING (source_id, case_uid) LEFT JOIN dk USING (source_id, case_uid)
+LEFT JOIN cases c USING (source_id, case_uid)
+JOIN sources s USING (source_id) JOIN _cj_src src USING (source_id)
+WHERE j.entered_on IS NOT NULL;
+
+CREATE OR REPLACE TEMP TABLE _cj_parties AS
+WITH p AS (
+    SELECT cp.source_id, cp.case_uid, cp.party_id, cp.role,
+           bool_or(cp.role = 'debtor') OVER (PARTITION BY cp.source_id, cp.case_uid) AS has_debtor
+    FROM case_parties cp WHERE cp.source_id IN (SELECT source_id FROM _cj_src)
+)
+SELECT p.source_id, p.case_uid, p.party_id,
+       CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
+            WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
+       n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5
+FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
+LEFT JOIN addresses a ON a.address_id = n.address_id
+WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
+
+CREATE OR REPLACE TEMP TABLE _cj_debtors AS
+SELECT DISTINCT d.*, cj.state FROM _cj_parties d JOIN _cj cj USING (source_id, case_uid)
+WHERE d.side = 'debtor' AND d.name_key IS NOT NULL AND len(string_split(d.name_key, ' ')) >= 2
+  AND coalesce(d.name_flag, '') NOT IN ('placeholder', 'government');
+
+CREATE OR REPLACE TEMP TABLE _cj_keys AS SELECT DISTINCT name_key FROM _cj_debtors;
+
+CREATE OR REPLACE TEMP TABLE _cj_names AS  -- staged: each join builds on the small side
+SELECT n.source_id, n.party_id, n.name_key, n.address_id
+FROM names n JOIN _cj_keys k USING (name_key);
+
+CREATE OR REPLACE TEMP TABLE _cj_own AS
+SELECT n.name_key, o.source_id, o.party_id, o.parcel_uid, n.address_id
+FROM owners o JOIN _cj_names n ON o.source_id = n.source_id AND o.party_id = n.party_id;
+
+CREATE OR REPLACE TEMP TABLE _cj_owners AS
+WITH pc AS (
+    SELECT p.source_id, p.parcel_uid, p.situs_address_id FROM parcels p
+    JOIN (SELECT DISTINCT source_id, parcel_uid FROM _cj_own) u USING (source_id, parcel_uid)
+), ids AS (
+    SELECT address_id FROM _cj_own WHERE address_id IS NOT NULL
+    UNION SELECT situs_address_id FROM pc WHERE situs_address_id IS NOT NULL
+), ad AS (
+    SELECT a.address_id, a.street_key, a.zip5 FROM addresses a JOIN ids USING (address_id)
+)
+SELECT o.name_key, o.source_id, o.party_id, o.parcel_uid, sf.state,
+       ma.street_key AS m_street, ma.zip5 AS m_zip, sa.street_key AS s_street, sa.zip5 AS s_zip
+FROM _cj_own o JOIN _cj_fips sf ON sf.fips = left(o.parcel_uid, 2)
+LEFT JOIN ad ma ON ma.address_id = o.address_id
+LEFT JOIN pc ON pc.source_id = o.source_id AND pc.parcel_uid = o.parcel_uid
+LEFT JOIN ad sa ON sa.address_id = pc.situs_address_id;
+
+CREATE OR REPLACE TEMP TABLE _cj_match AS
+WITH m AS (
+    SELECT d.source_id, d.case_uid, d.party_id, o.parcel_uid,
+           max(CASE WHEN d.street_key IS NOT NULL AND d.zip5 IS NOT NULL
+                     AND ((d.street_key = o.m_street AND d.zip5 = o.m_zip)
+                          OR (d.street_key = o.s_street AND d.zip5 = o.s_zip)) THEN 3
+                    WHEN d.zip5 IS NOT NULL AND d.zip5 IN (o.m_zip, o.s_zip) THEN 2
+                    WHEN (d.party_kind = 'org' OR d.org_form IS NOT NULL)
+                         AND left(o.parcel_uid, 5) = cj.county_fips THEN 1
+                    ELSE 0 END) AS level,
+           bool_or(d.street_key IS NOT NULL AND d.street_key = o.s_street
+                   AND d.zip5 = o.s_zip) AS at_situs,
+           list(DISTINCT o.source_id || ':' || o.party_id) AS owner_refs
+    FROM _cj_debtors d JOIN _cj cj USING (source_id, case_uid)
+    JOIN _cj_owners o ON o.name_key = d.name_key AND o.state = d.state
+    GROUP BY ALL
+)
+SELECT *, count(*) OVER (PARTITION BY source_id, case_uid, party_id) AS owned_parcels FROM m;
+"""
+
+_STORE = """
+CREATE OR REPLACE TABLE court_judgments AS
+WITH cred AS (
+    SELECT source_id, case_uid, list(DISTINCT raw_name ORDER BY raw_name) AS creditors,
+           bool_or(name_flag = 'government' OR regexp_matches(upper(raw_name), $gov)) AS gov
+    FROM _cj_parties WHERE side = 'creditor' GROUP BY ALL
+), rows AS (  -- matched parcels; a name on too many parcels keeps one row without them
+    SELECT d.source_id, d.case_uid, d.party_id, d.raw_name, d.name_key,
+           d.street_key, d.zip5, m.parcel_uid, m.level, m.at_situs, m.owner_refs,
+           m.owned_parcels
+    FROM _cj_debtors d JOIN _cj_match m USING (source_id, case_uid, party_id)
+    WHERE m.owned_parcels <= $max_parcels
+    UNION ALL
+    SELECT d.source_id, d.case_uid, d.party_id, d.raw_name, d.name_key, d.street_key, d.zip5,
+           NULL, NULL, NULL, NULL, max(m.owned_parcels)
+    FROM _cj_debtors d LEFT JOIN _cj_match m USING (source_id, case_uid, party_id)
+    GROUP BY ALL HAVING max(m.owned_parcels) IS NULL OR max(m.owned_parcels) > $max_parcels
+), senior AS (
+    SELECT r.source_id, r.case_uid, r.parcel_uid,
+           list({'ref': i.source_id || ':' || i.instrument_uid, 'doc_type': i.doc_type,
+                 'recorded_on': i.recorded_on, 'amount': i.amount}
+                ORDER BY i.recorded_on, i.instrument_uid) AS items,
+           sum(i.amount) AS known, count(*) FILTER (WHERE i.amount IS NULL) AS unknown
+    FROM (SELECT DISTINCT source_id, case_uid, parcel_uid FROM rows
+          WHERE parcel_uid IS NOT NULL) r
+    JOIN _cj cj USING (source_id, case_uid)
+    JOIN instrument_parcels x ON x.parcel_uid = r.parcel_uid
+    JOIN instruments i ON i.source_id = x.source_id AND i.instrument_uid = x.instrument_uid
+    WHERE ((i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
+            AND i.recorded_on <= cj.entered_on) OR i.doc_type = 'TAX_LIEN_STATE')
+      AND i.source_id NOT IN (SELECT source_id FROM restricted_sources)
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = i.source_id
+                      AND f.to_uid = i.instrument_uid
+                      AND f.ref_type IN ('releases', 'satisfies_judgment'))
+      AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
+    GROUP BY ALL
+), pv AS (
+    SELECT parcel_uid,
+           arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value,
+           arg_max(CASE WHEN appraised_total IS NOT NULL THEN 'appraised'
+                        WHEN assessed_value IS NOT NULL THEN 'assessed' END, tax_year)
+             AS value_basis,
+           max(tax_year) AS value_tax_year, bool_or(homestead) AS homestead
+    FROM parcel_values WHERE parcel_uid IN (SELECT parcel_uid FROM rows)
+      AND coalesce(appraised_total, assessed_value) > 0
+    GROUP BY parcel_uid
+), nf AS (
+    SELECT n.name_key, s.state, count(*) AS name_records_in_state
+    FROM names n JOIN sources s ON s.source_id = n.source_id
+    WHERE n.name_key IN (SELECT name_key FROM _cj_debtors)
+    GROUP BY ALL
+), bk AS (
+    SELECT n.name_key, s.state, count(DISTINCT b.case_uid) AS cases
+    FROM names n JOIN sources s ON s.source_id = n.source_id
+    JOIN case_parties cp ON cp.source_id = n.source_id AND cp.party_id = n.party_id
+    JOIN bankruptcies b ON b.source_id = cp.source_id AND b.case_uid = cp.case_uid
+    WHERE n.name_key IN (SELECT name_key FROM _cj_debtors)
+    GROUP BY ALL
+)
+SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
+       cj.state, CAST(NULL AS BIGINT) AS lead_id, r.source_id, 'court_judgment' AS debt_kind,
+       'COURT_JUDGMENT' AS doc_type, cj.judgment_type AS doc_type_raw,
+       cj.entered_on AS recorded_on, date_diff('day', cj.entered_on, current_date) AS age_days,
+       CAST(cj.amount AS DOUBLE) AS amount, c.creditors,
+       CASE WHEN c.gov THEN 'government' WHEN c.creditors IS NOT NULL THEN 'private'
+            ELSE 'unknown' END AS creditor_type,
+       r.source_id || ':' || r.party_id AS debtor_ref, r.raw_name AS debtor_name, r.name_key,
+       nf.name_records_in_state,
+       CASE r.level WHEN 3 THEN 'A' WHEN 2 THEN 'B' WHEN 1 THEN 'B' WHEN 0 THEN 'C' END
+         AS grade,
+       CASE r.level WHEN 3 THEN 'same_name_same_address' WHEN 2 THEN 'same_name_same_zip'
+            WHEN 1 THEN 'same_business_same_county' WHEN 0 THEN 'same_name_same_state'
+            ELSE 'no_owner_match' END AS grade_rule,
+       r.parcel_uid, pv.value AS parcel_value, pv.value_basis, pv.value_tax_year, pv.homestead,
+       coalesce(s.items, []) AS senior_items, coalesce(s.known, 0) AS senior_known,
+       coalesce(s.unknown, 0) AS senior_unknown,
+       left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties) AS mortgages_recorded,
+       CASE WHEN r.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
+                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+            THEN pv.value - coalesce(s.known, 0) END AS equity_behind_lien,
+       sol.years AS enforceable_years,
+       round(sol.years - date_diff('day', cj.entered_on, current_date) / 365.25, 2)
+         AS years_left,
+       CASE WHEN r.parcel_uid IS NOT NULL AND coalesce(s.unknown, 0) = 0
+                 AND pv.value IS NOT NULL AND cj.amount IS NOT NULL
+                 AND left(r.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
+            THEN greatest(least(CAST(cj.amount AS DOUBLE), pv.value - coalesce(s.known, 0)), 0)
+       END AS recoverable,
+       r.owned_parcels, CAST(NULL AS DOUBLE) AS lead_parcel_value,
+       CAST(NULL AS DOUBLE) AS net_equity_known, pv.homestead AS homestead_any,
+       r.at_situs AS owner_occupied_any, CAST(NULL AS BIGINT) AS deeds_after_debt,
+       CAST(NULL AS DATE) AS last_deed_on, CAST(NULL AS VARCHAR) AS matcher_bankruptcy,
+       coalesce(bk.cases, 0) AS same_name_bankruptcies, CAST(NULL AS BOOLEAN) AS gate_eligible,
+       CAST(NULL AS VARCHAR[]) AS gate_blocks, CAST(NULL AS BOOLEAN) AS deceased_flag,
+       r.owner_refs,
+       -- the case's own facts
+       cj.court_id, cj.case_number, cj.case_type, cj.nature_of_suit, cj.case_status,
+       cj.amount_basis, cj.satisfied_on, cj.satisfaction_text, cj.vacated_on,
+       r.street_key AS debtor_street_key, r.zip5 AS debtor_zip
+FROM rows r JOIN _cj cj USING (source_id, case_uid)
+LEFT JOIN cred c USING (source_id, case_uid)
+LEFT JOIN senior s ON s.source_id = r.source_id AND s.case_uid = r.case_uid
+                  AND s.parcel_uid = r.parcel_uid
+LEFT JOIN pv ON pv.parcel_uid = r.parcel_uid
+LEFT JOIN nf ON nf.name_key = r.name_key AND nf.state = cj.state
+LEFT JOIN bk ON bk.name_key = r.name_key AND bk.state = cj.state
+LEFT JOIN _j_sol sol ON sol.state = cj.state
+ORDER BY r.source_id, r.case_uid, r.party_id, r.parcel_uid
+"""
+
+
+def _sources(con: duckdb.DuckDBPyConnection) -> list[tuple[str, str | None]]:
+    """(source_id, county FIPS of a county court or None) for court-judgment sources with rows."""
+    from equity.geo import county_by_name
+    from equity.matching.resolve import debt_kinds, kind_attributes
+
+    attrs, restricted = kind_attributes()
+    kinds = debt_kinds()
+    have = {r[0]: r[1] for r in con.execute("SELECT source_id, state FROM sources").fetchall()}
+    with_rows = {r[0] for r in con.execute("SELECT DISTINCT source_id FROM judgments").fetchall()}
+    out = []
+    for src, kind in sorted(kinds.items()):
+        if (attrs.get(kind, {}).get("legal_form") != "court_judgment" or kind in restricted
+                or src not in have or src not in with_rows):  # fmt: skip
+            continue
+        state, county = str(have[src] or ""), None
+        if state and state != "US":
+            try:  # a county court's source id names its county (fl.citrus.civil)
+                county = county_by_name(state, src.split(".")[1]).fips5
+            except (KeyError, IndexError):
+                county = None
+        out.append((src, county))
+    return out
+
+
+def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None) -> int:
+    """(Re)build court_judgments. Needs a writable connection, _j_sol (search_index
+    store_judgments sets it; this sets it too) and recorder_counties. Returns rows stored."""
+    from equity.geo import counties
+    from equity.search_index import DEBT_TYPES, GOVERNMENT, _sol_years
+
+    srcs = _sources(con)
+    con.execute("CREATE OR REPLACE TEMP TABLE _cj_src (source_id VARCHAR, county_fips VARCHAR)")
+    if srcs:
+        con.executemany("INSERT INTO _cj_src VALUES (?, ?)", [list(s) for s in srcs])
+    fips = sorted({(c.state_fips, c.state) for c in counties()})
+    con.execute("CREATE OR REPLACE TEMP TABLE _cj_fips (fips VARCHAR, state VARCHAR)")
+    con.executemany("INSERT INTO _cj_fips VALUES (?, ?)", [list(f) for f in fips])
+    con.execute("CREATE OR REPLACE TEMP TABLE _j_sol (state VARCHAR, years DOUBLE)")
+    sol = list(_sol_years().items())
+    if sol:
+        con.executemany("INSERT INTO _j_sol VALUES (?, ?)", [list(r) for r in sol])
+    log(f"court judgments from {len(srcs)} sources")
+    for stmt in (s for s in _SQL.split(";\n") if s.strip()):
+        con.execute(stmt)
+    log("court judgments: matched to owners")
+    debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
+    con.execute(_STORE.replace("__DEBT__", debt).replace("$max_parcels", str(MAX_PARCELS))
+                .replace("$gov", "'" + GOVERNMENT.replace("'", "''") + "'"))  # fmt: skip
+    row = con.execute("SELECT count(*) FROM court_judgments").fetchone()
+    return int(row[0]) if row else 0

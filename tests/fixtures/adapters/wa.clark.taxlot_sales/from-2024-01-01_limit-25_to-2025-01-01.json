@@ -1,0 +1,206 @@
+{
+ "layer": "https://services2.arcgis.com/ylxwjFBdCPBzP16d/arcgis/rest/services/TaxlotsforPublicUse/FeatureServer/0",
+ "rows": [
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 7,
+   "Prop_id": 9000,
+   "SaleAmount": 0,
+   "SaleDate": 1731369600000,
+   "SaleExcise": 901136
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 9,
+   "Prop_id": 10000,
+   "SaleAmount": 0,
+   "SaleDate": 1731369600000,
+   "SaleExcise": 901136
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 23,
+   "Prop_id": 4158000,
+   "SaleAmount": 0,
+   "SaleDate": 1722988800000,
+   "SaleExcise": 897092
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 44,
+   "Prop_id": 4320000,
+   "SaleAmount": 0,
+   "SaleDate": 1731801600000,
+   "SaleExcise": 901766
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 91,
+   "Prop_id": 4730000,
+   "SaleAmount": 395000,
+   "SaleDate": 1712102400000,
+   "SaleExcise": 892128
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 140,
+   "Prop_id": 5170000,
+   "SaleAmount": 0,
+   "SaleDate": 1706227200000,
+   "SaleExcise": 889424
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 170,
+   "Prop_id": 5570000,
+   "SaleAmount": 0,
+   "SaleDate": 1733875200000,
+   "SaleExcise": 902128
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 179,
+   "Prop_id": 5650000,
+   "SaleAmount": 805000,
+   "SaleDate": 1724284800000,
+   "SaleExcise": 898035
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 183,
+   "Prop_id": 5690000,
+   "SaleAmount": 799000,
+   "SaleDate": 1722384000000,
+   "SaleExcise": 896959
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 202,
+   "Prop_id": 5807000,
+   "SaleAmount": 675000,
+   "SaleDate": 1729296000000,
+   "SaleExcise": 900272
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 221,
+   "Prop_id": 5950000,
+   "SaleAmount": 0,
+   "SaleDate": 1731888000000,
+   "SaleExcise": 901274
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 230,
+   "Prop_id": 6020000,
+   "SaleAmount": 0,
+   "SaleDate": 1716163200000,
+   "SaleExcise": 893814
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 288,
+   "Prop_id": 6530000,
+   "SaleAmount": 0,
+   "SaleDate": 1718582400000,
+   "SaleExcise": 895036
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 320,
+   "Prop_id": 6668000,
+   "SaleAmount": 0,
+   "SaleDate": 1704326400000,
+   "SaleExcise": 888856
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 325,
+   "Prop_id": 6678000,
+   "SaleAmount": 0,
+   "SaleDate": 1722988800000,
+   "SaleExcise": 898007
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 350,
+   "Prop_id": 6710008,
+   "SaleAmount": 0,
+   "SaleDate": 1724198400000,
+   "SaleExcise": 897840
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 362,
+   "Prop_id": 6710032,
+   "SaleAmount": 0,
+   "SaleDate": 1704758400000,
+   "SaleExcise": 888993
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 398,
+   "Prop_id": 6735050,
+   "SaleAmount": 450000,
+   "SaleDate": 1733702400000,
+   "SaleExcise": 902180
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 423,
+   "Prop_id": 20659012,
+   "SaleAmount": 0,
+   "SaleDate": 1730073600000,
+   "SaleExcise": 900407
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 430,
+   "Prop_id": 15000,
+   "SaleAmount": 0,
+   "SaleDate": 1731369600000,
+   "SaleExcise": 901136
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 448,
+   "Prop_id": 29376006,
+   "SaleAmount": 384750,
+   "SaleDate": 1724889600000,
+   "SaleExcise": 898109
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 460,
+   "Prop_id": 7690000,
+   "SaleAmount": 554000,
+   "SaleDate": 1715904000000,
+   "SaleExcise": 893876
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 479,
+   "Prop_id": 20705010,
+   "SaleAmount": 205000,
+   "SaleDate": 1718841600000,
+   "SaleExcise": 895308
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 498,
+   "Prop_id": 30912288,
+   "SaleAmount": 0,
+   "SaleDate": 1729123200000,
+   "SaleExcise": 900103
+  },
+  {
+   "AcctTypeDesc": "Real",
+   "OBJECTID": 541,
+   "Prop_id": 29376024,
+   "SaleAmount": 0,
+   "SaleDate": 1719878400000,
+   "SaleExcise": 895994
+  }
+ ],
+ "where": "(AcctTypeDesc = 'Real') AND SaleDate >= DATE '2024-01-01' AND SaleDate < DATE '2025-01-01'"
+}

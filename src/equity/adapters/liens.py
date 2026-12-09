@@ -8,7 +8,8 @@ becomes a RELEASE instrument that `releases` the lien.
 Config keys:
   source_id, state, portal, dataset, where (optional base filter), order_by (default :id)
   api                 socrata (default), ckan (+ resource_id), arcgis (+ layer_url, no portal or
-                      dataset) or xlsx (+ url: one workbook, read whole; sheet = 0-based index;
+                      dataset) or xlsx (+ url: one workbook, read whole with python-calamine:
+                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order;
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
                       (+ url: one page; table = 0-based index of its <table>, default 0),
@@ -19,9 +20,71 @@ Config keys:
                       or, with pdf_columns: {names, cuts, require}, cut at fixed x positions
                       (`cuts`: where each column after the first begins, for right-aligned or
                       two-line headers) and kept when each `require` column matches its regex)
+                      or listing (+ parser: a sale-listing page or report that is not a plain
+                      table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
+                      county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
+                      or the platform's home when `sites` is given)
+  sites               listing: {key: county name | {county, urls}}: one site per county on one
+                      platform, one partition each ({site: key}); every row gets `county` (the
+                      county name, for county_name_field) and `listing_url` (the page it came
+                      from). site_urls: the pages read for each site, '{site}' standing for the
+                      key; a url holding '{page}' is read for page 1, 2, ... until a page has no
+                      rows or repeats the one before (at most max_pages, default 100)
+  row_key             listing: fields joined with '-' into the field `row_key`, set only when
+                      every one of them is filled (a uid that never falls back to a partial key)
   join_fields         {name: {fields: [...], sep: ''}}: a derived field made by joining other
                       fields (blank when any part is blank), e.g. a parcel key that is a SWIS
                       code plus an SBL
+  pdf_engine          pdf: builtin (default: equity.adapters.pdf_table's own reader) or pdfminer
+                      (pdfminer.six, for fonts and encodings the built-in reader cannot decode);
+                      the two can split text into runs differently, so a source switches only
+                      after its rows are checked
+  pdf_fields          pdf: {fields: {name: regex}, require: [names]}: a notice printed one per
+                      file (a sheriff's sale notice), read as one row: each field is the
+                      regex's first group in the document text, whose runs are joined line by
+                      line with no space added inside a line (a word processor splits words
+                      across runs and prints its own spaces); a file missing a required field
+                      (a scan with no text layer) gives no row
+  pdf_blocks          pdf: {start, fields: {name: regex}, doc_fields, min_x, require}: a list
+                      printed as labelled blocks ('Case: 123', 'Delinquent Owner: ...'), one
+                      record per block: a block begins at each line matching `start` and runs
+                      to the next; its lines' runs at x >= min_x (default all) are joined with
+                      run_sep (default none, as pdf_fields: the producer prints its own spaces),
+                      its lines with line_sep (default ' '; e.g. ' // ' keeps one owner per
+                      line apart), and each field is its regex's groups (those that matched,
+                      space-joined) in that text; doc_fields are read the same way once from
+                      the whole document text (the county or sale date of a notice) and put
+                      on every row; a block missing a `require` field (default all fields)
+                      is dropped. Layout options: columns (a regex: on each page the runs
+                      matching it, e.g. a 'Prop No.' header repeated over each newspaper
+                      column, give the columns' left edges, and lines are read column by
+                      column), rotate (true: a page printed sideways, lines running down the
+                      page), drop (a regex: lines matching it, e.g. a repeated header, are
+                      not read), carry ({name: regex}: a section heading such as 'City of
+                      X'; each block gets the groups of the last line matching it before
+                      the block's start, and those lines are not read), regions ({name:
+                      [x0, x1]}: a block's runs with x0 <= x < x1, lines joined with
+                      line_sep, as another text: a field written {region, pattern} is read
+                      from it), join_wrapped (true: a line whose text ends in a space ran
+                      over onto the next, so the two are joined with a space),
+                      doc_run_sep (run_sep for the text doc_fields read, default run_sep:
+                      '' where a scanned cover page's text layer is one run per glyph) and
+                      keep_spaces (true: a fixed-width report printed as text lines, whose
+                      spaces between columns are kept so fields can be cut by position)
+  html_blocks         html: {names, require}: a list printed as paragraphs, one record per <p>
+                      with one value per <br>-separated line; a paragraph with exactly
+                      len(names) lines whose `require` columns match their regexes is a row
+  fill_down           file apis: fields printed only on the first row of a group (a sale date
+                      over the sales held that day): an empty cell takes the value above it
+  split_note          file apis: {field, pattern, into}: a status printed into a cell ('DOE,
+                      JANE-CANCELLED'): the regex's match is cut from field and kept in `into`
+  skip_rows           file apis: {field: regex}: rows whose field matches are dropped (a sale
+                      line superseded by its reset line further down)
+  regex_fields        file apis: {new field: {field, pattern}}: the pattern's first group in
+                      field, or the whole value when it does not match (a case key cut from a
+                      reference number that numbers each co-obligor)
+  text_dates          file apis: fields holding a M/D/YYYY or 'Month D, YYYY' date, turned
+                      into ISO dates
   caption_field       a 'Plaintiff vs Defendant' caption, split into the derived fields
                       caption_plaintiff and caption_defendant for use in parties
   enrich              arcgis: {carto: SQL API url, table, key, field, columns} or {arcgis:
@@ -36,7 +99,6 @@ Config keys:
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
-  text_dates          file apis: fields holding a date as M/D/YYYY or 'Sep 30, 2021' text
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   listed_on           a field name: set to the fetch date on every row (a current list with no
                       per-row date); use it as date_field
@@ -48,7 +110,9 @@ Config keys:
                       delinquent, e.g. a weekly lender list issued around the due date)
   address_split       {field, prefix, form}: form comma (default) splits
                       "line1, city, ST 12345", slash "line1 / CITY ST 12345", city_state_zip
-                      "City, ST 12345", city_st_zip "CITY ST 12345" (no street), into
+                      "City, ST 12345", city_st_zip "CITY ST 12345" (no street),
+                      street_zip "1 Main St. 40210" (no city or state),
+                      street_city "line1, CITY" (no state or zip), into
                       <prefix>line1/city/state/zip (the whole text stays line1 when it does
                       not split that way)
   zip_member          file apis: the download is a zip; read this member (matched on its file
@@ -137,7 +201,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
 from functools import cache
 from html.parser import HTMLParser
@@ -145,14 +209,16 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import yaml
+from python_calamine import CalamineWorkbook
 
 from equity.adapters.arcgis import ArcGISQuery, get_json
 from equity.adapters.arcgis import fetch_all as arcgis_fetch_all
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import USER_AGENT, PoliteClient
-from equity.adapters.pdf_lists import pdf_rows
-from equity.adapters.pdf_table import pdf_table, pdf_text
+from equity.adapters.pdf_lists import TOLERANCE, pdf_lines, pdf_rows
+from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, pdf_text
 from equity.adapters.rows import RecordContext, canonical_json
+from equity.adapters.sale_listings import PARSERS, json_rows
 from equity.adapters.socrata import SocrataQuery, fetch_all
 from equity.adapters.state_parcels import norm_parcel_id, normalized_address
 from equity.config import CONFIG_DIR
@@ -165,16 +231,19 @@ REQUIRED = ("source_id", "state", "date_field", "uid", "doc_type", "doc_type_raw
             "terms")  # fmt: skip
 API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
-            "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table")}  # fmt: skip
+            "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
+            "listing": ("url", "parser")}  # fmt: skip
 FILE_APIS = ("xlsx", "csv", "html", "pdf")
-ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk"}
+ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
+          "listing": "html"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
-# Abbreviated months ('Sep 30, 2021', 'Sept. 30, 2021') name the same month.
-MONTHS |= {m[:3]: i for m, i in list(MONTHS.items())} | {"sept": 9}
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
-LONG_DATE = re.compile(r"\b(" + "|".join(sorted(MONTHS, key=len, reverse=True))
-                       + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b", re.IGNORECASE)  # fmt: skip
+# 'Sep 30, 2021' and 'Sept. 30, 2021' as well as 'September 30, 2021'
+MONTH_ABBR = {**{m[:3]: i for m, i in MONTHS.items()}, "sept": 9}
+MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
+LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER) + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+                       re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 EXCEL_EPOCH = date(1899, 12, 30)
@@ -348,34 +417,32 @@ def _xml(part: bytes) -> ET.Element:
     return ET.fromstring(part)  # noqa: S314 - DTDs refused above; repo-configured gov host
 
 
+def _cell_text(value: Any) -> str:
+    """A workbook cell as text: whole numbers without '.0', other numbers in their shortest
+    form, date cells as ISO dates (with the time only when it is not midnight), booleans as
+    1/0 (as the file stores them)."""
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    if isinstance(value, float):
+        return str(int(value)) if value.is_integer() else repr(value)
+    if isinstance(value, datetime):
+        return value.date().isoformat() if value.time() == time() else value.isoformat()
+    if isinstance(value, date):
+        return value.isoformat()
+    return str(value)
+
+
 def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
-    """One worksheet as a list of rows of cell text, read with the standard library: the
-    workbook is a zip of XML parts."""
-    with zipfile.ZipFile(io.BytesIO(content)) as z:
-        names = z.namelist()
-        shared = []
-        if "xl/sharedStrings.xml" in names:
-            for si in _xml(z.read("xl/sharedStrings.xml")).iter(f"{XLSX_NS}si"):
-                shared.append("".join(t.text or "" for t in si.iter(f"{XLSX_NS}t")))
-        sheet_xml = _xml(z.read(f"xl/worksheets/sheet{sheet + 1}.xml"))
-    table: list[list[str]] = []
-    for row in sheet_xml.iter(f"{XLSX_NS}row"):
-        cells: dict[int, str] = {}
-        for c in row.iter(f"{XLSX_NS}c"):
-            ref = re.match(r"[A-Z]+", c.get("r", ""))
-            col = 0
-            for ch in ref.group(0) if ref else "":
-                col = col * 26 + ord(ch) - 64
-            v = c.find(f"{XLSX_NS}v")
-            if c.get("t") == "s" and v is not None and v.text:
-                text = shared[int(v.text)]
-            elif c.get("t") == "inlineStr":
-                text = "".join(t.text or "" for t in c.iter(f"{XLSX_NS}t"))
-            else:
-                text = v.text or "" if v is not None else ""
-            cells[col - 1 if col else len(cells)] = text
-        table.append([cells.get(i, "") for i in range(max(cells, default=-1) + 1)])
-    return table
+    """One worksheet (0-based, in the workbook's own tab order) as a list of rows of cell
+    text, read with python-calamine: .xlsx, .xlsm, .xlsb, .xls and .ods. Date-formatted cells
+    come out as ISO dates (excel_dates passes those through unchanged); rows that are empty
+    in every cell are dropped, as rows absent from the file always were."""
+    book = CalamineWorkbook.from_filelike(io.BytesIO(content))
+    rows = book.get_sheet_by_index(sheet).to_python(skip_empty_area=False)
+    table = [[_cell_text(v) for v in row] for row in rows]
+    return [r for r in table if any(c != "" for c in r)]
 
 
 def xlsx_rows(content: bytes, sheet: int = 0, header_row: int = 0) -> list[dict[str, str]]:
@@ -405,46 +472,31 @@ def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
 
 class _TableParser(HTMLParser):
     """Every <table> on a page as rows of cell text (th and td), plus the page's text. A cell
-    with rowspan="N" is repeated in the same column of the next N-1 rows (a ranked list that
-    prints the rank and name once for several warrants)."""
+    with rowspan=N is repeated in its column on the N - 1 rows below it (a list that prints a
+    taxpayer's rank and total once over that taxpayer's warrants)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.tables: list[list[list[str]]] = []
         self.text: list[str] = []
-        self._row: list[str] | None = None
+        self._row: list[tuple[str, int]] | None = None
         self._cell: list[str] | None = None
         self._span = 1
-        self._spans: list[dict[int, list[object]]] = []  # per table: column -> [rows left, text]
+        self._down: dict[int, tuple[int, str]] = {}  # column -> (rows still to fill, text)
         self._skip = 0
-
-    def _fill_spans(self) -> None:
-        """Copy cells spanning down from earlier rows into the row at its current column."""
-        if self._row is None or not self._spans:
-            return
-        spans = self._spans[-1]
-        while len(self._row) in spans:
-            col = len(self._row)
-            left, text = spans[col]
-            self._row.append(str(text))
-            if int(str(left)) <= 1:
-                del spans[col]
-            else:
-                spans[col] = [int(str(left)) - 1, text]
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in ("script", "style"):
             self._skip += 1
         elif tag == "table":
             self.tables.append([])
-            self._spans.append({})
+            self._down = {}
         elif tag == "tr" and self.tables:
             self._row = []
         elif tag in ("td", "th") and self._row is not None:
-            self._fill_spans()
             self._cell = []
             span = dict(attrs).get("rowspan") or "1"
-            self._span = int(span) if span.strip().isdigit() else 1
+            self._span = min(int(span), 1000) if span.strip().isdigit() else 1
         elif tag == "br" and self._cell is not None:
             self._cell.append(" ")
 
@@ -452,16 +504,33 @@ class _TableParser(HTMLParser):
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
         elif tag in ("td", "th") and self._cell is not None and self._row is not None:
-            text = " ".join("".join(self._cell).split())
-            if self._span > 1 and self._spans:
-                self._spans[-1][len(self._row)] = [self._span - 1, text]
-            self._row.append(text)
+            self._row.append((" ".join("".join(self._cell).split()), self._span))
             self._cell = None
-            self._span = 1
         elif tag == "tr" and self._row is not None:
-            self._fill_spans()
-            self.tables[-1].append(self._row)
+            self.tables[-1].append(self._place(self._row))
             self._row = None
+
+    def _place(self, cells: list[tuple[str, int]]) -> list[str]:
+        """The row's cells with the cells spanning down from rows above put in their columns."""
+        row: list[str] = []
+        todo = list(cells)
+        while todo or any(c >= len(row) for c in self._down):
+            col = len(row)
+            if col in self._down:
+                left, text = self._down[col]
+                row.append(text)
+                if left > 1:
+                    self._down[col] = (left - 1, text)
+                else:
+                    del self._down[col]
+            elif todo:
+                text, span = todo.pop(0)
+                row.append(text)
+                if span > 1:
+                    self._down[col] = (span - 1, text)
+            else:
+                row.append("")
+        return row
 
     def handle_data(self, data: str) -> None:
         if self._skip:
@@ -469,6 +538,189 @@ class _TableParser(HTMLParser):
         self.text.append(data)
         if self._cell is not None:
             self._cell.append(data)
+
+
+class _BlockParser(HTMLParser):
+    """Every <p> of a page as its <br>-separated lines of text."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[list[str]] = []
+        self._lines: list[list[str]] | None = None
+        self._skip = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in ("script", "style"):
+            self._skip += 1
+        elif tag == "p":
+            self._end()
+            self._lines = [[]]
+        elif tag == "br" and self._lines is not None:
+            self._lines.append([])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("script", "style"):
+            self._skip = max(0, self._skip - 1)
+        elif tag == "p":
+            self._end()
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip and self._lines is not None:
+            self._lines[-1].append(data)
+
+    def _end(self) -> None:
+        if self._lines is not None:
+            lines = [" ".join("".join(ln).split()) for ln in self._lines]
+            self.blocks.append([ln for ln in lines if ln])
+        self._lines = None
+
+
+def html_blocks(content: bytes, names: list[str],
+                require: Mapping[str, str] | None = None) -> list[list[str]]:  # fmt: skip
+    """A header row (`names`) and one row per <p> holding exactly len(names) non-blank
+    <br>-separated lines whose `require` columns match their regexes."""
+    p = _BlockParser()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    p._end()
+    want = {names.index(k): re.compile(v) for k, v in (require or {}).items()}
+    rows = [b for b in p.blocks if len(b) == len(names)
+            and all(rx.search(b[i]) for i, rx in want.items())]  # fmt: skip
+    return [list(names), *rows]
+
+
+def notice_text(pdf: bytes) -> str:
+    """A PDF's text line by line, the runs of a line joined with no space added: a word
+    processor splits words across runs ('Regardin' 'g: ') and prints its own spaces."""
+    lines = ("".join(t.text for t in runs) for _, runs in pdf_lines(pdf))
+    return " ".join(" ".join(lines).split())
+
+
+def pdf_field_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """pdf_fields: a header row and the document's one row (none when a required field is
+    missing): each field is its regex's first group (case ignored) in notice_text."""
+    fields = {str(k): str(v) for k, v in spec["fields"].items()}
+    text = notice_text(pdf)
+    row = []
+    for rx in fields.values():
+        m = re.search(rx, text, re.IGNORECASE)
+        row.append(" ".join((m.group(1) if m else "").split()))
+    need = [list(fields).index(str(n)) for n in spec.get("require") or fields]
+    return [list(fields), row] if all(row[i] for i in need) else [list(fields)]
+
+
+def _groups(m: re.Match[str] | None) -> str:
+    """A match's groups (those that matched) joined with spaces, whitespace collapsed."""
+    return " ".join(" ".join(g for g in m.groups() if g).split()) if m else ""
+
+
+def pdf_block_rows(pdf: bytes, spec: Mapping[str, Any]) -> list[list[str]]:
+    """pdf_blocks: a header row and one row per labelled block (see the module docstring)."""
+    fields: dict[str, tuple[str | None, re.Pattern[str]]] = {}
+    for k, v in spec["fields"].items():
+        if isinstance(v, Mapping):  # {region, pattern}: read from that region's text
+            fields[str(k)] = (str(v["region"]), re.compile(str(v["pattern"]), re.IGNORECASE))
+        else:
+            fields[str(k)] = (None, re.compile(str(v), re.IGNORECASE))
+    docs = {str(k): re.compile(str(v), re.IGNORECASE)
+            for k, v in (spec.get("doc_fields") or {}).items()}  # fmt: skip
+    carry = {str(k): re.compile(str(v)) for k, v in (spec.get("carry") or {}).items()}
+    regions = {str(k): (float(v[0]), float(v[1])) for k, v in (spec.get("regions") or {}).items()}
+    start = re.compile(str(spec["start"]))
+    drop = re.compile(str(spec["drop"])) if spec.get("drop") else None
+    min_x = float(spec.get("min_x", float("-inf")))
+    run_sep, line_sep = str(spec.get("run_sep", "")), str(spec.get("line_sep", " "))
+    wrapped = bool(spec.get("join_wrapped"))
+    spaced = bool(spec.get("keep_spaces"))
+    lines = _block_lines(pdf, spec.get("columns"), bool(spec.get("rotate")))
+
+    def text_of(chunk: list[str]) -> str:
+        parts: list[str] = []
+        for ln in (c for c in chunk if c.strip()):
+            if parts:
+                parts.append(" " if wrapped and parts[-1].endswith(" ") else line_sep)
+            if spaced:  # a fixed-width report: the spaces between columns are kept
+                parts.append(ln.rstrip())
+                continue
+            parts.append(" ".join(ln.split()) + (" " if wrapped and ln.endswith(" ") else ""))
+        return "".join(parts) if spaced else " ".join("".join(parts).split())
+
+    doc_sep = str(spec.get("doc_run_sep", run_sep))
+    whole = text_of([doc_sep.join(t.text for t in runs) for runs in lines])
+    on_doc = [_groups(rx.search(whole)) for rx in docs.values()]
+    held = dict.fromkeys(carry, "")
+    blocks: list[tuple[list[list[Text]], dict[str, str]]] = []
+    for runs in lines:
+        line = "".join(t.text for t in runs)
+        if drop is not None and drop.search(line):
+            continue
+        heads = {k: _groups(rx.search(line)) for k, rx in carry.items() if rx.search(line)}
+        if heads:
+            held.update(heads)
+            continue
+        if start.search(line):
+            blocks.append(([], dict(held)))
+        if blocks:
+            blocks[-1][0].append(runs)
+    names = [*fields, *carry, *docs]
+    need = [names.index(str(n)) for n in spec.get("require") or fields]
+    out = [names]
+    for block, heads in blocks:
+        texts: dict[str | None, str] = {
+            None: text_of([run_sep.join(t.text for t in runs if t.x >= min_x) for runs in block])
+        }
+        for name, (x0, x1) in regions.items():
+            texts[name] = text_of([run_sep.join(t.text for t in runs if x0 <= t.x < x1)
+                                   for runs in block])  # fmt: skip
+        row = [_groups(rx.search(texts[region])) for region, rx in fields.values()]
+        row += [heads[k] for k in carry] + on_doc
+        if all(row[i] for i in need):
+            out.append(row)
+    return out
+
+
+COLUMN_SLACK = 3.0  # points: a run starting this far left of a column's edge is still in it
+
+
+def _block_lines(pdf: bytes, columns: Any, rotate: bool) -> list[list[Text]]:
+    """pdf_blocks' text lines (runs left to right), page by page, top to bottom. rotate: the
+    page is printed sideways (a report turned to landscape), so each run's position is turned
+    back first. columns: a regex; on a page with runs matching it, their x positions are the
+    columns' left edges and the page is read column by column (a page without any is one
+    column)."""
+    texts = page_texts(pdf)
+    if rotate:
+        texts = [Text(t.y, -t.x, t.text, t.page) for t in texts]
+    head = re.compile(str(columns)) if columns else None
+    edges: dict[int, list[float]] = {}
+    if head is not None:
+        for t in texts:
+            if head.search(t.text):
+                edges.setdefault(t.page, []).append(t.x)
+    # a page whose headings miss some columns (one printed in an unreadable font, or a short
+    # last page) takes the edges of the page with the most, when all its own edges are among them
+    most: list[float] = max(edges.values(), key=len) if edges else []
+    full = sorted(most)
+    for page, own in edges.items():
+        if len(own) < len(full) and all(min(abs(x - f) for f in full) <= COLUMN_SLACK for x in own):
+            edges[page] = full
+    groups: dict[tuple[int, int], list[Text]] = {}
+    for t in texts:
+        cuts = sorted(edges.get(t.page, []))
+        col = max((i for i, x in enumerate(cuts) if x - COLUMN_SLACK <= t.x), default=0)
+        groups.setdefault((t.page, col), []).append(t)
+    out: list[list[Text]] = []
+    for key in sorted(groups):
+        lines: list[list[Text]] = []
+        top = 0.0  # baseline of the line being built
+        for t in sorted(groups[key], key=lambda t: -t.y):
+            if lines and top - t.y <= TOLERANCE:
+                lines[-1].append(t)
+            else:
+                lines.append([t])
+                top = t.y
+        out += [sorted(ln, key=lambda t: t.x) for ln in lines]
+    return out
 
 
 def html_tables(content: bytes) -> tuple[list[list[list[str]]], str]:
@@ -492,7 +744,7 @@ def text_date(text: str | None, after: str = "") -> str | None:
         if us and (long is None or us.start() < long.start()):
             return date(int(us[3]), int(us[1]), int(us[2])).isoformat()
         if long:
-            return date(int(long[3]), MONTHS[long[1].lower()], int(long[2])).isoformat()
+            return date(int(long[3]), MONTH_NUMBER[long[1].lower()], int(long[2])).isoformat()
     except ValueError:
         return None
     return None
@@ -530,6 +782,7 @@ CITY_TAIL = re.compile(
 CITY_ST_ZIP = re.compile(
     r"^(?P<city>[A-Z .'-]+?)\s+(?P<state>[A-Z]{2})\s+(?P<zip>[0-9]{5})(?:-?[0-9]{4})?$"
 )
+STREET_ZIP = re.compile(r"^(?P<line1>.*?[^\s,])[\s,]+(?P<zip>[0-9]{5})(?:-[0-9]{4})?$")
 
 
 def split_address(text: str | None, form: str = "comma") -> dict[str, str | None]:
@@ -553,6 +806,14 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         if m:
             return {"line1": None, "city": m["city"].strip(), "state": m["state"],
                     "zip": m["zip"]}  # fmt: skip
+    if form == "street_zip" and full:  # '1831 Hale Ave. 40210' (no city or state)
+        m = STREET_ZIP.match(full)
+        if m:
+            return {"line1": m["line1"], "city": None, "state": None, "zip": m["zip"]}
+    if form == "street_city" and full and "," in full:  # '1515 S FLORENCE, MARION'
+        line, city = full.rsplit(",", 1)
+        if line.strip() and city.strip():
+            return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
     if form == "city_state_zip" and full and "," in full:
         city, rest = full.rsplit(",", 1)
         m = ADDRESS_TAIL.match(rest.strip().upper())
@@ -609,7 +870,7 @@ class LienAdapter(Adapter):
             return f"{self.config['portal']}/datastore/{self.config['resource_id']}"
         if self.api == "arcgis":
             return str(self.config.get("layer_url") or self.config["layer_urls"][0])
-        if self.api in FILE_APIS:
+        if self.api in (*FILE_APIS, "listing"):
             return str(self.config["url"])
         if self.api == "carto":
             return f"{self.config['carto']}?table={self.config['table']}"
@@ -622,6 +883,10 @@ class LienAdapter(Adapter):
             return
         if self.config.get("partition") == "none":
             yield {}  # the whole (filtered) dataset in one fetch
+            return
+        if self.api == "listing":
+            for key in self.config.get("sites") or {"all": None}:
+                yield {"site": str(key)}  # one county's site (or the one page), in full
             return
         if self.api in FILE_APIS and (self.config.get("link_from") or {}).get("all"):
             for key in dict(self.file_links()):
@@ -891,16 +1156,13 @@ class LienAdapter(Adapter):
             tables, banner = html_tables(content)
             idx = int(cfg.get("table", 0))
             table = tables[idx] if idx < len(tables) else []
+            blocks = cfg.get("html_blocks")
+            if blocks:
+                table = html_blocks(content, [str(n) for n in blocks["names"]],
+                                    blocks.get("require"))  # fmt: skip
         elif self.api == "pdf":
-            cols = cfg.get("pdf_columns")
-            if cols:
-                names = [str(n) for n in cols["names"]]
-                found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
-                                 str(cfg["header"]), require=cols.get("require"))  # fmt: skip
-                table = [names, *([r[n] for n in names] for r in found)]
-            else:
-                table = pdf_table(content, str(cfg["header"]))
-            banner = pdf_text(content)
+            with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
+                table, banner = self._pdf_table(content)
         elif self.api == "csv":
             table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
         else:
@@ -911,16 +1173,33 @@ class LienAdapter(Adapter):
         listed = text_date(banner, str(as_of.get("after", ""))) if as_of else None
         rows: list[dict[str, Any]] = []
         split = cfg.get("address_split")
+        above: dict[str, str] = {}
+        note = cfg.get("split_note")
+        skip = {str(k): re.compile(str(v)) for k, v in (cfg.get("skip_rows") or {}).items()}
         for row in table_rows(table):
             out: dict[str, Any] = dict(row)
-            for f in cfg.get("excel_dates") or ():
-                out[f] = excel_date(row.get(f))
-            for f in cfg.get("us_dates") or ():
-                out[f] = us_date(row.get(f))
+            for f in cfg.get("fill_down") or ():
+                out[f] = row.get(f) or above.get(f, "")
+                above[f] = out[f]
+            if note:
+                text = str(out.get(note["field"]) or "")
+                m = re.search(str(note["pattern"]), text)
+                out[note["field"]] = _text(text[: m.start()] + " " + text[m.end() :]) if m else text
+                out[note["into"]] = _text(m.group(0).strip(" -*")) if m else None
+            if any(rx.search(str(out.get(f) or "")) for f, rx in skip.items()):
+                continue
+            for name, spec in (cfg.get("regex_fields") or {}).items():
+                value = str(out.get(spec["field"]) or "")
+                m = re.search(str(spec["pattern"]), value)
+                out[name] = m.group(1) if m else value
             for f in cfg.get("text_dates") or ():
-                out[f] = text_date(row.get(f))
+                out[f] = text_date(str(out.get(f) or ""))
+            for f in cfg.get("excel_dates") or ():
+                out[f] = excel_date(out.get(f))
+            for f in cfg.get("us_dates") or ():
+                out[f] = us_date(out.get(f))
             if split:
-                parts = split_address(row.get(split["field"]), str(split.get("form", "comma")))
+                parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():
                     out[f"{split['prefix']}{k}"] = v
             if as_of:
@@ -930,9 +1209,74 @@ class LienAdapter(Adapter):
             rows.append(out)
         return rows
 
+    def _site(self, key: str) -> tuple[str | None, list[str]]:
+        """(county name, page urls) of one listing site; with no `sites`, the config url."""
+        sites = self.config.get("sites") or {}
+        if not sites:
+            return None, [str(self.config["url"])]
+        if key not in sites:
+            raise LienConfigError(f"{self.source_id}: no site {key!r}")
+        spec = sites[key]
+        county = str(spec.get("county") if isinstance(spec, dict) else spec)
+        urls = spec.get("urls") if isinstance(spec, dict) and spec.get("urls") else None
+        templates = urls or self.config.get("site_urls") or [self.config["url"]]
+        return county, [str(u).replace("{site}", key) for u in templates]
+
+    def _listing_page(self, url: str) -> list[dict[str, Any]]:
+        resp = self.client.get(url)
+        if resp.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        parser = str(self.config["parser"])
+        if parser == "json":
+            return json_rows(resp.content, self.config.get("rows_key"))
+        if parser not in PARSERS:
+            raise LienConfigError(f"{self.source_id}: unknown listing parser {parser!r}")
+        return PARSERS[parser](resp.content)
+
+    def listing_rows(self, key: str, limit: int | None = None) -> list[dict[str, Any]]:
+        """Every row of one listing site: each of its pages, a '{page}' url page by page, with
+        the site's county, the page url, row_key, split addresses and US dates added."""
+        county, urls = self._site(key)
+        rows: list[dict[str, Any]] = []
+        for template in urls:
+            pages = range(1, int(self.config.get("max_pages", 100)) + 1)
+            before: list[dict[str, Any]] | None = None
+            for n in pages if "{page}" in template else [0]:
+                url = template.replace("{page}", str(n))
+                got = self._listing_page(url)
+                if not got or got == before:
+                    break
+                before = got
+                rows += [{**r, "listing_url": url, **({"county": county} if county else {})}
+                         for r in got]  # fmt: skip
+                if limit and len(rows) >= limit:
+                    break
+            if limit and len(rows) >= limit:
+                break
+        keys = [str(k) for k in self.config.get("row_key") or ()]
+        split = self.config.get("address_split")
+        for r in rows:
+            if keys:
+                parts = [_text(r.get(k)) for k in keys]
+                r["row_key"] = "-".join(p for p in parts if p) if all(parts) else None
+            if split:
+                addr = split_address(r.get(split["field"]), str(split.get("form", "comma")))
+                r.update({f"{split['prefix']}{k}": v for k, v in addr.items()})
+            for f in self.config.get("us_dates") or ():
+                r[f] = us_date(r.get(f))
+        return rows[:limit] if limit else rows
+
     def fetch(self, request: FetchRequest) -> Fetched:
         limit = request.params.get("limit")
         where = self.where(request.params)
+        if self.api == "listing":
+            sites = self.config.get("sites") or {"all": None}
+            key = str(request.params.get("site") or next(iter(sites)))
+            rows_l = self.listing_rows(key, int(limit) if limit else None)
+            _county, urls = self._site(key)
+            body_l = canonical_json({"site": key, "urls": urls, "rows": rows_l})
+            return Fetched(self.source_id, urls[0], datetime.now(UTC), 200, body_l,
+                           "application/json")  # fmt: skip
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
             resp = self.client.get(url)
@@ -1143,7 +1487,7 @@ class LienAdapter(Adapter):
         """Fields computed from the raw row: a case caption 'A vs B' split into
         caption_plaintiff and caption_defendant (config caption_field)."""
         split = self.config.get("address_split")
-        if split and self.api not in FILE_APIS:  # file apis split at fetch
+        if split and self.api not in (*FILE_APIS, "listing"):  # split at fetch
             addr = split_address(row.get(split["field"]), str(split.get("form", "comma")))
             row = {**row, **{f"{split['prefix']}{k}": v for k, v in addr.items()}}
         joins = self.config.get("join_fields") or {}
@@ -1166,6 +1510,24 @@ class LienAdapter(Adapter):
         if len(parts) != 2:
             return row
         return {**row, "caption_plaintiff": _text(parts[0]), "caption_defendant": _text(parts[1])}
+
+    def _pdf_table(self, content: bytes) -> tuple[list[list[str]], str]:
+        """The PDF's table (by the config's pdf_fields, pdf_blocks, pdf_columns or header) and
+        its whole text, read with the config's pdf_engine."""
+        cfg = self.config
+        cols = cfg.get("pdf_columns")
+        if cfg.get("pdf_fields"):
+            table = pdf_field_rows(content, cfg["pdf_fields"])
+        elif cfg.get("pdf_blocks"):
+            table = pdf_block_rows(content, cfg["pdf_blocks"])
+        elif cols:
+            names = [str(n) for n in cols["names"]]
+            found = pdf_rows(content, names, [float(c) for c in cols["cuts"]],
+                             str(cfg["header"]), require=cols.get("require"))  # fmt: skip
+            table = [names, *([r[n] for n in names] for r in found)]
+        else:
+            table = pdf_table(content, str(cfg["header"]))
+        return table, pdf_text(content)
 
     def _row_amount(self, row: Mapping[str, Any]) -> Decimal | None:
         """The row's amount field, or the sum of a list of fields (None if all are blank)."""
@@ -1245,6 +1607,12 @@ class LienAdapter(Adapter):
             meta = get_json(self.client, layers[-1], {"f": "json"})  # newest layer's fields
             fields = tuple(sorted(str(f["name"]) for f in meta.get("fields") or []))
             return HealthReport(self.source_id, n > 0, now, f"{n} rows", fields, n)
+        if self.api == "listing":  # the first site listing a sale (a county can list none)
+            for key in list(self.config.get("sites") or {"all": None})[:3]:
+                rows_s = self.listing_rows(str(key), 1)
+                if rows_s:
+                    return HealthReport(self.source_id, True, now, "ok", tuple(sorted(rows_s[0])))
+            return HealthReport(self.source_id, False, now, "no rows")
         if self.api in FILE_APIS:
             rows_f = json.loads(self.fetch(FetchRequest({"limit": "1"})).content)["rows"]
             return HealthReport(self.source_id, bool(rows_f), now, "ok" if rows_f else "no rows",

@@ -29,6 +29,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from equity.adapters import fixed_width
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
 from equity.adapters.liens import split_address
@@ -53,7 +54,7 @@ CSZ = re.compile(r"\b[A-Z]{2}\s+\d{5}(?:-?\d{4})?$")
 
 
 def parse_record(line: str) -> dict[str, str]:
-    return {name: line[a - 1 : a - 1 + n].strip() for name, a, n in FIELDS}
+    return fixed_width.cut(line, fixed_width.lengths(FIELDS))
 
 
 def _cents(v: str) -> int:

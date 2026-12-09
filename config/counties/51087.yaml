@@ -1,0 +1,48 @@
+source_id: va.henrico.parcels
+state: VA
+# Henrico County (VA) 'Tax Parcels and CAMA Data External' on the county's own ArcGIS Enterprise
+# portal (owner GISOffice; 124,456 rows on 2026-12-02, TAX_YEAR '2026' on 123,285): tax parcel
+# polygons joined to the Real Estate Assessment CAMA extract, one row per assessment account
+# (condominium units are stacked on their building's GPIN). Situs address, land and
+# improvement values, use code, last sale and the deed book and page of the vesting deed.
+# NO OWNER NAMES and no mailing address (the county's public layer has none; owner lookup is
+# per parcel on the county's real estate search). 102 polygons without a CAMA account (no
+# CAMA_GPIN) are skipped. Not the 735-row 2022 ArcGIS Online copy that
+# docs/sources/blocked-alternatives.md lists.
+layer_url: https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "087"}
+fields:
+  # The account-level GPIN: the parcel GPIN ('778-751-1951'), with a unit suffix for a
+  # condominium unit ('781-756-5960.002'); unique per row. GPIN (the polygon's) is shared by
+  # every unit of a building and is not used.
+  parcel_id: CAMA_GPIN
+  situs_line1: FULL_ADDRESS   # house number and street ('HERMITAGE RD' alone on lots without a number)
+  situs_state: {const: VA}
+  situs_zip: ZIP_CODE         # CITY reads 'HENRICO VA' / 'GLEN ALLEN VA' (postal city + state): not mapped
+  land_value: LAND_VALUE_CURRENT
+  bldg_value: IMPROVEMENTS_VALUE_CURRENT
+  land_use_code: USE_CODE     # '023'
+  land_use_desc: USE_DESCRIPTION   # 'Vacant < 5 Acres'
+  # The last deed's Circuit Court book and page. With no owner names there are no owner rows
+  # to carry them, so mapping deed_date writes the reference as an instrument (DEED, no parties,
+  # no price) linked to the parcel. LAST_SALE_DATE is the date the county lists with that last
+  # transfer: it is filled on every row that has a deed book (124,332 of 124,332 on 2026-12-02;
+  # 10 rows have a date and no book) and is the sale date, not a recording date.
+  deed_book: DEED_BOOK
+  deed_page: DEED_PAGE
+  deed_date: {date_of: LAST_SALE_DATE}
+  tax_year: TAX_YEAR
+deed_label: "last deed of record (book/page; dated by LAST_SALE_DATE, the last sale date)"
+# 673 rows carry LAST_SALE_DATE 1800-01-01 (most with book and page '0'): a placeholder. Books
+# are mostly deed books ('6600'); a few are will books ('WB013'): kept as published.
+deed_date_min: 1800-01-02
+value_basis: "NO OWNER NAMES. LAND_VALUE_CURRENT / IMPROVEMENTS_VALUE_CURRENT = the Assessor's current land and improvement assessments (Virginia assesses real estate at 100% of fair market value, Va. Code 58.1-3201); TAX_YEAR ('2026' on 123,285 rows) is the tax year they apply to. No total field: land + improvements is the assessment. LAND/IMPROVEMENTS_VALUE_PRIOR (prior year), LAST_SALE_PRICE, building characteristics and the legal description are not mapped. DEED_BOOK / DEED_PAGE (filled on 124,332 rows on 2026-12-02) are the Henrico Circuit Court Clerk's book and page of the last recorded deed, written as an instrument dated by LAST_SALE_DATE (the last sale date the county lists with it; 1800-01-01 placeholders and all-zero books or pages are skipped)."
+terms:
+  url: https://henrico.gov/transparency/terms-of-use/
+  summary: "Henrico County GIS (ArcGIS Enterprise portal.henrico.gov, item 'Tax Parcels and CAMA Data External', owner GISOffice, modified 2026-07-30), public feature service, no login, token or fee. Item licenseInfo (read 2026-12-02): the County 'does not warrant that the information is accurate, complete, or timely, and the data is offered for general information' and points to the full Terms of Use at henrico.gov/transparency/terms-of-use (read 2026-12-02): viewing or downloading the Data is acceptance; 'as is' and 'as available', no liability for Derivative Work; the County may modify or discontinue the Data and may 'terminate any display or distribution of any of the Data or Derivative Work for any reason, including ... a violation of these Terms of Use'. No license grant, and no resale, redistribution, commercial-use or mailing-list clause. portal.henrico.gov/robots.txt answers HTTP 404 (RFC 9309: no rules); henrico.gov/robots.txt (200) disallows only /wp-admin/, /wp-includes/, /cgi-bin/, /tmp/ and /sme/. gis.henrico.us (the older OpenData MapServer) did not connect on 2026-12-02 (proxy 502) and is not used."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

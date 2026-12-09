@@ -1,28 +1,32 @@
 source_id: pa.allegheny.conservatorship_filings
 state: PA
-county_fips: "42003"
-# Allegheny County conservatorship filings (Court of Common Pleas CS dockets) via WPRDC: petitions
-# under the Abandoned and Blighted Property Conservatorship Act (Act 135 of 2008) asking the court
-# to appoint a conservator over a vacant, blighted building, keyed to the parcel PIN (582 rows,
-# 497 petitioners, filed 2021 on; dataset modified 2026-09-08). Only the petitioner is published;
-# the owner is the respondent, so the owner comes from the parcel (parcel_on_lien in the
-# PA-ALLEGHENY run). A conservatorship can end in the court ordering the building sold, so it is
-# read like a foreclosure filing: LIS_PENDENS against the parcel. Debt kind: housing_court_case.
+county_fips: "42003"   # Allegheny County
+# Allegheny County conservatorship petitions (WPRDC allegheny-county-conservatorship-filings,
+# CKAN resource fd64c179, 582 rows / 497 cases on 2026-12-01, updated 2026-09-08): Court of
+# Common Pleas cases (CS-21-000004) filed since 2021-06 under the Abandoned and Blighted
+# Property Conservatorship Act (Act 135 of 2008, 68 P.S. 1101 ff.), in which a lienholder,
+# nonprofit or neighbour asks the court to put a blighted, abandoned building under a
+# conservator who may repair or sell it and recover the costs with lien priority. One row per
+# case, lot and petitioner (every party_type is 'Petitioner'): the petitioners are kept as
+# creditors; the respondent owner is not named, so the case is against the parcel's owner of
+# record (pin, the 16-character pa.allegheny.parcels PIN). Only each case's latest filing is
+# published (last_activity), so filing_date is the petition date. Rows sharing a case merge.
 api: ckan
 portal: https://data.wprdc.org
-resource_id: fd64c179-b5af-4263-9275-fb581705d878
+resource_id: fd64c179-b5af-4263-9275-fb581705d878   # Conservatorship Records
 date_field: filing_date
-partition: year
-first_year: 2021
+single_partition: true
 uid: case_id
 doc_type: LIS_PENDENS
-doc_type_raw: Act 135 conservatorship petition (abandoned and blighted property)
+doc_type_raw: Act 135 conservatorship petition (Allegheny County Common Pleas)
 parties:
-  - {role: creditor, name: party_name, person_names: false}   # the petitioner
-parcel: {kind: pin, field: pin, county_fips: "42003"}
+  - role: creditor
+    name: party_name
+    when: {party_type: Petitioner}
+parcel: {kind: pin, field: pin, county_fips: "42003"}   # = pa.allegheny.parcels PIN
 terms:
   url: https://data.wprdc.org/dataset/allegheny-county-conservatorship-filings
-  summary: "WPRDC (University of Pittsburgh), Creative Commons Attribution; CKAN DataStore API, robots.txt disallows only faceted search URLs."
-  checked_on: 2026-12-02
-  robots_checked_on: 2026-12-02
+  summary: "WPRDC (Western Pennsylvania Regional Data Center, University of Pittsburgh) dataset from the Allegheny County Department of Court Records, license Creative Commons Attribution (CKAN package license_id cc-by, read 2026-12-01; attribution required), CKAN DataStore API, free, no login. WPRDC robots.txt (200, read 2026-12-01) disallows /api/ and /datastore/dump/ for crawlers but states scripts and applications may use them (see equity.adapters.http SCRIPT_PERMISSIONS)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
   cost_model: free

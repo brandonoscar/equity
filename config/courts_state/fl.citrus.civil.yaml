@@ -23,7 +23,7 @@ court_types: [CA, CAM, CC, SC]
 first_month: 2006-01
 # Docket rows kept at fetch time (case-insensitive regex). The rest of the docket (answers,
 # notices of hearing, "JUDGE X: ASSIGNED"...) is dropped to keep raw files small.
-docket_keep: "JUDG(?:E?MENT|METN)|SATISF|GARNISH|\\bWRIT\\b|EXECUTION|\\bLEVY\\b|BANKRUPT|VACAT|SET ASIDE"
+docket_keep: "JUDG(?:E?MENT|METN)|SATISF|GARNISH|\\bWRIT\\b|EXECUTION|\\bLEVY\\b|BANKRUPT|VACAT|SET ASIDE|RENEW|REVIV"
 # A docket entry is a judgment when its text (upper-cased) carries the clerk's recording
 # marker ("... E - RECORDED (OR.book.page / instrument)", or a bare trailing "E"), contains
 # one of judgment_words and one of judgment_kinds, and none of not_judgment. Its type is the first match of
@@ -36,7 +36,70 @@ judgment_kinds: "FINAL|DEFAULT|SUMMARY|CONSENT|AGREED|STIPULATED|DEFICIENCY|MONE
 # dismissal, garnishee judgments, title and declaratory judgments).
 # TODO(Brandon): eviction and replevin judgments are dropped as possession-only (as in
 # Hillsborough, JFP); a "FINAL JUDGMENT" in an eviction case is kept.
-not_judgment: "MOTION|NOTICE|AFFIDAVIT|CERTIFICATE|REQUEST|RESPONSE|MEMORANDUM|OBJECTION|PROPOSED|COPY OF|ORDER TO SHOW|ORDER SETTING|SATISF|DISMISS|DEFERRED|PREJUDGMENT|POST JUDGMENT|AFTER JUDGMENT|COMPLAINT|PETITION|DECLARATORY|VACAT|SET ASIDE|POSSESSION|EVICTION|UNLAWFUL DETAINER|REPLEVIN|GARNISH|INVALIDATING|QUIET|PARTIAL|STIPULATION|RETURNED MAIL|EXHIBIT|ASSIGNMENT|ORDER GRANTING|SURPLUS"
+not_judgment: "MOTION|NOTICE|AFFIDAVIT|CERTIFICATE|REQUEST|RESPONSE|MEMORANDUM|OBJECTION|PROPOSED|COPY OF|ORDER TO SHOW|ORDER SETTING|SATISF|DISMISS|DEFERRED|PREJUDGMENT|POST JUDGMENT|AFTER JUDGMENT|COMPLAINT|PETITION|DECLARATORY|VACAT|SET ASIDE|POSSESSION|EVICTION|UNLAWFUL DETAINER|REPLEVIN|GARNISH|INVALIDATING|QUIET|PARTIAL|STIPULATION|RETURNED MAIL|EXHIBIT|ASSIGNMENT|ORDER GRANTING|SURPLUS|RENEWAL|REVIV"
+# Docket entries that say something happened to a judgment of the case: satisfied, partly
+# satisfied, assigned (sold), vacated, renewed or revived. Each rule: `pattern` (regex on the
+# upper-cased text with its OR reference removed), optional `exclude` (a match skips the rule
+# and the next is tried), and what the entry becomes: `event` (judgment_event) and/or `clock`
+# (clock_event). First matching rule wins; an entry no rule takes stays a docket_entry only.
+# The event is tied to the case's judgment only when the case has exactly one judgment
+# entered on or before the entry's date; otherwise nothing is guessed and a data_issue
+# 'judgment_event_unattached' lists the entry.
+# Texts seen in the exports of 2012, 2018 and 2024 dispositions (2026-12-07), with counts:
+#   satisfied: SATISFACTION OF JUDGMENT (191), SATISFACTION OF FINAL JUDGMENT (66),
+#     SATISFACTION OF DEFAULT FINAL JUDGMENT (11), COPY OF RECORDED SATISFACTION OF [FINAL]
+#     JUDGMENT (11), SATISFACTION OF JUDGMENT AND NOTICE OF LIEN CANCELLATION (6), NOTICE OF
+#     [FILING] SATISFACTION OF ... JUDGMENT, NOTICE OF REDEMPTION AND SATISFACTION OF SUMMARY
+#     FINAL JUDGMENT OF FORECLOSURE
+#   partial_satisfaction: PARTIAL SATISFACTION OF FINAL SUMMARY JUDGMENT; SATISFACTION OF
+#     JUDGMENT AS TO <one defendant> [ONLY] (the judgment stands against the others)
+#   assigned: ASSIGNMENT OF JUDGMENT [AND BID] (23), AFFIDAVIT AND/OF ASSIGNMENT OF JUDGMENT,
+#     NOTICE OF ASSIGNMENT [OF] JUDGMENT [AND CREDIT BID], ASSIGNMENT OF [SUMMARY] FINAL
+#     JUDGMENT [OF FORECLOSURE]
+#   vacated: ORDER VACATING [DEFAULT] FINAL JUDGMENT, ORDER TO VACATE AND SET ASIDE DEFAULT
+#     FINAL JUDGMENT, ORDER GRANTING ... MOTION TO VACATE FINAL JUDGMENT, ORDER TO SET ASIDE
+#     FINAL JUDGMENT AND WRIT OF POSSESSION ...
+#   renewal_motion_filed (clock only): COMPLAINT TO RENEW FINAL JUDGMENT (1)
+# Left unmapped on purpose: satisfactions of garnishment judgments and writs (SATISFACTION OF
+# [FINAL] JUDGMENT OF/IN GARNISHMENT, SATISFACTION OF GARNISHMENT, SATISFACTION OF WRIT OF
+# EXECUTION, ORDER VACATING FINAL JUDGMENT OF GARNISHMENT: the garnishee's judgment, not the
+# debtor's), motions and orders that do not grant
+# (MOTION TO VACATE..., ORDER ON ... MOTION, ORDER DENYING ...), orders setting aside a
+# dismissal or a clerk's default, ASSIGNMENT OF BID / OF MORTGAGE, attorney and judge
+# "ASSIGNED" lines, SATISFACTION OF PARTIAL FINAL JUDGMENT (which judgment is not stated),
+# SATISFACTION AND RELEASE OF LIEN (no judgment named), RE-RECORDED foreclosure judgments
+# (a correction, not a renewal).
+# Renewal and revival orders were not seen in the samples; the rules below take them only
+# when the text says the order grants or the judgment renews.
+# TODO(Brandon): confirm, in particular that an assignment of a foreclosure judgment and bid
+# counts as the judgment being assigned.
+judgment_events:
+  - pattern: "\\bPARTIAL SATISFACTION OF (?:[A-Z]+ ){0,4}JUDGE?MENT\\b|\\bSATISFACTION OF (?:[A-Z]+ ){0,4}JUDGE?MENT AS T[OI]\\b"
+    exclude: "GARNISH|\\bWRIT\\b|MOTION|COMPEL|MEMORANDUM|REPLY|RETURNED"
+    event: partial_satisfaction
+  - pattern: "\\bSATISFACTION OF (?:[A-Z]+ ){0,4}JUDGE?MENT\\b"
+    exclude: "GARNISH|\\bWRIT\\b|MOTION|COMPEL|MEMORANDUM|REPLY|RETURNED|PARTIAL"
+    event: satisfied
+  - pattern: "\\bASSIGNMENT (?:OF )?(?:THE )?(?:[A-Z]+ ){0,3}JUDGE?MENT\\b"
+    exclude: "MOTION|MORTGAGE|ATTORNEY|COUNSEL|REASSIGN"
+    event: assigned
+  - pattern: "^(?:AGREED )?ORDER (?:GRANTING (?:[A-Z']+ )*MOTION TO (?:VACATE|SET ASIDE)|VACATING|TO VACATE|SETTING ASIDE|TO SET ASIDE)(?: AND (?:SETTING ASIDE|SET ASIDE))? (?:(?:THE|DEFAULT|FINAL|SUMMARY|CONSENT|AGREED|STIPULATED|DEFICIENCY) )*JUDGE?MENT\\b"
+    exclude: "GARNISH|DENY|DENIED"
+    event: vacated
+  - pattern: "^(?=.*\\bRENEW(?:AL|ING|S)?\\b)(?=.*\\bJUDGE?MENT\\b)(?:ORDER (?:GRANTING|RENEWING)|RENEWAL JUDGMENT|(?:FINAL )?JUDGMENT (?:OF|ON|FOR) RENEWAL)\\b"
+    exclude: "DENY|DENIED|RENEWED"
+    event: renewed
+    clock: renewal_granted
+  - pattern: "^(?=.*\\bREVIV(?:AL|ING|E)\\b)(?=.*\\bJUDGE?MENT\\b)(?:ORDER (?:GRANTING|REVIVING)|ORDER OF REVIVAL|(?:FINAL )?JUDGMENT (?:OF|ON|FOR) REVIVAL)\\b"
+    exclude: "DENY|DENIED"
+    event: revived
+    clock: revived
+  - pattern: "^(?:COMPLAINT|MOTION|PETITION)\\b(?=.*\\bRENEW(?:AL)?\\b)(?=.*\\bJUDGE?MENT\\b)"
+    exclude: "RENEWED|DENY|DENIED"
+    clock: renewal_motion_filed
+  - pattern: "^(?:COMPLAINT|MOTION|PETITION)\\b(?=.*\\bREVIV(?:E|AL)\\b)(?=.*\\bJUDGE?MENT\\b)"
+    exclude: "DENY|DENIED"
+    clock: revival_motion_filed
 # TODO(Brandon): foreclosure judgments are 'other' (in rem, with a foreclosure amount the
 # export does not carry).
 judgment_types:

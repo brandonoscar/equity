@@ -1,0 +1,1300 @@
+{
+ "from": 130001,
+ "missing": [
+  130064
+ ],
+ "records": [
+  {
+   "fields": {
+    "Approximate Judgment": "$11,346.03",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL154286",
+    "Defendant": "TESTOWNER 9A576A",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032946"
+   },
+   "history": [],
+   "id": 130001
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,799.61",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV121828",
+    "Defendant": "TESTOWNER 651E63",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032947"
+   },
+   "history": [],
+   "id": 130002
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$14,636.27",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV208553",
+    "Defendant": "TESTOWNER 76481D",
+    "Plaintiff": "TESTOWNER 207207 CORP",
+    "Sheriff Number": "23032948"
+   },
+   "history": [],
+   "id": 130003
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$7,333.90",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV029913",
+    "Defendant": "TESTOWNER ACD022",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032949"
+   },
+   "history": [],
+   "id": 130004
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$985.23",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC504434",
+    "Defendant": "TESTOWNER 904C3F",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032950"
+   },
+   "history": [],
+   "id": 130005
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$6,644.99",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC694629",
+    "Defendant": "TESTOWNER A633D6",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032952"
+   },
+   "history": [],
+   "id": 130006
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,138.06",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC024422",
+    "Defendant": "TESTOWNER CE81C3",
+    "Plaintiff": "TESTOWNER 1D95CB",
+    "Sheriff Number": "23032953"
+   },
+   "history": [],
+   "id": 130007
+  },
+  {
+   "fields": {
+    "Address": "2201 TEST ST",
+    "Approximate Judgment": "$111,602.30",
+    "Attorney": "TESTOWNER ADA645",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "EQCE088676",
+    "Defendant": "TESTOWNER 839039; TESTOWNER 13912C; TESTOWNER 55ED35; TESTOWNER 67D283 LLC; TESTOWNER BC88EA",
+    "Plaintiff": "TESTOWNER B176E9 CORP",
+    "Redemption Period": "NONE",
+    "Sales Date": "12/12/2023",
+    "Sheriff Number": "23032951"
+   },
+   "history": [
+    {
+     "Date": "12/12/2023",
+     "Status": "Canceled"
+    },
+    {
+     "Date": "11/7/2023",
+     "Status": "Scheduled"
+    }
+   ],
+   "id": 130008
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$28,359.53",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV048440",
+    "Defendant": "TESTOWNER 723147",
+    "Plaintiff": "TESTOWNER 5EB173",
+    "Sheriff Number": "23032954"
+   },
+   "history": [],
+   "id": 130009
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$6,961.65",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC700492",
+    "Defendant": "TESTOWNER 5556D2",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032955"
+   },
+   "history": [],
+   "id": 130010
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,634.79",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC129014",
+    "Defendant": "TESTOWNER 99E03C",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032958"
+   },
+   "history": [],
+   "id": 130011
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$11,955.47",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV042433",
+    "Defendant": "TESTOWNER 5109CD",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032957"
+   },
+   "history": [],
+   "id": 130012
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,353.15",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC032092",
+    "Defendant": "TESTOWNER E4B04F",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032964"
+   },
+   "history": [],
+   "id": 130013
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$13,198.40",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL129531",
+    "Defendant": "TESTOWNER B40528",
+    "Plaintiff": "TESTOWNER 803CF0",
+    "Sheriff Number": "23032963"
+   },
+   "history": [],
+   "id": 130014
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,017.38",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC011746",
+    "Defendant": "TESTOWNER 513F29",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032967"
+   },
+   "history": [],
+   "id": 130015
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,047.68",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC057997",
+    "Defendant": "TESTOWNER 9565FD",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032956"
+   },
+   "history": [],
+   "id": 130016
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,997.54",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC257989",
+    "Defendant": "TESTOWNER 7F4804",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032969"
+   },
+   "history": [],
+   "id": 130017
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$7,489.46",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC073839",
+    "Defendant": "TESTOWNER 651E22",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032968"
+   },
+   "history": [],
+   "id": 130018
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,359.77",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV030452",
+    "Defendant": "TESTOWNER BBA0D0",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032970"
+   },
+   "history": [],
+   "id": 130019
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$9,642.94",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV123873",
+    "Defendant": "TESTOWNER 41B9F9",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032971"
+   },
+   "history": [],
+   "id": 130020
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,639.18",
+    "Court Case Number": "LACL128573",
+    "Defendant": "TESTOWNER F993E5",
+    "Plaintiff": "TESTOWNER 360113 LLC",
+    "Sheriff Number": "23032972"
+   },
+   "history": [],
+   "id": 130021
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,495.51",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC006717",
+    "Defendant": "TESTOWNER 3218EB",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032973"
+   },
+   "history": [],
+   "id": 130022
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,218.07",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC539585",
+    "Defendant": "TESTOWNER 1C4A7F",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032974"
+   },
+   "history": [],
+   "id": 130023
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,067.17",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC679987",
+    "Defendant": "TESTOWNER DEE021",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032975"
+   },
+   "history": [],
+   "id": 130024
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$11,927.54",
+    "Court Case Number": "SCSC694840",
+    "Defendant": "TESTOWNER 85877F",
+    "Plaintiff": "TESTOWNER 700CF5 INC",
+    "Sheriff Number": "23032977"
+   },
+   "history": [],
+   "id": 130025
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$8,897.73",
+    "Court Case Number": "SCSC654370",
+    "Defendant": "TESTOWNER 6ADD77",
+    "Plaintiff": "TESTOWNER 457320",
+    "Sheriff Number": "23032978"
+   },
+   "history": [],
+   "id": 130026
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,090.86",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC089773",
+    "Defendant": "TESTOWNER 726F80",
+    "Plaintiff": "TESTOWNER EA23DE CORP",
+    "Sheriff Number": "23032979"
+   },
+   "history": [],
+   "id": 130027
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,067.71",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC183891",
+    "Defendant": "TESTOWNER 41FEB7",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032980"
+   },
+   "history": [],
+   "id": 130028
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,566.70",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV200935",
+    "Defendant": "TESTOWNER 95E152",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032986"
+   },
+   "history": [],
+   "id": 130029
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,871.65",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC006206",
+    "Defendant": "TESTOWNER 80376C",
+    "Plaintiff": "TESTOWNER 28CE6D LLC",
+    "Sheriff Number": "23032990"
+   },
+   "history": [],
+   "id": 130030
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,950.90",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL125052",
+    "Defendant": "TESTOWNER BDECC3",
+    "Plaintiff": "TESTOWNER B4FDCD",
+    "Sheriff Number": "23032991"
+   },
+   "history": [],
+   "id": 130031
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,533.28",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC674351",
+    "Defendant": "TESTOWNER 0AE0C9",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23032992"
+   },
+   "history": [],
+   "id": 130032
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$973.03",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC598597",
+    "Defendant": "TESTOWNER 74C7AB",
+    "Plaintiff": "TESTOWNER D1617F LLC",
+    "Sheriff Number": "23032998"
+   },
+   "history": [],
+   "id": 130033
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$967.47",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SMAC381024",
+    "Defendant": "TESTOWNER 8ADA0E",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23032999"
+   },
+   "history": [],
+   "id": 130034
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$11,464.15",
+    "Attorney": "TESTOWNER 946A61",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV321310",
+    "Defendant": "TESTOWNER 72850B",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23033000"
+   },
+   "history": [],
+   "id": 130035
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$635.00",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "STA1067259",
+    "Defendant": "TESTOWNER 2DB4CA",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23033001"
+   },
+   "history": [],
+   "id": 130036
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,244.28",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "OWOM076328",
+    "Defendant": "TESTOWNER 3BCB0B",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23033002"
+   },
+   "history": [],
+   "id": 130037
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$714.50",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "NTLS028319",
+    "Defendant": "TESTOWNER 160D8C",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23033003"
+   },
+   "history": [],
+   "id": 130038
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,024.07",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "FECR242992",
+    "Defendant": "TESTOWNER 86BD50",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23033004"
+   },
+   "history": [],
+   "id": 130039
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$10,120.45",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "AGCR259255",
+    "Defendant": "TESTOWNER 7269A2",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23033005"
+   },
+   "history": [],
+   "id": 130040
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,240.55",
+    "Attorney": "TESTOWNER 7D01E0",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "AGCR256103",
+    "Defendant": "TESTOWNER E103A7",
+    "Plaintiff": "TESTOWNER 7D7AB6",
+    "Sheriff Number": "23033007"
+   },
+   "history": [],
+   "id": 130041
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$8,340.91",
+    "Court Case Number": "SCSC006591",
+    "Defendant": "TESTOWNER E0BEFD",
+    "Plaintiff": "TESTOWNER 2FEF31 INC",
+    "Sheriff Number": "23033014"
+   },
+   "history": [],
+   "id": 130042
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,001.81",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC047284",
+    "Defendant": "TESTOWNER 32C7DF",
+    "Plaintiff": "TESTOWNER 6C189A NA",
+    "Sheriff Number": "23033015"
+   },
+   "history": [],
+   "id": 130043
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,234.15",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV207590",
+    "Defendant": "TESTOWNER 7F6836",
+    "Plaintiff": "TESTOWNER 35D661",
+    "Sheriff Number": "23033017"
+   },
+   "history": [],
+   "id": 130044
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$534.19",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC016633",
+    "Defendant": "TESTOWNER 74B9FC",
+    "Plaintiff": "TESTOWNER 1F2016 LLC",
+    "Sheriff Number": "23033019"
+   },
+   "history": [],
+   "id": 130045
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,611.42",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC017785",
+    "Defendant": "TESTOWNER 1FB9CC",
+    "Plaintiff": "TESTOWNER 235AE1 LLC",
+    "Sheriff Number": "23033018"
+   },
+   "history": [],
+   "id": 130046
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,443.34",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC102764",
+    "Defendant": "TESTOWNER D767F8",
+    "Plaintiff": "TESTOWNER 8EE84E LLC",
+    "Sheriff Number": "23033016"
+   },
+   "history": [],
+   "id": 130047
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,452.64",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC260141",
+    "Defendant": "TESTOWNER 48708F",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033020"
+   },
+   "history": [],
+   "id": 130048
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,996.65",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC022600",
+    "Defendant": "TESTOWNER 2A4AE9",
+    "Plaintiff": "TESTOWNER 1F2016 LLC",
+    "Sheriff Number": "23033021"
+   },
+   "history": [],
+   "id": 130049
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,459.11",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC257630",
+    "Defendant": "TESTOWNER EF8334",
+    "Plaintiff": "TESTOWNER 67DCD8 LLC",
+    "Sheriff Number": "23033023"
+   },
+   "history": [],
+   "id": 130050
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$62,105.98",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL136445",
+    "Defendant": "TESTOWNER C566D5",
+    "Plaintiff": "TESTOWNER 0C4A8E",
+    "Sheriff Number": "23033022"
+   },
+   "history": [],
+   "id": 130051
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,217.29",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC059887",
+    "Defendant": "TESTOWNER 79BC99",
+    "Plaintiff": "TESTOWNER 6BAD2F",
+    "Sheriff Number": "23033024"
+   },
+   "history": [],
+   "id": 130052
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,865.33",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC020395",
+    "Defendant": "TESTOWNER E8CF63",
+    "Plaintiff": "TESTOWNER 47CF5F LLC",
+    "Sheriff Number": "23033025"
+   },
+   "history": [],
+   "id": 130053
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,621.50",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC646414",
+    "Defendant": "TESTOWNER 40D99F",
+    "Plaintiff": "TESTOWNER 035B2C LLC",
+    "Sheriff Number": "23033026"
+   },
+   "history": [],
+   "id": 130054
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$20,046.22",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC390174",
+    "Defendant": "TESTOWNER B786A0",
+    "Plaintiff": "TESTOWNER 5E8571 LLC",
+    "Sheriff Number": "23033028"
+   },
+   "history": [],
+   "id": 130055
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,087.40",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC015391",
+    "Defendant": "TESTOWNER 2C7202",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033029"
+   },
+   "history": [],
+   "id": 130056
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$8,971.41",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV174580",
+    "Defendant": "TESTOWNER 449F2A",
+    "Plaintiff": "TESTOWNER A5E6BB INC",
+    "Sheriff Number": "23033027"
+   },
+   "history": [],
+   "id": 130057
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$18,366.81",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL145133",
+    "Defendant": "TESTOWNER 8BBF63",
+    "Plaintiff": "TESTOWNER 2868C8",
+    "Sheriff Number": "23033030"
+   },
+   "history": [],
+   "id": 130058
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,281.18",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC252398",
+    "Defendant": "TESTOWNER B3EAAC",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033031"
+   },
+   "history": [],
+   "id": 130059
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$17,165.40",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL112378",
+    "Defendant": "TESTOWNER 0DDD0A",
+    "Plaintiff": "TESTOWNER CD762D",
+    "Sheriff Number": "23033032"
+   },
+   "history": [],
+   "id": 130060
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,522.30",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC014153",
+    "Defendant": "TESTOWNER 8F0F39",
+    "Plaintiff": "TESTOWNER C8321A NA",
+    "Sheriff Number": "23033034"
+   },
+   "history": [],
+   "id": 130061
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$8,432.81",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV097736",
+    "Defendant": "TESTOWNER C6AD9F",
+    "Plaintiff": "TESTOWNER 2868C8",
+    "Sheriff Number": "23033037"
+   },
+   "history": [],
+   "id": 130062
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$16,957.03",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV079435",
+    "Defendant": "TESTOWNER EBA27C",
+    "Plaintiff": "TESTOWNER C8321A NA",
+    "Sheriff Number": "23033035"
+   },
+   "history": [],
+   "id": 130063
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$22,590.24",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV042961",
+    "Defendant": "TESTOWNER E0B9E7",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033038"
+   },
+   "history": [],
+   "id": 130065
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,380.55",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC597463",
+    "Defendant": "TESTOWNER 79B2CD",
+    "Plaintiff": "TESTOWNER C8321A NA",
+    "Sheriff Number": "23033041"
+   },
+   "history": [],
+   "id": 130066
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$6,071.11",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC551816",
+    "Defendant": "TESTOWNER 37679D",
+    "Plaintiff": "TESTOWNER 25AAF4 LLC",
+    "Sheriff Number": "23033042"
+   },
+   "history": [],
+   "id": 130067
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,372.26",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC178156",
+    "Defendant": "TESTOWNER 2C170D",
+    "Plaintiff": "TESTOWNER 672766 LLC",
+    "Sheriff Number": "23033043"
+   },
+   "history": [],
+   "id": 130068
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,664.57",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV199983",
+    "Defendant": "TESTOWNER 6FF7E1",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033040"
+   },
+   "history": [],
+   "id": 130069
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,891.82",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC628998",
+    "Defendant": "TESTOWNER 31B63B",
+    "Plaintiff": "TESTOWNER C8321A NA",
+    "Sheriff Number": "23033044"
+   },
+   "history": [],
+   "id": 130070
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,786.98",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC113419",
+    "Defendant": "TESTOWNER 0D4A73",
+    "Plaintiff": "TESTOWNER D96BD3",
+    "Sheriff Number": "23033047"
+   },
+   "history": [],
+   "id": 130071
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,422.65",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC258578",
+    "Defendant": "TESTOWNER 28AA3A",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033048"
+   },
+   "history": [],
+   "id": 130072
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,613.68",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC597461",
+    "Defendant": "TESTOWNER 4217B3",
+    "Plaintiff": "TESTOWNER C8321A NA",
+    "Sheriff Number": "23033051"
+   },
+   "history": [],
+   "id": 130073
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,971.51",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC010228",
+    "Defendant": "TESTOWNER B5405D",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033049"
+   },
+   "history": [],
+   "id": 130074
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,875.90",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC156609",
+    "Defendant": "TESTOWNER 8861D9",
+    "Plaintiff": "TESTOWNER F68143 LLC",
+    "Sheriff Number": "23033045"
+   },
+   "history": [],
+   "id": 130075
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$6,032.17",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV198441",
+    "Defendant": "TESTOWNER 0105A6",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033052"
+   },
+   "history": [],
+   "id": 130076
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,883.68",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC184333",
+    "Defendant": "TESTOWNER C30FE3",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033053"
+   },
+   "history": [],
+   "id": 130077
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,089.87",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC014768",
+    "Defendant": "TESTOWNER EB50F8",
+    "Plaintiff": "TESTOWNER 6DEBAC LLC",
+    "Sheriff Number": "23033054"
+   },
+   "history": [],
+   "id": 130078
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$18,734.36",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV091095",
+    "Defendant": "TESTOWNER 11AB5E",
+    "Plaintiff": "TESTOWNER FD4314",
+    "Sheriff Number": "23033055"
+   },
+   "history": [],
+   "id": 130079
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$9,308.53",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACE135439",
+    "Defendant": "TESTOWNER 92FD08",
+    "Plaintiff": "TESTOWNER 2868C8",
+    "Sheriff Number": "23033056"
+   },
+   "history": [],
+   "id": 130080
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,646.76",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV040368",
+    "Defendant": "TESTOWNER AA215C",
+    "Plaintiff": "TESTOWNER 767159 LLC",
+    "Sheriff Number": "23033059"
+   },
+   "history": [],
+   "id": 130081
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$7,900.24",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACV028633",
+    "Defendant": "TESTOWNER 1CC735",
+    "Plaintiff": "TESTOWNER C8321A NA",
+    "Sheriff Number": "23033058"
+   },
+   "history": [],
+   "id": 130082
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,587.40",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC263943",
+    "Defendant": "TESTOWNER 6A7A3B",
+    "Plaintiff": "TESTOWNER 8EE84E LLC",
+    "Sheriff Number": "23033062"
+   },
+   "history": [],
+   "id": 130083
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,615.25",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCCV206385",
+    "Defendant": "TESTOWNER A96801",
+    "Plaintiff": "TESTOWNER 2868C8",
+    "Sheriff Number": "23033063"
+   },
+   "history": [],
+   "id": 130084
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,464.10",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC236323",
+    "Defendant": "TESTOWNER F4A6EF",
+    "Plaintiff": "TESTOWNER 8EE84E LLC",
+    "Sheriff Number": "23033069"
+   },
+   "history": [],
+   "id": 130085
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$12,388.10",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACE136208",
+    "Defendant": "TESTOWNER 45B2F1",
+    "Plaintiff": "TESTOWNER F8E9E7 CORP",
+    "Sheriff Number": "23033065"
+   },
+   "history": [],
+   "id": 130086
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$142,491.00",
+    "Attorney": "TESTOWNER EDFEE7 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "CVCV061810",
+    "Defendant": "TESTOWNER BC9493",
+    "Plaintiff": "TESTOWNER C6EFD1",
+    "Sheriff Number": "23033068"
+   },
+   "history": [],
+   "id": 130087
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$1,169.37",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC013474",
+    "Defendant": "TESTOWNER F8DC90",
+    "Plaintiff": "TESTOWNER 6DEBAC LLC",
+    "Sheriff Number": "23033070"
+   },
+   "history": [],
+   "id": 130088
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,486.97",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC059752",
+    "Defendant": "TESTOWNER DCB4EC",
+    "Plaintiff": "TESTOWNER 8EE84E LLC",
+    "Sheriff Number": "23033071"
+   },
+   "history": [],
+   "id": 130089
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$11,545.42",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL153726",
+    "Defendant": "TESTOWNER C22FA7",
+    "Plaintiff": "TESTOWNER 8EE84E LLC",
+    "Sheriff Number": "23033074"
+   },
+   "history": [],
+   "id": 130090
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$5,145.90",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC017845",
+    "Defendant": "TESTOWNER 710193",
+    "Plaintiff": "TESTOWNER FD4314",
+    "Sheriff Number": "23033073"
+   },
+   "history": [],
+   "id": 130091
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,029.82",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC059893",
+    "Defendant": "TESTOWNER 5F87E8",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033075"
+   },
+   "history": [],
+   "id": 130092
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$8,443.78",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC008382",
+    "Defendant": "TESTOWNER D90CD4",
+    "Plaintiff": "TESTOWNER CC9BD1 LLC",
+    "Sheriff Number": "23033077"
+   },
+   "history": [],
+   "id": 130093
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,958.91",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC014566",
+    "Defendant": "TESTOWNER A9B94C",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033076"
+   },
+   "history": [],
+   "id": 130094
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,934.92",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC676954",
+    "Defendant": "TESTOWNER FABEA0",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033078"
+   },
+   "history": [],
+   "id": 130095
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$12,058.89",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "LACL153937",
+    "Defendant": "TESTOWNER 41E2FC",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033080"
+   },
+   "history": [],
+   "id": 130096
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$3,788.73",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC005469",
+    "Defendant": "TESTOWNER DDC358",
+    "Plaintiff": "TESTOWNER 5E8571 LLC",
+    "Sheriff Number": "23033081"
+   },
+   "history": [],
+   "id": 130097
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,621.20",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC682096",
+    "Defendant": "TESTOWNER F75A6E",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033082"
+   },
+   "history": [],
+   "id": 130098
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$2,597.13",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC671623",
+    "Defendant": "TESTOWNER C45BCB",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033084"
+   },
+   "history": [],
+   "id": 130099
+  },
+  {
+   "fields": {
+    "Approximate Judgment": "$4,230.70",
+    "Attorney": "TESTOWNER F51AE5 PC",
+    "Attorney Phone": "515-555-0100",
+    "Court Case Number": "SCSC226389",
+    "Defendant": "TESTOWNER F4763C",
+    "Plaintiff": "TESTOWNER 76615A NA",
+    "Sheriff Number": "23033083"
+   },
+   "history": [],
+   "id": 130100
+  }
+ ],
+ "to": 130100
+}

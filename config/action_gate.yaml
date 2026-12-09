@@ -1,0 +1,73 @@
+# Action-eligibility gate (equity.matching.gate). Owner decisions, filled in by Brandon,
+# never by code or by Claude. A null makes its check block every row; it is never replaced
+# by a default.
+schema_version: 1
+
+# Independent identifiers (exact name, address, parcel number on the lien) that must tie a
+# debtor to an owner before any action. 2 is the to-do list's rule (reports/State by state
+# gaps and risks, item 2); change it here.
+min_identifiers: 2
+
+freshness:
+  # Whether the gate checks how recently each debt record was retrieved. Off by Brandon's
+  # decision (2026-12-02): not needed; the record is re-pulled before acting anyway.
+  check: false
+  # Most days since the debt record was last retrieved from its source (read only when
+  # check is true).
+  max_age_days: null
+
+# Per state: not_required, licensed or required_unlicensed (debt-buyer and collection-agency
+# licensing for buying and enforcing judgments; reports/Legal reads needed.md). null: not
+# decided, so every row in the state is blocked (licensing_unknown).
+licensing:
+  AL: null  # TODO(Brandon)
+  AK: null  # TODO(Brandon)
+  AZ: null  # TODO(Brandon)
+  AR: null  # TODO(Brandon)
+  CA: null  # TODO(Brandon)
+  CO: null  # TODO(Brandon)
+  CT: null  # TODO(Brandon)
+  DE: null  # TODO(Brandon)
+  DC: null  # TODO(Brandon)
+  FL: null  # TODO(Brandon)
+  GA: null  # TODO(Brandon)
+  HI: null  # TODO(Brandon)
+  ID: null  # TODO(Brandon)
+  IL: null  # TODO(Brandon)
+  IN: null  # TODO(Brandon)
+  IA: null  # TODO(Brandon)
+  KS: null  # TODO(Brandon)
+  KY: null  # TODO(Brandon)
+  LA: null  # TODO(Brandon)
+  ME: null  # TODO(Brandon)
+  MD: null  # TODO(Brandon)
+  MA: null  # TODO(Brandon)
+  MI: null  # TODO(Brandon)
+  MN: null  # TODO(Brandon)
+  MS: null  # TODO(Brandon)
+  MO: null  # TODO(Brandon)
+  MT: null  # TODO(Brandon)
+  NE: null  # TODO(Brandon)
+  NV: null  # TODO(Brandon)
+  NH: null  # TODO(Brandon)
+  NJ: null  # TODO(Brandon)
+  NM: null  # TODO(Brandon)
+  NY: null  # TODO(Brandon)
+  NC: null  # TODO(Brandon)
+  ND: null  # TODO(Brandon)
+  OH: null  # TODO(Brandon)
+  OK: null  # TODO(Brandon)
+  OR: null  # TODO(Brandon)
+  PA: null  # TODO(Brandon)
+  RI: null  # TODO(Brandon)
+  SC: null  # TODO(Brandon)
+  SD: null  # TODO(Brandon)
+  TN: null  # TODO(Brandon)
+  TX: null  # TODO(Brandon)
+  UT: null  # TODO(Brandon)
+  VT: null  # TODO(Brandon)
+  VA: null  # TODO(Brandon)
+  WA: null  # TODO(Brandon)
+  WV: null  # TODO(Brandon)
+  WI: null  # TODO(Brandon)
+  WY: null  # TODO(Brandon)

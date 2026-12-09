@@ -20,6 +20,14 @@ packages = [
     "stanza", "allennlp", "openai-*", "anthropic-*", "tiktoken", "voyageai", "jina*",
     "boto3-bedrock*", "langfuse", "magentic", "marvin", "mirascope", "pydantic-ai*",
     "smolagents", "agno", "phidata",
+    # Trained statistical models (CRF and neural) behind parsers that look like plain
+    # libraries: address and name parsers, neural OCR and layout-model document parsers
+    # (reports/Open source tools for records data.md). Tesseract is left to Brandon.
+    "usaddress", "usaddress-*", "probablepeople", "postal", "pypostal", "python-crfsuite",
+    "sklearn-crfsuite", "crfsuite", "deepparse", "paddleocr", "paddlepaddle*", "easyocr",
+    "python-doctr", "surya-ocr", "rapidocr*", "docling*", "marker-pdf", "unstructured",
+    "unstructured-*", "magic-pdf", "mineru*", "doclayout-yolo", "olmocr", "gmft",
+    "presidio-analyzer", "ultralytics", "timm",
 ]
 modules = [
     "openai", "anthropic", "litellm", "langchain*", "langgraph*", "langsmith", "llama_index*",
@@ -32,6 +40,10 @@ modules = [
     "onnxruntime", "sklearn", "xgboost", "lightgbm", "catboost", "spacy", "nltk", "gensim",
     "fastai", "dedupe", "splink", "recordlinkage", "fasttext", "flair", "stanza", "allennlp",
     "tiktoken", "voyageai", "pydantic_ai", "smolagents",
+    "usaddress", "scourgify", "probablepeople", "postal", "pycrfsuite", "sklearn_crfsuite",
+    "deepparse", "paddleocr", "paddle", "easyocr", "doctr", "surya", "rapidocr*", "docling*",
+    "marker", "unstructured", "unstructured_*", "magic_pdf", "mineru", "doclayout_yolo",
+    "olmocr", "gmft", "presidio_analyzer", "ultralytics", "timm",
 ]
 # Hosted model endpoints. A raw HTTP call to one of these is an LLM call too.
 hosts = [

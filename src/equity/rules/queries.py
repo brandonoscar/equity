@@ -27,8 +27,9 @@ from equity.rules.score import DERIVED, score_state
 
 QUERY_DIR = CONFIG_DIR / "private" / "queries"
 ORDERABLE = ("open_amount", "parcel_value", "parcels", "transfers_after_debt", "score")
-KNOWN = {"min_open_amount", "min_parcel_value", "debt_kinds_any", "exclude_bankruptcy",
-         "require_parcels", "max_transfers_after_debt"}  # fmt: skip
+# No bankruptcy filter: a bankruptcy is a fact to show, never a reason to drop a debtor.
+KNOWN = {"min_open_amount", "min_parcel_value", "debt_kinds_any", "require_parcels",
+         "max_transfers_after_debt"}  # fmt: skip
 
 
 def _num(v: Any, key: str) -> float:
@@ -51,8 +52,6 @@ def where_sql(where: dict[str, Any]) -> str:
         if not all(isinstance(k, str) and k.replace("_", "").isalnum() for k in kinds):
             raise ValueError("debt_kinds_any must be debt kind names")
         clauses.append("list_has_any(debt_kinds, [" + ", ".join(f"'{k}'" for k in kinds) + "])")
-    if where.get("exclude_bankruptcy"):
-        clauses.append("bankruptcy_open = 0 AND bankruptcy_discharged = 0")
     if where.get("require_parcels"):
         clauses.append("parcels > 0")
     if where.get("max_transfers_after_debt") is not None:

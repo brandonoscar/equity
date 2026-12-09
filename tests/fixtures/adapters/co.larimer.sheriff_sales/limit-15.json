@@ -1,0 +1,71 @@
+{
+ "rows": [
+  {
+   "address": "3062 TEST ST",
+   "defendant": "TESTOWNER E34038",
+   "plaintiff": "TESTOWNER D8DFAB",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER D4584B",
+   "prop_state": "CO",
+   "prop_zip": "80538",
+   "sales_date": "2027-01-14",
+   "sheriff": "26001264"
+  },
+  {
+   "address": "4517 TEST ST",
+   "defendant": "TESTOWNER 4CA3F7",
+   "plaintiff": "TESTOWNER F34E8A",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER BB913A",
+   "prop_state": "CO",
+   "prop_zip": "80513",
+   "sales_date": "2027-01-21",
+   "sheriff": "26001963"
+  },
+  {
+   "address": "617 TEST ST",
+   "defendant": "TESTOWNER F1AA25",
+   "plaintiff": "TESTOWNER D8DFAB",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER D8F101",
+   "prop_state": "CO",
+   "prop_zip": "80549",
+   "sales_date": "2027-01-28",
+   "sheriff": "26002068"
+  },
+  {
+   "address": "701 TEST ST",
+   "defendant": "TESTOWNER DA680A",
+   "plaintiff": "TESTOWNER 04FAA5",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 724910",
+   "prop_state": "CO",
+   "prop_zip": "80524",
+   "sales_date": "2027-02-04",
+   "sheriff": "26000266"
+  },
+  {
+   "address": "6157 TEST ST",
+   "defendant": "TESTOWNER E4FC6A",
+   "plaintiff": "TESTOWNER D8DFAB",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER 745494",
+   "prop_state": "CO",
+   "prop_zip": "80536",
+   "sales_date": "2027-03-25",
+   "sheriff": "26002328"
+  },
+  {
+   "address": "2648 TEST ST",
+   "defendant": "TESTOWNER 3157AA",
+   "plaintiff": "TESTOWNER D8DFAB",
+   "prop_city": null,
+   "prop_line1": "TESTOWNER F95C06",
+   "prop_state": "CO",
+   "prop_zip": "80513",
+   "sales_date": "2027-04-01",
+   "sheriff": "26002406"
+  }
+ ],
+ "url": "https://salesweb.civilview.com/Sales/SalesSearch?countyId=48"
+}

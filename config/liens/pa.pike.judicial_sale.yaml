@@ -1,33 +1,43 @@
 source_id: pa.pike.judicial_sale
 state: PA
-county_fips: "42103"   # Pike County (Milford)
-# Pike County PA Tax Claim Bureau 2026 judicial sale list (public ArcGIS layer
-# Judicial_Sale_2026: 7 parcels, changed 2026-05-21): properties on the judicial tax sale (the
-# court-ordered sale, free of liens, of parcels unsold at the upset sale) with the owner of
-# record and full mailing address, the assessed land and improvement value, the deed reference
-# and the sale number. Unpaid taxes on these parcels are a lien (72 P.S. 5860.101 et seq.); no
-# amount is published, so TAX_LIEN_STATE with no principal, dated the day the list was read.
-# Tax_Map__ is the county's tax map number. Debt kind: tax_delinquency.
+county_fips: "42103"   # Pike County PA
+# Pike County PA Tax Claim Bureau "Judicial Sale 2026" (ArcGIS Online item aefba212, owner
+# jyoder_PikeCounty, 7 rows on 2026-12-01, data last edited 2026-10-14): parcels offered free
+# and clear by court order at the 2026 judicial tax sale after going unsold at the upset sale
+# for delinquent real estate taxes (72 P.S. 5860.610), with the sale number (26-005), the
+# control number, the tax map number, the owner as listed for the sale (Assessed_O), the
+# assessment roll's owner and mailing address (Name; Addr1 a c/o line or a bureau note such
+# as 'TCB REPO LIST', Addr2 the street; City, State, Zipcode) and a note: 'County Repository'
+# (unsold, held in the repository for unsold property) or 'Sold to: <buyer>' (an LLC on
+# 2026-12-01; kept in fixtures so the repository rule is tested). On a sold row the roll's
+# Name is already the buyer, so the debtor is Assessed_O and the roll's mailing address is
+# kept only on the unsold (repository) rows, where the two are the same owner. No per-row
+# date and no amount: the date is the day the list was read. Pike has no parcel layer
+# configured; Tax_Map__ is the county's map number.
 api: arcgis
 layer_url: https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Judicial_Sale_2026/FeatureServer/0
 single_partition: true
 order_by: [FID]
-select: [FID, SALE__, Tax_Map__, Name, Addr1, Addr2, City, State, Zipcode, MUNICIPALI, Descriptio, AssLand, AssImpr]
+select: [FID, SALE__, Control, Tax_Map__, MUNICIPALI, Assessed_O, Name, Addr1, Addr2, City, State,
+         Zipcode, Note]
 listed_on: listed_on
 date_field: listed_on
 uid: SALE__
 doc_type: TAX_LIEN_STATE
-doc_type_raw: Pike County PA judicial tax sale 2026
+doc_type_raw: Pike County PA judicial tax sale parcel (2026)
 parties:
   - role: debtor
-    name: Name
-    address: {line1: Addr2, city: City, state: State, zip: Zipcode}
+    name: Assessed_O
+    address: {line1: Addr2, city: City, state: State, zip: Zipcode}   # Addr1: c/o or a TCB note
+    when: {Note: County Repository}
+  - role: debtor
+    name: Assessed_O
   - {role: creditor, const: Pike County Tax Claim Bureau, person_names: false}
 parcel: {kind: pin, field: Tax_Map__, county_fips: "42103"}
-extra_pii: [Addr1, Addr2]
+extra_pii: [Name, Addr1]
 terms:
-  url: https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Judicial_Sale_2026/FeatureServer
-  summary: "Pike County PA public ArcGIS Online layer Judicial_Sale_2026, free, no login; no licenseInfo or use restriction found. services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
-  checked_on: 2026-12-02
-  robots_checked_on: 2026-12-02
+  url: https://www.arcgis.com/home/item.html?id=aefba2123b69449d86cf437bdcc2768a
+  summary: "Pike County PA ArcGIS Online item 'Judicial Sale 2026' (owner jyoder_PikeCounty), public, no login, token or fee. No licenseInfo, description or access information on the item (read 2026-12-01); tax sale lists are statutory public notices. services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-01
+  robots_checked_on: 2026-12-01
   cost_model: free

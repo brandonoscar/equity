@@ -5,29 +5,39 @@ judgment stops, and a discharge can wipe it out. So a match here is a "do not ac
 checking" flag, not a hard exclusion. Runs after equity.matching.resolve has built `debtors`,
 `person_of` and `people` on the same connection.
 
-Source: the free CM/ECF RSS feeds of the state's bankruptcy courts (config/courts.yaml, ids
-ending in 'b'), polled every 2 hours (equity.refresh) since each feed holds about a day.
-The feeds give the case number, chapter and the caption (debtor names), never an address,
-so matching is on the name alone, within the state:
+Sources:
+  RSS       the free CM/ECF RSS feeds of the state's bankruptcy courts (config/courts.yaml,
+            ids ending in 'b'), polled every 2 hours (equity.refresh) since each feed holds
+            about a day. Case number, chapter, caption and the docket entries seen so far.
+  national  CourtListener's quarterly docket file (us.courtlistener.bankruptcy_dockets): the
+            history of every bankruptcy court, filtered here to the state's bankruptcy courts
+            (config/courts.yaml). Case number, caption, filed and terminated dates; no chapter
+            and no docket text. It counts for every state with a bankruptcy court, so states
+            whose feeds robots.txt closes (AR, MD, NM, UT) have a screen too.
+Both give the debtor names (the caption), never an address, so matching is on the name alone,
+within the state. A case in both has one case_uid (the national source uses the RSS form).
 
   person_name   person debtor, same name_key (two or more words) as a bankruptcy debtor
   org_name      organization debtor, same org_name_norm as a bankruptcy debtor
 A caption that names several debtors or aliases ("JOHN DOE AND JANE DOE", "AKA") is split,
 each name a debtor of the case.
 
-Every flag is `review`: a common name in a large state is not proof. Status comes from the
-docket text seen so far: 'dismissed' (an order dismissing the case; a motion to dismiss is
-not enough), else 'discharged' (an order of discharge of the debtor; discharging a trustee is
-not one), else 'open'. A case first seen mid-way shows only the entries since polling began.
+Every flag is `review`: a common name in a large state is not proof. Status, first match wins:
+'dismissed' (a docket entry: an order dismissing the case; a motion to dismiss is not enough),
+'discharged' (a docket entry: an order of discharge of the debtor; discharging a trustee is not
+one), 'closed' (the national docket has a termination date and no entry says why: the data
+does not say discharged or dismissed, so neither is assumed), else 'open'. RSS entries start
+when polling began, so a case first seen mid-way shows only the entries since.
 
 Outputs (Parquet in the state's derived folder, git-ignored: they name people):
   bankruptcy_flags   person, debtor party, bankruptcy case, court, chapter, first/last entry
-                     seen, status, match rule
+                     seen, filed/closed dates, status, match rule
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import duckdb
 import yaml
@@ -35,10 +45,15 @@ import yaml
 from equity.config import CONFIG_DIR
 from equity.matching.resolve import _glob, name_variant_table
 
+# Sources that cover every court: read only for the run state's bankruptcy courts.
+NATIONAL = ("us.courtlistener.bankruptcy_dockets",)
+
 SQL = """
 CREATE TEMP TABLE bk_case AS
 SELECT case_uid, any_value(court_id) AS court_id,
-       any_value(regexp_extract(coalesce(nature_of_suit, ''), 'chapter (\\d+)', 1)) AS chapter
+       any_value(nullif(regexp_extract(coalesce(nature_of_suit, ''), 'chapter (\\d+)', 1), ''))
+           AS chapter,
+       min(filed_on) AS filed_on, max(closed_on) AS closed_on
 FROM bk_court_case WHERE case_type = 'bk' GROUP BY case_uid;
 CREATE TEMP TABLE bk_status AS
 SELECT case_uid, min(entry_date) AS first_entry, max(entry_date) AS last_entry,
@@ -64,9 +79,9 @@ WITH hits AS (
     WHERE d.party_kind = 'org' AND b.party_kind = 'org' AND coalesce(d.org_name_norm, '') <> ''
 )
 SELECT po.person_id, pe.name AS person_name, h.party_id AS debtor_party_id, h.case_uid,
-       c.court_id, nullif(c.chapter, '') AS chapter, s.first_entry, s.last_entry,
+       c.court_id, c.chapter, s.first_entry, s.last_entry, c.filed_on, c.closed_on,
        CASE WHEN s.dismissed THEN 'dismissed' WHEN s.discharged THEN 'discharged'
-            ELSE 'open' END AS status,
+            WHEN c.closed_on IS NOT NULL THEN 'closed' ELSE 'open' END AS status,
        h.rule_id, 'review' AS decision
 FROM hits h JOIN bk_case c USING (case_uid)
 LEFT JOIN bk_status s USING (case_uid)
@@ -74,40 +89,93 @@ JOIN person_of po ON po.party_id = h.party_id
 JOIN people pe ON pe.person_id = po.person_id;
 """
 
-COLS = {
-    "court_case": "case_uid, court_id, case_type, nature_of_suit",
-    "case_party": "case_uid, party_id, role",
-    "party": "party_id, raw_name, party_kind, org_name_norm",
-    "docket_entry": "case_uid, entry_date, text",
-}
-EMPTY = {
-    "court_case": "NULL::VARCHAR AS case_uid, NULL::VARCHAR AS court_id, "
-    "NULL::VARCHAR AS case_type, NULL::VARCHAR AS nature_of_suit",
-    "case_party": "NULL::VARCHAR AS case_uid, NULL::VARCHAR AS party_id, NULL::VARCHAR AS role",
-    "party": "NULL::VARCHAR AS party_id, NULL::VARCHAR AS raw_name, "
-    "NULL::VARCHAR AS party_kind, NULL::VARCHAR AS org_name_norm",
-    "docket_entry": "NULL::VARCHAR AS case_uid, NULL::DATE AS entry_date, NULL::VARCHAR AS text",
-}
+V = "VARCHAR"
+# Columns read per table; one a source's Parquet lacks reads as NULL of this type.
+COLS: dict[str, dict[str, str]] = {
+    "court_case": {"case_uid": V, "court_id": V, "case_type": V, "nature_of_suit": V,
+                   "filed_on": "DATE", "closed_on": "DATE"},
+    "case_party": {"case_uid": V, "party_id": V, "role": V},
+    "party": {"party_id": V, "raw_name": V, "party_kind": V, "org_name_norm": V},
+    "docket_entry": {"case_uid": V, "entry_date": "DATE", "text": V},
+}  # fmt: skip
 VIEWS = {"court_case": "bk_court_case", "case_party": "bk_case_party", "party": "bk_party",
          "docket_entry": "bk_docket"}  # fmt: skip
 
 
-def sources_for(state: str, config_dir: Path | None = None) -> list[str]:
-    """The RSS sources of the state's enabled bankruptcy courts (config/courts.yaml)."""
+def _courts_yaml(config_dir: Path | None) -> dict[str, Any]:
     data = yaml.safe_load(((config_dir or CONFIG_DIR) / "courts.yaml").read_text())
-    enabled = set(data.get("enabled") or [])
-    courts = (data.get("courts") or {}).get(state.upper()) or []
-    return [f"us.{c}.rss" for c in courts if c.endswith("b") and c in enabled]
+    return data if isinstance(data, dict) else {}
 
 
-def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str]) -> None:
+def state_courts(state: str, config_dir: Path | None = None) -> list[str]:
+    """The state's bankruptcy courts in config/courts.yaml, enabled feed or not."""
+    courts = (_courts_yaml(config_dir).get("courts") or {}).get(state.upper()) or []
+    return [str(c) for c in courts if str(c).endswith("b")]
+
+
+def sources_for(state: str, config_dir: Path | None = None) -> list[str]:
+    """The RSS sources of the state's enabled bankruptcy courts (config/courts.yaml), then the
+    national sources when the state has a bankruptcy court at all."""
+    enabled = set(_courts_yaml(config_dir).get("enabled") or [])
+    courts = state_courts(state, config_dir)
+    rss = [f"us.{c}.rss" for c in courts if c in enabled]
+    return [*rss, *NATIONAL] if courts else rss
+
+
+def state_of_fips(fips: str) -> str:
+    """'24' -> 'MD'."""
+    from equity.geo import counties
+
+    for c in counties():
+        if c.state_fips == fips:
+            return c.state
+    raise KeyError(f"unknown state FIPS {fips!r}")
+
+
+def _select(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
+            table: str) -> str | None:  # fmt: skip
+    files = _glob(lake, sources, table)
+    if files is None:
+        return None
+    src = f"read_parquet({files}, union_by_name=true)"
+    have = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()}  # noqa: S608
+    cols = ", ".join(c if c in have else f"NULL::{t} AS {c}" for c, t in COLS[table].items())
+    return f"SELECT {cols} FROM {src}"  # noqa: S608
+
+
+def compute_views(
+    con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], courts: list[str] | None
+) -> None:
+    """The bk_* views over the sources; a national source's cases only in `courts` (all of
+    them when None)."""
+    local = [s for s in sources if s not in NATIONAL]
+    national = [s for s in sources if s in NATIONAL]
     for table, view in VIEWS.items():
-        files = _glob(lake, sources, table)
-        if files is None:
-            con.execute(f"CREATE TEMP VIEW {view} AS SELECT {EMPTY[table]} WHERE false")
-        else:
-            con.execute(f"CREATE TEMP VIEW {view} AS SELECT {COLS[table]} "  # noqa: S608
-                        f"FROM read_parquet({files}, union_by_name=true)")  # fmt: skip
+        parts = []
+        for group in (local, national):
+            sel = _select(con, lake, group, table) if group else None
+            if sel is None:
+                continue
+            if group is national and table == "court_case" and courts is not None:
+                listed = ", ".join("'" + c.replace("'", "''") + "'" for c in courts)
+                sel += f" WHERE court_id IN ({listed})" if courts else " WHERE false"
+            parts.append(sel)
+        if not parts:
+            empty = ", ".join(f"NULL::{t} AS {c}" for c, t in COLS[table].items())
+            parts.append(f"SELECT {empty} WHERE false")
+        con.execute(f"CREATE TEMP VIEW {view} AS " + " UNION ALL BY NAME ".join(parts))
+
+
+def compute(
+    con: duckdb.DuckDBPyConnection,
+    lake: Path,
+    sources: list[str],
+    state_fips: str | None = None,
+) -> None:
+    """state_fips: the run's state; a national source then counts only for that state's
+    bankruptcy courts (config/courts.yaml). Without it a national source is read whole."""
+    courts = None if state_fips is None else state_courts(state_of_fips(state_fips))
+    compute_views(con, lake, sources, courts)
     first, flags = SQL.split("CREATE TEMP TABLE bankruptcy_flags", 1)
     con.execute(first)
     # Joint petitions and aliases in a caption ("JOHN DOE AND JANE DOE", "JOHN DOE AKA
@@ -122,7 +190,8 @@ INSERT INTO bk_debtor
 SELECT DISTINCT b.case_uid, b.bk_party_id, b.raw_name, v.party_kind, v.org_name_norm,
        name_key(v.variant)
 FROM bk_debtor b JOIN bk_name_variant v ON v.raw_name = b.raw_name
-WHERE v.kind <> 'trust' AND (v.party_kind = 'org' OR name_words(name_key(v.variant)) >= 2);
+WHERE v.kind NOT IN ('trust', 'estate')
+  AND (v.party_kind = 'org' OR name_words(name_key(v.variant)) >= 2);
 """
 TABLES = ("bankruptcy_flags",)
 

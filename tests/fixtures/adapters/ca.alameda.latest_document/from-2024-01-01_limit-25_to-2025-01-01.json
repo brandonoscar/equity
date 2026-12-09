@@ -1,0 +1,181 @@
+{
+ "layer": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "APN": "1-137-5",
+   "LatestDocumentDate": 1729814400000,
+   "LatestDocumentSeries": "130742",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 122
+  },
+  {
+   "APN": "1-141-9",
+   "LatestDocumentDate": 1711411200000,
+   "LatestDocumentSeries": "040419",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 139
+  },
+  {
+   "APN": "1-149-3-1",
+   "LatestDocumentDate": 1719792000000,
+   "LatestDocumentSeries": "079563",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 178
+  },
+  {
+   "APN": "1-151-49",
+   "LatestDocumentDate": 1733961600000,
+   "LatestDocumentSeries": "151563",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 189
+  },
+  {
+   "APN": "1-163-4",
+   "LatestDocumentDate": 1707091200000,
+   "LatestDocumentSeries": "017795",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 231
+  },
+  {
+   "APN": "1-169-18",
+   "LatestDocumentDate": 1724198400000,
+   "LatestDocumentSeries": "102412",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 280
+  },
+  {
+   "APN": "1-173-5",
+   "LatestDocumentDate": 1729123200000,
+   "LatestDocumentSeries": "126821",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 290
+  },
+  {
+   "APN": "1-175-2",
+   "LatestDocumentDate": 1717372800000,
+   "LatestDocumentSeries": "068130",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 301
+  },
+  {
+   "APN": "1-175-14",
+   "LatestDocumentDate": 1732147200000,
+   "LatestDocumentSeries": "143553",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 310
+  },
+  {
+   "APN": "1-177-3",
+   "LatestDocumentDate": 1711411200000,
+   "LatestDocumentSeries": "040497",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 321
+  },
+  {
+   "APN": "1-177-6",
+   "LatestDocumentDate": 1705968000000,
+   "LatestDocumentSeries": "011905",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 324
+  },
+  {
+   "APN": "1-179-18",
+   "LatestDocumentDate": 1726790400000,
+   "LatestDocumentSeries": "115502",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 359
+  },
+  {
+   "APN": "1-181-12",
+   "LatestDocumentDate": 1722816000000,
+   "LatestDocumentSeries": "095525",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 380
+  },
+  {
+   "APN": "1-193-27",
+   "LatestDocumentDate": 1735603200000,
+   "LatestDocumentSeries": "158535",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 465
+  },
+  {
+   "APN": "1-193-28",
+   "LatestDocumentDate": 1735603200000,
+   "LatestDocumentSeries": "158535",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 466
+  },
+  {
+   "APN": "1-193-30",
+   "LatestDocumentDate": 1735603200000,
+   "LatestDocumentSeries": "158565",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 468
+  },
+  {
+   "APN": "1-195-3",
+   "LatestDocumentDate": 1722384000000,
+   "LatestDocumentSeries": "094128",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 471
+  },
+  {
+   "APN": "1-195-9",
+   "LatestDocumentDate": 1728000000000,
+   "LatestDocumentSeries": "121924",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 475
+  },
+  {
+   "APN": "1-203-15",
+   "LatestDocumentDate": 1707091200000,
+   "LatestDocumentSeries": "017994",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 516
+  },
+  {
+   "APN": "1-209-5",
+   "LatestDocumentDate": 1721692800000,
+   "LatestDocumentSeries": "089880",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 529
+  },
+  {
+   "APN": "1-211-1",
+   "LatestDocumentDate": 1729036800000,
+   "LatestDocumentSeries": "126147",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 542
+  },
+  {
+   "APN": "2-9-1",
+   "LatestDocumentDate": 1716163200000,
+   "LatestDocumentSeries": "062913",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 627
+  },
+  {
+   "APN": "2-23-21",
+   "LatestDocumentDate": 1728432000000,
+   "LatestDocumentSeries": "123699",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 690
+  },
+  {
+   "APN": "2-23-22",
+   "LatestDocumentDate": 1728432000000,
+   "LatestDocumentSeries": "123699",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 691
+  },
+  {
+   "APN": "2-23-23",
+   "LatestDocumentDate": 1728432000000,
+   "LatestDocumentSeries": "123699",
+   "LatestDocument_Prefix": "2024",
+   "OBJECTID": 692
+  }
+ ],
+ "where": "(LatestDocument_Prefix <> '' AND LatestDocumentSeries <> '000000') AND LatestDocumentDate >= DATE '2024-01-01' AND LatestDocumentDate < DATE '2025-01-01'"
+}

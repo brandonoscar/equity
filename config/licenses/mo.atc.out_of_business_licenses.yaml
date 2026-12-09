@@ -1,0 +1,25 @@
+# Missouri Division of Alcohol and Tobacco Control, "Missouri Alcohol Licenses Out of
+# Business" (data.mo.gov nytw-fmz3): alcohol licenses of businesses that have gone out of
+# business (137 licenses on 2026-12-01, status dates to 2026-10), with licensee, DBA,
+# business type, license type, status and its effective date, and premises address.
+# The status date is when the business closed, not the issue date: licenses are dated from
+# retrieval.
+source_id: mo.atc.out_of_business_licenses
+state: MO
+jurisdiction: "29"
+portal: https://data.mo.gov
+dataset: nytw-fmz3
+key: license_number
+id_prefix: "MO-ATC-OOB:"
+terms_url: https://data.mo.gov/Regulatory/Missouri-Alcohol-Licenses-Out-of-Business/nytw-fmz3
+terms_summary: "Missouri open data portal (Socrata, data.mo.gov), published by the Division of Alcohol and Tobacco Control, public, no login; no license text on the dataset (read 2026-12-01). data.mo.gov/robots.txt answers 200 and blocks only /browse? query variants (Crawl-delay: 1)."
+checked_on: 2026-12-01
+license:
+  name: [dba_name, licensee_name]
+  number: license_number
+  type: license_type
+  status: license_current_status
+  address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}
+holders:
+  - {role: other, title: LICENSEE, name: licensee_name, address: {street: [street_number, street_name], city: city, state: state, zip: zip_code}}
+pii_fields: [licensee_name, dba_name, street_number, street_name]

@@ -1,0 +1,30 @@
+# Classification tables the derived facts use (equity.matching.derived_facts,
+# docs/definitions.md "Derived facts"). Each is a written classification of what a source
+# prints, so two people applying it get the same answer. No thresholds or preferences here:
+# those are saved searches (config/searches/).
+
+# Residential land use, per owner source: a full-match regular expression over the parcel's
+# land_use_code as the source prints it. A parcel is residential when the code of any listed
+# source matches. Parcels of sources not listed have no known land use and are not counted.
+residential_land_use:
+  # NYS ORPTS property class codes: 200-299 is "Residential" (210 one family, 220 two family,
+  # 230 three family, 240 rural residence, 250 estate, 260 seasonal, 270 mobile home,
+  # 280 multiple residences). 3xx vacant land and 4xx (411 apartments, 412 condominium) are
+  # other classes in the ORPTS manual and are not residential here.
+  ny.statewide.parcels: '2[0-9]{2}'
+  ny.local_rolls.parcels: '2[0-9]{2}'
+  # NYC DOF building classes: A one family, B two family, C walk-up apartments, D elevator
+  # apartments, S residence with stores or offices (primarily residential); condominium
+  # residential units R1-R4, R6, R9 (co-op in a condominium) and RR (condominium rental).
+  # R0 billing lots, R5/R7/R8 commercial units and every other letter are not residential.
+  ny.nyc.parcels: '[ABCDS][0-9A-Z]|R[12346R9]'
+
+# How each deed source prints a person's name, for the surname in grantee_shares_surname
+# when the name has no comma (with a comma the surname is the text before it): last_first
+# ("SMITH JOHN A": the first word), first_last ("JOHN A SMITH": the last word) or
+# comma_only (the order varies: a name without a comma gives no surname). A source not
+# listed gets no surname rows.
+deed_name_order:
+  # ACRIS prints most person names "LAST, FIRST" (22.2M of 38.9M party rows have a comma,
+  # 14.9M are organizations); names without a comma come in both orders (2026-12-02 sample).
+  ny.nyc.acris.real: comma_only

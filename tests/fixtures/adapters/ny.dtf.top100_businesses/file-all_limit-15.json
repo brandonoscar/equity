@@ -1,0 +1,170 @@
+{
+ "rows": [
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER BAC9DF INC",
+   "filed_amount": "21,824,824.68",
+   "filed_date": "2016-03-02",
+   "rank": "1",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER 65232B INC",
+   "total_filed_balance_amount": "26,108,167.96",
+   "warrant_id": "E038618986W010"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER BAC9DF INC",
+   "filed_amount": "1,952,685.53",
+   "filed_date": "2015-03-03",
+   "rank": "1",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER 65232B INC",
+   "total_filed_balance_amount": "26,108,167.96",
+   "warrant_id": "E038618986W007"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER BAC9DF INC",
+   "filed_amount": "2,329,993.37",
+   "filed_date": "2014-12-23",
+   "rank": "1",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER 65232B INC",
+   "total_filed_balance_amount": "26,108,167.96",
+   "warrant_id": "E038618986W002"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER BAC9DF INC",
+   "filed_amount": "349.26",
+   "filed_date": "2013-04-16",
+   "rank": "1",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER 65232B INC",
+   "total_filed_balance_amount": "26,108,167.96",
+   "warrant_id": "E038618986W001"
+  },
+  {
+   "county": "KINGS",
+   "debtor": "TESTOWNER DCCF2B",
+   "filed_amount": "170,386.48",
+   "filed_date": "2022-02-04",
+   "rank": "3",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 322B76",
+   "total_filed_balance_amount": "16,724,291.97",
+   "warrant_id": "E050365980W011"
+  },
+  {
+   "county": "KINGS",
+   "debtor": "TESTOWNER DCCF2B",
+   "filed_amount": "846,542.52",
+   "filed_date": "2021-10-21",
+   "rank": "3",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 322B76",
+   "total_filed_balance_amount": "16,724,291.97",
+   "warrant_id": "E050365980W010"
+  },
+  {
+   "county": "KINGS",
+   "debtor": "TESTOWNER DCCF2B",
+   "filed_amount": "11,826,709.92",
+   "filed_date": "2021-05-27",
+   "rank": "3",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 322B76",
+   "total_filed_balance_amount": "16,724,291.97",
+   "warrant_id": "E050365980W005"
+  },
+  {
+   "county": "KINGS",
+   "debtor": "TESTOWNER DCCF2B",
+   "filed_amount": "1,077,309.66",
+   "filed_date": "2021-04-15",
+   "rank": "3",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 322B76",
+   "total_filed_balance_amount": "16,724,291.97",
+   "warrant_id": "E050365980W004"
+  },
+  {
+   "county": "KINGS",
+   "debtor": "TESTOWNER DCCF2B",
+   "filed_amount": "2,773,093.87",
+   "filed_date": "2021-03-25",
+   "rank": "3",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER 322B76",
+   "total_filed_balance_amount": "16,724,291.97",
+   "warrant_id": "E050365980W002"
+  },
+  {
+   "county": "KINGS",
+   "debtor": "TESTOWNER DCCF2B",
+   "filed_amount": "30,022.03",
+   "filed_date": "2021-03-25",
+   "rank": "3",
+   "tax_type_description": "Withholding",
+   "taxpayer_name": "TESTOWNER 322B76",
+   "total_filed_balance_amount": "16,724,291.97",
+   "warrant_id": "E050365980W003"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER D0DB9E INC",
+   "filed_amount": "8,380.94",
+   "filed_date": "2023-10-26",
+   "rank": "4",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER B1940E INC",
+   "total_filed_balance_amount": "13,109,946.60",
+   "warrant_id": "E041733692W010"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER D0DB9E INC",
+   "filed_amount": "10,198,229.66",
+   "filed_date": "2023-06-01",
+   "rank": "4",
+   "tax_type_description": "Sales and Use",
+   "taxpayer_name": "TESTOWNER B1940E INC",
+   "total_filed_balance_amount": "13,109,946.60",
+   "warrant_id": "E041733692W001"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 45E15A CORP",
+   "filed_amount": "1,173,878.93",
+   "filed_date": "2016-09-13",
+   "rank": "5",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER F94BC4 CORP",
+   "total_filed_balance_amount": "9,914,422.12",
+   "warrant_id": "E008371042W027"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 45E15A CORP",
+   "filed_amount": "454,378.35",
+   "filed_date": "2015-04-21",
+   "rank": "5",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER F94BC4 CORP",
+   "total_filed_balance_amount": "9,914,422.12",
+   "warrant_id": "E008371042W026"
+  },
+  {
+   "county": "NEW YORK",
+   "debtor": "TESTOWNER 45E15A CORP",
+   "filed_amount": "18,357.01",
+   "filed_date": "2013-12-31",
+   "rank": "5",
+   "tax_type_description": "Corporation",
+   "taxpayer_name": "TESTOWNER F94BC4 CORP",
+   "total_filed_balance_amount": "9,914,422.12",
+   "warrant_id": "E008371042W019"
+  }
+ ],
+ "url": "https://www.tax.ny.gov/enforcement/delinquent-taxpayers-businesses.htm"
+}
