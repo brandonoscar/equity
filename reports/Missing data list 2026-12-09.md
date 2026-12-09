@@ -105,4 +105,12 @@ other leads the query returned. Three things are missing to say "top 5 in the NB
 | `fl.orange.tax_deed_sales` | Orange County FL tax deed sales | 53 |
 | `oh.cuyahoga.parcel_sales` | Cuyahoga OH sales 2023-2026 | 137,843 |
 | `oh.franklin.transfers_*` | Franklin OH transfers since the 1980s (3 files) | 2,034,846 |
-| `ut.utah.recorder` | Utah County recorder (backfill running, newest month first) | in progress |
+| `oh.stark.property_sales` | Stark OH sales | 300,173 |
+| `oh.clermont.property_sales` | Clermont OH sales 2026 | 63,309 |
+| `nv.clark.property_sales` | Clark NV (Las Vegas) sales, 1999-2004 so far | 1,611,968 (local; resumes next build) |
+| `ut.utah.recorder` | Utah County recorder, newest month first | in progress |
+
+Utah County note: the county adds parcel serials to a recording about a week later (on 12-09, days
+from 12-03 on had almost none). The adapter now reads a day only once it is 14 days old, so every
+mortgage and lien lands on its parcel. Test load of Dec 1-8: 1,429 instruments, 25 judgment liens,
+5 federal tax liens, 23 statutory liens, 138 mortgages with parcels.
