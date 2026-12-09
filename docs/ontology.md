@@ -43,7 +43,7 @@ namespaced by FIPS code and court id, and every source is an adapter.
    ($200–$400 each), each as one adapter.
 4. Before step 1 at scale: the set-based loader (see `phase2.md`).
 
-## Claims, liens and clocks (V0025, from Trey's answers 2026-12-01)
+## Claims, liens and clocks (V0025, from the buyer's answers 2026-12-01)
 Facts (loaded from sources, with provenance and both clocks):
 | Table | What it holds |
 |---|---|
@@ -54,6 +54,7 @@ Facts (loaded from sources, with provenance and both clocks):
 | `claim_holder` | who holds each claim, from when, how they got it, holder type, attorney of record |
 | `judgment_detail` | entry method (default, consent, summary, trial), court level, service, appearance, vacate motions, appeals, commercial or consumer |
 | `instrument_terms` | amount actual, estimated or unknown (and how), future-advance and open-end clauses, rate |
+| `instrument_fact` | published status facts with no column of their own (hearing status and result, penalty, amount paid, compliance status, charge), one typed value each, copied from a named source field |
 | `title_vesting` | how each owner held title over time (entireties, survivorship, in common, community, life estate, trust, company), shares only as stated |
 | `value_estimate` | every value from every source, as given, with basis (assessed, appraised, estimate, sale price) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |

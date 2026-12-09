@@ -11,7 +11,8 @@ bankruptcy case (ecf_rss.parse_case on "<number> <caption>": a typed number othe
 or an untyped number with an "A v. B" caption, is an adversary or miscellaneous proceeding)
 and whose docket year is first_year or later. Each case becomes one court_case (case_type 'bk',
 the PACER court id, the RSS adapter's case_uid, filed / terminated dates; no chapter: the file
-has none) and a debtor party per name in the caption, split as ecf_rss.caption_parties splits
+has none), its petition and closing as bankruptcy_event rows, and a debtor party per name in
+the caption, split as ecf_rss.caption_parties splits
 an RSS caption. Several CourtListener dockets for one case become one court_case: the earliest
 filing date, and a termination date only when every copy has one (else the case reads open).
 
@@ -302,6 +303,12 @@ class CourtListenerBankruptcyDockets(Adapter):
             case_number_norm=case.case_number_norm, case_type="bk", nature_of_suit=None,
             filed_on=filed, closed_on=closed, status=None,
         )  # fmt: skip
+        # The case's dated events (bankruptcy_event): the petition (filing date) and the
+        # termination; the file says no more (no discharge or dismissal, no chapter).
+        for event, on in (("petition", filed), ("closed", closed)):
+            if on is not None:
+                yield ctxs[0].fact("bankruptcy_event", case_uid=uid, event=event, event_date=on,
+                                   chapter_to=None)  # fmt: skip
         seen: set[str] = set()
         for ctx, (c, _) in zip(ctxs, copies, strict=True):
             for name, role in caption_parties("bk", c.caption):

@@ -43,7 +43,14 @@ from pathlib import Path
 from typing import IO, Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
-from equity.adapters.federal.fjc_idb import IDBConfig, county_fips, kept, principal, strip_et_al
+from equity.adapters.federal.fjc_idb import (
+    IDBConfig,
+    county_fips,
+    judgment_detail,
+    kept,
+    principal,
+    strip_et_al,
+)
 from equity.adapters.federal.fjc_idb import load_config as load_idb_config
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
@@ -326,6 +333,7 @@ class FJCDirectCivilJudgments(Adapter):
             principal=principal(amount, idb), interest=None, costs=None, rate=None,
             judgment_type="money", lien_instrument_uid=None,
         )  # fmt: skip
+        yield judgment_detail(ctx, f"{uid}:judgment", r.get("DISP"), r.get("PROSE"), idb)
 
     def _party(self, ctx: RecordContext, uid: str, role: str, raw: str) -> Iterator[NormalizedRow]:
         name = strip_et_al(raw) or raw

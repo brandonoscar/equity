@@ -138,7 +138,20 @@ Config keys:
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
+  facts               {fact: field}: published status facts kept as instrument_fact rows (V0029),
+                      one per fact the row fills (the first filled row of the lien in content
+                      order); fact is one of VOCABULARIES[instrument_fact.fact]. Money facts
+                      (FACT_MONEY) are stored as value_num, the rest as value_text, as given
+  surplus             a list of money left over from forced sales and held for claimants:
+                      {sale_type, holder, winning_bid (optional field)}: each row is also a
+                      forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
+                      the row's amount, surplus_status held, the first lot named); sale_type is
+                      one of VOCABULARIES[forced_sale.sale_type], holder of
+                      [forced_sale.surplus_holder]
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  lapse_date          optional field: the filing's lapse date as the filing office states it
+                      (a UCC financing statement's), loaded as maturity_date; a year-9999 date
+                      means none (ct.sots.liens)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -228,6 +241,7 @@ from equity.adapters.state_parcels import norm_parcel_id, normalized_address
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
+from equity.schema.enums import VOCABULARIES
 from equity.schema.ids import stable_id
 
 LIENS_DIR = CONFIG_DIR / "liens"
@@ -313,7 +327,19 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
+    if unknown:
+        raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
+    surplus = data.get("surplus")
+    if surplus is not None and (
+        surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
+    ):
+        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
     return LienConfig(data)
+
+
+FACT_MONEY = frozenset({"penalty_imposed", "paid_amount"})  # instrument_fact.value_num
 
 
 def _text(value: Any) -> str | None:
@@ -1457,6 +1483,10 @@ class LienAdapter(Adapter):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            lapse_field = cfg.get("lapse_date")
+            lapse = _date(first.get(lapse_field)) if lapse_field else None
+            if lapse is not None and lapse.year >= 9999:
+                lapse = None
             price_field = cfg.get("consideration")
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
@@ -1466,7 +1496,7 @@ class LienAdapter(Adapter):
                 "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
                 book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
-                principal_amount=amount, max_secured_amount=None, maturity_date=None,
+                principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,
                 legal_desc_raw=None,
             )  # fmt: skip
@@ -1474,7 +1504,23 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
                                method="index_parcel_id",
                                evidence={"source_fields": cfg["parcel"]})  # fmt: skip
+            yield from self._facts(ctx, uid, rows)
             yield from self._parties(ctx, uid, rows)
+            surplus = cfg.get("surplus")
+            if surplus is not None:
+                bid_field = surplus.get("winning_bid")
+                bid = _amount(first.get(bid_field)) if bid_field else None
+                left = amount if amount is not None and amount >= 0 else None
+                yield ctx.fact(
+                    "forced_sale", sale_uid=uid, sale_type=surplus["sale_type"],
+                    parcel_uid=lots[0][0] if lots else None, case_uid=None,
+                    foreclosed_uid=None, foreclosing_party_id=None, status="held",
+                    scheduled_on=None, held_on=None, opening_bid=None, opening_bid_basis=None,
+                    winning_bid=bid if bid is not None and bid > 0 else None, credit_bid=None,
+                    buyer_party_id=None, redemption_deadline=None, surplus_amount=left,
+                    surplus_holder=surplus["holder"], surplus_status="held",
+                    surplus_claim_deadline=None, deadline_basis=None,
+                )  # fmt: skip
             rel_field = cfg.get("released_on")
             rel_dates = [d for d in (_date(r.get(rel_field)) for r in rows)
                          if d is not None and d >= recorded] if rel_field else []  # fmt: skip
@@ -1491,6 +1537,26 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+
+    def _facts(
+        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
+    ) -> Iterator[NormalizedRow]:
+        """instrument_fact rows for config `facts`, from the first row that fills each field."""
+        for fact, field in sorted((self.config.get("facts") or {}).items()):
+            for r in rows:
+                if fact in FACT_MONEY:
+                    num = _amount(r.get(field)) if _text(r.get(field)) else None
+                    if num is None:
+                        continue
+                    value: dict[str, Any] = {"value_num": num, "value_text": None}
+                else:
+                    text = _text(r.get(field))
+                    if text is None:
+                        continue
+                    value = {"value_num": None, "value_text": text}
+                yield ctx.fact("instrument_fact", instrument_uid=uid, fact=fact,
+                               value_date=None, source_field=field, **value)  # fmt: skip
+                break
 
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         """Fields computed from the raw row: a case caption 'A vs B' split into

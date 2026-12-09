@@ -1,0 +1,27 @@
+# Inputs for the buyer's involuntary-bankruptcy screen (applied strategies guide, involuntary
+# bankruptcy section): people with several unpaid claims of record, judgments among them,
+# whose unpaid claims together meet a dollar amount. 11 U.S.C. 303(b) sets the petitioning
+# creditors' aggregate claim threshold ($21,050 for cases filed on or after 2025-04-01); a
+# single creditor may file alone when the debtor has fewer than 12 qualifying creditors.
+# Whether a debtor qualifies (disputes, insiders, "generally not paying") is a legal question
+# this search does not answer: it lists the record counts and amounts that go into it.
+name: involuntary_bankruptcy_inputs
+description: People with several unpaid claims of record and a total over a set amount
+requires: [derived_fact, people]
+params:
+  min_claim_amount: 21050     # 11 U.S.C. 303(b) threshold for cases filed from 2025-04-01
+  min_open_claims: 2          # placeholder for the owner: unpaid claims of record
+sql: |
+  WITH j AS (
+      SELECT subject_id AS person_id,
+             max(value_num) FILTER (WHERE fact = 'judgments_against') AS judgments_against,
+             max(value_num) FILTER (WHERE fact = 'judgments_satisfied') AS judgments_satisfied
+      FROM derived_fact WHERE subject_kind = 'entity'
+      GROUP BY subject_id
+  )
+  SELECT p.person_id, p.name, p.open_claim_count, p.open_claim_amount,
+         j.judgments_against, j.judgments_satisfied, p.open_signal_count, p.parcels,
+         p.parcel_value
+  FROM people p LEFT JOIN j USING (person_id)
+  WHERE p.open_claim_count >= $min_open_claims AND p.open_claim_amount >= $min_claim_amount
+  ORDER BY p.open_claim_count DESC, p.open_claim_amount DESC, p.person_id

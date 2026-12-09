@@ -1,0 +1,26 @@
+# The buyer's refinance check (docs/definitions.md "Searches"): a released mortgage whose
+# lender recorded another mortgage on the same lot within max_days of the release (before or
+# after it). A release that comes with a new loan from the same lender is usually a refinance,
+# so the debt was moved rather than paid; the new mortgage is the one to look at.
+# max_days is a setting, not a rule: change it here.
+name: same_lender_refinance
+description: Released mortgages replaced by a new mortgage from the same lender near the release date
+requires: [lien_status, derived_fact]
+params:
+  max_days: 90
+sql: |
+  WITH f AS (
+      SELECT subject_id AS lien_uid, related_id AS new_mortgage_uid,
+             value_num AS days_from_release
+      FROM derived_fact
+      WHERE fact = 'same_lender_mortgage_days_from_release' AND subject_kind = 'instrument'
+        AND abs(value_num) <= $max_days
+  )
+  SELECT l.lien_uid, l.parcel_uid, l.release_uid, f.new_mortgage_uid,
+         CAST(f.days_from_release AS INTEGER) AS days_from_release,
+         CAST(l.amount AS DOUBLE) AS released_amount, n.status AS new_mortgage_status,
+         CAST(n.amount AS DOUBLE) AS new_amount, l.as_of
+  FROM lien_status l JOIN f USING (lien_uid)
+  LEFT JOIN lien_status n ON n.lien_uid = f.new_mortgage_uid AND n.parcel_uid = l.parcel_uid
+  WHERE l.status = 'release_matched' AND NOT l.restricted
+  ORDER BY abs(f.days_from_release), l.lien_uid, l.parcel_uid

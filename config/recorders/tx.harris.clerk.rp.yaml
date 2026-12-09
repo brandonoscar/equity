@@ -1,0 +1,50 @@
+# Harris County (TX) Clerk, Real Property index search
+# (www.cclerk.hctx.net/Applications/WebSearch/RP.aspx). Read by
+# src/equity/adapters/tx/harris_clerk_rp.py.
+#
+# Plain ASP.NET form, no login and no CAPTCHA for the index; a login is needed only to view
+# document images, which are not fetched. Each search returns at most 200 rows, and the Next
+# button answers "This Search is currently unavailable" to an anonymous session, so a search is
+# one recording day x one instrument type, split by the first letter of a grantor name (A-Z,
+# 0-9) when the day has 200 or more, and by the first two characters when a letter does.
+# Grantor names that start with any other character are missed in split searches (a
+# data_issue row records each search still at the cap).
+#
+# The index has no amounts and no addresses. Releases name the released instrument only in
+# "Related Docs", which needs one more postback per row: not fetched, so a release is matched
+# to its deed of trust by the borrower name and lot rule (mortgage_status), not by citation.
+#
+# Codes from the clerk's code list (Applications/WebSearch/Codes.aspx?DTI=1). Roles follow
+# the index's own labels: Grantor, Grantee, Trustee. On a deed of trust the grantor is the
+# borrower and the grantee the lender; on a release the grantor is the releasing lender and
+# the grantee the borrower (as in the samples of 2026-12-01).
+#
+# TODO(Brandon): confirm the mappings and the start date. The index goes back further; a
+# recording day costs about 1-40 searches per type at 3 s each (about 6 minutes a day for
+# all types), so a year of backfill is about a day of fetching. Move `start` back to extend.
+# The source is single_store (rebuilt whole each run), so one build must fit in one sitting:
+# about 10 recording days fit in 2 hours. Starts 2026-11-30 for that reason.
+start: 2026-11-30
+types:
+  D/T: {doc_type: DEED_OF_TRUST, frm: borrower, to: lender}
+  MST DT: {doc_type: DEED_OF_TRUST, frm: borrower, to: lender}
+  SUPD/T: {doc_type: MODIFICATION, frm: borrower, to: lender}
+  MTG: {doc_type: MORTGAGE, frm: borrower, to: lender}
+  REL: {doc_type: RELEASE, frm: lender, to: borrower}
+  PT REL: {doc_type: PARTIAL_RELEASE, frm: lender, to: borrower}
+  ASSGN: {doc_type: ASSIGNMENT, frm: assignor, to: assignee}
+  MODIF: {doc_type: MODIFICATION, frm: borrower, to: lender}
+  EXT: {doc_type: EXTENSION, frm: borrower, to: lender}
+  SUBORD: {doc_type: SUBORDINATION, frm: other, to: other}
+  A/J: {doc_type: ABSTRACT_OF_JUDGMENT, frm: debtor, to: creditor}
+  L/P: {doc_type: LIS_PENDENS, frm: other, to: other}
+  T/L: {doc_type: TAX_LIEN_FEDERAL, frm: debtor, to: creditor}
+  W/D: {doc_type: DEED, frm: grantor, to: grantee}
+  DEED: {doc_type: DEED, frm: grantor, to: grantee}
+  QCD: {doc_type: DEED, frm: grantor, to: grantee}
+terms:
+  url: https://www.cclerk.hctx.net/Applications/WebSearch/FAQ.aspx
+  summary: "Harris County Clerk real property index search: public ASP.NET form, no login or CAPTCHA for the index (a login is needed only for document images, not fetched). The FAQ says 'There is no cost to search the index'. No automation or scraping clause found on the RP page, FAQ or help page. robots.txt disallows only /Forms/. Searches are spaced 3 s apart."
+  checked_on: 2026-12-05
+  robots_checked_on: 2026-12-05
+  cost_model: free

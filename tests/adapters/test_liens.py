@@ -51,6 +51,7 @@ def _cfg(tmp_path: Path, **over: Any) -> Path:
         ({"partition": "week"}, "partition"),
         ({"parcel": {"kind": "gps"}}, "unknown parcel kind"),
         ({"parcel": None}, "needs parcel or county_fips"),
+        ({"facts": {"balance": "due"}}, "unknown facts"),
     ],
 )
 def test_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
@@ -1590,3 +1591,44 @@ def test_lien_config_chooses_the_pdf_engine(tmp_path: Path) -> None:
         (inst,) = [r for t, r in rows if t == "instrument"]
         out[engine] = (str(inst["recorded_on"]), str(inst["principal_amount"]))
     assert out["builtin"] == out["pdfminer"] == ("2026-09-30", "1000.00")
+
+
+def test_facts_keep_published_status_as_instrument_facts(tmp_path: Path) -> None:
+    facts = {"hearing_status": "status", "paid_amount": "paid", "penalty_imposed": "penalty",
+             "compliance_status": "compliance", "charge_description": "charge"}  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path, facts=facts)))
+    rows = [
+        {"ticket": "T1", "docketed": "2026-10-01", "due": "300", "status": "DOCKETED",
+         "paid": "0", "penalty": "300", "compliance": "Penalty Due", "charge": " NO  PERMIT ",
+         "last": "ROE LLC", "boro": "BRONX", "block": "1", "lot": "2"},
+        {"ticket": "T2", "docketed": "2026-10-02", "due": "0", "status": "PAID IN FULL",
+         "paid": "1,250.50", "penalty": "", "compliance": "All Terms Met",
+         "last": "DOE LLC", "boro": "BRONX", "block": "1", "lot": "3"},
+    ]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    out = [r.row for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200, body, ""))
+           if r.table == "instrument_fact"]  # fmt: skip
+    got = {(r["record_key"], r["fact"]): (r["value_num"], r["value_text"], r["source_field"])
+           for r in out}  # fmt: skip
+    assert got[("T1", "hearing_status")] == (None, "DOCKETED", "status")
+    assert got[("T1", "charge_description")] == (None, "NO PERMIT", "charge")
+    assert got[("T1", "paid_amount")][0] == 0  # a zero paid amount is a fact, not a gap
+    assert got[("T2", "hearing_status")][1] == "PAID IN FULL"
+    assert str(got[("T2", "paid_amount")][0]) == "1250.50"
+    assert ("T2", "penalty_imposed") not in got  # blank: no row
+    assert ("T2", "charge_description") not in got  # field missing from the row: no row
+    assert all(r["value_date"] is None for r in out)
+
+
+def test_a_lapse_date_is_the_maturity_date_and_9999_is_none(tmp_path: Path) -> None:
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path, lapse_date="lapse")))
+    rows = [{"ticket": "A", "docketed": "2026-01-05T00:00:00", "lapse": "2031-01-05T00:00:00",
+             "last": "X"},
+            {"ticket": "B", "docketed": "2026-01-05T00:00:00", "lapse": "9999-12-31T00:00:00",
+             "last": "Y"},
+            {"ticket": "C", "docketed": "2026-01-05T00:00:00", "last": "Z"}]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    inst = {r.row["instrument_number"]: r.row for r in cls().normalize(
+        Fetched(cls.source_id, "x", AT, 200, body, "")) if r.table == "instrument"}  # fmt: skip
+    assert {k: v["maturity_date"] for k, v in inst.items()} == {
+        "A": datetime(2031, 1, 5, tzinfo=UTC).date(), "B": None, "C": None}  # fmt: skip

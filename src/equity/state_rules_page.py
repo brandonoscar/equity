@@ -50,12 +50,12 @@ LABELS = {
 }
 
 _PARAGRAPHS = (
-    ("# State rule tables: drafts for Trey's approval"),
+    ("# State rule tables: drafts for the buyer's approval"),
     (
         "**Status: draft. Nothing on this page is applied.** These are proposed "
-        "rules, researched on {dates}, for Trey (the legal decision-maker) to "
+        "rules, researched on {dates}, for the buyer (the legal decision-maker) to "
         "check, correct and approve. No code reads them. A rule is used only "
-        "after Trey approves it and it is copied into a confirmed table; until "
+        "after the buyer approves it and it is copied into a confirmed table; until "
         "then every rule keeps `approved_by: null` in "
         "`config/state_rules_proposed.yaml`, and a test fails if any is set "
         "there."
@@ -84,7 +84,7 @@ HEADER = "\n\n".join(_PARAGRAPHS) + "\n"
 
 
 TABLE_HEAD = (
-    "| Rule | Draft value | Citation | Confidence | Trey: OK / change |\n|---|---|---|---|---|"
+    "| Rule | Draft value | Citation | Confidence | Buyer: OK / change |\n|---|---|---|---|---|"
 )
 
 

@@ -55,6 +55,8 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              grantor's address; no row unless both are known
   lien_age_days              as_of minus the debt's recording or entry date (the earliest when
                              several), and for each lien_status mortgage its recording date
+  lis_pendens_age_days       as_of minus a debtor's LIS_PENDENS recording date (the earliest
+                             when several), released or not; no case activity is loaded
   days_past_maturity         as_of minus the maturity date on a lien_status mortgage (negative
                              before it); no row when none is printed
   deed_out_days_after_lien   per debt and parcel: the first deed recorded on or after the
@@ -80,6 +82,9 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              code from a listed source, no row when there are none
   homestead_exemption_parcels  of those, parcels whose latest assessment year with a homestead
                              value says homestead; no row unless every one has a value
+  homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
+                             when its latest assessment year with a homestead value says
+                             homestead; no row when no year has a value
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released,
@@ -94,6 +99,63 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name of the parcel (each joint name of a split owner string) is a
                              debtor name of the judgment; no row when an owner name is a single
                              word
+  lender_related_to_debtor   per recorded mortgage on a debtor's auto-matched parcel and that
+                             debtor: how a lender of the mortgage is tied to the debtor
+                             ('; ' between several): debtor_name (the debtor's own
+                             organization name, or person name key of two or more words),
+                             debtor_company (a company an auto rule links the debtor to,
+                             entities.debtor_companies); no row when neither
+  judgment_recorded_in_parcel_county  per court judgment and auto-matched parcel, where the
+                             judgment's source loads land-record filings for the parcel's
+                             county: whether a docketing, certified copy, abstract,
+                             certificate, transcript, renewal, revival or registration of it
+                             is recorded there (RECORDING_KINDS); other counties: no row
+  counties_with_judgment_recorded  per person with a judgment from a source that loads
+                             land-record filings: distinct counties where one of their
+                             judgments is recorded
+  holder_registry_status     per claim and registry entity: when its creditor of record's
+                             organization name key names exactly one entity of the run's
+                             registries, that entity's status as printed, lower case
+  lender_registry_status     per recorded mortgage on a debtor's auto-matched parcel and
+                             registry entity: when a lender's organization name key names
+                             exactly one entity of the run's registries (FDIC institutions
+                             included), that entity's status as printed, lower case
+  mortgage_later_instrument  per lien_status mortgage and each instrument that cites it with
+                             a ref type that does not close it (LATER_REF_TYPES: partial
+                             release, assignment, modification, extension, subordination,
+                             correction, re-recording, substitute trustee): the ref type
+  same_lender_mortgage_days_from_release  per released lien_status mortgage: the later
+                             MORTGAGE or DEED_OF_TRUST on one of its lots whose lender has the
+                             key of one of its lenders (organization name, or person name key
+                             of two or more words), the one recorded nearest the release;
+                             its recording date minus the release's (negative when recorded
+                             before the release)
+  company_formed_after_debt  per debt and registry entity formed after the debt's date: the
+                             formation date minus the debt's date, when a person who runs the
+                             debtor's own registry entity runs the new one under the same name
+                             key (two or more words) at the same address or building
+                             (.shared_officer), or the person debtor runs it, linked by the
+                             auto rule person_officer_address (.debtor_officer); "runs" is a
+                             member, manager, officer or director role (CONTROL_ROLES), never
+                             an agent or organizer
+  debtor_address_at_company_parcel  per debtor party and parcel: yes when the debtor's own
+                             address (street line and ZIP) is the situs address of a parcel
+                             owned by one of the debtor's companies (auto rule); no row
+                             otherwise
+  grantee_resold_days_after  per deed a debtor granted: the first later deed of the same
+                             parcel in which one of its grantees (organization name, or person
+                             name key of two or more words) is a grantor; days between them
+  company_control_people     per registry entity linked to a debtor by an auto rule: distinct
+                             person name keys (two or more words) the registry lists in a
+                             member, manager, officer or director role; no row when none
+  obligor_class              per debtor party that is not a person: the first class in
+                             config/derived_facts.yaml obligor_class (public, religious,
+                             nonprofit) whose pattern is found in its name in upper case; no
+                             row when none
+  owner_tenancy              per auto-matched parcel: the form of ownership its owner string
+                             states (equity.matching.names.TENANCY: entireties,
+                             joint_survivorship, in_common, life_estate, community, spouses),
+                             as the record says it; no row when the string states none
   owner_sources_disagree     per matched parcel listed by two or more owner sources: yes when
                              the sources' sets of current (not superseded) owner names differ
                              (person name_key, organization name)
@@ -134,15 +196,12 @@ CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
 NOT_YET = {
-    "judgment_recorded_in_parcel_county": "judgment_lien_filing (docketings, abstracts, "
-    "transcripts recorded by county) is not loaded",
-    "parcel_acquired_days_after_judgment_recorded": "judgment_lien_filing is not loaded",
-    "counties_with_judgment_recorded": "judgment_lien_filing is not loaded",
+    "parcel_acquired_days_after_judgment_recorded": "the debtor's deed into the parcel: the "
+    "Florida Official Records indexes that record Citrus judgments carry no parcel id",
     "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
     "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
     "days_to_surplus_deadline": "forced_sale is not loaded",
     "winning_bid_minus_debt": "forced_sale is not loaded",
-    "holder_registry_status": "claim_holder is not loaded",
     "index_document_mismatch": "no document images or OCR text are loaded",
 }
 
@@ -167,6 +226,13 @@ def classifications(config_dir: Path | None = None) -> tuple[dict[str, str], dic
     if bad:
         raise ValueError(f"{CONFIG}: deed_name_order must be one of {NAME_ORDERS}: {bad}")
     return res, order
+
+
+def obligor_classes(config_dir: Path | None = None) -> list[tuple[str, str]]:
+    """(class, pattern) in order from config/derived_facts.yaml obligor_class: regular
+    expressions searched in an organization debtor's name in upper case."""
+    data = _load(CONFIG, config_dir)
+    return [(str(k), str(v)) for k, v in (data.get("obligor_class") or {}).items()]
 
 
 def run_id(as_of: dt.date | None, sources: Iterable[str]) -> str:
@@ -421,6 +487,123 @@ JOIN (SELECT sos_id, min(formed_on) AS formed_on FROM df_biz WHERE formed_on IS 
       GROUP BY sos_id) f ON f.sos_id = gb.sos_id;
 """
 
+# Registry roles that run a company (not agents, organizers or process addresses, which
+# thousands of companies share).
+CONTROL_ROLES = ("member", "manager", "officer", "director")
+# A company formed after a debt by the same people: per debt and registry entity formed after
+# the debt's date, days from the debt to the formation. shared_officer: a person who runs the
+# debtor's own registry entity (organization debtor, auto rule) also runs the new one under
+# the same name key (two or more words) at the same address (or its building). debtor_officer:
+# the person debtor runs the new one, linked by an auto rule (name and address).
+SUCCESSOR_SQL = """
+INSERT INTO df_rows BY NAME
+WITH formed AS (
+    SELECT sos_id, min(formed_on) AS formed_on FROM df_biz WHERE formed_on IS NOT NULL
+    GROUP BY sos_id
+), boss AS (
+    SELECT DISTINCT sos_id, name_key, party_id, addr_key, base_key FROM company_people
+    WHERE role IN ({roles}) AND coalesce(party_kind, '') <> 'org'
+      AND name_words(name_key) >= 2
+), own AS (
+    SELECT DISTINCT d.instrument_uid AS debt_uid, dc.sos_id
+    FROM debtors d JOIN debtor_companies dc ON dc.debtor_party_id = d.party_id
+    WHERE dc.decision = 'auto' AND dc.rule_id LIKE 'org_name_registry%'
+), hits AS (
+    SELECT o.debt_uid, n.sos_id, 'shared_officer' AS how, o.sos_id AS via
+    FROM own o JOIN boss b ON b.sos_id = o.sos_id
+    JOIN boss n ON n.name_key = b.name_key AND n.sos_id <> o.sos_id
+                AND (n.addr_key = b.addr_key
+                     OR (n.base_key = b.base_key
+                         AND (n.addr_key = n.base_key OR b.addr_key = b.base_key)))
+    UNION ALL
+    SELECT d.instrument_uid, n.sos_id, 'debtor_officer', d.party_id
+    FROM debtors d JOIN debtor_companies dc ON dc.debtor_party_id = d.party_id
+    JOIN boss n ON n.sos_id = dc.sos_id AND n.name_key = d.name_key
+    WHERE dc.decision = 'auto' AND dc.rule_id = 'person_officer_address'
+      AND coalesce(d.party_kind, '') <> 'org'
+)
+SELECT 'derived_facts.company_formed_after_debt.' || h.how AS rule_id,
+       x.debt_kind AS subject_kind, h.debt_uid AS subject_id, 'business' AS related_kind,
+       h.sos_id AS related_id, 'company_formed_after_debt' AS fact,
+       date_diff('day', x.debt_on, f.formed_on) AS value_num,
+       [h.debt_uid, h.sos_id, min(h.via)] AS citations
+FROM hits h JOIN df_debt x ON x.debt_uid = h.debt_uid
+JOIN formed f ON f.sos_id = h.sos_id
+WHERE x.debt_on IS NOT NULL AND f.formed_on > x.debt_on
+  AND h.sos_id NOT IN (SELECT sos_id FROM own WHERE own.debt_uid = h.debt_uid)
+GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, f.formed_on;
+"""
+
+# A debtor's own address (street line and ZIP) is the situs address of a parcel owned by one of
+# the debtor's companies (entities.debtor_company_parcels, auto rule): the debtor may live or
+# work in property held in the company's name.
+COMPANY_SITUS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.debtor_address_at_company_parcel' AS rule_id,
+       'party' AS subject_kind, d.party_id AS subject_id, 'parcel' AS related_kind,
+       cp.parcel_uid AS related_id, 'debtor_address_at_company_parcel' AS fact,
+       true AS value_bool, [d.party_id, min(cp.sos_id), cp.parcel_uid] AS citations
+FROM debtors d JOIN debtor_company_parcels cp ON cp.debtor_party_id = d.party_id
+JOIN owners o ON o.parcel_uid = cp.parcel_uid
+WHERE cp.decision = 'auto' AND d.addr_key IS NOT NULL AND d.addr_key = o.situs_key
+  AND NOT starts_with(d.party_id, 'owner-of:')
+GROUP BY d.party_id, cp.parcel_uid;
+"""
+
+# Resale by the grantee: per deed a debtor granted (df_scope), the first later deed of the same
+# parcel in which one of its grantees (same organization name, or person name key of two or
+# more words) is a grantor; days from the first deed to it.
+RESALE_SQL = """
+INSERT INTO df_rows BY NAME
+WITH first AS (
+    SELECT DISTINCT s.deed_uid, g.parcel_uid, g.who, e.deed_on
+    FROM df_scope s JOIN df_deed_name g ON g.deed_uid = s.deed_uid AND g.role = 'grantee'
+    JOIN df_deed e ON e.deed_uid = s.deed_uid
+    WHERE e.deed_on IS NOT NULL
+), later AS (
+    SELECT f.deed_uid, n.deed_uid AS resale_uid, date_diff('day', f.deed_on, e.deed_on) AS days
+    FROM first f JOIN df_deed_name n ON n.parcel_uid = f.parcel_uid AND n.who = f.who
+                                     AND n.role = 'grantor' AND n.deed_uid <> f.deed_uid
+    JOIN df_deed e ON e.deed_uid = n.deed_uid
+    WHERE e.deed_on >= f.deed_on
+    QUALIFY row_number() OVER (PARTITION BY f.deed_uid ORDER BY e.deed_on, n.deed_uid) = 1
+)
+SELECT 'derived_facts.grantee_resold_days_after' AS rule_id, 'instrument' AS subject_kind,
+       deed_uid AS subject_id, 'instrument' AS related_kind, resale_uid AS related_id,
+       'grantee_resold_days_after' AS fact, days AS value_num,
+       [deed_uid, resale_uid] AS citations
+FROM later;
+"""
+
+# People a registry lists as running a debtor's company (auto rule): distinct person name keys
+# of two or more words in a member, manager, officer or director role. No row when it lists
+# none (some registries list only agents).
+CONTROL_COUNT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.company_control_people' AS rule_id, 'business' AS subject_kind,
+       c.sos_id AS subject_id, 'company_control_people' AS fact,
+       count(DISTINCT c.name_key) AS value_num, [c.sos_id] AS citations
+FROM company_people c
+WHERE c.sos_id IN (SELECT sos_id FROM debtor_companies WHERE decision = 'auto')
+  AND c.role IN ({roles}) AND coalesce(c.party_kind, '') <> 'org'
+  AND name_words(c.name_key) >= 2
+GROUP BY c.sos_id;
+"""
+
+# Obligor class of a debtor that is not a person, from words in its name
+# (config/derived_facts.yaml obligor_class, df_obligor_pat): the first class that matches.
+OBLIGOR_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.obligor_class' AS rule_id, 'party' AS subject_kind,
+       d.party_id AS subject_id, 'obligor_class' AS fact,
+       arg_min(p.cls, p.ord) AS value_text, [d.party_id] AS citations
+FROM (SELECT DISTINCT party_id, raw_name, party_kind FROM debtors
+      WHERE coalesce(party_kind, '') <> 'person' AND coalesce(raw_name, '') <> ''
+        AND NOT starts_with(party_id, 'owner-of:')) d
+JOIN df_obligor_pat p ON regexp_matches(upper(d.raw_name), p.pattern)
+GROUP BY d.party_id;
+"""
+
 LIEN_PARCEL_SQL = """
 -- Per debt and parcel: the first deed out of the debtor recorded on or after the debt.
 CREATE OR REPLACE TEMP TABLE df_deed_out AS
@@ -508,6 +691,16 @@ SELECT 'derived_facts.instrument_unmatched' AS rule_id, 'instrument' AS subject_
 FROM df_debt WHERE debt_kind = 'instrument';
 """
 
+LIS_PENDENS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.lis_pendens_age_days' AS rule_id, 'instrument' AS subject_kind,
+       instrument_uid AS subject_id, 'lis_pendens_age_days' AS fact,
+       date_diff('day', min(recorded_on), {as_of}) AS value_num, [instrument_uid] AS citations
+FROM debtors
+WHERE doc_type = 'LIS_PENDENS' AND recorded_on IS NOT NULL
+GROUP BY instrument_uid;
+"""
+
 LOTS_UNMATCHED_SQL = """
 UPDATE df_rows SET value_bool = false
 WHERE fact = 'instrument_unmatched' AND value_bool
@@ -533,6 +726,149 @@ FROM df_maturity m
 WHERE m.maturity_date IS NOT NULL
   AND m.instrument_uid IN (SELECT lien_uid FROM lien_status WHERE lien_kind = 'instrument')
 GROUP BY m.instrument_uid;
+"""
+
+# Documents recorded against a lien_status mortgage that do not close it: one row per citing
+# instrument and ref type (a partial release frees one lot and leaves the mortgage open).
+LATER_REF_TYPES = ("partial_release", "assigns", "modifies", "extends", "subordinates",
+                   "corrects", "re_records", "substitutes_trustee")  # fmt: skip
+LATER_INSTRUMENT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.mortgage_later_instrument' AS rule_id,
+       'instrument' AS subject_kind, r.to_uid AS subject_id, 'instrument' AS related_kind,
+       r.from_uid AS related_id, 'mortgage_later_instrument' AS fact, r.ref_type AS value_text,
+       [r.to_uid, r.from_uid] AS citations
+FROM m_ref r
+WHERE r.ref_type IN ({ref_types}) AND r.from_uid IS NOT NULL
+  AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE lien_kind = 'instrument');
+"""
+
+# Per released lien_status mortgage: the later MORTGAGE or DEED_OF_TRUST on one of its lots
+# whose lender has the same key (organization name, or person name key of two or more words)
+# as one of its lenders, the one recorded nearest the release; days from release to it.
+SAME_LENDER_SQL = """
+INSERT INTO df_rows BY NAME
+WITH day AS (
+    SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst GROUP BY 1
+), rel AS (
+    SELECT DISTINCT l.lien_uid, l.parcel_uid, l.release_uid, r.recorded_on AS release_on,
+           m.recorded_on AS mortgage_on
+    FROM lien_status l JOIN day r ON r.instrument_uid = l.release_uid
+    JOIN day m ON m.instrument_uid = l.lien_uid
+    WHERE l.status = 'release_matched' AND r.recorded_on IS NOT NULL
+      AND m.recorded_on IS NOT NULL
+), lk AS (
+    SELECT DISTINCT ip.instrument_uid,
+           coalesce(nullif(p.org_name_norm, ''),
+                    CASE WHEN name_words(name_key(p.raw_name)) >= 2
+                         THEN name_key(p.raw_name) END) AS k
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender'
+), later AS (
+    SELECT DISTINCT l.parcel_uid, i.instrument_uid, i.recorded_on
+    FROM m_lot l JOIN m_inst i ON i.instrument_uid = l.instrument_uid
+    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') AND i.recorded_on IS NOT NULL
+), hit AS (
+    SELECT rel.lien_uid, rel.release_uid, n.instrument_uid AS new_uid,
+           date_diff('day', rel.release_on, n.recorded_on) AS days
+    FROM rel JOIN later n ON n.parcel_uid = rel.parcel_uid AND n.instrument_uid <> rel.lien_uid
+                         AND n.recorded_on > rel.mortgage_on
+    WHERE EXISTS (SELECT 1 FROM lk a JOIN lk b ON b.k = a.k
+                  WHERE a.instrument_uid = rel.lien_uid AND b.instrument_uid = n.instrument_uid
+                    AND a.k IS NOT NULL)
+    QUALIFY row_number() OVER (PARTITION BY rel.lien_uid
+                               ORDER BY abs(days), days, n.instrument_uid) = 1
+)
+SELECT 'derived_facts.same_lender_mortgage_days_from_release' AS rule_id,
+       'instrument' AS subject_kind, lien_uid AS subject_id, 'instrument' AS related_kind,
+       new_uid AS related_id, 'same_lender_mortgage_days_from_release' AS fact,
+       days AS value_num, [lien_uid, release_uid, new_uid] AS citations
+FROM hit;
+"""
+
+INSIDER_LENDER_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mp AS (
+    SELECT DISTINCT a.party_id AS debtor_party_id, s.instrument_uid AS mortgage_uid
+    FROM mortgage_status s JOIN df_auto a ON a.parcel_uid = s.parcel_uid
+), lend AS (
+    SELECT DISTINCT ip.instrument_uid, p.party_id,
+           nullif(coalesce(p.org_name_norm, ''), '') AS org, name_key(p.raw_name) AS k
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM mp)
+), deb AS (
+    SELECT DISTINCT party_id, nullif(coalesce(org_name_norm, ''), '') AS org, name_key AS k,
+           party_kind
+    FROM debtors
+), hits AS (
+    -- The lender is the debtor under the same name (organization name, or a person's name
+    -- key of two or more words).
+    SELECT mp.mortgage_uid, mp.debtor_party_id, l.party_id AS lender_party_id,
+           'debtor_name' AS how
+    FROM mp JOIN deb d ON d.party_id = mp.debtor_party_id
+    JOIN lend l ON l.instrument_uid = mp.mortgage_uid
+    WHERE (d.party_kind = 'org' AND d.org IS NOT NULL AND d.org = l.org)
+       OR (coalesce(d.party_kind, '') <> 'org' AND l.org IS NULL
+           AND name_words(d.k) >= 2 AND d.k = l.k)
+    {company}
+)
+SELECT 'derived_facts.lender_related_to_debtor' AS rule_id, 'instrument' AS subject_kind,
+       mortgage_uid AS subject_id, 'party' AS related_kind, debtor_party_id AS related_id,
+       'lender_related_to_debtor' AS fact, string_agg(DISTINCT how, '; ' ORDER BY how)
+           AS value_text,
+       [mortgage_uid, debtor_party_id, min(lender_party_id)] AS citations
+FROM hits GROUP BY mortgage_uid, debtor_party_id;
+"""
+
+# A lender of a mortgage on a debtor's matched parcel that names exactly one registry entity
+# (organization name key, every name the entity has carried): that entity's status as the
+# registry prints it (active, inactive, dissolved, revoked, ...).
+LENDER_REGISTRY_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mp AS (
+    SELECT DISTINCT s.instrument_uid AS mortgage_uid
+    FROM mortgage_status s JOIN df_auto a ON a.parcel_uid = s.parcel_uid
+), lend AS (
+    SELECT DISTINCT ip.instrument_uid, p.party_id, p.org_name_norm AS org
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM mp)
+      AND coalesce(p.org_name_norm, '') <> ''
+)
+SELECT 'derived_facts.lender_registry_status' AS rule_id, 'instrument' AS subject_kind,
+       l.instrument_uid AS subject_id, 'business' AS related_kind, b.sos_id AS related_id,
+       'lender_registry_status' AS fact, lower(b.status) AS value_text,
+       [l.instrument_uid, min(l.party_id), b.sos_id] AS citations
+FROM lend l JOIN biz_by_key k ON k.org_key = l.org AND len(k.ids) = 1
+JOIN biz b ON b.sos_id = k.ids[1]
+WHERE coalesce(b.status, '') <> ''
+GROUP BY l.instrument_uid, b.sos_id, b.status;
+"""
+
+# A claim whose creditor of record (resolve.CREDITOR_SQL) names exactly one registry entity
+# (organization name key): that entity's status as the registry prints it. Assignees are not
+# loaded, so the holder here is the creditor the record names.
+HOLDER_REGISTRY_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.holder_registry_status' AS rule_id,
+       CASE c.claim_kind WHEN 'judgment' THEN 'judgment' ELSE 'instrument' END AS subject_kind,
+       c.claim_uid AS subject_id, 'business' AS related_kind, b.sos_id AS related_id,
+       'holder_registry_status' AS fact, lower(b.status) AS value_text,
+       [c.claim_uid, min(cc.party_id), b.sos_id] AS citations
+FROM claims c JOIN claim_creditor cc ON cc.claim_uid = c.claim_uid
+JOIN biz_by_key k ON k.org_key = cc.org AND len(k.ids) = 1
+JOIN biz b ON b.sos_id = k.ids[1]
+WHERE cc.org IS NOT NULL AND coalesce(b.status, '') <> ''
+GROUP BY c.claim_uid, c.claim_kind, b.sos_id, b.status;
+"""
+
+# The lender is a company the debtor is linked to at confirmed level (entities, auto rule).
+INSIDER_COMPANY_SQL = """
+    UNION ALL
+    SELECT mp.mortgage_uid, mp.debtor_party_id, l.party_id, 'debtor_company'
+    FROM mp JOIN lend l ON l.instrument_uid = mp.mortgage_uid
+    JOIN biz_by_key bk ON bk.org_key = l.org
+    JOIN debtor_companies dc ON dc.debtor_party_id = mp.debtor_party_id
+                            AND dc.decision = 'auto' AND list_contains(bk.ids, dc.sos_id)
 """
 
 PEOPLE_SQL = """
@@ -583,6 +919,16 @@ SELECT 'derived_facts.homestead_exemption_parcels' AS rule_id, 'entity' AS subje
        person_id AS subject_id, 'homestead_exemption_parcels' AS fact, n_home AS value_num,
        res AS citations
 FROM df_person_res WHERE n_res >= 1 AND home_known;
+-- Per parcel linked at confirmed level: whether its latest assessment year with a homestead
+-- value says homestead (a homestead exemption is on the parcel), any land use.
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.homestead_exemption_on_parcel' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'homestead_exemption_on_parcel' AS fact,
+       arg_max(homestead, tax_year) AS value_bool, [parcel_uid] AS citations
+FROM o_assess
+WHERE homestead IS NOT NULL AND tax_year IS NOT NULL
+  AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+GROUP BY parcel_uid;
 -- Court judgments naming one of each person's parties (each joint name is its own person).
 CREATE OR REPLACE TEMP TABLE df_person_judg AS
 SELECT DISTINCT so.person_id, d.debt_uid, d.released, d.assigned, d.renewed, r.last_on
@@ -628,6 +974,46 @@ SELECT 'derived_facts.days_since_last_satisfaction' AS rule_id, 'entity' AS subj
 FROM df_person_judg_sum WHERE last_on IS NOT NULL;
 """
 
+# Kinds of judgment_lien_filing that record a judgment (satisfactions, releases, assignments
+# and vacaturs do not).
+RECORDING_KINDS = ("docketed", "certified_copy", "abstract", "certificate", "transcript",
+                   "renewal", "revival", "foreign_registration")  # fmt: skip
+JLF_COLS = {"judgment_uid": V, "county_fips": V, "venue": V, "filing_kind": V,
+            "filed_on": "DATE", "source_id": V}  # fmt: skip
+
+# Where a judgment is recorded in land records. A court source answers "not recorded here"
+# only for the counties whose land-record filings it loads (df_rec_cov): elsewhere the
+# answer is unknown and no row is written.
+JUDGMENT_RECORDING_SQL = """
+CREATE OR REPLACE TEMP TABLE df_rec AS
+SELECT judgment_uid, county_fips, min(filed_on) AS first_on
+FROM df_jlf
+WHERE venue = 'land_records' AND filing_kind IN ({kinds})
+GROUP BY judgment_uid, county_fips;
+CREATE OR REPLACE TEMP TABLE df_rec_cov AS
+SELECT DISTINCT source_id, county_fips FROM df_jlf WHERE venue = 'land_records';
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.judgment_recorded_in_parcel_county' AS rule_id,
+       'judgment' AS subject_kind, d.instrument_uid AS subject_id, 'parcel' AS related_kind,
+       m.parcel_uid AS related_id, 'judgment_recorded_in_parcel_county' AS fact,
+       r.judgment_uid IS NOT NULL AS value_bool, [d.instrument_uid, m.parcel_uid] AS citations
+FROM matches m
+JOIN debtors d ON d.instrument_uid = m.instrument_uid AND d.party_id = m.debtor_party_id
+JOIN df_rec_cov c ON c.source_id = d.source_id AND c.county_fips = left(m.parcel_uid, 5)
+LEFT JOIN df_rec r ON r.judgment_uid = d.instrument_uid AND r.county_fips = c.county_fips
+WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL AND d.doc_type = 'COURT_JUDGMENT';
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.counties_with_judgment_recorded' AS rule_id, 'entity' AS subject_kind,
+       pj.person_id AS subject_id, 'counties_with_judgment_recorded' AS fact,
+       count(DISTINCT r.county_fips) AS value_num,
+       list(DISTINCT pj.debt_uid ORDER BY pj.debt_uid) AS citations
+FROM df_person_judg pj
+JOIN (SELECT DISTINCT instrument_uid, source_id FROM debtors) d ON d.instrument_uid = pj.debt_uid
+LEFT JOIN df_rec r ON r.judgment_uid = pj.debt_uid
+WHERE d.source_id IN (SELECT source_id FROM df_rec_cov)
+GROUP BY pj.person_id;
+"""
+
 COMPANY_LOTS_SQL = """
 INSERT INTO df_person_lot
 SELECT DISTINCT po.person_id, c.parcel_uid
@@ -666,6 +1052,15 @@ FROM pairs p JOIN owner_names o ON o.parcel_uid = p.parcel_uid
 LEFT JOIN judgment_names j ON j.debt_uid = p.debt_uid AND j.who = o.who
 GROUP BY p.parcel_uid, p.debt_kind, p.debt_uid
 HAVING bool_and(o.who IS NOT NULL);
+"""
+
+OWNER_TENANCY_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.owner_tenancy' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'owner_tenancy' AS fact, owner_tenancy AS value_text,
+       [parcel_uid] AS citations
+FROM matches
+WHERE decision = 'auto' AND parcel_uid IS NOT NULL AND owner_tenancy IS NOT NULL;
 """
 
 OWNER_SOURCES_SQL = """
@@ -771,12 +1166,28 @@ def compute(
                       + ([("deed_inst", "recorded_on")] if deeds else [])
                       + ([("m_inst", "recorded_on")] if mortgages else []))  # fmt: skip
     on = _date_sql(as_of)
+    con.execute(f"CREATE OR REPLACE TEMP TABLE df_as_of AS SELECT {on} AS as_of")
     con.execute(LIEN_SQL.format(as_of=on))
+    con.execute(LIS_PENDENS_SQL.format(as_of=on))
     if _table_exists(con, "lots"):
         con.execute(LOTS_UNMATCHED_SQL)
     if mortgages:
         _view(con, "df_maturity", lake, mortgage_sources or [], "instrument", MATURITY_COLS)
         con.execute(MORTGAGE_SQL.format(as_of=on))
+        if _table_exists(con, "m_ref"):
+            refs = ", ".join(f"'{t}'" for t in LATER_REF_TYPES)
+            con.execute(LATER_INSTRUMENT_SQL.format(ref_types=refs))
+        con.execute(SAME_LENDER_SQL)
+        company = (
+            INSIDER_COMPANY_SQL
+            if _table_exists(con, "debtor_companies") and _table_exists(con, "biz_by_key")
+            else ""
+        )
+        con.execute(INSIDER_LENDER_SQL.format(company=company))
+        if company:
+            con.execute(LENDER_REGISTRY_SQL)
+    if all(_table_exists(con, t) for t in ("claims", "claim_creditor", "biz_by_key")):
+        con.execute(HOLDER_REGISTRY_SQL)
     if deeds:
         stop = ", ".join(f"'{w}'" for w in STOP)
         con.execute(SURNAME_MACRO.format(stop=stop))
@@ -793,6 +1204,7 @@ def compute(
             _view(con, "df_cparty_v", lake, court_sources, "party")
             con.execute(SUIT_SQL)
         con.execute(TRANSFER_SQL)
+        con.execute(RESALE_SQL)
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
         con.execute(STILL_MAILING_SQL)
         if registry_sources and _table_exists(con, "company_people"):
@@ -802,13 +1214,34 @@ def compute(
         con.execute(LIEN_PARCEL_SQL)
         if mortgages:
             con.execute(NEW_MORTGAGE_SQL)
+    if (registry_sources and _table_exists(con, "company_people")
+            and _table_exists(con, "debtor_companies")):  # fmt: skip
+        if not deeds:
+            _view(con, "df_biz", lake, registry_sources, "business", BIZ_COLS)
+        roles = ", ".join(f"'{r}'" for r in CONTROL_ROLES)
+        con.execute(SUCCESSOR_SQL.format(roles=roles))
+        con.execute(CONTROL_COUNT_SQL.format(roles=roles))
+    if _table_exists(con, "debtor_company_parcels"):
+        con.execute(COMPANY_SITUS_SQL)
+    con.execute("CREATE OR REPLACE TEMP TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, "
+                "ord INTEGER)")  # fmt: skip
+    pats = [(c, p, i) for i, (c, p) in enumerate(obligor_classes(config_dir))]
+    if pats:
+        con.executemany("INSERT INTO df_obligor_pat VALUES (?, ?, ?)", pats)
+    con.execute(OBLIGOR_SQL)
     _view(con, "df_parcel", lake, owner_sources, "parcel", PARCEL_COLS)
     con.execute("CREATE OR REPLACE TEMP TABLE df_res (source_id VARCHAR, pattern VARCHAR)")
     if residential:
         con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
+    if court_sources:
+        _view(con, "df_jlf", lake, court_sources, "judgment_lien_filing", JLF_COLS)
+        recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)
+        con.execute(JUDGMENT_RECORDING_SQL.format(kinds=recording))
     con.execute(CO_OWNER_SQL)
+    if "owner_tenancy" in {c[0] for c in con.execute("DESCRIBE matches").fetchall()}:
+        con.execute(OWNER_TENANCY_SQL)
     if not deeds:
         _view(con, "df_snap", lake, owner_sources, "owner_snapshot", SNAP_COLS)
     con.execute(OWNER_SOURCES_SQL)

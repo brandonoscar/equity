@@ -5,6 +5,10 @@ covers roughly the last 24 hours, so history comes from polling daily. Items giv
 caption, entry type and (bankruptcy) office, chapter and trustee. Not the docket text. Criminal
 and magistrate-criminal cases are skipped: they never create the civil judgments or
 bankruptcies this system tracks.
+
+A bankruptcy entry also dates the case's events (bankruptcy_event): the petition, and an order
+dismissing the case, an order of discharge or an order converting it to another chapter (a
+motion is not an order).
 """
 
 from __future__ import annotations
@@ -41,6 +45,11 @@ _TAGS = re.compile(r"<[^>]+>")
 # "Voluntary Petition (Chapter 7)", "Voluntary Petition Ch 13", "Involuntary Petition ...";
 # not a motion or certificate about one.
 _PETITION = re.compile(r"^\s*(Voluntary|Involuntary)\s+Petition", re.I)
+# Docket entry types that are dated bankruptcy events (bankruptcy_event): the same wording the
+# bankruptcy screen reads (equity.matching.bankruptcy), an order, not a motion.
+_DISMISSED = re.compile(r"order dismissing|dismissing case|order to dismiss case", re.I)
+_DISCHARGED = re.compile(r"order of discharge|discharging debtor|discharge of debtor", re.I)
+_CONVERTED = re.compile(r"order converting\b.*?\bchapter\s*(?P<to>\d+)", re.I)
 _SKIP_TYPES = {"cr", "mj", "po"}  # criminal, magistrate-criminal, petty offense
 _VS = re.compile(r"\s+v\.?\s+", re.I)
 _CHAPTERS = {"7", "9", "11", "12", "13", "15"}
@@ -192,6 +201,8 @@ class ECFRecentEntries(Adapter):
                     discharge_on=None, dismissed_on=None, converted_on=None,
                     trustee_party_id=None, asset_case=None,
                 )  # fmt: skip
+            if bk:
+                yield from _events(ctx, case_uid, entry_type, chapter, entry_at.date())
             yield ctx.fact(
                 "docket_entry",
                 case_uid=case_uid,
@@ -278,3 +289,23 @@ def court_adapters(config_dir: Path | None = None) -> list[type[ECFRecentEntries
         }
         out.append(type(f"ECF_{cid}", (ECFRecentEntries,), attrs))
     return out
+
+
+def _events(
+    ctx: RecordContext, case_uid: str, entry_type: str, chapter: str | None, on: date
+) -> Iterator[NormalizedRow]:
+    """bankruptcy_event rows a bankruptcy docket entry dates: the petition, an order dismissing
+    the case, an order of discharge, an order converting it to another chapter."""
+    events: list[tuple[str, str | None]] = []
+    if chapter in _CHAPTERS and _PETITION.search(entry_type):
+        events.append(("petition", None))
+    if _DISMISSED.search(entry_type):
+        events.append(("dismissed", None))
+    if _DISCHARGED.search(entry_type):
+        events.append(("discharged", None))
+    conv = _CONVERTED.search(entry_type)
+    if conv and conv.group("to") in _CHAPTERS:
+        events.append(("converted", conv.group("to")))
+    for event, to in events:
+        yield ctx.fact("bankruptcy_event", case_uid=case_uid, event=event, event_date=on,
+                       chapter_to=to)  # fmt: skip
