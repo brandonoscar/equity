@@ -117,6 +117,8 @@ class Entity:
     same_name: list[dict[str, Any]] = field(default_factory=list)
     name_flag: str | None = None
     matcher: dict[str, Any] = field(default_factory=dict)
+    # Opportunity categories its records fall in, each with the rule (equity.opportunities).
+    categories: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -673,6 +675,9 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     for p in e.parcels:
         p["equity"] = eq.get(p["parcel_uid"])
     e.matcher = matcher_view(con, party_id)
+    from equity.opportunities import entity_categories
+
+    e.categories = entity_categories(con, ref)
     return e
 
 
@@ -757,7 +762,10 @@ def show_business(con: duckdb.DuckDBPyConnection, ref: str) -> dict[str, Any] | 
           AND split_part(source_id, '.', 1) = split_part(?, '.', 1)
         ORDER BY formed_on NULLS LAST, name
     """, [sos_id, source_id, head[0]["name"], source_id])  # fmt: skip
-    return {"ref": ref, **head[0], "aka": aka, "people": people}
+    from equity.opportunities import entity_categories
+
+    return {"ref": ref, **head[0], "aka": aka, "people": people,
+            "categories": entity_categories(con, ref)}  # fmt: skip
 
 
 def show_parcel(
@@ -830,6 +838,9 @@ def show_parcel(
     equity = _equity_rows(con, uids)
     past = owners_as_of(con, uids, as_of) if as_of and uids else {}
     extra = _parcel_extras(con, uids)
+    from equity.opportunities import parcel_categories
+
+    tags = {u: parcel_categories(con, [u]) for u in uids}
     for r in found:
         r.update({k: v.get(r["parcel_uid"], []) for k, v in extra.items()})
         r["house_price_index"] = house_price_adjustment(
@@ -843,6 +854,7 @@ def show_parcel(
         r["value_history"] = [v for v in values if v["parcel_uid"] == uid
                               and v["source_id"] == r["source_id"]]  # fmt: skip
         r["equity"] = equity.get(uid)
+        r["categories"] = tags.get(uid, [])
         if as_of:
             r["as_of"] = {"date": as_of.isoformat(), **past.get(uid, {})}
     return found
@@ -1550,13 +1562,35 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         type=date.fromisoformat,
         help="with --parcel: owners on this date; with --judgment(s): days count to it",
     )
+    ap.add_argument(
+        "--category",
+        metavar="ID",
+        help="records in an opportunity category (--categories lists them)",
+    )
+    ap.add_argument("--categories", action="store_true", help="list the opportunity categories")
+    ap.add_argument("--name", dest="cat_name", help="with --category: only this name")
     ap.add_argument("--hops", type=int, default=2)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--bench", type=int, metavar="N", help="recall and latency on N names")
     args = ap.parse_args(argv)
     con = connect(args.db, read_only=True)
     out: Any
-    if args.grade:
+    if args.categories or args.category:
+        from equity import opportunities
+
+        if args.categories:
+            out = opportunities.list_categories()
+        else:
+            try:
+                out = opportunities.category_rows(con, args.category, args.state, args.cat_name,
+                                                  args.limit)  # fmt: skip
+            except LookupError as e:
+                print(e, file=sys.stderr)
+                return 1
+            if not args.json:
+                opportunities.print_rows(out)
+                return 0
+    elif args.grade:
         out = grade_pair(con, *args.grade)
     elif args.parcel:
         out = show_parcel(con, args.parcel, args.as_of)

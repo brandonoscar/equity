@@ -1,0 +1,394 @@
+"""Opportunity categories (config/opportunity_categories.yaml, equity.opportunities): the config
+is sound, each selector kind tags exactly the synthetic records its written rule describes,
+unset owner parameters are reported instead of filled, restricted kinds never come back, and
+docs/categories.md is current. Names are pseudonymized (TESTOWNER ...)."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import duckdb
+import pytest
+import yaml
+
+from equity import mcp_server, opportunities, search
+from equity.opportunities import (
+    Config,
+    Registry,
+    Selector,
+    category_rows,
+    coverage,
+    entity_categories,
+    load,
+    parcel_categories,
+    render,
+    validate,
+)
+from equity.search_index import connect
+
+IDS = ["money_judgments", "dormant_mortgages", "deficiency_judgments", "tax_liens", "tax_deeds",
+       "surplus_funds", "unclaimed_property", "overpaid_property_taxes", "mechanics_liens",
+       "bankruptcy_claims", "fraudulent_transfers", "abandoned_property", "inherited_property",
+       "mineral_rights", "revivable_liens", "charged_off_business_loans",
+       "government_receivables", "patents_trademarks"]  # fmt: skip
+
+REC = "oh.testcounty.recorder"
+PAR = "oh.testcounty.parcels"
+EXCESS = "oh.testcounty.excess_funds"
+UNCLAIMED = "oh.testcounty.unclaimed_property"
+COURT = "fl.testcounty.civil"
+SUPPORT = "oh.testcounty.childsupport"
+FED = "us.testagency.chargeoffs"
+
+
+def _insert(con: duckdb.DuckDBPyConnection, table: str, rows: list[dict[str, Any]]) -> None:
+    for r in rows:
+        cols = ", ".join(r)
+        con.execute(f"INSERT INTO {table} ({cols}) VALUES ({', '.join('?' * len(r))})",
+                    list(r.values()))  # fmt: skip
+
+
+def _name(sid: str, pid: str, raw: str, addr: str | None = None, kind: str = "person"
+          ) -> dict[str, Any]:  # fmt: skip
+    return {"source_id": sid, "party_id": pid, "raw_name": raw, "party_kind": kind,
+            "address_id": addr}  # fmt: skip
+
+
+@pytest.fixture
+def kinds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    p = tmp_path / "debt_kinds.yaml"
+    p.write_text(yaml.safe_dump({
+        "restricted_kinds": ["child_support"],
+        "sources": {REC: "recorded_judgment_or_lien", COURT: "court_judgment",
+                    SUPPORT: "child_support", FED: "charged_off_loan"},
+    }))  # fmt: skip
+    monkeypatch.setenv("EQUITY_DEBT_KINDS", str(p))
+    return p
+
+
+@pytest.fixture
+def idx(tmp_path: Path, kinds: Path) -> duckdb.DuckDBPyConnection:
+    con = connect(tmp_path / "index.duckdb")
+    _insert(con, "sources", [
+        {"source_id": s, "state": st, "version": "1", "indexed_at": "2026-12-01"}
+        for s, st in ((REC, "OH"), (PAR, "OH"), (EXCESS, "OH"), (UNCLAIMED, "OH"),
+                      (COURT, "FL"), (SUPPORT, "OH"), (FED, "US"))])  # fmt: skip
+    _insert(con, "addresses", [
+        {"address_id": "a1", "line1": "1 ELM TEST ST", "city": "TESTVILLE", "state": "OH",
+         "zip5": "43001"},
+        {"address_id": "a2", "line1": "9 OAK TEST RD", "city": "TESTBURG", "state": "PA",
+         "zip5": "15001"}])  # fmt: skip
+    _insert(con, "names", [
+        _name(REC, "d1", "TESTOWNER ALPHA SMITH", "a1"),
+        _name(REC, "c1", "TESTOWNER BANK LLC", kind="org"),
+        _name(REC, "d2", "TESTOWNER GAMMA RUIZ"),
+        _name(PAR, "o1", "TESTOWNER ALPHA SMITH", "a1"),
+        _name(PAR, "o2", "ESTATE OF TESTOWNER BETA JONES"),
+        _name(PAR, "o3", "TESTOWNER DELTA KIM"),
+        _name(EXCESS, "t1", "TESTCOUNTY TREASURER", kind="org"),
+        _name(UNCLAIMED, "u1", "TESTOWNER ALPHA SMITH", "a1"),
+        _name(COURT, "k1", "TESTOWNER EPSILON LEE"),
+        _name(COURT, "p1", "TESTOWNER LENDING INC", kind="org"),
+        _name(SUPPORT, "s1", "TESTOWNER ALPHA SMITH", "a1"),
+        _name(FED, "f1", "TESTOWNER ZETA CAFE LLC", "a2", "org"),
+    ])  # fmt: skip
+    con.execute("UPDATE names SET name_key = name_key(raw_name), name_flag = name_flag(raw_name)")
+    _insert(con, "owners", [
+        {"source_id": PAR, "party_id": "o1", "parcel_uid": "39001-P1", "observed_on": "2026-11-01"},
+        {"source_id": PAR, "party_id": "o2", "parcel_uid": "39001-P2", "observed_on": "2026-11-01"},
+        {"source_id": PAR, "party_id": "o3", "parcel_uid": "39001-P3", "observed_on": "2026-11-01"},
+    ])  # fmt: skip
+    _insert(con, "parcels", [
+        {"source_id": PAR, "parcel_uid": "39001-P1", "land_use_desc": "SINGLE FAMILY"},
+        {"source_id": PAR, "parcel_uid": "39001-P2", "land_use_desc": "SINGLE FAMILY"},
+        {"source_id": PAR, "parcel_uid": "39001-P3", "land_use_desc": "MINERAL RIGHTS"},
+    ])  # fmt: skip
+    _insert(
+        con,
+        "parcel_values",
+        [{"source_id": PAR, "parcel_uid": "39001-P1", "tax_year": 2025, "appraised_total": 200000}],
+    )
+    _insert(con, "instruments", [
+        {"source_id": REC, "instrument_uid": "j1", "doc_type": "JUDGMENT_LIEN",
+         "recorded_on": "2024-03-01", "amount": 25000},
+        {"source_id": REC, "instrument_uid": "j2", "doc_type": "JUDGMENT_LIEN",
+         "recorded_on": "2023-01-01", "amount": 9000},
+        {"source_id": REC, "instrument_uid": "r2", "doc_type": "RELEASE",
+         "recorded_on": "2023-06-01"},
+        {"source_id": REC, "instrument_uid": "m1", "doc_type": "MECHANICS_LIEN",
+         "recorded_on": "2025-02-01", "amount": 4000},
+        {"source_id": REC, "instrument_uid": "mt1", "doc_type": "MORTGAGE",
+         "recorded_on": "2001-05-01", "amount": 50000},
+        {"source_id": REC, "instrument_uid": "mt2", "doc_type": "MORTGAGE",
+         "recorded_on": "2024-05-01", "amount": 80000},
+        {"source_id": EXCESS, "instrument_uid": "x1", "doc_type": "OTHER",
+         "doc_type_raw": "tax sale excess funds", "recorded_on": "2026-10-01", "amount": 5000},
+        {"source_id": SUPPORT, "instrument_uid": "cs1", "doc_type": "JUDGMENT_LIEN",
+         "recorded_on": "2025-01-15", "amount": 7000},
+        {"source_id": FED, "instrument_uid": "f1i", "doc_type": "OTHER",
+         "recorded_on": "2021-01-01", "amount": 150000},
+    ])  # fmt: skip
+    _insert(con, "instrument_parties", [
+        {"source_id": REC, "instrument_uid": "j1", "party_id": "d1", "role": "debtor"},
+        {"source_id": REC, "instrument_uid": "j1", "party_id": "c1", "role": "creditor"},
+        {"source_id": REC, "instrument_uid": "j2", "party_id": "d2", "role": "debtor"},
+        {"source_id": REC, "instrument_uid": "m1", "party_id": "d2", "role": "debtor"},
+        {"source_id": REC, "instrument_uid": "mt1", "party_id": "d1", "role": "borrower"},
+        {"source_id": EXCESS, "instrument_uid": "x1", "party_id": "t1", "role": "other"},
+        {"source_id": SUPPORT, "instrument_uid": "cs1", "party_id": "s1", "role": "debtor"},
+        {"source_id": FED, "instrument_uid": "f1i", "party_id": "f1", "role": "borrower"},
+    ])  # fmt: skip
+    _insert(con, "instrument_parcels", [
+        {"source_id": REC, "instrument_uid": "j1", "parcel_uid": "39001-P1"},
+        {"source_id": REC, "instrument_uid": "mt1", "parcel_uid": "39001-P1"},
+        {"source_id": REC, "instrument_uid": "mt2", "parcel_uid": "39001-P2"},
+        {"source_id": EXCESS, "instrument_uid": "x1", "parcel_uid": "39001-P2"},
+        {"source_id": SUPPORT, "instrument_uid": "cs1", "parcel_uid": "39001-P1"},
+    ])  # fmt: skip
+    _insert(
+        con,
+        "instrument_refs",
+        [{"source_id": REC, "from_uid": "r2", "to_uid": "j2", "ref_type": "releases"}],
+    )
+    _insert(con, "cases", [
+        {"source_id": COURT, "case_uid": "k1", "case_number": "2024-CA-1",
+         "filed_on": "2024-01-02"},
+        {"source_id": COURT, "case_uid": "k2", "case_number": "2025-BK-7",
+         "filed_on": "2025-03-03"},
+    ])  # fmt: skip
+    _insert(con, "case_parties", [
+        {"source_id": COURT, "case_uid": "k1", "party_id": "k1", "role": "defendant"},
+        {"source_id": COURT, "case_uid": "k1", "party_id": "p1", "role": "plaintiff"},
+        {"source_id": COURT, "case_uid": "k2", "party_id": "k1", "role": "debtor"},
+    ])  # fmt: skip
+    _insert(con, "judgments", [
+        {"source_id": COURT, "case_uid": "k1", "entered_on": "2024-09-09", "principal": 61000,
+         "judgment_type": "deficiency"}])  # fmt: skip
+    _insert(con, "bankruptcies", [
+        {"source_id": COURT, "case_uid": "k2", "chapter": "7", "petition_on": "2025-03-03",
+         "asset_case": True}])  # fmt: skip
+    _insert(con, "docket_entries", [
+        {"source_id": COURT, "case_uid": "k1", "entry_no": 1, "entry_date": "2024-09-09",
+         "text": "Final Deficiency Judgment entered"}])  # fmt: skip
+    _insert(con, "m_action_gate", [
+        {"state": "CA", "debtor_party_id": "d1", "instrument_uid": "j1", "parcel_uid": "39001-P1",
+         "blocks": ["expired", "homestead_unknown"], "eligible": False, "as_of": "2026-12-01"},
+        {"state": "AL", "debtor_party_id": "d2", "instrument_uid": "j2", "parcel_uid": None,
+         "blocks": ["expired"], "eligible": False, "as_of": "2026-12-01"},
+        {"state": "AL", "debtor_party_id": "d2", "instrument_uid": "m1", "parcel_uid": None,
+         "blocks": ["renewal_seen"], "eligible": False, "as_of": "2026-12-01"},
+    ])  # fmt: skip
+    _insert(con, "m_death_flags", [
+        {"state": "OH", "debtor_party_id": "d2", "death_date": "2025-06-01",
+         "source_id": "il.cook.me_burials", "debt_after_death": False}])  # fmt: skip
+    _insert(
+        con,
+        "owner_types",
+        [{"source_id": PAR, "party_id": "o2", "parcel_uid": "39001-P2", "owner_type": "ESTATE"}],
+    )
+    _insert(con, "tax_delinquencies", [
+        {"source_id": PAR, "parcel_uid": "39001-P3", "status_raw": "DELQ", "times_listed": 2,
+         "observed_on": "2026-06-30"}])  # fmt: skip
+    con.execute("""CREATE TABLE leads AS SELECT 1 AS lead_id, 'OH' AS state,
+        'TESTOWNER ALPHA SMITH' AS debtor_name, 'ALPHA SMITH TESTOWNER' AS name_key,
+        ['oh.testcounty.recorder:d1'] AS debtor_refs, 2 AS deeds_after_debt,
+        DATE '2024-03-01' AS first_debt_on, 25000.0 AS debt_amount""")
+    con.execute("""CREATE OR REPLACE TABLE m_transfer_flags AS SELECT 'OH' AS state,
+        'd1' AS debtor_party_id, 'j1' AS debt_uid, DATE '2024-03-01' AS debt_on,
+        'dd1' AS deed_uid, DATE '2025-01-01' AS deed_on, 10.0 AS consideration,
+        '39001-P1' AS parcel_uid""")
+    return con
+
+
+def _rules(out: dict[str, Any]) -> set[tuple[str, str | None]]:
+    return {(r["rule"], r["ref"]) for r in out["rows"]}
+
+
+def test_config_has_the_eighteen_categories_and_is_sound() -> None:
+    cfg = load()
+    assert cfg.ids() == IDS
+    assert validate(cfg) == []
+    assert cfg.status == "draft"
+    # unset owner parameters stay null, never filled by code
+    dormant = cfg.category("dormant_mortgages").selectors[0]
+    assert dormant.params == {"min_years": None} and dormant.unset() == ["min_years"]
+
+
+def test_validate_reports_every_kind_of_mistake() -> None:
+    bad = Config("draft", (), (opportunities.Category("x", "X", "d", (
+        Selector("a", "nope", {}),
+        Selector("b", "doc_type", {"doc_types": ["NOT_A_TYPE"], "extra": 1}),
+        Selector("c", "gate_block", {"blocks": ["not_a_block"]}),
+        Selector("d", "open_mortgage_age", {}),
+        Selector("e", "lead_column", {"column": "x; DROP", "op": "!=", "value": "1"}),
+        Selector("e", "source_records", {"debt_kinds": ["no_such_kind"]}),
+        Selector("f", "land_use", {"pattern": "("}),
+        Selector("g", "death_flag", {"feeds": ["@nowhere"]}),
+    )),))  # fmt: skip
+    errs = "\n".join(validate(bad, {"s": "court_judgment"}))
+    for want in ("unknown kind nope", "unknown doc type NOT_A_TYPE", "unknown keys ['extra']",
+                 "unknown gate block not_a_block", "params.min_years missing",
+                 "column must be", "op must be", "value must be", "duplicate rule",
+                 "debt kind no_such_kind", "bad pattern", "unknown feed @nowhere"):  # fmt: skip
+        assert want in errs, want
+
+
+@pytest.mark.parametrize(("category", "want"), [
+    ("money_judgments", {("judgment_source", f"{COURT}:k1"),
+                         ("judgment_lien_open", f"{REC}:d1"), ("judgment_entered", f"{COURT}:k1")}),
+    ("deficiency_judgments", {("deficiency_judgment_type", f"{COURT}:k1"),
+                              ("deficiency_docket_entry", f"{COURT}:k1")}),
+    ("surplus_funds", {("excess_proceeds_list", None)}),
+    ("unclaimed_property", {("unclaimed_property_list", f"{UNCLAIMED}:u1")}),
+    ("mechanics_liens", {("mechanics_lien_open", f"{REC}:d2")}),
+    ("bankruptcy_claims", {("bankruptcy_asset_case", f"{COURT}:k1"),
+                           ("bankruptcy_case", f"{COURT}:k1")}),
+    ("fraudulent_transfers", {("matcher_transfer_after_debt", f"{REC}:d1"),
+                              ("lead_deeds_after_debt", f"{REC}:d1")}),
+    ("inherited_property", {("debtor_on_death_list", f"{REC}:d2"),
+                            ("owner_of_record_is_estate", f"{PAR}:o2"),
+                            ("owner_type_estate", f"{PAR}:o2")}),
+    ("mineral_rights", {("mineral_land_use", f"{PAR}:o3")}),
+    ("revivable_liens", {("expired_in_renewable_state", f"{REC}:d1"),
+                         ("renewal_seen", f"{REC}:d2")}),
+    ("charged_off_business_loans", {("charged_off_loan_source", f"{FED}:f1")}),
+])  # fmt: skip
+def test_each_selector_tags_what_its_rule_says(
+    idx: duckdb.DuckDBPyConnection, category: str, want: set[tuple[str, str | None]]
+) -> None:
+    assert _rules(category_rows(idx, category)) == want
+
+
+def test_rows_carry_refs_and_what_the_record_says(idx: duckdb.DuckDBPyConnection) -> None:
+    surplus = category_rows(idx, "surplus_funds")["rows"]
+    # the county on the list is the holder (a government name), never tagged as the party
+    assert [(r["parcel_uid"], r["instrument_uid"], r["amount"], r["state"]) for r in surplus] == [
+        ("39001-P2", "x1", 5000.0, "OH")]  # fmt: skip
+    j = [r for r in category_rows(idx, "money_judgments")["rows"]
+         if r["rule"] == "judgment_lien_open"]  # fmt: skip
+    # the released lien (j2) and the creditor (c1) are left out
+    assert [(r["ref"], r["instrument_uid"], r["parcel_uid"]) for r in j] == [
+        (f"{REC}:d1", "j1", "39001-P1")]  # fmt: skip
+    gate = category_rows(idx, "revivable_liens")["rows"]
+    # AL's expired row is not selected: sol.yaml says nothing confirmed about renewal there
+    assert {(r["rule"], r["instrument_uid"], r["state"]) for r in gate} == {
+        ("expired_in_renewable_state", "j1", "CA"), ("renewal_seen", "m1", "AL")}  # fmt: skip
+    assert next(r for r in gate if r["instrument_uid"] == "j1")["detail"] == "gate: expired"
+
+
+def test_a_national_source_takes_the_party_address_state(idx: duckdb.DuckDBPyConnection) -> None:
+    assert category_rows(idx, "charged_off_business_loans", state="PA")["rows"]
+    assert not category_rows(idx, "charged_off_business_loans", state="OH")["rows"]
+
+
+def test_state_name_and_limit_filters(idx: duckdb.DuckDBPyConnection) -> None:
+    assert _rules(category_rows(idx, "money_judgments", state="FL")) == {
+        ("judgment_source", f"{COURT}:k1"), ("judgment_entered", f"{COURT}:k1")}  # fmt: skip
+    out = category_rows(idx, "money_judgments", name="Smith, Testowner Alpha")
+    assert _rules(out) == {("judgment_lien_open", f"{REC}:d1")}
+    assert len(category_rows(idx, "inherited_property", limit=1)["rows"]) == 3  # 1 per rule
+    with pytest.raises(LookupError):
+        category_rows(idx, "no_such_category")
+
+
+def test_an_unset_parameter_is_reported_not_filled(idx: duckdb.DuckDBPyConnection) -> None:
+    out = category_rows(idx, "dormant_mortgages")
+    assert out["rows"] == []
+    reason = "parameter not set: min_years (TODO(Brandon) in config/opportunity_categories.yaml)"
+    assert out["skipped"] == [{"rule": "open_mortgage_older_than", "reason": reason}]
+    over = category_rows(idx, "overpaid_property_taxes")
+    assert {s["rule"] for s in over["skipped"]} >= {"assessed_above_town_ratio"}
+
+
+def test_a_set_parameter_selects_by_it(idx: duckdb.DuckDBPyConnection) -> None:
+    """Once the owner sets min_years, the rule lists parcels whose oldest open mortgage is at
+    least that old (mt1, 2001, on P1); mt2 (2024) is too recent."""
+    cfg = load()
+    cat = cfg.category("dormant_mortgages")
+    sel = dataclasses.replace(cat.selectors[0], spec={**cat.selectors[0].spec,
+                                                      "params": {"min_years": 20}})  # fmt: skip
+    cfg = dataclasses.replace(cfg, categories=(dataclasses.replace(cat, selectors=(sel,)),))
+    rows = category_rows(idx, "dormant_mortgages", cfg=cfg, as_of=date(2026, 12, 1))["rows"]
+    assert [(r["parcel_uid"], r["ref"], r["date"]) for r in rows] == [
+        ("39001-P1", f"{PAR}:o1", date(2001, 5, 1))]  # fmt: skip
+
+
+def test_restricted_kinds_never_come_back(idx: duckdb.DuckDBPyConnection) -> None:
+    refs = {r["ref"] for r in category_rows(idx, "money_judgments")["rows"]}
+    assert f"{SUPPORT}:s1" not in refs
+    tags = parcel_categories(idx, ["39001-P1"])
+    recs = [x for c in tags for rule in c["rules"] for x in rule["records"]]
+    assert all(x["source_id"] != SUPPORT for x in recs)
+
+
+def test_show_and_parcel_carry_categories(idx: duckdb.DuckDBPyConnection) -> None:
+    tags = {c["category"]: {r["rule"] for r in c["rules"]}
+            for c in entity_categories(idx, f"{PAR}:o1")}  # fmt: skip
+    # o1's own parcel P1: the judgment lien, the transfer and the gate rows recorded on it
+    assert tags["money_judgments"] == {"judgment_lien_open"}
+    assert "fraudulent_transfers" in tags and "revivable_liens" in tags
+    e = search.show(idx, f"{REC}:d1")
+    assert e is not None
+    cats = {c["category"] for c in e.categories}
+    assert {"money_judgments", "fraudulent_transfers", "revivable_liens"} <= cats
+    parcel = search.show_parcel(idx, "39001-P2")
+    assert {c["category"] for c in parcel[0]["categories"]} == {
+        "surplus_funds", "inherited_property", "abandoned_property"}  # fmt: skip
+    assert entity_categories(idx, f"{PAR}:nobody") == []
+
+
+def test_mcp_category_tool_returns_the_cli_json(
+    idx: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    idx.close()
+    db = tmp_path / "index.duckdb"
+    listed = mcp_server.call("category", {}, db)
+    assert [c["id"] for c in listed] == IDS
+    out = mcp_server.call("category", {"category": "unclaimed_property", "state": "oh"}, db)
+    assert [r["ref"] for r in out["rows"]] == [f"{UNCLAIMED}:u1"]
+    assert "category" in {t["name"] for t in mcp_server.TOOLS}
+    reply = mcp_server.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
+        "name": "category", "arguments": {"category": "surplus_funds"}}}, db)  # fmt: skip
+    assert reply is not None
+    assert json.loads(reply["result"]["content"][0]["text"])["rows"][0]["instrument_uid"] == "x1"
+
+
+def test_coverage_counts_sources_states_and_gaps() -> None:
+    cfg = load()
+    reg = Registry(
+        ids=["oh.lucas.forfeited_land_sale", "ga.dekalb.excess_funds", "oh.x.parcels",
+             "us.ohnb.rss", "us.sba.chargeoffs", "fl.hillsborough.or"],
+        kinds={"us.sba.chargeoffs": "charged_off_loan"},
+        runs=["OH", "NY-NYC-LIENSALE", "CA"],
+        renewable=frozenset({"CA"}),
+        doc_types={"JUDGMENT_LIEN": {"fl.hillsborough.or"}},
+    )  # fmt: skip
+    rows = {r.id: r for r in coverage(cfg, reg)}
+    assert rows["tax_deeds"].sources == ("oh.lucas.forfeited_land_sale",)
+    assert rows["surplus_funds"].states == ("GA",)
+    assert rows["bankruptcy_claims"].states == ("OH",)
+    assert rows["charged_off_business_loans"].states == ("US",)
+    assert rows["money_judgments"].sources == ("fl.hillsborough.or",)
+    assert {x.status for x in rows["mechanics_liens"].selectors} == {"no source yet"}
+    assert rows["dormant_mortgages"].selectors[0].status == "parameter not set: min_years"
+    renew = {x.rule: x.states for x in rows["revivable_liens"].selectors}
+    assert renew == {"expired_in_renewable_state": ("CA",), "renewal_seen": ("CA", "NY", "OH")}
+    estate = next(x for x in rows["inherited_property"].selectors
+                  if x.rule == "owner_of_record_is_estate")  # fmt: skip
+    assert estate.every_roll and estate.status == "ok" and estate.sources == ()
+    text = render(list(rows.values()))
+    assert text.startswith("# Opportunity categories: coverage")
+    assert "| 9 | `mechanics_liens` Mechanic's liens | no source yet | 0 | 0 | 1 | — |" in text
+    assert "every parcel and owner roll" in text
+
+
+def test_docs_categories_is_up_to_date(capsys: pytest.CaptureFixture[str]) -> None:
+    assert opportunities.main(["--coverage"]) == 0
+    committed = (Path(__file__).parents[1] / "docs" / "categories.md").read_text()
+    assert capsys.readouterr().out == committed, (
+        "run: uv run python -m equity.opportunities --coverage > docs/categories.md"
+    )

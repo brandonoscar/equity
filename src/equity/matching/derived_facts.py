@@ -60,11 +60,12 @@ Facts and how each is computed (days are calendar days, later date minus earlier
   deed_out_days_after_lien   per debt and parcel: the first deed recorded on or after the
                              debt in which the debtor is a grantor of that parcel, minus the
                              debt's date
-  release_after_deed_out     for that deed: yes when a release (instrument_ref 'releases') or
-                             satisfaction event of the debt is dated after it; no when the debt
-                             has none, or only earlier ones. No row when the debt's source has
-                             no released debt in the run (releases not loaded), or when the
-                             debt is released by a record with no date
+  release_after_deed_out     for that deed: yes when a release (instrument_ref 'releases', a
+                             recorded citation) or a satisfaction or vacatur of the debt is
+                             dated after it; no when the debt has none, or only earlier ones.
+                             No row when the debt's source has no released debt in the run
+                             (releases not loaded), or when the debt is released by a record
+                             with no date
   new_mortgage_after_deed_out  the lender names ('; ' between several) of the first MORTGAGE or
                              DEED_OF_TRUST recorded on that parcel after that deed, from the
                              run's mortgage sources; no row when none
@@ -81,8 +82,13 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              value says homestead; no row unless every one has a value
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
-                             naming one of the person's parties; of those, released or
-                             satisfied
+                             naming one of the person's parties; of those, released,
+                             satisfied or vacated (equity.matching.claim_events: the docket's
+                             events and filings, instrument_ref releases, and recorded
+                             citations under config/claim_citations.yaml)
+  judgments_assigned / judgments_renewed  of those, the ones a record says were assigned to a
+                             new holder, or renewed or revived (claim_events); zero says only
+                             that no such record is loaded
   days_since_last_satisfaction  as_of minus the latest dated release or satisfaction of them
   co_owner_on_same_judgment  per auto-matched parcel and court judgment: yes when every owner
                              name of the parcel (each joint name of a split owner string) is a
@@ -118,6 +124,7 @@ from typing import Any
 import duckdb
 
 from equity.config import _load
+from equity.matching import claim_events
 from equity.matching.resolve import STOP, _table_exists, _view, debt_kinds, kind_attributes
 
 RULE_ID = "derived_facts"
@@ -141,7 +148,6 @@ NOT_YET = {
 
 V = "VARCHAR"
 CASE_COLS = {"case_uid": V, "filed_on": "DATE", "jurisdiction": V}
-EVENT_COLS = {"judgment_uid": V, "event": V, "event_date": "DATE"}
 PARCEL_COLS = {"parcel_uid": V, "source_id": V, "land_use_code": V}
 SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DATE",
              "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
@@ -186,7 +192,8 @@ SELECT d.instrument_uid AS debt_uid,
        CASE WHEN bool_or(d.doc_type = 'COURT_JUDGMENT') THEN 'judgment'
             ELSE 'instrument' END AS debt_kind,
        min(d.source_id) AS source_id, min(d.recorded_on) AS debt_on,
-       bool_or(d.released) AS released, min(k.legal_form) AS legal_form
+       bool_or(d.released) AS released, min(k.legal_form) AS legal_form,
+       false AS assigned, false AS renewed
 FROM debtors d LEFT JOIN df_kind k ON k.source_id = d.source_id
 WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
 GROUP BY d.instrument_uid;
@@ -212,10 +219,21 @@ SELECT DISTINCT debtor_party_id AS party_id, parcel_uid FROM matches
 WHERE decision = 'auto' AND parcel_uid IS NOT NULL;
 """
 
-EVENT_SQL = """
+# What happened to each debt after it arose (equity.matching.claim_events): a satisfaction,
+# vacatur or cited release counts as a release (instrument_ref releases and lien-list marks are
+# already read above), an assignment or a renewal is kept on the debt.
+CLAIM_SQL = """
 INSERT INTO df_release
-SELECT DISTINCT judgment_uid, NULL, event_date FROM df_event
-WHERE event = 'satisfied' AND judgment_uid IN (SELECT debt_uid FROM df_debt);
+SELECT DISTINCT uid, from_uid, event_on FROM df_claim
+WHERE kind = 'released' AND origin NOT IN ('instrument_ref', 'doc_type_raw')
+  AND uid IN (SELECT debt_uid FROM df_debt);
+UPDATE df_debt SET released = true
+WHERE NOT coalesce(released, false)
+  AND debt_uid IN (SELECT uid FROM df_claim WHERE kind = 'released');
+UPDATE df_debt SET assigned = true
+WHERE debt_uid IN (SELECT uid FROM df_claim WHERE kind = 'assigned');
+UPDATE df_debt SET renewed = true
+WHERE debt_uid IN (SELECT uid FROM df_claim WHERE kind = 'renewed');
 """
 
 DEED_SQL = """
@@ -567,7 +585,7 @@ SELECT 'derived_facts.homestead_exemption_parcels' AS rule_id, 'entity' AS subje
 FROM df_person_res WHERE n_res >= 1 AND home_known;
 -- Court judgments naming one of each person's parties (each joint name is its own person).
 CREATE OR REPLACE TEMP TABLE df_person_judg AS
-SELECT DISTINCT so.person_id, d.debt_uid, d.released, r.last_on
+SELECT DISTINCT so.person_id, d.debt_uid, d.released, d.assigned, d.renewed, r.last_on
 FROM debtors x JOIN subjects s ON s.party_id = x.party_id
 JOIN subject_of so ON so.subject = s.subject
 JOIN df_debt d ON d.debt_uid = x.instrument_uid
@@ -576,6 +594,8 @@ LEFT JOIN (SELECT debt_uid, max(released_on) AS last_on FROM df_release GROUP BY
 WHERE d.legal_form = 'court_judgment';
 CREATE OR REPLACE TEMP TABLE df_person_judg_sum AS
 SELECT person_id, count(*) AS n, count(*) FILTER (WHERE released) AS n_sat,
+       count(*) FILTER (WHERE assigned) AS n_assigned,
+       count(*) FILTER (WHERE renewed) AS n_renewed,
        max(last_on) FILTER (WHERE released) AS last_on,
        list(debt_uid ORDER BY debt_uid) AS cites,
        list(debt_uid ORDER BY debt_uid) FILTER (WHERE released AND last_on IS NOT NULL)
@@ -589,6 +609,16 @@ FROM df_person_judg_sum;
 INSERT INTO df_rows BY NAME
 SELECT 'derived_facts.judgments_satisfied' AS rule_id, 'entity' AS subject_kind,
        person_id AS subject_id, 'judgments_satisfied' AS fact, n_sat AS value_num,
+       cites AS citations
+FROM df_person_judg_sum;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.judgments_assigned' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'judgments_assigned' AS fact, n_assigned AS value_num,
+       cites AS citations
+FROM df_person_judg_sum;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.judgments_renewed' AS rule_id, 'entity' AS subject_kind,
+       person_id AS subject_id, 'judgments_renewed' AS fact, n_renewed AS value_num,
        cites AS citations
 FROM df_person_judg_sum;
 INSERT INTO df_rows BY NAME
@@ -732,9 +762,9 @@ def compute(
     if rows:
         con.executemany("INSERT INTO df_kind VALUES (?, ?)", rows)
     con.execute(DEBT_SQL)
-    if court_sources:
-        _view(con, "df_event", lake, court_sources, "judgment_event", EVENT_COLS)
-        con.execute(EVENT_SQL)
+    claim_events.build(con, lake, sorted(set(sources) | set(court_sources or [])), "df_claim",
+                       config_dir)  # fmt: skip
+    con.execute(CLAIM_SQL)
     deeds = bool(deed_sources) and _table_exists(con, "deed_inst")
     mortgages = bool(mortgage_sources) and _table_exists(con, "lien_status")
     as_of = _max_date(con, [("debtors", "recorded_on")]

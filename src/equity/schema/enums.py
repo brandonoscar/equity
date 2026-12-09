@@ -15,6 +15,12 @@ REF_TYPES: tuple[str, ...] = (
     "substitutes_trustee", "corrects", "re_records", "satisfies_judgment",
 )  # fmt: skip
 
+# judgment_event.event (V0005): a judgment's life as a sequence of events.
+JUDGMENT_EVENTS: tuple[str, ...] = (
+    "docketed", "abstracted", "renewed", "revived", "assigned", "partial_satisfaction",
+    "satisfied", "vacated", "execution_issued",
+)  # fmt: skip
+
 
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
@@ -364,6 +370,8 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "counties_with_judgment_recorded",
         "judgments_against",
         "judgments_satisfied",
+        "judgments_assigned",
+        "judgments_renewed",
         "days_since_last_satisfaction",
         "co_owner_on_same_judgment",
         "owner_sources_disagree",

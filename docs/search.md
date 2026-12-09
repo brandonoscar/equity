@@ -302,6 +302,33 @@ name key equals the debtor's, the documents on the parcel, and a closing list of
 it could not fill. It states dates and rules, never "collectable" or "expired"; the amount is
 what the source said was owed at its last extract, so re-pull the record before acting.
 
+## Opportunity categories
+
+`uv run python -m equity.search --category <id> [--state XX] [--name "..."] [--limit N] [--json]`
+lists the records in one of the 18 opportunity categories of
+`config/opportunity_categories.yaml` (money judgments, dormant mortgages, deficiency
+judgments, tax liens, tax deeds, surplus funds, unclaimed property, overpaid property taxes,
+mechanic's liens, bankruptcy claims, fraudulent transfers, abandoned property, inherited
+property, mineral rights, revivable liens, charged-off business loans, government
+receivables, patents and trademarks; `--categories` lists them). Module
+`equity.opportunities`. Each category is a list of objective selectors (source ids and debt
+kinds, doc types, judgment types, docket text, bankruptcy cases, gate blocks, death and
+transfer flags, leads columns, parcel land use, owner names and types, delinquency listings,
+assessment ratios); each row names the rule that put it there and carries its refs
+(`ref` = source_id:party_id, `parcel_uid`, `instrument_uid`, `case_uid`), date, amount and
+what the record says. `--limit` applies per rule. A rule whose owner parameter is null (how
+many years make a mortgage dormant; how far above the town ratio counts as over-assessed) is
+not run and is listed under `skipped` as "parameter not set". Creditor roles and government
+names are never tagged, and restricted debt kinds never come back.
+
+`--show <ref>` and `--parcel <id>` carry `categories`: each category the record's own
+documents, cases, list entries and matcher rows (and, for a party, the parcels it owns) fall
+in, with the rule and up to five records. The `equity-tools` MCP server has the same as the
+`category` tool (no `category`: the list). Which sources feed each category, in how many
+states, and the gaps are in the generated `docs/categories.md`
+(`uv run python -m equity.opportunities --coverage > docs/categories.md`, checked in CI).
+A category tag is a reason to look, never a finding or a score.
+
 ## Docket text search
 
 `uv run python -m equity.search --docket "final judgment" [--state FL] [--json]` searches the
@@ -391,7 +418,7 @@ WHERE street_norm(line1) = street_norm('123 Main Street') AND zip5 = '43215';
 
 A second project server, `equity-tools` (`uv run python -m equity.mcp_server`), offers the
 search functions themselves as tools: `search`, `show`, `parcel`, `grade`, `network`, `leads`,
-`facts` and `address`, each returning the same JSON as the CLI. It implements MCP's
+`facts`, `address` and `category`, each returning the same JSON as the CLI. It implements MCP's
 JSON-RPC over stdio directly (no MCP library, no new dependency) and opens the index read-only
 per call.
 

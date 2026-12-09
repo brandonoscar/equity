@@ -12,6 +12,9 @@ defendant or second defendant; "Judgment In Favor Of" is the creditor.
 
 Partitions are 14-day windows of judgment date (the extract allows 90 days for all courts and
 case types, but a 30-day window already takes about as long as Cloudflare waits) from 2010.
+
+Post-judgment events (judgment_event): none mapped; the extract carries no satisfaction,
+assignment, abstract or revival field (see equity.adapters.tx.harris_jp).
 """
 
 from __future__ import annotations

@@ -247,6 +247,7 @@ sources:
   in.grant.sheriff_sales: foreclosure               # sheriff sale under a judgment and decree of sale
   in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
   co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
+  co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency
