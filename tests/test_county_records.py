@@ -105,3 +105,12 @@ def test_next_state_skips_researched() -> None:
 def test_committed_research_files_are_valid() -> None:
     errs = [e for st, doc in cr.load_research().items() for e in cr.validate(st, doc)]
     assert errs == []
+
+
+def test_unparsable_file_is_reported_not_fatal(tmp_path: Any) -> None:
+    (tmp_path / "AK.yaml").write_text("state: AK\nchecked_on: 2026-12-10\n", encoding="utf-8")
+    (tmp_path / "CO.yaml").write_text("a: *missing_alias\n", encoding="utf-8")
+    errs: list[str] = []
+    got = cr.load_research(tmp_path, errors=errs)
+    assert list(got) == ["AK"]
+    assert errs and errs[0].startswith("CO: does not parse")

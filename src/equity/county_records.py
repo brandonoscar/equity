@@ -140,11 +140,20 @@ def index_coverage(raw: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], dict
     return dict(by_county), dict(by_state)
 
 
-def load_research(directory: Path = SOURCES_DIR) -> dict[str, dict[str, Any]]:
-    """config/county_record_sources/<ST>.yaml by state."""
+def load_research(
+    directory: Path = SOURCES_DIR, errors: list[str] | None = None
+) -> dict[str, dict[str, Any]]:
+    """config/county_record_sources/<ST>.yaml by state. A file that does not parse (one still
+    being written) is left out and reported in `errors`."""
     out: dict[str, dict[str, Any]] = {}
     for path in sorted(directory.glob("*.yaml")):
-        out[path.stem.upper()] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError as exc:
+            if errors is not None:
+                errors.append(f"{path.stem.upper()}: does not parse: {str(exc).splitlines()[0]}")
+            continue
+        out[path.stem.upper()] = doc
     return out
 
 
@@ -241,9 +250,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--counties", metavar="ST", help="print one state's counties (FIPS, name)")
     p.add_argument("--db", default=str(DB))
     a = p.parse_args(argv)
-    research = load_research()
+    parse_errors: list[str] = []
+    research = load_research(errors=parse_errors)
     if a.check:
-        errs = [e for st, doc in research.items() for e in validate(st, doc)]
+        errs = parse_errors + [e for st, doc in research.items() for e in validate(st, doc)]
         print("\n".join(errs) or f"{len(research)} state files ok")
         return 1 if errs else 0
     if a.counties:
