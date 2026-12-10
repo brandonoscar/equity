@@ -1,0 +1,1410 @@
+state: KY
+checked_on: 2026-12-10
+note: "Kentucky land records are kept by the elected county clerk in each of the 120 counties: deeds, mortgages, releases, liens and lis pendens. A money judgment becomes a lien on the debtor's real estate in a county only when a notice of judgment lien is filed with that county clerk (KRS 426.720), so recorded judgment liens are in each county clerk's index, the same source as the county's deeds. KRS 65.032 (2022, amended 2023) requires every clerk to keep a portal readily accessible to the public with remote online access to recorded instruments: deeds and mortgages filed on or after 1994-06-30 (deadline 2024-06-30) and 1966-06-30 to 1994-06-30 (deadline 2026-06-30); judgment liens, lis pendens and recoupment/unemployment liens filed on or after 2009-06-30; federal/state tax and civil penalty liens from 2014-06-30. Any access fee may not exceed the actual cost of providing the portal, so many portals charge. Vendors: eCCLIX (Software Management, LLC) serves 84 counties (paid subscription; many clerks also give a free non-commercial account limited to 5 searches/day in the own county); Courthouse Computer Systems serves at least Kenton, Boyd, Christian, Cumberland, Knott, Nelson and Pulaski (paid plans); TitleSearcher.com (Business Information Systems) serves Henderson, Hopkins and Jackson (paid); American Land Records/Kentucky Land Records (DRMS) serves Webster (free), Metcalfe (paid) and Magoffin; Fayette (fayettedeeds.com, BIS) is free; Jefferson is free with an account; Hardin's own site is free per its guide. No free bulk download of recorded documents was found for any Kentucky county or statewide. Court cases: one unified Court of Justice (circuit and district courts in every county). Web search ran out mid-research on 2026-12-10: 18 of the 20 none_found counties were never resolved to a clerk portal (likely clerk sites blocked automated fetching or were not located); none_found there means not found, not proven absent."
+statewide:
+  judgments:
+    name: "Kentucky Court of Justice - CourtNet 2.0 (via KYeCourts login), statewide circuit and district court case records"
+    url: "https://kcoj.kycourts.net/CourtNet/"
+    access: paid
+    note: "Statewide case index for circuit (civil over $5,000) and district (civil up to $5,000, small claims) courts in all 120 counties; judgments appear as case dispositions/docket entries. The URL redirects to a KYeCourts login. Per AOC pages, CourtNet 2.0 access is limited to Kentucky Bar Association members (free login), judges, circuit clerks, court personnel and executive/legislative agencies; media and other approved users must sign an AOC Master Subscription Agreement with pricing (amount not published; https://kycourts.gov/Pages/CourtNet-Contact.aspx says the form is for media only, not the general public). An undated legislative presentation mentions a free guest access limited to active cases (court-event lookup for victims; may not be used for employment, licensing or eligibility decisions); its current URL was not found (the old Guest CourtNet page returned HTTP 404). AOC says CourtNet is not real time and is not the record of the court. The general public obtains case files and judgments by request to the circuit court clerk of the county. No free bulk civil-judgment data found. Recorded judgment liens (KRS 426.720) are in each county clerk's land-records index listed per county."
+counties:
+  "21001":
+    name: Adair County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (adaircoclerkky.gov answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21003":
+    name: Allen County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://allencountyclerk.ky.gov/records/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://allencountyclerk.ky.gov/records/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://allencountyclerk.ky.gov/records/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21005":
+    name: Anderson County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21007":
+    name: Ballard County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists, and the clerk's website was not located (no response at ballardcountyclerk.ky.gov or similar names; web-search budget ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21009":
+    name: Barren County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21011":
+    name: Bath County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (bathcoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21013":
+    name: Bell County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21015":
+    name: Boone County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21017":
+    name: Bourbon County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21019":
+    name: Boyd County
+    deeds:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/boydky"
+      access: paid
+      note: "County clerk's online land records are on the Courthouse Computer Systems (CCS) portal: create an account and buy a plan ($15/day plus $0.50/page printing, $60/30 days, $175/90 days, $700/year; all transactions carry a 5% service fee, per the portal's login page checked 2026-12-10). The portal's terms prohibit bots, crawlers and any automated access. No free public tier or bulk download found. Linked from the clerk's 'Search Records Online' page (https://boyd.kycountyclerk.us/search-records-online/). Index start dates not obtained."
+    mortgages:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/boydky"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21021":
+    name: Boyle County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21023":
+    name: Bracken County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download. Per the clerk's records page (search-result summary), documents online from 1980 to current; earlier records at the office."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21025":
+    name: Breathitt County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21027":
+    name: Breckinridge County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download. TitleSearcher.com (Business Information Systems) also lists Breckinridge with data only from 1996 to 2020-12-02 (a discontinued feed); eCCLIX is the current source."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21029":
+    name: Bullitt County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21031":
+    name: Butler County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://butlercountyclerk.ky.gov/?p=36"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://butlercountyclerk.ky.gov/?p=36) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download. Free limited private-user search and a separate commercial portal taken from a search-result summary of the clerk's page, not a direct fetch."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://butlercountyclerk.ky.gov/?p=36"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21033":
+    name: Caldwell County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://caldwellcountyclerk.ky.gov/?p=35"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://caldwellcountyclerk.ky.gov/?p=35) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download. Five-searches-per-day non-commercial limit taken from a search-result summary of the clerk's page, not a direct fetch."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://caldwellcountyclerk.ky.gov/?p=35"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21035":
+    name: Calloway County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (callowaycoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21037":
+    name: Campbell County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://campbellcountyclerk.ky.gov/records-2/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://campbellcountyclerk.ky.gov/records-2/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://campbellcountyclerk.ky.gov/records-2/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21039":
+    name: Carlisle County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21041":
+    name: Carroll County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21043":
+    name: Carter County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21045":
+    name: Casey County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21047":
+    name: Christian County
+    deeds:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/christianky"
+      access: paid
+      note: "County clerk's online land records are on the Courthouse Computer Systems (CCS) portal: create an account and buy a plan ($15/day plus $0.50/page printing, $60/30 days, $180/90 days, $720/year; all transactions carry a 5% service fee, per the portal's login page checked 2026-12-10). The portal's terms prohibit bots, crawlers and any automated access. No free public tier or bulk download found. Linked as 'Land & Marriage Record Search' from the clerk's Legal Records page (https://christiancountyky.gov/legal-records), which lists deeds, mortgages, liens, tax liens, releases and other land instruments. Index start dates not obtained."
+    mortgages:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/christianky"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21049":
+    name: Clark County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21051":
+    name: Clay County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (claycoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21053":
+    name: Clinton County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (clintoncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21055":
+    name: Crittenden County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "No online land-records search found: the clerk's home page (https://crittendencountyclerk.ky.gov/) mentions only the in-office deed room. KRS 65.032 required a public portal by 2024-06-30, so one may exist that was not found."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21057":
+    name: Cumberland County
+    deeds:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/cumberlandky"
+      access: paid
+      note: "County clerk's online land records are on the Courthouse Computer Systems (CCS) portal: create an account and buy a plan ($15/day, $60/30 days, $175/90 days, $700/year; all transactions carry a 5% service fee, per the portal's login page checked 2026-12-10). The portal's terms prohibit bots, crawlers and any automated access. No free public tier or bulk download found. Linked from the clerk's site (https://cumberland.kycountyclerk.us/). Index start dates not obtained."
+    mortgages:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/cumberlandky"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21059":
+    name: Daviess County
+    deeds:
+      name: "Daviess County Clerk - eCCLIX Daviess records look-up (Software Management, LLC)"
+      url: "https://daviess.ecclix.com/"
+      access: login
+      note: "Daviess moved off the shared ecclix.com site on 2022-03-01 to its own eCCLIX site, which ecclix.com says is accessible free of charge; the site asks users to register/log in (free registration, not a subscription). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "Daviess County Clerk - eCCLIX Daviess records look-up (Software Management, LLC)"
+      url: "https://daviess.ecclix.com/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21061":
+    name: Edmonson County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21063":
+    name: Elliott County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21065":
+    name: Estill County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21067":
+    name: Fayette County
+    deeds:
+      name: "Fayette County Clerk - fayettedeeds.com online land records (Business Information Systems)"
+      url: "https://www.fayettedeeds.com/"
+      access: free_search
+      note: "Clerk's Land Records page (https://fayettekyclerk.gov/land-records/) says the portal lets anyone search, view and print land records from 1970 to present, with earlier records being digitized into a 'Non-Indexed Documents' section; press coverage describes the records as free. Software by Business Information Systems. The home page loaded on 2026-12-10 but a search was not run, so no-login status is not confirmed. From 2022-01-03 names are indexed as written (no standard abbreviations). No bulk download found."
+    mortgages:
+      name: "Fayette County Clerk - fayettedeeds.com online land records (Business Information Systems)"
+      url: "https://www.fayettedeeds.com/"
+      access: free_search
+      note: "Same index as deeds (mortgages, liens, releases recorded with the clerk); same caveats."
+  "21069":
+    name: Fleming County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21071":
+    name: Floyd County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (floydcoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21073":
+    name: Franklin County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://franklincountyclerk.ky.gov/search-your-land-records-here/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://franklincountyclerk.ky.gov/search-your-land-records-here/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://franklincountyclerk.ky.gov/search-your-land-records-here/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21075":
+    name: Fulton County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (fultoncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21077":
+    name: Gallatin County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21079":
+    name: Garrard County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21081":
+    name: Grant County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://grantcountyclerk.ky.gov/search-your-land-records-here/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://grantcountyclerk.ky.gov/search-your-land-records-here/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://grantcountyclerk.ky.gov/search-your-land-records-here/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21083":
+    name: Graves County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21085":
+    name: Grayson County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21087":
+    name: Green County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21089":
+    name: Greenup County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21091":
+    name: Hancock County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21093":
+    name: Hardin County
+    deeds:
+      name: "Hardin County Clerk - online record search (hccoky.org)"
+      url: "https://hccoky.org/recsearch.asp"
+      access: free_search
+      note: "Per the clerk's Search Quick Start guide (https://hccoky.org/pdf/SearchQuickStart.pdf, seen only as a search-result summary) there is no charge to view the index and images (Real Estate Recordings > Record Search), plus an archival search of deed books 1793-1938. hccoky.org returned HTTP 503 to automated fetching on 2026-12-10, so free/no-login status and date coverage are NOT confirmed. No bulk download found."
+    mortgages:
+      name: "Hardin County Clerk - online record search (hccoky.org)"
+      url: "https://hccoky.org/recsearch.asp"
+      access: free_search
+      note: "Same index as deeds; same caveats."
+  "21095":
+    name: Harlan County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21097":
+    name: Harrison County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21099":
+    name: Hart County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21101":
+    name: Henderson County
+    deeds:
+      name: "TitleSearcher.com (Business Information Systems) - county clerk land records"
+      url: "https://www.titlesearcher.com/countyHomepages.php?state=KY"
+      access: paid
+      note: "Listed on TitleSearcher's Kentucky county page as a current county (deeds valid 1960-10-04 to present, indexes and images 1973-06-08 to present). TitleSearcher is a member subscription (monthly per county or pay-per-copy funds; prices vary by county and were not listed on the public page). No free public search or bulk download found."
+    mortgages:
+      name: "TitleSearcher.com (Business Information Systems) - county clerk land records"
+      url: "https://www.titlesearcher.com/countyHomepages.php?state=KY"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21103":
+    name: Henry County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://henrycountyclerk.ky.gov/records/search-land-records-here/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://henrycountyclerk.ky.gov/records/search-land-records-here/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://henrycountyclerk.ky.gov/records/search-land-records-here/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21105":
+    name: Hickman County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21107":
+    name: Hopkins County
+    deeds:
+      name: "TitleSearcher.com (Business Information Systems) - county clerk land records"
+      url: "https://www.titlesearcher.com/countyHomepages.php?state=KY"
+      access: paid
+      note: "Listed on TitleSearcher's Kentucky county page as a current county (deeds and indexes 1974-02-01 to present, images 2010-07-01 to present). TitleSearcher is a member subscription (monthly per county or pay-per-copy funds; prices vary by county and were not listed on the public page). No free public search or bulk download found."
+    mortgages:
+      name: "TitleSearcher.com (Business Information Systems) - county clerk land records"
+      url: "https://www.titlesearcher.com/countyHomepages.php?state=KY"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21109":
+    name: Jackson County
+    deeds:
+      name: "TitleSearcher.com (Business Information Systems) - county clerk land records"
+      url: "https://www.titlesearcher.com/countyHomepages.php?state=KY"
+      access: paid
+      note: "Listed on TitleSearcher's Kentucky county page as a current county (deeds, indexes and images 1858-02-16 to present). TitleSearcher is a member subscription (monthly per county or pay-per-copy funds; prices vary by county and were not listed on the public page). No free public search or bulk download found. The clerk's records page (https://jacksoncountyclerk.ky.gov/records/) confirms deeds, mortgages and wills are indexed on TitleSearcher.com back to 1858; only delinquent taxes are on eCCLIX's free public sign-up."
+    mortgages:
+      name: "TitleSearcher.com (Business Information Systems) - county clerk land records"
+      url: "https://www.titlesearcher.com/countyHomepages.php?state=KY"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21111":
+    name: Jefferson County
+    deeds:
+      name: "Jefferson County Clerk - Online Land Records (search.jeffersondeeds.com)"
+      url: "https://search.jeffersondeeds.com/"
+      access: login
+      note: "Clerk's Online Land Records page (https://www.jeffersoncountyclerk.org/Legal-Records/Online-Land-Records) says there is no charge for viewing or printing documents, but users must create a log-in (the search URL redirects to a login page). Online records from August 1984; 1966-1984 records are in a separate archive search (https://wd3.arcasearch.com/uskyjef). Document types not itemized on the page. No bulk download found."
+    mortgages:
+      name: "Jefferson County Clerk - Online Land Records (search.jeffersondeeds.com)"
+      url: "https://search.jeffersondeeds.com/"
+      access: login
+      note: "Same index as deeds; same free account required."
+  "21113":
+    name: Jessamine County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21115":
+    name: Johnson County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21117":
+    name: Kenton County
+    deeds:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/kentonky"
+      access: paid
+      note: "County clerk's online land records are on the Courthouse Computer Systems (CCS) portal: create an account and buy a plan ($20/day, $75/30 days, $300/90 days, $900/year; all transactions carry a 5% service fee, per the portal's login page checked 2026-12-10). The portal's terms prohibit bots, crawlers and any automated access. No free public tier or bulk download found. Linked from the clerk's 'Kenton Record Search' page (https://kentonkyclerk.gov/?p=104). Two recording offices: Covington (judgment, federal/state tax and unemployment-insurance liens indexed from 01/1987; court orders, UCC and official records books from 05/1991) and Independence (deeds, mortgages, easements, judgments and other instruments from 05/1991). A separate free site (https://ccspublicsearchfree.kentoncounty.org/) covers marriage indexes only."
+    mortgages:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/kentonky"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21119":
+    name: Knott County
+    deeds:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/knottky"
+      access: paid
+      note: "County clerk's online land records are on the Courthouse Computer Systems (CCS) portal: create an account and buy a plan ($15/day, $50/30 days, $300/180 days, all with $0.50/page printing; all transactions carry a 5% service fee, per the portal's login page checked 2026-12-10). The portal's terms prohibit bots, crawlers and any automated access. No free public tier or bulk download found. Linked from the clerk's site (https://www.knottcountyclerk.com/), which also links a CCS delinquent-tax search. Index start dates not obtained."
+    mortgages:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/knottky"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21121":
+    name: Knox County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21123":
+    name: Larue County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21125":
+    name: Laurel County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21127":
+    name: Lawrence County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21129":
+    name: Lee County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21131":
+    name: Leslie County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (lesliecoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21133":
+    name: Letcher County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21135":
+    name: Lewis County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21137":
+    name: Lincoln County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (lincolncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21139":
+    name: Livingston County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21141":
+    name: Logan County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21143":
+    name: Lyon County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21145":
+    name: McCracken County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21147":
+    name: McCreary County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21149":
+    name: McLean County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21151":
+    name: Madison County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21153":
+    name: Magoffin County
+    deeds:
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Magoffin County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Clerk's Land Records page (https://magoffincountyclerk.ky.gov/online-records/land-records/) links Kentucky Land Records (kycountyrecords.com) for indexed records. Access terms for Magoffin are NOT confirmed: the same platform is a subscription in Metcalfe County but free in Webster County; 'paid' is assumed. Date coverage not stated. No bulk download found."
+    mortgages:
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Magoffin County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21155":
+    name: Marion County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (marioncoclerkky.gov answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21157":
+    name: Marshall County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (marshallcoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21159":
+    name: Martin County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21161":
+    name: Mason County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21163":
+    name: Meade County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21165":
+    name: Menifee County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21167":
+    name: Mercer County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21169":
+    name: Metcalfe County
+    deeds:
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Metcalfe County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Clerk's Records/Deeds page (https://metcalfecountyclerk.ky.gov/records-deeds/) says the land records available in the office can be viewed online through KLR's subscription-based service (flat-rate managed subscription; support by DRMS). Prices and date coverage not stated. kycountyrecords.com is a script-driven American Land Records site whose county list did not render to automated fetching. No bulk download found."
+    mortgages:
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Metcalfe County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21171":
+    name: Monroe County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21173":
+    name: Montgomery County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://montgomerycountyclerk.ky.gov/online-records/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://montgomerycountyclerk.ky.gov/online-records/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://montgomerycountyclerk.ky.gov/online-records/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21175":
+    name: Morgan County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (morgancoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21177":
+    name: Muhlenberg County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://muhlenbergcountyclerk.ky.gov/search-your-land-records-here/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://muhlenbergcountyclerk.ky.gov/search-your-land-records-here/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://muhlenbergcountyclerk.ky.gov/search-your-land-records-here/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21179":
+    name: Nelson County
+    deeds:
+      name: "Nelson County Clerk - EZ Document Search (Courthouse Computer Systems)"
+      url: "https://nelson.kycountyclerk.us/ez-document-search/"
+      access: free_search
+      note: "The clerk offers two CCS searches: 'EZ Document Search' (land records, marriage records, financing statements; https://nelsoneasy.courthousecomputersystems.com/home) and a paid 'Premium Document Search' (daily/monthly/annual plans: $15/day, $60/30 days, $175/90 days, $700/year on the CCS login page https://authorize.courthousecomputersystems.com/login/nelsonky). The EZ page states no fee and presents Premium as the paid upgrade, but the EZ search itself is a script-driven page that did not render to automated fetching, so no-fee/no-login status is NOT confirmed. Index and images 1977 to present, updated every 30 minutes (clerk's Online Access FAQ). TitleSearcher.com's Nelson feed ended 2025-04-24. No bulk download found."
+    mortgages:
+      name: "Nelson County Clerk - EZ Document Search (Courthouse Computer Systems)"
+      url: "https://nelson.kycountyclerk.us/ez-document-search/"
+      access: free_search
+      note: "Same index as deeds; same caveats."
+  "21181":
+    name: Nicholas County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21183":
+    name: Ohio County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://ohiocountyclerk.ky.gov/on-line-land-records/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://ohiocountyclerk.ky.gov/on-line-land-records/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://ohiocountyclerk.ky.gov/on-line-land-records/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21185":
+    name: Oldham County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://oldhamcountyclerk.ky.gov/land-records/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://oldhamcountyclerk.ky.gov/land-records/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://oldhamcountyclerk.ky.gov/land-records/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21187":
+    name: Owen County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21189":
+    name: Owsley County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21191":
+    name: Pendleton County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists, and the clerk's website was not located (no response at pendletoncountyclerk.ky.gov or similar names; web-search budget ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21193":
+    name: Perry County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21195":
+    name: Pike County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "No online land-records search found: the clerk's site (https://pikecoclerkky.gov/?p=113) lists land-record document types (deeds, mortgages, liens, releases, UCC, plats) but links no online index. KRS 65.032 required a public portal by 2024-06-30, so one may exist that was not found."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21197":
+    name: Powell County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21199":
+    name: Pulaski County
+    deeds:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/pulaskiky"
+      access: paid
+      note: "County clerk's online land records are on the Courthouse Computer Systems (CCS) portal: create an account and buy a plan ($15/day plus $0.50/page printing, $60/30 days, $175/90 days, $700/year; all transactions carry a 5% service fee, per the portal's login page checked 2026-12-10). The portal's terms prohibit bots, crawlers and any automated access. No free public tier or bulk download found. Linked from the clerk's site (https://pulaski.kycountyclerk.us/). Pulaski also appears on the eCCLIX public sign-up list, apparently for another record set; the CCS portal is the land-records link. Index start dates not obtained."
+    mortgages:
+      name: "Courthouse Computer Systems client access portal - county clerk land records"
+      url: "https://authorize.courthousecomputersystems.com/login/pulaskiky"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21201":
+    name: Robertson County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://robertsoncountyclerk.ky.gov/online-records/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://robertsoncountyclerk.ky.gov/online-records/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://robertsoncountyclerk.ky.gov/online-records/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21203":
+    name: Rockcastle County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (rockcastlecountyclerk.com answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21205":
+    name: Rowan County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21207":
+    name: Russell County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21209":
+    name: Scott County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://scottcountyclerk.ky.gov/services/public-records/online-records-search-ecclix/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://scottcountyclerk.ky.gov/services/public-records/online-records-search-ecclix/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://scottcountyclerk.ky.gov/services/public-records/online-records-search-ecclix/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21211":
+    name: Shelby County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21213":
+    name: Simpson County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21215":
+    name: Spencer County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download. The clerk's page (https://spencercountyclerk.ky.gov/records/online-land-records/) describes eCCLIX 'Public Accounts' only as access while the office is closed for public-safety reasons, which may be suspended; regular access is the paid subscription."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21217":
+    name: Taylor County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists, and the clerk's website was not located (no response at taylorcountyclerk.ky.gov or similar names; web-search budget ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21219":
+    name: Todd County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21221":
+    name: Trigg County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21223":
+    name: Trimble County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21225":
+    name: Union County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21227":
+    name: Warren County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://warrencountyclerk.ky.gov/services/public-records/online-records-search-ecclix/"
+      access: login
+      note: "eCCLIX county. The clerk's page (https://warrencountyclerk.ky.gov/services/public-records/online-records-search-ecclix/) offers a free private-user account for non-commercial searches: this county's records only, limited to five searches per day, no charge. Commercial users need the paid eCCLIX subscription ($75/month per county or single-day $15 per 24 h plus setup; ecclix.com fee schedule). Index start dates not obtained. No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://warrencountyclerk.ky.gov/services/public-records/online-records-search-ecclix/"
+      access: login
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21229":
+    name: Washington County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21231":
+    name: Wayne County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (waynecountyclerk.com answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21233":
+    name: Webster County
+    deeds:
+      name: "American Land Records (DRMS) - Webster County land records"
+      url: "https://www.americanlandrecords.com/land-record?countyId=1110"
+      access: free_search
+      note: "Clerk's Records Online page (https://webstercountyclerk.ky.gov/rec/Pages/recon.aspx) says records are online since 2010-08-01 at no charge: deeds 1860 (Book 1) to current, plats, wills, miscellaneous from 1939, fixture filings. The American Land Records search is a script-driven page; a search was not run, so no-login status is not confirmed. No bulk download found."
+    mortgages:
+      name: "American Land Records (DRMS) - Webster County land records"
+      url: "https://www.americanlandrecords.com/land-record?countyId=1110"
+      access: free_search
+      note: "Same site; the clerk lists mortgages 1972 to current and encumbrances (liens) 1974 to current. Same caveats."
+  "21235":
+    name: Whitley County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
+  "21237":
+    name: Wolfe County
+    deeds:
+      name: "County clerk land records"
+      access: none_found
+      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (wolfecoclerkky.gov answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+    mortgages:
+      name: "County clerk land records"
+      access: none_found
+      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+  "21239":
+    name: Woodford County
+    deeds:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Listed among eCCLIX participating counties (ecclix.com 'What's Available' county list, checked 2026-12-10). Commercial access is a paid subscription per county ($200 setup for the first county, $20 each added county, $75/month per county, or single-day $45 setup + $15 per 24 h; ecclix.com fee schedule). Many eCCLIX clerks also offer a free 'private user' account (own county only, 5 searches/day, non-commercial use), but that was not confirmed for this county. Index start dates per county were not obtained (shown only after selecting a county on ecclix.com/ECCLIXWhatAvailable.aspx). No bulk download."
+    mortgages:
+      name: "eCCLIX (Software Management, LLC) - county clerk land records index and images"
+      url: "https://www.ecclix.com/ECCLIX.aspx"
+      access: paid
+      note: "Same eCCLIX index as deeds; access as for deeds."
