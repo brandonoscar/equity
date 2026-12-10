@@ -402,3 +402,16 @@ def test_sacramento_excess_proceeds_fixture_reads_apn_blocks() -> None:
     assert len(lots) == 3
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_worcester_excess_proceeds_fixture_links_sdat_accounts() -> None:
+    out = _fixture_rows("md.worcester.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["recorded_on"] is not None for r in inst)  # 'May 14,2021' reads too
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 15 and all(p.startswith("24047-23") and len(p) == 16 for p in lots)
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_lien_certificate", "county")
+    }

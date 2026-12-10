@@ -263,7 +263,8 @@ US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 # 'Sep 30, 2021' and 'Sept. 30, 2021' as well as 'September 30, 2021'
 MONTH_ABBR = {**{m[:3]: i for m, i in MONTHS.items()}, "sept": 9}
 MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
-LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER) + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+# a comma with or without a space after it ('May 14,2021', as Worcester County MD prints it)
+LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER) + r")\.?\s+(\d{1,2})(?:,\s*|\s+)(\d{4})\b",
                        re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"

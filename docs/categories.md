@@ -11,7 +11,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 7 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 169 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
-| 6 | `surplus_funds` Surplus funds | yes | 8 | 5 | 1 | — |
+| 6 | `surplus_funds` Surplus funds | yes | 9 | 6 | 1 | — |
 | 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | no source yet | 0 | 0 | 1 | — |
@@ -91,7 +91,7 @@ Excess proceeds of a tax or foreclosure sale held for the former owner or junior
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `nv.washoe.excess_proceeds`, `tx.dallas.excess_funds`, `tx.fort_bend.excess_proceeds` | AZ, CA, GA, NV, TX |
+| `excess_proceeds_list` | source_records | ok | `az.mohave.excess_proceeds`, `ca.sacramento.excess_proceeds`, `ga.clayton.excess_funds`, `ga.dekalb.excess_funds`, `ga.gwinnett.excess_funds`, `md.worcester.excess_proceeds`, `nv.washoe.excess_proceeds`, `tx.dallas.excess_funds`, `tx.fort_bend.excess_proceeds` | AZ, CA, GA, MD, NV, TX |
 
 Lists published by the holder (county) only; rows often name the parcel, not the former owner. Surplus computed from a sale price minus the debt (derived facts surplus_minus_junior_liens, winning_bid_minus_debt) is not computed: forced_sale is not loaded. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are surplus government land, not money, and are left out.
 
