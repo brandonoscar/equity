@@ -388,6 +388,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "owner_mailing_address_is_situs",
         "parcel_census_tract",
         "nearest_power_plant_km",
+        "parcel_tract_in_qoz_2027",
         "grantee_resold_days_after",
         "company_control_people",
         "obligor_class",

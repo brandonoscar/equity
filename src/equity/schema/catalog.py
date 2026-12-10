@@ -47,6 +47,7 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("parcel_geometry", ("parcel_uid", "valid_from"), interval=True),
         FactTable("zoning_district", ("zone_uid",)),
         FactTable("facility", ("facility_uid", "valid_from"), interval=True),
+        FactTable("tract_designation", ("list_name", "tract_geoid", "designation"), interval=True),
         FactTable("code_link", ("jurisdiction_uid",)),
         FactTable("parcel_link", ("from_parcel_uid", "link_type")),
         FactTable("house_price_index", ("geo_level", "geo_id", "year", "period")),

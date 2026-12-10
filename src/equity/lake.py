@@ -462,7 +462,7 @@ HOSTED_FAMILIES = ("equity.adapters.deeds.DeedAdapter", "equity.adapters.license
 # Federal registries and lists that download themselves (no hand-saved file, no key, no login).
 # Left out: court RSS (polled by the refresh workflow), FCC ULS and DOL WHD (read hand-saved
 # files), voter files (use limits: the owner decides per state).
-HOSTED_FEDERAL = ("us.eia.form860", "us.sba.7a_504_loans", "us.sba.ppp_loans",
+HOSTED_FEDERAL = ("us.eia.form860", "us.treasury.qoz", "us.sba.7a_504_loans", "us.sba.ppp_loans",
                   "us.dol.msha_mines", "us.dol.msha_assessed_penalties", "us.hhs_oig.leie",
                   "us.cms.opt_out_affidavits", "us.cms.revoked_providers", "us.cms.nppes",
                   "us.cms.open_payments", "us.fdic.institutions", "us.fdic.locations",

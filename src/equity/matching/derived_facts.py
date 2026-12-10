@@ -97,6 +97,10 @@ Facts and how each is computed (days are calendar days, later date minus earlier
   nearest_power_plant_km     per parcel placed that way: great-circle km from the geocoded
                              point to the nearest EIA-860 plant (facility, power_plant) within
                              100 km; no row when none is that close
+  parcel_tract_in_qoz_2027   per parcel with a parcel_census_tract: yes when that tract GEOID is
+                             on Treasury's list of Qualified Opportunity Zones designated for
+                             2027 (tract_designation, list qoz_2027, 2020 tracts); no when it
+                             is not; no rows when the lake has no copy of the list
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released,
@@ -231,9 +235,12 @@ GEO_COLS = {"address_id": V, "match": V, "county_fips": V, "tract_geoid": V, "lo
 FAC_COLS = {"facility_uid": V, "facility_kind": V, "latitude": "DOUBLE", "longitude": "DOUBLE",
             "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 # National inputs read whenever the lake has them: the Census geocoder's answers
-# (equity.geocode) and the EIA-860 plants.
+# (equity.geocode), the EIA-860 plants and Treasury's Opportunity Zone list.
 GEOCODER = ("us.census.geocoder", "address_geocode")
 PLANTS = ("us.eia.form860", "facility")
+QOZ = ("us.treasury.qoz", "tract_designation")
+QOZ_COLS = {"tract_geoid": V, "list_name": V, "designation": V, "source_record_id": V,
+            "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
 
@@ -621,6 +628,23 @@ FROM (
 )
 WHERE km <= 100
 QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY km, facility_uid) = 1;
+"""
+
+# Per placed parcel: is its tract on Treasury's 2027 Opportunity Zone list? Run only when the
+# lake holds the list, so an absent list never reads as "no".
+QOZ_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_tract_in_qoz_2027' AS rule_id, 'parcel' AS subject_kind,
+       p.parcel_uid AS subject_id, 'parcel_tract_in_qoz_2027' AS fact,
+       q.tract_geoid IS NOT NULL AS value_bool,
+       CASE WHEN q.tract_geoid IS NULL THEN [p.parcel_uid, p.address_id]
+            ELSE [p.parcel_uid, p.address_id, q.source_record_id] END AS citations
+FROM df_place p
+LEFT JOIN (SELECT tract_geoid, min(source_record_id) AS source_record_id FROM df_qoz
+           WHERE superseded_at IS NULL AND list_name = 'qoz_2027'
+             AND designation = 'qualified_opportunity_zone'
+           GROUP BY tract_geoid) q ON q.tract_geoid = p.tract
+WHERE p.tract IS NOT NULL;
 """
 
 COMPANY_SITUS_SQL = """
@@ -1328,6 +1352,10 @@ def compute(
     con.execute(PLACE_SQL)
     _view(con, "df_fac", lake, [PLANTS[0]], PLANTS[1], FAC_COLS)
     con.execute(NEAREST_PLANT_SQL)
+    _view(con, "df_qoz", lake, [QOZ[0]], QOZ[1], QOZ_COLS)
+    row = con.execute("SELECT count(*) FROM df_qoz WHERE list_name = 'qoz_2027'").fetchone()
+    if row is not None and row[0] > 0:
+        con.execute(QOZ_SQL)
     if court_sources:
         _view(con, "df_jlf", lake, court_sources, "judgment_lien_filing", JLF_COLS)
         recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)

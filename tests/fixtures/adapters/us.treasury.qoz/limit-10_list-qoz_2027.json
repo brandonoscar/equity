@@ -1,0 +1,76 @@
+{
+ "list": "qoz_2027",
+ "rows": [
+  {
+   "Census Tract Number": "01001020700",
+   "County or County-Equivalent Entity": "Autauga County",
+   "QOZID": "R01001020700-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01003010600",
+   "County or County-Equivalent Entity": "Baldwin County",
+   "QOZID": "R01003010600-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01003010903",
+   "County or County-Equivalent Entity": "Baldwin County",
+   "QOZID": "R01003010903-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01003011411",
+   "County or County-Equivalent Entity": "Baldwin County",
+   "QOZID": "R01003011411-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01005950800",
+   "County or County-Equivalent Entity": "Barbour County",
+   "QOZID": "R01005950800-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01007010008",
+   "County or County-Equivalent Entity": "Bibb County",
+   "QOZID": "R01007010008-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01009050105",
+   "County or County-Equivalent Entity": "Blount County",
+   "QOZID": "R01009050105-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01011952201",
+   "County or County-Equivalent Entity": "Bullock County",
+   "QOZID": "R01011952201-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01013952900",
+   "County or County-Equivalent Entity": "Butler County",
+   "QOZID": "R01013952900-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  },
+  {
+   "Census Tract Number": "01015002101",
+   "County or County-Equivalent Entity": "Calhoun County",
+   "QOZID": "R01015002101-27",
+   "Rural QOZ": "Rural",
+   "State or Territory": "Alabama"
+  }
+ ],
+ "url": "https://home.treasury.gov/system/files/131/OZ2-Designations-2027-Data-Transparency-10302026.xlsx"
+}

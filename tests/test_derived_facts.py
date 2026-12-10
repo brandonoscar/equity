@@ -1448,6 +1448,10 @@ def test_geocoded_parcels_get_a_tract_and_the_nearest_plant(lake: Path, tmp_path
          "longitude": lo, "superseded_at": None}
         for u, la, lo in (("2", 40.76, -73.98), ("1", 40.75, -73.52), ("3", 42.10, -73.99))
     ])  # fmt: skip
+    _write(lake / "us.treasury.qoz" / "tract_designation" / "0.parquet", [
+        {"tract_geoid": "36061000100", "list_name": "qoz_2027",
+         "designation": "qualified_opportunity_zone", "source_record_id": "sr-q1",
+         "superseded_at": None}])  # fmt: skip
     out = tmp_path / "out"
     _run(lake, out)
     rows = (
@@ -1468,3 +1472,24 @@ def test_geocoded_parcels_get_a_tract_and_the_nearest_plant(lake: Path, tmp_path
         (near,) = [r for r in rows if r[0] == uid and r[1] == "nearest_power_plant_km"]
         assert near[4] == "eia-plant:2" and near[3] == pytest.approx(1.4, abs=0.1)
         assert near[5] == f'["{uid}","m1","eia-plant:2"]'
+    qoz = (
+        duckdb.connect()
+        .execute(
+            "SELECT subject_id, value_bool, CAST(citations AS VARCHAR) "
+            f"FROM '{out.as_posix()}/derived_fact.parquet' WHERE fact = 'parcel_tract_in_qoz_2027'"
+        )
+        .fetchall()
+    )
+    assert sorted(qoz) == [(u, True, f'["{u}","m1","sr-q1"]') for u in placed]
+
+
+def test_no_opportunity_zone_rows_without_the_list(lake: Path, tmp_path: Path,
+                                                  config: None) -> None:  # fmt: skip
+    _write(lake / "us.census.geocoder" / "address_geocode" / "00000.parquet", [
+        {"address_id": "m1", "match": "Match", "county_fips": "36061",
+         "tract_geoid": "36061000100", "lon": -73.99, "lat": 40.75}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    sql = f"SELECT DISTINCT fact FROM '{out.as_posix()}/derived_fact.parquet'"
+    facts = {r[0] for r in duckdb.connect().execute(sql).fetchall()}
+    assert "parcel_census_tract" in facts and "parcel_tract_in_qoz_2027" not in facts
