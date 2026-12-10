@@ -238,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", metavar="OUT", help="write one row per county")
     p.add_argument("--next", action="store_true", help="print the next state to research")
     p.add_argument("--check", action="store_true", help="validate the research files")
+    p.add_argument("--counties", metavar="ST", help="print one state's counties (FIPS, name)")
     p.add_argument("--db", default=str(DB))
     a = p.parse_args(argv)
     research = load_research()
@@ -245,6 +246,10 @@ def main(argv: list[str] | None = None) -> int:
         errs = [e for st, doc in research.items() for e in validate(st, doc)]
         print("\n".join(errs) or f"{len(research)} state files ok")
         return 1 if errs else 0
+    if a.counties:
+        for c in counties_in(a.counties):
+            print(f"{c.fips5}\t{c.name}")
+        return 0
     if a.next:
         st = next_state(research)
         print(st or "all states researched")
