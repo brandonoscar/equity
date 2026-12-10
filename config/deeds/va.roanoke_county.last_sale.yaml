@@ -1,0 +1,30 @@
+source_id: va.roanoke_county.last_sale
+state: VA
+county_fips: "51161"
+# Roanoke County VA parcel layer (the layer va.roanoke_county.parcels reads; 47,572 rows,
+# 47,261 with SaleDateYMD1 on 2026-12-10): each parcel's latest sale as the layer carries it.
+# The layer keeps six sales per parcel (suffixes 1-6); sale 1 is the latest (sampled
+# 2026-12-10) and is the one read. SaleLegalReference1 is the deed book reference
+# ('DB201604385'), SaleValidityDescription1 (QUALIFIED, ...) is kept as doc_type_raw. No seller
+# or buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 51161-<ParcelID>: the va.roanoke_county.parcels
+# key.
+api: arcgis
+layer_url: https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Parcels_Hosted/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, SaleDateYMD1, SalePrice1, SaleLegalReference1, SaleInstrumentType1, SaleValidityDescription1]
+date_field: SaleDateYMD1
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [ParcelID, SaleDateYMD1]
+doc_type: DEED
+doc_type_raw: {field: SaleValidityDescription1}
+consideration: SalePrice1
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelID, county_fips: "51161"}   # = va.roanoke_county.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e439b99c594f4bf598eb31268ca55c2d
+  summary: "Roanoke County (VA) ArcGIS Online item 'Parcels_Hosted' (owner wrayda; description: real property areas 'combined with assessing and tax information from CAMA and Tax systems'), public hosted feature service, no login, token or fee. accessInformation and licenseInfo are empty (read 2026-11-25); no resale, redistribution or mailing-list clause. The county withholds owner data for protected owners (OwnerInfoIsProtected). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

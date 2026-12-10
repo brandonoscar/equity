@@ -1,0 +1,29 @@
+source_id: tn.washington.last_sale
+state: TN
+county_fips: "47179"
+# Washington County TN parcel layer (the layer tn.washington.parcels reads; 61,532 rows, 61,159
+# with SALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it. SALEDATE is
+# MM/DD/YYYY text, DEEDBKPG the deed book/page ('R1106/I3453'). The V_* columns (the last valid
+# sale) are not read. No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, the price as consideration (0 or blank = none), linked to 47179-<GISLINK>:
+# the tn.washington.parcels key.
+api: arcgis
+layer_url: https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, GISLINK, SALEDATE, PRICE, DEEDBKPG, SALELABEL]
+date_field: SALEDATE
+date_format: {SALEDATE: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [GISLINK, SALEDATE]
+doc_type: DEED
+doc_type_raw: {field: SALELABEL}
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GISLINK, county_fips: "47179"}   # = tn.washington.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=25ef68648dd048a2b1a8ee7ad499eb37
+  summary: "Washington County, TN ArcGIS org (item owner WashCoTNZoning), item 'Parcels', public hosted feature service, no login, token or fee; data last updated 2026-11-24. Item licenseInfo and accessInformation empty (read 2026-11-24); no use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

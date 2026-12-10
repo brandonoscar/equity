@@ -1,0 +1,181 @@
+{
+ "layer": "https://services1.arcgis.com/kleO5B3qko1eLO4Z/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DEEDBKPG1": "1249/333",
+   "OBJECTID": 13,
+   "PIDN": "074.00-15-004.00",
+   "SALEDATE1": "11/20/2025",
+   "SALEPRICE1": 0
+  },
+  {
+   "DEEDBKPG1": "446/12",
+   "OBJECTID": 20,
+   "PIDN": "074.00-07-010.00",
+   "SALEDATE1": "03/07/2025",
+   "SALEPRICE1": 1
+  },
+  {
+   "DEEDBKPG1": null,
+   "OBJECTID": 47,
+   "PIDN": "075.00-04-129.00",
+   "SALEDATE1": "03/07/2025",
+   "SALEPRICE1": 5000
+  },
+  {
+   "DEEDBKPG1": "1247/643",
+   "OBJECTID": 59,
+   "PIDN": "051.00-05-174.00",
+   "SALEDATE1": "10/28/2025",
+   "SALEPRICE1": 1
+  },
+  {
+   "DEEDBKPG1": "1241/33",
+   "OBJECTID": 67,
+   "PIDN": "039.00-02-182.00",
+   "SALEDATE1": "06/17/2025",
+   "SALEPRICE1": 1
+  },
+  {
+   "DEEDBKPG1": "1243/617",
+   "OBJECTID": 100,
+   "PIDN": "026.00-00-018.11",
+   "SALEDATE1": "08/06/2025",
+   "SALEPRICE1": 25000
+  },
+  {
+   "DEEDBKPG1": "1247/596",
+   "OBJECTID": 130,
+   "PIDN": "061.00-36-202.01",
+   "SALEDATE1": "10/28/2025",
+   "SALEPRICE1": 350000
+  },
+  {
+   "DEEDBKPG1": "1246/222",
+   "OBJECTID": 132,
+   "PIDN": "078.01-21-303.14",
+   "SALEDATE1": "09/29/2025",
+   "SALEPRICE1": 240611
+  },
+  {
+   "DEEDBKPG1": "1233/793",
+   "OBJECTID": 139,
+   "PIDN": "051.00-05-022.00",
+   "SALEDATE1": "01/10/2025",
+   "SALEPRICE1": 470000
+  },
+  {
+   "DEEDBKPG1": "1235/245",
+   "OBJECTID": 158,
+   "PIDN": "050.00-16-026.00",
+   "SALEDATE1": "02/12/2025",
+   "SALEPRICE1": 440000
+  },
+  {
+   "DEEDBKPG1": "1244/247",
+   "OBJECTID": 173,
+   "PIDN": "062.00-34-102.24",
+   "SALEDATE1": "08/19/2025",
+   "SALEPRICE1": 0
+  },
+  {
+   "DEEDBKPG1": "1237/128",
+   "OBJECTID": 194,
+   "PIDN": "062.00-35-041.00",
+   "SALEDATE1": "03/27/2025",
+   "SALEPRICE1": 383000
+  },
+  {
+   "DEEDBKPG1": "1244/117",
+   "OBJECTID": 225,
+   "PIDN": "056.00-00-014.12",
+   "SALEDATE1": "08/15/2025",
+   "SALEPRICE1": 1
+  },
+  {
+   "DEEDBKPG1": "1246/336",
+   "OBJECTID": 252,
+   "PIDN": "051.00-15-000.04",
+   "SALEDATE1": "10/01/2025",
+   "SALEPRICE1": 1
+  },
+  {
+   "DEEDBKPG1": "1237/692",
+   "OBJECTID": 268,
+   "PIDN": "035.00-10-017.02",
+   "SALEDATE1": "04/03/2025",
+   "SALEPRICE1": 29040000
+  },
+  {
+   "DEEDBKPG1": "1236/843",
+   "OBJECTID": 358,
+   "PIDN": "049.00-11-115.00",
+   "SALEDATE1": "03/21/2025",
+   "SALEPRICE1": 259900
+  },
+  {
+   "DEEDBKPG1": "1238/446",
+   "OBJECTID": 359,
+   "PIDN": "076.00-05-007.00",
+   "SALEDATE1": "04/25/2025",
+   "SALEPRICE1": 1
+  },
+  {
+   "DEEDBKPG1": "455/303",
+   "OBJECTID": 372,
+   "PIDN": "078.08-10-012.00",
+   "SALEDATE1": "06/20/2025",
+   "SALEPRICE1": 0
+  },
+  {
+   "DEEDBKPG1": "1239/29",
+   "OBJECTID": 377,
+   "PIDN": "051.01-11-239.01",
+   "SALEDATE1": "05/08/2025",
+   "SALEPRICE1": 272700
+  },
+  {
+   "DEEDBKPG1": "1235/532",
+   "OBJECTID": 378,
+   "PIDN": "035.00-04-337.00",
+   "SALEDATE1": "02/20/2025",
+   "SALEPRICE1": 315000
+  },
+  {
+   "DEEDBKPG1": "1252/348",
+   "OBJECTID": 386,
+   "PIDN": "028.00-00-024.10",
+   "SALEDATE1": "10/10/2025",
+   "SALEPRICE1": 365000
+  },
+  {
+   "DEEDBKPG1": "1244/735",
+   "OBJECTID": 429,
+   "PIDN": "039.00-02-490.00",
+   "SALEDATE1": "08/29/2025",
+   "SALEPRICE1": 355000
+  },
+  {
+   "DEEDBKPG1": "1240/657",
+   "OBJECTID": 447,
+   "PIDN": "049.00-11-137.00",
+   "SALEDATE1": "06/11/2025",
+   "SALEPRICE1": 230000
+  },
+  {
+   "DEEDBKPG1": "1235/876",
+   "OBJECTID": 498,
+   "PIDN": "062.00-29-102.00",
+   "SALEDATE1": "02/27/2025",
+   "SALEPRICE1": 275000
+  },
+  {
+   "DEEDBKPG1": "1251/320",
+   "OBJECTID": 501,
+   "PIDN": "051.05-15-655.00",
+   "SALEDATE1": "12/18/2025",
+   "SALEPRICE1": 372389
+  }
+ ],
+ "where": "(SALEDATE1 LIKE '%/2025 %' OR SALEDATE1 LIKE '%/2025')"
+}

@@ -1,0 +1,28 @@
+source_id: sc.lexington.last_sale
+state: SC
+county_fips: "45063"
+# Lexington County SC parcel layer (the layer sc.lexington.parcels reads; 147,217 rows, 147,082
+# with SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it.
+# CAMA_DeedBook / CAMA_DeedPage are the deed book and page as the assessor's CAMA keeps them.
+# No seller or buyer is published. One DEED instrument per parcel and sale date, no parties,
+# the price as consideration (0 or blank = none), linked to 45063-<TMS>: the
+# sc.lexington.parcels key.
+api: arcgis
+layer_url: https://maps.lex-co.com/agstserver/rest/services/Property/MapServer/4
+order_by: [OBJECTID]
+select: [OBJECTID, TMS, SaleDate, SalePrice, CAMA_DeedBook, CAMA_DeedPage]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [TMS, SaleDate]
+doc_type: DEED
+doc_type_raw: Lexington County SC assessor last sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: TMS, county_fips: "45063"}   # = sc.lexington.parcels parcel_id
+terms:
+  url: https://maps.lex-co.com/agstserver/rest/services/Property/MapServer
+  summary: "Lexington County (SC) public ArcGIS Server (maps.lex-co.com/agstserver), service Property, layer Parcels; anonymous REST queries, no login, token or fee. No copyrightText, description, licence or use-constraint text in the service or layer metadata (read 2026-11-25); no resale, redistribution or mailing-list clause found. maps.lex-co.com/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

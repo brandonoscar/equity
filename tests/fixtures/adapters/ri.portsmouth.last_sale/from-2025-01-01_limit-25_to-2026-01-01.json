@@ -1,0 +1,181 @@
+{
+ "layer": "https://services8.arcgis.com/eBM1JW3Jf2fRLgz7/arcgis/rest/services/AxisGISDataSync/FeatureServer/0",
+ "rows": [
+  {
+   "Book": "2250-100",
+   "CamaFullNumber": "49-48",
+   "OBJECTID1": 10,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-02-24                    "
+  },
+  {
+   "Book": "2288-109",
+   "CamaFullNumber": "51-98",
+   "OBJECTID1": 38,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-12-29                    "
+  },
+  {
+   "Book": "2275-115",
+   "CamaFullNumber": "52-4L",
+   "OBJECTID1": 42,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-09-23                    "
+  },
+  {
+   "Book": "2259-117",
+   "CamaFullNumber": "51-231",
+   "OBJECTID1": 44,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-05-14                    "
+  },
+  {
+   "Book": "2252-199",
+   "CamaFullNumber": "48-65",
+   "OBJECTID1": 55,
+   "PRICE": "1225000                       ",
+   "SALE_DATE": "2025-03-20                    "
+  },
+  {
+   "Book": "2253-194",
+   "CamaFullNumber": "52-4H",
+   "OBJECTID1": 67,
+   "PRICE": "1295000                       ",
+   "SALE_DATE": "2025-03-28                    "
+  },
+  {
+   "Book": "2284-269",
+   "CamaFullNumber": "48-19C",
+   "OBJECTID1": 127,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-12-01                    "
+  },
+  {
+   "Book": "2273-101",
+   "CamaFullNumber": "51-223",
+   "OBJECTID1": 131,
+   "PRICE": "735000                        ",
+   "SALE_DATE": "2025-09-05                    "
+  },
+  {
+   "Book": "2265-225",
+   "CamaFullNumber": "51-187",
+   "OBJECTID1": 186,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-07-01                    "
+  },
+  {
+   "Book": "2285-200",
+   "CamaFullNumber": "49-81",
+   "OBJECTID1": 192,
+   "PRICE": "537500                        ",
+   "SALE_DATE": "2025-12-05                    "
+  },
+  {
+   "Book": "2287-200",
+   "CamaFullNumber": "49-40",
+   "OBJECTID1": 193,
+   "PRICE": "910000                        ",
+   "SALE_DATE": "2025-12-18                    "
+  },
+  {
+   "Book": "2275-209",
+   "CamaFullNumber": "51-120",
+   "OBJECTID1": 207,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-09-23                    "
+  },
+  {
+   "Book": "2251-201",
+   "CamaFullNumber": "51-156",
+   "OBJECTID1": 219,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-03-06                    "
+  },
+  {
+   "Book": "2246-320",
+   "CamaFullNumber": "49-37",
+   "OBJECTID1": 223,
+   "PRICE": "1050000                       ",
+   "SALE_DATE": "2025-01-17                    "
+  },
+  {
+   "Book": "2261-240",
+   "CamaFullNumber": "52-40",
+   "OBJECTID1": 236,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-06-03                    "
+  },
+  {
+   "Book": "2258-25",
+   "CamaFullNumber": "48-15",
+   "OBJECTID1": 270,
+   "PRICE": "650000                        ",
+   "SALE_DATE": "2025-05-01                    "
+  },
+  {
+   "Book": "2281-74",
+   "CamaFullNumber": "48B-33",
+   "OBJECTID1": 283,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-10-30                    "
+  },
+  {
+   "Book": "2265-269",
+   "CamaFullNumber": "51-126",
+   "OBJECTID1": 286,
+   "PRICE": "529000                        ",
+   "SALE_DATE": "2025-07-03                    "
+  },
+  {
+   "Book": "1-1",
+   "CamaFullNumber": "51-149",
+   "OBJECTID1": 288,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-04-01                    "
+  },
+  {
+   "Book": "2260-336",
+   "CamaFullNumber": "42-91",
+   "OBJECTID1": 297,
+   "PRICE": "1000000                       ",
+   "SALE_DATE": "2025-05-29                    "
+  },
+  {
+   "Book": "2287-330",
+   "CamaFullNumber": "49-13",
+   "OBJECTID1": 310,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-12-23                    "
+  },
+  {
+   "Book": "2274-77",
+   "CamaFullNumber": "51T-67",
+   "OBJECTID1": 346,
+   "PRICE": "320000                        ",
+   "SALE_DATE": "2025-09-12                    "
+  },
+  {
+   "Book": "2269-283",
+   "CamaFullNumber": "51T-32",
+   "OBJECTID1": 404,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-08-07                    "
+  },
+  {
+   "Book": "2275-207",
+   "CamaFullNumber": "51T-63",
+   "OBJECTID1": 405,
+   "PRICE": "0                             ",
+   "SALE_DATE": "2025-09-23                    "
+  },
+  {
+   "Book": "2265-309",
+   "CamaFullNumber": "51T-132",
+   "OBJECTID1": 406,
+   "PRICE": "90000                         ",
+   "SALE_DATE": "2025-07-03                    "
+  }
+ ],
+ "where": "SALE_DATE >= '2025-01-01' AND SALE_DATE < '2026-01-01'"
+}

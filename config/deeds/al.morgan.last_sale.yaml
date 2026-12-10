@@ -1,0 +1,28 @@
+source_id: al.morgan.last_sale
+state: AL
+county_fips: "01103"
+# Morgan County AL parcel layer (the layer al.morgan.parcels reads; 76,972 rows, 73,864 with
+# LastSalesDate on 2026-12-10): each parcel's latest sale as the layer carries it. LastDeed is
+# the deed reference ('2024-8775-1'; Book1 / Page1 are mostly blank), UseOnSales the assessor's
+# use-in-sales-study flag. No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, the price as consideration (0 or blank = none), linked to 01103-<PID>:
+# the al.morgan.parcels key.
+api: arcgis
+layer_url: https://al52portal.kcsgis.com/al52server/rest/services/Mapping/Morgan_Public_ISV/MapServer/132
+order_by: [OBJECTID]
+select: [OBJECTID, PID, LastSalesDate, SoldTotalPrice, LastDeed, Book1, Page1, UseOnSales]
+date_field: LastSalesDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PID, LastSalesDate]
+doc_type: DEED
+doc_type_raw: Morgan County AL assessor last sale
+consideration: SoldTotalPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PID, county_fips: "01103"}   # = al.morgan.parcels parcel_id
+terms:
+  url: https://al52portal.kcsgis.com/al52server/rest/services/Mapping/Morgan_Public_ISV/MapServer
+  summary: "Layer 132 'Parcels' of the Revenue Commission's public interactive viewer service (Morgan_Public_ISV). Morgan County (AL) Revenue Commission tax-parcel map service on the county's public ArcGIS Server, hosted by its mapping contractor KCS (al52portal.kcsgis.com; copyrightText 'KCS'; keywords 'Alabama,Morgan,County,Revenue,GIS'), public, no login, token or fee. No license, use-constraint or disclaimer text in the service metadata (read 2026-11-24); no resale, redistribution or mailing-list clause found. al52portal.kcsgis.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

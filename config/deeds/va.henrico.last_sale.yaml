@@ -1,0 +1,28 @@
+source_id: va.henrico.last_sale
+state: VA
+county_fips: "51087"
+# Henrico County VA parcel layer (the layer va.henrico.parcels reads; 124,457 rows, 124,391
+# with LAST_SALE_DATE on 2026-12-10): each parcel's latest sale as the layer carries it.
+# va.henrico.parcels already writes this deed (book, page, date) with no price; this source
+# adds the price. SALE_CLASSIFICATION_CODE is kept as doc_type_raw. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 51087-<CAMA_GPIN>: the va.henrico.parcels key.
+api: arcgis
+layer_url: https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, CAMA_GPIN, LAST_SALE_DATE, LAST_SALE_PRICE, DEED_BOOK, DEED_PAGE, SALE_CLASSIFICATION_CODE]
+date_field: LAST_SALE_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [CAMA_GPIN, LAST_SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: SALE_CLASSIFICATION_CODE}
+consideration: LAST_SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CAMA_GPIN, county_fips: "51087"}   # = va.henrico.parcels parcel_id
+terms:
+  url: https://henrico.gov/transparency/terms-of-use/
+  summary: "Henrico County GIS (ArcGIS Enterprise portal.henrico.gov, item 'Tax Parcels and CAMA Data External', owner GISOffice, modified 2026-07-30), public feature service, no login, token or fee. Item licenseInfo (read 2026-12-02): the County 'does not warrant that the information is accurate, complete, or timely, and the data is offered for general information' and points to the full Terms of Use at henrico.gov/transparency/terms-of-use (read 2026-12-02): viewing or downloading the Data is acceptance; 'as is' and 'as available', no liability for Derivative Work; the County may modify or discontinue the Data and may 'terminate any display or distribution of any of the Data or Derivative Work for any reason, including ... a violation of these Terms of Use'. No license grant, and no resale, redistribution, commercial-use or mailing-list clause. portal.henrico.gov/robots.txt answers HTTP 404 (RFC 9309: no rules); henrico.gov/robots.txt (200) disallows only /wp-admin/, /wp-includes/, /cgi-bin/, /tmp/ and /sme/. gis.henrico.us (the older OpenData MapServer) did not connect on 2026-12-02 (proxy 502) and is not used."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

@@ -1,0 +1,28 @@
+source_id: oh.fairfield.last_sale
+state: OH
+county_fips: "39045"
+# Fairfield County OH parcel layer (the layer oh.fairfield.parcels reads; 75,141 rows, 69,468
+# with SALEDT on 2026-12-10): each parcel's latest sale as the layer carries it. INSTRUNO is
+# the Recorder's instrument number (BOOK / PAGE on older deeds), RECORDDT the recording date;
+# SALEVAL (the auditor's sale validity code) is kept as doc_type_raw. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 39045-<PARID>: the oh.fairfield.parcels key.
+api: arcgis
+layer_url: https://services2.arcgis.com/L7YSCDUQyC7Biss6/ArcGIS/rest/services/ParcelBoundaries/FeatureServer/0
+order_by: [FID]
+select: [FID, PARID, SALEDT, PRICE, INSTRUNO, BOOK, PAGE, RECORDDT, SALETYPE, SALEVAL]
+date_field: SALEDT
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARID, SALEDT]
+doc_type: DEED
+doc_type_raw: {field: SALEVAL}
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARID, county_fips: "39045"}   # = oh.fairfield.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a1530640c0c9449494c87be6e79c437a
+  summary: "Item 'ParcelBoundariesAGOL' (owner CurtTruax; description 'Fairfield County Open Data, Parcel Boundaries for use in AGOL') in the ArcGIS org shared by Fairfield County and the City of Lancaster (OH), public hosted feature service, no login, token or fee; data last edited 2026-11-23. licenseInfo (read 2026-11-24): Fairfield County disclaimer ('provided as is and for reference only', 'use of Fairfield County's data is at the user's sole risk', no warranty); no resale, redistribution or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "layer": "https://services9.arcgis.com/9TS9JAXFNg3gQQuK/arcgis/rest/services/Tuscarawas_County_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Considerat": 350000,
+   "Date_Conve": "1/29/2025 12:00:00 AM",
+   "Deed_Page": "2268",
+   "Deed_Volum": "1665",
+   "OBJECTID": 4,
+   "Parcel_Num": "01-00006-001"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "6/24/2025 12:00:00 AM",
+   "Deed_Page": "3610",
+   "Deed_Volum": "1670",
+   "OBJECTID": 53,
+   "Parcel_Num": "01-00066-000"
+  },
+  {
+   "Considerat": 220000,
+   "Date_Conve": "8/1/2025 12:00:00 AM",
+   "Deed_Page": "71",
+   "Deed_Volum": "1672",
+   "OBJECTID": 55,
+   "Parcel_Num": "01-00071-000"
+  },
+  {
+   "Considerat": 31345,
+   "Date_Conve": "1/28/2025 12:00:00 AM",
+   "Deed_Page": "1936",
+   "Deed_Volum": "1665",
+   "OBJECTID": 82,
+   "Parcel_Num": "01-00105-001"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "12/17/2025 12:00:00 AM",
+   "Deed_Page": "4684",
+   "Deed_Volum": "1677",
+   "OBJECTID": 83,
+   "Parcel_Num": "01-00108-000"
+  },
+  {
+   "Considerat": 53500,
+   "Date_Conve": "3/28/2025 12:00:00 AM",
+   "Deed_Page": "2604",
+   "Deed_Volum": "1667",
+   "OBJECTID": 87,
+   "Parcel_Num": "01-00114-000"
+  },
+  {
+   "Considerat": 236000,
+   "Date_Conve": "9/26/2025 12:00:00 AM",
+   "Deed_Page": " ",
+   "Deed_Volum": " ",
+   "OBJECTID": 99,
+   "Parcel_Num": "01-00127-001"
+  },
+  {
+   "Considerat": 180000,
+   "Date_Conve": "12/12/2025 12:00:00 AM",
+   "Deed_Page": "1549",
+   "Deed_Volum": "1677",
+   "OBJECTID": 127,
+   "Parcel_Num": "01-00158-004"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "3/24/2025 12:00:00 AM",
+   "Deed_Page": "1590",
+   "Deed_Volum": "1667",
+   "OBJECTID": 132,
+   "Parcel_Num": "01-00161-002"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "3/24/2025 12:00:00 AM",
+   "Deed_Page": "1590",
+   "Deed_Volum": "1667",
+   "OBJECTID": 134,
+   "Parcel_Num": "01-00161-005"
+  },
+  {
+   "Considerat": 190000,
+   "Date_Conve": "3/4/2025 12:00:00 AM",
+   "Deed_Page": "3432",
+   "Deed_Volum": "1666",
+   "OBJECTID": 187,
+   "Parcel_Num": "01-00199-000"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "11/20/2025 12:00:00 AM",
+   "Deed_Page": "2925",
+   "Deed_Volum": "1676",
+   "OBJECTID": 220,
+   "Parcel_Num": "01-00233-003"
+  },
+  {
+   "Considerat": 283700,
+   "Date_Conve": "1/29/2025 12:00:00 AM",
+   "Deed_Page": "2281",
+   "Deed_Volum": "1665",
+   "OBJECTID": 257,
+   "Parcel_Num": "01-00264-000"
+  },
+  {
+   "Considerat": 300000,
+   "Date_Conve": "10/15/2025 12:00:00 AM",
+   "Deed_Page": "5562",
+   "Deed_Volum": "1674",
+   "OBJECTID": 393,
+   "Parcel_Num": "01-00399-000"
+  },
+  {
+   "Considerat": 300000,
+   "Date_Conve": "10/15/2025 12:00:00 AM",
+   "Deed_Page": "5562",
+   "Deed_Volum": "1674",
+   "OBJECTID": 394,
+   "Parcel_Num": "01-00400-000"
+  },
+  {
+   "Considerat": 5000,
+   "Date_Conve": "9/22/2025 12:00:00 AM",
+   "Deed_Page": "363",
+   "Deed_Volum": "1674",
+   "OBJECTID": 398,
+   "Parcel_Num": "01-00406-000"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "3/24/2025 12:00:00 AM",
+   "Deed_Page": "1599",
+   "Deed_Volum": "1667",
+   "OBJECTID": 491,
+   "Parcel_Num": "01-00526-002"
+  },
+  {
+   "Considerat": 1016000,
+   "Date_Conve": "12/8/2025 12:00:00 AM",
+   "Deed_Page": "343",
+   "Deed_Volum": "1677",
+   "OBJECTID": 503,
+   "Parcel_Num": "01-00534-001"
+  },
+  {
+   "Considerat": 47400,
+   "Date_Conve": "2/10/2025 12:00:00 AM",
+   "Deed_Page": "4285",
+   "Deed_Volum": "1665",
+   "OBJECTID": 532,
+   "Parcel_Num": "01-00575-003"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "2/4/2025 12:00:00 AM",
+   "Deed_Page": "3167",
+   "Deed_Volum": "1665",
+   "OBJECTID": 550,
+   "Parcel_Num": "01-00637-001"
+  },
+  {
+   "Considerat": 225000,
+   "Date_Conve": "11/10/2025 12:00:00 AM",
+   "Deed_Page": "256",
+   "Deed_Volum": "1676",
+   "OBJECTID": 604,
+   "Parcel_Num": "01-00694-000"
+  },
+  {
+   "Considerat": 300000,
+   "Date_Conve": "3/31/2025 12:00:00 AM",
+   "Deed_Page": "2763",
+   "Deed_Volum": "1667",
+   "OBJECTID": 605,
+   "Parcel_Num": "01-00695-000"
+  },
+  {
+   "Considerat": 265000,
+   "Date_Conve": "4/17/2025 12:00:00 AM",
+   "Deed_Page": "213",
+   "Deed_Volum": "1668",
+   "OBJECTID": 613,
+   "Parcel_Num": "01-00713-000"
+  },
+  {
+   "Considerat": 225000,
+   "Date_Conve": "11/10/2025 12:00:00 AM",
+   "Deed_Page": "256",
+   "Deed_Volum": "1676",
+   "OBJECTID": 622,
+   "Parcel_Num": "01-00781-000"
+  },
+  {
+   "Considerat": 0,
+   "Date_Conve": "1/30/2025 12:00:00 AM",
+   "Deed_Page": "2303",
+   "Deed_Volum": "1665",
+   "OBJECTID": 757,
+   "Parcel_Num": "01-00944-002"
+  }
+ ],
+ "where": "(Date_Conve LIKE '%/2025 %' OR Date_Conve LIKE '%/2025')"
+}

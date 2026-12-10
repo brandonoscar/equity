@@ -1,0 +1,29 @@
+source_id: sc.greenville.last_sale
+state: SC
+county_fips: "45045"
+# Greenville County SC parcel layer (the layer sc.greenville.parcels reads; 244,932 rows,
+# 244,932 with DEEDDATE on 2026-12-10): each parcel's latest sale as the layer carries it.
+# DEEDDATE is the current deed's date, SLPRICE its sale price, CUBOOK / CUPAGE its book and
+# page. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 45045-<PIN>: the
+# sc.greenville.parcels key.
+api: arcgis
+layer_url: https://www.gcgis.org/arcgis3/rest/services/GreenvilleNJ/Tax_Parcel_Search_and_Select/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, DEEDDATE, SLPRICE, CUBOOK, CUPAGE]
+date_field: DEEDDATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIN, DEEDDATE]
+doc_type: DEED
+doc_type_raw: Greenville County SC assessor last sale
+consideration: SLPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "45045"}   # = sc.greenville.parcels parcel_id
+use_restrictions: [no_resale]
+terms:
+  url: https://www.gcgis.org/AccessDistribution.html
+  summary: "Greenville County SC GIS Division, public tax-parcel search service (GreenvilleNJ/Tax_Parcel_Search_and_Select, used by the county mapping application). Free, no login, 244,748 rows on 2026-11-16 (VERDATE 2026-11-14). No license text on the service. The county also sells the GIS landbase; its Data Release Agreement for purchased data says the data 'shall not be copied, reproduced or used in any form by any party other than Requestor/User ... and shall not be sold or distributed by any party', so no_resale is recorded conservatively."
+  checked_on: 2026-11-16
+  robots_checked_on: 2026-11-16
+  cost_model: free

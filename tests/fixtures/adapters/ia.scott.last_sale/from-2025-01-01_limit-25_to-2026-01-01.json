@@ -1,0 +1,206 @@
+{
+ "layer": "https://services.arcgis.com/ovln19YRWV44nBqV/arcgis/rest/services/Cadastral/FeatureServer/3",
+ "rows": [
+  {
+   "DeedDoc": "2025015788",
+   "Instr_Number": "",
+   "OBJECTID": 3,
+   "PIN": "952739107",
+   "SaleDate": 1754524800000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025017372",
+   "Instr_Number": null,
+   "OBJECTID": 60,
+   "PIN": "931056110",
+   "SaleDate": 1756339200000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025000749",
+   "Instr_Number": "",
+   "OBJECTID": 75,
+   "PIN": "842830144",
+   "SaleDate": 1735776000000,
+   "SalePrice": 163000
+  },
+  {
+   "DeedDoc": "2025023441",
+   "Instr_Number": null,
+   "OBJECTID": 190,
+   "PIN": "921549001",
+   "SaleDate": 1760313600000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025020298",
+   "Instr_Number": "",
+   "OBJECTID": 214,
+   "PIN": "840953507",
+   "SaleDate": 1758585600000,
+   "SalePrice": 425000
+  },
+  {
+   "DeedDoc": "2025025473",
+   "Instr_Number": null,
+   "OBJECTID": 260,
+   "PIN": "931155201",
+   "SaleDate": 1766016000000,
+   "SalePrice": 4900000
+  },
+  {
+   "DeedDoc": "2025004490",
+   "Instr_Number": "202100040864",
+   "OBJECTID": 263,
+   "PIN": "8410379102",
+   "SaleDate": 1741305600000,
+   "SalePrice": 395000
+  },
+  {
+   "DeedDoc": "2025001617",
+   "Instr_Number": null,
+   "OBJECTID": 285,
+   "PIN": "932449312",
+   "SaleDate": 1737331200000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025015733",
+   "Instr_Number": "",
+   "OBJECTID": 305,
+   "PIN": "043103313",
+   "SaleDate": 1754265600000,
+   "SalePrice": 501255
+  },
+  {
+   "DeedDoc": "2025001297",
+   "Instr_Number": "",
+   "OBJECTID": 315,
+   "PIN": "84285210907",
+   "SaleDate": 1736467200000,
+   "SalePrice": 200000
+  },
+  {
+   "DeedDoc": "2025020372",
+   "Instr_Number": "",
+   "OBJECTID": 323,
+   "PIN": "043105138",
+   "SaleDate": 1760659200000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2026001447",
+   "Instr_Number": "",
+   "OBJECTID": 327,
+   "PIN": "841623224",
+   "SaleDate": 1765929600000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025015003",
+   "Instr_Number": "",
+   "OBJECTID": 353,
+   "PIN": "951005002",
+   "SaleDate": 1754006400000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025018579",
+   "Instr_Number": "",
+   "OBJECTID": 356,
+   "PIN": "8507551051",
+   "SaleDate": 1757980800000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025005046",
+   "Instr_Number": "",
+   "OBJECTID": 389,
+   "PIN": "850605112",
+   "SaleDate": 1739836800000,
+   "SalePrice": 235128
+  },
+  {
+   "DeedDoc": "2025023668",
+   "Instr_Number": "",
+   "OBJECTID": 408,
+   "PIN": "842249214",
+   "SaleDate": 1764547200000,
+   "SalePrice": 400531
+  },
+  {
+   "DeedDoc": "",
+   "Instr_Number": null,
+   "OBJECTID": 433,
+   "PIN": "821605003",
+   "SaleDate": 1741651200000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025006216",
+   "Instr_Number": "201700022888",
+   "OBJECTID": 499,
+   "PIN": "931449104",
+   "SaleDate": 1743033600000,
+   "SalePrice": 470000
+  },
+  {
+   "DeedDoc": "2025017411",
+   "Instr_Number": "",
+   "OBJECTID": 508,
+   "PIN": "842814309",
+   "SaleDate": 1756252800000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025015234",
+   "Instr_Number": "",
+   "OBJECTID": 511,
+   "PIN": "841723211",
+   "SaleDate": 1754265600000,
+   "SalePrice": 337500
+  },
+  {
+   "DeedDoc": "2025016650",
+   "Instr_Number": "",
+   "OBJECTID": 530,
+   "PIN": "842822402",
+   "SaleDate": 1756166400000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025016995",
+   "Instr_Number": "200700036700",
+   "OBJECTID": 549,
+   "PIN": "841421317",
+   "SaleDate": 1756425600000,
+   "SalePrice": 470000
+  },
+  {
+   "DeedDoc": "2025024708",
+   "Instr_Number": "",
+   "OBJECTID": 566,
+   "PIN": "84281812506",
+   "SaleDate": 1765756800000,
+   "SalePrice": 185000
+  },
+  {
+   "DeedDoc": "2025004958",
+   "Instr_Number": "",
+   "OBJECTID": 635,
+   "PIN": "841619258",
+   "SaleDate": 1742256000000,
+   "SalePrice": 0
+  },
+  {
+   "DeedDoc": "2025020316",
+   "Instr_Number": "",
+   "OBJECTID": 657,
+   "PIN": "840437701",
+   "SaleDate": 1760572800000,
+   "SalePrice": 0
+  }
+ ],
+ "where": "SaleDate >= DATE '2025-01-01' AND SaleDate < DATE '2026-01-01'"
+}
