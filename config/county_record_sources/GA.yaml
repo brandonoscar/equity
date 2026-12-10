@@ -1,0 +1,1105 @@
+state: GA
+checked_on: 2026-12-10
+note: "Georgia land records (warranty and quitclaim deeds, security deeds, cancellations, plats) and liens (fi.fa. on the General Execution Docket, materialman's, hospital and other liens) are recorded by the Clerk of Superior Court in each of the 159 counties, and every clerk sends index data and images to GSCCCA, which runs statewide Real Estate, Lien, Plat, PT-61 and UCC indexes; GSCCCA is therefore the statewide source for deeds, security deeds and recorded judgment liens. Its index search needs at least a free Limited account and images need a paid account; no free bulk or daily download of recorded documents was found anywhere in Georgia (no free_bulk source). Civil money judgments come from Superior, State and Magistrate Courts; online dockets vary by county (re:SearchGA, PeachCourt, county portals) and are mapped from the AOC e-access list on georgiacourts.gov. re:SearchGA (researchga.tylerhost.net) and its help center returned HTTP 403 to automated fetching on 2026-12-10, so its county list and fees come from search-engine snippets and county pages. The web search budget ran out mid-research, so courts the AOC page lists under an unnamed provider were not all identified, and counties with no entry fall back to the statewide GSCCCA sources."
+statewide:
+  deeds:
+    name: "GSCCCA (Georgia Superior Court Clerks' Cooperative Authority) - Georgia Consolidated Real Estate Index (all 159 counties)"
+    url: "https://search.gsccca.org/RealEstate/"
+    access: login
+    note: "Statewide index of the clerks' deed records, searchable by name or book/page by county, region or statewide; index from at least 1999-01-01 (some counties earlier, historical data still being added), images of all pages. Per GSCCCA's account comparison (https://account.gsccca.org/CompareAccounts.asp): a free 'Limited' account searches all indices (deed, lien, plat, PT-61, UCC, notary) but cannot view or print images; Single-Use $5.00 (4 hours) and Regular $14.95/month or Premium $29.95/month per user add image viewing/printing (printing $0.50/page); instrument-type and address search are premium. Whether a name search works with no account at all was not confirmed. No free daily real estate feed or bulk/data-purchase program found on gsccca.org; the free UCC Daily Search is for UCC filings only, and PT-61 (transfer tax form) Daily/Address search is premium. The PT-61 Index (name/document search) holds real estate transfer tax returns, a related sales record, not the deed itself."
+  mortgages:
+    name: "GSCCCA - Georgia Consolidated Real Estate Index (security deeds, cancellations)"
+    url: "https://search.gsccca.org/RealEstate/"
+    access: login
+    note: "Georgia uses security deeds (deeds to secure debt) rather than mortgages; they and their cancellations/transfers are recorded in the same Superior Court clerk real estate records and indexed in the same statewide index as deeds. Same account terms as deeds (free Limited account for index only, images paid). No bulk feed found."
+  judgments:
+    name: "GSCCCA - Georgia Consolidated Lien Index (General Execution Docket: fi.fa., writs; liens under O.C.G.A. 44-2-2)"
+    url: "https://search.gsccca.org/Lien/"
+    access: login
+    note: "Statewide index of the clerks' lien dockets (liens on land or personal property other than UCC) for all counties from at least 2004-01-01, searchable by name or book/page by county, region or statewide, with images. A money judgment binds the debtor's property but is not effective against bona fide purchasers unless the writ of fieri facias is entered on the General Execution Docket of the county where the land lies (O.C.G.A. 9-12-81), so recorded judgment liens are found here, not in court dockets. Same account terms as the real estate index (free Limited account: index only; images need a paid account). Court dockets themselves are county by county: the AOC e-access page (https://georgiacourts.gov/eaccess/) lists Superior/State Courts on re:SearchGA (Tyler) and PeachCourt, both needing an account; county entries below name them where found. Magistrate Courts (civil claims up to $15,000) mostly have no online docket found. No free bulk court or judgment dataset found."
+counties:
+  "13001":
+    name: Appling County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13003":
+    name: Atkinson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13005":
+    name: Bacon County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13007":
+    name: Baker County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13009":
+    name: Baldwin County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13011":
+    name: Banks County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13013":
+    name: Barrow County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13015":
+    name: Bartow County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13017":
+    name: Ben Hill County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13019":
+    name: Berrien County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13021":
+    name: Bibb County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior Court listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: AOC e-access page also lists State Court under PeachCourt.
+  "13023":
+    name: Bleckley County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13025":
+    name: Brantley County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13027":
+    name: Brooks County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13029":
+    name: Bryan County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13031":
+    name: Bulloch County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13033":
+    name: Burke County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13035":
+    name: Butts County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13037":
+    name: Calhoun County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13039":
+    name: Camden County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13043":
+    name: Candler County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13045":
+    name: Carroll County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+  "13047":
+    name: Catoosa County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13049":
+    name: Charlton County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13051":
+    name: Chatham County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13053":
+    name: Chattahoochee County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index. PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+  "13055":
+    name: Chattooga County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13057":
+    name: Cherokee County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13059":
+    name: Clarke County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13061":
+    name: Clay County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13063":
+    name: Clayton County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13065":
+    name: Clinch County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13067":
+    name: Cobb County
+    judgments:
+      name: "Cobb County State Court - Record Search (civil, traffic, misdemeanor)"
+      url: "https://courts.cobbcounty.gov/StateCourtRecordSearch/"
+      access: free_search
+      note: "Official State Court search, no login seen (accept a usage notice); civil cases filed from 1997-03-17 to current, updates available next day. Site says it is not for bulk downloads and building your own query URLs can get access permanently denied. Cobb Superior and State Courts are also listed under PeachCourt on the AOC e-access page (account needed). Magistrate Court records not confirmed online. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13069":
+    name: Coffee County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13071":
+    name: Colquitt County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13073":
+    name: Columbia County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13075":
+    name: Cook County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13077":
+    name: Coweta County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "State Court listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "AOC e-access page also lists Superior Court under an unnamed provider."
+  "13079":
+    name: Crawford County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13081":
+    name: Crisp County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13083":
+    name: Dade County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13085":
+    name: Dawson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13087":
+    name: Decatur County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13089":
+    name: DeKalb County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13091":
+    name: Dodge County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13093":
+    name: Dooly County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13095":
+    name: Dougherty County
+    judgments:
+      name: "Dougherty County Clerk of Court - civil and criminal case search (Tyler CMWS)"
+      url: "https://clerkofcourts.dougherty.ga.us/CourtsCMWS/"
+      access: login
+      note: "Linked from the clerk's official page (https://www.dougherty.ga.us/Courts/Clerk-of-Court) as the civil and criminal case search for Superior and State Courts; it opened to a user name/password page on 2026-12-10. Whether accounts are free or public guest access exists was not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "Clerk also runs its own Real Estate search (https://clerkofcourts.dougherty.ga.us/RESearch, login page seen 2026-12-10; a directory says remote access is free of charge, not confirmed). The GSCCCA statewide index remains the consolidated source for deeds and security deeds."
+  "13097":
+    name: Douglas County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13099":
+    name: Early County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13101":
+    name: Echols County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13103":
+    name: Effingham County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13105":
+    name: Elbert County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13107":
+    name: Emanuel County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13109":
+    name: Evans County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13111":
+    name: Fannin County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13113":
+    name: Fayette County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13115":
+    name: Floyd County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior Court listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13117":
+    name: Forsyth County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13119":
+    name: Franklin County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13121":
+    name: Fulton County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13123":
+    name: Gilmer County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13125":
+    name: Glascock County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13127":
+    name: Glynn County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13129":
+    name: Gordon County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13131":
+    name: Grady County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13133":
+    name: Greene County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13135":
+    name: Gwinnett County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13137":
+    name: Habersham County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13139":
+    name: Hall County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13141":
+    name: Hancock County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13143":
+    name: Haralson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13145":
+    name: Harris County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13147":
+    name: Hart County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13149":
+    name: Heard County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13151":
+    name: Henry County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "State Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "Henry Superior Court is listed under an unnamed provider on the AOC e-access page; directories point to a county Superior Court search at https://micropact.co.henry.ga.us/SuperiorSearch/ (returned an empty page to automated fetching on 2026-12-10, not confirmed). A directory says the clerk offers free remote access to real estate records (URL and terms not confirmed)."
+  "13153":
+    name: Houston County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "AOC e-access page also lists State Court under an unnamed provider. Also named among re:SearchGA participating counties in search-engine snippets of the portal's county list (portal blocked automated fetching), not confirmed."
+  "13155":
+    name: Irwin County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13157":
+    name: Jackson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13159":
+    name: Jasper County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13161":
+    name: Jeff Davis County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13163":
+    name: Jefferson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13165":
+    name: Jenkins County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13167":
+    name: Johnson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13169":
+    name: Jones County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13171":
+    name: Lamar County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13173":
+    name: Lanier County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13175":
+    name: Laurens County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13177":
+    name: Lee County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13179":
+    name: Liberty County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13181":
+    name: Lincoln County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13183":
+    name: Long County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13185":
+    name: Lowndes County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13187":
+    name: Lumpkin County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13189":
+    name: McDuffie County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13191":
+    name: McIntosh County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13193":
+    name: Macon County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13195":
+    name: Madison County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13197":
+    name: Marion County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13199":
+    name: Meriwether County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13201":
+    name: Miller County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13205":
+    name: Mitchell County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13207":
+    name: Monroe County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13209":
+    name: Montgomery County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13211":
+    name: Morgan County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13213":
+    name: Murray County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13215":
+    name: Muscogee County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "Muscogee was shown as 'coming soon' on one cached copy of the re:SearchGA county list."
+  "13217":
+    name: Newton County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13219":
+    name: Oconee County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index. PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+  "13221":
+    name: Oglethorpe County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13223":
+    name: Paulding County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13225":
+    name: Peach County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13227":
+    name: Pickens County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13229":
+    name: Pierce County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "Also named among re:SearchGA participating counties in search-engine snippets of the portal's county list (portal blocked automated fetching), not confirmed."
+  "13231":
+    name: Pike County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13233":
+    name: Polk County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13235":
+    name: Pulaski County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13237":
+    name: Putnam County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13239":
+    name: Quitman County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13241":
+    name: Rabun County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13243":
+    name: Randolph County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13245":
+    name: Richmond County
+    judgments:
+      name: "Augusta-Richmond County - Public Document Search (civil and criminal court case documents)"
+      url: "http://www.augustaga.gov/index.aspx?nid=421"
+      access: free_search
+      note: "Listed on the city's accessAugusta page (https://appweb2.augustaga.gov/CityWatch/access.htm) as a public 'Civil and Criminal Court Case document search'; the search page itself was not opened, so the courts covered, fees and login were not confirmed. Richmond Superior and State Courts are listed under an unnamed provider on the AOC e-access page. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13247":
+    name: Rockdale County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13249":
+    name: Schley County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13251":
+    name: Screven County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13253":
+    name: Seminole County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13255":
+    name: Spalding County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "Also named among re:SearchGA participating counties in search-engine snippets of the portal's county list (portal blocked automated fetching), not confirmed."
+  "13257":
+    name: Stephens County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13259":
+    name: Stewart County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13261":
+    name: Sumter County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13263":
+    name: Talbot County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13265":
+    name: Taliaferro County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13267":
+    name: Tattnall County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13269":
+    name: Taylor County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13271":
+    name: Telfair County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13273":
+    name: Terrell County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13275":
+    name: Thomas County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13277":
+    name: Tift County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13279":
+    name: Toombs County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+  "13281":
+    name: Towns County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13283":
+    name: Treutlen County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13285":
+    name: Troup County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13287":
+    name: Turner County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13289":
+    name: Twiggs County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13291":
+    name: Union County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13293":
+    name: Upson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13295":
+    name: Walker County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13297":
+    name: Walton County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13299":
+    name: Ware County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "State Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "AOC e-access page also lists Superior Court under an unnamed provider."
+  "13301":
+    name: Warren County
+    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+  "13303":
+    name: Washington County
+    judgments:
+      name: "re:SearchGA (Tyler Technologies) - multi-county court case search"
+      url: "https://researchga.tylerhost.net/CourtRecordsSearch/Home#!/home"
+      access: login
+      note: "Not on re:SearchGA's row of the AOC e-access page (which lists this county's courts under an unnamed provider), but named among re:SearchGA's participating counties on the portal's own county list as indexed by search engines. Participation not confirmed: the portal returned HTTP 403 to automated fetching on 2026-12-10. Free registered account needed per county clerk pages. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13305":
+    name: Wayne County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13307":
+    name: Webster County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13309":
+    name: Wheeler County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13311":
+    name: White County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+  "13313":
+    name: Whitfield County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13315":
+    name: Wilcox County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13317":
+    name: Wilkes County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13319":
+    name: Wilkinson County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+  "13321":
+    name: Worth County
+    judgments:
+      name: "PeachCourt - e-filing and court records access portal (GreenCourt)"
+      url: "https://peachcourt.com/Account/Access"
+      access: login
+      note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
