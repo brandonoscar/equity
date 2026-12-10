@@ -438,3 +438,15 @@ def test_clarke_excess_funds_fixture_holds_the_unclaimed_balance() -> None:
     assert len(recs) == 15
     lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
     assert "13059-172B3B006A" in lots  # '... / 172B3 B006A' = ga.clarke.parcels PARCEL_NO
+
+
+def test_stanislaus_excess_proceeds_fixture_keeps_sold_parcels_with_excess() -> None:
+    out = _fixture_rows("ca.stanislaus.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 6 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-05-20"}  # 'MAY 18 - MAY 20, 2026'
+    assert sum(r["principal_amount"] for r in inst) == Decimal("699444.78")  # the list's total
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "06099-021-089-043-000" in lots
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}

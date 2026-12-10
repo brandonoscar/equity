@@ -1,0 +1,65 @@
+{
+ "rows": [
+  {
+   "apn": "021-089-043-000",
+   "excess_proceeds": "$ 294,637.07",
+   "item_no": "2",
+   "last_assessee": "TESTOWNER 695A74",
+   "minimum_bid": "$ 111,800.00",
+   "sale_ended": "2026-05-20",
+   "sale_price": "$ 406,500.00",
+   "situs": "TESTOWNER 1CD9A6"
+  },
+  {
+   "apn": "038-037-040-000",
+   "excess_proceeds": "$ 117,300.00",
+   "item_no": "5",
+   "last_assessee": "TESTOWNER 822428",
+   "minimum_bid": "$ 3,100.00",
+   "sale_ended": "2026-05-20",
+   "sale_price": "$ 120,500.00",
+   "situs": "TESTOWNER 75A789"
+  },
+  {
+   "apn": "045-064-073-000",
+   "excess_proceeds": "$ 56,961.56",
+   "item_no": "7",
+   "last_assessee": "TESTOWNER B8452F",
+   "minimum_bid": "$ 9,900.00",
+   "sale_ended": "2026-05-20",
+   "sale_price": "$ 67,000.00",
+   "situs": "TESTOWNER B36AC0"
+  },
+  {
+   "apn": "116-008-005-000",
+   "excess_proceeds": "$ 43,999.67",
+   "item_no": "11",
+   "last_assessee": "TESTOWNER 372F44",
+   "minimum_bid": "$ 103,400.00",
+   "sale_ended": "2026-05-20",
+   "sale_price": "$ 147,000.00",
+   "situs": "TESTOWNER 15E154"
+  },
+  {
+   "apn": "132-004-020-000",
+   "excess_proceeds": "$ 158,850.15",
+   "item_no": "12",
+   "last_assessee": "TESTOWNER 22CB11",
+   "minimum_bid": "$ 41,300.00",
+   "sale_ended": "2026-05-20",
+   "sale_price": "$ 200,500.00",
+   "situs": "TESTOWNER E9E670"
+  },
+  {
+   "apn": "133-010-001-000",
+   "excess_proceeds": "$ 27,696.33",
+   "item_no": "14",
+   "last_assessee": "TESTOWNER 531AE9",
+   "minimum_bid": "$ 2,400.00",
+   "sale_ended": "2026-05-20",
+   "sale_price": "$ 30,000.00",
+   "situs": "TESTOWNER 62E19D"
+  }
+ ],
+ "url": "https://www.stancounty.com/tr-tax/pdf/May2026ExcessProceedsAvailable-website.pdf"
+}
