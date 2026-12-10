@@ -1,0 +1,222 @@
+state: ME
+checked_on: 2026-12-10
+note: "Maine records deeds, mortgages, discharges and execution liens with a county Registry of Deeds: 16 counties, 18 registries (Aroostook has separate Northern (Fort Kent) and Southern (Houlton) registry districts; Oxford's former Western district in Fryeburg has been a subregistry of the Oxford County registry since 2019-01-01 under PL 2017 c. 330). The Maine Registers of Deeds Association site https://maineregistryofdeeds.com/ links every registry's own search; it is a link list, not a combined index. Vendors per that list and county pages on 2026-12-10: SearchIQS (York, Cumberland, Oxford, Franklin, Piscataquis, Washington, Lincoln, Knox, Waldo, Aroostook North and South; Somerset also linked there), ALIS web systems (Penobscot, Androscoggin), Kofile CountyFusion (Kennebec), Harris Acclaim (Hancock), Fidlar AVA/Laredo/Tapestry (Sagadahoc), Avenu uslandrecords.com (linked for Cumberland and Somerset). Statute 33 MRS 751(14-E): no charge for the first 400 electronic images a person acquires per calendar year from a registry website, then 50 cents per image, printed images $1; 751(14-D): a registry that agrees may sell downloads of 1,000 or more consecutive images at 25 cents per image under a written agreement (paid bulk images, not a free index). No free bulk download of any registry index or of statewide deed data was found: Maine Revenue Services has a free one-at-a-time public lookup of Real Estate Transfer Tax Declarations (address not confirmed) and no public export was found; the Secretary of State's bulk data via InforME covers corporations and UCC only and is paid. A money judgment becomes a lien on real estate only when the execution (or attested copy) is filed in the registry of deeds within 3 years of issuance (14 MRS 4651-A), so execution liens are in the same registry indexes as deeds. searchiqs.com, kennebec.me.publicsearch.us and researchmaine.tylerhost.net returned HTTP 403, aroostook.me.us and franklincountymaine.gov returned a bot-verification page, and androscoggindeeds.com, i2k/i2a.uslandrecords.com and countyfusion3.kofiletech.us returned HTTP 502/503 to automated fetching on 2026-12-10; those registries' access terms come from county pages, the Association link list and third-party directories, not the search sites themselves."
+statewide:
+  judgments:
+    name: "Maine Judicial Branch - re:SearchMaine (electronic court records, courts live on Maine eCourts)"
+    url: "https://researchmaine.tylerhost.net/CourtRecordsSearch"
+    access: login
+    note: "Free account required: per https://www.courts.maine.gov/ecourts/access.html, 'To search for an electronic court record remotely on re:SearchMaine you must first register for an account. There is no fee to register and conduct searches.' Public sees the Registry of Actions (docket) for many public case types, including contract, money judgment and title to real estate; small claims and foreclosure cases are remotely visible only after judgment and only if the plaintiff prevailed; confidential cases excluded. Coverage is only courts that have gone live on eCourts/eFiling: Region 3 (Androscoggin, Franklin, Oxford) all case types from 2025-09-22; Region 4 (Kennebec, Somerset) 2026-02-02; Region 1 (York) 2026-03-30; Region 8 (Aroostook) 2026-06-01; Region 7 (Hancock, Washington) 2026-07-27; Region 2 (Cumberland) 2026-09-28; Region 6 (Knox, Lincoln, Sagadahoc, Waldo) 2026-12-07; Region 5 listed as 'family and civil cases only' for Penobscot Superior Court and Bangor District Court (civil eFiling there since 2020-11-30); Business and Consumer Docket statewide. Not confirmed whether cases filed before a court went live (paper era) are searchable; the Judicial Branch FAQ does not say, and the Branch plans to finish the rollout by February 2027. No bulk export found. The search site returned HTTP 403 to automated fetching on 2026-12-10, so details are from the Judicial Branch's own pages. For courts or years not online, the Judicial Branch Service Center runs paid record searches by mail (form https://www.courts.maine.gov/forms/pdf/misc/request-records-search.pdf: $20 per name per court location checked, results give docket number and status; copies $2 first page, $1 each after; civil results cannot be certified because the civil database holds no DOB/SSN). Recorded execution liens on real estate are in the county registries of deeds (see counties)."
+counties:
+  "23001":
+    name: Androscoggin County
+    deeds:
+      name: "Androscoggin County Registry of Deeds - ALIS online records (androscoggindeeds.com)"
+      url: "http://www.androscoggindeeds.com/ALIS/WW400R.HTM?WSIQTP=SY00"
+      access: free_search
+      note: "County page (https://androscoggincountymaine.gov/Deeds/Deeds.htm) says access to the Registry is available via this website but gives no terms. It is the same ALIS web system as Penobscot (free access plus optional subscription there); free no-login access here is assumed from that and from third-party directories listing it as free, not confirmed: the site returned HTTP 503 to automated fetching on 2026-12-10. Image fees follow 33 MRS 751 (400 free images per year)."
+    mortgages:
+      name: "Androscoggin County Registry of Deeds - ALIS online records (androscoggindeeds.com)"
+      url: "http://www.androscoggindeeds.com/ALIS/WW400R.HTM?WSIQTP=SY00"
+      access: free_search
+      note: "Same registry index as deeds (mortgages, discharges)."
+    note: "Execution liens (14 MRS 4651-A) are filed in the same registry. Courts on eCourts since 2025-09-22 (Region 3)."
+  "23003":
+    name: Aroostook County
+    deeds:
+      name: "Aroostook County Registries of Deeds - Northern District (Fort Kent) and Southern District (Houlton), SearchIQS"
+      url: "https://www.searchiqs.com/mears/"
+      access: free_search
+      note: "Two separate registries with separate databases: Southern https://www.searchiqs.com/mears/ and Northern https://www.searchiqs.com/mearn/ (towns assigned by district; district map on the county site). Association site: no charge for the first 400 pages per calendar year, then $0.50 per page. A third-party directory says each district requires an online account; other Maine SearchIQS registries (e.g. Washington) offer a guest search, so guest access here is not confirmed. searchiqs.com returned HTTP 403 and aroostook.me.us returned a bot-verification page to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Aroostook County Registries of Deeds - Northern and Southern Districts, SearchIQS"
+      url: "https://www.searchiqs.com/mears/"
+      access: free_search
+      note: "Same two district indexes as deeds (Northern: https://www.searchiqs.com/mearn/)."
+    note: "Execution liens are filed in the district registry where the land lies. Courts on eCourts since 2026-06-01 (Region 8)."
+  "23005":
+    name: Cumberland County
+    deeds:
+      name: "Cumberland County Registry of Deeds - SearchIQS (also linked: Avenu uslandrecords.com)"
+      url: "https://searchiqs.com/MECBL/"
+      access: free_search
+      note: "County page (https://www.cumberlandcountyme.gov/departments/registry_of_deeds/) links 'Research in the Registry' to SearchIQS and 'Deed Search' to https://i2k.uslandrecords.com/ME/Cumberland/D/Default.aspx; which is the current primary index was not confirmed. A third-party directory describes the uslandrecords site as free searching and viewing, pages $0.50 after the first 400 per calendar year. Office holds records from 1753. searchiqs.com returned HTTP 403 and uslandrecords.com HTTP 503 to automated fetching on 2026-12-10, so guest/no-login status was not confirmed from the sites."
+    mortgages:
+      name: "Cumberland County Registry of Deeds - SearchIQS"
+      url: "https://searchiqs.com/MECBL/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-09-28 (Region 2)."
+  "23007":
+    name: Franklin County
+    deeds:
+      name: "Franklin County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/MEFRA/"
+      access: free_search
+      note: "Link from the Association list. Per search snippets of the county page, records date from 1838, the public 'has full access to the same records available to anyone using the computer search screens at the Registry'; a third-party directory says indexes 1838-1982 are online (recent years presumably also). franklincountymaine.gov returned a bot-verification page and searchiqs.com HTTP 403 to automated fetching on 2026-12-10; guest access not confirmed from the site."
+    mortgages:
+      name: "Franklin County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/MEFRA/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2025-09-22 (Region 3)."
+  "23009":
+    name: Hancock County
+    deeds:
+      name: "Hancock County Registry of Deeds - Acclaim public search"
+      url: "https://records.hancockcountymaine.gov/AcclaimWebLive/"
+      access: free_search
+      note: "Confirmed 2026-12-10: the search page greets 'Welcome, Guest' and offers name, document number, date range/document type, book/page, record date and municipality searches without login. Registry site (https://www.hancockcountydeeds.com/search): access for anyone, free copies carry a watermark; registered users print without watermark for a fee (500 free copies per year stated there). Index/image start dates not stated."
+    mortgages:
+      name: "Hancock County Registry of Deeds - Acclaim public search"
+      url: "https://records.hancockcountymaine.gov/AcclaimWebLive/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-07-27 (Region 7)."
+  "23011":
+    name: Kennebec County
+    deeds:
+      name: "Kennebec County Registry of Deeds - Kofile CountyFusion"
+      url: "https://countyfusion3.kofiletech.us/countyweb/loginDisplay.action?countyname=KennebecME"
+      access: free_search
+      note: "County page (https://kennebec.gov/deeds/) links 'Search Public Records' to CountyFusion and a Property Alert at kennebec.me.publicsearch.us; it says records 'are available for convenient public search both online and in our office'. Whether CountyFusion offers a guest login or needs a free account was not confirmed (third-party directories disagree: one says free, one says free registration with fees for images). CountyFusion returned HTTP 502 and publicsearch.us HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Kennebec County Registry of Deeds - Kofile CountyFusion"
+      url: "https://countyfusion3.kofiletech.us/countyweb/loginDisplay.action?countyname=KennebecME"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-02-02 (Region 4)."
+  "23013":
+    name: Knox County
+    deeds:
+      name: "Knox County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mekno/Login.aspx"
+      access: free_search
+      note: "County page (https://knoxcountymaine.gov/county_departments/registry_of_deeds/): records from 1760 (including earlier Lincoln, Waldo and Hancock records before Knox was formed in 1860); a third-party summary of the page says an account is required to print documents. Guest search assumed as on other Maine SearchIQS registries, not confirmed: searchiqs.com returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Knox County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mekno/Login.aspx"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-12-07 (Region 6)."
+  "23015":
+    name: Lincoln County
+    deeds:
+      name: "Lincoln County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/meLin/Login.aspx"
+      access: free_search
+      note: "County page (https://www.lincolncountymaine.me/deeds) says complete files dating back to 1761 have been scanned and made publicly searchable; it does not state guest/login terms. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Lincoln County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/meLin/Login.aspx"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-12-07 (Region 6)."
+  "23017":
+    name: Oxford County
+    deeds:
+      name: "Oxford County Registry of Deeds - SearchIQS (Eastern district, South Paris)"
+      url: "https://www.searchiqs.com/meoxe/"
+      access: free_search
+      note: "Since 2019-01-01 the register maintains a western subregistry in Fryeburg holding the records of the former Western district (towns of Stoneham, Stow, Sweden, Lovell, Fryeburg, Brownfield, Denmark, Porter and Hiram per a third-party directory). Whether Western-district records are in this online index was not confirmed; the state's county list shows no website for the Western registry. No county page describing online terms was found (oxfordcounty.org registry URL returned 404). searchiqs.com returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Oxford County Registry of Deeds - SearchIQS (Eastern district)"
+      url: "https://www.searchiqs.com/meoxe/"
+      access: free_search
+      note: "Same registry index as deeds; same Western subregistry caveat."
+    note: "Courts on eCourts since 2025-09-22 (Region 3)."
+  "23019":
+    name: Penobscot County
+    deeds:
+      name: "Penobscot County Registry of Deeds - ALIS online records (penobscotdeeds.com)"
+      url: "https://penobscotdeeds.com/ALIS/WW400R.HTM?WSIQTP=SY00"
+      access: free_search
+      note: "Confirmed 2026-12-10: the site offers 'both Free Access and Subscription (Log-In) options' and gives 'the public full access to the same records available to anyone using the computer search screens at the Registry'. Subscribers $105 per quarter plus $0.50 per printed page; non-subscribers pay $0.50 per page by card (plus card fee) or $1 per page by prepaid check. Scanned original indexes 1814-1874 and 1890-1966; 1875-1889 index searchable by name separately; for records before 1961 a name search uses the scanned index tab or book/page."
+    mortgages:
+      name: "Penobscot County Registry of Deeds - ALIS online records (penobscotdeeds.com)"
+      url: "https://penobscotdeeds.com/ALIS/WW400R.HTM?WSIQTP=SY00"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Judicial Region 5: eCourts lists Penobscot Superior Court and Bangor District Court for family and civil cases only (civil eFiling since 2020-11-30); other Penobscot district courts not listed as live, so their civil judgments may not be in re:SearchMaine (use the paid mail record search)."
+  "23021":
+    name: Piscataquis County
+    deeds:
+      name: "Piscataquis County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mepis/Login.aspx"
+      access: free_search
+      note: "Link from the Association list. A 2013 Bangor Daily News article said all records back to 1838 would be searchable online by name with scanned page images; current coverage not confirmed. County site https://www.piscataquis.us/deeds returned no readable content and searchiqs.com HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Piscataquis County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mepis/Login.aspx"
+      access: free_search
+      note: "Same registry index as deeds."
+    judgments:
+      name: "Maine Judicial Branch Service Center - record search request (mail)"
+      url: "https://www.courts.maine.gov/forms/pdf/misc/request-records-search.pdf"
+      access: request
+      note: "Piscataquis courts (Judicial Region 5) are not listed among courts live on Maine eCourts as of 2026-12-10, so their civil judgments are not expected in re:SearchMaine. Mail search $20 per name per court location; returns docket number and status. Statewide rollout planned to finish by February 2027."
+  "23023":
+    name: Sagadahoc County
+    deeds:
+      name: "Sagadahoc County Registry of Deeds - Fidlar AVA public search"
+      url: "https://mesagadahoc.fidlar.com/MESagadahoc/AvaWeb/#!/search"
+      access: free_search
+      note: "County page (https://www.sagadahoccountyme.gov/departments/registry_of_deeds.php) links 'PUBLIC SEARCH' to Fidlar AVA and also Laredo (subscription account, agreement on the county site) and Tapestry (Fidlar pay-per-search) for fuller access; it says all documents are imaged and indexed, but indexing older than 1920 is still being proofread. AVA loaded as a JavaScript app, so its no-login terms and whether images are shown were not confirmed (Fidlar AVA is generally a free index search, images via Laredo/Tapestry)."
+    mortgages:
+      name: "Sagadahoc County Registry of Deeds - Fidlar AVA public search"
+      url: "https://mesagadahoc.fidlar.com/MESagadahoc/AvaWeb/#!/search"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-12-07 (Region 6)."
+  "23025":
+    name: Somerset County
+    deeds:
+      name: "Somerset County Registry of Deeds - SearchIQS (also linked: Avenu uslandrecords.com)"
+      url: "https://www.searchiqs.com/mesom"
+      access: free_search
+      note: "The Association list links SearchIQS as text and https://i2a.uslandrecords.com/ME/Somerset/D/Default.aspx as an image link; which is current was not confirmed. A third-party directory says the online search covers 1809 forward with no online fee stated. searchiqs.com returned HTTP 403 and uslandrecords.com HTTP 503 to automated fetching on 2026-12-10; county page somersetcountyme.gov returned no readable content."
+    mortgages:
+      name: "Somerset County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mesom"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-02-02 (Region 4)."
+  "23027":
+    name: Waldo County
+    deeds:
+      name: "Waldo County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mewal/Login.aspx"
+      access: free_search
+      note: "Link from the Association list. Search snippets of the county registry page say online documents run from the mid-1970s forward (1972 or 1976 in different versions) and plans from 1800; older records only at the office. The county registry page returned 404 and searchiqs.com HTTP 403 to automated fetching on 2026-12-10; guest access not confirmed."
+    mortgages:
+      name: "Waldo County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/mewal/Login.aspx"
+      access: free_search
+      note: "Same registry index as deeds; same mid-1970s online start."
+    note: "Courts on eCourts since 2026-12-07 (Region 6)."
+  "23029":
+    name: Washington County
+    deeds:
+      name: "Washington County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/MEWAS/LOGIN.ASPX"
+      access: free_search
+      note: "County page (https://washingtoncountymaine.com/registry-of-deeds/) says to 'Search as a Guest'; printing is free for the first 400 images per year, then $0.50 per page; records from 1784 in the office and online (earlier deeds in Lincoln County). searchiqs.com itself returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Washington County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/MEWAS/LOGIN.ASPX"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-07-27 (Region 7)."
+  "23031":
+    name: York County
+    deeds:
+      name: "York County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/MEYOR/Login.aspx"
+      access: free_search
+      note: "County page (https://www.yorkcountymaine.gov/registry-of-deeds) links 'Public Records Search' to SearchIQS and says recorded records are online; a news item mentions an upcoming online debut for historical records, so the oldest years may not be online yet. Guest access not confirmed: searchiqs.com returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "York County Registry of Deeds - SearchIQS"
+      url: "https://www.searchiqs.com/MEYOR/Login.aspx"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Courts on eCourts since 2026-03-30 (Region 1)."
