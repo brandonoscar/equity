@@ -13,8 +13,8 @@ bucket), `research_notes/Court judgment survey/summary.md` (2026-12-07).
 - **New today: Utah County, UT** (Provo, ~700k people). Its recorder publishes every recorded
   default judgment, judgment lien, federal and state tax lien, deed of trust (with amount and
   parcel) and release, free, back to 1979. Another session merged `ut.utah.recorder_index` for
-  it first; the duplicate built here was dropped. Brandon set its `first_day` to 2014-01-01
-  on 2026-12-10 (Utah's 8-year judgment life plus renewals). That makes
+  it first; the duplicate built here was dropped. Brandon set its `first_day` to 2016-12-10
+  on 2026-12-10 (10 years). That makes
   **4 states with private judgments**.
 - Judgments of other kinds already loaded: recorded judgment liens (NYC ACRIS, CT, FL recorders),
   government judgments (NYC OATH, Chicago DOAH, Detroit blight, New Orleans, NJ labor), federal
@@ -118,5 +118,5 @@ Utah County note (test load with the dropped duplicate, deleted from the lake si
 1,372 mortgages. The county adds parcel serials about a week after recording: 218 of 356
 Dec 1-8 mortgages had none, all 1,372 November mortgages did. `ut.utah.recorder_index` now
 reads a day only once it is 14 days old. About 4.5-5 minutes per weekday at one request a second:
-back to 2014 is 3,367 weekdays, about 11 days of continuous fetching (the build
-runs oldest day first, so 2026 lands last), back to 2005 about 19 days.
+from 2016-12-10 is about 2,500 weekdays, roughly 8 to 12 days of continuous fetching (the
+build runs oldest day first, so 2026 lands last).

@@ -179,7 +179,7 @@ def test_helpers() -> None:
 
 def test_config_maps_to_known_vocabularies() -> None:
     cfg = load_config()
-    assert cfg.first_day == date(2014, 1, 1)  # owner decision 2026-12-10
+    assert cfg.first_day == date(2016, 12, 10)  # owner decision 2026-12-10: 10 years
     for code, spec in cfg.codes.items():
         assert spec.doc_type in DOC_TYPES, code
         assert spec.ref is None or spec.ref in REF_TYPES, code

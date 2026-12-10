@@ -48,10 +48,10 @@
 #    minimization), not even from the day list.
 
 # First recording day to load. The day list reaches back to 1979 (images from 1957). How far
-# back to build is an owner decision; no sibling recorder config sets a "last N years"
-# precedent (fl.putnam.or loads from 2006, fl.hillsborough.or and fl.hernando.or what the
-# clerk keeps online, ny.nyc.acris.* everything), so the adapter refuses to plan until set.
-first_day: 2014-01-01  # owner decision 2026-12-10: covers Utah's 8-year judgment life plus renewals
+# back to build is an owner decision (the adapter refuses to plan while this is null).
+# Owner decision 2026-12-10: load 10 years, from 2016-12-10 (about 3,650 recording days at
+# ~5 minutes a day, so roughly 12 days of fetching at one request a second).
+first_day: 2016-12-10
 min_interval_s: 1.0
 # Detail pages are fetched only for entries of these doc types (amount, parcel serial, every
 # party, the entry released): about 70% of a day's entries. Other kept codes load from the
