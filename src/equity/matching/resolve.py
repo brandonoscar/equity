@@ -1857,12 +1857,14 @@ def run(
     record_owner_sources: list[str] | None = None,
     state_fips: str | None = None,
     out_of_state: tuple[Path, str] | None = None,
+    site_sources: list[str] | None = None,
 ) -> dict[str, object]:
     from equity.matching import (
         bankruptcy,
         decisions,
         derived_facts,
         entities,
+        environmental_sites,
         equity,
         graph,
         lien_status,
@@ -1916,6 +1918,12 @@ def run(
     tables.append("ucc_filings")
     title_report.compute(con, lake, run_sources)
     tables.extend(title_report.TABLES)
+    environmental_sites.compute(
+        con, lake,
+        environmental_sites.SITE_SOURCES if site_sources is None else site_sources,
+        state_fips,
+    )  # fmt: skip
+    tables.extend(environmental_sites.TABLES)
     coverage(con, lake, run_sources, court_sources or [])
     tables.append("coverage")
     # last: it reads every step's links (and identifiers from every source the run reads)
@@ -2620,7 +2628,8 @@ STATES: dict[str, dict[str, Any]] = {
 TABLES_READ = ("address", "party", "instrument", "instrument_party", "instrument_ref",
                "instrument_parcel", "owner_snapshot", "parcel", "parcel_assessment",
                "parcel_link", "business", "business_role", "judgment", "judgment_event",
-               "case_party", "court_case", "docket_entry", "party_identifier")  # fmt: skip
+               "case_party", "court_case", "docket_entry", "party_identifier",
+               "environmental_site")  # fmt: skip
 
 
 # Lists that name the people behind businesses nationwide (carrier officers, NPI authorized

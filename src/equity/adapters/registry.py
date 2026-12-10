@@ -33,6 +33,7 @@ from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
 from equity.adapters.federal.epa_echo import EPAJudicialCases
+from equity.adapters.federal.epa_echo_exporter import EPAEchoExporter
 from equity.adapters.federal.fcc_uls import FCC_ULS_ADAPTERS
 from equity.adapters.federal.fda import FDADrugEstablishments
 from equity.adapters.federal.fdic import FDICInstitutions, FDICLocations
@@ -203,6 +204,7 @@ _ALL: tuple[type[Adapter], ...] = (
     CourtListenerDockets,
     CourtListenerBankruptcyDockets,
     EPAJudicialCases,
+    EPAEchoExporter,
     HudFhaReo,
     FederalRegisterRealty,
     FederalRegisterLoanSales,

@@ -1,0 +1,19 @@
+# Leads whose matched parcel has an EPA-tracked site at its property address (run table
+# environmental_sites, level 'linked': the site's street address is that one parcel's
+# property address; docs/epa_site_parcel_proposal.md). A flag to read before valuing the
+# parcel, never a reason to drop the lead: a site row says EPA tracked the location under a
+# program, nothing about who is liable or whether any lien was filed. Largest open amount
+# first. Shared-address and geocoder-only pairs (level 'review') are in environmental_sites.
+name: environmental_site_on_lead
+description: Leads with an EPA-tracked site at a matched parcel's property address
+requires: [environmental_sites, debtor_summary]
+params: {}
+sql: |
+  SELECT d.debtor_party_id, d.debtor_name, d.open_amount, e.parcel_uid, e.has_auto,
+         e.site_key, e.registry_id, e.programs, e.program_ids, e.names, e.statuses,
+         e.last_status_on, e.source_uris
+  FROM environmental_sites e
+  CROSS JOIN unnest(e.debtor_party_ids) AS u(debtor_party_id)
+  JOIN debtor_summary d ON d.debtor_party_id = u.debtor_party_id
+  WHERE e.level = 'linked'
+  ORDER BY d.open_amount DESC NULLS LAST, d.debtor_party_id, e.parcel_uid, e.site_key

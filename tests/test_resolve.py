@@ -2723,3 +2723,96 @@ def test_title_report_leaves_out_restricted_kinds(
     )
     run(lake, out, ["zz.debts"], ["zz.parcels"])
     assert duckdb.connect().execute(q).fetchall() == []
+
+
+def _site(uid: str, registry: str | None, address_id: str, program_id: str) -> dict[str, Any]:
+    return {
+        "site_uid": uid,
+        "program": "judicial_case",
+        "registry_id": registry,
+        "program_id": program_id,
+        "name": "PLANT " + uid,
+        "address_id": address_id,
+        "status": "Closed",
+        "status_on": "2020-03-24",
+        "source_uri": "https://x.test/" + uid,
+    }
+
+
+def test_environmental_sites_link_by_property_address(lake: Path, tmp_path: Path) -> None:
+    o = lake / "zz.parcels"
+    s = lake / "zz.sites"
+    # p4x (another parcel of o4, d5's owner) and p7 share a property address; p8 (another
+    # parcel of o2, d2's owner) is typed differently from its site but geocodes to the same
+    # segment and side.
+    _write(
+        o / "address" / "1.parquet",
+        [_addr("m4", "5 OAK LN", "14850"), _addr("g8", "10 COUNTY ROUTE 5", "10009")],
+    )
+    _write(o / "parcel" / "1.parquet", [
+        {"parcel_uid": "p7", "situs_address_id": "m4"},
+        {"parcel_uid": "p8", "situs_address_id": "g8"}])  # fmt: skip
+    _write(o / "parcel" / "2.parquet", [{"parcel_uid": "p4x", "situs_address_id": "m3"}])
+    _write(
+        o / "owner_snapshot" / "1.parquet",
+        [{"parcel_uid": "p8", "party_id": "o2"}, {"parcel_uid": "p4x", "party_id": "o4"}],
+    )
+    _write(s / "address" / "0.parquet", [
+        {"address_id": a, "line1": line, "city": "X", "state": st, "zip5": z}
+        for a, line, st, z in (("sa", "300 Park Avenue", "NY", "10001"),
+                               ("sb", "77 BAY ST", "NY", "10001"),
+                               ("sc", "5 OAK LANE", "NY", "14850"),
+                               ("sd", "300 PARK AVE", "NJ", "10001"),
+                               ("se", "10 CR 5", "NY", "10009"))])  # fmt: skip
+    _write(s / "environmental_site" / "0.parquet", [
+        _site("A1", "R1", "sa", "case-1"), _site("A2", "R1", "sa", "case-2"),
+        _site("B", None, "sb", "case-3"), _site("C", "R3", "sc", "case-4"),
+        _site("D", "R4", "sd", "case-5"), _site("E", "R5", "se", "case-6")])  # fmt: skip
+    _write(lake / "us.census.geocoder" / "address_geocode" / "0.parquet", [
+        {"address_id": a, "match": "Match", "line1": "10 CO RD 5", "zip5": "10009",
+         "tiger_line_id": "777", "side": "L"} for a in ("se", "g8")])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], state_fips="36", site_sources=["zz.sites"])
+    con = duckdb.connect()
+    rows = con.execute(
+        "SELECT parcel_uid, site_key, rule, level, candidate_parcels, programs, program_ids, "
+        f"names FROM '{out.as_posix()}/environmental_sites.parquet'").fetchall()  # fmt: skip
+    # A: two cases, one registry id: one linked site on p1. B is at p2's owner's mailing
+    # address, not a property address. C: two parcels at the address, review only. D: the
+    # same street and ZIP in another state, never compared. E: geocoder only, review.
+    assert rows == [
+        ("p1", "R1", "site_situs_address", "linked", 1, ["judicial_case"],
+         ["case-1", "case-2"], ["PLANT A1", "PLANT A2"]),
+        ("p4x", "R3", "site_situs_address_shared", "review", 2, ["judicial_case"],
+         ["case-4"], ["PLANT C"]),
+        ("p7", "R3", "site_situs_address_shared", "review", 2, ["judicial_case"],
+         ["case-4"], ["PLANT C"]),  # d5 at p7's address: a person_at_property review match
+        ("p8", "R5", "site_geocoded_segment", "review", 1, ["judicial_case"], ["case-6"],
+         ["PLANT E"]),
+    ]  # fmt: skip
+    got = dict(con.execute(
+        "SELECT debtor_party_id, environmental_sites "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet'").fetchall())  # fmt: skip
+    assert got["d1"] == 1 and got["d5"] == 0 and got["d2"] == 0
+    # Without a run state, D's street and ZIP are compared too (and p1 then has two sites).
+    run(lake, out, ["zz.debts"], ["zz.parcels"], site_sources=["zz.sites"])
+    keys = con.execute(f"SELECT site_key FROM '{out.as_posix()}/environmental_sites.parquet' "
+                       "WHERE parcel_uid = 'p1' ORDER BY 1").fetchall()  # fmt: skip
+    assert keys == [("R1",), ("R4",)]
+    from equity.rules import searches
+
+    spec = searches.load(
+        Path(__file__).parents[1] / "config/searches/environmental_site_on_lead.yaml"
+    )
+    run(
+        lake,
+        tmp_path / "zz",
+        ["zz.debts"],
+        ["zz.parcels"],
+        state_fips="36",
+        site_sources=["zz.sites"],
+    )
+    searches.run_search(spec, "zz", tmp_path)
+    found = (tmp_path / "zz/searches/environmental_site_on_lead.parquet").as_posix()
+    assert con.execute(f"SELECT debtor_party_id, parcel_uid, site_key FROM '{found}'"
+                       ).fetchall() == [("d1", "p1", "R1")]  # fmt: skip

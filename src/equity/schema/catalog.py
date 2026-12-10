@@ -158,6 +158,7 @@ FACT_TABLES: dict[str, FactTable] = {
             not_after_retrieval=("as_of",),
         ),
         FactTable("forced_sale", ("sale_uid",)),
+        FactTable("environmental_site", ("site_uid",), not_after_retrieval=("status_on",)),  # V0035
         FactTable(
             "surplus_claim",
             ("sale_uid", "claimant_party_id", "filed_on"),

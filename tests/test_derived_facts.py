@@ -1184,6 +1184,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert {x["search"]: x["rows"] for x in lines} == {
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
+        "environmental_site_on_lead": 0,  # no EPA site in this lake
         "expired_not_released": 0,
         "holder_not_active": 1,
         "insider_lender": 2,

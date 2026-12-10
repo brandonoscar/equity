@@ -170,6 +170,13 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "estimated",
         "unknown",
     ),
+    ("environmental_site", "program"): (
+        "judicial_case",
+        "echo",
+        "superfund_npl",
+        "superfund_other",
+        "brownfield",
+    ),
     ("title_vesting", "tenancy_form"): (
         "sole",
         "entireties",

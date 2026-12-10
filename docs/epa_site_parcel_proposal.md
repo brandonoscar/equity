@@ -1,7 +1,12 @@
 # Proposal: link EPA sites to parcels (audit H7)
 
-Status: **draft for the owner, 2026-12-10.** Nothing is built. Nothing below changes a debtor
-match, a total or a lead's place in a list.
+Status: **all five decisions approved by the owner 2026-12-10, and built**: the
+`environmental_site` table (V0035), Phase 1 (judicial-case facilities), the ECHO Exporter
+adapter (`us.epa.echo.exporter`), the run table `environmental_sites`, the geocoder review
+rule and the search `environmental_site_on_lead`. Superfund (SEMS) and Brownfields (ACRES):
+robots.txt allows the EPA pages, but no bulk download file was found on them (the ACRES
+data page returned 404), so neither is built. Nothing below changes a debtor match, a total
+or a lead's place in a list.
 
 ## What it adds
 

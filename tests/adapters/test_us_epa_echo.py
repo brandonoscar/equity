@@ -135,6 +135,31 @@ def test_facility_address_goes_to_the_debtor_it_names() -> None:
     assert of(got, "court_case")[0]["jurisdiction"] == "us"  # facilities in two states
 
 
+def test_case_facilities_become_environmental_sites() -> None:
+    facilities = [
+        {"REGISTRY_ID": "1100", "FACILITY_NAME": "ACME PLANT", "LOCATION_ADDRESS": "1 MAIN ST",
+         "CITY": "CANTON", "STATE_CODE": "OH", "ZIP": "44702-1234"},
+        {"REGISTRY_ID": "1100", "FACILITY_NAME": "ACME PLANT", "LOCATION_ADDRESS": "1 MAIN ST",
+         "CITY": "CANTON", "STATE_CODE": "OH", "ZIP": "44702"},
+        {"REGISTRY_ID": "", "FACILITY_NAME": "YARD", "LOCATION_ADDRESS": "5 RIVER RD",
+         "CITY": "CANTON", "STATE_CODE": "OH", "ZIP": "44703"},
+        {"REGISTRY_ID": "1300", "FACILITY_NAME": "NO STREET", "LOCATION_ADDRESS": "",
+         "CITY": "CANTON", "STATE_CODE": "OH", "ZIP": "44703"},
+    ]  # fmt: skip
+    got = norm([case(facilities=facilities)])
+    sites = sorted(of(got, "environmental_site"), key=lambda r: r["name"])
+    assert [(r["name"], r["registry_id"], r["program"], r["program_id"]) for r in sites] == [
+        ("ACME PLANT", "1100", "judicial_case", "05-2019-0001"),
+        ("YARD", None, "judicial_case", "05-2019-0001"),
+    ]  # a repeated facility is one site; a facility with no street line is none
+    assert sites[0]["site_uid"] == "us.epa.icis:05-2019-0001:1100"
+    assert sites[0]["status"] == "Closed" and sites[0]["status_on"] == date(2020, 3, 24)
+    addrs = {a["address_id"]: a for a in of(got, "address")}
+    assert len(addrs) == len(of(got, "address"))  # each address once per record
+    assert addrs[sites[0]["address_id"]]["line1"] == "1 MAIN ST"
+    assert addrs[sites[1]["address_id"]]["zip5"] == "44703"
+
+
 def test_debtors_when_no_one_is_flagged_and_when_no_defendants() -> None:
     nobody = [{"DEFENDANT_NAME": "ACME CORP", "NAMED_IN_SETTLEMENT_FLAG": "N"},
               {"DEFENDANT_NAME": "BETA LLC", "NAMED_IN_SETTLEMENT_FLAG": "N"}]  # fmt: skip

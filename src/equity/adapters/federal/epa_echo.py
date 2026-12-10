@@ -243,7 +243,13 @@ class EPAJudicialCases(Adapter):
                 closed_on=None, status=case.get("ACTIVITY_STATUS_DESC") or None,
             )  # fmt: skip
             yield from self._party(ctx, uid, "creditor", cfg.creditor_name, None)
-            yield from self._defendants(ctx, uid, case, facilities)
+            given: set[str] = set()
+            for row in self._defendants(ctx, uid, case, facilities):
+                if row.table == "address":
+                    given.add(row.row["address_id"])
+                yield row
+            yield from self._sites(ctx, uid, number, case, facilities,
+                                   max(d for _, d in judgments), given)  # fmt: skip
             for c, entered in sorted(judgments, key=lambda cd: canonical_json(cd[0])):
                 yield ctx.fact(
                     "judgment", judgment_uid=f"{uid}:{c['ENF_CONCLUSION_ID']}", case_uid=uid,
@@ -292,6 +298,41 @@ class EPAJudicialCases(Adapter):
                 elif not named and len(debtors) == 1 and len(facilities) == 1 and only:
                     addr = only[0]
             yield from self._party(ctx, uid, role, name, addr)
+
+    def _sites(
+        self,
+        ctx: RecordContext,
+        uid: str,
+        number: str,
+        case: Mapping[str, Any],
+        facilities: list[Any],
+        last_entered: date,
+        given: set[str],
+    ) -> Iterator[NormalizedRow]:
+        """Each facility of the case with a street address: an environmental_site (program
+        'judicial_case'), one per case and facility; registry_id (FRS) ties it across cases."""
+        seen: set[str] = set()
+        for f in sorted(facilities, key=canonical_json):
+            addr = normalized_address(f.get("LOCATION_ADDRESS") or None, f.get("CITY") or None,
+                                      f.get("STATE_CODE") or None,
+                                      zip5(f.get("ZIP")))  # fmt: skip
+            if addr is None or not addr.get("line1"):
+                continue
+            registry = text(f.get("REGISTRY_ID")) or None
+            site_uid = f"{uid}:{registry or stable_id(addr['address_id'])[:16]}"
+            if site_uid in seen:
+                continue
+            seen.add(site_uid)
+            if addr["address_id"] not in given:  # one address row per record
+                given.add(addr["address_id"])
+                yield NormalizedRow("address", addr)
+            yield ctx.fact(
+                "environmental_site", site_uid=site_uid, program="judicial_case",
+                registry_id=registry, program_id=number,
+                name=text(f.get("FACILITY_NAME")) or None, address_id=addr["address_id"],
+                status=case.get("ACTIVITY_STATUS_DESC") or None, status_on=last_entered,
+                lat=None, lon=None,
+            )  # fmt: skip
 
     def _party(
         self, ctx: RecordContext, uid: str, role: str, name: str, address: dict[str, Any] | None
