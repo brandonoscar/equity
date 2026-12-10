@@ -1,0 +1,995 @@
+state: CA
+checked_on: 2026-12-10
+note: "California has 58 counties, each with its own recorder (assessor-recorder or clerk-recorder) and its own superior court. Deeds and mortgages (almost always deeds of trust) are recorded with the county recorder; there is no statewide recording index. Money judgments become liens on real property when an abstract of judgment is recorded with the county recorder (CCP 697.310), so recorded judgment liens are in each county's recorder index (the deeds/mortgages source); the judgments entry per county is the superior court case index, the source of the judgment itself. Judgment liens on personal property are filed with the Secretary of State (statewide entry). Most recorder indexes are free name searches; several counties say state law bars showing document images online, others sell images per document. San Diego and Kern removed APN search from 2024-12-09 citing a state law change (AB 1785). Court remote access is limited by CRC 2.503; Journal Technologies eCourt portals generally need a free account, Tyler Odyssey portals usually do not, and Los Angeles, Orange, Riverside and Imperial charge for name searches. Tyler's re:SearchCA (https://researchca.tylerhost.net/, free registration, $0.50/page documents) holds e-filed data from courts on eFileCA since 2018-10-01 plus courts that integrated; its integration list (re-search.zendesk.com) returned HTTP 403 on 2026-12-10. No free bulk download of a recorder index or a civil case index was found for any county; paid bulk candidates are the Santa Clara (CD civil case index), Fresno and Riverside superior court case index sales. Sites that returned HTTP 403 to automated fetching on 2026-12-10: contracosta.ca.gov, clerkrecorder.santaclaracounty.gov, clerkrecorder.venturacounty.gov, countyofglenn.net, re-search.zendesk.com."
+statewide:
+  judgments:
+    name: "California Secretary of State - UCC / lien search on bizfile Online (Notices of Judgment Lien on personal property)"
+    url: https://bizfileonline.sos.ca.gov/search/ucc
+    access: free_search
+    note: "Central filing office for judgment liens on personal property (CCP 697.510, Form JL-1), attachment liens and state/federal tax liens. Search and plain copies described as free; certified lien searches and filings need a logged-in account and fees. Covers personal property only, not real property. The search URL was not opened on 2026-12-10; free status taken from SOS announcements and secondary summaries. Every county entry below overrides this with its superior court case index."
+counties:
+  "06001":
+    name: Alameda County
+    deeds:
+      name: "Alameda County Clerk-Recorder - official records grantor/grantee index"
+      url: https://acgov.org/auditor/clerk/propertysearch.htm
+      access: free_search
+      note: "County says records from 1969 to present are electronic and searchable online by grantor/grantee name; pre-1969 on microfilm, in person only. Not indexed by APN or address. Copies by instrument number (fee)."
+    mortgages:
+      name: "Alameda County Clerk-Recorder - official records grantor/grantee index"
+      url: https://acgov.org/auditor/clerk/propertysearch.htm
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Alameda County - eCourt Public Portal"
+      url: https://eportal.alameda.courts.ca.gov/
+      access: login
+      note: "Civil, probate and family case records. Court page: 'To use any function on this site you must register for a user account' (free registration). Fees for search not stated."
+  "06003":
+    name: Alpine County
+    deeds:
+      name: "Alpine County Assessor-Recorder - Recorder's Document Index"
+      url: https://alpinecountyca.gov/639/Search-the-Recorders-Document-Index
+      access: free_search
+      note: "County page: official records searchable online from 1986 to current; copies of documents and maps purchased by credit card."
+    mortgages:
+      name: "Alpine County Assessor-Recorder - Recorder's Document Index"
+      url: https://alpinecountyca.gov/639/Search-the-Recorders-Document-Index
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Alpine County - name search and records request"
+      url: https://www.alpine.courts.ca.gov/online-services
+      access: request
+      note: "Court states it does not offer online access to court records through a public portal; name searches by request form (https://www.alpine.courts.ca.gov/system/files/general/name-search-and-records-request-form.pdf)."
+  "06005":
+    name: Amador County
+    deeds:
+      name: "Amador County Recorder-Clerk - Recorded Document Search"
+      url: https://www.amadorcounty.gov/government/recorder-clerk
+      access: free_search
+      note: "County Recorder-Clerk page lists a Recorded Document Search; a third-party directory says it runs on RecorderWorks. Search page itself not opened; coverage dates not confirmed."
+    mortgages:
+      name: "Amador County Recorder-Clerk - Recorded Document Search"
+      url: https://www.amadorcounty.gov/government/recorder-clerk
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Amador County - Online Case Search"
+      url: https://www.amador.courts.ca.gov/online-services/case-search-and-payments
+      access: login
+      note: "Court links an online case search/public portal and notes portal account passwords were reset, which suggests an account is needed; whether a public party-name search works without an account was not confirmed."
+  "06007":
+    name: Butte County
+    deeds:
+      name: "Butte County Clerk-Recorder - recorded documents / official records"
+      url: https://buttevotes.ca.gov/
+      access: none_found
+      note: "No official online index page was confirmed. Third-party directories point to buttevotes.ca.gov (Recorded Documents / Official Records) and to an older clerk-recorder.buttecounty.net RiimsWeb ORInquiry page that may be retired; neither was opened."
+    mortgages:
+      name: "Butte County Clerk-Recorder - recorded documents / official records"
+      url: https://buttevotes.ca.gov/
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Butte County - case information portal (Smart Search)"
+      url: https://butte.courts.ca.gov/online-services/case-information
+      access: free_search
+      note: "Tyler portal with Smart Search and Search Hearings. Court says visitors may periodically have to solve a CAPTCHA to use Smart Search (not attempted). Some case-type documents only at courthouse terminals."
+  "06009":
+    name: Calaveras County
+    deeds:
+      name: "Calaveras County Clerk-Recorder - online official records (Tyler self-service)"
+      url: https://recorderweb.calaverascounty.gov/Web/
+      access: free_search
+      note: "Disclaimer acceptance before searching; online search and purchase covers records back to 1988; copies $2.00 first page, $0.50 each additional."
+    mortgages:
+      name: "Calaveras County Clerk-Recorder - online official records (Tyler self-service)"
+      url: https://recorderweb.calaverascounty.gov/Web/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Calaveras County - Tyler public portal"
+      url: https://portal-cacalaveras.tylertech.cloud/Portal
+      access: free_search
+      note: "Linked from the court's Online Services page ('View case information or courtroom calendars'). Party-name search and any login/captcha not confirmed."
+  "06011":
+    name: Colusa County
+    deeds:
+      name: "Colusa County Clerk-Recorder - grantor/grantee index (in office)"
+      url: https://countyofcolusaca.gov/195/Recorder
+      access: none_found
+      note: "County says the public may search the grantor/grantee index in person at the Clerk-Recorder's office; documents after 1989 are on a computerized index, before 1989 in books and microfilm. No online index found."
+    mortgages:
+      name: "Colusa County Clerk-Recorder - grantor/grantee index (in office)"
+      url: https://countyofcolusaca.gov/195/Recorder
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Colusa County - online case index"
+      url: https://search.colusa.courts.ca.gov/
+      access: free_search
+      note: "URL from a third-party directory, not opened; another listing says the court's online calendar portal is temporarily unavailable. Not confirmed."
+  "06013":
+    name: Contra Costa County
+    deeds:
+      name: "Contra Costa County Clerk-Recorder - Search Recorded Documents (RecorderWorks index)"
+      url: https://www.contracostavote.gov/recorder/general-information/
+      access: free_search
+      note: "County says real property records go back to 1849 and the online index can be searched back to 1986 (third-party sources say APN search from 1997-03-03 and an 'Old Book' option). contracosta.ca.gov returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Contra Costa County Clerk-Recorder - Search Recorded Documents (RecorderWorks index)"
+      url: https://www.contracostavote.gov/recorder/general-information/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Contra Costa County - Court Public Portal"
+      url: https://contracosta.courts.ca.gov/divisions/civil/online-case-information
+      access: free_search
+      note: "Unlimited and limited civil documents and minutes downloadable free from the Public Portal; limited unlawful detainer and confidential cases excluded. Party-name search on the portal not confirmed; clerk name search $15 per case by mail."
+  "06015":
+    name: Del Norte County
+    deeds:
+      name: "Del Norte County Recorder - official records"
+      access: none_found
+      note: "Third-party directories mention a county Official Records Search on co.del-norte.ca.us and say images are not sold online (call the Recorder's office); no official search page was found or opened."
+    mortgages:
+      name: "Del Norte County Recorder - official records"
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Del Norte County - court records"
+      url: https://www.delnorte.courts.ca.gov/court-records
+      access: none_found
+      note: "Court records page found; an online case search was not confirmed."
+  "06017":
+    name: El Dorado County
+    deeds:
+      name: "El Dorado County Recorder-Clerk - Official Records Index"
+      url: https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Recorder-Clerk/Official-Records-Index
+      access: free_search
+      note: "County-hosted official records index; coverage dates and image access not confirmed."
+    mortgages:
+      name: "El Dorado County Recorder-Clerk - Official Records Index"
+      url: https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Recorder-Clerk/Official-Records-Index
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of El Dorado County - Web Portal (eCourt)"
+      url: https://public-portal-eldorado.journaltech.com/public-portal/
+      access: login
+      note: "Case index searchable by name, case number or filing date (civil, criminal, traffic); searching requires a registered account; online index lists only cases filed after 2000, older by Local Form M-6. The court previously posted civil index PDFs (e.g. 2016-2018, 2019-2020) but the 2019-2020 file returned HTTP 404 on 2026-12-10."
+  "06019":
+    name: Fresno County
+    deeds:
+      name: "Fresno County Recorder - Official Records Search and Copies (Tyler self-service)"
+      url: https://fresnocountyca-web.tylerhost.net/
+      access: free_search
+      note: "Index shows grantor/grantee names, document number, recording date and type; county warns not all APNs and names are in the index. Copies purchased online or in office; free viewing on office kiosks. Property Owner's Protection Alert emails on new recordings by name/APN."
+    mortgages:
+      name: "Fresno County Recorder - Official Records Search and Copies (Tyler self-service)"
+      url: https://fresnocountyca-web.tylerhost.net/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Fresno County - Public Portal (eCourt)"
+      url: https://publicportal.fresno.courts.ca.gov/
+      access: login
+      note: "Registration/login on the portal. A April 2026 news report says the court moved to a new eCourt system and partial-name searches no longer work. The court also sells case index data (https://fresno.courts.ca.gov/online-services/case-information/case-index-ordering), terms and price not confirmed (paid bulk candidate)."
+  "06021":
+    name: Glenn County
+    deeds:
+      name: Glenn County Clerk-Recorder
+      url: https://www.countyofglenn.net/government/departments/clerk-recorder
+      access: none_found
+      note: "County site returned HTTP 403 to automated fetching on 2026-12-10; a third-party directory says online access is limited and most records need a phone call or visit. No online index confirmed."
+    mortgages:
+      name: Glenn County Clerk-Recorder
+      url: https://www.countyofglenn.net/government/departments/clerk-recorder
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Glenn County - case search"
+      url: https://glenn.courts.ca.gov/self-help/case-search
+      access: free_search
+      note: "Court page titled 'case search' found in search results; content, party-name search and login not confirmed."
+  "06023":
+    name: Humboldt County
+    deeds:
+      name: "Humboldt County Clerk-Recorder - Self Service Web"
+      url: https://humboldtgov.org/1992/Search-Self-Service-Web
+      access: free_search
+      note: "Index searchable from 1979 to present; non-certified copies of documents and maps from 1999-04-09 on purchasable online. URL taken from a county CivicPlus page mirror; not opened."
+    mortgages:
+      name: "Humboldt County Clerk-Recorder - Self Service Web"
+      url: https://humboldtgov.org/1992/Search-Self-Service-Web
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Humboldt County - case portal"
+      url: https://cms.humboldt.courts.ca.gov/
+      access: login
+      note: "Portal 'allows you to search case data from the Court's case management system' (same eCourt portal wording as courts that require registration); registration requirement not confirmed for this court."
+  "06025":
+    name: Imperial County
+    deeds:
+      name: "Imperial County Clerk-Recorder - online indexes"
+      url: https://recorder.imperialcounty.org/
+      access: free_search
+      note: "Search the online indexes by document number or book/page, then mail a copy request with payment (7-10 business days). Index coverage dates not confirmed."
+    mortgages:
+      name: "Imperial County Clerk-Recorder - online indexes"
+      url: https://recorder.imperialcounty.org/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Imperial County - named record searches"
+      url: https://www.imperial.courts.ca.gov/online-services/record-searches
+      access: paid
+      note: "Party-name search needs an online account and a fee is charged per name search regardless of results."
+  "06027":
+    name: Inyo County
+    deeds:
+      name: "Inyo County Clerk-Recorder - Self Service official records"
+      url: https://www.inyocounty.us/services/clerk-recorder/recorded-documents
+      access: free_search
+      note: "County: official records from 1982 to current on the Self Service site; searching free, copies purchased and downloaded. Older records (from 1866) by request."
+    mortgages:
+      name: "Inyo County Clerk-Recorder - Self Service official records"
+      url: https://www.inyocounty.us/services/clerk-recorder/recorded-documents
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Inyo County - name search request"
+      url: https://www.inyo.courts.ca.gov/system/files/general/name-search-request-form_-fillable.pdf
+      access: request
+      note: "No online case search found; name searches by request form."
+  "06029":
+    name: Kern County
+    deeds:
+      name: "Kern County Assessor-Recorder - Official Records index search"
+      url: https://www.kerncounty.com/government/departments/assessor-recorder/records/search-for-recorded-documents-or-maps
+      access: free_search
+      note: "Index provided as a public service; APN search removed from 2024-12-09 because of AB 1785. Whether images are viewable online not confirmed; copies by request with payment."
+    mortgages:
+      name: "Kern County Assessor-Recorder - Official Records index search"
+      url: https://www.kerncounty.com/government/departments/assessor-recorder/records/search-for-recorded-documents-or-maps
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Kern County - Public Portal (eCourt)"
+      url: https://portal.kern.courts.ca.gov/
+      access: login
+      note: "Court's case information page offers 'Case Search for Registered Users'; whether any search works without registration not confirmed."
+  "06031":
+    name: Kings County
+    deeds:
+      name: Kings County Clerk/Recorder
+      url: https://www.countyofkingsca.gov/departments/general-services/assessor-clerk-recorder/clerk-recorder
+      access: request
+      note: "Clerk/Recorder page states the office does not provide online access to recorded documents, real estate records or indexes; another county page mentions a Recorder's Index online system available by signed access contract (subscription status and cost not confirmed). Copies in person or by mail."
+    mortgages:
+      name: Kings County Clerk/Recorder
+      url: https://www.countyofkingsca.gov/departments/general-services/assessor-clerk-recorder/clerk-recorder
+      access: request
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Kings County - Public Portal (eCourt)"
+      url: https://portal.kings.courts.ca.gov/public-portal/
+      access: login
+      note: "Same eCourt public portal product as courts that require registration; registration requirement not confirmed for this court."
+  "06033":
+    name: Lake County
+    deeds:
+      name: "Lake County Recorder's Index"
+      url: https://publicapps.lakecountyca.gov/RecordersIndex
+      access: free_search
+      note: "Search by grantor or grantee name with optional recorded date range, or by date range; limited index display only; results capped at the first 150 matches."
+    mortgages:
+      name: "Lake County Recorder's Index"
+      url: https://publicapps.lakecountyca.gov/RecordersIndex
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Lake County - Public Portal (eCourt)"
+      url: https://portal.lake.courts.ca.gov/public-portal/
+      access: login
+      note: "Portal page is titled 'Justice Partner Login'; court says confidential, sealed and certain cases are not on the portal and it shows no dates of birth. Whether the public can search without an account not confirmed."
+  "06035":
+    name: Lassen County
+    deeds:
+      name: "Lassen County Clerk-Recorder - EagleWeb records search"
+      url: https://eagleweb.co.lassen.ca.us/
+      access: free_search
+      note: "URL from a third-party directory (search by document number, recording date or name); not opened and not confirmed on a county page."
+    mortgages:
+      name: "Lassen County Clerk-Recorder - EagleWeb records search"
+      url: https://eagleweb.co.lassen.ca.us/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Lassen County - Case Index & Calendar Portal"
+      url: https://cms.lassencourt.ca.gov/fullcourtweb/start.do
+      access: free_search
+      note: "Public case index and calendar portal covering civil, criminal, family, probate and other cases; login/captcha not confirmed (the court publishes a public access portal guide)."
+  "06037":
+    name: Los Angeles County
+    deeds:
+      name: "Los Angeles County Registrar-Recorder/County Clerk - Real Estate Records"
+      url: https://lavote.gov/home/recorder/real-estate-records
+      access: request
+      note: "County FAQ: property records and indexes are not accessible online. Grantor/grantee indexes by name and year viewable at the Norwalk office; copies by mail or in person (no phone index searches). County points to LexisNexis and VitalChek (independent vendors, fee) for online copy requests."
+    mortgages:
+      name: "Los Angeles County Registrar-Recorder/County Clerk - Real Estate Records"
+      url: https://lavote.gov/home/recorder/real-estate-records
+      access: request
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Los Angeles County - Find a Case"
+      url: https://www.lacourt.ca.gov/Root/website/FindaCase.aspx
+      access: paid
+      note: "Case summary lookup by case number; search by party or defendant name runs on a secure server and carries a public access fee."
+    note: "Largest county; recorder has no online index at all."
+  "06039":
+    name: Madera County
+    deeds:
+      name: "Madera County Clerk-Recorder - online index (Official Records Search and Copies)"
+      url: https://www.maderacounty.com/government/online-index
+      access: free_search
+      note: "Name search (last name first, optional date range); years online 1980 to present. Copies $3.00 first page, $1.00 each additional."
+    mortgages:
+      name: "Madera County Clerk-Recorder - online index (Official Records Search and Copies)"
+      url: https://www.maderacounty.com/government/online-index
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Madera County - Public Portal"
+      url: https://www.madera.courts.ca.gov/online-services/efiling-dvgv-petition-online-case-information
+      access: login
+      note: "Portal 'allows you to search case data from the Court's case management system' (eCourt wording; registration requirement not confirmed). Clerk name search $15 per name."
+  "06041":
+    name: Marin County
+    deeds:
+      name: "Marin County Assessor-Recorder-County Clerk - Recorder's Index Search"
+      url: https://apps.marincounty.gov/RecordersIndexSearch
+      access: free_search
+      note: "County-hosted index search (also linked from https://www.arcc.marincounty.gov/services/search-recorder-official-records); coverage dates not confirmed."
+    mortgages:
+      name: "Marin County Assessor-Recorder-County Clerk - Recorder's Index Search"
+      url: https://apps.marincounty.gov/RecordersIndexSearch
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Marin County - ePortal"
+      url: https://www.marin.courts.ca.gov/ecourt-online-portal
+      access: login
+      note: "Search by party name or case number requires a registered account; general public searches limited to 45 cases per day. Older Register of Actions (https://apps.marincounty.org/BeaconROA/BeaconROAStart.aspx) and calendar name search lack data entered after 2023-06-15."
+  "06043":
+    name: Mariposa County
+    deeds:
+      name: Mariposa County Recorder
+      url: https://www.mariposacounty.gov/3041/Records-Search-and-Ordering
+      access: none_found
+      note: "County records search/ordering page found but an online official records index was not confirmed; a directory says online access is limited."
+    mortgages:
+      name: Mariposa County Recorder
+      url: https://www.mariposacounty.gov/3041/Records-Search-and-Ordering
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Mariposa County - public access portal (Tyler)"
+      url: https://www.mariposa.courts.ca.gov/online-services
+      access: free_search
+      note: "Portal launched 2023-03-17 under Online Services > case index; cases filed after 1990 with parties, docket, documents filed and hearings; disclaimer acceptance. Current operation as of 2026-12 not confirmed."
+  "06045":
+    name: Mendocino County
+    deeds:
+      name: "Mendocino County Recorder - EagleWeb document search"
+      url: https://recorder.mendocinocounty.gov/recorder/web/
+      access: free_search
+      note: "Recorded documents indexed back to 1951; disclaimer acceptance."
+    mortgages:
+      name: "Mendocino County Recorder - EagleWeb document search"
+      url: https://recorder.mendocinocounty.gov/recorder/web/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "re:SearchCA (Tyler) - Mendocino Superior Court case search"
+      url: https://researchca.tylerhost.net/
+      access: login
+      note: "Replaced the court's Case Information Portal. Free registration ('Basic Free' package) needed to search; documents $0.50 per page; paid tiers for tracking/alerts. Non-civil case types mostly viewable only at courthouse kiosks."
+  "06047":
+    name: Merced County
+    deeds:
+      name: "Merced County Assessor-Clerk-Recorder - Search Legal Records"
+      url: https://www.countyofmerced.com/4339/Search-Legal-Records
+      access: free_search
+      note: "County offers electronic access to historical Deed Record index books and linked documents (Kofile, https://kofilequicklinks.com/Merced) and a grantor/grantee search; URLs from directories and search results, pages not opened; coverage not confirmed."
+    mortgages:
+      name: "Merced County Assessor-Clerk-Recorder - Search Legal Records"
+      url: https://www.countyofmerced.com/4339/Search-Legal-Records
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Merced County - public portal"
+      url: https://www.merced.courts.ca.gov/online-services/case-records-search
+      access: login
+      note: "Public portal requires registration; attorney portal requires a State Bar license."
+  "06049":
+    name: Modoc County
+    deeds:
+      name: "Modoc County Recorder - RecorderWorks online index"
+      url: https://rwindex.co.modoc.ca.us/recorderworksinternet
+      access: free_search
+      note: "URL from several third-party directories (owner name required; copies by mail with document number); not opened."
+    mortgages:
+      name: "Modoc County Recorder - RecorderWorks online index"
+      url: https://rwindex.co.modoc.ca.us/recorderworksinternet
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Modoc County - Public Case Portal"
+      url: https://modoc.courts.ca.gov/online-services/public-case-portal
+      access: free_search
+      note: "Basic case information (recent filings, hearings, parties); document access by phone request. Login not confirmed."
+  "06051":
+    name: Mono County
+    deeds:
+      name: "Mono County Clerk-Recorder - official record copy and research requests"
+      url: https://monocounty.ca.gov/clerk
+      access: request
+      note: "No online index found. Official Record Copy Request form by email; staff research billed at $150 per hour (first hour prepaid); vault research by appointment. Records from 1861."
+    mortgages:
+      name: "Mono County Clerk-Recorder - official record copy and research requests"
+      url: https://monocounty.ca.gov/clerk
+      access: request
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Mono County - name searches and records requests"
+      url: https://www.mono.courts.ca.gov/online-services/name-searches-and-records-requests
+      access: request
+      note: "Name searches by request; no public online case search found."
+  "06053":
+    name: Monterey County
+    deeds:
+      name: "Monterey County Assessor-County Clerk-Recorder - On-line Document Access"
+      url: https://www.countyofmonterey.gov/government/departments-a-h/assessor/recorder/on-line-document-access
+      access: free_search
+      note: "Current Official Records Index 1978 to present and a separate Historical Official Records Index 1850-1977."
+    mortgages:
+      name: "Monterey County Assessor-County Clerk-Recorder - On-line Document Access"
+      url: https://www.countyofmonterey.gov/government/departments-a-h/assessor/recorder/on-line-document-access
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Monterey County - self-service records portal"
+      url: https://monterey.courts.ca.gov/online-services
+      access: free_search
+      note: "Remote access to civil limited/unlimited, family and probate indexes and calendars (CRC 2.507(b)); search by case number, party name with date of birth, or business name. Court says searching online avoids the $15 clerk search fee. Portal URL itself not opened."
+  "06055":
+    name: Napa County
+    deeds:
+      name: "Napa County Assessor-Recorder-County Clerk - Official Records"
+      url: https://services.napacounty.gov/OfficialRecords/
+      access: free_search
+      note: "Public site shows a limited index; full document access requires a subscription (terms not confirmed). Page listed records from 1848 through 2026-02-16 when searched, so the online index may lag."
+    mortgages:
+      name: "Napa County Assessor-Recorder-County Clerk - Official Records"
+      url: https://services.napacounty.gov/OfficialRecords/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Napa County - Case Lookup"
+      url: https://portal.napa.courts.ca.gov/secure/
+      access: free_search
+      note: "Case Lookup/Pay Traffic Tickets portal; whether civil cases are covered and whether an account is required not confirmed. Clerk civil search $15 per search over 10 minutes."
+  "06057":
+    name: Nevada County
+    deeds:
+      name: "Nevada County Clerk-Recorder - AcclaimWeb official records"
+      url: https://recorder.mynevadacounty.com/AcclaimWeb
+      access: free_search
+      note: "Acclaim (Harris) public search; coverage and image access not confirmed."
+    mortgages:
+      name: "Nevada County Clerk-Recorder - AcclaimWeb official records"
+      url: https://recorder.mynevadacounty.com/AcclaimWeb
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Nevada County - Case Access Portal"
+      url: https://nevada.courts.ca.gov/online-services/web-portal
+      access: free_search
+      note: "Court says the portal lets the public search for cases and parties view documents; civil records also viewable on courthouse kiosks. Login not confirmed."
+  "06059":
+    name: Orange County
+    deeds:
+      name: "Orange County Clerk-Recorder - RecorderWorks official records index"
+      url: https://cr.occlerkrecorder.gov/RecorderWorksInternet
+      access: free_search
+      note: "Grantor/grantee name search; index only, images not viewable online (copies ordered)."
+    mortgages:
+      name: "Orange County Clerk-Recorder - RecorderWorks official records index"
+      url: https://cr.occlerkrecorder.gov/RecorderWorksInternet
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Orange County - Civil Case Access (Case Name Search)"
+      url: https://occourts.org/online-services/case-access/civil-case-access
+      access: paid
+      note: "Case Name Search is fee-based (online account; searching your own registered name is free). Case summary and register of actions from 1996 (unlimited/complex) and 2005 (limited); most documents since 2008-01-01 online. Lookup by case number not confirmed as free."
+  "06061":
+    name: Placer County
+    deeds:
+      name: "Placer County Clerk-Recorder - Recorder Public Index"
+      url: https://www.placer.ca.gov/clerk-recorder
+      access: free_search
+      note: "Online grantor/grantee index gives the recording reference number; scanned images only in the office. Copies in person or by mail."
+    mortgages:
+      name: "Placer County Clerk-Recorder - Recorder Public Index"
+      url: https://www.placer.ca.gov/clerk-recorder
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Placer County - Online Portal"
+      url: https://placer.courts.ca.gov/online-services/online-portal
+      access: free_search
+      note: "Public search without an account by party or company name or case number, with a filing date range; family, probate, civil, criminal and traffic. Full case records only for parties/attorneys of record."
+  "06063":
+    name: Plumas County
+    deeds:
+      name: Plumas County Clerk-Recorder Division
+      url: https://www.plumascounty.us/145/Clerk-Recorder-Division-Home
+      access: none_found
+      note: "No online official records search found on the county page."
+    mortgages:
+      name: Plumas County Clerk-Recorder Division
+      url: https://www.plumascounty.us/145/Clerk-Recorder-Division-Home
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Plumas County - record searches"
+      url: https://plumas.courts.ca.gov/online-services/record-searches
+      access: request
+      note: "Record searches by online eForm request or in person; no public case search found."
+  "06065":
+    name: Riverside County
+    deeds:
+      name: "Riverside County Assessor-County Clerk-Recorder - Records Index Search"
+      url: https://rivcoacr.org/RecordingServices
+      access: free_search
+      note: "Office's recording services page links an official records index search; copies ordered online for a fee. Search page not opened; coverage not confirmed."
+    mortgages:
+      name: "Riverside County Assessor-County Clerk-Recorder - Records Index Search"
+      url: https://rivcoacr.org/RecordingServices
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Riverside County - Public Access"
+      url: https://epublic-access.riverside.courts.ca.gov/
+      access: paid
+      note: "Civil name search is fee-based (credit pricing) and returns case numbers and filing dates. The court also sells case indexes (https://riverside.courts.ca.gov/online-services/purchase-indexes), terms not confirmed (paid bulk candidate)."
+  "06067":
+    name: Sacramento County
+    deeds:
+      name: "Sacramento County Clerk/Recorder - official records search (General Index)"
+      url: https://ccr.saccounty.gov/
+      access: free_search
+      note: "Electronic representation of the General Index under Gov. Code 27257; generally updated within 2 business days of recording."
+    mortgages:
+      name: "Sacramento County Clerk/Recorder - official records search (General Index)"
+      url: https://ccr.saccounty.gov/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Sacramento County - Public Case Access System"
+      url: https://services.saccourt.ca.gov/PublicCaseAccess/
+      access: free_search
+      note: "Search by name, case number or filing date; court discontinued all fees for online searches and document downloads."
+  "06069":
+    name: San Benito County
+    deeds:
+      name: "San Benito County Clerk-Auditor-Recorder - recorded documents"
+      url: https://sanbenitocounty-ca-cre.gov/recorder/copies-of-recorded-documents
+      access: request
+      note: "County says recorded documents are indexed and digitally archived, available in the office or by online request. Directories point to an official records database inquiry on sbcvote.us (name, document type, date range, book/page), not confirmed."
+    mortgages:
+      name: "San Benito County Clerk-Auditor-Recorder - recorded documents"
+      url: https://sanbenitocounty-ca-cre.gov/recorder/copies-of-recorded-documents
+      access: request
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of San Benito County - Online Portal (eCourt)"
+      url: https://portal.sanbenito.courts.ca.gov/public-portal/
+      access: login
+      note: "Same eCourt public portal product as courts that require registration; registration requirement not confirmed for this court."
+  "06071":
+    name: San Bernardino County
+    deeds:
+      name: "San Bernardino County Assessor-Recorder-Clerk - Official Public Records (Recorder's Index)"
+      url: https://arc.sbcounty.gov/official-records/
+      access: free_search
+      note: "Index by document number, date, title, grantors and grantees; document contents viewable only at the Hall of Records (San Bernardino) or High Desert Government Center (Hesperia)."
+    mortgages:
+      name: "San Bernardino County Assessor-Recorder-Clerk - Official Public Records (Recorder's Index)"
+      url: https://arc.sbcounty.gov/official-records/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of San Bernardino County - Court Access Portal (CAP)"
+      url: https://sanbernardino.courts.ca.gov/divisions/civil/court-case-information-and-document-sales
+      access: free_search
+      note: "Party name searches free since 2023-12-01 (were charged from 2021); terms-of-service acceptance; civil documents $0.50 per page."
+  "06073":
+    name: San Diego County
+    deeds:
+      name: "San Diego County Assessor/Recorder/County Clerk - Official Records Search (Acclaim)"
+      url: https://arcc-acclaim.sdcounty.ca.gov/search
+      access: free_search
+      note: "Index updated daily; APN search removed from 2024-12-09 because of a state law change."
+    mortgages:
+      name: "San Diego County Assessor/Recorder/County Clerk - Official Records Search (Acclaim)"
+      url: https://arcc-acclaim.sdcounty.ca.gov/search
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of San Diego County - Online Case Search"
+      url: https://sdcourt.ca.gov/sdcourt/generalinformation/courtrecords2/onlinecasesearch
+      access: free_search
+      note: "Search by party name returns case title, number and location; register of actions for civil, small claims and probate; civil documents from 2008 downloadable for a fee. Whether name search needs registration not confirmed."
+  "06075":
+    name: San Francisco County
+    deeds:
+      name: "San Francisco Assessor-Recorder - Records Search (recorded documents)"
+      url: https://www.sf.gov/get-copies-recorded-documents
+      access: free_search
+      note: "Search by name, document number, document type or APN (not address); records from 1990 viewable free online, official copies instant download about $1.81 each; pre-1990 only at City Hall. One release says viewing images needs registration with ID verification, another allows guest purchase - not settled."
+    mortgages:
+      name: "San Francisco Assessor-Recorder - Records Search (recorded documents)"
+      url: https://www.sf.gov/get-copies-recorded-documents
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of San Francisco - Case Query"
+      url: https://sf.courts.ca.gov/online-services
+      access: free_search
+      note: "Free civil case search by case number or party name (last name, first name or company); civil registers of actions online, imaged documents from 2001."
+  "06077":
+    name: San Joaquin County
+    deeds:
+      name: "San Joaquin County Assessor-Recorder-County Clerk - official records self-service (Tyler)"
+      url: https://sanjoaquincountyca-web.tylerhost.net/Web/
+      access: free_search
+      note: "Linked from the county's Recording and Retrieving Information page; grantor/grantee index updated daily. Coverage dates and image access not stated."
+    mortgages:
+      name: "San Joaquin County Assessor-Recorder-County Clerk - official records self-service (Tyler)"
+      url: https://sanjoaquincountyca-web.tylerhost.net/Web/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of San Joaquin County - search case by party"
+      url: https://www.sjcourts.org/search-case-by-party
+      access: free_search
+      note: "Party search accepts partial names (even one letter). Login not confirmed."
+  "06079":
+    name: San Luis Obispo County
+    deeds:
+      name: "San Luis Obispo County Clerk-Recorder - Recorded Documents Search (Tyler)"
+      url: https://crrecords.slocounty.ca.gov/SLOWeb/
+      access: free_search
+      note: "Grantor-grantee index from 1923 to present online; images from 2001-08-08 purchasable and downloadable; older images in office."
+    mortgages:
+      name: "San Luis Obispo County Clerk-Recorder - Recorded Documents Search (Tyler)"
+      url: https://crrecords.slocounty.ca.gov/SLOWeb/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "re:SearchCA (Tyler) - San Luis Obispo Superior Court case search"
+      url: https://researchca.tylerhost.net/
+      access: login
+      note: "Court launched re:SearchCA 2024-01-04. Free 'Basic Free' registration needed to search; documents $0.50 per page."
+  "06081":
+    name: San Mateo County
+    deeds:
+      name: "San Mateo County Assessor-County Clerk-Recorder - RecorderWorks"
+      url: https://apps.smcacre.org/recorderworks/
+      access: free_search
+      note: "Grantor/grantee search for property documents recorded since 1985."
+    mortgages:
+      name: "San Mateo County Assessor-County Clerk-Recorder - RecorderWorks"
+      url: https://apps.smcacre.org/recorderworks/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of San Mateo County - Odyssey portal / MIDX index"
+      url: https://www.sanmateo.courts.ca.gov/online-services/online-case-access
+      access: free_search
+      note: "Party-name search of non-confidential, non-sealed cases; wildcard search recommended. Login not confirmed."
+  "06083":
+    name: Santa Barbara County
+    deeds:
+      name: "Santa Barbara County Clerk-Recorder - Self Service Official Records Search"
+      url: https://records.sbcrecorder.com/web/
+      access: free_search
+      note: "Tyler self-service portal (not opened). Also a historical index of real estate documents from 1850 with book/page images and OCR search: https://cosb-historicalindex-prod.azurewebsites.net/ ; older grantor/grantee page at sbcvote.com."
+    mortgages:
+      name: "Santa Barbara County Clerk-Recorder - Self Service Official Records Search"
+      url: https://records.sbcrecorder.com/web/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Santa Barbara County - Case Records Search"
+      url: https://www.santabarbara.courts.ca.gov/online-services/case-records-search
+      access: free_search
+      note: "Search by party name or case number; register of actions for non-confidential civil, family, probate, small claims and traffic cases. Login not confirmed."
+  "06085":
+    name: Santa Clara County
+    deeds:
+      name: "Santa Clara County Clerk-Recorder - official records (in person / mail)"
+      url: https://clerkrecorder.santaclaracounty.gov/official-records/records-search
+      access: request
+      note: "County page (dated 2018-11-05) says online searches of the Official Record Index were stopped by County Executive directive; records purchased in person or by mail and viewed only at the main office. A third-party NETR index (from 1981) exists but is not official. County site returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Santa Clara County Clerk-Recorder - official records (in person / mail)"
+      url: https://clerkrecorder.santaclaracounty.gov/official-records/records-search
+      access: request
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Santa Clara County - Case Information Portal"
+      url: https://santaclara.courts.ca.gov/online-services/case-information-online
+      access: free_search
+      note: "Search by case number or party name. The court also sells a Civil Case Index on CD (https://santaclara.courts.ca.gov/online-services/case-information-online/requesting-cd-civil-case-index) - paid bulk candidate, price not confirmed."
+  "06087":
+    name: Santa Cruz County
+    deeds:
+      name: "Santa Cruz County Recorder - Official Records Database Inquiry"
+      url: https://www.recorder.santacruzcountyca.gov/Services/SearchingRecordsMaps.aspx
+      access: free_search
+      note: "Online index of official records 1978 to present; county states California law prohibits displaying recorded document images on the internet."
+    mortgages:
+      name: "Santa Cruz County Recorder - Official Records Database Inquiry"
+      url: https://www.recorder.santacruzcountyca.gov/Services/SearchingRecordsMaps.aspx
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Santa Cruz County - Case Lookup portal"
+      url: https://www.santacruz.courts.ca.gov/online-services/case-lookup
+      access: free_search
+      note: "Name search for cases opened after June 1985; civil and small claims documents viewable/downloadable on the portal. Login not confirmed."
+  "06089":
+    name: Shasta County
+    deeds:
+      name: "Shasta County Assessor-Recorder - Online Official Records Index"
+      url: https://www.shastacounty.gov/recorder
+      access: free_search
+      note: "Grantor/grantee search linked from the Recorder pages; a separate clerk self-service site exists (https://clerkselfservice.shastacounty.gov/web). Search page not opened."
+    mortgages:
+      name: "Shasta County Assessor-Recorder - Online Official Records Index"
+      url: https://www.shastacounty.gov/recorder
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Shasta County - Court Case Records"
+      url: https://www.shasta.courts.ca.gov/online-services/court-case-records
+      access: free_search
+      note: "Online electronic records with CRC 2.503 restrictions; clerk searches over 10 minutes $15. Party-name search and login not confirmed."
+  "06091":
+    name: Sierra County
+    deeds:
+      name: "Sierra County Recorder of Official Records"
+      url: https://sierracounty.ca.gov/105/Recorder-of-Official-Records
+      access: none_found
+      note: "County recorder page found; an online index was not confirmed."
+    mortgages:
+      name: "Sierra County Recorder of Official Records"
+      url: https://sierracounty.ca.gov/105/Recorder-of-Official-Records
+      access: none_found
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Sierra County - research and copy requests"
+      url: https://www.sierra.courts.ca.gov/general-information/public-records-media-and-research-requests
+      access: request
+      note: "Court states it has no online search engine for public name searches; requests by mail/form, $15 per name without case number, searches back 10 years unless specified."
+  "06093":
+    name: Siskiyou County
+    deeds:
+      name: "Siskiyou County Assessor-Recorder - RecorderWorks"
+      url: https://recorder.co.siskiyou.ca.us/
+      access: free_search
+      note: "A directory lists RecorderWorks at recorder.co.siskiyou.ca.us; not opened and not confirmed on the county's online services page (https://www.siskiyoucounty.gov/assessor-recorder/page/online-services)."
+    mortgages:
+      name: "Siskiyou County Assessor-Recorder - RecorderWorks"
+      url: https://recorder.co.siskiyou.ca.us/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Siskiyou County - case portal (eCourt)"
+      url: https://caseportal.siskiyou.courts.ca.gov/
+      access: login
+      note: "Introduced 2022-11-07 with the new case management system; court says registration and an account are required."
+  "06095":
+    name: Solano County
+    deeds:
+      name: "Solano County Assessor-Recorder - Online Official Records Index"
+      url: https://recorderonline.solanocounty.com/
+      access: free_search
+      note: "Shows document number, recording date, pages, title and grantor/grantee names; no address data. Start year not confirmed."
+    mortgages:
+      name: "Solano County Assessor-Recorder - Online Official Records Index"
+      url: https://recorderonline.solanocounty.com/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Solano County - Public Portal (eCourt)"
+      url: https://portal.solano.courts.ca.gov/
+      access: login
+      note: "Searching requires creating/registering an account. Clerk name search $15 when over 10 minutes."
+  "06097":
+    name: Sonoma County
+    deeds:
+      name: "Sonoma County Clerk-Recorder-Assessor - Search Our Records"
+      url: https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/clerk-recorder/search-our-records
+      access: free_search
+      note: "County records search page; coverage and image access not confirmed."
+    mortgages:
+      name: "Sonoma County Clerk-Recorder-Assessor - Search Our Records"
+      url: https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/clerk-recorder/search-our-records
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Sonoma County - Odyssey case portal"
+      url: https://www.sonoma.courts.ca.gov/online-services/case-portal
+      access: free_search
+      note: "Public users see hearings, register of actions and dispositions without registering; registered users also get civil documents. Partial names need * wildcard."
+  "06099":
+    name: Stanislaus County
+    deeds:
+      name: "Stanislaus County Clerk-Recorder - document search"
+      url: https://www.stancounty.com/clerkrecorder/recorders/search-for-docs.shtm
+      access: free_search
+      note: "County instructions for the online document search; coverage not confirmed."
+    mortgages:
+      name: "Stanislaus County Clerk-Recorder - document search"
+      url: https://www.stancounty.com/clerkrecorder/recorders/search-for-docs.shtm
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Stanislaus County - Public Portal"
+      url: https://www.stanislaus.courts.ca.gov/online-services/search-case
+      access: free_search
+      note: "Most civil case records available on the public portal (CRC 2.503 limits); replaced the older Case Index Lookup. Login not confirmed."
+  "06101":
+    name: Sutter County
+    deeds:
+      name: "Sutter County Clerk-Recorder - Official Records Index"
+      url: https://www.sutter.gov/government/county-departments/clerk-recorder/real-property-records
+      access: free_search
+      note: "Grantor/grantee index online for records dated 1993-12-01 to present; online cart generates a mailed order form for copies."
+    mortgages:
+      name: "Sutter County Clerk-Recorder - Official Records Index"
+      url: https://www.sutter.gov/government/county-departments/clerk-recorder/real-property-records
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Sutter County - Online Case Access Portal"
+      url: https://www.sutter.courts.ca.gov/online-services/online-case-access
+      access: free_search
+      note: "Search cases and hearings; confidential cases only in person; $15 per name if case number unknown (clerk). Login not confirmed."
+  "06103":
+    name: Tehama County
+    deeds:
+      name: "Tehama County Clerk & Recorder - records search"
+      url: https://recordsearch.tehama.gov/web
+      access: free_search
+      note: "County-hosted self-service search; coverage not confirmed."
+    mortgages:
+      name: "Tehama County Clerk & Recorder - records search"
+      url: https://recordsearch.tehama.gov/web
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: Superior Court of Tehama County
+      url: https://www.tehama.courts.ca.gov/online-services
+      access: none_found
+      note: "Only a calendar portal and eFileCA found; no public case search."
+  "06105":
+    name: Trinity County
+    deeds:
+      name: "Trinity County Clerk-Recorder - Online Index"
+      url: https://trinitycounty.org/node/120
+      access: free_search
+      note: "Official Records and Fictitious Business Names index from 1986-11-03."
+    mortgages:
+      name: "Trinity County Clerk-Recorder - Online Index"
+      url: https://trinitycounty.org/node/120
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: Superior Court of Trinity County
+      url: https://www.trinity.courts.ca.gov/online-services
+      access: none_found
+      note: "Online services list calendars and self-help only; no public case search found."
+  "06107":
+    name: Tulare County
+    deeds:
+      name: "Tulare County Assessor/Clerk-Recorder - online official records portal"
+      url: https://tularecounty.ca.gov/assessor/county-clerk-recorder/copies-of-recorded-documents
+      access: free_search
+      note: "Online portal search of recorded documents (deeds, deeds of trust, liens, maps); regular copies bought online by card and downloaded; certified copies in person."
+    mortgages:
+      name: "Tulare County Assessor/Clerk-Recorder - online official records portal"
+      url: https://tularecounty.ca.gov/assessor/county-clerk-recorder/copies-of-recorded-documents
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Tulare County - online portal (eCourt)"
+      url: https://online.tulare.courts.ca.gov/
+      access: login
+      note: "Portal says you must log in to use Case Search (free registration)."
+  "06109":
+    name: Tuolumne County
+    deeds:
+      name: "Tuolumne County Recorder - online grantor/grantee index"
+      url: https://tuolumnecounty.ca.gov/214/Recorder-Home-Page
+      access: free_search
+      note: "Index of over 600,000 documents recorded since 1973."
+    mortgages:
+      name: "Tuolumne County Recorder - online grantor/grantee index"
+      url: https://tuolumnecounty.ca.gov/214/Recorder-Home-Page
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: Superior Court of Tuolumne County
+      url: https://www.tuolumne.courts.ca.gov/
+      access: none_found
+      note: "No public civil case search found; some court pages returned access-denied in search results."
+  "06111":
+    name: Ventura County
+    deeds:
+      name: "Ventura County Clerk-Recorder - self-service Property Records Search"
+      url: https://clerkrecorder.venturacounty.gov/county-recorder/
+      access: free_search
+      note: "Self-service Official Records Search by name or document number (third party gives https://clerkrecorderselfservice.venturacounty.gov/web/, not confirmed); APN search only in person; images on office kiosks. County site returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Ventura County Clerk-Recorder - self-service Property Records Search"
+      url: https://clerkrecorder.venturacounty.gov/county-recorder/
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Ventura County - Case Inquiry"
+      url: https://ventura.courts.ca.gov/case-inquiry.html
+      access: free_search
+      note: "Official page describes criminal (name/case number) and traffic searches; a civil party-name search was not confirmed from the court's own pages."
+  "06113":
+    name: Yolo County
+    deeds:
+      name: "Yolo County Assessor/Clerk-Recorder - Official Records Search"
+      url: https://ace.yolocounty.gov/222/Document-Search
+      access: free_search
+      note: "Grantor/grantee indexes online from 1960, searchable by name and document type."
+    mortgages:
+      name: "Yolo County Assessor/Clerk-Recorder - Official Records Search"
+      url: https://ace.yolocounty.gov/222/Document-Search
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Yolo County - Tyler case portal"
+      url: https://portal-cayolo.tylertech.cloud/Portal
+      access: free_search
+      note: "URL from a third-party guide (case number, party or attorney name), not confirmed on the court's own site."
+  "06115":
+    name: Yuba County
+    deeds:
+      name: "Yuba County Clerk-Recorder - Recorded Document Search"
+      url: https://www.yuba.gov/departments/county_clerk_recorder/faqs.php
+      access: free_search
+      note: "County FAQ: free online Recorded Document Search (index only; office says it is prohibited from displaying images online). Search URL not found on county pages; a directory lists recorder.co.yuba.ca.us/recorder/web (unverified)."
+    mortgages:
+      name: "Yuba County Clerk-Recorder - Recorded Document Search"
+      url: https://www.yuba.gov/departments/county_clerk_recorder/faqs.php
+      access: free_search
+      note: "Same index as deeds (deeds of trust are recorded with the county recorder). Abstracts of judgment recorded here (the real-property judgment lien, CCP 697.310) are in the same index."
+    judgments:
+      name: "Superior Court of Yuba County - Online Case Access portal"
+      url: https://yuba.courts.ca.gov/online-services/online-case-access
+      access: free_search
+      note: "Different access levels for public, press, parties and attorneys; confidential cases only at courthouse. Public search login not confirmed."
