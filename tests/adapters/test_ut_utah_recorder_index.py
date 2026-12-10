@@ -179,7 +179,7 @@ def test_helpers() -> None:
 
 def test_config_maps_to_known_vocabularies() -> None:
     cfg = load_config()
-    assert cfg.first_day is None  # TODO(Brandon): owner decision, never filled in by code
+    assert cfg.first_day == date(2014, 1, 1)  # owner decision 2026-12-10
     for code, spec in cfg.codes.items():
         assert spec.doc_type in DOC_TYPES, code
         assert spec.ref is None or spec.ref in REF_TYPES, code
@@ -238,6 +238,7 @@ def test_fetch_reads_details_only_for_kept_doc_types() -> None:
 
 def test_partitions_need_the_owner_first_day() -> None:
     a, _ = _adapter()
+    a.config = dataclasses.replace(a.config, first_day=None)
     with pytest.raises(RuntimeError, match="first_day is not set"):
         list(a.partitions())
     a, _ = _adapter(first_day=date(2026, 11, 23))

@@ -51,7 +51,7 @@
 # back to build is an owner decision; no sibling recorder config sets a "last N years"
 # precedent (fl.putnam.or loads from 2006, fl.hillsborough.or and fl.hernando.or what the
 # clerk keeps online, ny.nyc.acris.* everything), so the adapter refuses to plan until set.
-first_day: null  # TODO(Brandon): first recording day to load (YYYY-MM-DD); 1979-01-02 is the earliest
+first_day: 2014-01-01  # owner decision 2026-12-10: covers Utah's 8-year judgment life plus renewals
 min_interval_s: 1.0
 # Detail pages are fetched only for entries of these doc types (amount, parcel serial, every
 # party, the entry released): about 70% of a day's entries. Other kept codes load from the
