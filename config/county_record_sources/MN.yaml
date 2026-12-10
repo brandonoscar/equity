@@ -1,0 +1,770 @@
+state: MN
+checked_on: 2026-12-10
+note: "Minnesota has 87 counties, each with a County Recorder (abstract land) who is also Registrar of Titles for Torrens (registered) land in most counties; deeds, mortgages, satisfactions and recorded liens are indexed only by each county recorder. There is no statewide recorder index. County online access is almost everywhere a fee or subscription product: TriMin LandShark (27 counties on the vendor's installation list, plus Goodhue), Fidlar Laredo (subscription) and Tapestry (pay per search by credit card), RecordEASE (Hennepin, Ramsey, Dakota, Washington, St. Louis, Mower), iDoc Market (Cass, Becker, Koochiching) and county-run subscriptions (Anoka, Crow Wing). The only free online recorder index found is Hennepin's RecordEASE Public Search, which needs a free user ID (login). Statewide, the Department of Revenue's eCRV (electronic Certificate of Real Estate Value, required with deeds conveying for more than $3,000) has a free public search back to October 2014 and a Weekly Sales Extract (zipped XML) given on email request; it is a transfer/sale record, not the recorded deed, and does not cover mortgages. Civil money judgments are docketed by the district court administrator (one unified Minnesota Judicial Branch); a docketed judgment is a lien on the debtor's real property in the county where it is docketed and in other counties where a transcript is docketed (Minn. Stat. 548.09), so judgment liens are indexed by the courts, not the recorders. MCRO gives a free statewide Judgment Search by debtor name (bots/data mining banned by its terms); bulk court extracts are a paid subscription under a data use agreement. NO free_bulk source was found for deeds, mortgages or judgments. Counties not listed with a source below were not confirmed from an official county page (most third-party directories describe paid subscriptions); about 45 searches/fetches covered 87 counties, so many small counties were not checked one by one. mncourts.gov, hennepincounty.gov, scottcountymn.gov and experts.umn.edu returned HTTP 403, searchsystems.net HTTP 410 and landshark.com HTTP 503 to automated fetching on 2026-12-10, so their details come from search-engine snippets."
+statewide:
+  deeds:
+    name: "Minnesota Department of Revenue - eCRV (electronic Certificate of Real Estate Value) public search"
+    url: "https://ecrvsearch.revenue.mn.gov/"
+    access: free_search
+    note: "NOT the recorded deed: an eCRV is filed with the county when real property is conveyed for consideration over $3,000, so it captures most sale deeds (grantor/grantee, parcel, price, date) but not gifts, transfers for $3,000 or less, mortgages or liens. The county recorder (county entries) is the source of record. Public search (Custom, eCRV ID or Parcel ID; county dropdown; preliminary or completed) finds only eCRVs accepted by a county or city; DOR keeps records back to October 2014 (page https://www.revenue.state.mn.us/electronic-certificate-real-estate-value-ecrv read 2026-12-10). No login, fee or captcha seen on the search page; its terms were not found. Bulk: the eCRV Weekly Sales Extract (one XML file per sale, zipped, weekly; schema 3 since 2020-11-09, schema 1 from 2015-10-12) is given on request to ecrv.support@state.mn.us - access value 'request', no fee stated, who qualifies not stated; it holds only submitter-entered data. The eCRV Download web service returns at most 100 eCRVs per call and only for the caller's own local government (not public). A University of Minnesota / Harvard Dataverse collection of the original DOR CRV files (all transactions, 2010-2021, CSV; https://experts.umn.edu/en/datasets/minnesota-department-of-revenue-real-estate-transaction-data/) may be a free historical bulk source but its page returned HTTP 403 and its access terms were NOT confirmed. Minneapolis open data publishes 'Property Sales 2021 to 2025' (city only; fields not confirmed). DOR's annual sales-ratio sales listings (Excel) appear to be issued to counties; public download not confirmed."
+  judgments:
+    name: "Minnesota Court Records Online (MCRO) - Judgment Search (all district courts)"
+    url: "https://publicaccess.courts.state.mn.us/"
+    access: free_search
+    note: "Statewide public access for all Minnesota district (trial) courts: Case Search (name, business, attorney, case number), Document Search (by case number), Hearing Search and Judgment Search by debtor name, which returns docketed money judgments with details including satisfactions (added August 2022; MCRO replaced MPA Remote, retired 2023-04-17). No login or fee seen; users must click 'Yes, I Accept' to the Terms. The Terms (https://publicaccess.courts.state.mn.us/Home/Terms, read 2026-12-10) section 10 bans data mining and 'bots' or similar data gathering and extraction tools, and section 9 bars unauthorized reproduction or commercial exploitation. Results are unofficial and uncertified; certified judgment searches come from each county's court administration (e.g. Hennepin $7 per name). Documents filed before 2015-07-01 have limited online access; some case types are excluded. A docketed judgment is a lien on real property in the county of docketing (Minn. Stat. 548.09), so this judgment docket is the judgment-lien index. Bulk: the State Court Administrator offers a limited menu of bulk data extracts by paid subscription after a signed data use / verification and indemnification agreement (https://mncourts.gov/help-topics/court-statistics/bulk-data); mncourts.gov returned HTTP 403 to automated fetching on 2026-12-10, so the extract menu, whether judgment dockets are included, and fees were NOT confirmed (Access Rule 8 lists judgment dockets among records eligible for bulk distribution)."
+counties:
+  '27001':
+    name: Aitkin County
+  '27003':
+    name: Anoka County
+    deeds:
+      name: "Anoka County Recorder/Registrar of Titles - Subscription Service"
+      url: "https://anokacountymn.gov/4269"
+      access: paid
+      note: "County page (read 2026-12-10): online recorded-document subscription billed monthly (price not stated, agreement via DocuSign). Bulk optical image purchase at $0.15 per image (images only, no grantor/grantee index, no plats) - a PAID bulk option. Free viewing only on terminals in the Public Research Area (Room 119, Anoka). Coverage dates not stated."
+    mortgages:
+      name: "Anoka County Recorder/Registrar of Titles - Subscription Service"
+      url: "https://anokacountymn.gov/4269"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27005':
+    name: Becker County
+    deeds:
+      name: Becker County Recorder - iDoc Market
+      url: "https://www.beckercountymn.gov/dept/recorder/"
+      access: paid
+      note: "County recorder page (search snippet): search Becker County land records 24/7 with a credit card at www.idocmarket.com. Pricing not confirmed."
+    mortgages:
+      name: Becker County Recorder - iDoc Market
+      url: "https://www.beckercountymn.gov/dept/recorder/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27007':
+    name: Beltrami County
+    deeds:
+      name: "Beltrami County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.beltramicountymn.gov/business-development/land-records-recorded-documents/land-records-online/search-recorded-land-records/"
+      access: paid
+      note: "County page: Tapestry is pay-as-you-go per search; Laredo is a subscription for real estate professionals (On-Line Access Agreement). Not all documents are online; Tapestry shows the periods available. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Beltrami County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.beltramicountymn.gov/business-development/land-records-recorded-documents/land-records-online/search-recorded-land-records/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27009':
+    name: Benton County
+    deeds:
+      name: Benton County Recorder - LandShark
+      url: "https://landshark.co.benton.mn.us/LandShark/"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. County page says LandShark gives subscription-based online access to land records from 2001-01-01 to present; older records are on a separate ArcaSearch subscription (https://www.co.benton.mn.us/672/ArcaSearch--Subscription-Based-Online-Re)."
+    mortgages:
+      name: Benton County Recorder - LandShark
+      url: "https://landshark.co.benton.mn.us/LandShark/"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27011':
+    name: Big Stone County
+    deeds:
+      name: "Big Stone County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://bigstonecounty.gov/wp-content/uploads/2024/09/Laredo-User-Agreement-11-2022.pdf"
+      access: paid
+      note: "Only the county's Laredo User Agreement (2022) was found, so Laredo subscription access is inferred from it; Tapestry status not confirmed. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Big Stone County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://bigstonecounty.gov/wp-content/uploads/2024/09/Laredo-User-Agreement-11-2022.pdf"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27013':
+    name: Blue Earth County
+    note: "A third-party directory says land records are on Fidlar Laredo or Tapestry (paid); not confirmed from a county page. Free Beacon property search covers parcel data only."
+  '27015':
+    name: Brown County
+    deeds:
+      name: Brown County Recorder - LandShark
+      url: "https://landshark.co.brown.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Brown County Recorder - LandShark
+      url: "https://landshark.co.brown.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27017':
+    name: Carlton County
+    note: "County site links 'Online Access to Real Estate Records' (page not read); directories describe a paid subscription. Not confirmed."
+  '27019':
+    name: Carver County
+    deeds:
+      name: Carver County Recorder - LandShark
+      url: "https://landshark.co.carver.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Carver County Recorder - LandShark
+      url: "https://landshark.co.carver.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27021':
+    name: Cass County
+    deeds:
+      name: Cass County Recorder - iDoc Market
+      url: "https://www.casscountymn.gov/1224/Land-Records---Online"
+      access: paid
+      note: "County page (search snippet): search, view and print recorded land records through iDoc Market's subscription service; historical records (about 1870 to 1965-05-03) on a separate research site that also needs registration and subscription."
+    mortgages:
+      name: Cass County Recorder - iDoc Market
+      url: "https://www.casscountymn.gov/1224/Land-Records---Online"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27023':
+    name: Chippewa County
+  '27025':
+    name: Chisago County
+    deeds:
+      name: Chisago County Recorder - LandShark
+      url: "https://landshark.chisagocountymn.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Chisago County Recorder - LandShark
+      url: "https://landshark.chisagocountymn.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27027':
+    name: Clay County
+    deeds:
+      name: "Clay County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://claycountymn.gov/1035"
+      access: paid
+      note: "County page (read 2026-12-10): Tapestry EON $8.95 per index/image search plus $1/page by credit card, no account; Laredo/Laredo Anywhere subscription $30/month (0-100 minutes) to $550 (unlimited), prints $0.40/page from 2026-01-01. Grantor/grantee index official from 1987-01-01; all document images online (pre-1987 by book/page or document number only); tract index from 1996-05-01. No free online search. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Clay County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://claycountymn.gov/1035"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27029':
+    name: Clearwater County
+    deeds:
+      name: Clearwater County Recorder - LandShark
+      url: "https://landshark.co.clearwater.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. County page describes LandShark as an online subscription to county databases and electronic data compilations."
+    mortgages:
+      name: Clearwater County Recorder - LandShark
+      url: "https://landshark.co.clearwater.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27031':
+    name: Cook County
+  '27033':
+    name: Cottonwood County
+  '27035':
+    name: Crow Wing County
+    deeds:
+      name: "Crow Wing County Recorder - online tract index subscription"
+      url: "https://crowwing.gov/197/Customer-Services"
+      access: paid
+      note: "Per county pages (search snippets): online tract index and document copies offered on a subscription basis; vendor not named; Public Research Room in person with records back to 1857. Fees not confirmed."
+    mortgages:
+      name: "Crow Wing County Recorder - online tract index subscription"
+      url: "https://crowwing.gov/197/Customer-Services"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27037':
+    name: Dakota County
+    deeds:
+      name: "Dakota County Property Taxation & Records - RecordEASE"
+      url: "https://dakotacountymn.gov/residents/home-property/online-property-records"
+      access: paid
+      note: "Per county pages (search snippets): $5 per session or $30 per month, $1 per search ($0.50 subscribers), $2 per document viewed ($1.50 subscribers); search by legal description, grantor/grantee and document type. An older RecordEASE fee PDF lists only the $30 subscription. The free Property Information Search covers parcel/tax data and bans multiple-parcel downloads, screen scraping and computer extraction. Free Property Watch alerts. No bulk download found."
+    mortgages:
+      name: "Dakota County Property Taxation & Records - RecordEASE"
+      url: "https://dakotacountymn.gov/residents/home-property/online-property-records"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27039':
+    name: Dodge County
+  '27041':
+    name: Douglas County
+    deeds:
+      name: Douglas County Recorder - LandShark
+      url: "https://landshark.douglascountymn.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Douglas County Recorder - LandShark
+      url: "https://landshark.douglascountymn.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27043':
+    name: Faribault County
+    deeds:
+      name: "Faribault County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.co.faribault.mn.us/recorder/pages/real-estate-records"
+      access: paid
+      note: "County page (search snippet): Laredo from $60/month plus $0.35 per image printed. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Faribault County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.co.faribault.mn.us/recorder/pages/real-estate-records"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27045':
+    name: Fillmore County
+    note: "A third-party directory lists recorded land records with subscription (inconsistently also under free searches); not confirmed."
+  '27047':
+    name: Freeborn County
+    deeds:
+      name: Freeborn County Recorder - LandShark
+      url: "https://landshark.co.freeborn.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Freeborn County Recorder - LandShark
+      url: "https://landshark.co.freeborn.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27049':
+    name: Goodhue County
+    deeds:
+      name: Goodhue County Recorder - LandShark
+      url: "https://goodhuecountymn.gov/377/LandShark"
+      access: paid
+      note: "County page (search snippet): users are approved before getting LandShark login credentials. Not on TriMin's installation list read 2026-12-10. Fees not confirmed; 'paid' follows other LandShark counties."
+    mortgages:
+      name: Goodhue County Recorder - LandShark
+      url: "https://goodhuecountymn.gov/377/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27051':
+    name: Grant County
+    deeds:
+      name: "Grant County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.co.grant.mn.us/272/Real-Estate-Documents"
+      access: paid
+      note: "County page (search snippet): Laredo for regular users; pricing from the recorder. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Grant County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.co.grant.mn.us/272/Real-Estate-Documents"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27053':
+    name: Hennepin County
+    deeds:
+      name: "Hennepin County RecordEASE Public Search (free index, user ID required)"
+      url: "https://recordeasepublicsearch.hennepin.us"
+      access: login
+      note: "Per county pages (search snippets; hennepincounty.gov returned HTTP 403 to automated fetching on 2026-12-10): limited online access to search indexes at no cost after emailing ts.recordease.support@hennepin.us for a user ID and password (county replies within 1 business day). Viewing full document images is paid ($2.50 per document, no monthly or search fees); full access is RecordEASE Pro. The county's free property information search shows limited recording information for the last five years. The only free recorder index found in Minnesota. No bulk download found."
+    mortgages:
+      name: "Hennepin County RecordEASE Public Search (free index, user ID required)"
+      url: "https://recordeasepublicsearch.hennepin.us"
+      access: login
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder and Registrar of Titles (abstract and Torrens). Certified civil judgment searches at the Hennepin court Judgments Office cost $7 per name (court page snippet). Minneapolis open data has a city-only 'Property Sales 2021 to 2025' dataset (fields and license not confirmed)."
+  '27055':
+    name: Houston County
+    deeds:
+      name: Houston County Recorder - LandShark
+      url: "https://landshark.co.houston.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Houston County Recorder - LandShark
+      url: "https://landshark.co.houston.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27057':
+    name: Hubbard County
+    note: "A third-party directory lists land records 1978 to present online; vendor and access terms not confirmed."
+  '27059':
+    name: Isanti County
+    deeds:
+      name: Isanti County Recorder - LandShark
+      url: "https://landshark.co.isanti.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Isanti County Recorder - LandShark
+      url: "https://landshark.co.isanti.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27061':
+    name: Itasca County
+    note: "Only third-party directories found (describe a paid subscription). FamilySearch hosts free images/index of Itasca land records 1872-1930 (historical only)."
+  '27063':
+    name: Jackson County
+    deeds:
+      name: Jackson County Recorder - LandShark
+      url: "https://erecord.co.jackson.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Jackson County Recorder - LandShark
+      url: "https://erecord.co.jackson.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27065':
+    name: Kanabec County
+    deeds:
+      name: Kanabec County Recorder - LandShark
+      url: "https://recorder.kanabec.org/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Kanabec County Recorder - LandShark
+      url: "https://recorder.kanabec.org/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27067':
+    name: Kandiyohi County
+    note: "Only third-party directories found (describe a paid recorded-document search); not confirmed."
+  '27069':
+    name: Kittson County
+  '27071':
+    name: Koochiching County
+    deeds:
+      name: "Koochiching County Recorder - iDoc Market"
+      url: "https://www.koochiching.gov/269/Access-to-Real-Estate-Records"
+      access: paid
+      note: "County page (read 2026-12-10): online access through iDoc Market; index from December 1978 (document number, grantor, grantee, legal, date, type); images from document 144619 by number, older via scanned tract books 1907-1993 (1993-2012 tract books not scanned). Fees not stated on the page; iDoc Market is a fee service in Cass and Becker, so 'paid' is inferred, not confirmed."
+    mortgages:
+      name: "Koochiching County Recorder - iDoc Market"
+      url: "https://www.koochiching.gov/269/Access-to-Real-Estate-Records"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27073':
+    name: Lac qui Parle County
+  '27075':
+    name: Lake County
+  '27077':
+    name: Lake of the Woods County
+  '27079':
+    name: Le Sueur County
+  '27081':
+    name: Lincoln County
+  '27083':
+    name: Lyon County
+    deeds:
+      name: "Lyon County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.lyoncountymn.gov/departments/recorder/land-records"
+      access: paid
+      note: "County page and PDF (search snippets): Laredo subscription 24x7 and Tapestry EON for occasional users; current fees at landrecords.com. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Lyon County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.lyoncountymn.gov/departments/recorder/land-records"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27085':
+    name: McLeod County
+    deeds:
+      name: McLeod County Recorder - LandShark
+      url: "https://landshark.co.mcleod.mn.us/LandShark/"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. County page says LandShark users can also reach federal, state and county tax liens."
+    mortgages:
+      name: McLeod County Recorder - LandShark
+      url: "https://landshark.co.mcleod.mn.us/LandShark/"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27087':
+    name: Mahnomen County
+  '27089':
+    name: Marshall County
+  '27091':
+    name: Martin County
+    deeds:
+      name: "Martin County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.co.martin.mn.us/your_government/departments/recorder/real_estate.php"
+      access: paid
+      note: "County page (search snippet): Tapestry/Tapestry EON for occasional users paid by credit card; page says Tapestry will be shut down in the near future. Laredo status not confirmed. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Martin County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.co.martin.mn.us/your_government/departments/recorder/real_estate.php"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27093':
+    name: Meeker County
+    deeds:
+      name: "Meeker County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.meekercountymn.gov/209/Recorder"
+      access: paid
+      note: "Laredo by subscription per search snippets (one from a third-party site); the county also has an On-Line Lookup page (https://www.meekercountymn.gov/446/On-Line-Lookup) not read. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Meeker County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.meekercountymn.gov/209/Recorder"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27095':
+    name: Mille Lacs County
+    deeds:
+      name: Mille Lacs County Recorder - LandShark
+      url: "https://erecord.co.mille-lacs.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Mille Lacs County Recorder - LandShark
+      url: "https://erecord.co.mille-lacs.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27097':
+    name: Morrison County
+    deeds:
+      name: Morrison County Recorder - LandShark
+      url: "https://landshark.co.morrison.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Morrison County Recorder - LandShark
+      url: "https://landshark.co.morrison.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27099':
+    name: Mower County
+    deeds:
+      name: Mower County Recorder - RecordEASE
+      url: "https://www.co.mower.mn.us/155/Online-Record-Access"
+      access: paid
+      note: "County page (read 2026-12-10): fee-based RecordEASE site, monthly subscription by agreement (price not stated). Abstract grantor/grantee index from 1933, Torrens from 1910, all images online; state and federal tax lien index from 1996-01-01, images from 2012-01-02. No free online search."
+    mortgages:
+      name: Mower County Recorder - RecordEASE
+      url: "https://www.co.mower.mn.us/155/Online-Record-Access"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27101':
+    name: Murray County
+    deeds:
+      name: "Murray County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://murray-countymn.com/county_departments/recorders_office/real_estate_records.php"
+      access: paid
+      note: "County page (search snippet): Laredo monthly subscription for everyday users; Tapestry per search by credit card. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Murray County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://murray-countymn.com/county_departments/recorders_office/real_estate_records.php"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27103':
+    name: Nicollet County
+    note: "A third-party directory lists recorded land records through a paid subscription; not confirmed."
+  '27105':
+    name: Nobles County
+    deeds:
+      name: Nobles County Recorder - LandShark
+      url: "https://landshark.co.nobles.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Nobles County Recorder - LandShark
+      url: "https://landshark.co.nobles.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27107':
+    name: Norman County
+  '27109':
+    name: Olmsted County
+    deeds:
+      name: Olmsted County Recorder - LandShark
+      url: "https://landshark.co.olmsted.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. Olmsted's fee page (read 2026-12-10): occasional users pay by credit card ($3 convenience fee, $1 per detail page, $1 first page, $0.50 each additional); subscribers $200 start-up, $100/month, escrow account, $0.10 per detail page, image pages $0.30/$0.15, $10 per Certificate of Title; LandShark Request Form required. No free index mentioned."
+    mortgages:
+      name: Olmsted County Recorder - LandShark
+      url: "https://landshark.co.olmsted.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27111':
+    name: Otter Tail County
+    deeds:
+      name: "Otter Tail County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://ottertailcounty.gov/licenses-permits-records-and-inspections/records/land-records/"
+      access: paid
+      note: "County page (read 2026-12-10): Tapestry pay per search; Laredo subscription (contract and escrow account, five packages); Fidlar supports both. Coverage dates not stated; no free online search stated. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Otter Tail County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://ottertailcounty.gov/licenses-permits-records-and-inspections/records/land-records/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27113':
+    name: Pennington County
+  '27115':
+    name: Pine County
+    deeds:
+      name: Pine County Recorder - LandShark
+      url: "https://landshark.pinecountymn.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. County recorder page says land records can be searched 24/7 with a credit card at this LandShark site."
+    mortgages:
+      name: Pine County Recorder - LandShark
+      url: "https://landshark.pinecountymn.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27117':
+    name: Pipestone County
+    note: "A third-party search summary says online access needs only free registration; not confirmed from a county page."
+  '27119':
+    name: Polk County
+    note: "Only third-party directories found (describe a paid recorded-land-records search); county recorder page https://www.polkcountymn.gov/195/Recorder not read."
+  '27121':
+    name: Pope County
+  '27123':
+    name: Ramsey County
+    deeds:
+      name: "Ramsey County Recorder and Registrar of Titles - RecordEASE"
+      url: "https://www.ramseycountymn.gov/residents/property-home/records/recorders-office/access-recorded-documents"
+      access: paid
+      note: "County page (read 2026-12-10) says land records are online through RecordEASE, described as the county's commercial product, and through its Property Records Resource Center. Fees, login terms and coverage dates were not on the page and were NOT confirmed. No free index or bulk download found."
+    mortgages:
+      name: "Ramsey County Recorder and Registrar of Titles - RecordEASE"
+      url: "https://www.ramseycountymn.gov/residents/property-home/records/recorders-office/access-recorded-documents"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27125':
+    name: Red Lake County
+  '27127':
+    name: Redwood County
+    deeds:
+      name: Redwood County Recorder - LandShark
+      url: "https://erecord.co.redwood.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Redwood County Recorder - LandShark
+      url: "https://erecord.co.redwood.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27129':
+    name: Renville County
+    deeds:
+      name: Renville County Recorder - LandShark
+      url: "https://landshark.renvillecountymn.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. County page says access is given daily (occasional) or by subscription; also offers land notification alerts."
+    mortgages:
+      name: Renville County Recorder - LandShark
+      url: "https://landshark.renvillecountymn.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27131':
+    name: Rice County
+    deeds:
+      name: Rice County Recorder - LandShark
+      url: "https://landshark.co.rice.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Rice County Recorder - LandShark
+      url: "https://landshark.co.rice.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27133':
+    name: Rock County
+  '27135':
+    name: Roseau County
+  '27137':
+    name: St. Louis County
+    deeds:
+      name: "St. Louis County Recorder - RecordEASE Web Access"
+      url: "https://records.stlouiscountymn.gov/WEB/login.aspx"
+      access: paid
+      note: "County page (read 2026-12-10): occasional users register as New Credit Card Customer - $5 access, $1 per search, $2 per document or certificate of title viewed; tract index pages and deed book pages no extra charge. Subscription by contract with six months paid in advance. Abstract images from 1961-10-16 (deed book images before 1961); all Torrens images and live Certificates of Title online. County notes it is transitioning to a new land records system. No free index or bulk download found."
+    mortgages:
+      name: "St. Louis County Recorder - RecordEASE Web Access"
+      url: "https://records.stlouiscountymn.gov/WEB/login.aspx"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27139':
+    name: Scott County
+    note: "Third-party directories list a paid recorder subscription for land records, plats and documents; the county land records page (https://www.scottcountymn.gov/302/Land-Records) returned HTTP 403 to automated fetching on 2026-12-10, so not confirmed."
+  '27141':
+    name: Sherburne County
+    deeds:
+      name: Sherburne County Recorder
+      url: "https://www.co.sherburne.mn.us/640/Recorder"
+      access: paid
+      note: "Third-party directories disagree on the vendor (RecordEASE vs LandShark) and describe a pay service; not confirmed from the county page (URL taken from a directory). Fees not confirmed."
+    mortgages:
+      name: Sherburne County Recorder
+      url: "https://www.co.sherburne.mn.us/640/Recorder"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27143':
+    name: Sibley County
+    deeds:
+      name: Sibley County Recorder - LandShark
+      url: "https://landshark.sibleycounty.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Sibley County Recorder - LandShark
+      url: "https://landshark.sibleycounty.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27145':
+    name: Stearns County
+    deeds:
+      name: Stearns County Recorder - LandShark
+      url: "https://erecording.stearnscountymn.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Stearns County Recorder - LandShark
+      url: "https://erecording.stearnscountymn.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27147':
+    name: Steele County
+    deeds:
+      name: "Steele County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.steelecountymn.gov/departments/recorder/online_searches.php"
+      access: paid
+      note: "County page (via search snippets; the page returned HTTP 404 to a direct fetch on 2026-12-10): Tapestry for occasional users by credit card; Laredo Anywhere subscription by contract. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Steele County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.steelecountymn.gov/departments/recorder/online_searches.php"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27149':
+    name: Stevens County
+    deeds:
+      name: "Stevens County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.stevenscountymn.gov/1166/Viewing-Real-Estate-Documents"
+      access: paid
+      note: "County page (search snippet): Laredo for regular users; fees from the recorder. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Stevens County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.stevenscountymn.gov/1166/Viewing-Real-Estate-Documents"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27151':
+    name: Swift County
+  '27153':
+    name: Todd County
+    deeds:
+      name: Todd County Recorder - LandShark
+      url: "https://landshark.co.todd.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Todd County Recorder - LandShark
+      url: "https://landshark.co.todd.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27155':
+    name: Traverse County
+  '27157':
+    name: Wabasha County
+  '27159':
+    name: Wadena County
+    deeds:
+      name: Wadena County Recorder - LandShark
+      url: "https://erecord.co.wadena.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Wadena County Recorder - LandShark
+      url: "https://erecord.co.wadena.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27161':
+    name: Waseca County
+    deeds:
+      name: Waseca County Recorder - LandShark
+      url: "https://landshark.wasecacounty.gov/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. County page offers 'subscriber' or 'occasional' (credit card) use."
+    mortgages:
+      name: Waseca County Recorder - LandShark
+      url: "https://landshark.wasecacounty.gov/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27163':
+    name: Washington County
+    deeds:
+      name: "Washington County Recorder - RecordEASE web subscription"
+      url: "https://washingtoncountymn.gov/1131/Property-Records-Search-RecordEASE"
+      access: paid
+      note: "Per county pages (search snippets): RecordEASE is the county's commercial product for land records; subscribers sign a web subscription agreement; per-item fees ($2.50 per tract page or tract card, $5 per plat); a search summary cites a $30 monthly subscription that was not confirmed on the county page. Free Property Watch alerts. No free index or bulk download found."
+    mortgages:
+      name: "Washington County Recorder - RecordEASE web subscription"
+      url: "https://washingtoncountymn.gov/1131/Property-Records-Search-RecordEASE"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  '27165':
+    name: Watonwan County
+    deeds:
+      name: "Watonwan County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.watonwancountymn.gov/385/Document-Search"
+      access: paid
+      note: "County page (search snippet): Tapestry via Fidlar, $6.95 per search and $1.00 per printed page, credit card required. One document at a time; no free index or bulk download found."
+    mortgages:
+      name: "Watonwan County Recorder - Fidlar Laredo (subscription) / Tapestry (pay per search)"
+      url: "https://www.watonwancountymn.gov/385/Document-Search"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on Fidlar Laredo/Tapestry (paid)."
+  '27167':
+    name: Wilkin County
+  '27169':
+    name: Winona County
+    deeds:
+      name: Winona County Recorder - LandShark
+      url: "https://ls.winonaco.com/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found."
+    mortgages:
+      name: Winona County Recorder - LandShark
+      url: "https://ls.winonaco.com/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27171':
+    name: Wright County
+    deeds:
+      name: Wright County Recorder - LandShark
+      url: "https://landshark.co.wright.mn.us/LandShark"
+      access: paid
+      note: "TriMin LandShark county land records search (abstract and Torrens indexes and images), listed on the vendor's installation list (https://www.trimingov.com/landshark-county-installations.html, read 2026-12-10). LandShark counties sell access by subscription or per use by credit card (Olmsted, Pine, Waseca, Renville, Benton pages); this county's own fee page was not read unless stated. One document at a time; no bulk download or bot terms found. The site served only its title to automated fetching on 2026-12-10, so its options were not read; a third-party site describing free Wright index access was not treated as confirmation."
+    mortgages:
+      name: Wright County Recorder - LandShark
+      url: "https://landshark.co.wright.mn.us/LandShark"
+      access: paid
+      note: "Same index as deeds (mortgages, satisfactions and liens are recorded with the county recorder). See the deeds note."
+    note: "Recorder land records on LandShark (paid); deeds also in statewide eCRV, judgments in MCRO."
+  '27173':
+    name: Yellow Medicine County
