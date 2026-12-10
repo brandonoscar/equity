@@ -1,0 +1,83 @@
+state: AK
+checked_on: 2026-12-10
+note: "Alaska has no counties: real property instruments (deeds, deeds of trust, judgments) are recorded with the State Recorder's Office (Dept. of Natural Resources) in one of 34 recording districts served by the Anchorage and Fairbanks offices, and one unified state court system (Alaska Court System) handles all civil cases; boroughs and census areas keep no recorder or court of their own. A judgment becomes a lien on real property only when a certified copy is recorded in the recording district where the property lies (AS 09.30.010), so judgment liens are in the same statewide recorder index as deeds."
+statewide:
+  deeds:
+    name: "Alaska DNR State Recorder's Office - statewide recording index (all 34 recording districts)"
+    url: "https://dnr.alaska.gov/ssd/recoff/"
+    access: free_search
+    note: "Public online index searchable statewide or by district, by name, legal description/location, date, book/page, serial number or document type; grantor/grantee and location index online from about 1970-1971 to current, earlier records only in historic book images/indices (imaging in progress). Most document images viewable and printable online; some removed for privacy. No public bulk download found; a 2011 state budget document mentions bulk image sales to title companies and the fee page says CD-ROM images are available on request for a fee (not confirmed current). The search application and home page returned HTTP 503 to automated fetching on 2026-12-10 while the office's info pages (About, FAQ, fees, district list) loaded; free/no-login status taken from the office's own description of public internet access, not from a successful search."
+  mortgages:
+    name: "Alaska DNR State Recorder's Office - statewide recording index (all 34 recording districts)"
+    url: "https://dnr.alaska.gov/ssd/recoff/"
+    access: free_search
+    note: "Same index as deeds (mortgages and deeds of trust are recorded with the State Recorder). Per the office's Image Unavailable page, images of all federal tax liens and mortgage documents recorded before 2018-01-01 are not online (index entries still searchable); those images are viewable on the intranet at the Anchorage/Fairbanks offices or by paid copy request ($1.25 first page, $0.25 each additional). Mortgages recorded from 2018 on have images online. No public bulk download found."
+  judgments:
+    name: "Alaska Court System - CourtView public case search (trial courts, statewide)"
+    url: "https://records.courts.alaska.gov/"
+    access: free_search
+    note: "One statewide search for all superior and district court civil and small claims cases (plus criminal, probate, domestic); search by case number, name or ticket number, max 500 results per query; comprehensive from about 1990, older cases only if reactivated; docket and events online, not documents (copies by request). Disposition shows whether a judgment was entered. Confidential case types and cases removed under Admin. Rule 40(a) are excluded. Recorded judgment liens (certified judgments recorded under AS 09.30.010) are in the DNR recorder index above. The court also posts a free daily-updated PDF of general civil cases filed in the past 7 days by court location (https://public.courts.alaska.gov/web/scheduled/docs/gencivfiled.pdf) - new filings only, not judgments. records.courts.alaska.gov returned HTTP 502 to automated fetching on 2026-12-10, so the no-login/no-fee status was not confirmed from the search page itself (the court's CourtView info page mentions no login for public searches)."
+counties:
+  "02013":
+    name: Aleutians East Borough
+  "02016":
+    name: Aleutians West Census Area
+  "02020":
+    name: Anchorage Municipality
+  "02050":
+    name: Bethel Census Area
+  "02060":
+    name: Bristol Bay Borough
+  "02063":
+    name: Chugach Census Area
+    note: "Census area created in 2019 from the former Valdez-Cordova Census Area; no borough government. Recording is by state recording district (DNR lists Cordova, Valdez and Chitina districts in the region; exact district boundaries vs. this census area not confirmed)."
+  "02066":
+    name: Copper River Census Area
+    note: "Census area created in 2019 from the former Valdez-Cordova Census Area; no borough government. Recording is by state recording district (exact district boundaries vs. this census area not confirmed)."
+  "02068":
+    name: Denali Borough
+  "02070":
+    name: Dillingham Census Area
+  "02090":
+    name: Fairbanks North Star Borough
+    note: "The borough's property search (https://propertysearch.fnsb.gov/) lists recorded documents per parcel (record date, book/page, instrument number) with links to the State Recorder's Office images; it is a convenience view, the State Recorder remains the source of record. Its Data Download page was not confirmed to include recorded documents."
+  "02100":
+    name: Haines Borough
+  "02105":
+    name: Hoonah-Angoon Census Area
+  "02110":
+    name: Juneau City and Borough
+  "02122":
+    name: Kenai Peninsula Borough
+  "02130":
+    name: Ketchikan Gateway Borough
+  "02150":
+    name: Kodiak Island Borough
+  "02158":
+    name: Kusilvak Census Area
+  "02164":
+    name: Lake and Peninsula Borough
+  "02170":
+    name: Matanuska-Susitna Borough
+  "02180":
+    name: Nome Census Area
+  "02185":
+    name: North Slope Borough
+  "02188":
+    name: Northwest Arctic Borough
+  "02195":
+    name: Petersburg Borough
+  "02198":
+    name: Prince of Wales-Hyder Census Area
+  "02220":
+    name: Sitka City and Borough
+  "02230":
+    name: Skagway Municipality
+  "02240":
+    name: Southeast Fairbanks Census Area
+  "02275":
+    name: Wrangell City and Borough
+  "02282":
+    name: Yakutat City and Borough
+  "02290":
+    name: Yukon-Koyukuk Census Area
