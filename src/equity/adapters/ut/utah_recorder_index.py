@@ -56,6 +56,10 @@ PII_FIELDS: tuple[str, ...] = ("party1", "party2", "name")
 LENDER_SIDE = frozenset({"lender", "creditor", "other", "trustee"})
 # Sample day used by health(): a weekday with every common code (393 entries).
 HEALTH_DAY = date(2026, 12, 1)
+# The county adds parcel serials to an entry about a week after recording (read 2026-12-09,
+# detail-fetched entries with serials: 12-01 231 of 283, 12-03 11 of 277, 12-04..08 1 of 653).
+# A built day is never re-read, so a day is loaded only once it is this many days old.
+INDEX_LAG_DAYS = 14
 
 _ROW = re.compile(
     r'avEntry=(\d+)&(?:amp;)?avYear=(\d{4})"[^>]*>[^<]*</a>.*?'
@@ -260,14 +264,14 @@ class UtahRecorderIndex(Adapter):
         }
 
     def partitions(self) -> Iterator[dict[str, str]]:
-        """One partition per calendar day, first_day through yesterday."""
+        """One partition per calendar day, first_day through INDEX_LAG_DAYS ago."""
         first = self.config.first_day
         if first is None:
             raise RuntimeError(
                 f"{self.source_id}: first_day is not set in config/{CONFIG} (owner decision: "
                 "how far back to load); build chosen days with params day=YYYY-MM-DD"
             )
-        last = self.client.now().astimezone(UTC).date() - timedelta(days=1)
+        last = self.client.now().astimezone(UTC).date() - timedelta(days=INDEX_LAG_DAYS)
         day = first
         while day <= last:
             yield {"day": day.isoformat()}

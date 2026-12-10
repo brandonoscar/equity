@@ -452,9 +452,36 @@ def match_run_sources() -> set[str]:
     return {s for s in found if not s.endswith(".rss")}
 
 
+# Config-driven families the hosted loader also builds: recorded sales and transfers
+# (config/deeds), licences (config/licenses), published person lists such as unclaimed property
+# (config/person_lists), and Cook County Medical Examiner lists. Before 2026-12-09 these were
+# built only by hand from a session, so 100+ registered sources were never loaded.
+HOSTED_FAMILIES = ("equity.adapters.deeds.DeedAdapter", "equity.adapters.licenses.LicenseAdapter",
+                   "equity.adapters.person_lists.PersonListAdapter",
+                   "equity.adapters.death_records._CookMEList")  # fmt: skip
+# Federal registries and lists that download themselves (no hand-saved file, no key, no login).
+# Left out: court RSS (polled by the refresh workflow), FCC ULS and DOL WHD (read hand-saved
+# files), voter files (use limits: the owner decides per state).
+HOSTED_FEDERAL = ("us.eia.form860", "us.sba.7a_504_loans", "us.sba.ppp_loans",
+                  "us.dol.msha_mines", "us.dol.msha_assessed_penalties", "us.hhs_oig.leie",
+                  "us.cms.opt_out_affidavits", "us.cms.revoked_providers", "us.cms.nppes",
+                  "us.cms.open_payments", "us.fdic.institutions", "us.fdic.locations",
+                  "us.ncua.credit_unions", "us.treasury.ofac_sdn", "us.treasury.ofac_consolidated",
+                  "us.sec.form_d", "us.sec.insiders", "us.sec.submissions", "us.sec.iapd_advisers",
+                  "us.irs.eo_bmf", "us.irs.990_officers", "us.usaspending.recipients",
+                  "us.fmcsa.carrier_census", "us.fda.drug_establishments",
+                  "us.senate.lda_registrants", "us.senate.lda_clients", "us.senate.lda_lobbyists",
+                  "fl.dor.sdf")  # fmt: skip
+
+
+def _family(cls: type) -> str:
+    base = cls.__mro__[1]
+    return f"{base.__module__}.{base.__name__}"
+
+
 def parcel_sources() -> list[str]:
-    """Every registered parcel, zoning, lien-config and match-run source (what `run` builds
-    when not given --only)."""
+    """Every registered parcel, zoning, lien-config, deed, licence, person-list, hosted federal
+    and match-run source (what `run` builds when not given --only)."""
     from equity.adapters.registry import REGISTRY
 
     in_runs = match_run_sources()
@@ -462,6 +489,7 @@ def parcel_sources() -> list[str]:
         c.source_id for c in REGISTRY
         if c.source_id.endswith((".parcels", ".zoning")) or c.source_id in EXTRA_SOURCES
         or c.__module__ == "equity.adapters.liens" or c.source_id in in_runs
+        or c.source_id in HOSTED_FEDERAL or _family(c) in HOSTED_FAMILIES
     ]  # fmt: skip
 
 

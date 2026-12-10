@@ -88,6 +88,19 @@ def test_the_hosted_loader_builds_every_match_run_source() -> None:
     assert {"tx.dallas.tax_roll_delinquent", "tn.hamilton.delinquent_taxes"} <= built
 
 
+def test_the_hosted_loader_builds_deeds_lists_and_federal_registries() -> None:
+    """Regression: deed, licence, person-list and federal registry sources were registered but
+    never built because the loader only took parcels, liens and match-run sources."""
+    from equity import lake
+
+    ids = {c.source_id for c in REGISTRY}
+    built = set(lake.parcel_sources())
+    assert {s for s in lake.HOSTED_FEDERAL if s in ids} <= built
+    assert {"us.eia.form860", "fl.dor.sdf", "oh.franklin.transfers_010",
+            "tx.comptroller.unclaimed_property"} <= built  # fmt: skip
+    assert not {"nc.sbe.voter_file", "co.boulder.voter_file", "us.dol.whd_cases"} & built
+
+
 def test_every_source_named_in_refresh_yaml_is_registered() -> None:
     ids = {c.source_id for c in REGISTRY}
     named = {p for r in refresh.rules() for p in r.match if not any(ch in p for ch in "*?[")}

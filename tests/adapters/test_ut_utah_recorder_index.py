@@ -241,11 +241,11 @@ def test_partitions_need_the_owner_first_day() -> None:
     a.config = dataclasses.replace(a.config, first_day=None)
     with pytest.raises(RuntimeError, match="first_day is not set"):
         list(a.partitions())
-    a, _ = _adapter(first_day=date(2026, 12, 6))
-    assert list(a.partitions()) == [
-        {"day": "2026-12-06"},
-        {"day": "2026-12-07"},
-        {"day": "2026-12-08"},
+    a, _ = _adapter(first_day=date(2026, 11, 23))
+    assert list(a.partitions()) == [  # through 11-25: later days lack parcel serials yet
+        {"day": "2026-11-23"},
+        {"day": "2026-11-24"},
+        {"day": "2026-11-25"},
     ]
 
 
