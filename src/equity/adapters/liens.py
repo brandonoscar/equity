@@ -99,6 +99,9 @@ Config keys:
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
+  us_short_dates      file apis: fields holding M/D/YY dates (a two-digit year), turned into
+                      ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
+                      fetch (a list of past sales)
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
@@ -791,6 +794,24 @@ def us_date(value: Any) -> str | None:
     return text_date(m.group(1)) if m else None
 
 
+US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2})")
+
+
+def us_short_date(value: Any, today: date) -> str | None:
+    """'02/02/21' -> '2021-02-02': a two-digit year is 20YY, or 19YY when 20YY would be more
+    than a year after `today`; text that is not one such date (or not a real date) -> None."""
+    m = US_SHORT_DATE.fullmatch((_text(value) or "").strip())
+    if not m:
+        return None
+    year = 2000 + int(m[3])
+    if year > today.year + 1:
+        year -= 100
+    try:
+        return date(year, int(m[1]), int(m[2])).isoformat()
+    except ValueError:
+        return None
+
+
 def excel_date(value: Any) -> str | None:
     """An Excel serial day number (45478) as an ISO date; other text unchanged or None."""
     try:
@@ -1231,6 +1252,8 @@ class LienAdapter(Adapter):
                 out[f] = excel_date(out.get(f))
             for f in cfg.get("us_dates") or ():
                 out[f] = us_date(out.get(f))
+            for f in cfg.get("us_short_dates") or ():
+                out[f] = us_short_date(out.get(f), datetime.now(UTC).date())
             if split:
                 parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():

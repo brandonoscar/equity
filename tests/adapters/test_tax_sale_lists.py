@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import zlib
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -377,3 +378,27 @@ def test_fort_bend_excess_proceeds_fixture_reads_wrapped_blocks() -> None:
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
         ("tax_deed", "court_registry")
     }
+
+
+def test_clayton_excess_funds_fixture_reads_short_dates_and_parcels() -> None:
+    out = _fixture_rows("ga.clayton.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert all(str(r["recorded_on"])[:2] == "20" for r in inst)  # M/D/YY sale dates -> 20YY
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "13063-05015017010" in lots  # ga.clayton.parcels PARCELID '05015 017010'
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_sacramento_excess_proceeds_fixture_reads_apn_blocks() -> None:
+    out = _fixture_rows("ca.sacramento.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 3 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-02-23"}  # the auction date
+    assert sorted(r["principal_amount"] for r in inst)[-1] == Decimal("245602.22")
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert len(lots) == 3
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}

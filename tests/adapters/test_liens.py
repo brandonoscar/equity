@@ -1632,3 +1632,18 @@ def test_a_lapse_date_is_the_maturity_date_and_9999_is_none(tmp_path: Path) -> N
         Fetched(cls.source_id, "x", AT, 200, body, "")) if r.table == "instrument"}  # fmt: skip
     assert {k: v["maturity_date"] for k, v in inst.items()} == {
         "A": datetime(2031, 1, 5, tzinfo=UTC).date(), "B": None, "C": None}  # fmt: skip
+
+
+def test_us_short_date_reads_two_digit_years() -> None:
+    from datetime import date
+
+    from equity.adapters.liens import us_short_date
+
+    today = date(2026, 12, 10)
+    assert us_short_date("02/02/21", today) == "2021-02-02"
+    assert us_short_date(" 6/3/25 ", today) == "2025-06-03"
+    assert us_short_date("01/15/27", today) == "2027-01-15"  # within a year of today
+    assert us_short_date("03/04/98", today) == "1998-03-04"  # 2098 is past: 1998
+    assert us_short_date("02/30/21", today) is None
+    assert us_short_date("2/2/2021", today) is None  # four digits: us_dates
+    assert us_short_date(None, today) is None
