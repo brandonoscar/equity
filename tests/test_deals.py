@@ -360,3 +360,25 @@ def test_liens_from_the_index_stack() -> None:
     assert d2["liens"]["m0"]["amount"] == 60000 and d2["liens"]["m2"]["senior"]
     with pytest.raises(ValueError, match="not recorded"):
         deals.liens_from_stack(d2, {"encumbrances": [], "position": {"error": "not recorded"}}, "x")
+
+
+def test_decide_packet_shows_every_check_through_the_decision() -> None:
+    wf = _wf(min_net_equity=50000)
+    d = _deal()
+    deals.set_fact(d, "amount_confirmed", 260000, "ECF 26")
+    deals.set_fact(d, "amount_source_kind", "court_document", "ECF 26")
+    deals.set_deadline(d, "enforce_until", date(2030, 6, 1), "MD CJP 5-102")
+    text = deals.render_packet(d, wf, GATE, TODAY)
+    assert text.startswith("# Decide packet: testowner-alpha (DRAFT workflow)")
+    assert "Not a consumer report" in text and "FCRA" in text
+    assert "$260,000.00 (confirmed: ECF 26)" in text
+    assert "| confirm_property | net_equity | BLOCKED |" in text  # checks ahead of the stage
+    assert "| decide | decision:go | BLOCKED |" in text
+    assert "enforce_until: 2030-06-01 (1270 days) - MD CJP 5-102" in text
+    assert "not scored" in text and "- go: open" in text and "- offer_price: open" in text
+    assert "## Evidence" in text and "- amount_confirmed: 260000 - ECF 26" in text
+    deals.set_fact(d, "rubric_score", "B", "ledger 2026-12-10 #3")
+    deals.decide(d, "go", True, "Brandon")
+    text = deals.render_packet(d, wf, GATE, TODAY)
+    assert "'B' - ledger 2026-12-10 #3 (DRAFT" in text and "- go: True by Brandon" in text
+    assert "| decide | decision:go | PASS |" in text

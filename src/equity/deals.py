@@ -16,6 +16,7 @@ deal, the stages and their checks in config/deal_stages.yaml.
                                      [--junior] [--basis payoff] [--recorded-on D] [--note N]
     uv run python -m equity.deals liens <id> --from-index [--our-lien UID]  # the parcel's stack
     uv run python -m equity.deals equity <id>      # net equity, computed, with what's missing
+    uv run python -m equity.deals packet <id|all> [--out-dir D]   # one page for the go/no-go
     uv run python -m equity.deals reopen <id> --by NAME            # back on the board
 
 A deal file (data/private/deals/<id>.yaml, git-ignored: it names debtors) holds facts, each
@@ -661,6 +662,94 @@ def render_board(deals: list[dict[str, Any]], wf: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+USE_NOTE = (
+    "For recovering a judgment the business holds or may buy. Not a consumer report: never "
+    "for credit, insurance, employment or housing decisions (FCRA). The records are evidence, "
+    "not a legal conclusion."
+)
+
+
+def render_packet(deal: dict[str, Any], wf: dict[str, Any], gate: dict[str, Any],
+                  today: date | None = None) -> str:  # fmt: skip
+    """One page for Brandon's go/no-go: the judgment, every check up to the decide stage
+    (pass, fail or blocked, whatever stage the deal is at), net equity, deadlines, the DRAFT
+    rubric score if one is recorded, the decisions, and every fact with its source. It
+    reads the deal file only and decides nothing."""
+    today = today or _today()
+    facts = deal.get("facts") or {}
+
+    def val(key: str) -> Any:
+        return (facts.get(key) or {}).get("value")
+
+    draft = "" if wf.get("status") == "approved" else " (DRAFT workflow)"
+    case, host = case_label(deal)
+    kind = val("amount_source_kind")
+    if val("amount_confirmed") is not None:
+        tag = "confirmed" if kind == "court_document" else f"from {kind or 'unknown source'}"
+        amount = f"{_money(val('amount_confirmed'))} ({tag}: {facts['amount_confirmed']['source']})"
+    elif val("fjc_amount") is not None:
+        amount = f"{_money(val('fjc_amount'))} (FJC index figure, unconfirmed)"
+    else:
+        amount = "not recorded"
+    lines = [
+        f"# Decide packet: {deal['id']}{draft}",
+        "",
+        f"_{USE_NOTE}_",
+        "",
+        f"Prepared {today.isoformat()} from data/private/deals/{deal['id']}.yaml. "
+        f"Stage now: **{deal['stage']}**"
+        + (f". **DROPPED**: {deal['dropped'].get('reason')}" if deal.get("dropped") else ""),
+        "",
+        "## The judgment",
+        f"- judgment {deal.get('judgment_ref')}",
+        f"- case {case}" + (f" ({host})" if host else ""),
+        f"- debtor {deal.get('debtor_name')} [{deal.get('debtor_ref')}], {deal.get('state')}",
+        f"- entered {val('judgment_date') or '?'}; amount {amount}",
+        f"- parcel {deal.get('parcel_uid')}",
+    ]
+    ids = stage_ids(wf)
+    upto = ids[: ids.index("decide") + 1] if "decide" in ids else ids
+    open_n = 0
+    lines += ["", "## Checks through the decision", "", "| stage | check | status | why |",
+              "|---|---|---|---|"]  # fmt: skip
+    for sid in upto:
+        for c in stage(wf, sid).get("checks") or []:
+            r = run_check(deal, c, wf, gate, today)
+            open_n += r["status"] != "pass"
+            why = r["why"].replace("|", "/")
+            lines.append(f"| {sid} | {r['check']} | {r['status'].upper()} | {why} |")
+    lines.append(f"\n{open_n} check(s) not passed." if open_n else "\nEvery check passes.")
+    lines += ["", "## Net equity", "", "```", render_equity(deal), "```"]
+    lines += ["", "## Deadlines"]
+    dls = sorted((deal.get("deadlines") or {}).items(), key=lambda kv: str(kv[1]["date"]))
+    lines += [
+        f"- {k}: {v['date']} ({(date.fromisoformat(str(v['date'])) - today).days} days) "
+        f"- {v['source']}"
+        for k, v in dls
+    ] or ["- none recorded"]
+    lines += ["", "## Score (DRAFT)"]
+    if facts.get("rubric_score"):
+        f = facts["rubric_score"]
+        lines.append(f"- {f['value']!r} - {f['source']} (DRAFT until the rubric is approved)")
+    else:
+        lines.append("- not scored: fact sheet, then the score-rubric skill; record it with "
+                     "`deals set <id> rubric_score <tier> --source <ledger entry>`")  # fmt: skip
+    lines += ["", "## Decisions (Brandon)"]
+    dec = deal.get("decisions") or {}
+    for key in ("go", "offer_price"):
+        d = dec.get(key)
+        lines.append(f"- {key}: {d['value']!r} by {d['by']} {d['at']}" if d else f"- {key}: open")
+    lines += [f"- {k}: {v['value']!r} by {v['by']}" for k, v in dec.items()
+              if k not in ("go", "offer_price")]  # fmt: skip
+    lines += ["", "## Evidence"]
+    for k, f in sorted(facts.items()):
+        note = f" ({f['note']})" if f.get("note") else ""
+        lines.append(f"- {k}: {f['value']!r} - {f['source']}{note}")
+    lines += ["", "## Recent log"]
+    lines += [f"- {e['at']} {e['event']}" for e in (deal.get("log") or [])[-10:]]
+    return "\n".join(lines) + "\n"
+
+
 def render_checks(deal: dict[str, Any], res: list[dict[str, str]], wf: dict[str, Any]) -> str:
     st = stage(wf, deal["stage"])
     lines = [f"{deal['id']}: stage {st['id']} - {st['title']} (owner {st.get('owner')})"]
@@ -757,6 +846,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     p.add_argument("--our-lien", help="our judgment's instrument_uid on the parcel, if recorded")
     p.add_argument("--db", type=Path, default=DEFAULT_DB)
     sub.add_parser("equity").add_argument("id")
+    p = sub.add_parser("packet")
+    p.add_argument("id", help="a deal id, or all (every open deal)")
+    p.add_argument("--out-dir", type=Path, help="write <id>.md here (keep it under data/private)")
     p = sub.add_parser("pacer")
     p.add_argument("--out", type=Path, help="also write the list here (keep it under data/private)")
     a = ap.parse_args(argv)
@@ -778,6 +870,19 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             print(f"deal {deal_id} exists; pass --id", file=sys.stderr)
             return 1
         print(f"created {save(new_deal(deal_id, a.judgment_ref, row, wf), a.root)}")
+        return 0
+    if a.cmd == "packet":
+        todo = (
+            [d for d in all_deals(a.root) if is_open(d)] if a.id == "all" else [load(a.id, a.root)]
+        )
+        for d in todo:
+            text = render_packet(d, wf, gate)
+            if a.out_dir:
+                a.out_dir.mkdir(parents=True, exist_ok=True)
+                (a.out_dir / f"{d['id']}.md").write_text(text)
+                print(f"wrote {a.out_dir / (d['id'] + '.md')}")
+            else:
+                print(text)
         return 0
     if a.cmd == "board":
         print(render_board(all_deals(a.root), wf))

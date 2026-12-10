@@ -46,7 +46,16 @@ uv run python -m equity.deals liens <id> --from-index [--our-lien <instrument_ui
 uv run python -m equity.deals lien <id> <key> --kind mortgage --amount 91000 --source <ref|doc> \
     [--basis payoff] [--released] [--junior] [--recorded-on 1998-10-26] [--note ..]
 uv run python -m equity.deals equity <id>     # net equity, or what blocks it
+uv run python -m equity.deals packet <id|all> [--out-dir data/private/deals/packets]
 ```
+
+`packet` is the one page for Brandon's go/no-go. It reads the deal file and decides nothing.
+It shows the judgment; every check from `lead` through `decide`, whatever stage the deal is
+at, so it's clear what is still unproven; the net equity computation; deadlines with days
+left; the DRAFT rubric score if one is recorded (`set <id> rubric_score <tier> --source
+<ledger entry>`, from the fact sheet and the `score-rubric` skill); the decisions; and every
+fact with its source. Each packet carries the use note: recovery only, never a consumer
+report. Packets name debtors, so write them under `data/private/`.
 
 ### Net equity
 
