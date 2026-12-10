@@ -1,0 +1,1035 @@
+state: MI
+checked_on: '2026-12-10'
+note: 'Michigan deeds, mortgages, discharges, lis pendens and other real property instruments are recorded by the Register of Deeds of each of the 83 counties (often combined with the County Clerk in small counties); there is no statewide recording index, and county online systems vary by vendor (Fidlar Tapestry/Laredo/AVA/DirectSearch, GovOS-Kofile PublicSearch/CountyFusion, Tyler self-service, county landweb, Cott RECORDhub, Doxpop). A money judgment becomes a lien on real property only when a notice of judgment lien is recorded with the Register of Deeds of the county where the property lies (MCL 600.2801 et seq.), so recorded judgment liens are in the same county indexes as deeds. Civil cases are in the circuit courts (claims over $25,000) and district courts ($25,000 or less, including small claims); courts on the state Judicial Information Systems (JIS) are searchable in MiCOURT Case Search, while non-JIS courts (Wayne, Kent, Macomb, Ingham, Washtenaw and Oakland circuit courts, among
+  others) run their own public searches. Many county entries below come from aggregator listings because county pages could not be fetched or did not state fees; each note says what was confirmed. No county free bulk recording data was found; the only free bulk deed-type source is the City of Detroit assessor sales feed (Wayne). Vendor terms on automated access were not reviewed. Blocked to automated fetching on 2026-12-10: michigan.gov Treasury Register of Deeds directory (403), allegancounty.org (403), kentcountymi.gov/accesskent.com (403), kalcounty.gov (403), geneseecountymi-web.tylerhost.net (403), midlandcountymi.gov (bot-verification page).'
+statewide:
+  judgments:
+    name: Michigan Courts - MiCOURT Case Search (JIS trial courts)
+    url: https://micourt.courts.michigan.gov/case-search/
+    access: free_search
+    note: 'State Court Administrative Office public case search for participating JIS circuit, district and probate courts: search by party name (with year of birth) or case number after accepting the terms; shows case information and register of actions, not documents; not the official record. Coverage is only JIS courts that display cases online - the participating-court list is in the app (JavaScript only, not readable by automated fetch on 2026-12-10), so which district courts participate was not confirmed per county. Non-JIS courts (Wayne, Kent, Macomb, Ingham, Washtenaw, Oakland circuit) have county entries. Some courts filter criminal convictions older than 7 years. A MiCOURT REST API exists (https://developer.micourt.courts.michigan.gov/docs) for registered developers with a subscription key and OAuth credentials; the no-approval Starter package returns only the first 10 results, others need JIS approval; no bulk export endpoint - not free bulk. Recorded notices of judgment lien
+      are in county Register of Deeds indexes.'
+counties:
+  '26001':
+    name: Alcona County
+    deeds:
+      name: Alcona County Register of Deeds
+      url: https://alconacountymi.com/home/register-of-deeds/register-of-deed-links/
+      access: none_found
+      note: The county's Register of Deeds links page lists only e-recording vendors (Simplifile, CSC, Indecomm) and a property fraud alert sign-up; no online index or image search found. Aggregators disagree (one mentions an index with paid images, none gives a working county URL). Records by visit, mail or phone.
+    mortgages:
+      name: Alcona County Register of Deeds
+      url: https://alconacountymi.com/home/register-of-deeds/register-of-deed-links/
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26003':
+    name: Alger County
+    deeds:
+      name: Alger County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://algercounty.gov/departments/clerk-register-of-deeds/register-of-deeds/online-property-records-access/
+      access: paid
+      note: County page lists Tapestry (https://tapestry.fidlar.com/Tapestry2/Default.aspx, $8.95 per search, $1.00 per page image copies) for occasional users and Laredo (monthly subscription under a signed Laredo User Agreement, rate not stated) for frequent users. No free online search found. Coverage dates not stated. No bulk download found.
+    mortgages:
+      name: Alger County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://algercounty.gov/departments/clerk-register-of-deeds/register-of-deeds/online-property-records-access/
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26005':
+    name: Allegan County
+    deeds:
+      name: Allegan County Register of Deeds - online land records search
+      url: https://www.allegancounty.org/departments/register-of-deeds
+      access: login
+      note: allegancounty.org returned HTTP 403 to automated fetching on 2026-12-10, so the portal, vendor and fees were not confirmed. A county annual report describes an online searchable land records database with copies purchasable online; one directory says the portal needs an account for full access (possibly Kofile). Access value is a best guess from those secondary sources. No bulk download found.
+    mortgages:
+      name: Allegan County Register of Deeds - online land records search
+      url: https://www.allegancounty.org/departments/register-of-deeds
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26007':
+    name: Alpena County
+    deeds:
+      name: Alpena County Register of Deeds
+      url: https://alpenacounty.org/206/Register-of-Deeds-FAQ-PDF
+      access: none_found
+      note: The county FAQ mentions 'self-search online' but names no portal (only the office email address); copies by email request or at the office. No online index URL could be confirmed.
+    mortgages:
+      name: Alpena County Register of Deeds
+      url: https://alpenacounty.org/206/Register-of-Deeds-FAQ-PDF
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26009':
+    name: Antrim County
+    deeds:
+      name: Antrim County Register of Deeds - Fidlar AVA (free)
+      url: https://ava.fidlar.com/MIAntrim/AVAWeb/
+      access: free_search
+      note: 'Listed on the county''s Public Search Options page (https://www.antrimcountymi.gov/departments___services_/register_of_deeds/public_search_options.php) as the free search option: index and images from 1990, excluding the most recent 30 days. The same page offers Fidlar Tapestry (pay-per-search) and Laredo (subscription) for full/current coverage. Fidlar terms on automated access not reviewed. No bulk download found.'
+    mortgages:
+      name: Antrim County Register of Deeds - Fidlar AVA (free)
+      url: https://ava.fidlar.com/MIAntrim/AVAWeb/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26011':
+    name: Arenac County
+    deeds:
+      name: Arenac County Register of Deeds - LandShark online search
+      url: https://rodweb.arenaccountymi.gov/LandShark/
+      access: free_search
+      note: 'County page: ''search and purchase documents'' online, 1992 (header says 1991-02-11) to present; a directory says the login is a public guest login. Search fee not stated; images are purchased (card). Deed books 1-214 (pre-1992) are on Cott Systems RECORDhub (https://recordhub.cottsystems.com/), subscription account required. Free search status not confirmed from the portal itself. No bulk download found.'
+    mortgages:
+      name: Arenac County Register of Deeds - LandShark online search
+      url: https://rodweb.arenaccountymi.gov/LandShark/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26013':
+    name: Baraga County
+    deeds:
+      name: Baraga County Register of Deeds - online payment/search portal (GovPros)
+      url: https://pay.govpros.us/mi/baraga/rod
+      access: paid
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. Listed by a directory (SearchSystems) as the county's recorded-documents site; the county page (https://www.baragacounty.org/government/departments/county-clerk-register-of-deeds) did not confirm it. Treated as paid because the host is a payment portal; free search not confirmed.
+    mortgages:
+      name: Baraga County Register of Deeds - online payment/search portal (GovPros)
+      url: https://pay.govpros.us/mi/baraga/rod
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26015':
+    name: Barry County
+    deeds:
+      name: Barry County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/Default.aspx
+      access: paid
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. One aggregator says Barry''s online index is Tapestry at a per-search fee; another says online access is limited. In-office search fee $5 per property per one directory. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Barry County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/Default.aspx
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26017':
+    name: Bay County
+    deeds:
+      name: Bay County Register of Deeds - Doxpop land records search
+      url: https://www.doxpop.com/prod/mi/
+      access: login
+      note: County ROD page (https://www.baycountymi.gov/ROD) links 'Search Land Records - Doxpop' (24/7; users may need to sign up; Doxpop support line given). Doxpop pricing for Bay not stated on the county page; Doxpop is an account-based vendor, so fees may apply. The county also hosts a free 1958-1984 index-card search (https://rodindex.baycountymi.gov/index.html). No bulk download found.
+    mortgages:
+      name: Bay County Register of Deeds - Doxpop land records search
+      url: https://www.doxpop.com/prod/mi/
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26019':
+    name: Benzie County
+    deeds:
+      name: Benzie County Register of Deeds - Fidlar Laredo / Tapestry
+      url: https://benzieco.net/government/county_register_of_deeds.php
+      access: paid
+      note: 'County page: grantor/grantee index and images back to the mid-1800s are online by subscription (Laredo, arranged by calling the office) or fee-based Tapestry. No free online search found. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Benzie County Register of Deeds - Fidlar Laredo / Tapestry
+      url: https://benzieco.net/government/county_register_of_deeds.php
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26021':
+    name: Berrien County
+    deeds:
+      name: Berrien County Register of Deeds - PublicSearch (GovOS)
+      url: https://berrien.mi.publicsearch.us/
+      access: free_search
+      note: GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). Launched by the Register of Deeds (GovOS case study, local news) for 24/7 search and viewing of deeds, mortgages, liens and plats; a directory says images carry a fee. No-login/free status not confirmed from the portal itself. No bulk download found.
+    mortgages:
+      name: Berrien County Register of Deeds - PublicSearch (GovOS)
+      url: https://berrien.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26023':
+    name: Branch County
+    deeds:
+      name: Branch County Register of Deeds
+      url: https://www.countyofbranch.com/departments/register-of-deeds/
+      access: none_found
+      note: No official online land records search confirmed; one directory says online access is limited and records need a call or visit; one assessor directory points to landrecords.net without confirmation. County web address also listed as branchcounty.gov.
+    mortgages:
+      name: Branch County Register of Deeds
+      url: https://www.countyofbranch.com/departments/register-of-deeds/
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26025':
+    name: Calhoun County
+    deeds:
+      name: Calhoun County Clerk & Register of Deeds - Public Search
+      url: https://calhoun.mi.publicsearch.us/
+      access: free_search
+      note: GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). County 'about us' page sends users to its Record Search/Property Alert to search and purchase land records online; directories say the index is free and images cost a fee. Free/no-login not confirmed from the portal itself. No bulk download found.
+    mortgages:
+      name: Calhoun County Clerk & Register of Deeds - Public Search
+      url: https://calhoun.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26027':
+    name: Cass County
+    deeds:
+      name: Cass County Register of Deeds - Recorded Document Search
+      url: https://index.casscountymi.org/recorder/web
+      access: free_search
+      note: Tyler Technologies self-service recorder portal (tylerhost.net / recorder/web). Guest login available (loginPOST.jsp?guest=true); search by name or date range. Not all documents recorded before 1988-11-01 are online. Image/copy fees not confirmed. No bulk download found.
+    mortgages:
+      name: Cass County Register of Deeds - Recorded Document Search
+      url: https://index.casscountymi.org/recorder/web
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26029':
+    name: Charlevoix County
+    deeds:
+      name: Charlevoix County Register of Deeds - land record database
+      url: https://www.charlevoixcounty.org/register_of_deeds
+      access: login
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. Two directories say the database requires registration (free index, image fees); the county page could not be checked.
+    mortgages:
+      name: Charlevoix County Register of Deeds - land record database
+      url: https://www.charlevoixcounty.org/register_of_deeds
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26031':
+    name: Cheboygan County
+    deeds:
+      name: Cheboygan County Clerk / Register of Deeds - land records
+      url: https://clerk.cheboygancounty.net:4430/
+      access: free_search
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. A directory lists this host as the land records system with a free guest login; other aggregators say online access is limited. County site: https://www.cheboygancounty.net/.'
+    mortgages:
+      name: Cheboygan County Clerk / Register of Deeds - land records
+      url: https://clerk.cheboygancounty.net:4430/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26033':
+    name: Chippewa County
+    deeds:
+      name: Chippewa County Register of Deeds - Index Search Program
+      url: https://rod.chippewacountymi.gov/landweb.dll
+      access: free_search
+      note: 'County page (https://www.chippewacountymi.gov/rod-online-searching): ''There is no charge for searching this index''; accept terms and click GUEST LOGIN. Copies $1.00/page plus $5.00 per transaction. Indexed within about two working days, updated Monday mornings; coverage start not stated. No bulk download found.'
+    mortgages:
+      name: Chippewa County Register of Deeds - Index Search Program
+      url: https://rod.chippewacountymi.gov/landweb.dll
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26035':
+    name: Clare County
+    deeds:
+      name: Clare County Clerk & Register of Deeds
+      url: https://clareclerkrod.com/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. Several directories point to this site for deeds, mortgages and liens; one says it found no online deeds. Access type is a best guess.
+    mortgages:
+      name: Clare County Clerk & Register of Deeds
+      url: https://clareclerkrod.com/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26037':
+    name: Clinton County
+    deeds:
+      name: Clinton County Register of Deeds - online search
+      url: https://rod-eweb.clinton-county.org/recorder/web/
+      access: login
+      note: 'County page: users MUST register to view, purchase and print documents; search by document number, book/page, date, name and tax parcel; online from 1927-01-01. A directory lists an alternate Tyler host (clintoncountymi-recorder.tylerhost.net). Copy fees not confirmed. No bulk download found.'
+    mortgages:
+      name: Clinton County Register of Deeds - online search
+      url: https://rod-eweb.clinton-county.org/recorder/web/
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26039':
+    name: Crawford County
+    deeds:
+      name: Crawford County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://www.crawfordco.org/?p=687
+      access: paid
+      note: 'County page: Tapestry (https://tapestry.fidlar.com/Tapestry2/Default.aspx) $8.95 per name or legal description search, $1.00 per page copies; Laredo subscription under the Laredo Agreement (several levels, prices not stated). Free search only on office terminals. Coverage not stated. No bulk download found.'
+    mortgages:
+      name: Crawford County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://www.crawfordco.org/?p=687
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26041':
+    name: Delta County
+    deeds:
+      name: Delta County Register of Deeds - land records search
+      url: https://records.deltacountymi.org/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. Listed by directories as the county's land records search (deeds, mortgages, liens, plats); access type is a best guess.
+    mortgages:
+      name: Delta County Register of Deeds - land records search
+      url: https://records.deltacountymi.org/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26043':
+    name: Dickinson County
+    deeds:
+      name: Dickinson County Register of Deeds - online search
+      url: https://dickinsoncountymi.gov/government/county_departments/register_of_deeds/
+      access: free_search
+      note: County ROD page links a 'Register of Deeds online search'; a directory gives the portal as rod.dickinsoncountymi.gov. Portal, fees and coverage not confirmed; access type is a best guess. No bulk download found.
+    mortgages:
+      name: Dickinson County Register of Deeds - online search
+      url: https://dickinsoncountymi.gov/government/county_departments/register_of_deeds/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26045':
+    name: Eaton County
+    deeds:
+      name: Eaton County Register of Deeds - Public Search
+      url: https://eaton.mi.publicsearch.us/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). Older Kofile CountyFusion index (countyfusion3.kofiletech.us) also listed. Directories say there is no fee to view the index and images require a paid subscription.
+    mortgages:
+      name: Eaton County Register of Deeds - Public Search
+      url: https://eaton.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26047':
+    name: Emmet County
+    deeds:
+      name: Emmet County - Free Online Records Search (Register of Deeds)
+      url: https://apps1.emmetcounty.org/
+      access: free_search
+      note: 'County-run site titled ''FREE ONLINE RECORDS SEARCH'': images back to 1852, index from 1922 to present (pre-1922 indexing in progress). A Tyler recorder portal (rod.emmetcounty.org/Recorder/web) is also listed by directories. Image/print fees not confirmed. No bulk download found.'
+    mortgages:
+      name: Emmet County - Free Online Records Search (Register of Deeds)
+      url: https://apps1.emmetcounty.org/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26049':
+    name: Genesee County
+    deeds:
+      name: Genesee County Register of Deeds - Tyler online records search
+      url: https://geneseecountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Tyler Technologies self-service recorder portal (tylerhost.net / recorder/web). The portal returned HTTP 403 to automated fetching on 2026-12-10 (not retried). Directories say records from January 1990 are searchable and copies are purchased (card minimum processing fee $2.50); free search not confirmed from the portal itself. No bulk download found.
+    mortgages:
+      name: Genesee County Register of Deeds - Tyler online records search
+      url: https://geneseecountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26051':
+    name: Gladwin County
+    deeds:
+      name: Gladwin County Register of Deeds - Online Search
+      url: https://gladwincounty-mi.gov/?p=37
+      access: login
+      note: County ROD page links 'Online Search' for land records and free fraud alert. Third-party sites say the search needs a free registration and cover about 1875/1876 to present (dates conflict). Not confirmed from the portal. No bulk download found.
+    mortgages:
+      name: Gladwin County Register of Deeds - Online Search
+      url: https://gladwincounty-mi.gov/?p=37
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26053':
+    name: Gogebic County
+    deeds:
+      name: Gogebic County Register of Deeds
+      url: https://www.gogebiccountymi.gov/government/county_offices/register_of_deeds.php
+      access: none_found
+      note: No online land records search confirmed (one property-records site found none; county page not checked). Directories say e-recording is not available. Records by visit, mail or phone.
+    mortgages:
+      name: Gogebic County Register of Deeds
+      url: https://www.gogebiccountymi.gov/government/county_offices/register_of_deeds.php
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26055':
+    name: Grand Traverse County
+    deeds:
+      name: Grand Traverse County Register of Deeds - Land Records Search Database (Fidlar DirectSearch)
+      url: https://migrandtraverse.fidlar.com/MIGrandTraverse/DirectSearch/
+      access: free_search
+      note: 'County page (https://gtcountymi.gov/620/Search-for-Documents): free search with limited (index-only) information; viewing/printing images is a separate paid service (''View & Print Documents (Payment Required)''). Online records and images from May 1966. No bulk download found.'
+    mortgages:
+      name: Grand Traverse County Register of Deeds - Land Records Search Database (Fidlar DirectSearch)
+      url: https://migrandtraverse.fidlar.com/MIGrandTraverse/DirectSearch/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26057':
+    name: Gratiot County
+    deeds:
+      name: Gratiot County Register of Deeds - Online Search Index
+      url: https://gratiotmi.com/562/Online-Search-Index
+      access: paid
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. One directory lists an $8.75 fee per search (Tapestry-style); a 'free, limited information' description seen elsewhere appears copied from Grand Traverse County. Access value is a best guess.
+    mortgages:
+      name: Gratiot County Register of Deeds - Online Search Index
+      url: https://gratiotmi.com/562/Online-Search-Index
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26059':
+    name: Hillsdale County
+    deeds:
+      name: Hillsdale County Register of Deeds - Public Records Search (cloud)
+      url: https://hillsdale.mi.publicsearch.us/
+      access: free_search
+      note: County ROD page (https://www.hillsdalecounty.gov/index.php/tm-gov/m-deeds) lists this cloud search (full-text OCR), the previous Kofile CountyFusion search (https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=Hillsdale) and Kofile Quicklinks tract books. Fees, login and coverage not stated on the page. No bulk download found.
+    mortgages:
+      name: Hillsdale County Register of Deeds - Public Records Search (cloud)
+      url: https://hillsdale.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26061':
+    name: Houghton County
+    deeds:
+      name: Houghton County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://www.houghtoncounty.gov/directory-register-of-deeds.php
+      access: paid
+      note: 'A lien guide says land records are searched on Fidlar Tapestry (no user agreement, per-search and document charges) or Laredo; a directory says the database covers October 1995 to date. Not confirmed on the county page. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Houghton County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://www.houghtoncounty.gov/directory-register-of-deeds.php
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26063':
+    name: Huron County
+    deeds:
+      name: Huron County Register of Deeds
+      url: https://www.co.huron.mi.us/register-of-deeds
+      access: login
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. One directory says recorded land records are searchable with a free subscription (registration).
+    mortgages:
+      name: Huron County Register of Deeds
+      url: https://www.co.huron.mi.us/register-of-deeds
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26065':
+    name: Ingham County
+    deeds:
+      name: Ingham County Register of Deeds - Records Online (Direct Search, free index)
+      url: https://rd.ingham.org/
+      access: free_search
+      note: 'Secondary sources: a free Direct Search index from 1956 to about 7 days before today, plus two paid search services (named elsewhere as Tapestry and Laredo); copies $1.00/page, certification $5.00. Not confirmed from the county page itself. No bulk download found.'
+    mortgages:
+      name: Ingham County Register of Deeds - Records Online (Direct Search, free index)
+      url: https://rd.ingham.org/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+    judgments:
+      name: Ingham County 30th Circuit Court - Court Record Search
+      url: https://courts.ingham.org/CourtRecordSearch/
+      access: free_search
+      note: Ingham is listed as a non-JIS court with its own case search for circuit and probate records (search by party, case type or case number; PPO cases excluded; not the official record). No fee found. District courts (54A Lansing, 54B East Lansing, 55th) are separate.
+  '26067':
+    name: Ionia County
+    deeds:
+      name: Ionia County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://ioniacounty.org/departments-officials/register-of-deeds/
+      access: paid
+      note: 'County pages: search online with Tapestry or free on public workstations in the office; Laredo for a monthly fee (account via the office); staff searches $5 plus $1/page. No free online search found. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Ionia County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://ioniacounty.org/departments-officials/register-of-deeds/
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26069':
+    name: Iosco County
+    deeds:
+      name: Iosco County Register of Deeds - Deeds Search
+      url: https://iosco.net/home/online-services/
+      access: free_search
+      note: County Online Services page links a Deeds Search for documents recorded with the Register of Deeds. A directory says the index is free and images need a paid subscription; not confirmed from the portal. No bulk download found.
+    mortgages:
+      name: Iosco County Register of Deeds - Deeds Search
+      url: https://iosco.net/home/online-services/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26071':
+    name: Iron County
+    deeds:
+      name: Iron County Clerk / Register of Deeds - land records
+      url: https://ironmi.com/register-of-deeds
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. Directories give different portals (older ironcountyrecords.com landweb, eagleweb.ironcounty.net). Access type is a best guess.
+    mortgages:
+      name: Iron County Clerk / Register of Deeds - land records
+      url: https://ironmi.com/register-of-deeds
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26073':
+    name: Isabella County
+    deeds:
+      name: Isabella County Register of Deeds - cloud-based search
+      url: https://isabella.mi.publicsearch.us/
+      access: login
+      note: 'County page (https://www.isabellacounty.org/departments/register-of-deeds/services/document-search/): you must set up an account before searching; printed documents $1.00/page, electronic certification $5.00. No subscription mentioned. Coverage not stated. No bulk download found.'
+    mortgages:
+      name: Isabella County Register of Deeds - cloud-based search
+      url: https://isabella.mi.publicsearch.us/
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26075':
+    name: Jackson County
+    deeds:
+      name: Jackson County Register of Deeds
+      url: https://www.co.jackson.mi.us/269/Register-of-Deeds
+      access: paid
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. A directory lists Jackson's recorded document search as a paid subscription and another says documents back to 1800 can be searched and printed online. Access value is a best guess.
+    mortgages:
+      name: Jackson County Register of Deeds
+      url: https://www.co.jackson.mi.us/269/Register-of-Deeds
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26077':
+    name: Kalamazoo County
+    deeds:
+      name: Kalamazoo County Clerk/Register of Deeds - recorded document search
+      url: https://www.kalcounty.gov/clerk/index.htm
+      access: free_search
+      note: kalcounty.gov returned HTTP 403 to automated fetching on 2026-12-10. A lien guide says recorded documents from 1985-06-01 are searchable on a Tyler EagleWeb portal at clerkregister.kalcounty.com:8443 (URL as quoted was malformed). Fees and login not confirmed; access type is a best guess. No bulk download found.
+    mortgages:
+      name: Kalamazoo County Clerk/Register of Deeds - recorded document search
+      url: https://www.kalcounty.gov/clerk/index.htm
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26079':
+    name: Kalkaska County
+    deeds:
+      name: Kalkaska County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/Default.aspx
+      access: paid
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. Directories say records from May 1992 are online via Tapestry; county page https://www.kalkaskacounty.net/. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Kalkaska County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/Default.aspx
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26081':
+    name: Kent County
+    deeds:
+      name: Kent County Register of Deeds - Online Self Service / Document Search
+      url: https://www.kentcountymi.gov/1892/Online-Deeds-Search
+      access: free_search
+      note: kentcountymi.gov (and accesskent.com, which redirects there) returned HTTP 403 to automated fetching on 2026-12-10. County pages quoted in search results describe a Register of Deeds online self-service portal searchable by name, parcel and instrument number; one snippet says 'a fee applies to any type of searches', so free search is NOT confirmed. No bulk download found.
+    mortgages:
+      name: Kent County Register of Deeds - Online Self Service / Document Search
+      url: https://www.kentcountymi.gov/1892/Online-Deeds-Search
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+    judgments:
+      name: Kent County 17th Circuit Court - Court Name Search (accessKent Online Services)
+      url: https://www.accesskent.com/OnlineServices
+      access: free_search
+      note: Kent is a non-JIS court (own case management), so its circuit cases are not in MiCOURT. County Online Services lists a 17th Circuit Court Name Search; the county FOIA page says civil cases date to 1987 and criminal to 1996. Whether a per-search fee applies is unconfirmed (sources conflict); site returned 403 to automated fetching. District courts (61st-63rd) are separate.
+  '26083':
+    name: Keweenaw County
+    deeds:
+      name: Keweenaw County Clerk & Register of Deeds - Fidlar Laredo
+      url: https://keweenawcountyonline.org/department-clerk.php
+      access: paid
+      note: 'County page: free in-person search of the county database at the courthouse; online searching through Laredo, a subscription service. No free online search found. No bulk download found.'
+    mortgages:
+      name: Keweenaw County Clerk & Register of Deeds - Fidlar Laredo
+      url: https://keweenawcountyonline.org/department-clerk.php
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26085':
+    name: Lake County
+    deeds:
+      name: Lake County Register of Deeds - landweb index
+      url: https://lrs.lakecountymi.gov/landweb.dll/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. County 'landweb.dll' index (guest login, no account). A directory says the index is free and images cost a fee; an older host (lrs.lakecounty-michigan.com) also appears.
+    mortgages:
+      name: Lake County Register of Deeds - landweb index
+      url: https://lrs.lakecountymi.gov/landweb.dll/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26087':
+    name: Lapeer County
+    deeds:
+      name: Lapeer County Register of Deeds - landweb (guest login)
+      url: https://www.lapeercounty.org/landweb.dll/$/
+      access: free_search
+      note: 'Lapeer District Library guide: search the Register of Deeds online via the county landweb system, logging in as guest. County page: https://www.lapeercountymi.gov/departments/register_of_deeds/. Copy $1/page, certification $5 (secondary). Current URL not confirmed (county domain appears to have changed). No bulk download found.'
+    mortgages:
+      name: Lapeer County Register of Deeds - landweb (guest login)
+      url: https://www.lapeercounty.org/landweb.dll/$/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26089':
+    name: Leelanau County
+    deeds:
+      name: Leelanau County Register of Deeds - Self-Service (Tyler)
+      url: https://leelanaucountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Tyler Technologies self-service recorder portal (tylerhost.net / recorder/web). Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. Directories say it searches by name, document type, party, page, file ID and recorded date; the county works with Tyler on a free fraud alert. County ROD page (leelanau.gov/registerofdeeds.asp) returned 404 on 2026-12-10.
+    mortgages:
+      name: Leelanau County Register of Deeds - Self-Service (Tyler)
+      url: https://leelanaucountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26091':
+    name: Lenawee County
+    deeds:
+      name: Lenawee County Register of Deeds - Public Search
+      url: https://lenawee.mi.publicsearch.us/
+      access: free_search
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). An older Kofile CountyFusion address (countyfusion2.kofiletech.us) is also listed. County page: https://www.lenawee.mi.us/259/Register-of-Deeds.'
+    mortgages:
+      name: Lenawee County Register of Deeds - Public Search
+      url: https://lenawee.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26093':
+    name: Livingston County
+    deeds:
+      name: Livingston County Register of Deeds - LivingstonLive deeds / land tract search
+      url: https://livingstonlive.livgov.com/Deeds/landTract.do
+      access: free_search
+      note: County-hosted LivingstonLive search by name, date, township, document type, document number or parcel; certified copies are ordered and paid online (LivingstonLive policies page). A lien guide says online coverage ends September 2019 and condominium units are not searchable. Whether searching is free was not confirmed. No bulk download found.
+    mortgages:
+      name: Livingston County Register of Deeds - LivingstonLive deeds / land tract search
+      url: https://livingstonlive.livgov.com/Deeds/landTract.do
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26095':
+    name: Luce County
+    deeds:
+      name: Luce County Register of Deeds
+      url: https://lucecountymi.com/register-of-deeds
+      access: none_found
+      note: No online index or image search confirmed; directories list only the office contact. Records by visit, mail or phone.
+    mortgages:
+      name: Luce County Register of Deeds
+      url: https://lucecountymi.com/register-of-deeds
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26097':
+    name: Mackinac County
+    deeds:
+      name: Mackinac County Register of Deeds - Online Index
+      url: https://rod.mackinaccounty.net/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. One aggregator lists this online index (deeds, mortgages, liens, plats).
+    mortgages:
+      name: Mackinac County Register of Deeds - Online Index
+      url: https://rod.mackinaccounty.net/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26099':
+    name: Macomb County
+    deeds:
+      name: Macomb County Clerk/Register of Deeds - document search (Tyler)
+      url: https://macombcountymi-web.tylerhost.net/web/action/ACTIONGROUP95S1
+      access: free_search
+      note: 'County search options page (https://macombgov.org/departments/clerk-register-deeds/register-deeds/search-options): free basic search of land records by name; each document purchased for $6 by card. Advanced search (parcel, address, legal description, name) needs registration and time-based access: 24 hours $25 + $1/document, one week $75 + $0.75, one month $250 + $0.50. Historical records digitized in a ''Super Index'' back to 1818. Free index terminals in the Mount Clemens office. No bulk download found.'
+    mortgages:
+      name: Macomb County Clerk/Register of Deeds - document search (Tyler)
+      url: https://macombcountymi-web.tylerhost.net/web/action/ACTIONGROUP95S1
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+    judgments:
+      name: Macomb County 16th Circuit Court - CourtView public access
+      url: https://www.macombgov.org/departments/16th-judicial-circuit-court/courtview
+      access: free_search
+      note: Macomb is a non-JIS court (own case management), so its circuit cases are not in MiCOURT. CourtView public access gives case information for the 16th Circuit and Probate courts; documents are ordered separately (copy fees). No-fee status of searches from secondary sources only. District courts (37th-42nd) are separate.
+  '26101':
+    name: Manistee County
+    deeds:
+      name: Manistee County Register of Deeds - Fidlar Tapestry / Cott RECORDhub
+      url: https://manisteecountymi.gov/364/Duties-Responsibilities
+      access: paid
+      note: 'County page links Tapestry Online Search (https://tapestry.fidlar.com/Tapestry2/Search.aspx) and a Cott Systems RECORDhub search for 1856-1991 (https://cottsystems.com/recordhub-search-gateway/); fees not stated on the page. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Manistee County Register of Deeds - Fidlar Tapestry / Cott RECORDhub
+      url: https://manisteecountymi.gov/364/Duties-Responsibilities
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26103':
+    name: Marquette County
+    deeds:
+      name: Marquette County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. Guides link Marquette''s online search to Tapestry; one says free and fee-based options exist (free option not found). Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Marquette County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26105':
+    name: Mason County
+    deeds:
+      name: Mason County Register of Deeds - Online Services
+      url: https://www.masoncountymi.gov/departments/register_of_deeds/online_services.php
+      access: paid
+      note: 'County page says document images and indexes from 1840-06-23 to present are available online; the county''s older site had separate Tapestry and Laredo pages (masoncounty.net/departments/register-of-deeds/tapestry.html, laredo.html). Current vendor and whether any free search exists not confirmed; access value is a best guess. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Mason County Register of Deeds - Online Services
+      url: https://www.masoncountymi.gov/departments/register_of_deeds/online_services.php
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26107':
+    name: Mecosta County
+    deeds:
+      name: Mecosta County Register of Deeds - Public Search
+      url: https://mecosta.mi.publicsearch.us/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). An older Register of Deeds page also listed Kofile CountyFusion and says all documents back to 1859 are imaged.
+    mortgages:
+      name: Mecosta County Register of Deeds - Public Search
+      url: https://mecosta.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26109':
+    name: Menominee County
+    deeds:
+      name: Menominee County Register of Deeds - landweb land records
+      url: https://www.menomineecounty.com/departments/register-of-deeds/
+      access: free_search
+      note: Directories and a lien guide give the portal as menomineeco.com/landweb.dll; one says the index search is free and viewing/printing images needs a subscription. Not confirmed from the portal. No bulk download found.
+    mortgages:
+      name: Menominee County Register of Deeds - landweb land records
+      url: https://www.menomineecounty.com/departments/register-of-deeds/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26111':
+    name: Midland County
+    deeds:
+      name: Midland County Register of Deeds - Fidlar records search
+      url: https://midlandcountymi.gov/register-of-deeds
+      access: paid
+      note: 'The county page served a bot-verification interstitial to automated fetching on 2026-12-10 (not retried). Search snippets of it say the office ''now use[s] Fidlar Technology for our records search''; an assessor directory points to Fidlar Tapestry. Whether a free Fidlar AVA/DirectSearch exists was not confirmed. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Midland County Register of Deeds - Fidlar records search
+      url: https://midlandcountymi.gov/register-of-deeds
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26113':
+    name: Missaukee County
+    deeds:
+      name: Missaukee County Clerk & Register of Deeds
+      url: https://missaukee.org/departments/clerk___register_of_deeds/register_of_deeds_services/
+      access: none_found
+      note: No online index or image search found; the county accepts e-recording since 2023-06-12. Records by visit, mail or phone.
+    mortgages:
+      name: Missaukee County Clerk & Register of Deeds
+      url: https://missaukee.org/departments/clerk___register_of_deeds/register_of_deeds_services/
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26115':
+    name: Monroe County
+    deeds:
+      name: Monroe County Register of Deeds - Deeds Search
+      url: https://www.co.monroe.mi.us/officials_and_departments/officials/register_of_deeds/deeds_search.php
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. A county-by-county guide describes a free recorded document index plus paid searches with images; another directory calls it paid.
+    mortgages:
+      name: Monroe County Register of Deeds - Deeds Search
+      url: https://www.co.monroe.mi.us/officials_and_departments/officials/register_of_deeds/deeds_search.php
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26117':
+    name: Montcalm County
+    deeds:
+      name: Montcalm County Register of Deeds
+      url: https://montcalmcountymi.gov/650/Register-of-Deeds
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. A directory lists a recorded document search with guest login or registration; the county page has a mail-in search request form. Portal URL not found.
+    mortgages:
+      name: Montcalm County Register of Deeds
+      url: https://montcalmcountymi.gov/650/Register-of-Deeds
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26119':
+    name: Montmorency County
+    deeds:
+      name: Montmorency County Register of Deeds
+      url: https://www.montcounty.org/register-of-deeds.html
+      access: none_found
+      note: No online index or image search found; county page not checked. Records by visit, mail or phone.
+    mortgages:
+      name: Montmorency County Register of Deeds
+      url: https://www.montcounty.org/register-of-deeds.html
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26121':
+    name: Muskegon County
+    deeds:
+      name: Muskegon County Register of Deeds - recorder web portal
+      url: https://muskegonrecords.com/recorder/web/
+      access: free_search
+      note: Listed by directories and the county Record Search page (co.muskegon.mi.us/884/Record-Search) as the recorded document search by document number, page, date range and grantor/grantee name; images for a fee. Not confirmed from the portal itself. No bulk download found.
+    mortgages:
+      name: Muskegon County Register of Deeds - recorder web portal
+      url: https://muskegonrecords.com/recorder/web/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26123':
+    name: Newaygo County
+    deeds:
+      name: Newaygo County Register of Deeds - online database
+      url: https://rod.countyofnewaygo.com/
+      access: free_search
+      note: 'County page (https://www.newaygocountymi.gov/departments/register-of-deeds/document-searches/): searching is free; viewing a document requires a $5.00 credit card charge up front; copies $1.00/page. No subscription. Coverage not stated. No bulk download found.'
+    mortgages:
+      name: Newaygo County Register of Deeds - online database
+      url: https://rod.countyofnewaygo.com/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26125':
+    name: Oakland County
+    deeds:
+      name: Oakland County Clerk/Register of Deeds - Oakland Super Index
+      url: https://ocmideeds.com/
+      access: free_search
+      note: 'County bulletins: ''Searches are FREE''; fees only for printing/downloading copies (per document via cart, no account needed, or by subscription plan). Nearly 18 million records; copies of any recorded document from 1964-01-01 (plats excepted). A lien guide lists $6 first document, $1 each additional per transaction. The Oakland registry is also on USLandRecords (https://www.uslandrecords.com/milr/), terms not checked. No bulk download found.'
+    mortgages:
+      name: Oakland County Clerk/Register of Deeds - Oakland Super Index
+      url: https://ocmideeds.com/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+    judgments:
+      name: Oakland County 6th Circuit Court - Court Explorer
+      url: https://courtexplorer.oakgov.com/OaklandCounty
+      access: free_search
+      note: Oakland Circuit Court civil, domestic and felony cases searchable by name or case number (https://www.oakgov.com/government/clerk-register-of-deeds/court-records/court-explorer). No search fee found; documents are ordered for a fee (certified $10 per case number + $1/page, plus 3.5% card or $2.50 ACH service fee). Oakland circuit cases are not in MiCOURT; the county's district courts are separate and may or may not be.
+  '26127':
+    name: Oceana County
+    deeds:
+      name: Oceana County Register of Deeds - Official Records Search
+      url: https://oceana.mi.publicsearch.us/
+      access: free_search
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). County page: https://oceana.mi.us/departments/register-of-deeds/.'
+    mortgages:
+      name: Oceana County Register of Deeds - Official Records Search
+      url: https://oceana.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26129':
+    name: Ogemaw County
+    deeds:
+      name: Ogemaw County Register of Deeds - Fidlar Tapestry
+      url: https://www.ocmi.us/register-of-deeds/
+      access: paid
+      note: 'County ROD page describes online land records search through Fidlar Tapestry (records to the mid-1800s). No free online search found. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Ogemaw County Register of Deeds - Fidlar Tapestry
+      url: https://www.ocmi.us/register-of-deeds/
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26131':
+    name: Ontonagon County
+    deeds:
+      name: Ontonagon County Clerk & Register of Deeds - Public Record Search
+      url: https://ontonagoncounty.org/county-offices/county-clerk-register-of-deeds/
+      access: free_search
+      note: County page links a Register of Deeds Public Record Search to search and buy copies; a directory gives it as rod.ontonagoncounty.org/landweb.dll. Search fee and coverage not confirmed. No bulk download found.
+    mortgages:
+      name: Ontonagon County Clerk & Register of Deeds - Public Record Search
+      url: https://ontonagoncounty.org/county-offices/county-clerk-register-of-deeds/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26133':
+    name: Osceola County
+    deeds:
+      name: Osceola County Register of Deeds - Tyler online search
+      url: https://osceolacountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Tyler Technologies self-service recorder portal (tylerhost.net / recorder/web). County page (https://osceola-county.org/residents/county_departments/register_deeds/) says land records are online from 1988; the portal URL is from an aggregator. Fees not confirmed. No bulk download found.
+    mortgages:
+      name: Osceola County Register of Deeds - Tyler online search
+      url: https://osceolacountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26135':
+    name: Oscoda County
+    deeds:
+      name: Oscoda County Register of Deeds - Free Land Record Searches (Fidlar DirectSearch)
+      url: https://mioscoda.fidlar.com/MIOscoda/DirectSearch/
+      access: free_search
+      note: 'County page (https://www.oscodacountymi.com/register-of-deeds/): free search, plus Tapestry (pay-as-you-go or open account) and Laredo (subscription, software download). Electronic records from 1985, online current within 5 days of recording; earlier on microfiche. No bulk download found.'
+    mortgages:
+      name: Oscoda County Register of Deeds - Free Land Record Searches (Fidlar DirectSearch)
+      url: https://mioscoda.fidlar.com/MIOscoda/DirectSearch/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26137':
+    name: Otsego County
+    deeds:
+      name: Otsego County Register of Deeds - land records
+      url: https://rod.otsegocountymi.gov/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. A lien guide gives this host (older landweb path); searchable by name, liber/page, legal description and parcel per directories.
+    mortgages:
+      name: Otsego County Register of Deeds - land records
+      url: https://rod.otsegocountymi.gov/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26139':
+    name: Ottawa County
+    deeds:
+      name: Ottawa County Register of Deeds - Online Deeds Search
+      url: https://miottawa.org/clerk/rod/
+      access: free_search
+      note: 'County: Register of Deeds document information can be searched at no charge; documents purchased online for immediate viewing at $1.00/page plus a technology fee; certified copies mailed. No bulk download found.'
+    mortgages:
+      name: Ottawa County Register of Deeds - Online Deeds Search
+      url: https://miottawa.org/clerk/rod/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26141':
+    name: Presque Isle County
+    deeds:
+      name: Presque Isle County Register of Deeds - GovOS Public Search
+      url: https://presqueisle.mi.publicsearch.us/
+      access: free_search
+      note: County page (https://presqueislecounty.org/register-of-deeds/) links this Public Search and a GovOS/Kofile CountyFusion portal (https://countyfusion2.kofiletech.us/countyweb/loginDisplay.action?countyname=PresqueIsleMI) to search and purchase copies. Computerized records from 1978-11-01; older records only in the office. Portal fees not stated. No bulk download found.
+    mortgages:
+      name: Presque Isle County Register of Deeds - GovOS Public Search
+      url: https://presqueisle.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26143':
+    name: Roscommon County
+    deeds:
+      name: Roscommon County Register of Deeds - Public Search
+      url: https://roscommon.mi.publicsearch.us/
+      access: free_search
+      note: 'Not confirmed on the county''s own site (aggregator listing only); fees and coverage not confirmed. GovOS/Kofile PublicSearch portal (*.mi.publicsearch.us). County page: https://roscommoncounty.net/196/Register-of-Deeds.'
+    mortgages:
+      name: Roscommon County Register of Deeds - Public Search
+      url: https://roscommon.mi.publicsearch.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26145':
+    name: Saginaw County
+    deeds:
+      name: Saginaw County Register of Deeds - Search (Fidlar Tapestry)
+      url: https://saginawcountymi.gov/departments/register-of-deeds/
+      access: paid
+      note: 'County website lists a ''Register of Deeds Search (Tapestry)'' link. No free online search found. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: Saginaw County Register of Deeds - Search (Fidlar Tapestry)
+      url: https://saginawcountymi.gov/departments/register-of-deeds/
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26147':
+    name: St. Clair County
+    deeds:
+      name: St. Clair County Register of Deeds - Land Records Search
+      url: https://publicdeeds.stclaircounty.org/
+      access: paid
+      note: 'County (legacy) page: land records viewable online from 1984; web accounts $150.00/year (figure may be dated); copies $1.00/page, certification $5.00. A guide says the portal searches by name, date range and document type. Whether a free search tier exists was not confirmed. No bulk download found.'
+    mortgages:
+      name: St. Clair County Register of Deeds - Land Records Search
+      url: https://publicdeeds.stclaircounty.org/
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26149':
+    name: St. Joseph County
+    deeds:
+      name: St. Joseph County Register of Deeds - Laredo / Tapestry
+      url: https://stjosephcountymi.gov/government/register-of-deeds/search-property-records
+      access: paid
+      note: 'County page: Laredo subscription (agreement and escrow account) for regular users; Tapestry pay-as-you-go via https://www.landrecords.com/. The office recently changed recording vendors. Fees and coverage not stated. Fidlar Tapestry is pay-per-search (Alger and Crawford county pages: $8.95 per name or legal description search plus $1.00 per page for images), no subscription; Laredo is Fidlar''s subscription product (user agreement with the county, monthly fee not published). '
+    mortgages:
+      name: St. Joseph County Register of Deeds - Laredo / Tapestry
+      url: https://stjosephcountymi.gov/government/register-of-deeds/search-property-records
+      access: paid
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26151':
+    name: Sanilac County
+    deeds:
+      name: Sanilac County Register of Deeds
+      access: none_found
+      note: 'No current online search confirmed: one old directory links a landweb index at a bare IP address (64.90.209.211/landweb.dll), another found nothing online; e-recording not offered. Office: Sandusky.'
+    mortgages:
+      name: Sanilac County Register of Deeds
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26153':
+    name: Schoolcraft County
+    deeds:
+      name: Schoolcraft County Clerk / Register of Deeds
+      access: none_found
+      note: 'No online search confirmed from the county: an assessor directory mentions a county ''Land Shark'' search for recorded documents but gives no verifiable link; e-recording not available per a guide.'
+    mortgages:
+      name: Schoolcraft County Clerk / Register of Deeds
+      access: none_found
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26155':
+    name: Shiawassee County
+    deeds:
+      name: Shiawassee County Register of Deeds - online search
+      url: https://shiawassee.net/register-of-deeds/
+      access: free_search
+      note: 'County site: search by name, recorded date and liber/page (aimed at experienced users); indexes and images from 1953 to present. Fees and login not confirmed. No bulk download found.'
+    mortgages:
+      name: Shiawassee County Register of Deeds - online search
+      url: https://shiawassee.net/register-of-deeds/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26157':
+    name: Tuscola County
+    deeds:
+      name: Tuscola County Register of Deeds - Kofile CountyFusion index
+      url: https://countyfusion7.kofiletech.us/
+      access: free_search
+      note: Not confirmed on the county's own site (aggregator listing only); fees and coverage not confirmed. A guide says the index is online from December 1988 on Kofile CountyFusion; a directory says images need a paid subscription.
+    mortgages:
+      name: Tuscola County Register of Deeds - Kofile CountyFusion index
+      url: https://countyfusion7.kofiletech.us/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26159':
+    name: Van Buren County
+    deeds:
+      name: Van Buren County Register of Deeds - Online Services (Tyler)
+      url: https://deeds.vanburencountymi.gov/recorder/web
+      access: login
+      note: 'County portal: document searching requires a brief registration for new users; images purchased document by document; default search start 1991-08-01. (A guest-login URL also appears in search results; not tested.) No bulk download found.'
+    mortgages:
+      name: Van Buren County Register of Deeds - Online Services (Tyler)
+      url: https://deeds.vanburencountymi.gov/recorder/web
+      access: login
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+  '26161':
+    name: Washtenaw County
+    deeds:
+      name: Washtenaw County Clerk/Register of Deeds - Self Service (Tyler)
+      url: https://ssclerk.ewashtenaw.org/web/
+      access: free_search
+      note: Replaced rod.ewashtenaw.org/recorder/web. The page loaded with a disclaimer to accept and no login mentioned; documents are viewed/purchased there, and unlimited view/print subscriptions are sold through the office (per a guide). Coverage not stated. No bulk download found.
+    mortgages:
+      name: Washtenaw County Clerk/Register of Deeds - Self Service (Tyler)
+      url: https://ssclerk.ewashtenaw.org/web/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
+    judgments:
+      name: Washtenaw County Trial Court - Public Access case search (22nd Circuit)
+      url: https://tcweb.ewashtenaw.org/PublicAccess/Search.aspx?ID=100
+      access: free_search
+      note: Washtenaw is a non-JIS court (own case management). Search civil, criminal, family and probate by case, party, attorney or date filed. No fee found (secondary sources say basic lookups are free). District courts (14A, 14B, 15th) are separate; 15th District (Ann Arbor) has its own case search.
+  '26163':
+    name: Wayne County
+    deeds:
+      name: City of Detroit Office of the Assessor - Property Sales (Detroit Open Data, ArcGIS)
+      url: https://www.arcgis.com/home/item.html?id=d26fda1e80b04630a6e56627e6fbceb8
+      access: free_bulk
+      note: 'FREE BULK, CITY OF DETROIT ONLY (ArcGIS FeatureServer, no login; already loaded here as mi.detroit.property_sales, 545,455 rows since 2011 on 2026-11-25): one row per parcel per recorded sale with grantor, grantee, sale date, price, liber/page, instrument (WD, QC, PTA, LC...) and term of sale. It is the assessor''s sales/transfer feed, not the recording index: no mortgages, other Wayne County cities not covered. The source of record for all of Wayne County is the Register of Deeds (https://waynecountylandrecords.com): free name-only grantor/grantee search that lists documents but cannot view or print them; On-Demand account $6 per 15 minutes plus fees and $2/page for full search and images; recorded documents from 1960-01-01; certified copies only in person or by mail.'
+    mortgages:
+      name: Wayne County Register of Deeds - online records search
+      url: https://waynecountylandrecords.com/
+      access: free_search
+      note: Free Public Search is name-only (grantor/grantee) and returns a document list without images; the On-Demand account (US credit card) costs $6 per 15 minutes plus fees and allows address/legal/parcel/liber-page search with images at $2/page (https://www.waynecountymi.gov/Government/Elected-Officials/Register-of-Deeds/Search-Services-and-Copy-Requests). Coverage from 1960-01-01. No bulk download found.
+    judgments:
+      name: Third Judicial Circuit Court (Wayne County) - Odyssey Public Access
+      url: https://www.3rdcc.org/case-search
+      access: free_search
+      note: 'Wayne is a non-JIS court (own case management). Odyssey Public Access (cmspublic.3rdcc.org per a court page) shows case search results, registers of action and civil judgments; party-filed documents are not online. Wayne County Clerk lists a $1 record search fee and $1 register of actions for clerk services. District courts (including the 36th District Court, Detroit) are separate. Also in this repo: City of Detroit Department of Administrative Hearings blight-ticket judgments (free ArcGIS layer, loaded as mi.detroit.blight_judgments) - administrative, not court, judgments.'
+    note: deeds = the City of Detroit assessor sales feed (free bulk, Detroit only); the Register of Deeds (see mortgages) is the county-wide source of record for deeds too.
+  '26165':
+    name: Wexford County
+    deeds:
+      name: Wexford County Register of Deeds - Online Land Records (Tyler)
+      url: https://wexfordcountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Tyler Technologies self-service recorder portal (tylerhost.net / recorder/web). The county ROD page announces this Online Land Records search website (older host erecord.wexfordcounty.org). Copies $1/page, certified $5 (county fee page). Login/search fee not confirmed. No bulk download found.
+    mortgages:
+      name: Wexford County Register of Deeds - Online Land Records (Tyler)
+      url: https://wexfordcountymi-web.tylerhost.net/web/
+      access: free_search
+      note: Same Register of Deeds index as deeds (mortgages, discharges and assignments are recorded with the Register of Deeds).
