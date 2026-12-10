@@ -1,0 +1,817 @@
+state: AL
+checked_on: '2026-12-10'
+note: Alabama deeds, mortgages and other real property instruments are recorded by the Judge of Probate in each of the 67 counties (Jefferson has Birmingham and Bessemer divisions); there is no statewide recording index. Civil cases are in the state Unified Judicial System circuit and district courts, whose records are online statewide only through the paid Alacourt service. A judgment becomes a lien on real property only when a clerk's certificate of judgment is filed with the Judge of Probate of the county (Ala. Code 6-9-210/211, lien lasts 10 years from the judgment), so judgment liens appear in the same county probate recording indexes as deeds.
+statewide:
+  judgments:
+    name: Alacourt Access - Alabama trial court case search (Unified Judicial System, all 67 counties)
+    url: https://pa.alacourt.com/
+    access: paid
+    note: 'Pay-per-search public access to state trial court records (civil, small claims, criminal, state traffic, domestic relations, child support) by name or case number: $9.99 per name search including one case detail, $9.99 per additional case detail, $9.99 per case-number search; document images $5.00 for the first 20 pages then $0.50/page; case monitoring $19.99 (district) / $29.99 (circuit). Login/sign-up offered; whether an account is needed for a single search was not stated. Subscriber service for attorneys and businesses at https://v2.alacourt.com/ (Customer ID/User ID login, pricing not shown). Case detail shows dispositions and financial history (judgments). No free statewide case search found. Recorded certificates of judgment (the real property lien) are in each county''s probate recording index, not in Alacourt.'
+counties:
+  '01001':
+    name: Autauga County
+    deeds:
+      name: Autauga County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Autauga_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Autauga County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Autauga_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01003':
+    name: Baldwin County
+    deeds:
+      name: Baldwin County Judge of Probate - Deeds & Records (GovOS PublicSearch)
+      url: https://baldwin.al.publicsearch.us/
+      access: free_search
+      note: Linked as 'Deeds & Records' from the probate recording page (https://baldwincountyal.gov/government/probate-office/recording), which says deed and mortgage indexing runs from 1899 (Book 1) to present and documents can be viewed and printed from the website. Platform appears to be GovOS (same domain as the county's GovOS fraud-alert service; not named). The search site returned HTTP 403 to automated fetching on 2026-12-10, so no-login status was not confirmed from the site itself. No bulk download found.
+    mortgages:
+      name: Baldwin County Judge of Probate - Deeds & Records (GovOS PublicSearch)
+      url: https://baldwin.al.publicsearch.us/
+      access: free_search
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+    note: Baldwin uses Ingenuity only for marriage records (https://www.altags.com/baldwin_license), not land records.
+  '01005':
+    name: Barbour County
+    deeds:
+      name: Barbour County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/barbour_probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Barbour County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/barbour_probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01007':
+    name: Bibb County
+    deeds:
+      name: Bibb County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/bibb_probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Bibb County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/bibb_probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01009:
+    name: Blount County
+    deeds:
+      name: Blount County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Blount_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists 'Look up Land Records'.
+    mortgages:
+      name: Blount County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Blount_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01011':
+    name: Bullock County
+    deeds:
+      name: Bullock County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Bullock_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists 'Look up Land Records'.
+    mortgages:
+      name: Bullock County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Bullock_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01013':
+    name: Butler County
+    deeds:
+      name: Butler County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Butler_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Butler County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Butler_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01015':
+    name: Calhoun County
+    deeds:
+      name: Calhoun County Probate Office - Public Records (Assurance, countygovservices.com)
+      url: https://probate.calhouncounty.org
+      access: login
+      note: Linked from https://calhouncountyal.gov/probate/ ('Public Records are available through'); redirects to calhounprobate.countygovservices.com, which redirects to an Azure B2C sign-up/sign-in page, so an account is required. Fees and coverage dates not stated; the office notes not all records needed for title work are online. No bulk download found.
+    mortgages:
+      name: Calhoun County Probate Office - Public Records (Assurance, countygovservices.com)
+      url: https://probate.calhouncounty.org
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01017':
+    name: Chambers County
+    deeds:
+      name: Chambers County Probate Office - Recording & Public Records
+      url: https://www.chamberscountyal.gov/departments/probate-office/recording-public-records
+      access: none_found
+      note: No online deed/mortgage index or image search found on the probate office pages on 2026-12-10; records are served in person at LaFayette and the Lanett annex.
+    mortgages:
+      name: Chambers County Probate Office - Recording & Public Records
+      url: https://www.chamberscountyal.gov/departments/probate-office/recording-public-records
+      access: none_found
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  01019:
+    name: Cherokee County
+    deeds:
+      name: Cherokee County Probate Office - Probate Records (Assurance, countygovservices.com)
+      url: https://cherokeeprobate.countygovservices.com/ProbateRecords/
+      access: login
+      note: Linked under 'Online Services' on https://cherokeecounty-al.gov/probate-office/. The page renders by script and showed only its title to automated fetching; the account requirement is inferred from the same Assurance platform (Clarke County states an account is required, no fee; Madison, Calhoun and Tallapoosa redirect to sign-in) and was not confirmed for Cherokee. Whether deeds/mortgages are included, fees and coverage not confirmed.
+    mortgages:
+      name: Cherokee County Probate Office - Probate Records (Assurance, countygovservices.com)
+      url: https://cherokeeprobate.countygovservices.com/ProbateRecords/
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01021':
+    name: Chilton County
+    deeds:
+      name: Chilton County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/chilton_probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Chilton County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/chilton_probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01023':
+    name: Choctaw County
+    deeds:
+      name: Choctaw County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/choctaw_probate/
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Choctaw County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/choctaw_probate/
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01025':
+    name: Clarke County
+    deeds:
+      name: Clarke County Probate Office - Public Records Search (Assurance, countygovservices.com)
+      url: https://clarkeprobate.countygovservices.com/
+      access: login
+      note: Linked from the probate page (https://clarkecountyal.com/?p=400), which says the portal requires creating an account, with no fee to create an account and no fee to access documents on the portal. Record types and coverage dates not stated. No bulk download found.
+    mortgages:
+      name: Clarke County Probate Office - Public Records Search (Assurance, countygovservices.com)
+      url: https://clarkeprobate.countygovservices.com/
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01027':
+    name: Clay County
+    deeds:
+      name: Clay County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Clay_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists 'Look up Land Records'.
+    mortgages:
+      name: Clay County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Clay_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01029:
+    name: Cleburne County
+    deeds:
+      name: Cleburne County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Cleburne_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Cleburne County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Cleburne_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01031':
+    name: Coffee County
+    deeds:
+      name: Coffee County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Coffee_Probate
+      access: free_search
+      note: 'Ingenuity, Inc. probate portal (listed on the vendor''s county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. County page (https://www.coffeecoprobate-al.org/records-online) confirms: search and view free, no registration needed for land or probate records, download/print $2.00/page; Elba division books carry an ''A'' suffix, Enterprise division books do not. Coverage dates not stated.'
+    mortgages:
+      name: Coffee County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Coffee_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01033':
+    name: Colbert County
+    deeds:
+      name: Colbert County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Colbert_probate/
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Colbert County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Colbert_probate/
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01035':
+    name: Conecuh County
+    deeds:
+      name: Conecuh County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Conecuh_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Conecuh County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Conecuh_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01037':
+    name: Coosa County
+    deeds:
+      name: Coosa County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Coosa_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Coosa County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Coosa_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01039:
+    name: Covington County
+    deeds:
+      name: Covington County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Covington_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists Land Records, Probate Case Records, Marriage Records; county records page (https://www.covingtoncountyal.gov/199/Records) says documents may be viewed free and downloaded for a fee, with a flat-rate monthly subscription for high-volume users. Coverage dates not stated.
+    mortgages:
+      name: Covington County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Covington_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01041':
+    name: Crenshaw County
+    deeds:
+      name: Crenshaw County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Crenshaw_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Crenshaw County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Crenshaw_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01043':
+    name: Cullman County
+    deeds:
+      name: Cullman County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Cullman_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Cullman County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Cullman_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01045':
+    name: Dale County
+    deeds:
+      name: Dale County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Dale_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. County probate site also has a records page (https://www.probate.dalecountyal.gov/records/).
+    mortgages:
+      name: Dale County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Dale_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01047':
+    name: Dallas County
+    deeds:
+      name: Dallas County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Dallas_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Dallas County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Dallas_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01049:
+    name: DeKalb County
+    deeds:
+      name: DeKalb County Judge of Probate - Record Search (Probate Records)
+      url: https://services.revenue-dekalbco-al.us/ProbateRecords
+      access: login
+      note: Linked as 'Record Search' from https://dekalbprobatejudge.com/. The page renders by script and showed only its title to automated fetching; the URL path matches the Assurance probate platform (the county's property-notification search is on assurancegov.com), whose other Alabama installs require a free account - inferred, not confirmed for DeKalb. Record types, fees and coverage not confirmed.
+    mortgages:
+      name: DeKalb County Judge of Probate - Record Search (Probate Records)
+      url: https://services.revenue-dekalbco-al.us/ProbateRecords
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01051':
+    name: Elmore County
+    deeds:
+      name: Elmore County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Elmore_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Elmore County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Elmore_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01053':
+    name: Escambia County
+    deeds:
+      name: Escambia County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Escambia_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Escambia County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Escambia_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01055':
+    name: Etowah County
+    deeds:
+      name: Etowah County Probate - Probate Records (Assurance)
+      url: https://etowahcounty.org/deeds-and-records/
+      access: login
+      note: The 'View Probate Records Page' link on the county Deeds and Records page goes through an Azure B2C sign-up/sign-in flow to etowahprobate.assurancegov.com, so an account is required. Fees, images and coverage not stated; the county says the courthouse official records control where they differ from the online version.
+    mortgages:
+      name: Etowah County Probate - Probate Records (Assurance)
+      url: https://etowahcounty.org/deeds-and-records/
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01057':
+    name: Fayette County
+    deeds:
+      name: Fayette County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Fayette_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists 'Look up Land Records'.
+    mortgages:
+      name: Fayette County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Fayette_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01059:
+    name: Franklin County
+    deeds:
+      name: Franklin County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Franklin_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Franklin County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Franklin_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01061':
+    name: Geneva County
+    deeds:
+      name: Geneva County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Geneva_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Geneva County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Geneva_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01063':
+    name: Greene County
+    deeds:
+      name: Greene County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Greene_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Greene County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Greene_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01065':
+    name: Hale County
+    deeds:
+      name: Hale County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Hale_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Hale County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Hale_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01067':
+    name: Henry County
+    deeds:
+      name: Henry County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Henry_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Henry County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Henry_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01069:
+    name: Houston County
+    deeds:
+      name: Houston County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Houston_Probate
+      access: free_search
+      note: 'Ingenuity, Inc. probate portal (listed on the vendor''s county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. County page (https://houstoncountyal.gov/probate/online_real_property_records_access/) confirms: free to search and view as many records as desired, printing $1.00/page (pay per document, no account needed for property searches; free optional account); court records need an account. Coverage dates not stated.'
+    mortgages:
+      name: Houston County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Houston_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01071':
+    name: Jackson County
+    deeds:
+      name: Jackson County Probate Office - Probate Records (Assurance, countygovservices.com)
+      url: https://jacksonprobate.countygovservices.com/ProbateRecords
+      access: login
+      note: Linked from https://www.jacksoncountyal.gov/243/Probate-Office. Page renders by script and showed only its title to automated fetching; account requirement inferred from the same Assurance platform (see Clarke, Madison, Calhoun), not confirmed for Jackson. Record types, fees and coverage not confirmed.
+    mortgages:
+      name: Jackson County Probate Office - Probate Records (Assurance, countygovservices.com)
+      url: https://jacksonprobate.countygovservices.com/ProbateRecords
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01073':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Probate Court - Landmark Web land records
+      url: https://landmarkweb.jccal.org/landmarkweb
+      access: login
+      note: Landmark Web (name, document, book/page, consideration, record date, instrument number and legal searches) for land records and Probate Court public filings; the site says access is for subscribers ('Log On' / 'Register New Account', with several subscription types) and that subscribers may view images of select documents. The court's recording FAQ (https://jeffcoprobatecourt.com/recording/faq/) is quoted in search results as saying many documents may be viewed at no charge as a courtesy and uncertified copies printed for a nominal fee; subscription prices were not found (court pages returned empty content to automated fetching). Covers the Birmingham and Bessemer divisions (not confirmed whether both are in one index). No bulk download found.
+    mortgages:
+      name: Jefferson County Probate Court - Landmark Web land records
+      url: https://landmarkweb.jccal.org/landmarkweb
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01075':
+    name: Lamar County
+    deeds:
+      name: Lamar County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Lamar_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Lamar County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Lamar_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01077':
+    name: Lauderdale County
+    deeds:
+      name: Lauderdale County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/lauderdale_probate/
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Lauderdale County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/lauderdale_probate/
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01079:
+    name: Lawrence County
+    deeds:
+      name: Lawrence County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Lawrence_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Lawrence County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Lawrence_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01081:
+    name: Lee County
+    deeds:
+      name: Lee County Judge of Probate - Recording (copies by request)
+      url: https://www.leecountyal.gov/government/probate_judge/recording/index.php
+      access: request
+      note: No online deed/mortgage search found on the probate pages on 2026-12-10. The recording page says copies can be ordered by written request with fees by mail (book/page and recording date needed) or found by name in person at the courthouse in Opelika. E-recording is via Simplifile (submission only).
+    mortgages:
+      name: Lee County Judge of Probate - Recording (copies by request)
+      url: https://www.leecountyal.gov/government/probate_judge/recording/index.php
+      access: request
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  01083:
+    name: Limestone County
+    deeds:
+      name: Limestone County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Limestone_Probate/
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Limestone County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Limestone_Probate/
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01085:
+    name: Lowndes County
+    deeds:
+      name: Lowndes County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Lowndes_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Lowndes County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Lowndes_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01087:
+    name: Macon County
+    deeds:
+      name: Macon County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Macon_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Macon County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Macon_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01089:
+    name: Madison County
+    deeds:
+      name: Madison County Probate Judge - Recorded Documents (countygovservices.com)
+      url: https://madisonprobate.countygovservices.com/
+      access: login
+      note: The portal redirects to a county Azure B2C sign-up/sign-in page, so an account is required; fees and coverage not confirmed. The probate Recorded Documents page (https://madisoncountyal.gov/departments/probate-judge/recorded-documents) returned HTTP 403 to automated fetching. No bulk download found.
+    mortgages:
+      name: Madison County Probate Judge - Recorded Documents (countygovservices.com)
+      url: https://madisonprobate.countygovservices.com/
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  01091:
+    name: Marengo County
+    deeds:
+      name: Marengo County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Marengo_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Marengo County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.altags.com/Marengo_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01093:
+    name: Marion County
+    deeds:
+      name: Marion County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Marion_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Marion County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Marion_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01095:
+    name: Marshall County
+    deeds:
+      name: Marshall County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Marshall_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. INGRecords lists Marshall as 'Land Records' specifically.
+    mortgages:
+      name: Marshall County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Marshall_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01097:
+    name: Mobile County
+    deeds:
+      name: Mobile County Probate Court - Landmark WEB land records
+      url: https://benchmark.probate.mobilecountyal.gov/LandmarkWeb/Account/LogOn
+      access: login
+      note: 'Per https://probate.mobilecountyal.gov/public-records/records-search: login or register (free) to search; the land records index is free; viewing/purchasing images $0.10/page (downloadable for 10 days); high-volume subscription $125/month for all images. Real property records 1813 to present. No bulk download found.'
+    mortgages:
+      name: Mobile County Probate Court - Landmark WEB land records
+      url: https://benchmark.probate.mobilecountyal.gov/LandmarkWeb/Account/LogOn
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  01099:
+    name: Monroe County
+    deeds:
+      name: Monroe County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Monroe_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Monroe County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Monroe_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01101':
+    name: Montgomery County
+    deeds:
+      name: Montgomery County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Montgomery_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists Land Records, Probate Case Records, Marriage Records. The county's Records & Recording page (https://www.montgomeryprobatecourtal.gov/divisions/records-recording, HTTP 403 to automated fetching) is quoted in search results as saying real property documents are indexed in its computer system from
+        June 1970 to present; not confirmed from the page itself.
+    mortgages:
+      name: Montgomery County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Montgomery_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01103':
+    name: Morgan County
+    deeds:
+      name: Morgan County Probate Office
+      url: https://www.morgancountyprobate.com/
+      access: none_found
+      note: The county links its probate office site (https://www.morgancountyprobate.com/), which returned HTTP 503 to automated fetching on 2026-12-10; no online land records search could be confirmed. Directory sites claim a name/date/book search with free index and paid images, but Morgan is not on the Ingenuity county list and this was not verified.
+    mortgages:
+      name: Morgan County Probate Office
+      url: https://www.morgancountyprobate.com/
+      access: none_found
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01105':
+    name: Perry County
+    deeds:
+      name: Perry County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Perry_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Perry County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Perry_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01107':
+    name: Pickens County
+    deeds:
+      name: Pickens County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Pickens_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Pickens County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Pickens_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01109:
+    name: Pike County
+    deeds:
+      name: Pike County Probate Office - Public Records Search (recordsus.myomnitech.com)
+      url: https://recordsus.myomnitech.com/pikeindex.php
+      access: free_search
+      note: Linked as 'PUBLIC RECORDS SEARCH' from https://www.pikeprobate.com/. Search results quote a 2018 Troy Messenger article (the article itself returned HTTP 403 to automated fetching) saying the office put deeds, mortgages, UCC filings and other records online at pikeprobate.com, with marriages/divorces only at the courthouse. The search page returned empty content to automated fetching on 2026-12-10, so no-login/no-fee status, images and coverage dates were not confirmed. No bulk download found.
+    mortgages:
+      name: Pike County Probate Office - Public Records Search (recordsus.myomnitech.com)
+      url: https://recordsus.myomnitech.com/pikeindex.php
+      access: free_search
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01111':
+    name: Randolph County
+    deeds:
+      name: Randolph County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Randolph_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Randolph County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Randolph_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01113':
+    name: Russell County
+    deeds:
+      name: Russell County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Russell_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Russell County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Russell_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01115':
+    name: St. Clair County
+    deeds:
+      name: St. Clair County Probate Office
+      url: https://www.stclairco.com/232/Probate-Office
+      access: none_found
+      note: No online deed/mortgage search found on the county or probate pages on 2026-12-10; records are kept at the Ashville and Pell City probate offices.
+    mortgages:
+      name: St. Clair County Probate Office
+      url: https://www.stclairco.com/232/Probate-Office
+      access: none_found
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01117':
+    name: Shelby County
+    deeds:
+      name: Shelby County Probate - Recording Room Records Search (Tyler)
+      url: https://shelbycountyal-web.tylerhost.net/web/
+      access: free_search
+      note: Linked from https://shelbyal.com/285/Probate-Court ('Recording Room Records Search'; old probaterecords.shelbyal.com redirects here), which says deeds from 1819 to present are viewable online. The Tyler-hosted search returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, image fees and mortgage coverage dates were not confirmed. No bulk download found.
+    mortgages:
+      name: Shelby County Probate - Recording Room Records Search (Tyler)
+      url: https://shelbycountyal-web.tylerhost.net/web/
+      access: free_search
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  01119:
+    name: Sumter County
+    deeds:
+      name: Sumter County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Sumter_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Sumter County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Sumter_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01121':
+    name: Talladega County
+    deeds:
+      name: Talladega County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Talladega_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted. Vendor page lists 'Look up Land Records'.
+    mortgages:
+      name: Talladega County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Talladega_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01123':
+    name: Tallapoosa County
+    deeds:
+      name: Tallapoosa County Probate - Recording Department records (Assurance, countygovservices.com)
+      url: https://tallapoosaprobate.countygovservices.com/ProbateRecords/
+      access: login
+      note: Linked as 'Recording Department' from https://www.tallaco.com/departments/probate-office; redirects to an Azure B2C sign-up/sign-in page, so an account is required. Fees and coverage not stated.
+    mortgages:
+      name: Tallapoosa County Probate - Recording Department records (Assurance, countygovservices.com)
+      url: https://tallapoosaprobate.countygovservices.com/ProbateRecords/
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+  '01125':
+    name: Tuscaloosa County
+    deeds:
+      name: Tuscaloosa County Office of Probate - Probate Records Search
+      url: https://probate.tuscco.com/
+      access: login
+      note: 'Per the county''s instructions (https://www.tuscco.com/wp-content/uploads/2026/02/Online-Record-Search-3-3-25.pdf): accept terms and create a free account; no cost to view or print documents once signed in; name index from 1975-03-20 to current, older records via historical index book images (direct/reverse). Books include deeds, judgments and probate court. No bulk download found.'
+    mortgages:
+      name: Tuscaloosa County Office of Probate - Probate Records Search
+      url: https://probate.tuscco.com/
+      access: login
+      note: Same source as deeds (mortgages are recorded with the Judge of Probate).
+    note: The county's online search includes a JUDGMENTS book (recorded certificates of judgment) alongside deeds.
+  '01127':
+    name: Walker County
+    deeds:
+      name: Walker County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Walker_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Walker County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Walker_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  01129:
+    name: Washington County
+    deeds:
+      name: Washington County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Washington_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Washington County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Washington_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01131':
+    name: Wilcox County
+    deeds:
+      name: Wilcox County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Wilcox_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Wilcox County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Wilcox_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
+  '01133':
+    name: Winston County
+    deeds:
+      name: Winston County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Winston_Probate
+      access: free_search
+      note: Ingenuity, Inc. probate portal (listed on the vendor's county list at https://www.ingrecords.com/, altags.com links redirect to ingprobate.com). Land records index searchable by name, date, book/page or instrument; where confirmed (Coffee, Houston, Covington) searching and viewing images is free with no login, and printing/downloading costs a per-page fee ($1-$2). Site terms prohibit bots, scrapers and other automated tools (accounts may be suspended); the ingprobate.com home page returned HTTP 403 to automated fetching, county pages loaded. No bulk download. Coverage dates not stated on the vendor page; land-records module confirmed on the county page only where noted.
+    mortgages:
+      name: Winston County Judge of Probate - land records (Ingenuity, ingprobate.com)
+      url: https://www.ingprobate.com/Winston_Probate
+      access: free_search
+      note: Same Ingenuity land records index as deeds (mortgages are recorded with the Judge of Probate).
