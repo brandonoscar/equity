@@ -1,0 +1,44 @@
+source_id: ga.clarke.excess_funds
+state: GA
+county_fips: "13059"   # Athens-Clarke County
+# Athens-Clarke County Tax Commissioner 'Excess Tax Sale Funds' list (PDF titled 'Open Records -
+# Excess Funds List', 33 rows on 2026-12-10), linked from the Excess Funds page as the list to
+# check whether funds have been claimed: money left over from each tax sale and held for the
+# owner of record and other recorded interests for five years, then paid to the state
+# (O.C.G.A. 48-4-5): sale date, defendant in fi. fa. (the owner taxed), property description
+# ('275 Main St / 232A A009': situs, then the map parcel), bid, taxes, excess, amount claimed
+# and balance. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is
+# OTHER with the balance still held as amount (rows claimed in full have no balance and are
+# dropped); the defendant is named with role 'other' (a possible claimant, not a debtor). The
+# map parcel after ' / ' is ga.clarke.parcels PARCEL_NO. One file at a fixed address, replaced
+# in place.
+api: pdf
+url: https://accgov.com/DocumentCenter/View/16566
+header: SALE DATE
+pdf_columns:
+  names: [sale_date, defendant_in_fifa, property_description, bid_amount, taxes, excess,
+          claimed, balance]
+  cuts: [100, 280, 450, 508, 560, 615, 670]
+  require: {sale_date: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$', excess: '[0-9]\.[0-9]{2}$'}
+regex_fields:
+  parcel_number: {field: property_description, pattern: '/\s*(\S.*)$'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, sale_date]
+doc_type: OTHER
+doc_type_raw: Athens-Clarke County tax sale excess funds
+amount: balance
+positive_amount: true
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county}
+parties:
+  - {role: other, name: defendant_in_fifa}
+  - {role: other, const: Athens-Clarke County Tax Commissioner, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "13059"}
+extra_pii: [defendant_in_fifa, property_description]
+terms:
+  url: https://accgov.com/3910/Excess-Funds
+  summary: "Athens-Clarke County GA Tax Commissioner's excess tax sale funds list, a free PDF in the county's Document Center linked ('review the Excess Tax Sale Funds List') from the Excess Funds page on accgov.com, no login, CAPTCHA or fee; no license or reuse restriction stated (read 2026-12-10). accgov.com/robots.txt disallows admin, search and event paths only (and all for two named crawlers)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

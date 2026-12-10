@@ -426,3 +426,15 @@ def test_pasco_tax_deed_surplus_fixture_reads_the_last_tab() -> None:
     assert "12101-1625170100162000050" in lots  # '16-25-17-0100-16200-0050', dashes removed
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "clerk")}
+
+
+def test_clarke_excess_funds_fixture_holds_the_unclaimed_balance() -> None:
+    out = _fixture_rows("ga.clarke.excess_funds")
+    inst = {r["instrument_uid"]: r for t, r in out if t == "instrument"}
+    assert len(inst) == 15 and {r["doc_type"] for r in inst.values()} == {"OTHER"}
+    recs = [r for t, r in out if t == "source_record"]
+    amounts = {r["principal_amount"] for r in inst.values()}
+    assert Decimal("4144.19") in amounts  # excess 8,288.38 less 4,144.19 claimed
+    assert len(recs) == 15
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "13059-172B3B006A" in lots  # '... / 172B3 B006A' = ga.clarke.parcels PARCEL_NO
