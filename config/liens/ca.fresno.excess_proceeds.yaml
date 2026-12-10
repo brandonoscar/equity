@@ -26,6 +26,9 @@ regex_fields:
 as_of: {field: auction_ended, after: "PROPERTIES SOLD AT THE"}
 date_field: auction_ended
 uid: [apn, auction_ended]
+# Each file is polled weekly in append mode (refresh.yaml), each poll kept with rows already
+# stored dropped (equity.lake.drop_known), so a sale whose list leaves the page is not lost.
+append_polls: true
 doc_type: OTHER
 doc_type_raw: Fresno County tax-defaulted property auction excess proceeds
 amount: excess_proceeds

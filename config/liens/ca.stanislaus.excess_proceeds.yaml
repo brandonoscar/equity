@@ -23,6 +23,9 @@ pdf_columns:
 as_of: {field: sale_ended, after: "DELINQUENT TAX SALE"}
 date_field: sale_ended
 uid: [apn, sale_ended]
+# Each file is polled weekly in append mode (refresh.yaml), each poll kept with rows already
+# stored dropped (equity.lake.drop_known), so a sale whose list leaves the page is not lost.
+append_polls: true
 doc_type: OTHER
 doc_type_raw: Stanislaus County tax-defaulted property sale excess proceeds
 amount: excess_proceeds

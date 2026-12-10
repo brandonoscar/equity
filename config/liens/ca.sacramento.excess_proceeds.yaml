@@ -30,6 +30,9 @@ pdf_blocks:
 text_dates: [auction_date, claims_due]
 date_field: auction_date
 uid: [apn, auction_date]
+# Each file is polled weekly in append mode (refresh.yaml), each poll kept with rows already
+# stored dropped (equity.lake.drop_known), so a sale whose list leaves the page is not lost.
+append_polls: true
 doc_type: OTHER
 doc_type_raw: Sacramento County tax-defaulted property auction excess proceeds
 amount: excess_proceeds
