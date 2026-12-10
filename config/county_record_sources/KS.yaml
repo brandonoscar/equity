@@ -1,0 +1,794 @@
+state: KS
+checked_on: 2026-12-10
+note: 'Kansas has 105 counties. Deeds and mortgages are recorded with each county''s elected Register of Deeds; there is no statewide recording index (ksrods.com, the Kansas Register of Deeds Association site, is a directory of offices and fees, not a search). Many registers use vendor portals: Fidlar Tapestry (pay per search) and Laredo (subscription), CIC (Computer Information Concepts) eSearch/RAP (paid), Landmark Web (Douglas), iCounty (Linn); many small counties have no online search. All 31 judicial districts (all 105 counties, Sedgwick since August 2023 and Johnson, the last, since 2024-11-05) run on the centralized Kansas eCourt (Tyler Odyssey) case system with one statewide public case search. Under K.S.A. 60-2202 a district court judgment is a lien on the debtor''s real estate in the county where it is rendered, and in other counties once it is filed with the clerk of the district court there, so judgment liens are found in the court index, not the Register of Deeds (statute text not re-read in this session). No free_bulk source for deeds, mortgages or judgments was found. kscourts.gov and casesearch.kscourts.gov returned HTTP 403 to automated fetching on 2026-12-10. The web search budget ran out partway through the county list, so counties from McPherson onward (except those with entries) were not researched and carry only a name and a note.'
+statewide:
+  judgments:
+    name: Kansas Judicial Branch - CaseSearch (district court public case search, all 105 counties)
+    url: https://casesearch.kscourts.gov/
+    access: login
+    note: Replaced the Kansas District Court Public Access Portal (prodportal.kscourts.gov, which now redirects here) around late November / December 2025 per a 2025-11-28 judicial branch release reprinted by fortscott.biz; searches public district court case information and documents (civil, limited actions/small claims, probate, family, criminal, traffic) by case number, party or business name. The old portal required registering a free account and accepting a user agreement; whether CaseSearch requires an account was not confirmed (site returned HTTP 403 to automated fetching on 2026-12-10), and a third-party guide calls it free. K.S.A. 20-371 bars state fees for electronic access beyond any county fee. Only records from after a court joined eCourt are online; older and some case types are at courthouse public terminals; sealed records excluded. No bulk download or API found. Federal judgments (D. Kan.) are in PACER (paid), not covered here.
+counties:
+  '20001':
+    name: Allen County
+    deeds:
+      name: Allen County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: County page (allencounty.org/regdeeds__search.html, as indexed by search; returned 404 to fetch) lists Tapestry (credit card per search) and Laredo (quarterly subscription), both by Fidlar; recording dates 1862 to present per the same page. No free online search found.
+    mortgages:
+      name: Allen County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20003':
+    name: Anderson County
+    deeds:
+      name: Anderson County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://andersoncountyks.org/register-of-deeds/) fetched 2026-12-10 lists no online document search; it links only to the ksrods.com fee schedule and directory.
+    mortgages:
+      name: Anderson County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20005':
+    name: Atchison County
+    deeds:
+      name: Atchison County Register of Deeds - land record search
+      url: https://www.atchisoncountyks.org/4/Register-Of-Deeds
+      access: paid
+      note: A third-party directory (searchsystems.net) says land record searches are by subscription; not confirmed on the county's own site (not fetched). Vendor and price unknown.
+    mortgages:
+      name: Atchison County Register of Deeds - land record search
+      url: https://www.atchisoncountyks.org/4/Register-Of-Deeds
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20007':
+    name: Barber County
+    deeds:
+      name: Barber County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Barber County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20009':
+    name: Barton County
+    deeds:
+      name: Barton County Register of Deeds - Records eSearch / Remote Access Printing (RAP) (CIC)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'County ROD menu (bartoncounty.socs.net) lists ''Records eSearch - Remote Access Printing (RAP)'', the CIC hosted product; Barton''s own price and date range not confirmed. A 2024 Great Bend Post article reports deeds, mortgages, oil and gas leases and releases became searchable online. CIC (Computer Information Concepts) eSearch is paid where terms were confirmed: Ness County charges $25/day or $250/month by card (or $500/6 months, $900/year subscription) and Stafford County $25/day or $75/month plus print fees; esearch.cichosting.com itself returned HTTP 503 to automated fetching on 2026-12-10.'
+    mortgages:
+      name: Barton County Register of Deeds - Records eSearch / Remote Access Printing (RAP) (CIC)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20011':
+    name: Bourbon County
+    deeds:
+      name: Bourbon County Register of Deeds - RMIS online search
+      url: https://www.bourboncountyks.org/rmis-on-line-search/
+      access: paid
+      note: 'Per the county page as indexed by search: requires a user name and password issued by the Register of Deeds, with pricing from the office; a directory says coverage 1993 to present for a fee. The page returned a bot-verification interstitial to automated fetching on 2026-12-10, so terms were not read directly.'
+    mortgages:
+      name: Bourbon County Register of Deeds - RMIS online search
+      url: https://www.bourboncountyks.org/rmis-on-line-search/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20013':
+    name: Brown County
+    deeds:
+      name: Brown County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: County ROD page (https://brcoks.org/1198/Register-of-Deeds, fetched 2026-12-10) links Tapestry, Laredo Anywhere and Laredo Connect; access terms not stated on the page. Fidlar Technologies Tapestry (pay per search by credit card, typically $8.95 per search plus $1/page where stated) and Laredo (monthly or quarterly subscription arranged with the office); no free online search. Office records start in 1857 (online date range not stated).
+    mortgages:
+      name: Brown County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20015':
+    name: Butler County
+    deeds:
+      name: Butler County Register of Deeds
+      access: none_found
+      note: A third-party directory lists a recorded-documents index search (no images) from the Register of Deeds, but no county page confirming it was found; treated as not found.
+    mortgages:
+      name: Butler County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20017':
+    name: Chase County
+    deeds:
+      name: Chase County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Chase County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20019':
+    name: Chautauqua County
+    deeds:
+      name: Chautauqua County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Chautauqua County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20021':
+    name: Cherokee County
+    deeds:
+      name: Cherokee County Register of Deeds - Online Document Search (CIC eSearch)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'County ROD page (https://cherokee-county.cichosting.com/main/elected-offices/register-of-deeds, fetched 2026-12-10) links eSearch: deed books indexed by name and legal from book D182 to present, mortgage books indexed from 270 (images from 193). The page states no price or login terms. CIC (Computer Information Concepts) eSearch is paid where terms were confirmed: Ness County charges $25/day or $250/month by card (or $500/6 months, $900/year subscription) and Stafford County $25/day or $75/month plus print fees; esearch.cichosting.com itself returned HTTP 503 to automated fetching on 2026-12-10.'
+    mortgages:
+      name: Cherokee County Register of Deeds - Online Document Search (CIC eSearch)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20023':
+    name: Cheyenne County
+    deeds:
+      name: Cheyenne County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.cncoks.us/register-of-deeds/, as indexed by search) says records are not available online.
+    mortgages:
+      name: Cheyenne County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20025':
+    name: Clark County
+    deeds:
+      name: Clark County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Clark County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20027':
+    name: Clay County
+    deeds:
+      name: Clay County Register of Deeds
+      access: none_found
+      note: One third-party site lists search.claydeeds.com as a Clay County deed search; not found on any county page and not checked. Otherwise no online search found.
+    mortgages:
+      name: Clay County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20029':
+    name: Cloud County
+    deeds:
+      name: Cloud County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Cloud County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20031':
+    name: Coffey County
+    deeds:
+      name: Coffey County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Coffey County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20033':
+    name: Comanche County
+    deeds:
+      name: Comanche County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Comanche County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20035':
+    name: Cowley County
+    deeds:
+      name: Cowley County Register of Deeds
+      access: none_found
+      note: No online deed search found; county pages list only a parcel (appraiser) search.
+    mortgages:
+      name: Cowley County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20037':
+    name: Crawford County
+    deeds:
+      name: Crawford County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://crawfordcountykansas.org/online-services.html
+      access: paid
+      note: County online services page (fetched 2026-12-10) lists Tapestry (pay as you go by credit card, or net-30 via Fidlar) and Laredo (monthly subscription through the office); amounts and date ranges not stated.
+    mortgages:
+      name: Crawford County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://crawfordcountykansas.org/online-services.html
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20039':
+    name: Decatur County
+    deeds:
+      name: Decatur County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Decatur County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20041':
+    name: Dickinson County
+    deeds:
+      name: Dickinson County Register of Deeds - CIC eSearch (unconfirmed)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Only a third-party directory says Dickinson County deed records are searchable on esearch.cichosting.com; not confirmed on the county site (https://dkcoks.gov/register-of-deeds). CIC (Computer Information Concepts) eSearch is paid where terms were confirmed: Ness County charges $25/day or $250/month by card (or $500/6 months, $900/year subscription) and Stafford County $25/day or $75/month plus print fees; esearch.cichosting.com itself returned HTTP 503 to automated fetching on 2026-12-10.'
+    mortgages:
+      name: Dickinson County Register of Deeds - CIC eSearch (unconfirmed)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20043':
+    name: Doniphan County
+    deeds:
+      name: Doniphan County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Doniphan County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20045':
+    name: Douglas County
+    deeds:
+      name: Douglas County Register of Deeds - Landmark Records Search
+      url: https://landmark.douglascountyks.org/landmarkweb
+      access: free_search
+      note: County real-estate page (https://dgcoks.gov/real-estate) links Landmark Web (search by name, document, book/page, consideration, date or legal); the county's public records page says users may set up an account to purchase non-watermarked images, implying watermarked viewing without purchase. The Landmark home page (fetched 2026-12-10) requires accepting a K.S.A. 45-230 use statement before searching; no fee shown, but free no-login search and date coverage were not confirmed by running a search.
+    mortgages:
+      name: Douglas County Register of Deeds - Landmark Records Search
+      url: https://landmark.douglascountyks.org/landmarkweb
+      access: free_search
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20047':
+    name: Edwards County
+    deeds:
+      name: Edwards County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Edwards County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20049':
+    name: Elk County
+    deeds:
+      name: Elk County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Elk County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20051':
+    name: Ellis County
+    deeds:
+      name: Ellis County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Ellis County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20053':
+    name: Ellsworth County
+    deeds:
+      name: Ellsworth County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Ellsworth County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20055':
+    name: Finney County
+    deeds:
+      name: Finney County Register of Deeds - RMIS instrument search (subscription)
+      url: https://www.finneycountyks.gov/147/Register-of-Deeds
+      access: paid
+      note: County FAQ (as indexed by search) says online searching is only through subscription, under an 'RMIS Instrument Search Agreement'; vendor, price and date range not confirmed (ROD page fetched 2026-12-10 only links 'Online Searching Subscriptions').
+    mortgages:
+      name: Finney County Register of Deeds - RMIS instrument search (subscription)
+      url: https://www.finneycountyks.gov/147/Register-of-Deeds
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20057':
+    name: Ford County
+    deeds:
+      name: Ford County Register of Deeds
+      access: none_found
+      note: A third-party directory says recorded land records are searchable through two paid services (not named); not confirmed on the county site (fordcounty.net/263/Register-of-Deeds).
+    mortgages:
+      name: Ford County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20059':
+    name: Franklin County
+    deeds:
+      name: Franklin County Register of Deeds
+      access: none_found
+      note: County FAQ (as indexed by search) says searching records is not a service of the office; no online search found.
+    mortgages:
+      name: Franklin County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20061':
+    name: Geary County
+    deeds:
+      name: Geary County Register of Deeds
+      access: none_found
+      note: 'County Register of Deeds page (https://www.gearycounty.gov/216/Register-of-Deeds, fetched 2026-12-10) states: There is NO public online access available.'
+    mortgages:
+      name: Geary County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20063':
+    name: Gove County
+    deeds:
+      name: Gove County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: County ROD page (https://govecountyks.gov/register-of-deeds/) says two online options exist (page body empty to automated fetch); a third-party directory names them as Fidlar Tapestry and Laredo. Fidlar Technologies Tapestry (pay per search by credit card, typically $8.95 per search plus $1/page where stated) and Laredo (monthly or quarterly subscription arranged with the office); no free online search.
+    mortgages:
+      name: Gove County Register of Deeds - Fidlar Tapestry / Laredo
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20065':
+    name: Graham County
+    deeds:
+      name: Graham County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Graham County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20067':
+    name: Grant County
+    deeds:
+      name: Grant County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Grant County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20069':
+    name: Gray County
+    deeds:
+      name: Gray County Register of Deeds
+      access: none_found
+      note: Directories conflict (one says paid subscription, one says free); no county page describing an online search was found (grayco.org/register-deeds covers filing and fees).
+    mortgages:
+      name: Gray County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20071':
+    name: Greeley County
+    deeds:
+      name: Greeley County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Greeley County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20073':
+    name: Greenwood County
+    deeds:
+      name: Greenwood County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Greenwood County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20075':
+    name: Hamilton County
+    deeds:
+      name: Hamilton County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Hamilton County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20077':
+    name: Harper County
+    deeds:
+      name: Harper County Register of Deeds - CIC eSearch
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'County ROD page (https://www.harpercountyks.gov/rod, fetched 2026-12-10) links E-Search on esearch.cichosting.com; Harper''s own terms and date range not stated. CIC (Computer Information Concepts) eSearch is paid where terms were confirmed: Ness County charges $25/day or $250/month by card (or $500/6 months, $900/year subscription) and Stafford County $25/day or $75/month plus print fees; esearch.cichosting.com itself returned HTTP 503 to automated fetching on 2026-12-10.'
+    mortgages:
+      name: Harper County Register of Deeds - CIC eSearch
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20079':
+    name: Harvey County
+    deeds:
+      name: Harvey County Register of Deeds
+      access: none_found
+      note: No online search found; harveycounty.com returned HTTP 522 to automated fetching on 2026-12-10, so the county page was not checked.
+    mortgages:
+      name: Harvey County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20081':
+    name: Haskell County
+    deeds:
+      name: Haskell County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Haskell County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20083':
+    name: Hodgeman County
+    deeds:
+      name: Hodgeman County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Hodgeman County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20085':
+    name: Jackson County
+    deeds:
+      name: Jackson County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Jackson County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20087':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Register of Deeds
+      access: none_found
+      note: One directory mentions a paid search of recorded land records (likely a third-party aggregator); no county online search found.
+    mortgages:
+      name: Jefferson County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20089':
+    name: Jewell County
+    deeds:
+      name: Jewell County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Jewell County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20091':
+    name: Johnson County
+    deeds:
+      name: Johnson County Register of Deeds - Document Library / Records Public Access
+      url: https://www.jocogov.org/department/treasury-taxation-and-vehicles/register-deeds/johnson-county-register-deeds-document-library
+      access: login
+      note: 'County pages (fetched 2026-12-10): the paid subscription (subscriber login https://rtadocument.jocogov.org/trakrecordPublicAccessSubscription/; earlier quoted at $175/month or $500/quarter, index 1920 to present) was to end 2026-07-01; a new Enterprise Records Management public access site, ''expected to go live in fall 2026'', gives a free account with free viewing of watermarked images (fees for printing/certifying). Whether the new site is live on 2026-12-10 was not confirmed. The library page states documents 1920-1987 and plats 1866-present are available. No bulk feed found.'
+    mortgages:
+      name: Johnson County Register of Deeds - Document Library / Records Public Access
+      url: https://www.jocogov.org/department/treasury-taxation-and-vehicles/register-deeds/johnson-county-register-deeds-document-library
+      access: login
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20093':
+    name: Kearny County
+    deeds:
+      name: Kearny County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Kearny County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20095':
+    name: Kingman County
+    deeds:
+      name: Kingman County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Kingman County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20097':
+    name: Kiowa County
+    deeds:
+      name: Kiowa County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Kiowa County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20099':
+    name: Labette County
+    deeds:
+      name: Labette County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Labette County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20101':
+    name: Lane County
+    deeds:
+      name: Lane County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Lane County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20103':
+    name: Leavenworth County
+    deeds:
+      name: Leavenworth County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'County document search page (https://files.leavenworthcounty.gov/government/register_of_deeds_office/document_search.php, fetched 2026-12-10): Tapestry, $8.95 per search plus $1.00 per printed page by credit card; name and legal searches from August 1972 (book 427 page 168), later images by exact book/page. Staff copies $7/document; research $30/hour.'
+    mortgages:
+      name: Leavenworth County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20105':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Register of Deeds
+      access: none_found
+      note: County site is CIC-hosted (ks497.cichosting.com) but no online document search was confirmed.
+    mortgages:
+      name: Lincoln County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20107':
+    name: Linn County
+    deeds:
+      name: Linn County Register of Deeds - Online Search (iCounty)
+      url: https://linnks.icounty.com
+      access: login
+      note: 'Search site fetched 2026-12-10 shows login/register and tiers: free Registered User (document purchase only, $1/page plus $1 service fee, no image preview), Single Day $10, Monthly $50, Monthly Sharable $150 or $250 (with image preview). A third-party directory says index search is free and images need a subscription; record types and date range not stated.'
+    mortgages:
+      name: Linn County Register of Deeds - Online Search (iCounty)
+      url: https://linnks.icounty.com
+      access: login
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20109':
+    name: Logan County
+    deeds:
+      name: Logan County Register of Deeds
+      access: none_found
+      note: No online search of recorded documents found; records obtainable from the office in person or by request.
+    mortgages:
+      name: Logan County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. '
+  '20111':
+    name: Lyon County
+    deeds:
+      name: Lyon County Register of Deeds - Fidlar Tapestry / Laredo (unconfirmed)
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: A county-hosted PDF titled 'Two Ways to Search County Land Records 24 Hours a Day' (Fidlar's Laredo/Tapestry flyer, as indexed by search) indicates Fidlar products; the county home page (https://www.lyoncountyks.gov/) fetched 2026-12-10 links only a Beacon parcel search. Not confirmed. Fidlar Technologies Tapestry (pay per search by credit card, typically $8.95 per search plus $1/page where stated) and Laredo (monthly or quarterly subscription arranged with the office); no free online search.
+    mortgages:
+      name: Lyon County Register of Deeds - Fidlar Tapestry / Laredo (unconfirmed)
+      url: https://tapestry.fidlar.com/Tapestry2/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20113':
+    name: McPherson County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20115':
+    name: Marion County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20117':
+    name: Marshall County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20119':
+    name: Meade County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20121':
+    name: Miami County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20123':
+    name: Mitchell County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20125':
+    name: Montgomery County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20127':
+    name: Morris County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20129':
+    name: Morton County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20131':
+    name: Nemaha County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20133':
+    name: Neosho County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20135':
+    name: Ness County
+    deeds:
+      name: Ness County Register of Deeds - CIC eSearch
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'County page (https://www.nesscountyks.gov/departments/register-of-deeds, fetched 2026-12-10): subscription $500/6 months or $900/year plus $0.50/page; short-term card access $25/day or $250/month plus 4.5% card fee; user agreement required (login via ks287/ks527.cichosting.com). Index searchable by name and legal back to 1988; default date search from November 2004; images scanned through 2023.'
+    mortgages:
+      name: Ness County Register of Deeds - CIC eSearch
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20137':
+    name: Norton County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20139':
+    name: Osage County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20141':
+    name: Osborne County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20143':
+    name: Ottawa County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20145':
+    name: Pawnee County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20147':
+    name: Phillips County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20149':
+    name: Pottawatomie County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20151':
+    name: Pratt County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20153':
+    name: Rawlins County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20155':
+    name: Reno County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20157':
+    name: Republic County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20159':
+    name: Rice County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20161':
+    name: Riley County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20163':
+    name: Rooks County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20165':
+    name: Rush County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20167':
+    name: Russell County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20169':
+    name: Saline County
+    note: 'Not confirmed: the county real-estate page (https://salinecountyks.gov/real-estate) returned HTTP 403 to automated fetching on 2026-12-10; a third-party directory says land records are online from 1995 (access terms unknown). Search budget ran out before Saline was researched further.'
+  '20171':
+    name: Scott County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20173':
+    name: Sedgwick County
+    deeds:
+      name: Sedgwick County Register of Deeds - Laredo / Tapestry EON (Fidlar)
+      url: https://www.sedgwick.gov/register-of-deeds/online-land-record-search/
+      access: paid
+      note: 'County page (fetched 2026-12-10): Laredo monthly subscription (a county page says minimum 2 consecutive months) and Tapestry EON pay-per-search (a 2025 county release cites $8.75 per use plus $1 per downloaded page); deeds indexed and viewable online from 1945, other document types from 1969. Free public terminals at 100 N Broadway, Wichita. No bulk feed mentioned.'
+    mortgages:
+      name: Sedgwick County Register of Deeds - Laredo / Tapestry EON (Fidlar)
+      url: https://www.sedgwick.gov/register-of-deeds/online-land-record-search/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20175':
+    name: Seward County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20177':
+    name: Shawnee County
+    deeds:
+      name: Shawnee County Register of Deeds - Laredo Anywhere / Tapestry (Fidlar)
+      url: https://snco.gov/rd/option.php
+      access: paid
+      note: 'County page (fetched 2026-12-10): Laredo subscription $50/month (250 min), $75 (1,000 min), $100 (3,000 min), $150 unlimited; Tapestry at LandRecords.com $8.95 per search; records 1856 to present. Free search only on in-office public computers.'
+    mortgages:
+      name: Shawnee County Register of Deeds - Laredo Anywhere / Tapestry (Fidlar)
+      url: https://snco.gov/rd/option.php
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20179':
+    name: Sheridan County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20181':
+    name: Sherman County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20183':
+    name: Smith County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20185':
+    name: Stafford County
+    deeds:
+      name: Stafford County Register of Deeds - CIC RAP / eSearch
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'County page (https://staffordcounty.org/register-of-deeds.html, fetched 2026-12-10): RAP subscription $350/year plus $0.25/copy (login, 1973 to present by book/page); eSearch pay-per-use $25/day or $75/month plus $0.25/copy and card fee; index 1973-1982/83 and 1998 to present, images 1879 to present.'
+    mortgages:
+      name: Stafford County Register of Deeds - CIC RAP / eSearch
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+  '20187':
+    name: Stanton County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20189':
+    name: Stevens County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20191':
+    name: Sumner County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20193':
+    name: Thomas County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20195':
+    name: Trego County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20197':
+    name: Wabaunsee County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20199':
+    name: Wallace County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20201':
+    name: Washington County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20203':
+    name: Wichita County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20205':
+    name: Wilson County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20207':
+    name: Woodson County
+    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+  '20209':
+    name: Wyandotte County
+    deeds:
+      name: Wyandotte County / Kansas City KS Register of Deeds - Tapestry / Laredo (Fidlar)
+      url: https://www.wycokck.org/Departments/Register-of-Deeds/Services
+      access: paid
+      note: 'County page (fetched 2026-12-10): Tapestry pay as you go by credit card (or net-30 via Fidlar); Laredo subscription $400/month first user, $40 each additional; online grantor/grantee index and images from 1955. No free online search.'
+    mortgages:
+      name: Wyandotte County / Kansas City KS Register of Deeds - Tapestry / Laredo (Fidlar)
+      url: https://www.wycokck.org/Departments/Register-of-Deeds/Services
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
