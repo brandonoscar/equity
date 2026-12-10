@@ -1867,6 +1867,7 @@ def run(
         graph,
         lien_status,
         review,
+        title_report,
         transfers,
     )
 
@@ -1913,6 +1914,8 @@ def run(
     tables.extend(derived_facts.TABLES)
     ucc_filings(con, lake, debtor_sources)
     tables.append("ucc_filings")
+    title_report.compute(con, lake, run_sources)
+    tables.extend(title_report.TABLES)
     coverage(con, lake, run_sources, court_sources or [])
     tables.append("coverage")
     # last: it reads every step's links (and identifiers from every source the run reads)

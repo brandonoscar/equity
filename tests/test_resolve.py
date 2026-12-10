@@ -2652,3 +2652,74 @@ def test_recorded_assignments_name_the_latest_assignee(lake: Path, tmp_path: Pat
     assert duckdb.connect().execute(
         f"SELECT assignee_names FROM '{found}' WHERE claim_uid = 'i1'").fetchone() == (
         ["NEW HOLDER LLC"],)  # fmt: skip
+
+
+def test_title_report_lists_every_document_on_a_matched_parcel(lake: Path, tmp_path: Path) -> None:
+    d = lake / "zz.debts"
+    # On p1 (d1's matched parcel): a deed and a mortgage tied to it, a release of the
+    # mortgage (tied only through instrument_ref), and one image page held for the deed.
+    # On p9 (no match): a deed that must not appear.
+    _write(d / "instrument" / "2.parquet", [
+        {"instrument_uid": u, "source_id": "zz.debts", "doc_type": t, "recorded_on": on,
+         "principal_amount": amt, "consideration": cons, "instrument_number": n,
+         "book": "10", "page": pg, "source_uri": "https://x.test/" + n}
+        for u, t, on, amt, cons, n, pg in (
+            ("t1", "DEED", "2019-05-01", None, 250000.0, "2019001", "1"),
+            ("t2", "MORTGAGE", "2019-05-01", 200000.0, None, "2019002", "2"),
+            ("t3", "RELEASE", "2024-02-01", None, None, "2024003", "3"),
+            ("t9", "DEED", "2020-01-01", None, 1.0, "2020009", "9"))])  # fmt: skip
+    _write(d / "instrument_parcel" / "2.parquet", [
+        {"instrument_uid": u, "parcel_uid": p, "method": "index_parcel_id"}
+        for u, p in (("t1", "p1"), ("t2", "p1"), ("t9", "p9"))])  # fmt: skip
+    _write(
+        d / "instrument_ref" / "2.parquet",
+        [{"from_uid": "t3", "to_uid": "t2", "ref_type": "releases", "method": "index_xref"}],
+    )
+    _write(d / "party" / "2.parquet", [
+        {"party_id": "tp1", "raw_name": "SELLER SAM", "party_kind": "person",
+         "org_name_norm": None, "address_id": None},
+        {"party_id": "tp2", "raw_name": "FIRST BANK", "party_kind": "org",
+         "org_name_norm": "FIRST BANK", "address_id": None}])  # fmt: skip
+    _write(d / "instrument_party" / "2.parquet", [
+        {"instrument_uid": "t1", "party_id": "tp1", "role": "grantor"},
+        {"instrument_uid": "t1", "party_id": "d1", "role": "grantee"},
+        {"instrument_uid": "t2", "party_id": "d1", "role": "borrower"},
+        {"instrument_uid": "t2", "party_id": "tp2", "role": "lender"}])  # fmt: skip
+    _write(
+        d / "instrument_image" / "2.parquet",
+        [{"instrument_uid": "t1", "page_no": 1, "obtained_via": "purchase"}],
+    )
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    rows = duckdb.connect().execute(
+        "SELECT parcel_uid, debtor_party_ids, has_auto, instrument_uid, doc_type, link, "
+        "link_method, refers_to, parties, source_uri, image_pages, image_obtained_via "
+        f"FROM '{out.as_posix()}/title_report.parquet'").fetchall()  # fmt: skip
+    assert rows == [
+        ("p1", ["d1"], True, "t1", "DEED", "parcel", "index_parcel_id", None,
+         ["grantee: JOHN A SMITH", "grantor: SELLER SAM"], "https://x.test/2019001", 1,
+         ["purchase"]),
+        ("p1", ["d1"], True, "t2", "MORTGAGE", "parcel", "index_parcel_id", None,
+         ["borrower: JOHN A SMITH", "lender: FIRST BANK"], "https://x.test/2019002", 0, None),
+        ("p1", ["d1"], True, "t3", "RELEASE", "releases", "index_xref", "t2", [],
+         "https://x.test/2024003", 0, None),
+    ]  # fmt: skip
+
+
+def test_title_report_leaves_out_restricted_kinds(
+    lake: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    d = lake / "zz.debts"
+    _write(
+        d / "instrument_parcel" / "2.parquet",
+        [{"instrument_uid": "i1", "parcel_uid": "p1", "method": "index_parcel_id"}],
+    )
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    q = f"SELECT instrument_uid FROM '{out.as_posix()}/title_report.parquet'"
+    assert duckdb.connect().execute(q).fetchall() == [("i1",)]
+    monkeypatch.setattr(
+        resolve, "restricted_filter", lambda: " AND i.source_id NOT IN ('zz.debts')"
+    )
+    run(lake, out, ["zz.debts"], ["zz.parcels"])
+    assert duckdb.connect().execute(q).fetchall() == []
