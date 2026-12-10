@@ -1,0 +1,30 @@
+{
+ "rows": [
+  {
+   "parcel_number": "1471700990",
+   "remaining_balance": "$ 1,133.99",
+   "sale_date": "2024-09-18"
+  },
+  {
+   "parcel_number": "1920079032",
+   "remaining_balance": "$ 5,763.78",
+   "sale_date": "2024-09-18"
+  },
+  {
+   "parcel_number": "2887900090",
+   "remaining_balance": "$ 479,954.14",
+   "sale_date": "2024-09-18"
+  },
+  {
+   "parcel_number": "6874200955",
+   "remaining_balance": "$ 7,761.67",
+   "sale_date": "2024-09-18"
+  },
+  {
+   "parcel_number": "7272001595",
+   "remaining_balance": "$ 7,473.21",
+   "sale_date": "2024-09-25"
+  }
+ ],
+ "url": "https://cdn.kingcounty.gov/-/media/king-county/depts/executive-services/finance-business-operations/treasury/foreclosure/tax-foreclosure-excess-funds-2023.pdf?rev=cce39b1a47fc4e1086e49d471eb5cde8&sc_lang=en&hash=A534E0E88FE4860E6C06B4FCC7599127"
+}

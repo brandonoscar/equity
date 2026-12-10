@@ -475,3 +475,15 @@ def test_kitsap_surplus_fixture_keeps_open_balances_only() -> None:
     assert "53035-022302-1-061-2009" in lots
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_king_excess_funds_fixture_reads_a_foreclosure_year() -> None:
+    out = _fixture_rows("wa.king.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 5 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2024-09-18", "2024-09-25"}
+    assert max(r["principal_amount"] for r in inst) == Decimal("479954.14")  # '$ 479,954.14'
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "53033-1471700990" in lots  # major and minor, ten digits
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
