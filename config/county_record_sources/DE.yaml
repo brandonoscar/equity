@@ -1,0 +1,49 @@
+state: DE
+checked_on: 2026-12-10
+note: "Delaware has three counties, each with an elected Recorder of Deeds that records deeds and mortgages (Delaware uses mortgages, not deeds of trust); each Recorder runs its own online index on a different vendor platform (Kent: US Land Records i2g; New Castle: DTS PAXWorld; Sussex: Landmark Web). All three let the public search the index free without an account; image download/print costs money in all three. One unified court system: civil money judgments are entered in the Superior Court, Court of Common Pleas or Justice of the Peace Court, all searchable in one free CourtConnect site. Under 10 Del. C. ch. 47 a Superior Court judgment binds land from the time it is entered (s. 4702) and the lien lasts 10 years unless renewed (s. 4711-4712); the Prothonotary indexes judgments. Justice of the Peace judgments are not liens on real estate until a certified transcript is filed with the Superior Court Prothonotary of the county (10 Del. C. s. 9569); s. 4707 and s. 4711(a) treat Court of Common Pleas judgments the same way as transferred judgments (the exact CCP transfer mechanism was not confirmed from the statute text). No free_bulk source was found for recorded documents or judgments: the statewide FirstMap parcel service (https://hosting.firstmap.delaware.gov/hosting/rest/services/PlanningCadastre/DE_StateParcels_SP_Public/FeatureServer) is a free bulk export (csv/shapefile/geojson) but its public layer holds only PIN, acres and county, no owners, sales or deed references; New Castle County's public ownership GIS layer (https://gis.nccde.org/agsserver/rest/services/CustomMaps/Ownership/MapServer) has owner name and mailing address but no deed, sale or mortgage fields. No statewide deeds/sales dataset found on data.delaware.gov."
+statewide:
+  judgments:
+    name: "Delaware Courts - CourtConnect civil case and judgment search (Superior Court, Court of Common Pleas, Justice of the Peace Court)"
+    url: "https://courtconnect.courts.delaware.gov/cc/cconnect/ck_public_qry_main.cp_main_idx"
+    access: free_search
+    note: "One statewide site (linked from https://www.courts.delaware.gov/docket.aspx) covering civil cases of the Superior Court, Court of Common Pleas and Justice of the Peace Court in all three counties. Free, no login, no captcha seen on 2026-12-10: after a click-through disclaimer it offers a dedicated Judgment Search (last name or company name required; optional first/middle name, phonetic and partial-name options, judgment date range, and judgment status filter including Not Satisfied, Satisfied, Partially Satisfied, Transferred, Vacated, Bankruptcy), a party/case-type search and a docket report. One name at a time; no bulk download or API found. Coverage start dates were not stated anywhere found. The disclaimer says results are not for official use and 'any commercial use of data obtained through the use of this site is strictly prohibited'. Documents are not online here; the courts' material says remote access to Superior Court documents/docket is through the paid File & ServeXpress e-filing service, with free public terminals at the courthouses (not confirmed current: the court's PDF notice on this returned 'Unavailable Content'). Which judgments are real-property liens: Superior Court judgments in the county where entered; JP judgments only once transferred to the Superior Court (status 'TRANSFERRED' appears in the search). An official lien search is done by the Superior Court Prothonotary of each county (Wilmington, Dover, Georgetown) on request; a current search fee was not found on the court fee schedule (https://www.courts.delaware.gov/superior/fees.aspx)."
+counties:
+  "10001":
+    name: Kent County
+    deeds:
+      name: "Kent County Recorder of Deeds - US Land Records (i2g) online land records search"
+      url: "https://i2g.uslandrecords.com/DE/Kent2/D/Default.aspx"
+      access: free_search
+      note: "Linked from the county Deeds Office page (https://www.kentcountyde.gov/My-Government/Departments/Deeds-Office). The portal states: searching and watermarked document viewing are free with no registration; real property indices and images are certified from January 30, 1874 to present (check certification dates for the latest recordings). Printing/downloading costs $2.00 per page for casual users (no registration) or a flat monthly per-user subscription ('Subscriber30'; the county's own material cites $50 for 30 days, not confirmed on the portal). Search by name, document type and other criteria. No bulk download found. The county also runs a separate free Property Records Search (ownership history, sales, tax data) at https://www.kentcountyde.gov/Residents/Deeds-and-Property-Records/Search-Property-Records-in-Kent-County, a convenience view, not the source of record."
+    mortgages:
+      name: "Kent County Recorder of Deeds - US Land Records (i2g) online land records search"
+      url: "https://i2g.uslandrecords.com/DE/Kent2/D/Default.aspx"
+      access: free_search
+      note: "Same index as deeds; the document-type filter lists Mortgage, Assignment, Release and Satisfaction. Same fees as deeds. The type list also includes Judgment, Lien and Federal Tax Lien; what judgment records the Recorder holds (versus the Superior Court Prothonotary, which keeps the judgment lien docket) was not confirmed."
+    note: "County GIS open data hub at https://gis-kentcountyde.hub.arcgis.com/pages/open-data; whether it includes parcels with sale or deed fields was not confirmed, other GIS data by request to the county GIS office. Superior Court Prothonotary for Kent County sits in Dover."
+  "10003":
+    name: New Castle County
+    deeds:
+      name: "New Castle County Recorder of Deeds - Public Access (DTS PAXWorld)"
+      url: "https://newcastle.dts-de.com/PAXWorld/"
+      access: free_search
+      note: "The portal's own welcome text (fetched 2026-12-10) says registering an account is not needed (it only saves searches and a cart), the site's login-required flag is off, and the online public pricing is $1.00 per page of a document image; images of historic Deed Books C42-Z82 are free under 'Archives' by book and page. A free AlertMe recording-notification service is at https://newcastle.dts-de.com/alertme. A free name search was not actually run, so no-login searching is taken from the site's text. Coverage start date not stated. No bulk download found. The county's own site (newcastlede.gov, including its Recorder of Deeds and Online Services pages) returned HTTP 403 to automated fetching on 2026-12-10, so the link from the county site to this portal was not confirmed directly; third-party directories cite other addresses (deeds.nccde.org/Pax, i2f.uslandrecords.com) that were not checked."
+    mortgages:
+      name: "New Castle County Recorder of Deeds - Public Access (DTS PAXWorld)"
+      url: "https://newcastle.dts-de.com/PAXWorld/"
+      access: free_search
+      note: "Same index as deeds (the Recorder records mortgages, assignments and satisfactions); document-type list not seen because the search screens were not opened. $1.00 per page for images."
+    note: "Recorder of Deeds office at 800 N. French St., Wilmington (per the portal). The county's free Parcel Search reportedly shows owner and sales history per parcel (convenience view; newcastlede.gov blocked automated fetching so not checked). The county ownership GIS layer (gis.nccde.org Ownership MapServer) has owner name/mailing address but no deed or sale fields. Superior Court Prothonotary for New Castle County sits in Wilmington."
+  "10005":
+    name: Sussex County
+    deeds:
+      name: "Sussex County Recorder of Deeds - Landmark Web official records search"
+      url: "https://deeds.sussexcountyde.gov/LandmarkWeb"
+      access: free_search
+      note: "Linked from the county Recorder of Deeds page (https://sussexcountyde.gov/node/18). Per the county's Landmark Web FAQ (https://sussexcountyde.gov/landmark-web-search-information-and-frequently-asked-questions): anonymous browsing is free and shows index data and watermarked images but cannot download or print; registered users pay $1 per document to download/print unwatermarked; unlimited subscriptions are $50/month (individual) or $300/month (corporate, 10 users). Search by name, document, book/page, consideration, parcel ID, record date range, document number or legal description. Coverage start date not stated online. The county's ROD Indices page (https://sussexcountyde.gov/rod-indices) lists Grantor, Grantee, Corporations, Plots, Churches and Old Index entries; their format and years were not stated. No bulk download found."
+    mortgages:
+      name: "Sussex County Recorder of Deeds - Landmark Web official records search"
+      url: "https://deeds.sussexcountyde.gov/LandmarkWeb"
+      access: free_search
+      note: "Same index and fees as deeds; the specific mortgage document types were not listed on the pages read."
+    note: "County GIS data (parcels) is by request with a user agreement to the county GIS office (https://sussexcountyde.gov/gis-data); not confirmed to include sale or deed fields. Superior Court Prothonotary for Sussex County sits in Georgetown."
