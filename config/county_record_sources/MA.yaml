@@ -1,0 +1,194 @@
+state: MA
+checked_on: 2026-12-10
+note: "Massachusetts records deeds, mortgages, discharges and court liens on land at 21 Registries of Deeds, not with county clerks. Under G.L. c. 36 s. 1 (text fetched from malegislature.gov on 2026-12-10) five counties are split into districts: Berkshire into Middle (Pittsfield), North (Adams) and South (Great Barrington); Bristol into North (Taunton), South (New Bedford) and Fall River; Essex into North (Lawrence) and South (Salem); Middlesex into North (Lowell) and South (Cambridge); Worcester into North (Fitchburg) and Worcester (the 'Worcester South' district). Each of the other 9 counties has one registry. 14 registries are divisions of the Secretary of the Commonwealth; Barnstable, Bristol (3), Dukes, Nantucket, Norfolk and Plymouth stayed with county government. Each registry also keeps the Land Court (registered land) section for its district, so both recorded and registered land sit in the same registry search. A money judgment is not itself a lien on land in Massachusetts: the creditor records a writ of attachment (G.L. c. 223 s. 63, before or during suit) or levies by depositing the execution with the officer's return at the registry within 40 days of issue (G.L. c. 223 s. 59, c. 236 s. 4); both are indexed in the same registry systems as deeds, and the court case itself is in MassCourts (statewide). masslandrecords.com is the Secretary's portal: it hosts the search for most state registries and links out to the others, which run their own systems (ACS/ALIS for Barnstable, Hampden, Essex North, Worcester North and Norfolk; Avenu for Plymouth TitleView and Fall River; Browntech-style search for Bristol North; own sites for Essex South and Bristol South). No free bulk download of registry instruments was found for any registry; the one statewide free bulk source is the MassGIS assessor parcel layer (last-sale book/page/date/price and owner, not the instrument index). BLOCKED to automated fetching on 2026-12-10 and not tried another way: masslandrecords.com (Incapsula bot page), sec.state.ma.us registry pages (Incapsula), massrods.com (the Secretary's per-registry info sites, HTTP 403), mass.gov (HTTP 403), norfolkdeeds.org (HTTP 403), search.hampdendeeds.com and search.fitchburgdeeds.com (Incapsula script), search.barnstabledeeds.org ('not a robot' check box). Facts about those sites come from search-engine snippets, the 2012 portal list at massrealestatelawblog.com, and other pages that did load; access levels for them are not confirmed from the sites themselves."
+statewide:
+  deeds:
+    name: "MassGIS - Massachusetts Property Tax Parcels (statewide standardized assessor parcels with assessing table)"
+    url: "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0"
+    access: free_bulk
+    note: "FREE BULK (ArcGIS Online feature service hosted by MassGIS, queryable/paged as JSON/GeoJSON, no login; MassGIS also offers per-town shapefile/geodatabase downloads from its 'MassGIS Data: Property Tax Parcels' page on mass.gov, which returned HTTP 403 to automated fetching). On 2026-12-10 the layer held 2,560,119 parcel rows, fiscal years 2018-2027 depending on town, last edited 2026-11-27. Fields include LOC_ID, PROP_ID, OWNER1, owner mailing address (OWN_ADDR/CITY/STATE/ZIP/CO), SITE_ADDR, CITY, ZIP, USE_CODE, BLDG_VAL, LAND_VAL, TOTAL_VAL (assessed), FY, LS_DATE, LS_PRICE, LS_BOOK and LS_PAGE (last sale and its registry book/page), REG_ID. It is assessor data: ONE owner name and only the most recent sale per parcel, no grantor/grantee history, no mortgages or liens; LS_DATE has placeholder values (max seen '99991212'). LS_BOOK/LS_PAGE point into the district registry's index (county entries). A separate MassGIS layer 'LA3_Sales_Parcels' (https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/LA3_Sales_Parcels_gdb/FeatureServer/0, free, 62,068 rows) has seller and buyer names, sale date, price and DOR NAL code, but only for FY2023 sales dated 2021-07-01 to 2022-06-30, last edited 2023-01-30."
+  mortgages:
+    name: "Massachusetts Land Records portal (Secretary of the Commonwealth) - hub for all 21 registries"
+    url: "https://www.masslandrecords.com/"
+    access: free_search
+    note: "Mortgages, assignments and discharges are recorded at the district registry with deeds; the portal hosts the name/book-page/property search for most state registries and links to the county-run and other registries' own systems (see county entries for each district's system). Registry sites describe indexes and images as free to search and view; state registries (e.g. Middlesex South, Suffolk) say a non-certified copy can be printed free from masslandrecords.com. No bulk download found. masslandrecords.com served an Incapsula bot-check page to automated fetching on 2026-12-10, so coverage and access were not confirmed from the portal itself."
+  judgments:
+    name: "MassCourts public access (Massachusetts Trial Court, all departments)"
+    url: "https://www.masscourts.org/"
+    access: free_search
+    note: "One public portal for the Trial Court's departments (Superior, District, Boston Municipal, Housing, Land, Probate and Family, Juvenile per mass.gov). Per mass.gov guidance (seen as search snippets; mass.gov returned HTTP 403): the user must tick an 'I'm not a robot' box before searching; name search works for civil cases only (companies in the company field); results list one row per party; the case page shows parties, events, docket entries and disposition, and documents only for some departments and case types; some civil case types are exempt from online access and impounded material is withheld. BMC, District and Housing Court civil, small claims, summary process and supplementary process cases are listed online. No public bulk download or API found. Judgments bind land only once an attachment or the execution is recorded at the district Registry of Deeds (see top-level note), so recorded executions/attachments are searched in the registry systems (county entries), usually as document types such as ATTACHMENT or EXECUTION. masscourts.org answered automated fetching with a JavaScript redirect page; the search itself was not opened."
+counties:
+  "25001":
+    name: Barnstable County
+    deeds:
+      name: "Barnstable County Registry of Deeds - public access search (ALIS)"
+      url: "https://search.barnstabledeeds.org/ALIS/WW400R.HTM?WSIQTP=SY00"
+      access: free_search
+      note: "County-run registry, one district for all 15 Cape Cod towns. The registry's Public Access page (capecod.gov) says 'All our online indexes and recorded instruments/documents are free to research and view'; images carry a 'not an official copy' overlay and printing those is free; clean copies are $1/page by credit card (plus a $4 or 4% convenience fee) or a paid Cape View subscription account. Recorded land and Land Court (registered land) both kept here. The search host showed a 'check the box to confirm you are not a robot' page to automated fetching on 2026-12-10, so it was not opened. Index and image start years not confirmed. No bulk download found."
+    mortgages:
+      name: "Barnstable County Registry of Deeds - public access search (ALIS)"
+      url: "https://search.barnstabledeeds.org/ALIS/WW400R.HTM?WSIQTP=SY00"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments and executions against land are recorded in the same registry index."
+  "25003":
+    name: Berkshire County
+    deeds:
+      name: "Berkshire Middle, North and South District Registries of Deeds - masslandrecords.com"
+      url: "https://www.masslandrecords.com/BerkMiddle/"
+      access: free_search
+      note: "Three state-run districts (G.L. c. 36 s. 1): Middle (Pittsfield) = Pittsfield, Becket, Dalton, Hinsdale, Lee, Lenox, Otis, Peru, Richmond, Stockbridge, Tyringham, Washington; North (Adams) = the county north of the Middle district (masslandrecords.com/BerkNorth/); South (Great Barrington) = the county south of it (masslandrecords.com/BerkSouth/). All three registries' sites point to masslandrecords.com for the online index and images. Paths are from a 2012 list and registry snippets; masslandrecords.com blocked automated fetching, so current paths, date ranges and print terms not confirmed."
+    mortgages:
+      name: "Berkshire Middle, North and South District Registries of Deeds - masslandrecords.com"
+      url: "https://www.masslandrecords.com/BerkMiddle/"
+      access: free_search
+      note: "Same three district indexes as deeds."
+    note: "Attachments and executions are recorded at the district registry for the town where the land lies."
+  "25005":
+    name: Bristol County
+    deeds:
+      name: "Bristol North District Registry of Deeds (Taunton) - Land Records Real Property Search (plus South and Fall River districts)"
+      url: "https://search.tauntondeeds.com/Default.aspx"
+      access: free_search
+      note: "Three county-run districts (G.L. c. 36 s. 1), each with its own system. North (Taunton) = Attleboro, Berkley, Dighton, Easton, Mansfield, North Attleborough, Norton, Raynham, Rehoboth, Seekonk, Taunton: recorded land, Land Court and plan searches; the registry's fee page says document index access FREE, document view FREE, print $1/page (credit card); pre-1885 recorded land indices as images. South (New Bedford) = New Bedford, Acushnet, Dartmouth, Fairhaven, Westport: search at https://www.masearchsb.com/masearchsb (JavaScript app), recorded land images back to Book 605, registered land images to date; online print terms not confirmed. Fall River district = Fall River, Freetown, Somerset, Swansea: Avenu '20/20 Perfect Vision' search at https://i2o.uslandrecords.com/MA/BristolFallRiver/D/Default.aspx; the registry's fee page says all records can be viewed at no charge online and copies are $1/page online. No bulk download found for any of the three."
+    mortgages:
+      name: "Bristol North District Registry of Deeds (Taunton) - Land Records Real Property Search (plus South and Fall River districts)"
+      url: "https://search.tauntondeeds.com/Default.aspx"
+      access: free_search
+      note: "Same three district systems as deeds."
+    note: "Attachments and executions are recorded at the district registry for the town where the land lies."
+  "25007":
+    name: Dukes County
+    deeds:
+      name: "Dukes County Registry of Deeds (Edgartown) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Dukes/"
+      access: free_search
+      note: "County-run, one district (Martha's Vineyard and Gosnold). The county's site (dukescounty.org, seen as a search snippet) says recorded land documents from 1915 are online at masslandrecords.com; the registry also posts a Plan Index Card search (1799-1969). The /Dukes/ path is from a 2012 list; masslandrecords.com and massrods.com blocked automated fetching, so the current path and print terms were not confirmed."
+    mortgages:
+      name: "Dukes County Registry of Deeds (Edgartown) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Dukes/"
+      access: free_search
+      note: "Same index as deeds."
+  "25009":
+    name: Essex County
+    deeds:
+      name: "Southern Essex District Registry of Deeds (Salem) - salemdeeds.com search (plus Northern Essex, Lawrence)"
+      url: "https://www.salemdeeds.com/"
+      access: free_search
+      note: "Two state-run districts (G.L. c. 36 s. 1). North (Lawrence) = Lawrence, Andover, Methuen, North Andover: ALIS search at https://search.lawrencedeeds.com/ ; registry pages (snippets) say the public gets the same records as the in-office terminals and deed copies are free online; a directory gives the name index from 1965 and images from 1869. South (Salem) = every other Essex town: own search at salemdeeds.com (Homeowner's Search and advanced Search Our Records); the registry's public-records page (snippet) says records from 1640 to date can be viewed, downloaded and printed free of charge. salemdeeds.com and search.lawrencedeeds.com load as JavaScript shells, so search pages were not read. No bulk download found."
+    mortgages:
+      name: "Southern Essex District Registry of Deeds (Salem) - salemdeeds.com search (plus Northern Essex, Lawrence)"
+      url: "https://www.salemdeeds.com/"
+      access: free_search
+      note: "Same two district systems as deeds."
+    note: "Attachments and executions are recorded at the district registry for the town where the land lies."
+  "25011":
+    name: Franklin County
+    deeds:
+      name: "Franklin County Registry of Deeds (Greenfield) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Franklin/"
+      access: free_search
+      note: "State-run, one district. Path from a 2012 portal list; masslandrecords.com and massrods.com blocked automated fetching, so current path, date ranges and print terms not confirmed."
+    mortgages:
+      name: "Franklin County Registry of Deeds (Greenfield) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Franklin/"
+      access: free_search
+      note: "Same index as deeds."
+  "25013":
+    name: Hampden County
+    deeds:
+      name: "Hampden County Registry of Deeds (Springfield) - search.hampdendeeds.com (ALIS)"
+      url: "https://search.hampdendeeds.com/"
+      access: free_search
+      note: "State-run, one district (23 cities and towns; satellite office in Westfield). Own ALIS search linked from masslandrecords.com; registry pages (snippets) say name searches go through the advanced option and many older documents are unindexed but viewable by book and page. www.hampdendeeds.com now redirects to massrods.com/hampden (HTTP 403); the search host loads an Incapsula bot-check script, so free/no-login status is from snippets, not the page. No bulk download found."
+    mortgages:
+      name: "Hampden County Registry of Deeds (Springfield) - search.hampdendeeds.com (ALIS)"
+      url: "https://search.hampdendeeds.com/"
+      access: free_search
+      note: "Same index as deeds."
+  "25015":
+    name: Hampshire County
+    deeds:
+      name: "Hampshire County Registry of Deeds (Northampton) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Hampshire/"
+      access: free_search
+      note: "State-run, one district. Path from a 2012 portal list; masslandrecords.com and massrods.com blocked automated fetching, so current path, date ranges and print terms not confirmed."
+    mortgages:
+      name: "Hampshire County Registry of Deeds (Northampton) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Hampshire/"
+      access: free_search
+      note: "Same index as deeds."
+  "25017":
+    name: Middlesex County
+    deeds:
+      name: "Middlesex South District Registry of Deeds (Cambridge) - masslandrecords.com (plus Middlesex North, Lowell)"
+      url: "https://www.masslandrecords.com/MiddlesexSouth/"
+      access: free_search
+      note: "Two state-run districts (G.L. c. 36 s. 1). North (Lowell) = Lowell, Billerica, Carlisle, Chelmsford, Dracut, Dunstable, Tewksbury, Tyngsborough, Westford, Wilmington: masslandrecords.com/MiddlesexNorth/; registry pages (snippets) say all documents, indexes and plans from 1629 are freely available online; lowelldeeds.com now redirects to massrods.com/middlesexnorth. South (Cambridge) = every other Middlesex town: the registry says all recorded documents are online at masslandrecords.com/MiddlesexSouth and copies are free there; a directory gives the computer index from 1974, images from 1986 and scanned grantor indices 1896-1973. masslandrecords.com blocked automated fetching, so ranges not confirmed. No bulk download found."
+    mortgages:
+      name: "Middlesex South District Registry of Deeds (Cambridge) - masslandrecords.com (plus Middlesex North, Lowell)"
+      url: "https://www.masslandrecords.com/MiddlesexSouth/"
+      access: free_search
+      note: "Same two district indexes as deeds."
+    note: "Attachments and executions are recorded at the district registry for the town where the land lies."
+  "25019":
+    name: Nantucket County
+    deeds:
+      name: "Nantucket County Registry of Deeds - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Nantucket/"
+      access: free_search
+      note: "County-run, one district. A directory lists a free name search of recorded and registered land; a Nantucket Preservation article says only Book 107 and later are online, earlier books at the registry. Path from a 2012 portal list; nantucketdeeds.com did not resolve and masslandrecords.com blocked automated fetching, so the current system, path and print terms were not confirmed."
+    mortgages:
+      name: "Nantucket County Registry of Deeds - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Nantucket/"
+      access: free_search
+      note: "Same index as deeds."
+  "25021":
+    name: Norfolk County
+    deeds:
+      name: "Norfolk County Registry of Deeds (Dedham) - online research (Free Access / Subscription)"
+      url: "https://www.norfolkdeeds.org/research/begin-online-research"
+      access: free_search
+      note: "County-run, one district. Registry pages (snippets; norfolkdeeds.org returned HTTP 403 to automated fetching) describe a 'Free Access' option (search, view scanned documents, print index) and a 'Subscription (Log in)' option for printing images ($100 annual fee plus $100 deposit on an older application form); a 2026 registry release says non-certified deed copies can be printed free from the website and over 14 million documents are searchable, images back to 1793. Land Court (about 20% of county property) is a separate search link. One registry page names www.norfolkresearch.org as the search host (it answered with an empty page). No bulk download found."
+    mortgages:
+      name: "Norfolk County Registry of Deeds (Dedham) - online research (Free Access / Subscription)"
+      url: "https://www.norfolkdeeds.org/research/begin-online-research"
+      access: free_search
+      note: "Same index as deeds."
+  "25023":
+    name: Plymouth County
+    deeds:
+      name: "Plymouth County Registry of Deeds - TitleView (Avenu)"
+      url: "https://titleview.org/plymouthdeeds/"
+      access: free_search
+      note: "County-run, one district (offices in Plymouth, Brockton, Rockland). The TitleView page says 'There is no charge to Search and View our records. Printing is available only by having a subscription (Titleview)': $30/month plus $1/page with a $60 non-refundable deposit. Recorded land search back to August 1686; Plymouth Colony deeds (1620 on) in a linked index. Certified copies by mail/fax order form. No bulk download found."
+    mortgages:
+      name: "Plymouth County Registry of Deeds - TitleView (Avenu)"
+      url: "https://titleview.org/plymouthdeeds/"
+      access: free_search
+      note: "Same index as deeds."
+  "25025":
+    name: Suffolk County
+    deeds:
+      name: "Suffolk County Registry of Deeds (Boston) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Suffolk/"
+      access: free_search
+      note: "State-run, one district (Boston, Chelsea, Revere, Winthrop). Registry page (snippet; massrods.com/suffolk returned HTTP 403) says a non-certified copy can be located and printed online free via masslandrecords.com/suffolk; online images generally reach back to about 1973-1975, older documents by book and page at the registry; certified copies in person. masslandrecords.com blocked automated fetching. No bulk download found."
+    mortgages:
+      name: "Suffolk County Registry of Deeds (Boston) - masslandrecords.com"
+      url: "https://www.masslandrecords.com/Suffolk/"
+      access: free_search
+      note: "Same index as deeds."
+  "25027":
+    name: Worcester County
+    deeds:
+      name: "Worcester District Registry of Deeds (Worcester) - masslandrecords.com (plus Worcester North, Fitchburg)"
+      url: "https://www.masslandrecords.com/Worcester/"
+      access: free_search
+      note: "Two state-run districts (G.L. c. 36 s. 1). North (Fitchburg) = Fitchburg, Ashburnham, Leominster, Lunenburg, Westminster: ALIS search at https://search.fitchburgdeeds.com/ (fitchburgdeeds.com redirects there; host loads an Incapsula bot-check script, so access terms not read; a directory gives recorded land from 1955). Worcester district = every other Worcester County town: the registry FAQ (snippet) says computer indices are online at masslandrecords.com from 1961 and record images from 1731. masslandrecords.com blocked automated fetching. No bulk download found."
+    mortgages:
+      name: "Worcester District Registry of Deeds (Worcester) - masslandrecords.com (plus Worcester North, Fitchburg)"
+      url: "https://www.masslandrecords.com/Worcester/"
+      access: free_search
+      note: "Same two district indexes as deeds."
+    note: "Attachments and executions are recorded at the district registry for the town where the land lies."
