@@ -1,0 +1,878 @@
+state: CO
+checked_on: 2026-12-10
+note: 'Colorado has 64 counties; each county clerk and recorder keeps the grantor/grantee index of deeds, deeds of trust (Colorado''s
+  usual mortgage instrument; releases go through the county public trustee) and liens, so deeds and mortgages are in the same
+  county index and each county lists the same source for both. There is no statewide recording index. A money judgment becomes
+  a lien on real property when a transcript of judgment is recorded with the clerk and recorder of the county where the property
+  lies (C.R.S. 13-52-102), so recorded judgment liens are in the same county recording index as deeds. State trial-court case
+  records (district and county courts) are not searchable on the Judicial Branch website; public online access is only through
+  fee-charging commercial vendors (statewide entry). Denver County Court is administered separately from the state system
+  (see 08031). C.R.S. 30-10-101 lets clerks sell a daily bulk copy of recorded documents at cost; the bulk offers found (Jefferson,
+  El Paso, Mesa FTP) are paid. No free_bulk source (open data, ArcGIS/Socrata, free FTP or CSV) of recording or court indexes
+  was found for any Colorado county. Many county sites hosted on *.colorado.gov, several Tyler-hosted portals and a few others
+  returned HTTP 403 or a bot check to automated fetching on 2026-12-10; for those counties the facts come from search-engine
+  summaries of the county pages and the note says so. Common platforms: Tyler EagleWeb/Self-Service (tylerhost.net), LandmarkWeb,
+  GovOS PublicSearch (publicsearch.us), GovOS/Kofile CountyFusion, Harris AcclaimWeb, iDocMarket (Tyler), iCounty.org (paid
+  passes) and TheCountyRecorder.com (paid remote access).'
+statewide:
+  judgments:
+    name: Colorado Judicial Branch - state district and county court records via approved commercial vendors (LexisNexis CoCourts.com,
+      Background Information Services, Tessera Data)
+    url: https://www.coloradojudicial.gov/access-guide-public-records
+    access: paid
+    note: 'The Judicial Branch states that court records are not available directly through its website; the register of actions
+      (civil, civil water, small claims, domestic, criminal, traffic) for county and district courts is sold by name or case
+      number through vendors: LexisNexis Colorado Courts Record Search (https://www.cocourts.com/cocourts/) and Background
+      Information Services (https://www.bisi.com/) for business and consumer use, Tessera Data (https://tesseradata.com/)
+      for business use only; fees set by each vendor. Vendors carry no document images; copies come from the filing court
+      or the online Record/Document Request Form (https://www.coloradojudicial.gov/recorddocument-request-form). Bulk data
+      is limited to compiled or aggregate data by request under Chief Justice Directive 05-01 (courtdatarequests@judicial.state.co.us),
+      not case-level judgment lists. The free Docket Search (https://www.coloradojudicial.gov/dockets) finds scheduled hearings
+      by party or business name, county and case class within a window up to 6 months back; it lists settings, not judgments.
+      Whether the vendor feed includes Denver County Court cases was not confirmed. Judgment liens on real property are recorded
+      transcripts in each county recording index (county deeds entries).'
+counties:
+  "08001":
+    name: Adams County
+    deeds:
+      name: Adams County Clerk and Recorder - LandmarkWeb recorded documents search
+      url: https://recording.adamscountyco.gov/LandmarkWeb/
+      access: free_search
+      note: Search by name, document type, book/page, consideration, record date or instrument number; per the county a login
+        is no longer required to get copies without watermark. No bulk download found.
+    mortgages:
+      name: Adams County Clerk and Recorder - LandmarkWeb recorded documents search
+      url: https://recording.adamscountyco.gov/LandmarkWeb/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08003":
+    name: Alamosa County
+    deeds:
+      name: Alamosa County Clerk and Recorder - iCounty.org online records search
+      url: http://icounty.org/
+      access: paid
+      note: The county Recording Department page links 'Search Records Online' to icounty.org without stating fees or coverage;
+        iCounty requires a user sign-up and other Colorado counties on it sell 24-hour or monthly passes, so treated as paid
+        (Alamosa's own price not confirmed). The office does not perform record searches.
+    mortgages:
+      name: Alamosa County Clerk and Recorder - iCounty.org online records search
+      url: http://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08005":
+    name: Arapahoe County
+    deeds:
+      name: Arapahoe County Clerk and Recorder - Official Record Search (GovOS PublicSearch)
+      url: https://arapahoe.co.publicsearch.us/
+      access: free_search
+      note: Public search of deeds, deeds of trust, liens, plats and other recorded documents; a directory gives coverage
+        from 1902 and the county reports digitizing records back to 1861. Older guides point to a CountyFusion login (countyfusion8.kofiletech.us),
+        apparently superseded. The search page was not fetched; no-fee/no-login status from search summaries. No bulk download
+        found.
+    mortgages:
+      name: Arapahoe County Clerk and Recorder - Official Record Search (GovOS PublicSearch)
+      url: https://arapahoe.co.publicsearch.us/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08007":
+    name: Archuleta County
+    deeds:
+      name: Archuleta County Clerk and Recorder - iCounty document search
+      url: http://icounty.org/
+      access: paid
+      note: 'Per the county''s Document Search (iCounty) page: signed websearch agreement required; $28 for 24 hours (copies
+        included) or $300 per month, image copies $0.25; index from 1985, images from 1997, uploaded daily.'
+    mortgages:
+      name: Archuleta County Clerk and Recorder - iCounty document search
+      url: http://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08009":
+    name: Baca County
+    deeds:
+      name: Baca County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: The county's Recorded Documents page points to TheCountyRecorder.com for documents 1981 to present (directories
+        give 1990 or 1997). Remote access on TheCountyRecorder is by subscription or one-time fee (as San Juan County, another
+        participant, describes it); whether a free index search exists was not confirmed.
+    mortgages:
+      name: Baca County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08011":
+    name: Bent County
+    deeds:
+      name: Bent County Clerk and Recorder - land records on iCounty.org
+      url: http://icounty.org/
+      access: paid
+      note: 'Per the county clerk page (bentcounty.net/government/clerk.php): land records 1888 to present online at icounty.org
+        for $32.00 per day.'
+    mortgages:
+      name: Bent County Clerk and Recorder - land records on iCounty.org
+      url: http://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08013":
+    name: Boulder County
+    deeds:
+      name: Boulder County Clerk and Recorder - Public Search (GovOS PublicSearch)
+      url: https://boulder.co.publicsearch.us/
+      access: free_search
+      note: Search by document type, recording information, party name or legal description; watermarked copies view, download
+        and print free, unwatermarked copies for a fee. The county moved from CountyFusion to this portal. No bulk download
+        mentioned.
+    mortgages:
+      name: Boulder County Clerk and Recorder - Public Search (GovOS PublicSearch)
+      url: https://boulder.co.publicsearch.us/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08014":
+    name: Broomfield County
+    deeds:
+      name: City and County of Broomfield Clerk and Recorder - EagleWeb recorder search
+      url: https://egov.broomfield.org/recorder/web/
+      access: free_search
+      note: Public Login searches documents recorded since 2001-11-15 without images; registered users view/print images depending
+        on subscription. Broomfield was formed in 2001; earlier records for its area are in Adams, Boulder, Jefferson and
+        Weld county indexes. A newer self-service portal also offers search and copy purchase.
+    mortgages:
+      name: City and County of Broomfield Clerk and Recorder - EagleWeb recorder search
+      url: https://egov.broomfield.org/recorder/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08015":
+    name: Chaffee County
+    deeds:
+      name: Chaffee County Clerk and Recorder - LandmarkWeb document search
+      url: https://recorder.chaffeerecordings.org/LandmarkWeb/
+      access: free_search
+      note: 'Per search summaries of the county pages: effective 2024-09-16 the document search moved to this LandmarkWeb
+        site, searchable free with no sign-up (earlier the county used paid iCounty passes). chaffeeclerk.colorado.gov returned
+        403 to automated fetching, so not confirmed from the page itself.'
+    mortgages:
+      name: Chaffee County Clerk and Recorder - LandmarkWeb document search
+      url: https://recorder.chaffeerecordings.org/LandmarkWeb/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08017":
+    name: Cheyenne County
+    deeds:
+      name: Cheyenne County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Cheyenne is one of 11 Colorado counties on TheCountyRecorder.com (paid remote access by subscription or one-time
+        fee; free index search not confirmed). A directory says the index is online from 1995-07-01, earlier filings from
+        1889 by book/page. No county-run search found.
+    mortgages:
+      name: Cheyenne County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08019":
+    name: Clear Creek County
+    deeds:
+      name: Clear Creek County Clerk and Recorder - online recorded documents search
+      url: https://erecording.co.clear-creek.co.us:8443/clearcreekrecorder/web/
+      access: free_search
+      note: Listed in the county FAQ as Online Search for Recorded Documents; online records from 1983-08-30. Fee/login terms
+        not confirmed (search page not fetched).
+    mortgages:
+      name: Clear Creek County Clerk and Recorder - online recorded documents search
+      url: https://erecording.co.clear-creek.co.us:8443/clearcreekrecorder/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08021":
+    name: Conejos County
+    deeds:
+      url: https://conejoscounty.colorado.gov/elected-officials/clerk-and-recorder
+      access: none_found
+      note: No online recording index found; the clerk page lists only contacts, and e-recording is reported unavailable.
+        Courthouse Direct and other aggregators claim coverage but are not county sources. County site (conejoscounty.colorado.gov)
+        returned 403 to automated fetching.
+    mortgages:
+      url: https://conejoscounty.colorado.gov/elected-officials/clerk-and-recorder
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08023":
+    name: Costilla County
+    deeds:
+      url: https://www.costillacounty.gov/clerk-recorder/page/recording
+      access: none_found
+      note: No online recording index found; a directory says written requests are taken for deeds recorded before 1997 by
+        book/page or reception number. costillacounty.gov returned 403 to automated fetching, so the page was not read.
+    mortgages:
+      url: https://www.costillacounty.gov/clerk-recorder/page/recording
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08025":
+    name: Crowley County
+    deeds:
+      url: https://crowleycounty.colorado.gov/clerk-and-recorder-elections
+      access: none_found
+      note: 'Search summaries say the clerk page links a ''Crowley County Recording Portal'' for recording, copies and fraud
+        alerts, but its URL and terms could not be confirmed: the county site and the Tyler host tried returned 403 to automated
+        fetching.'
+    mortgages:
+      url: https://crowleycounty.colorado.gov/clerk-and-recorder-elections
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08027":
+    name: Custer County
+    deeds:
+      name: Custer County Clerk and Recorder - iCounty.org
+      url: http://icounty.org/
+      access: paid
+      note: 'Per the county recording services page: iCounty daily pass $25 per 24 hours plus $0.25 per printed page, monthly
+        rates by request; most documents from 1981-01-01 online, mid-1967 to 1980 not yet digitized; maps and plats not online.'
+    mortgages:
+      name: Custer County Clerk and Recorder - iCounty.org
+      url: http://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08029":
+    name: Delta County
+    deeds:
+      name: Delta County Clerk and Recorder - Self-Service document search (Tyler)
+      url: https://deltacountyco-web.tylerhost.net/web/
+      access: free_search
+      note: deltacountyco.gov/DocumentSearch redirects here (disclaimer page). Fee/login terms and coverage not confirmed
+        (portal not read).
+    mortgages:
+      name: Delta County Clerk and Recorder - Self-Service document search (Tyler)
+      url: https://deltacountyco-web.tylerhost.net/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08031":
+    name: Denver County
+    deeds:
+      name: Denver Clerk and Recorder - Online Records Search (GovOS CountyFusion)
+      url: https://countyfusion3.govos.com/countyweb/loginDisplay.action?countyname=Denver
+      access: free_search
+      note: Linked from the Recording Division find-records page; all recorded documents digitized; CountyFusion offers a
+        guest search (the city says some databases may require an account). Certified copies $1 per document plus $0.25 per
+        page. No bulk download found.
+    mortgages:
+      name: Denver Clerk and Recorder - Online Records Search (GovOS CountyFusion)
+      url: https://countyfusion3.govos.com/countyweb/loginDisplay.action?countyname=Denver
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+    judgments:
+      name: Denver County Court - Public Portal case search
+      url: https://public.denvercountycourt.org/
+      access: free_search
+      note: Denver County Court (civil up to $25,000, small claims, traffic, misdemeanors) is administered separately from
+        the state courts; its portal searches by case number, AB number or name. Free/no-login and civil coverage were not
+        confirmed from the portal. Denver District Court civil cases are in the statewide vendor feed; Denver County Court
+        record requests go to the court (case numbers GV, GS or D).
+  "08033":
+    name: Dolores County
+    deeds:
+      name: Dolores County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Dolores is one of 11 Colorado counties on TheCountyRecorder.com (paid remote access; a directory describes a free
+        index lookup by reception number or book/page, not confirmed).
+    mortgages:
+      name: Dolores County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08035":
+    name: Douglas County
+    deeds:
+      name: Douglas County Clerk and Recorder - LandmarkWeb
+      url: https://apps.douglas.co.us/LandmarkWeb
+      access: free_search
+      note: Search and view online 24/7; the county fee schedule lists online search and viewing as free; copies by request
+        for a fee. No bulk download found.
+    mortgages:
+      name: Douglas County Clerk and Recorder - LandmarkWeb
+      url: https://apps.douglas.co.us/LandmarkWeb
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08037":
+    name: Eagle County
+    deeds:
+      name: Eagle County Clerk and Recorder - Official Records Search (AcclaimWeb)
+      url: https://acclaim.eaglecounty.us/AcclaimWeb/
+      access: free_search
+      note: Index search without sign-in; viewing/printing images $3.00 per document, $275 per month subscription or escrow
+        account. A free Laserfiche historical index 1879-1986 (https://publiclaserfiche.eaglecounty.us/WebLink/) gives book/page
+        for older records.
+    mortgages:
+      name: Eagle County Clerk and Recorder - Official Records Search (AcclaimWeb)
+      url: https://acclaim.eaglecounty.us/AcclaimWeb/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08039":
+    name: Elbert County
+    deeds:
+      name: Elbert County Clerk and Recorder - Self-Service (Tyler)
+      url: https://elbertcountyco-web.tylerhost.net/web/
+      access: free_search
+      note: 'Per search summaries: indexes and watermarked images free, clean copies purchased ($3 portal fee plus 3.5%);
+        records since 1985-01-01. The portal returned 403 to automated fetching on 2026-12-10, so not confirmed from the page.'
+    mortgages:
+      name: Elbert County Clerk and Recorder - Self-Service (Tyler)
+      url: https://elbertcountyco-web.tylerhost.net/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08041":
+    name: El Paso County
+    deeds:
+      name: El Paso County Clerk and Recorder - Public Records Search
+      url: https://publicrecordsearch.elpasoco.com/
+      access: free_search
+      note: No charge to search; images online from 1996, earlier documents only at the Citizens Service Center; copies $0.25
+        per page. Bulk grantor/grantee index on CD or FTP is sold under a signed agreement ($1,000 per month per search summary
+        of the remote-access page; paid, not loaded).
+    mortgages:
+      name: El Paso County Clerk and Recorder - Public Records Search
+      url: https://publicrecordsearch.elpasoco.com/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08043":
+    name: Fremont County
+    deeds:
+      name: Fremont County Clerk and Recorder - Self-Service public records search (Tyler)
+      url: https://fremontcountyco-web.tylerhost.net/web/
+      access: free_search
+      note: 'Per the clerk''s recording page: no charge to search; images must be purchased ($2.00 per document plus $1.00
+        fee); documents 1860 to present. The fee schedule also lists image-access plans. fremontcountyco.gov returned 403
+        to automated fetching; facts read from fremontcountyclerkco.gov.'
+    mortgages:
+      name: Fremont County Clerk and Recorder - Self-Service public records search (Tyler)
+      url: https://fremontcountyco-web.tylerhost.net/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08045":
+    name: Garfield County
+    deeds:
+      name: Garfield County Clerk and Recorder - public records database (EagleWeb)
+      url: https://crpubrecords.garfieldcountyco.gov:8443/recorder/web/
+      access: free_search
+      note: Index (reception number, recording date, fees) back to 1883-02-21, no images online; images at the Glenwood Springs
+        or Rifle offices, emailed copies $0.25 per page plus $3 fee. Free/no-login not stated explicitly.
+    mortgages:
+      name: Garfield County Clerk and Recorder - public records database (EagleWeb)
+      url: https://crpubrecords.garfieldcountyco.gov:8443/recorder/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08047":
+    name: Gilpin County
+    deeds:
+      name: Gilpin County Clerk and Recorder - Self-Service (Tyler)
+      url: https://gilpincountyco-web.tylerhost.net/web/
+      access: free_search
+      note: URL from a third-party guide; the portal and the county site returned 403 to automated fetching, so the address,
+        fees and coverage were not confirmed.
+    mortgages:
+      name: Gilpin County Clerk and Recorder - Self-Service (Tyler)
+      url: https://gilpincountyco-web.tylerhost.net/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08049":
+    name: Grand County
+    deeds:
+      name: Grand County Clerk and Recorder - AcclaimWeb
+      url: https://recording.co.grand.co.us/AcclaimWeb/
+      access: free_search
+      note: A directory lists an official free index from 1979-01-01; the link opens an AcclaimWeb login page that offers
+        agent keys, so anonymous index access and image terms were not confirmed. County site gives no search details.
+    mortgages:
+      name: Grand County Clerk and Recorder - AcclaimWeb
+      url: https://recording.co.grand.co.us/AcclaimWeb/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08051":
+    name: Gunnison County
+    deeds:
+      name: Gunnison County Clerk and Recorder - iDocMarket
+      url: https://www.idocmarket.com/
+      access: paid
+      note: 'Per the county page: documents 1885 to present on iDocMarket by name, legal description, reception number or
+        book/page; images require a day pass or subscription. iDocMarket lists Gunnison only with a Subscribe link (no Basic
+        Search), so treated as paid.'
+    mortgages:
+      name: Gunnison County Clerk and Recorder - iDocMarket
+      url: https://www.idocmarket.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08053":
+    name: Hinsdale County
+    deeds:
+      url: https://hinsdalecounty.colorado.gov/hinsdale-county-clerk
+      access: none_found
+      note: No county online index found; directories mention an unnamed paid service. County site returned 403 to automated
+        fetching.
+    mortgages:
+      url: https://hinsdalecounty.colorado.gov/hinsdale-county-clerk
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08055":
+    name: Huerfano County
+    deeds:
+      name: Huerfano County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Huerfano is one of 11 Colorado counties on TheCountyRecorder.com (paid remote access; free index search not confirmed).
+        No county-run search found.
+    mortgages:
+      name: Huerfano County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08057":
+    name: Jackson County
+    deeds:
+      url: https://jacksoncounty.colorado.gov/clerk
+      access: none_found
+      note: No online index found; the county says it does not run record searches (C.R.S. 30-10-101) and takes CORA requests.
+        County site returned 403 to automated fetching.
+    mortgages:
+      url: https://jacksoncounty.colorado.gov/clerk
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08059":
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk and Recorder - land records index search
+      url: https://landrecords.co.jefferson.co.us/
+      access: free_search
+      note: Real Estate index search (combined name search) with scanned images from 1859 forward; fee/login for the search
+        not stated on the county page. Bulk daily download of index and images is sold by agreement ($1,000 per month; 1995-current
+        $500 per month per search summary of the fee page; paid, not loaded).
+    mortgages:
+      name: Jefferson County Clerk and Recorder - land records index search
+      url: https://landrecords.co.jefferson.co.us/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08061":
+    name: Kiowa County
+    deeds:
+      name: Kiowa County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Kiowa is one of 11 Colorado counties on TheCountyRecorder.com (paid remote access; free index search not confirmed).
+        A directory gives index from 2001 and images from 1999.
+    mortgages:
+      name: Kiowa County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08063":
+    name: Kit Carson County
+    deeds:
+      name: Kit Carson County Clerk and Recorder - Search Public Records
+      url: https://kitcarsoncounty.colorado.gov/clerk-recorder/recorder
+      access: free_search
+      note: 'Per search summaries of the county page: ''Search Public Records'', log in as guest or with an escrow account;
+        index 1889 to present; full images only with a paid subscription (images from 1994-05-01). A third-party guide gives
+        the portal as a CountyFusion login (countyfusion2.kofiletech.us), not confirmed. The county site returned 403 to automated
+        fetching.'
+    mortgages:
+      name: Kit Carson County Clerk and Recorder - Search Public Records
+      url: https://kitcarsoncounty.colorado.gov/clerk-recorder/recorder
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08065":
+    name: Lake County
+    deeds:
+      name: Lake County Clerk and Recorder - iCounty.org
+      url: https://www.icounty.org/
+      access: paid
+      note: 'Per the county Public Records Search page and a directory: remote access to indexes from 1980 costs $25 per 24
+        hours plus $0.25 per printed page; free on two public computers in the Leadville office.'
+    mortgages:
+      name: Lake County Clerk and Recorder - iCounty.org
+      url: https://www.icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08067":
+    name: La Plata County
+    deeds:
+      name: La Plata County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/LAPCO1/Document/Search
+      access: free_search
+      note: Public search form (party, instrument type, dates, legal description) with no login stated; images 1874 to present,
+        index May 1874-June 1968 and 1989 to present; image viewing by iDocMarket pass or subscription.
+    mortgages:
+      name: La Plata County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/LAPCO1/Document/Search
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08069":
+    name: Larimer County
+    deeds:
+      name: Larimer County Clerk and Recorder - Easy Access (LandmarkWeb)
+      url: https://records.larimer.org/landmarkweb
+      access: free_search
+      note: Anonymous index search (name, legal description, document type, reception number, book/page) from 1971; free registration
+        needed to view watermarked images; unwatermarked $0.25 per page. No bulk offer described.
+    mortgages:
+      name: Larimer County Clerk and Recorder - Easy Access (LandmarkWeb)
+      url: https://records.larimer.org/landmarkweb
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08071":
+    name: Las Animas County
+    deeds:
+      name: Las Animas County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/LASCO1/Document/Search
+      access: free_search
+      note: Listed on iDocMarket with a Basic Search; images by iDocMarket pass or subscription. The county site (lasanimascounty.colorado.gov)
+        returned 403 to automated fetching; coverage not confirmed.
+    mortgages:
+      name: Las Animas County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/LASCO1/Document/Search
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08073":
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Lincoln is one of 11 Colorado counties on TheCountyRecorder.com (paid remote access; free index search not confirmed).
+        No county-run search found.
+    mortgages:
+      name: Lincoln County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08075":
+    name: Logan County
+    deeds:
+      name: Logan County Clerk and Recorder - online document index (EagleWeb)
+      url: https://documents.logancountyco.gov/recorder/web
+      access: free_search
+      note: Index only, by name, document type, reception number or book/page (plats by plat book/page); official copies from
+        the Sterling office. An archive of older records is also online.
+    mortgages:
+      name: Logan County Clerk and Recorder - online document index (EagleWeb)
+      url: https://documents.logancountyco.gov/recorder/web
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08077":
+    name: Mesa County
+    deeds:
+      name: Mesa County Clerk and Recorder - LandmarkWeb
+      url: https://landmark.mesacounty.us/landmarkweb
+      access: login
+      note: 'Per the county: no cost to search, view or print recorded documents, with an account login; a subscription is
+        needed only for FTP access (bulk, paid, not loaded). All documents, liens and marriage licenses scanned; a directory
+        gives coverage from 1883.'
+    mortgages:
+      name: Mesa County Clerk and Recorder - LandmarkWeb
+      url: https://landmark.mesacounty.us/landmarkweb
+      access: login
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08079":
+    name: Mineral County
+    deeds:
+      url: https://mineralcountycolorado.com/clerk-recorder
+      access: none_found
+      note: No online recording index found; directories note the county site blocks automated checks (not tried).
+    mortgages:
+      url: https://mineralcountycolorado.com/clerk-recorder
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08081":
+    name: Moffat County
+    deeds:
+      name: Moffat County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: paid
+      note: 'Per search summary of the county recording page: real estate records 1990 to current on icounty.org, uploaded
+        daily; Moffat''s fee not confirmed (iCounty sells day/month passes elsewhere). County site returned 403 to automated
+        fetching.'
+    mortgages:
+      name: Moffat County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08083":
+    name: Montezuma County
+    deeds:
+      name: Montezuma County Clerk and Recorder - EagleWeb recorder search
+      url: https://eagleweb.co.montezuma.co.us/recorder/web/
+      access: free_search
+      note: Documents recorded since 1996-06-03; older documents viewed and purchased at the Cortez office. A directory notes
+        the help page points to an upgraded public access service; fee/login not confirmed.
+    mortgages:
+      name: Montezuma County Clerk and Recorder - EagleWeb recorder search
+      url: https://eagleweb.co.montezuma.co.us/recorder/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08085":
+    name: Montrose County
+    deeds:
+      name: Montrose County Clerk and Recorder - Records Public Access (Tyler)
+      url: https://montrosecountyco-web.tylerhost.net/web
+      access: free_search
+      note: Linked from the county Clerk & Recorder page as 'Records - Public Access'; fees, login and coverage not stated.
+    mortgages:
+      name: Montrose County Clerk and Recorder - Records Public Access (Tyler)
+      url: https://montrosecountyco-web.tylerhost.net/web
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08087":
+    name: Morgan County
+    deeds:
+      name: Morgan County Clerk and Recorder - EagleWeb recorder (Tyler)
+      url: https://morgancountyco-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: The county says recorded documents can be viewed through a subscription service; the EagleWeb page shows only
+        a Log In link, so whether a free public index login exists was not confirmed. County site returned 403.
+    mortgages:
+      name: Morgan County Clerk and Recorder - EagleWeb recorder (Tyler)
+      url: https://morgancountyco-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08089":
+    name: Otero County
+    deeds:
+      name: Otero County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: paid
+      note: One search summary reports an iCounty site with indexes from 1993 for $25 (daily or monthly passes); another found
+        no iCounty mention on the county pages, which say the oldest records are being digitized. Not confirmed; county site
+        returned 403 to automated fetching.
+    mortgages:
+      name: Otero County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08091":
+    name: Ouray County
+    deeds:
+      name: Ouray County Clerk and Recorder - Self-Service records search (Tyler)
+      url: https://ouraycountyco-web.tylerhost.net/web/
+      access: free_search
+      note: URL from search results; the county site page read gives no search details. Ouray is also listed on TheCountyRecorder.com
+        (paid). A directory gives coverage from 1995. Fees not confirmed.
+    mortgages:
+      name: Ouray County Clerk and Recorder - Self-Service records search (Tyler)
+      url: https://ouraycountyco-web.tylerhost.net/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08093":
+    name: Park County
+    deeds:
+      name: Park County Clerk and Recorder - Online Document Search
+      url: https://parkcountyco.gov/555/Online-Document-Search
+      access: free_search
+      note: Online search from 1972-03-13 per the search page header; public computers in the Fairplay office. Fees not confirmed.
+    mortgages:
+      name: Park County Clerk and Recorder - Online Document Search
+      url: https://parkcountyco.gov/555/Online-Document-Search
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08095":
+    name: Phillips County
+    deeds:
+      name: Phillips County Clerk and Recorder - recorded records online (Feb 1997 to current)
+      url: https://phillipscounty.colorado.gov/departments/clerk-recorder/recording-documents
+      access: free_search
+      note: The county page links recorded records from February 1997 to current (a 2023 state grant funded further digitizing);
+        the destination URL and fee terms were not confirmed (county site returned 403).
+    mortgages:
+      name: Phillips County Clerk and Recorder - recorded records online (Feb 1997 to current)
+      url: https://phillipscounty.colorado.gov/departments/clerk-recorder/recording-documents
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08097":
+    name: Pitkin County
+    deeds:
+      name: Pitkin County Clerk and Recorder - CountyFusion online public records search
+      url: https://pitkincounty.com/1051/CountyFusion-Recording-System
+      access: free_search
+      note: 'Per the county: index data (no images) for documents recorded November 1977 to current; copies can be bought
+        online. Exact search URL behind the county page not captured.'
+    mortgages:
+      name: Pitkin County Clerk and Recorder - CountyFusion online public records search
+      url: https://pitkincounty.com/1051/CountyFusion-Recording-System
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08099":
+    name: Prowers County
+    deeds:
+      name: Prowers County Clerk and Recorder - Real Estate Recording Self Service (Tyler)
+      url: https://prowerscountyco-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Linked from the county clerk page; opens a disclaimer; fees, login and coverage not stated.
+    mortgages:
+      name: Prowers County Clerk and Recorder - Real Estate Recording Self Service (Tyler)
+      url: https://prowerscountyco-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08101":
+    name: Pueblo County
+    deeds:
+      name: Pueblo County Clerk and Recorder - Records Public Access
+      url: https://pueblocounty.gov/clerk-and-recorder-department/recording
+      access: free_search
+      note: The county recording page links 'Records Public Access' and warns of gaps in digitized records; directories give
+        a grantor/grantee index from 1991-05-01. pueblocounty.gov returned 403 to automated fetching, so the portal URL and
+        fee terms were not confirmed.
+    mortgages:
+      name: Pueblo County Clerk and Recorder - Records Public Access
+      url: https://pueblocounty.gov/clerk-and-recorder-department/recording
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08103":
+    name: Rio Blanco County
+    deeds:
+      name: Rio Blanco County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/RIOCO1/Document/Search
+      access: free_search
+      note: Listed on iDocMarket with a Basic Search; images by iDocMarket pass or subscription; coverage not confirmed.
+    mortgages:
+      name: Rio Blanco County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/RIOCO1/Document/Search
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08105":
+    name: Rio Grande County
+    deeds:
+      url: https://riograndecounty.colorado.gov/clerk-and-recorder
+      access: none_found
+      note: No county online index found; directories mention a search 'through registration' that could not be traced to
+        a county page. County site returned 403 to automated fetching.
+    mortgages:
+      url: https://riograndecounty.colorado.gov/clerk-and-recorder
+      access: none_found
+      note: 'Same as deeds: no online recording index found.'
+  "08107":
+    name: Routt County
+    deeds:
+      name: Routt County Clerk and Recorder - Records Search (GovOS PublicSearch)
+      url: https://routt.co.publicsearch.us/
+      access: free_search
+      note: Linked from the county Clerk & Recorder page; account setup page exists for copy purchases. Fees/coverage not
+        stated (a 2023 report gave online records from 1983).
+    mortgages:
+      name: Routt County Clerk and Recorder - Records Search (GovOS PublicSearch)
+      url: https://routt.co.publicsearch.us/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08109":
+    name: Saguache County
+    deeds:
+      name: Saguache County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: login
+      note: 'Per search summaries of the county pages: indexes and images from 1994-09-01 on icounty.org; a county notice
+        says a state grant set the daily and monthly iCounty fees to zero (notice date not seen). iCounty requires a user
+        sign-up. County site returned 403 to automated fetching.'
+    mortgages:
+      name: Saguache County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: login
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08111":
+    name: San Juan County
+    deeds:
+      name: San Juan County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: 'Per search summary of the county Document Search page: records 1974 to present; databases free in the office,
+        remote access by subscription or one-time fee. County site returned 403 to automated fetching.'
+    mortgages:
+      name: San Juan County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08113":
+    name: San Miguel County
+    deeds:
+      name: San Miguel County Clerk and Recorder - Recorded Documents Online (Tyler)
+      url: https://sanmiguelcountyco-web.tylerhost.net/web
+      access: free_search
+      note: Reached from the county disclaimer page; no fee or login stated; a directory gives coverage from 1980.
+    mortgages:
+      name: San Miguel County Clerk and Recorder - Recorded Documents Online (Tyler)
+      url: https://sanmiguelcountyco-web.tylerhost.net/web
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08115":
+    name: Sedgwick County
+    deeds:
+      name: Sedgwick County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: 'Per search summary of the county Recordings page: index from August 1973 on TheCountyRecorder.com with copy orders
+        and subscription plans; free index search not confirmed.'
+    mortgages:
+      name: Sedgwick County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08117":
+    name: Summit County
+    deeds:
+      name: Summit County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: paid
+      note: 'Per the county: iCounty covers 1974 to the previous business day, $15 per 24 hours or $275 per month; ArcaSearch
+        (https://gov.arcasearch.com/uscosue/splashPage.asp) holds documents and indices from the 1800s to September 1956 (limited
+        free access, same fees); free terminals in the office.'
+    mortgages:
+      name: Summit County Clerk and Recorder - iCounty.org
+      url: https://icounty.org/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08119":
+    name: Teller County
+    deeds:
+      name: Teller County Clerk and Recorder - EagleWeb recorder search
+      url: https://erecording.tellercounty.gov/recorder/web/
+      access: free_search
+      note: Public Login searches recorded documents without images; registered users view images by subscription type; records
+        from 1899. Teller is also listed on TheCountyRecorder.com.
+    mortgages:
+      name: Teller County Clerk and Recorder - EagleWeb recorder search
+      url: https://erecording.tellercounty.gov/recorder/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08121":
+    name: Washington County
+    deeds:
+      name: Washington County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Washington is one of 11 Colorado counties on TheCountyRecorder.com (paid remote access; free index search not
+        confirmed); a directory gives records from 1996. County site returned 403 to automated fetching.
+    mortgages:
+      name: Washington County Clerk and Recorder - TheCountyRecorder.com
+      url: https://www.thecountyrecorder.com/
+      access: paid
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08123":
+    name: Weld County
+    deeds:
+      name: Weld County Clerk and Recorder - Self-Service recorded document search
+      url: https://recording.weld.gov/web/
+      access: free_search
+      note: Index viewing free; images and printing by monthly fee or per document; documents since 1865. No bulk download
+        on the County Data page.
+    mortgages:
+      name: Weld County Clerk and Recorder - Self-Service recorded document search
+      url: https://recording.weld.gov/web/
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
+  "08125":
+    name: Yuma County
+    deeds:
+      name: Yuma County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/YUMCO1/Document/Search
+      access: free_search
+      note: Listed on iDocMarket with a Basic Search; a directory says basic search is free and images need a subscription.
+        yumacounty.net returned a bot-verification page to automated fetching.
+    mortgages:
+      name: Yuma County Clerk and Recorder - iDocMarket document search
+      url: https://www.idocmarket.com/YUMCO1/Document/Search
+      access: free_search
+      note: Same recording index and terms as deeds (deeds of trust and their releases are recorded here).
