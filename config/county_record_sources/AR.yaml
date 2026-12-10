@@ -1,0 +1,856 @@
+state: AR
+checked_on: 2026-12-10
+note: "In every Arkansas county the elected Circuit Clerk is ex officio recorder (a few counties such as Sebastian and Randolph route recording through the County Clerk), so deeds, mortgages and deeds of trust, liens and recorded judgments sit in one county index; there is no statewide recording index or free bulk recording data. Online land-record access is by vendor: Titlesearcher.com/BIS (paid; 19 counties plus clerk-branded BIS sites in Benton, Crawford, Faulkner), Fidlar Tapestry/Laredo (paid; many counties per NETR Online, confirmed for Craighead, Jackson, Randolph, Sevier, Saline; Saline also has free Fidlar AVA), GovOS CountyFusion (Garland free guest search; Boone, Hot Spring), KellPro ARCountyRecords.com (Arkansas, Dallas, Van Buren), actDataScout (Washington, Hempstead, Yell) and Pulaski's own site. A circuit court judgment is a lien on the debtor's real estate in the county where entered, and in other counties when a certified copy is filed with that county's circuit clerk (Ark. Code 16-65-117), so judgment liens in other counties appear in the clerk's records. Sites that rejected automated fetching on 2026-12-10: actdatascout.com, arcountyrecords.com, ava.fidlar.com/tapestry.fidlar.com, bentoncountyar.gov, washingtoncountyar.gov, jeffersoncountyar.gov, pulaskicountyar-web.tylerhost.net, poinsettcounty.us, Boone/Hot Spring CountyFusion. No free_bulk source found for any kind."
+statewide:
+  judgments:
+    name: "Search ARCourts (Arkansas Judiciary public case search; successor to Public CourtConnect)"
+    url: "https://caseinfonew.arcourts.gov/opad"
+    access: free_search
+    note: "One statewide search by party name or case number across circuit courts (and some district courts): parties, docket, dispositions and judgments, with documents for some cases. All circuit courts report case statistics; most circuit courts provide full case data through the Contexte case management system, a few only partial (a third-party list names e.g. Arkansas, Ashley, Bradley, Chicot, Clay, Crittenden, Desha, Drew, Greene, Independence, Jackson, Lafayette, Lawrence, Perry, Randolph, Sebastian, Stone - undated, not confirmed). No login or fee mentioned on arcourts.gov; the search page loaded but no query was run. Legacy URL https://caseinfo.arcourts.gov/cconnect/PROD/public/ck_public_qry_main.cp_main_idx. Bulk/compiled data: under Admin. Order 19 the AOC licenses compiled civil case data on request (Request for Compilation + license agreement + bond; https://arcourts.gov/administration/orjs/data-requests) - request, not free bulk; recurring bulk feeds cover traffic and criminal data only and exclude document images."
+counties:
+  '05001':
+    name: Arkansas County
+    deeds:
+      name: "ARCountyRecords.com (KellPro) - Arkansas County Circuit Clerk land records"
+      url: "https://arcountyrecords.com/search/arkansas"
+      access: free_search
+      note: "KellPro-hosted index of the Circuit Clerk's land records (site lists data from May 2010, images from Feb 1960). Search-engine-indexed public result pages suggest the index is searchable without login (same platform as OKCountyRecords.com, where index search is free and images are paid), but arcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-10, so free/no-login status and image fees were not confirmed. Accounts are shared with OKCountyRecords.com."
+    mortgages:
+      name: "ARCountyRecords.com (KellPro) - Arkansas County Circuit Clerk land records"
+      url: "https://arcountyrecords.com/search/arkansas"
+      access: free_search
+      note: "KellPro-hosted index of the Circuit Clerk's land records (site lists data from May 2010, images from Feb 1960). Search-engine-indexed public result pages suggest the index is searchable without login (same platform as OKCountyRecords.com, where index search is free and images are paid), but arcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-10, so free/no-login status and image fees were not confirmed. Accounts are shared with OKCountyRecords.com."
+    note: "The Circuit Clerk's own Online Document Search page (https://www.arcocircuitclerk.com/online-document-search/) points to Titlesearcher.com: data 1995-present, images 2005-present, $70/month unlimited or $3.00 per image + $0.25 per name searched (paid). County has two districts (DeWitt, Stuttgart)."
+  '05003':
+    name: Ashley County
+    deeds:
+      name: "Ashley County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Ashley County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Ashley County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Ashley County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  '05005':
+    name: Baxter County
+    deeds:
+      name: "Baxter County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Baxter County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. The county clerk page (https://www.baxtercountyar.gov/clerk.php) links 'Search Land Records @ www.titlesearcher.com'."
+    mortgages:
+      name: "Baxter County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Baxter County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. The county clerk page (https://www.baxtercountyar.gov/clerk.php) links 'Search Land Records @ www.titlesearcher.com'."
+  '05007':
+    name: Benton County
+    deeds:
+      name: "Benton County Circuit Clerk land records search (Business Information Systems)"
+      url: "https://www.search.bentoncircuitclerk.com/search.php"
+      access: paid
+      note: "Clerk-run search site whose disclaimer names Business Information Systems as vendor; NETR Online lists it as 'By Subscription Only'. A third-party directory mentions a basic tier without a monthly fee and an $80/month professional tier - not confirmed. The county circuit clerk page (bentoncountyar.gov) returned HTTP 403 to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Benton County Circuit Clerk land records search (Business Information Systems)"
+      url: "https://www.search.bentoncircuitclerk.com/search.php"
+      access: paid
+      note: "Clerk-run search site whose disclaimer names Business Information Systems as vendor; NETR Online lists it as 'By Subscription Only'. A third-party directory mentions a basic tier without a monthly fee and an $80/month professional tier - not confirmed. The county circuit clerk page (bentoncountyar.gov) returned HTTP 403 to automated fetching on 2026-12-10."
+  05009:
+    name: Boone County
+    deeds:
+      name: "Boone County Circuit Clerk On-Line Services (GovOS/Kofile CountyFusion)"
+      url: "https://countyfusion6.kofiletech.us/countyweb/login.do?countyname=BooneAR"
+      access: paid
+      note: "Linked from the Circuit Clerk page as 'Circuit Clerk On-Line Services'; clerk says records back to the 1960s are imaged and indexing is in progress. Third-party directories describe access as subscription or pay-per-search; the CountyFusion login page returned an empty/502 response to automated fetching on 2026-12-10, so whether a free guest login exists (as in Garland County) was not confirmed."
+    mortgages:
+      name: "Boone County Circuit Clerk On-Line Services (GovOS/Kofile CountyFusion)"
+      url: "https://countyfusion6.kofiletech.us/countyweb/login.do?countyname=BooneAR"
+      access: paid
+      note: "Linked from the Circuit Clerk page as 'Circuit Clerk On-Line Services'; clerk says records back to the 1960s are imaged and indexing is in progress. Third-party directories describe access as subscription or pay-per-search; the CountyFusion login page returned an empty/502 response to automated fetching on 2026-12-10, so whether a free guest login exists (as in Garland County) was not confirmed."
+  '05011':
+    name: Bradley County
+    deeds:
+      name: "Bradley County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Bradley County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Bradley County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Bradley County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  '05013':
+    name: Calhoun County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    note: "Assessor/collector data only (arcountydata.com); not recorded instruments."
+  '05015':
+    name: Carroll County
+    deeds:
+      name: "Carroll County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two recording districts (Berryville, Eureka Springs)."
+    mortgages:
+      name: "Carroll County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two recording districts (Berryville, Eureka Springs)."
+  '05017':
+    name: Chicot County
+    deeds:
+      name: "Chicot County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Chicot County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Chicot County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Chicot County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  05019:
+    name: Clark County
+    deeds:
+      name: "Clark County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. actDataScout's home page also mentions Clark County, but actDataScout returned HTTP 403 to automated fetching."
+    mortgages:
+      name: "Clark County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. actDataScout's home page also mentions Clark County, but actDataScout returned HTTP 403 to automated fetching."
+  '05021':
+    name: Clay County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. Two districts (Piggott, Corning)."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. Two districts (Piggott, Corning)."
+  '05023':
+    name: Cleburne County
+    deeds:
+      name: "Cleburne County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Cleburne County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Titlesearcher lists Cleburne at $50/month. NETR also lists Fidlar Tapestry. The clerk's former domain (cleburnecircuitclerk.com) redirected to a vendor site on 2026-12-10."
+    mortgages:
+      name: "Cleburne County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Cleburne County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Titlesearcher lists Cleburne at $50/month. NETR also lists Fidlar Tapestry. The clerk's former domain (cleburnecircuitclerk.com) redirected to a vendor site on 2026-12-10."
+  '05025':
+    name: Cleveland County
+    deeds:
+      name: "Cleveland County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Cleveland County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Cleveland County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Cleveland County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  '05027':
+    name: Columbia County
+    deeds:
+      name: "Columbia County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Columbia County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05029:
+    name: Conway County
+    deeds:
+      name: "Conway County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Conway County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05031':
+    name: Craighead County
+    deeds:
+      name: "Craighead County Circuit Clerk land records (Fidlar Tapestry / Laredo / Monarch)"
+      url: "https://www.craigheadcircuitclerk.com/public-records"
+      access: paid
+      note: "Clerk's Public Records page: fee-based Land Record Web Service - Tapestry $8.75 per search + $1.00 per printed page; Laredo monthly plans $50-$250; Monarch (bulk) priced by Fidlar on request. No free index found. Two recording divisions (Jonesboro, Lake City)."
+    mortgages:
+      name: "Craighead County Circuit Clerk land records (Fidlar Tapestry / Laredo / Monarch)"
+      url: "https://www.craigheadcircuitclerk.com/public-records"
+      access: paid
+      note: "Clerk's Public Records page: fee-based Land Record Web Service - Tapestry $8.75 per search + $1.00 per printed page; Laredo monthly plans $50-$250; Monarch (bulk) priced by Fidlar on request. No free index found. Two recording divisions (Jonesboro, Lake City)."
+  '05033':
+    name: Crawford County
+    deeds:
+      name: "Crawford County Circuit Clerk land records (BIS Online Services)"
+      url: "http://landrecords.crawfordcircuitclerk.com/search.php"
+      access: paid
+      note: "Clerk's Online Access page (https://crawfordcircuitclerk.com/online-access/): commercial subscription from $70/month (5 users) or non-commercial pay-as-you-go; account required; index and images 1984-present, updated every 30 minutes."
+    mortgages:
+      name: "Crawford County Circuit Clerk land records (BIS Online Services)"
+      url: "http://landrecords.crawfordcircuitclerk.com/search.php"
+      access: paid
+      note: "Clerk's Online Access page (https://crawfordcircuitclerk.com/online-access/): commercial subscription from $70/month (5 users) or non-commercial pay-as-you-go; account required; index and images 1984-present, updated every 30 minutes."
+  '05035':
+    name: Crittenden County
+    deeds:
+      name: "Crittenden County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Crittenden County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05037':
+    name: Cross County
+    deeds:
+      name: "Cross County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Clerk page says the office does not perform searches but assists the public at the office."
+    mortgages:
+      name: "Cross County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Clerk page says the office does not perform searches but assists the public at the office."
+  05039:
+    name: Dallas County
+    deeds:
+      name: "ARCountyRecords.com (KellPro) - Dallas County Circuit Clerk land records"
+      url: "https://arcountyrecords.com/site-list"
+      access: free_search
+      note: "KellPro lists Dallas County with data and images from Sep 1997. Free/no-login index status inferred from public result pages; arcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-10, not confirmed."
+    mortgages:
+      name: "ARCountyRecords.com (KellPro) - Dallas County Circuit Clerk land records"
+      url: "https://arcountyrecords.com/site-list"
+      access: free_search
+      note: "KellPro lists Dallas County with data and images from Sep 1997. Free/no-login index status inferred from public result pages; arcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-10, not confirmed."
+    note: "Also on Titlesearcher.com (paid, $70/month or pay-as-you-go)."
+  '05041':
+    name: Desha County
+    deeds:
+      name: "Desha County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Desha County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Titlesearcher lists Desha at $50/month. NETR also lists Fidlar Tapestry."
+    mortgages:
+      name: "Desha County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Desha County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Titlesearcher lists Desha at $50/month. NETR also lists Fidlar Tapestry."
+  '05043':
+    name: Drew County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  '05045':
+    name: Faulkner County
+    deeds:
+      name: Faulkner County Circuit Clerk land records search (BIS)
+      url: "https://faulknercircuitclerk.com/searchrecords/"
+      access: paid
+      note: "Index and images 1972-present, updated every 30 minutes; pay-as-you-go $0.50 per page viewed, unlimited search $70/month, unlimited search + daily bulk image downloads $150/month, bulk image downloads only $120/month. Paid bulk image feed exists; no free bulk."
+    mortgages:
+      name: Faulkner County Circuit Clerk land records search (BIS)
+      url: "https://faulknercircuitclerk.com/searchrecords/"
+      access: paid
+      note: "Index and images 1972-present, updated every 30 minutes; pay-as-you-go $0.50 per page viewed, unlimited search $70/month, unlimited search + daily bulk image downloads $150/month, bulk image downloads only $120/month. Paid bulk image feed exists; no free bulk."
+  '05047':
+    name: Franklin County
+    deeds:
+      name: "Franklin County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two districts (Ozark, Charleston)."
+    mortgages:
+      name: "Franklin County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two districts (Ozark, Charleston)."
+  05049:
+    name: Fulton County
+    deeds:
+      name: "Fulton County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Fulton County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. The county's Document Search page (https://www.fultoncountyar.gov/upages.php?id=109) links to titlesearcher.com."
+    mortgages:
+      name: "Fulton County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Fulton County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. The county's Document Search page (https://www.fultoncountyar.gov/upages.php?id=109) links to titlesearcher.com."
+  '05051':
+    name: Garland County
+    deeds:
+      name: "Garland County Circuit Clerk Online Services (GovOS CountyFusion)"
+      url: "https://countyfusion2.govos.com/countyweb/loginDisplay.action?countyname=GarlandAR"
+      access: free_search
+      note: "Linked as 'Search Land Records' from the county Recorder's Office page (https://www.garlandcounty.org/364/Recorders-Office). Login page offers 'Login as Guest' (no account); a third-party directory says the index is free and document images cost a fee - image fees not confirmed. Registered accounts also available."
+    mortgages:
+      name: "Garland County Circuit Clerk Online Services (GovOS CountyFusion)"
+      url: "https://countyfusion2.govos.com/countyweb/loginDisplay.action?countyname=GarlandAR"
+      access: free_search
+      note: "Linked as 'Search Land Records' from the county Recorder's Office page (https://www.garlandcounty.org/364/Recorders-Office). Login page offers 'Login as Guest' (no account); a third-party directory says the index is free and document images cost a fee - image fees not confirmed. Registered accounts also available."
+  '05053':
+    name: Grant County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. A third-party directory claims a free name search exists, but no official link was found."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. A third-party directory claims a free name search exists, but no official link was found."
+  '05055':
+    name: Greene County
+    deeds:
+      name: "Greene County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Greene County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Greene County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Greene County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  '05057':
+    name: Hempstead County
+    deeds:
+      name: actDataScout - Hempstead County Circuit Clerk records
+      url: "https://www.actdatascout.com/CircuitClerk/Arkansas/Hempstead"
+      access: paid
+      note: "NETR Online lists this as 'By Subscription Only'; actDataScout returned HTTP 403 to automated fetching on 2026-12-10, so terms not confirmed. NETR also lists Fidlar Tapestry."
+    mortgages:
+      name: actDataScout - Hempstead County Circuit Clerk records
+      url: "https://www.actdatascout.com/CircuitClerk/Arkansas/Hempstead"
+      access: paid
+      note: "NETR Online lists this as 'By Subscription Only'; actDataScout returned HTTP 403 to automated fetching on 2026-12-10, so terms not confirmed. NETR also lists Fidlar Tapestry."
+  05059:
+    name: Hot Spring County
+    deeds:
+      name: Hot Spring County land records (GovOS/Kofile CountyFusion)
+      url: "https://countyfusion4.kofiletech.us/countyweb/login.do?countyname=HotSpring"
+      access: paid
+      note: "Listed by NETR Online as 'By Subscription Only'; the CountyFusion page returned an empty response to automated fetching on 2026-12-10, so guest access was not checked. NETR also lists Fidlar Tapestry."
+    mortgages:
+      name: Hot Spring County land records (GovOS/Kofile CountyFusion)
+      url: "https://countyfusion4.kofiletech.us/countyweb/login.do?countyname=HotSpring"
+      access: paid
+      note: "Listed by NETR Online as 'By Subscription Only'; the CountyFusion page returned an empty response to automated fetching on 2026-12-10, so guest access was not checked. NETR also lists Fidlar Tapestry."
+  '05061':
+    name: Howard County
+    deeds:
+      name: "Howard County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Howard County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05063':
+    name: Independence County
+    deeds:
+      name: "Independence County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Independence County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Clerk's Online Document Search page (https://www.independencecircuitclerk.com/online-document-search/): data and images Nov 1, 2010-present, $70/month or $3.00 per image + $0.25 per name."
+    mortgages:
+      name: "Independence County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Independence County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Clerk's Online Document Search page (https://www.independencecircuitclerk.com/online-document-search/): data and images Nov 1, 2010-present, $70/month or $3.00 per image + $0.25 per name."
+  '05065':
+    name: Izard County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  '05067':
+    name: Jackson County
+    deeds:
+      name: Jackson County land records via Fidlar Laredo
+      url: "https://www.fidlar.com/Laredo.aspx"
+      access: paid
+      note: "County Circuit Clerk page says land records are available online through Laredo (Fidlar subscription) or in the office. NETR also lists Fidlar Tapestry (pay per search)."
+    mortgages:
+      name: Jackson County land records via Fidlar Laredo
+      url: "https://www.fidlar.com/Laredo.aspx"
+      access: paid
+      note: "County Circuit Clerk page says land records are available online through Laredo (Fidlar subscription) or in the office. NETR also lists Fidlar Tapestry (pay per search)."
+  05069:
+    name: Jefferson County
+    deeds:
+      access: none_found
+      note: "No online land-record search confirmed. The county Circuit Clerk pages (jeffersoncountyar.gov) returned HTTP 403 to automated fetching on 2026-12-10; third-party directories mention a paid subscription search but give no official link."
+    mortgages:
+      access: none_found
+      note: "No online land-record search confirmed. The county Circuit Clerk pages (jeffersoncountyar.gov) returned HTTP 403 to automated fetching on 2026-12-10; third-party directories mention a paid subscription search but give no official link."
+  '05071':
+    name: Johnson County
+    deeds:
+      name: "Johnson County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Johnson County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Johnson County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Johnson County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  '05073':
+    name: Lafayette County
+    deeds:
+      name: "Lafayette County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Lafayette County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05075':
+    name: Lawrence County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. Two districts (Walnut Ridge, Imboden)."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. Two districts (Walnut Ridge, Imboden)."
+  '05077':
+    name: Lee County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  05079:
+    name: Lincoln County
+    deeds:
+      name: "Lincoln County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Lincoln County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05081:
+    name: Little River County
+    deeds:
+      name: "Little River County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Little River County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05083:
+    name: Logan County
+    deeds:
+      name: "Logan County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two districts (Paris, Booneville)."
+    mortgages:
+      name: "Logan County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two districts (Paris, Booneville)."
+  05085:
+    name: Lonoke County
+    deeds:
+      name: "Lonoke County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. A third-party directory says Lonoke land documents are searchable with registration and a fee; the clerk's site (lonokecircuitclerk.com) shows no search link."
+    mortgages:
+      name: "Lonoke County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. A third-party directory says Lonoke land documents are searchable with registration and a fee; the clerk's site (lonokecircuitclerk.com) shows no search link."
+  05087:
+    name: Madison County
+    deeds:
+      name: "Madison County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Madison County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Clerk's Online Document Search page (https://www.madisoncircuitclerk.com/online-document-search/) names Titlesearcher.com: $70/month or $3.00 per image + $0.25 per name."
+    mortgages:
+      name: "Madison County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Madison County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Clerk's Online Document Search page (https://www.madisoncircuitclerk.com/online-document-search/) names Titlesearcher.com: $70/month or $3.00 per image + $0.25 per name."
+  05089:
+    name: Marion County
+    deeds:
+      name: "Marion County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Marion County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05091:
+    name: Miller County
+    deeds:
+      name: "Miller County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Miller County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05093:
+    name: Mississippi County
+    deeds:
+      name: "Mississippi County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two districts (Blytheville/Chickasawba, Osceola)."
+    mortgages:
+      name: "Mississippi County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. Two districts (Blytheville/Chickasawba, Osceola)."
+  05095:
+    name: Monroe County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  05097:
+    name: Montgomery County
+    deeds:
+      name: "Montgomery County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Montgomery County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05099:
+    name: Nevada County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  '05101':
+    name: Newton County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  '05103':
+    name: Ouachita County
+    deeds:
+      name: "Ouachita County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Ouachita County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05105':
+    name: Perry County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  '05107':
+    name: Phillips County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. A third-party directory mentions a paid registration search; no official link found."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. A third-party directory mentions a paid registration search; no official link found."
+  05109:
+    name: Pike County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  '05111':
+    name: Poinsett County
+    deeds:
+      name: "Poinsett County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. The county site (poinsettcounty.us) returned a Cloudflare 403 to automated fetching."
+    mortgages:
+      name: "Poinsett County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. The county site (poinsettcounty.us) returned a Cloudflare 403 to automated fetching."
+  '05113':
+    name: Polk County
+    deeds:
+      name: "Polk County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Polk County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05115':
+    name: Pope County
+    deeds:
+      name: "Pope County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. The county's Deed Search page (https://www.popecountyar.gov/deed-search) only refers users to the Circuit Clerk; no online search link on the clerk page."
+    mortgages:
+      name: "Pope County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. The county's Deed Search page (https://www.popecountyar.gov/deed-search) only refers users to the Circuit Clerk; no online search link on the clerk page."
+  '05117':
+    name: Prairie County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. Two districts (Des Arc, DeValls Bluff)."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office. Two districts (Des Arc, DeValls Bluff)."
+  05119:
+    name: Pulaski County
+    deeds:
+      name: "Pulaski County Circuit/County Clerk Real Estate records search"
+      url: "https://pulaskideeds.com/search/index.php"
+      access: free_search
+      note: "County-operated look-up linked from the Real Estate Department page (https://pulaskiclerk.com/departments/real-estate/) together with a Tyler-hosted search (https://pulaskicountyar-web.tylerhost.net/web/). Online records 1994-present only; earlier records (scanned back to 1819) by in-person appointment. The clerk page mentions no fee or login and says a new land records system starts 2026-10-05; the Tyler host returned HTTP 403 to automated fetching on 2026-12-10, so free/no-login status of the current system is not confirmed."
+    mortgages:
+      name: "Pulaski County Circuit/County Clerk Real Estate records search"
+      url: "https://pulaskideeds.com/search/index.php"
+      access: free_search
+      note: "County-operated look-up linked from the Real Estate Department page (https://pulaskiclerk.com/departments/real-estate/) together with a Tyler-hosted search (https://pulaskicountyar-web.tylerhost.net/web/). Online records 1994-present only; earlier records (scanned back to 1819) by in-person appointment. The clerk page mentions no fee or login and says a new land records system starts 2026-10-05; the Tyler host returned HTTP 403 to automated fetching on 2026-12-10, so free/no-login status of the current system is not confirmed."
+  '05121':
+    name: Randolph County
+    deeds:
+      name: Randolph County land records via Fidlar Tapestry / Laredo
+      url: "https://landrecords.net"
+      access: paid
+      note: "County Clerk's Accessing Land Records page (https://randolphcountyclerk.com/accessing-land-records/): public terminals in the office, Laredo prepaid monthly subscription, or Tapestry pay-per-search with credit card. No free online index."
+    mortgages:
+      name: Randolph County land records via Fidlar Tapestry / Laredo
+      url: "https://landrecords.net"
+      access: paid
+      note: "County Clerk's Accessing Land Records page (https://randolphcountyclerk.com/accessing-land-records/): public terminals in the office, Laredo prepaid monthly subscription, or Tapestry pay-per-search with credit card. No free online index."
+  '05123':
+    name: St. Francis County
+    deeds:
+      name: "St. Francis County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "St. Francis County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  '05125':
+    name: Saline County
+    deeds:
+      name: "Saline County Circuit Clerk - Fidlar AVA free land records search"
+      url: "https://ava.fidlar.com/ARSaline/AvaWeb/"
+      access: free_search
+      note: "Clerk's On-Line Records page (https://salinecounty.org/government/circuit_clerk/realestate_recording/on-line_records_ava_and_laredo.php): AVA is free (image and data), printed images $0.25/page + $1.00 card fee; Laredo subscription for frequent users; bulk data via Fidlar Monarch by contacting the clerk (request/paid). ava.fidlar.com rejected automated fetching on 2026-12-10, so coverage dates were not checked."
+    mortgages:
+      name: "Saline County Circuit Clerk - Fidlar AVA free land records search"
+      url: "https://ava.fidlar.com/ARSaline/AvaWeb/"
+      access: free_search
+      note: "Clerk's On-Line Records page (https://salinecounty.org/government/circuit_clerk/realestate_recording/on-line_records_ava_and_laredo.php): AVA is free (image and data), printed images $0.25/page + $1.00 card fee; Laredo subscription for frequent users; bulk data via Fidlar Monarch by contacting the clerk (request/paid). ava.fidlar.com rejected automated fetching on 2026-12-10, so coverage dates were not checked."
+  '05127':
+    name: Scott County
+    deeds:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+    mortgages:
+      access: none_found
+      note: "No online land-record index found for this county on 2026-12-10 (county/clerk pages listed by NETR Online carry no search link, and no vendor portal was found); records are searchable at the Circuit Clerk's office."
+  05129:
+    name: Searcy County
+    deeds:
+      name: "Searcy County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Searcy County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Searcy County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Searcy County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  '05131':
+    name: Sebastian County
+    deeds:
+      name: "Sebastian County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. In Sebastian County the County Clerk is the recorder (County Clerk eRecord page; two courthouses, Fort Smith and Greenwood); no online search link found on the county site."
+    mortgages:
+      name: "Sebastian County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. In Sebastian County the County Clerk is the recorder (County Clerk eRecord page; two courthouses, Fort Smith and Greenwood); no online search link found on the county site."
+    judgments:
+      name: "Sebastian County Circuit Clerk iSeries public inquiry (cases before 2015-06-01)"
+      url: "https://www.sebastiancountyar.gov/Departments/Circuit-Clerk/Public-Inquiry"
+      access: free_search
+      note: "Circuit Clerk Public Inquiry page: cases filed after 2015-06-01 are in Search ARCourts (statewide); older cases are searchable on the county's iSeries web 5250 session with public access (http://iseries.sebastiancountyar.gov:2060/webaccess/iWA5250?access=*PUBLIC). Not tested."
+  '05133':
+    name: Sevier County
+    deeds:
+      name: Sevier County land records via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "Circuit Clerk page: land records searchable at public stations or online via Tapestry (pay per search) or Laredo (subscription)."
+    mortgages:
+      name: Sevier County land records via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "Circuit Clerk page: land records searchable at public stations or online via Tapestry (pay per search) or Laredo (subscription)."
+  '05135':
+    name: Sharp County
+    deeds:
+      name: "Sharp County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Sharp County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. NETR also lists Fidlar Tapestry."
+    mortgages:
+      name: "Sharp County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Sharp County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. NETR also lists Fidlar Tapestry."
+  '05137':
+    name: Stone County
+    deeds:
+      name: "Stone County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Stone County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+    mortgages:
+      name: "Stone County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the Stone County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index."
+  05139:
+    name: Union County
+    deeds:
+      name: "Union County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. NETR lists the Union County circuit clerk page as 'By Subscription Only'; that page did not respond to automated fetching on 2026-12-10."
+    mortgages:
+      name: "Union County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county. NETR lists the Union County circuit clerk page as 'By Subscription Only'; that page did not respond to automated fetching on 2026-12-10."
+  '05141':
+    name: Van Buren County
+    deeds:
+      name: "ARCountyRecords.com (KellPro) - Van Buren County Circuit Clerk land records"
+      url: "https://arcountyrecords.com/site-list"
+      access: free_search
+      note: "KellPro lists Van Buren County with index data from Jan 1936 and images from Jan 1969. Free/no-login index status inferred from public result pages; arcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-10, not confirmed."
+    mortgages:
+      name: "ARCountyRecords.com (KellPro) - Van Buren County Circuit Clerk land records"
+      url: "https://arcountyrecords.com/site-list"
+      access: free_search
+      note: "KellPro lists Van Buren County with index data from Jan 1936 and images from Jan 1969. Free/no-login index status inferred from public result pages; arcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-10, not confirmed."
+    note: "Also on Titlesearcher.com (paid; $4.00 per image pay-as-you-go)."
+  '05143':
+    name: Washington County
+    deeds:
+      name: "actDataScout - Washington County Circuit Clerk land records (1992-present)"
+      url: "https://www.actdatascout.com/CircuitClerk/Arkansas/Washington"
+      access: login
+      note: "Linked by NETR Online as the county's online land records; third-party directories describe it as free with guest sign-in, but actDataScout and the county Circuit Clerk page both returned HTTP 403 to automated fetching on 2026-12-10, so login/fee terms were not confirmed."
+    mortgages:
+      name: "actDataScout - Washington County Circuit Clerk land records (1992-present)"
+      url: "https://www.actdatascout.com/CircuitClerk/Arkansas/Washington"
+      access: login
+      note: "Linked by NETR Online as the county's online land records; third-party directories describe it as free with guest sign-in, but actDataScout and the county Circuit Clerk page both returned HTTP 403 to automated fetching on 2026-12-10, so login/fee terms were not confirmed."
+    note: "Older land records 1834-1991: free index search on the county Archives' Chronicle system (https://chronicle.washingtoncountyar.gov/chronicle/), name or book/page search, no login seen."
+  '05145':
+    name: White County
+    deeds:
+      name: "White County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the White County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Circuit clerk page (https://www.whitecounty.ar.gov/circuitclerk) shows e-recording vendors but no search link."
+    mortgages:
+      name: "White County Circuit Clerk & Recorder land records via Titlesearcher.com"
+      url: "https://www.titlesearcher.com/"
+      access: paid
+      note: "Titlesearcher.com (Business Information Systems) hosts the White County Circuit Clerk's land record index and images; listed on Titlesearcher's Arkansas county page with a $70/month unlimited subscription or pay-as-you-go (credit-card deposit, per-name and per-image charges). No free index found. Deeds, mortgages/deeds of trust, liens and recorded judgments are in the same index. Circuit clerk page (https://www.whitecounty.ar.gov/circuitclerk) shows e-recording vendors but no search link."
+  '05147':
+    name: Woodruff County
+    deeds:
+      name: "Woodruff County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+    mortgages:
+      name: "Woodruff County land records via Fidlar Tapestry (pay per search)"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "NETR Online's county page lists Fidlar Tapestry (pay per search, credit card) for this county; Fidlar's site rejected automated fetching on 2026-12-10, so participation was not confirmed from Fidlar or the county."
+  05149:
+    name: Yell County
+    deeds:
+      name: actDataScout - Yell County Circuit Clerk records
+      url: "https://www.actdatascout.com/CircuitClerk/Arkansas/Yell"
+      access: login
+      note: "Listed by NETR Online for both districts (Danville, Dardanelle); actDataScout returned HTTP 403 to automated fetching on 2026-12-10, so login/fee terms not confirmed. NETR also lists Fidlar Tapestry."
+    mortgages:
+      name: actDataScout - Yell County Circuit Clerk records
+      url: "https://www.actdatascout.com/CircuitClerk/Arkansas/Yell"
+      access: login
+      note: "Listed by NETR Online for both districts (Danville, Dardanelle); actDataScout returned HTTP 403 to automated fetching on 2026-12-10, so login/fee terms not confirmed. NETR also lists Fidlar Tapestry."

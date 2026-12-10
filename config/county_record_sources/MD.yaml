@@ -1,0 +1,83 @@
+state: MD
+checked_on: 2026-12-10
+note: "Maryland has 23 counties plus Baltimore City, each with a Circuit Court whose Clerk records deeds, mortgages and deeds of trust in the land records and keeps the judgment index. All 24 clerks' land records are online in one statewide system, MDLandRec (mdlandrec.net, now https://landrec.msa.maryland.gov, run by the Maryland State Archives with the Judiciary), so no county runs a separate land records portal. Since the 2025 MDLR5 release MDLandRec needs a free account with email multi-factor login, and viewing/downloading pages of records under 100 years old costs $0.20 per page (or a $500-$1,500 monthly subscription for Maryland Small Business Reserve members); records over 100 years old are free, and access is free on workstations at the State Archives and the Circuit Court Clerks' offices. Its Acceptable Use Policy forbids scripts/robots that query, capture or download, and forbids reselling or redistributing its images or data. The one free_bulk source is SDAT's statewide Real Property Assessments file on opendata.maryland.gov (ed4q-f8tm): every account, the current deed reference (liber/folio) and the last three transfers (date, grantor name, consideration, mortgage amount, grantor deed reference), monthly, Public Domain, owner names withheld; it is derived from assessment records, not the recorded instruments. Civil money judgments: one statewide Judiciary Case Search covers District Court and Circuit Court civil cases in all 24 jurisdictions. Under Cts. & Jud. Proc. s. 11-402(c)-(d) (2026 text), a money judgment indexed and recorded as the Maryland Rules prescribe is a lien on the debtor's land in the county where it was rendered, and in another county once indexed and recorded there; s. 14-203.1 of the Real Property Article (medical debt) is an exception. The District Court sells its civil judgment and satisfaction data in bulk (paid). mdcourts.gov and casesearch.courts.state.md.us/casesearch.mdcourts.gov returned HTTP 403 to automated fetching on 2026-12-10, and sdat.dat.maryland.gov/RealProperty also returned 403, so facts about those sites come from search-result summaries and other Judiciary/Archives documents, not the pages themselves."
+statewide:
+  deeds:
+    name: "SDAT Maryland Real Property Assessments (Hidden Property Owner Names), opendata.maryland.gov ed4q-f8tm"
+    url: "https://opendata.maryland.gov/d/ed4q-f8tm"
+    access: free_bulk
+    note: "FREE BULK, confirmed 2026-12-10 through the Socrata API (https://opendata.maryland.gov/api/views/ed4q-f8tm.json and /resource/ed4q-f8tm.json): 2,435,308 rows covering all 24 jurisdictions, 221 columns, license 'Public Domain', attribution SDAT and Maryland Department of Planning, update frequency Monthly; per-county refresh dates are in companion dataset 6bx4-iirp (latest 2026-12-03 for every county checked). Fields include DEED REFERENCE 1 (clerk initials, liber, folio) and SALES SEGMENTS 1-3 (transfer number, grantor name, grantor deed reference, how conveyed, transfer date, consideration, mortgage amount). Owner (grantee) names are withheld in this public file. Field dictionary: w8th-47fz. Already loaded by this repo as md.sdat.transfers. It is an assessment-office derivative listing the last three transfers per account, not the recorded instrument, and it carries no mortgage instruments beyond the mortgage amount reported at transfer. The source of record for deeds is MDLandRec (https://landrec.msa.maryland.gov): free account with email multi-factor login, name (grantor/grantee, with is/begins/ends/contains/fuzzy/soundex options), book/page and date-range search by county per the Archives' user guide, pages under 100 years old $0.20 each; robots/scripts forbidden by the Acceptable Use Policy. Whether the MDLandRec index search itself is free once logged in was not confirmed (the Archives' notice says users are charged for pages they open). SDAT's full Public Data Record with owner names and its Sales History File are sold through the contractor SpecPrint, Inc. (https://dat.maryland.gov/pages/services.aspx; prices not stated except custom reports at $0.04 per account, $40 minimum). SDAT's free one-at-a-time Real Property Data Search (https://sdat.dat.maryland.gov/RealProperty) shows owner, deed reference and sales; it returned HTTP 403 to automated fetching and its terms (per search summaries) forbid automated collection."
+  mortgages:
+    name: "Maryland Land Records (MDLandRec, Maryland State Archives) - all 24 Circuit Court land records"
+    url: "https://landrec.msa.maryland.gov"
+    access: login
+    note: "mdlandrec.net redirects here. Mortgages and deeds of trust are recorded with each Circuit Court Clerk and are in the same statewide MDLandRec system as deeds. Free account required (name, address, phone, email; email multi-factor code at login; one device at a time). Per the Archives' MDLR5 notice (https://msa.maryland.gov/msa/main/pdf/MDLR5_changes.pdf), viewing or downloading pages of records under 100 years old costs $0.20 per page charged to a credit card, or a monthly subscription of $500-$1,500 available only to Maryland Small Business Reserve members; older records free; free at Archives and Clerks' office workstations. Purchased pages stay available 30 days. The Acceptable Use Policy (https://msa.maryland.gov/msa/main/html/aup.html) forbids scripts, robots or other automated means to query, capture or download, and forbids reselling or redistributing images or data. No bulk download found. The access value reflects the free-account index; document images are paid. The SDAT open data file (statewide deeds) carries only a mortgage amount reported at transfer, not mortgage instruments, releases or assignments."
+  judgments:
+    name: "Maryland Judiciary Case Search (District Court and Circuit Court civil cases, statewide)"
+    url: "https://casesearch.courts.state.md.us/casesearch/"
+    access: free_search
+    note: "One statewide search of District Court civil and Circuit Court civil (and criminal/traffic) cases in all 23 counties and Baltimore City; free, no account, but a click-through Terms of Use and a CAPTCHA (added 2022 to stop automated use; the Judiciary offers non-CAPTCHA access only to Maryland non-profit legal service providers, per its notices). Search by name or case number; shows judgments entered on the docket. Per the Case Search FAQ (as summarized by search results), federal and state tax liens recorded in the Circuit Courts may not appear. The site (and casesearch.mdcourts.gov) returned HTTP 403 to automated fetching on 2026-12-10, so details are not confirmed from the page itself. A separate Judiciary 'Judgment and Liens Search' (https://jportal.mdcourts.gov/judgment/) loaded on 2026-12-10: free, no login or CAPTCHA seen on the form, search by person or company name with county filter (All or any of the 24 jurisdictions) and filing-date range; what record types and dates it covers was not stated on the page (its FAQ is on mdcourts.gov, which blocked fetching). PAID BULK: the District Court sells civil judgment and satisfaction data (form DCA-107, copy fetched from courts.state.md.us is Rev. 10/2020): $2,775 initial purchase for 12 years of open and renewed District Court judgments, then $500 per month for weekly text updates of new judgments, satisfactions, vacated, stricken and renewed judgments; a newer form revision may exist on mdcourts.gov (not checked, blocked). No Circuit Court judgment bulk product found. Lien scope: s. 11-402 Cts. & Jud. Proc.; a judgment is a lien in the county where rendered once indexed, and in another county once indexed and recorded there under the Maryland Rules."
+counties:
+  "24001":
+    name: Allegany County
+  "24003":
+    name: Anne Arundel County
+    note: "A county-only extract of the SDAT open data file is on opendata.maryland.gov (3w75-7rie, owner names hidden); same data as the statewide file."
+  "24005":
+    name: Baltimore County
+    note: "A county-only extract of the SDAT open data file is on opendata.maryland.gov (jpfc-qkxp, owner names hidden); same data as the statewide file."
+  "24009":
+    name: Calvert County
+  "24011":
+    name: Caroline County
+  "24013":
+    name: Carroll County
+  "24015":
+    name: Cecil County
+  "24017":
+    name: Charles County
+  "24019":
+    name: Dorchester County
+  "24021":
+    name: Frederick County
+  "24023":
+    name: Garrett County
+  "24025":
+    name: Harford County
+  "24027":
+    name: Howard County
+  "24029":
+    name: Kent County
+  "24031":
+    name: Montgomery County
+    note: "A county-only extract of the SDAT open data file is on opendata.maryland.gov (kb22-is2w, owner names hidden). No deed, mortgage or judgment dataset was found on data.montgomerycountymd.gov in a catalog search for 'deed' and 'judgment' on 2026-12-10."
+  "24033":
+    name: Prince George's County
+    deeds:
+      name: "Prince George's County Property file (data.princegeorgescountymd.gov qzrv-2tnv)"
+      url: "https://data.princegeorgescountymd.gov/d/qzrv-2tnv"
+      access: free_bulk
+      note: "FREE BULK, confirmed through the Socrata API on 2026-12-10: county-published property file with owner name, owner mailing address, property address, deed liber and folio, transfer date and sales price per State tax account, plus SDAT values; no license field set on the dataset. Already loaded by this repo (adapter md_prince_georges). It shows the current owner's deed reference and last transfer only, derived from assessment records; the source of record is MDLandRec (statewide). An SDAT-derived county extract with owner names hidden is also on opendata.maryland.gov (w3eb-4mzd)."
+    note: "Mortgages and judgments as statewide. The county also publishes a Foreclosure Registry dataset (mnie-hrv7) already loaded by this repo; not a mortgage instrument index."
+  "24035":
+    name: Queen Anne's County
+  "24037":
+    name: St. Mary's County
+  "24039":
+    name: Somerset County
+  "24041":
+    name: Talbot County
+  "24043":
+    name: Washington County
+  "24045":
+    name: Wicomico County
+  "24047":
+    name: Worcester County
+  "24510":
+    name: Baltimore city
+    deeds:
+      name: "Baltimore City Real Property Information (Open Baltimore / ArcGIS FeatureServer RealProperty_OB)"
+      url: "https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/RealProperty_OB/FeatureServer/0"
+      access: free_bulk
+      note: "FREE BULK, confirmed 2026-12-10: public ArcGIS FeatureServer, 237,515 records, 2,000 per query page; fields include owner names (OWNER_1-3), mailing address, DEEDBOOK, DEEDPAGE, SALEDATE, SALEPRIC, values and exemptions. Hub item 23047e9712f04e95abaa983320579e8e, license CC-BY-3.0. Already used by this repo as the Baltimore City parcel layer (config/counties/24510.yaml). Current owner's deed reference and last sale only; the source of record is MDLandRec (statewide), recorded by the Clerk of the Circuit Court for Baltimore City."
+    note: "Mortgages and judgments as statewide. Baltimore City's Circuit Court Clerk records land records for the city; MDLandRec lists it as a separate jurisdiction from Baltimore County."
