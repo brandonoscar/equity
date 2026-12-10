@@ -1,0 +1,119 @@
+state: CT
+checked_on: 2026-12-10
+note: "Connecticut has no county government: deeds, mortgages, releases and real-property judgment liens (CGS 52-380a) are recorded with the town clerk of each of the 169 towns, and the Superior Court (Connecticut Judicial Branch) is one statewide court. The 8 historic counties used here are geographic only. Town clerks put their land records online through a handful of vendors; tallies below come from the CATIC (title insurer) town link list at https://catic.com/agents/resources/land-records/connecticut (page carries no update date and says links change regularly), corrected where a town's own page or the vendor's town list disagreed on 2026-12-10: Cott Systems RECORDhub (about 66 towns; free account needed, a no-subscription-fee tier lets most towns' indexes and watermarked images be viewed, printing paid), SearchIQS (about 61 towns; town pages describe free guest index search and free watermarked image viewing, printing about $2/page), New Vision Systems (13 towns), Avenu Insights US Land Records at uslandrecords.com/ctlr (12 towns in its town selector), Kofile CountyFusion/TownFusion (5 towns), Cott's older Connecticut Town Clerks portal (3 towns per CATIC; the portal itself says many towns have moved to RECORDhub), and 6 towns with their own systems. Three towns CATIC lists under US Land Records (Bloomfield, Monroe, Hampton) are no longer in uslandrecords.com's town selector and their current portal was not confirmed. Not every town has images online for all years; most indexes start between the 1960s and 1990s. No town clerk bulk download of recorded instruments was found. Personal-property judgment liens (CGS 52-355a) are filed with the Secretary of the State and appear in a free bulk dataset on data.ct.gov (see statewide judgments note). searchiqs.com returned HTTP 403 and jud.ct.gov / civilinquiry.jud.ct.gov returned HTTP 503 to automated fetching on 2026-12-10; their details are from town and third-party pages and search snippets, not the sites themselves."
+statewide:
+  deeds:
+    name: "CT Office of Policy and Management - Real Estate Sales 2001-2024 GL (data.ct.gov dataset 5mzw-sjtu)"
+    url: "https://data.ct.gov/d/5mzw-sjtu"
+    access: free_bulk
+    note: "FREE BULK (Socrata: CSV/JSON/API, no login). Every reported real estate sale of $2,000 or more by grand list year (Oct 1 - Sep 30), grand list years 2001-2024; rows last updated 2026-08-12. Columns: serial number, list year, date recorded, town, address, assessed value, sale amount, sales ratio, property type, residential type, non-use code, assessor and OPM remarks, location, county, ZIP, planning region. It is the assessors' sales listing reported to OPM under CGS 10-261a/b, not the town clerk's recorded-instrument index: NO grantor/grantee names, no book/page or instrument number, no mortgages. Non-use codes and remarks flag non-arm's-length transfers (family, foreclosure, executor deeds). Some towns skip the 12 months after a revaluation. Useful to date and price transfers per address; the deed itself and the parties are only in the town clerk land records (see county entries)."
+  judgments:
+    name: "Connecticut Judicial Branch - Civil/Family/Housing case look-up (Superior Court, statewide)"
+    url: "https://civilinquiry.jud.ct.gov/"
+    access: free_search
+    note: "One statewide Superior Court look-up for civil, family and housing cases by party name, docket number or attorney juris number; small claims filed on or after 2017-09-01 have their own Small Claims Case Look-up on jud.ct.gov and older small claims a separate Centralized Small Claims look-up. Case detail shows parties, file activity, motions and the court's rulings/judgment. Disposed cases are removed from the site shortly before the Practice Book retention period ends (per a Judicial Branch notice seen only as a search snippet), so older judgments are not all online. Pew (2023) reports the Branch sells a bulk civil data feed to approved third parties (about $720/year, daily refresh) - paid, terms not confirmed on the Branch site. Judgment liens on real property are recorded in the town clerk land records (county entries); judgment liens on personal property are filed with the Secretary of the State and are in the FREE BULK data.ct.gov dataset 'Uniform Commercial Code (UCC) Lien Filings' (https://data.ct.gov/resource/xfev-8smz.json, about 852,000 rows, updated 2026-12-10; Lien Type values JUDGMENT and JUDGMENT - PERS about 520 rows, Filing Type JUDGMENT LIEN 365 rows, plus IRS, Department of Labor, DRS and municipal liens; only active liens or liens less than a year past lapse or release; debtor and secured-party names and addresses, filing and lapse dates). The same filings are searchable one at a time at business.ct.gov (Search UCC Lien Records, free; copies $40, images by $1,000/year subscription). jud.ct.gov and civilinquiry.jud.ct.gov returned HTTP 503 to automated fetching on 2026-12-10, so the look-up's no-login status was not confirmed from the page itself."
+counties:
+  "09001":
+    name: Fairfield County
+    deeds:
+      name: "Town clerk land records - SearchIQS (8 of 23 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "23 towns. SearchIQS 8 (Bethel, Fairfield, Newtown, Redding, Ridgefield, Shelton, Stamford, Stratford); Cott RECORDhub 8 (Brookfield, Danbury, Darien, New Fairfield, Sherman, Trumbull, Westport, Wilton; free account required, https://recordhub.cottsystems.com/); Cott Connecticut Town Clerks portal 2 (New Canaan, Weston; guest index only, images $7.50/day or $35/month); US Land Records 1 (Bridgeport); New Vision 1 (Norwalk); Kofile TownFusion 1 (Greenwich); own subscription site 1 (Easton); Monroe not confirmed. Newtown: guest index free, images for subscribers; Stamford described by a third party as a paid subscription. searchiqs.com blocked automated fetching (HTTP 403)."
+    mortgages:
+      name: "Town clerk land records - SearchIQS (8 of 23 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "Mortgages and releases are recorded in the same town clerk land records as deeds; same vendor split as deeds."
+    note: "Judgment liens on real property (CGS 52-380a) and lis pendens are recorded in the same town land records."
+  "09003":
+    name: Hartford County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (17 of 29 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "29 towns. RECORDhub 17 (Avon, Berlin, Burlington, Canton, East Granby, Farmington, Granby, Hartland, Manchester, Marlborough, New Britain, Simsbury, South Windsor, Southington, Suffield, West Hartford, Windsor Locks; CATIC also lists SearchIQS for Berlin); SearchIQS 4 (East Hartford, Hartford, Rocky Hill, Windsor); New Vision 3 (East Windsor, Plainville, Wethersfield); Cott Connecticut Town Clerks portal 1 (Newington); own systems 3 (Bristol cottweb subscription $7.50/day or $30/month, Enfield, Glastonbury free index with paid image subscription); Bloomfield not confirmed (CATIC says US Land Records, not in that vendor's town list). RECORDhub requires a free account; town pages (Canton, Southington, Manchester) describe a no-subscription-fee account that views index and images, printing about $2/page, paid plans for more."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (17 of 29 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
+  "09005":
+    name: Litchfield County
+    deeds:
+      name: "Town clerk land records - SearchIQS (15 of 26 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "26 towns. SearchIQS 15 (Colebrook, Cornwall, Goshen, Kent, Litchfield, New Hartford, Norfolk, Roxbury, Salisbury, Sharon, Torrington, Warren, Washington, Watertown, Woodbury); RECORDhub 9 (Bridgewater, Canaan, Harwinton, Morris, New Milford, North Canaan, Plymouth, Thomaston, Winchester; free account required); US Land Records 2 (Barkhamsted, Bethlehem). Litchfield and Watertown moved from US Land Records to SearchIQS (town pages: Litchfield index and images from 1979, Watertown from 1996; viewing free, $2/page to print unwatermarked). searchiqs.com blocked automated fetching (HTTP 403)."
+    mortgages:
+      name: "Town clerk land records - SearchIQS (15 of 26 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
+  "09007":
+    name: Middlesex County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (5 of 15 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "15 towns, no single majority vendor. RECORDhub 5 (Chester, Clinton, Essex, Middletown, Old Saybrook; free account required); SearchIQS 4 (Durham, East Hampton, Portland, Westbrook; Portland index and images from 1850, free to view); US Land Records 3 (Cromwell, Deep River, East Haddam; https://www.uslandrecords.com/ctlr/); New Vision 2 (Haddam, Killingworth); own system 1 (Middlefield)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (5 of 15 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
+  "09009":
+    name: New Haven County
+    deeds:
+      name: "Town clerk land records - SearchIQS (16 of 27 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "27 towns. SearchIQS 16 (Beacon Falls, Cheshire, East Haven, Hamden, Madison, Middlebury, Milford, Naugatuck, New Haven, Orange, Prospect, Seymour, Southbury, Waterbury, West Haven, Woodbridge); RECORDhub 9 (Ansonia, Bethany, Branford, Guilford, North Branford, North Haven, Oxford, Wallingford, Wolcott; free account required; CATIC also lists SearchIQS for Wolcott); US Land Records 1 (Derby); New Vision 1 (Meriden; city page says search is free, printing $1/page). East Haven and Waterbury pages describe free index search and watermarked image viewing on SearchIQS. searchiqs.com blocked automated fetching (HTTP 403)."
+    mortgages:
+      name: "Town clerk land records - SearchIQS (16 of 27 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
+  "09011":
+    name: New London County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (7 of 21 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "21 towns, no single majority vendor. RECORDhub 7 (Bozrah, Griswold, Groton, Montville, Old Lyme, Preston, Stonington; free account required); New Vision 5 (Franklin, Ledyard, Norwich, Sprague, Voluntown; Norwich described as subscription required, Ledyard link is a subscription page); SearchIQS 3 (Colchester, Lebanon, Salem); US Land Records 3 (East Lyme, Lisbon, Waterford; https://www.uslandrecords.com/ctlr/); Kofile TownFusion 2 (New London, North Stonington); own page 1 (Lyme)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (7 of 21 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
+  "09013":
+    name: Tolland County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (8 of 13 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "13 towns. RECORDhub 8 (Bolton, Columbia, Ellington, Mansfield, Somers, Stafford, Union, Willington; free account required; Willington index from 1981, images from 1920); SearchIQS 3 (Coventry, Hebron, Vernon); US Land Records 2 (Andover, Tolland; https://www.uslandrecords.com/ctlr/)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (8 of 13 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
+  "09015":
+    name: Windham County
+    deeds:
+      name: "Town clerk land records - SearchIQS (8 of 15 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "15 towns. SearchIQS 8 (Ashford, Canterbury, Killingly, Plainfield, Putnam, Thompson, Windham, Woodstock); RECORDhub 3 (Chaplin, Eastford, Pomfret; free account required); Kofile TownFusion 2 (Brooklyn, Sterling); New Vision 1 (Scotland); Hampton not confirmed (CATIC says US Land Records, not in that vendor's town list). searchiqs.com blocked automated fetching (HTTP 403), so guest access was taken from town pages, not confirmed on the site."
+    mortgages:
+      name: "Town clerk land records - SearchIQS (8 of 15 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "Same town clerk land records and vendor split as deeds."
+    note: "Judgment liens on real property and lis pendens are recorded in the same town land records."
