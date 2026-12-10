@@ -42,7 +42,39 @@ uv run python -m equity.deals show <id>       # facts, sources, deadlines, decis
 uv run python -m equity.deals pacer [--out data/private/deals/pacer-list.md]
 uv run python -m equity.deals drop <id> --reason "<why, with the source>" --by Brandon
 uv run python -m equity.deals reopen <id> --by Brandon
+uv run python -m equity.deals liens <id> --from-index [--our-lien <instrument_uid>]
+uv run python -m equity.deals lien <id> <key> --kind mortgage --amount 91000 --source <ref|doc> \
+    [--basis payoff] [--released] [--junior] [--recorded-on 1998-10-26] [--note ..]
+uv run python -m equity.deals equity <id>     # net equity, or what blocks it
 ```
+
+### Net equity
+
+Net equity is **computed, never typed**. The `confirm_property` check calls
+`deals.net_equity`; a `net_equity` fact set by hand is ignored. It is:
+
+> parcel value − every open lien senior to ours − homestead protection
+
+It is computed only from what the deal file records, and it **blocks** (never assumes zero)
+until all of these hold:
+
+- `parcel_value` is recorded (with `value_basis` and `value_tax_year`, shown beside it);
+- `lien_search_complete` is `true`, sourced to the title search or the county land records.
+  An empty lien list in the index proves nothing: many counties have no mortgage data loaded;
+- homestead is settled: `homestead false`, or `homestead_protection` in dollars, sourced to
+  the state's exemption statute;
+- every open senior lien has an amount.
+
+`liens --from-index` records what the index's lien stack (`equity.forensic --stack`) holds on
+the deal's parcel, each with the source `index:<source_id>:<instrument_uid>`. "Open" there
+means no recorded release was matched, so an old mortgage can show as open after it was paid:
+mark it `--released` once a satisfaction is found. With `--our-lien`, seniority comes from the
+stack's position. Without it, every open lien counts as senior, because our judgment isn't
+recorded ahead of any of them. Lis pendens and court orders are logged but never netted,
+since they aren't money liens. A lien recorded from another source (a payoff letter, a title
+search) is never overwritten by the index. Amounts are `original` (the recorded face amount)
+unless `--basis payoff`. An amortizing loan owes less than its face amount; a credit line or a
+judgment with interest may owe more.
 
 `drop` takes a deal off the board without deleting anything. The facts, sources and log
 stay, the board lists the deal under "dropped" with its reason, and it leaves the watchlist,
@@ -65,7 +97,7 @@ Values are parsed as YAML: `true`, `false`, `null`, numbers, and dates as `2026-
 | lead | tools | collect grade A–D; parcel value ≥ `min_parcel_value` |
 | confirm_judgment | claude | amount from the court document ≥ `min_amount`; debtor liable; not satisfied; not on appeal |
 | confirm_debtor | claude | entity status recorded; no bankruptcy; identifiers ≥ `min_identifiers` |
-| confirm_property | claude | title owner is the debtor; no transfer after the judgment; net equity ≥ `min_net_equity` |
+| confirm_property | claude | title owner is the debtor; no transfer after the judgment; computed net equity ≥ `min_net_equity` |
 | clock | claude | days left to enforce ≥ `min_days_left`; lien recorded (yes or no) |
 | licensing | brandon | the state's licensing in `action_gate.yaml` is `licensed` or `not_required` |
 | decide | brandon | decision `go: true` and an `offer_price` |

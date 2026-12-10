@@ -67,10 +67,13 @@ stages:
     actions:
       - county records - deed chain, mortgages, liens, lis pendens, transfers after the judgment
       - current value with basis and year; net equity = value minus liens senior to ours
+      - "record liens: deals liens <id> --from-index, then deals lien <id> <key> for payoffs and
+        liens the index lacks; lien_search_complete true once the county search is done"
+      - record homestead (false, or homestead_protection in dollars with its statute)
     checks:
       - {fact: title_owner_is_debtor, eq: true}
       - {fact: transfers_after_judgment, eq: false}
-      - {fact: net_equity, gte: setting.min_net_equity}
+      - {net_equity: computed, gte: setting.min_net_equity}   # equity.deals.net_equity, never typed
 
   - id: clock
     title: Deadlines and the lien

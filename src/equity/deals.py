@@ -12,6 +12,10 @@ deal, the stages and their checks in config/deal_stages.yaml.
     uv run python -m equity.deals show <id>        # the deal file as a dossier
     uv run python -m equity.deals pacer [--out F]  # what to pull from PACER, soonest first
     uv run python -m equity.deals drop <id> --reason R --by NAME   # off the board, kept on file
+    uv run python -m equity.deals lien <id> <key> --kind K --amount A --source S [--released]
+                                     [--junior] [--basis payoff] [--recorded-on D] [--note N]
+    uv run python -m equity.deals liens <id> --from-index [--our-lien UID]  # the parcel's stack
+    uv run python -m equity.deals equity <id>      # net equity, computed, with what's missing
     uv run python -m equity.deals reopen <id> --by NAME            # back on the board
 
 A deal file (data/private/deals/<id>.yaml, git-ignored: it names debtors) holds facts, each
@@ -200,6 +204,157 @@ def parse_value(text: str) -> Any:
     return _plain(yaml.safe_load(text))
 
 
+# ---- liens and net equity ---------------------------------------------------------------
+
+LIEN_BASES = ("original", "payoff")
+# Recorded against a parcel but not a money lien: noted in the log, never netted.
+NOT_LIENS = ("LIS_PENDENS", "COURT_ORDER")
+
+
+def set_lien(deal: dict[str, Any], key: str, *, kind: str, amount: float | None, source: str,
+             basis: str = "original", recorded_on: str | None = None, open_: bool = True,
+             senior: bool = True, note: str | None = None) -> None:  # fmt: skip
+    """Records one lien on the parcel: its amount (the recorded face amount, `original`, or a
+    payoff statement, `payoff`; None when the record has no amount), whether it is still open
+    and whether it is senior to our judgment. A lien needs a source, like a fact."""
+    if not source or not str(source).strip():
+        raise ValueError(f"lien {key}: a source is required (instrument ref, title search)")
+    if basis not in LIEN_BASES:
+        raise ValueError(f"lien {key}: basis must be one of {LIEN_BASES}")
+    entry: dict[str, Any] = {
+        "kind": kind, "amount": _plain(amount), "basis": basis,
+        "recorded_on": _plain(recorded_on), "open": open_, "senior": senior,
+        "source": source, "at": _now(),
+    }  # fmt: skip
+    if note:
+        entry["note"] = note
+    had = key in (deal.get("liens") or {})
+    deal.setdefault("liens", {})[key] = entry
+    _log(deal, f"lien {key} {'updated' if had else 'added'}: {kind} {entry['amount']!r} "
+               f"({basis}), {'open' if open_ else 'released'}, "
+               f"{'senior' if senior else 'junior'}")  # fmt: skip
+
+
+def liens_from_stack(deal: dict[str, Any], stack: dict[str, Any],
+                     our_lien: str | None = None) -> list[str]:  # fmt: skip
+    """Records the encumbrances the index holds on the deal's parcel (equity.forensic
+    priority_stack), each sourced index:<source_id>:<instrument_uid>. With `our_lien` (our
+    judgment's instrument on the parcel) seniority comes from the stack's position; without it
+    every open encumbrance counts as senior, since our judgment is not recorded ahead of any of
+    them. A lien already recorded from another source (a payoff, a title search) is kept.
+    Returns the keys recorded."""
+    pos = stack.get("position") or {}
+    if our_lien and "senior" not in pos:
+        raise ValueError(f"{our_lien}: {pos.get('error') or 'not in the stack'}")
+    senior_uids = set(pos.get("senior") or [])
+    done = []
+    for d in stack.get("encumbrances") or []:
+        uid = str(d["instrument_uid"])
+        if uid == our_lien:
+            continue
+        if str(d["doc_type"]) in NOT_LIENS:
+            _log(deal, f"not a lien, not netted: {d['doc_type'].lower()} {d['source_id']}:{uid}")
+            continue
+        old = (deal.get("liens") or {}).get(uid)
+        if old and not str(old.get("source", "")).startswith("index:"):
+            _log(deal, f"lien {uid} kept: recorded from {old['source']}")
+            continue
+        senior = uid in senior_uids if our_lien else True
+        note = None if our_lien else "counted as senior: our judgment is not recorded on the parcel"
+        set_lien(deal, uid, kind=str(d["doc_type"]).lower(), amount=d.get("amount"),
+                 source=f"index:{d['source_id']}:{uid}", recorded_on=d.get("recorded_on"),
+                 open_=not d.get("released"), senior=senior, note=note)  # fmt: skip
+        done.append(uid)
+    return done
+
+
+def net_equity(deal: dict[str, Any]) -> dict[str, Any]:
+    """Net equity behind our judgment, from the deal's own records only: parcel value, minus
+    every open lien senior to ours, minus the homestead protection. `status` is `computed`, or
+    `blocked` with what is missing; nothing missing is taken as zero. `known_net` is the value
+    less the liens known so far, for display only, never for a check."""
+    facts = deal.get("facts") or {}
+
+    def fact(key: str) -> Any:
+        f = facts.get(key)
+        return f["value"] if f else None
+
+    missing: list[str] = []
+    value = fact("parcel_value")
+    if value is None:
+        missing.append("fact parcel_value not recorded")
+    if fact("lien_search_complete") is not True:
+        missing.append("lien search not done: record lien_search_complete true with its "
+                       "source (title search, county land records)")  # fmt: skip
+    homestead, protection = fact("homestead"), fact("homestead_protection")
+    if protection is None:
+        if homestead is True:
+            missing.append("homestead: record homestead_protection (the dollar amount, "
+                           "sourced to the state's exemption statute)")  # fmt: skip
+        elif homestead is None:
+            missing.append("homestead not recorded: record homestead false, or "
+                           "homestead_protection with its statute")  # fmt: skip
+    senior = {k: v for k, v in (deal.get("liens") or {}).items()
+              if v.get("open", True) and v.get("senior", True)}  # fmt: skip
+    unknown = sorted(k for k, v in senior.items() if v.get("amount") is None)
+    if unknown:
+        missing.append(f"open senior liens with no amount: {', '.join(unknown)}")
+    known = sum(float(v["amount"]) for v in senior.values() if v.get("amount") is not None)
+    prot = float(protection) if protection is not None else 0.0
+    known_net = None if value is None else round(float(value) - known - prot, 2)
+    return {
+        "status": "blocked" if missing else "computed",
+        "net_equity": None if missing else known_net,
+        "known_net": known_net,
+        "parcel_value": value,
+        "value_basis": fact("value_basis"),
+        "value_tax_year": fact("value_tax_year"),
+        "senior_liens": {
+            k: {f: v.get(f) for f in ("kind", "amount", "basis", "source")}
+            for k, v in sorted(senior.items())
+        },
+        "senior_total_known": round(known, 2),
+        "homestead_protection": prot,
+        "homestead_known": protection is not None or homestead is False,
+        "excluded": sorted(k for k in (deal.get("liens") or {}) if k not in senior),
+        "missing": missing,
+        "note": "original amounts are the recorded face amounts, not payoffs: an amortizing "
+        "loan owes less, a credit line or a judgment with interest may owe more",
+    }
+
+
+def render_equity(deal: dict[str, Any]) -> str:
+    e = net_equity(deal)
+    basis = " ".join(str(x) for x in (e["value_basis"], e["value_tax_year"]) if x)
+    head = _money(e["net_equity"]) if e["status"] == "computed" else "BLOCKED"
+    lines = [
+        f"Net equity for {deal['id']}: {head}",
+        f"  parcel value     {_money(e['parcel_value'])} ({basis or 'basis not recorded'})",
+    ]
+    for k, v in e["senior_liens"].items():
+        lines.append(
+            f"  - {v['kind']:<16} {_money(v['amount'])} ({v['basis']}) {k} - {v['source']}"
+        )
+    lines.append(
+        f"  - homestead       {_money(e['homestead_protection'])}"
+        if e["homestead_known"]
+        else "  - homestead       ? (not recorded)"
+    )
+    if e["known_net"] is not None:
+        lines.append(f"  = {_money(e['known_net'])}" + ("" if e["status"] == "computed"
+                     else " from what is known so far (not usable for a check)"))  # fmt: skip
+    if e["excluded"]:
+        lines.append(f"  not counted (released or junior to ours): {', '.join(e['excluded'])}")
+    lines += [f"  missing: {m}" for m in e["missing"]]
+    if e["senior_liens"]:
+        lines.append(f"  note: {e['note']}")
+    return "\n".join(lines)
+
+
+def _money(x: Any) -> str:
+    return "?" if x is None else f"${float(x):,.2f}"
+
+
 # ---- checks -----------------------------------------------------------------------------
 
 
@@ -267,6 +422,13 @@ def run_check(deal: dict[str, Any], c: dict[str, Any], wf: dict[str, Any],
         else:
             status, why = _compare("fact identifiers", f["value"] if f else None,
                                    {"gte": need}, wf)  # fmt: skip
+    elif "net_equity" in c:
+        e = net_equity(deal)
+        name = "net_equity"
+        if e["status"] != "computed":
+            status, why = "blocked", "net equity: " + "; ".join(e["missing"])
+        else:
+            status, why = _compare("net equity (computed)", e["net_equity"], c, wf)
     elif "days_left" in c:
         key = c["days_left"]
         dl = (deal.get("deadlines") or {}).get(key)
@@ -521,6 +683,15 @@ def render_show(deal: dict[str, Any]) -> str:
         lines.append(
             f"- {k}: {f['value']!r} - {f['source']}" + (f" ({f['note']})" if f.get("note") else "")
         )
+    if deal.get("liens"):
+        lines += ["", "## Liens"]
+        lines += [
+            f"- {k}: {v['kind']} {_money(v.get('amount'))} ({v.get('basis')}), "
+            f"{'open' if v.get('open', True) else 'released'}, "
+            f"{'senior' if v.get('senior', True) else 'junior'} - {v['source']}"
+            for k, v in deal["liens"].items()
+        ]
+    lines += ["", "## Net equity", render_equity(deal)]
     lines += ["", "## Decisions"]
     lines += [
         f"- {k}: {v['value']!r} by {v['by']} {v['at']}"
@@ -566,6 +737,26 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     p = sub.add_parser("reopen")
     p.add_argument("id")
     p.add_argument("--by", required=True)
+    p = sub.add_parser("lien")
+    p.add_argument("id"), p.add_argument("key")
+    p.add_argument("--kind", required=True, help="mortgage, deed_of_trust, tax_lien, judgment...")
+    p.add_argument("--amount", type=float, help="omit when the record has no amount")
+    p.add_argument("--basis", choices=LIEN_BASES, default="original")
+    p.add_argument("--recorded-on", type=date.fromisoformat)
+    p.add_argument("--released", action="store_true", help="a release or payoff is recorded")
+    p.add_argument("--junior", action="store_true", help="recorded after ours, not senior")
+    p.add_argument("--source", required=True)
+    p.add_argument("--note")
+    p = sub.add_parser("liens")
+    p.add_argument("id")
+    p.add_argument(
+        "--from-index",
+        action="store_true",
+        help="record the encumbrances the index holds on the deal's parcel",
+    )
+    p.add_argument("--our-lien", help="our judgment's instrument_uid on the parcel, if recorded")
+    p.add_argument("--db", type=Path, default=DEFAULT_DB)
+    sub.add_parser("equity").add_argument("id")
     p = sub.add_parser("pacer")
     p.add_argument("--out", type=Path, help="also write the list here (keep it under data/private)")
     a = ap.parse_args(argv)
@@ -626,7 +817,33 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         save(deal, a.root)
         print(f"{deal['id']} -> {deal['stage']}")
         return 0
-    if a.cmd == "set":
+    if a.cmd == "equity":
+        print(render_equity(deal))
+        return 0
+    if a.cmd == "liens":
+        if a.from_index:
+            if not deal.get("parcel_uid"):
+                print(f"deal {a.id} has no parcel_uid", file=sys.stderr)
+                return 1
+            from equity.forensic import priority_stack
+            from equity.search_index import connect
+
+            con = connect(a.db, read_only=True)
+            try:
+                stack = priority_stack(con, str(deal["parcel_uid"]), a.our_lien)
+            finally:
+                con.close()
+            got = liens_from_stack(deal, stack, a.our_lien)
+            _log(deal, f"liens from the index stack on {deal['parcel_uid']}: {len(got)}")
+            save(deal, a.root)
+            print(f"recorded {len(got)} lien(s) from the index on {deal['parcel_uid']}")
+        print(render_equity(deal))
+        return 0
+    if a.cmd == "lien":
+        set_lien(deal, a.key, kind=a.kind, amount=a.amount, source=a.source, basis=a.basis,
+                 recorded_on=a.recorded_on, open_=not a.released, senior=not a.junior,
+                 note=a.note)  # fmt: skip
+    elif a.cmd == "set":
         set_fact(deal, a.fact, parse_value(a.value), a.source, a.note)
     elif a.cmd == "decide":
         decide(deal, a.key, parse_value(a.value), a.by)

@@ -99,12 +99,10 @@ def test_amount_below_the_setting_fails_and_a_null_setting_blocks() -> None:
     res = {r["check"]: r for r in deals.checks(d, _wf(), GATE, TODAY)}
     assert res["fact:amount_confirmed"]["status"] == "fail"
     d["stage"] = "confirm_property"
-    deals.set_fact(d, "net_equity", 1_000_000, "county records")
-    res = {r["check"]: r for r in deals.checks(d, _wf(min_net_equity=None), GATE, TODAY)}
-    assert res["fact:net_equity"]["status"] == "blocked"
-    assert "min_net_equity" in res["fact:net_equity"]["why"]
+    deals.set_fact(d, "net_equity", 1_000_000, "county records")  # typed: never counts
     res = {r["check"]: r for r in deals.checks(d, _wf(min_net_equity=50000), GATE, TODAY)}
-    assert res["fact:net_equity"]["status"] == "pass"
+    assert res["net_equity"]["status"] == "blocked"
+    assert "lien search not done" in res["net_equity"]["why"]
 
 
 def test_identifiers_licensing_and_days_left() -> None:
@@ -283,3 +281,82 @@ def test_drop_takes_a_deal_off_the_board_and_reopen_puts_it_back(tmp_path: Path)
     with pytest.raises(ValueError, match="not dropped"):
         deals.reopen(d, "Brandon")
     assert deals.advance(d, wf, GATE, TODAY)[0]
+
+
+def test_net_equity_is_computed_never_defaulted() -> None:
+    wf = _wf(min_net_equity=50000)
+    d = _deal()  # parcel_value 400,000; homestead not recorded; no lien search
+    c = {"net_equity": "computed", "gte": "setting.min_net_equity"}
+    e = deals.net_equity(d)
+    assert e["status"] == "blocked" and e["net_equity"] is None
+    assert any("lien search" in m for m in e["missing"])
+    assert any("homestead not recorded" in m for m in e["missing"])
+    assert deals.run_check(d, c, wf, GATE, TODAY)["status"] == "blocked"
+
+    deals.set_fact(d, "lien_search_complete", True, "county land records 2026-12-10")
+    deals.set_fact(d, "homestead", True, "index:oh.t:values")
+    assert any("homestead_protection" in m for m in deals.net_equity(d)["missing"])
+    deals.set_fact(d, "homestead_protection", 25000, "ORC 2329.66(A)(1)(b)")
+    deals.set_lien(d, "m0", kind="mortgage", amount=150000, source="index:oh.t:m0")
+    deals.set_lien(d, "m1", kind="mortgage", amount=None, source="index:oh.t:m1")
+    assert "no amount: m1" in deals.net_equity(d)["missing"][0]
+    assert deals.net_equity(d)["known_net"] == 225000.0  # shown, but not usable
+    deals.set_lien(d, "m1", kind="mortgage", amount=40000, basis="payoff", source="payoff letter")
+    deals.set_lien(d, "m2", kind="mortgage", amount=90000, source="x", open_=False)  # released
+    deals.set_lien(d, "j9", kind="judgment", amount=70000, source="y", senior=False)  # junior
+    e = deals.net_equity(d)
+    assert e["status"] == "computed" and e["missing"] == []
+    assert e["net_equity"] == 400000 - 150000 - 40000 - 25000
+    assert e["excluded"] == ["j9", "m2"]
+    r = deals.run_check(d, c, wf, GATE, TODAY)
+    assert r["status"] == "pass" and "185000" in r["why"]
+    assert deals.run_check(d, c, _wf(min_net_equity=None), GATE, TODAY)["status"] == "blocked"
+    assert deals.run_check(d, c, _wf(min_net_equity=200000), GATE, TODAY)["status"] == "fail"
+    text = deals.render_equity(d)
+    assert "$185,000.00" in text and "payoff letter" in text
+    assert "## Net equity" in deals.render_show(d) and "## Liens" in deals.render_show(d)
+    with pytest.raises(ValueError, match="source"):
+        deals.set_lien(d, "m3", kind="mortgage", amount=1, source=" ")
+    with pytest.raises(ValueError, match="basis"):
+        deals.set_lien(d, "m3", kind="mortgage", amount=1, source="s", basis="guess")
+
+
+def test_liens_from_the_index_stack() -> None:
+    stack = {
+        "encumbrances": [
+            {"source_id": "oh.t", "instrument_uid": "m0", "doc_type": "MORTGAGE",
+             "recorded_on": date(2020, 3, 1), "amount": 100000, "released": False},
+            {"source_id": "oh.t", "instrument_uid": "i1", "doc_type": "JUDGMENT_LIEN",
+             "recorded_on": date(2024, 1, 2), "amount": 250000, "released": False},
+            {"source_id": "oh.t", "instrument_uid": "m2", "doc_type": "MORTGAGE",
+             "recorded_on": date(2026, 1, 15), "amount": 30000, "released": False},
+            {"source_id": "oh.t", "instrument_uid": "m9", "doc_type": "MORTGAGE",
+             "recorded_on": date(2010, 1, 1), "amount": 80000, "released": True},
+        ],
+        "position": {"senior": ["m0"], "junior": ["m2"]},
+    }  # fmt: skip
+    stack["encumbrances"].append(
+        {"source_id": "ny.t", "instrument_uid": "ev1", "doc_type": "COURT_ORDER",
+         "recorded_on": date(2026, 5, 18), "amount": None, "released": False}
+    )  # fmt: skip
+    stack = {
+        **stack,
+    }  # fmt: skip
+    d = _deal()
+    assert deals.liens_from_stack(d, stack, "i1") == ["m0", "m2", "m9"]  # ev1: not a lien
+    assert any("not a lien, not netted: court_order ny.t:ev1" in e["event"] for e in d["log"])
+    assert "? (not recorded)" in deals.render_equity(d)
+    assert d["liens"]["m0"]["senior"] and not d["liens"]["m2"]["senior"]
+    assert not d["liens"]["m9"]["open"] and d["liens"]["m0"]["source"] == "index:oh.t:m0"
+    assert d["liens"]["m0"]["recorded_on"] == "2020-03-01"
+    deals.set_fact(d, "lien_search_complete", True, "title search")
+    deals.set_fact(d, "homestead", False, "index")
+    assert deals.net_equity(d)["net_equity"] == 300000.0  # 400,000 - m0 only
+
+    d2 = _deal()  # our judgment not on the parcel: every open encumbrance counts as senior
+    deals.set_lien(d2, "m0", kind="mortgage", amount=60000, basis="payoff", source="payoff 2026")
+    got = deals.liens_from_stack(d2, {**stack, "position": None})
+    assert got == ["i1", "m2", "m9"]  # m0 kept from its payoff
+    assert d2["liens"]["m0"]["amount"] == 60000 and d2["liens"]["m2"]["senior"]
+    with pytest.raises(ValueError, match="not recorded"):
+        deals.liens_from_stack(d2, {"encumbrances": [], "position": {"error": "not recorded"}}, "x")
