@@ -1,0 +1,566 @@
+state: ID
+checked_on: '2026-12-10'
+note: 'Idaho has 44 counties. Deeds, deeds of trust and mortgages are recorded by each county''s Clerk/Auditor/Recorder (ex-officio recorder); there is no statewide recorder index. A money judgment becomes a lien on the debtor''s non-exempt real property in a county only from the time a certified transcript or abstract of it is recorded with that county''s recorder, and the lien runs 10 years from the date of the judgment (Idaho Code 10-1110), so recorded judgment liens are in the same county recorder indexes as deeds. All civil cases (district and magistrate courts, including small claims) are in one statewide Odyssey system (Idaho iCourt). Secretary of State: no SOS filing system for private judgment liens on personal property could be confirmed - the SOS UCC/lien database (https://sosbiz.idaho.gov/search/ucc) holds UCC financing statements, federal tax liens, state agency liens filed under Idaho Code Title 45 ch. 19 (Tax Commission, Labor, Health & Welfare; per 45-1904 a filed state lien attaches to real and personal property), county medical indigency liens and farm liens; the SOS FAQ says non-certified searches cost $3 (exempt users log in), and bulk UCC/lien data downloads are sold biweekly at $125 per file (state lien list $30/yr + $8 per download) - paid, not free bulk. Free bulk: none found for recorded documents or court judgments in any Idaho county; CourthouseDirect.com (commercial, paid) lists images for 30 counties. Many sites blocked automated fetching on 2026-12-10 (icourt.idaho.gov 403, Bonneville and Blaine county sites 403, Fremont and Shoshone county sites 403, Nez Perce 503, deeds.com bot check), and the web search budget ran out before every small county was checked, so several county entries rest on the county home page or a directory listing only.'
+statewide:
+  judgments:
+    name: Idaho iCourt Portal - public case search (all district and magistrate courts, statewide)
+    url: https://icourt.idaho.gov/
+    access: free_search
+    note: One statewide Tyler Odyssey portal for civil (including small claims), criminal, family and probate cases in all 44 counties; search by case number or party name; per the iCourt FAQs the general public and media need no registration. Its home page said the legacy Smart Search/Hearings Search portal stays available until 2026-12-01, with a newer Public Access Portal as the main entry (an Extended Access Portal for registered users is planned); the Judicial Branch also updated courthouse kiosks with a new search on 2026-08-04. Case events tied to records sealed under ICAR 32 are excluded (since 2025-09-24). Docket and judgment entries online; copies of documents from the clerk of the county of filing. Older pre-iCourt cases may still need the Idaho Supreme Court Data Repository per the portal overview. No bulk civil judgment download found (data requests via https://isc.idaho.gov/requests, terms not confirmed). icourt.idaho.gov returned HTTP 403 to automated fetching on 2026-12-10, so these terms come from search-indexed iCourt pages, not a successful search. Judgment liens on land exist only once recorded with a county recorder (see county deeds sources).
+counties:
+  '16001':
+    name: Ada County
+    deeds:
+      name: Ada County Recorder - online recorded document search (Tyler Self-Service)
+      url: https://adacountyid-web.tylerhost.net/web/action/ACTIONGROUP49S2
+      access: free_search
+      note: 'Linked from the Ada County Clerk''s Recorder page (https://adacounty.id.gov/clerk/?p=88): search by instrument number, party or parcel number (when available). The county page says some document types are blocked from viewing or downloading online, naming deeds, liens, judgments, agreements and powers of attorney (staff help by email/phone), and that copies are $1.00/page plus $1.00 per document for certification; full images otherwise by in-office visit. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.'
+    mortgages:
+      name: Ada County Recorder - online recorded document search (Tyler Self-Service)
+      url: https://adacountyid-web.tylerhost.net/web/action/ACTIONGROUP49S2
+      access: free_search
+      note: 'Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked from the Ada County Clerk''s Recorder page (https://adacounty.id.gov/clerk/?p=88): search by instrument number, party or parcel number (when available). The county page says some document types are blocked from viewing or downloading online, naming deeds, liens, judgments, agreements and powers of attorney (staff help by email/phone), and that copies are $1.00/page plus $1.00 per document for certification; full images otherwise by in-office visit. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.'
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16003':
+    name: Adams County
+    deeds:
+      name: Adams County Recorded Documents search (Computer Arts, Inc.)
+      url: https://recording.co.adams.id.us/
+      access: free_search
+      note: 'Public search page loaded on 2026-12-10 with no login: at least one of instrument number, document type filter, name, description or date range. The document type filter lists DEEDS, DEEDS OF TRUST, MORTGAGES, JUDGMENTS, LIENS, LIS PENDENS, LIEN RELEASES, RECONVEYANCES, SATISF OF JUDGM and others; results show instrument number, recorded date, pages, associated name, type and description. Whether images are viewable online and the start date of the index were not confirmed.'
+    mortgages:
+      name: Adams County Recorded Documents search (Computer Arts, Inc.)
+      url: https://recording.co.adams.id.us/
+      access: free_search
+      note: 'Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Public search page loaded on 2026-12-10 with no login: at least one of instrument number, document type filter, name, description or date range. The document type filter lists DEEDS, DEEDS OF TRUST, MORTGAGES, JUDGMENTS, LIENS, LIS PENDENS, LIEN RELEASES, RECONVEYANCES, SATISF OF JUDGM and others; results show instrument number, recorded date, pages, associated name, type and description. Whether images are viewable online and the start date of the index were not confirmed.'
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal. Adams County's own index includes a JUDGMENTS document type.
+  '16005':
+    name: Bannock County
+    deeds:
+      name: Bannock County Recorder - County Records self-service search
+      url: https://selfservice.bannockcounty.us/web/
+      access: free_search
+      note: Linked as County Records from the Bannock County Recorder page (https://www.bannockcounty.gov/recorder/). The /web/ path matches the Tyler Self-Service recorder product, but the vendor, guest access, date coverage and image fees were not confirmed (portal not fetched).
+    mortgages:
+      name: Bannock County Recorder - County Records self-service search
+      url: https://selfservice.bannockcounty.us/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked as County Records from the Bannock County Recorder page (https://www.bannockcounty.gov/recorder/). The /web/ path matches the Tyler Self-Service recorder product, but the vendor, guest access, date coverage and image fees were not confirmed (portal not fetched).
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16007':
+    name: Bear Lake County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Bear Lake County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/BearLake
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Bear Lake County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County Clerk page (https://www.bearlakecounty.info/clerk.html) lists recording of land transactions, mortgages, liens and judgments but no online search.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Bear Lake County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/BearLake
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Bear Lake County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County Clerk page (https://www.bearlakecounty.info/clerk.html) lists recording of land transactions, mortgages, liens and judgments but no online search.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16009':
+    name: Benewah County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Benewah County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Benewah
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Benewah County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Auditor-Clerk page did not load usable content on 2026-12-10; no online search found.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Benewah County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Benewah
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Benewah County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Auditor-Clerk page did not load usable content on 2026-12-10; no online search found.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16011':
+    name: Bingham County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Bingham County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Bingham
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Bingham County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Recorder page (https://www.binghamid.gov/departments/clerk/recorder) lists fees and copies ($1/page) but no online search.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Bingham County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Bingham
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Bingham County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Recorder page (https://www.binghamid.gov/departments/clerk/recorder) lists fees and copies ($1/page) but no online search.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16013':
+    name: Blaine County
+    deeds:
+      name: Blaine County Recorder - online recorded document search (Tyler Self-Service)
+      url: https://blainecountyid-web.tylerhost.net/web/
+      access: free_search
+      note: The county website (blainecountyid.gov) returned HTTP 403 to automated fetching on 2026-12-10, so this portal was found by its Tyler-hosted address, not from a county link. A directory (searchsystems.net) says the computerized index starts with instrument 259334 on 1985-01-02 and pre-1970 instruments are in vault books at the office (not confirmed from the county). Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    mortgages:
+      name: Blaine County Recorder - online recorded document search (Tyler Self-Service)
+      url: https://blainecountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). The county website (blainecountyid.gov) returned HTTP 403 to automated fetching on 2026-12-10, so this portal was found by its Tyler-hosted address, not from a county link. A directory (searchsystems.net) says the computerized index starts with instrument 259334 on 1985-01-02 and pre-1970 instruments are in vault books at the office (not confirmed from the county). Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16015':
+    name: Boise County
+    deeds:
+      name: Boise County Recorder (no online search found)
+      access: none_found
+      note: Records page (https://www.boisecounty.us/services/records-section/) gives only public records request forms; not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Boise County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Records page (https://www.boisecounty.us/services/records-section/) gives only public records request forms; not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16017':
+    name: Bonner County
+    deeds:
+      name: Bonner County Recorder - Official Records Search
+      url: https://erecorderpublic.bonnercountyid.gov/bonnerweb/
+      access: free_search
+      note: Per the county Recording FAQs (https://www.bonnercountyid.gov/RecordingFAQs) documents recorded after 1986-07-01 are online; earlier documents only by searching in the office in Sandpoint. Portal not fetched, so guest access, image fees and vendor (the path resembles Tyler's recorder web product) were not confirmed.
+    mortgages:
+      name: Bonner County Recorder - Official Records Search
+      url: https://erecorderpublic.bonnercountyid.gov/bonnerweb/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Per the county Recording FAQs (https://www.bonnercountyid.gov/RecordingFAQs) documents recorded after 1986-07-01 are online; earlier documents only by searching in the office in Sandpoint. Portal not fetched, so guest access, image fees and vendor (the path resembles Tyler's recorder web product) were not confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16019':
+    name: Bonneville County
+    deeds:
+      name: Bonneville County Clerk-Auditor-Recorder - land records search (Tyler Self-Service)
+      url: https://bonnevillecountyid-web.tylerhost.net/bonnevilleweb/
+      access: free_search
+      note: 'Linked from the county Clerk page (https://bonnevillecountyidaho.gov/administration/clerk-auditor-and-recorder): ''search for land records, purchase recorded documents''. The portal returned HTTP 403 to automated fetching on 2026-12-10. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.'
+    mortgages:
+      name: Bonneville County Clerk-Auditor-Recorder - land records search (Tyler Self-Service)
+      url: https://bonnevillecountyid-web.tylerhost.net/bonnevilleweb/
+      access: free_search
+      note: 'Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked from the county Clerk page (https://bonnevillecountyidaho.gov/administration/clerk-auditor-and-recorder): ''search for land records, purchase recorded documents''. The portal returned HTTP 403 to automated fetching on 2026-12-10. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.'
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16021':
+    name: Boundary County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Boundary County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Boundary
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Boundary County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk/Recorder page (https://boundarycountyid.org/departments/clerk/) shows no online search; recording.boundarycountyid.org is an old county website, not a records search.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Boundary County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Boundary
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Boundary County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk/Recorder page (https://boundarycountyid.org/departments/clerk/) shows no online search; recording.boundarycountyid.org is an old county website, not a records search.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16023':
+    name: Butte County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Butte County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Butte
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Butte County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk/Recorder page (https://buttecountyid.us/officials/clerk/) shows only a public records request form.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Butte County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Butte
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Butte County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk/Recorder page (https://buttecountyid.us/officials/clerk/) shows only a public records request form.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16025':
+    name: Camas County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Camas County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Camas
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Camas County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Recorder's Office page (https://camascounty.id.gov/county-clerk/recorders-office/) shows only a public records request form.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Camas County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Camas
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Camas County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Recorder's Office page (https://camascounty.id.gov/county-clerk/recorders-office/) shows only a public records request form.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16027':
+    name: Canyon County
+    deeds:
+      name: Canyon County Recorder Search (Digital Research Room Public)
+      url: https://apps.canyoncounty.id.gov/recsearchrouter
+      access: free_search
+      note: Linked from the Recorder page (https://www.canyoncounty.id.gov/clerk/recorder/); redirects to https://rec-search.canyoncounty.id.gov/DigitalResearchRoomPublic/ behind a disclaimer. The county says an index of documents from 1984 to present is online but the image cannot be accessed online (view at the Recorder's Office public terminals). The Recorder page also links a Property Recording Alert Service and a 'Daily Recorder Docs' site (https://ccmft.canyonco.org/) that did not respond on 2026-12-10, so whether it is a free daily list or bulk feed of recordings is NOT confirmed - worth checking.
+    mortgages:
+      name: Canyon County Recorder Search (Digital Research Room Public)
+      url: https://apps.canyoncounty.id.gov/recsearchrouter
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked from the Recorder page (https://www.canyoncounty.id.gov/clerk/recorder/); redirects to https://rec-search.canyoncounty.id.gov/DigitalResearchRoomPublic/ behind a disclaimer. The county says an index of documents from 1984 to present is online but the image cannot be accessed online (view at the Recorder's Office public terminals). The Recorder page also links a Property Recording Alert Service and a 'Daily Recorder Docs' site (https://ccmft.canyonco.org/) that did not respond on 2026-12-10, so whether it is a free daily list or bulk feed of recordings is NOT confirmed - worth checking.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16029':
+    name: Caribou County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Caribou County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Caribou
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Caribou County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County Clerk page shows no online recorded document search.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Caribou County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Caribou
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Caribou County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County Clerk page shows no online recorded document search.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16031':
+    name: Cassia County
+    deeds:
+      name: Cassia County Recorder - online recorded document search (Tyler Self-Service)
+      url: https://cassiacountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Found by its Tyler-hosted address (redirects to the county's disclaimer page); a link from the county website was not confirmed. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    mortgages:
+      name: Cassia County Recorder - online recorded document search (Tyler Self-Service)
+      url: https://cassiacountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Found by its Tyler-hosted address (redirects to the county's disclaimer page); a link from the county website was not confirmed. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16033':
+    name: Clark County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Clark County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Clark
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Clark County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website did not respond to automated fetching on 2026-12-10; not checked further.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Clark County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Clark
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Clark County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website did not respond to automated fetching on 2026-12-10; not checked further.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16035':
+    name: Clearwater County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Clearwater County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Clearwater
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Clearwater County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Auditor/Clerk/Recorder page shows no online recorded document search.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Clearwater County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Clearwater
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Clearwater County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Auditor/Clerk/Recorder page shows no online recorded document search.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16037':
+    name: Custer County
+    deeds:
+      name: Custer County Recorder (no online search found)
+      access: none_found
+      note: County website did not respond to automated fetching on 2026-12-10; nothing found online; not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Custer County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). County website did not respond to automated fetching on 2026-12-10; nothing found online; not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16039':
+    name: Elmore County
+    deeds:
+      name: Elmore County Recorder (no online search found)
+      access: none_found
+      note: Recorder page (https://elmorecounty.org/recorder/) offers only records request forms; not on CourthouseDirect's Idaho list. Phone 208-587-2130 ext 6500.
+    mortgages:
+      name: Elmore County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Recorder page (https://elmorecounty.org/recorder/) offers only records request forms; not on CourthouseDirect's Idaho list. Phone 208-587-2130 ext 6500.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16041':
+    name: Franklin County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Franklin County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Franklin
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Franklin County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk page (https://www.franklincountyidaho.org/departments/clerk.php) says staff cannot do document searches, the public can research in the office, and a copy of a known instrument number can be emailed on request ($1.00/page).
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Franklin County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Franklin
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Franklin County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk page (https://www.franklincountyidaho.org/departments/clerk.php) says staff cannot do document searches, the public can research in the office, and a copy of a known instrument number can be emailed on request ($1.00/page).
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16043':
+    name: Fremont County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Fremont County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Fremont
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Fremont County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (fremontcountyid.gov) returned HTTP 403 to automated fetching on 2026-12-10; an official online search could not be checked.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Fremont County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Fremont
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Fremont County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (fremontcountyid.gov) returned HTTP 403 to automated fetching on 2026-12-10; an official online search could not be checked.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16045':
+    name: Gem County
+    deeds:
+      name: Gem County Recorder (no online search found)
+      access: none_found
+      note: Recorded Documents page (https://www.gemcounty.org/departments_offices/county_clerk/recorder_fees.php) lists fees only; not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Gem County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Recorded Documents page (https://www.gemcounty.org/departments_offices/county_clerk/recorder_fees.php) lists fees only; not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16047':
+    name: Gooding County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Gooding County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Gooding
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Gooding County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (CivicPlus) was not searched in depth; no recorder search link seen on the home page.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Gooding County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Gooding
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Gooding County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (CivicPlus) was not searched in depth; no recorder search link seen on the home page.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16049':
+    name: Idaho County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Idaho County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Idaho
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Idaho County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County home page (https://idahocounty.org/) links only a public records request form and a parcel viewer.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Idaho County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Idaho
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Idaho County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County home page (https://idahocounty.org/) links only a public records request form and a parcel viewer.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16051':
+    name: Jefferson County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Jefferson County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Jefferson
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Jefferson County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk page (https://jcgov.us/205/Clerk) gives an email for recorded documents but no online search.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Jefferson County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Jefferson
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Jefferson County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk page (https://jcgov.us/205/Clerk) gives an email for recorded documents but no online search.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16053':
+    name: Jerome County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Jerome County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Jerome
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Jerome County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (CivicPlus) was not searched in depth; no recorder search link seen on the home page.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Jerome County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Jerome
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Jerome County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (CivicPlus) was not searched in depth; no recorder search link seen on the home page.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16055':
+    name: Kootenai County
+    deeds:
+      name: Kootenai County Recorder - Real Estate index search
+      url: https://recorder.kcgov.us/RealEstate/SearchEntry.aspx
+      access: free_search
+      note: Linked from the Recorder page (https://kcgov.us/343/Recorder), which points researchers of documents 'from 1996 to present' to it; a county FAQ says all recorded documents are viewable online free of charge. Search by party name, instrument number or legal description. The search page shows a login link (public/private computer) and needs session cookies; whether a login is required for images was not confirmed. Copies $1.00/page.
+    mortgages:
+      name: Kootenai County Recorder - Real Estate index search
+      url: https://recorder.kcgov.us/RealEstate/SearchEntry.aspx
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked from the Recorder page (https://kcgov.us/343/Recorder), which points researchers of documents 'from 1996 to present' to it; a county FAQ says all recorded documents are viewable online free of charge. Search by party name, instrument number or legal description. The search page shows a login link (public/private computer) and needs session cookies; whether a login is required for images was not confirmed. Copies $1.00/page.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16057':
+    name: Latah County
+    deeds:
+      name: Latah County Auditor/Recorder - Property Records Research (name search)
+      url: https://latahcountyid.gov/auditor/audrecordsearch/
+      access: free_search
+      note: Search by partial or full name, results capped at 5,000, showing document, book & page, party name and type, document type and pages; the county says records are 'available for viewing on our website', documents over 50 pages are not viewable online. No login or fee stated; official copies $1.00/page plus $1.00 certification. Date coverage not stated.
+    mortgages:
+      name: Latah County Auditor/Recorder - Property Records Research (name search)
+      url: https://latahcountyid.gov/auditor/audrecordsearch/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Search by partial or full name, results capped at 5,000, showing document, book & page, party name and type, document type and pages; the county says records are 'available for viewing on our website', documents over 50 pages are not viewable online. No login or fee stated; official copies $1.00/page plus $1.00 certification. Date coverage not stated.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16059':
+    name: Lemhi County
+    deeds:
+      name: Lemhi County Recorder (no online search found)
+      access: none_found
+      note: County website shows a parcel/tax map but no recorder search; not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Lemhi County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). County website shows a parcel/tax map but no recorder search; not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16061':
+    name: Lewis County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Lewis County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Lewis
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Lewis County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website did not respond to automated fetching on 2026-12-10; not checked further.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Lewis County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Lewis
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Lewis County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website did not respond to automated fetching on 2026-12-10; not checked further.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16063':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Recorder (no online search found)
+      access: none_found
+      note: County website did not respond to automated fetching on 2026-12-10; nothing found online; not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Lincoln County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). County website did not respond to automated fetching on 2026-12-10; nothing found online; not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16065':
+    name: Madison County
+    deeds:
+      name: Madison County Recorded Documents search (Computer Arts, Inc.)
+      url: https://recording.co.madison.id.us/
+      access: free_search
+      note: Public search page loaded on 2026-12-10 with no login (instrument number, name, description, date range). Its document type filter listed only DEED, so it may be a deeds-only index; date coverage and images not confirmed. Found by host name (same product as Adams and Washington counties); a link from the county Clerk page was not seen.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Madison County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Madison
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Madison County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). The county's own Computer Arts search listed only a DEED document type on 2026-12-10, so deeds of trust were not confirmed to be in it.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16067':
+    name: Minidoka County
+    deeds:
+      name: Minidoka County Recorder - Records Public Access (Tyler Self-Service)
+      url: https://minidokacountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Linked as RECORDS PUBLIC ACCESS from the county home page (https://www.minidoka.id.us/). Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    mortgages:
+      name: Minidoka County Recorder - Records Public Access (Tyler Self-Service)
+      url: https://minidokacountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked as RECORDS PUBLIC ACCESS from the county home page (https://www.minidoka.id.us/). Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16069':
+    name: Nez Perce County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Nez Perce County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/NezPerce
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Nez Perce County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). The county Recording and Inquiry page returned HTTP 503 to automated fetching on 2026-12-10; an official online search could not be checked.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Nez Perce County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/NezPerce
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Nez Perce County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). The county Recording and Inquiry page returned HTTP 503 to automated fetching on 2026-12-10; an official online search could not be checked.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16071':
+    name: Oneida County
+    deeds:
+      name: Oneida County Recorder (no online search found)
+      access: none_found
+      note: County website did not respond to automated fetching on 2026-12-10; nothing found online; not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Oneida County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). County website did not respond to automated fetching on 2026-12-10; nothing found online; not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16073':
+    name: Owyhee County
+    deeds:
+      name: Owyhee County Recorder (no online search found)
+      access: none_found
+      note: The county says it 'does not currently have an online document/records search' and offers public computers at the Clerk's office in Murphy (https://owyheecounty.net/clerk/recorder/); not on CourthouseDirect's Idaho list.
+    mortgages:
+      name: Owyhee County Recorder (no online search found)
+      access: none_found
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). The county says it 'does not currently have an online document/records search' and offers public computers at the Clerk's office in Murphy (https://owyheecounty.net/clerk/recorder/); not on CourthouseDirect's Idaho list.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16075':
+    name: Payette County
+    deeds:
+      name: Payette County Recorded Documents search
+      url: https://documentsearch.payettecounty.org:444/Recording_New/
+      access: free_search
+      note: County-run search (instrument number, document type filter, name, at least one field required) per its indexed page; the server refused the connection to automated fetching on 2026-12-10 (port 444), so no-login/free status, vendor, date coverage and images are NOT confirmed.
+    mortgages:
+      name: Payette County Recorded Documents search
+      url: https://documentsearch.payettecounty.org:444/Recording_New/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). County-run search (instrument number, document type filter, name, at least one field required) per its indexed page; the server refused the connection to automated fetching on 2026-12-10 (port 444), so no-login/free status, vendor, date coverage and images are NOT confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16077':
+    name: Power County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Power County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Power
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Power County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (CivicPlus) links a records request page; no recorder search link seen on the home page.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Power County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Power
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Power County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (CivicPlus) links a records request page; no recorder search link seen on the home page.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16079':
+    name: Shoshone County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Shoshone County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Shoshone
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Shoshone County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (shoshonecounty.org) returned HTTP 403 to automated fetching on 2026-12-10; an official online search could not be checked.
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Shoshone County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/Shoshone
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Shoshone County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). County website (shoshonecounty.org) returned HTTP 403 to automated fetching on 2026-12-10; an official online search could not be checked.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16081':
+    name: Teton County
+    deeds:
+      name: Teton County Recorder - Other Recorded Documents Search (Tyler Self-Service)
+      url: https://tetoncountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Linked from the county Searches page (https://tetoncountyidaho.gov/searches/index.php), which also links an Old Book and Page Recorded Documents repository on Laserfiche (https://portal.laserfiche.com/Portal/Browse.aspx?id=45627&repo=r-e076e25b, browse only, not fetched). The county warns the web versions may not reflect all or the most current documents. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    mortgages:
+      name: Teton County Recorder - Other Recorded Documents Search (Tyler Self-Service)
+      url: https://tetoncountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked from the county Searches page (https://tetoncountyidaho.gov/searches/index.php), which also links an Old Book and Page Recorded Documents repository on Laserfiche (https://portal.laserfiche.com/Portal/Browse.aspx?id=45627&repo=r-e076e25b, browse only, not fetched). The county warns the web versions may not reflect all or the most current documents. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16083':
+    name: Twin Falls County
+    deeds:
+      name: CourthouseDirect (commercial reseller of Twin Falls County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/TwinFalls
+      access: paid
+      note: CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Twin Falls County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk/Auditor/Recorder page (https://twinfallscounty.org/clerk/) and records request forms show no online recorded document search (the site returned HTTP 406 to a plain automated request).
+    mortgages:
+      name: CourthouseDirect (commercial reseller of Twin Falls County recorder index and images)
+      url: https://www.courthousedirect.com/PropertySearch/Idaho/TwinFalls
+      access: paid
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). CourthouseDirect.com is a commercial third-party subscription site, not the county; its Idaho coverage page (https://www.courthousedirect.com/AvailableCountyImages.aspx?CID=1398&St=Idaho) lists Twin Falls County among 30 Idaho counties with document images but shows no index or image date ranges; sign-in and a paid account are required. No free official online index was found for this county (the county recorder is the source of record; copies by request or in person). Clerk/Auditor/Recorder page (https://twinfallscounty.org/clerk/) and records request forms show no online recorded document search (the site returned HTTP 406 to a plain automated request).
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16085':
+    name: Valley County
+    deeds:
+      name: Valley County Clerk, Auditor, Recorder - Self Service Web (Tyler)
+      url: https://valleycountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Disclaimer page loaded on 2026-12-10 titled 'Valley County Clerk, Auditor, Recorder - Self Service Web'; a link from the county website was not confirmed. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    mortgages:
+      name: Valley County Clerk, Auditor, Recorder - Self Service Web (Tyler)
+      url: https://valleycountyid-web.tylerhost.net/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Disclaimer page loaded on 2026-12-10 titled 'Valley County Clerk, Auditor, Recorder - Self Service Web'; a link from the county website was not confirmed. Tyler Technologies Self-Service recorder portal (the host redirects to a /web/user/disclaimer page; guest searching after clicking I Accept, no account asked for on the landing page; the page loads a reCAPTCHA script). A search was not run, so date coverage, whether images are viewable free or sold per page, and whether every document type is online are NOT confirmed.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal.
+  '16087':
+    name: Washington County
+    deeds:
+      name: Washington County Recorded Documents Search (Computer Arts, Inc.)
+      url: https://recording.washingtoncountyid.gov/
+      access: free_search
+      note: Linked from the county Recorder page (https://www.co.washington.id.us/213/Recorder). Public search page loaded on 2026-12-10 with no login; document type filter includes DEEDS, MORTGAGES and JUDGMENT/LIENS. Date coverage and images not confirmed; official copies $1/page from the office.
+    mortgages:
+      name: Washington County Recorded Documents Search (Computer Arts, Inc.)
+      url: https://recording.washingtoncountyid.gov/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust and mortgages are recorded with the county recorder). Linked from the county Recorder page (https://www.co.washington.id.us/213/Recorder). Public search page loaded on 2026-12-10 with no login; document type filter includes DEEDS, MORTGAGES and JUDGMENT/LIENS. Date coverage and images not confirmed; official copies $1/page from the office.
+    note: Recorded judgment liens (certified transcripts or abstracts recorded under Idaho Code 10-1110) are in this county's recorder records listed under deeds; court judgments are in the statewide iCourt portal. Washington County's own index has a JUDGMENT/LIENS document type.
