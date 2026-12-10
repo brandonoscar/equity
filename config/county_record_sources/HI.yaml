@@ -1,0 +1,35 @@
+state: HI
+checked_on: 2026-12-10
+note: "Hawaii has no county recorders: all deeds, mortgages and other instruments for every county are recorded with the statewide Bureau of Conveyances (BOC, Dept. of Land and Natural Resources, Honolulu), which runs both the Regular System and the Land Court (registered land, via the BOC's Assistant Registrar). Civil cases are in one unified state Judiciary (four judicial circuits: First = Oahu, Second = Maui/Molokai/Lanai, Third = Hawaii Island, Fifth = Kauai/Niihau) searched statewide through eCourt Kokua. Under HRS 636-3 a money judgment of a Hawaii state court or the U.S. District Court for the District of Hawaii becomes a lien on real property only when a certified copy is recorded in the Bureau of Conveyances (registered land: HRS ch. 501 part II and Land Court Rule 62(e) apply, and only the monetary lien attaches), so recorded judgment liens are in the same BOC index as deeds. Counties administer real property tax only; their property-tax sites show assessments and sales but are not the source of record for instruments. The Judiciary's older Ho'ohiki case search was retired (per Judiciary search results, 2022-04-24); eCourt Kokua replaces it."
+statewide:
+  deeds:
+    name: "Hawaii DLNR Bureau of Conveyances - Document Search & Ordering system (Regular System and Land Court, all counties)"
+    url: "https://bocdataext.hi.wcicloud.com/login.aspx?ReturnUrl=%2f"
+    access: login
+    note: "Online index and images for documents recorded from 1976; BOC pages state documents recorded within the last 60 days are not online (written/email request). Search by grantor/grantee name, TMK (tax map key), Transfer Certificate of Title (Land Court), document number or range, and recording date. Every user must create an account; once registered, searching is free. Images are blurred and watermarked 'not valid' until bought: $1 per page per document by credit card plus service fees, or subscriptions ($50/month plus $3 per document, or unlimited at $1,000/month, plus service fees), per the BOC Online Services page (https://dlnr.hawaii.gov/boc/online-services/). Pre-1976 documents only in the Public Reference Room (1151 Punchbowl St.) or by written request ($35 per document plus $10 processing). An older BOC page (on a dev.dlnr subdomain, under maintenance when fetched) named an 'Online Bulk Index Download System' and 'Online Bulk Image' subscriptions; no current price, format or availability for bulk index/image products was found on the live BOC site (contact listed: dlnr.bc.data@hawaii.gov). boc.ehawaii.gov/LandShark now redirects to this system; a separate boc.ehawaii.gov/docsearch release-check page is still referenced in the BOC FAQ (not tested). No free bulk or open data found."
+  mortgages:
+    name: "Hawaii DLNR Bureau of Conveyances - Document Search & Ordering system (Regular System and Land Court, all counties)"
+    url: "https://bocdataext.hi.wcicloud.com/login.aspx?ReturnUrl=%2f"
+    access: login
+    note: "Same index as deeds: mortgages, assignments and releases (BOC FAQ: instrument code 'R' for releases) are recorded with the BOC. Same account requirement, free search after registration, and per-page/subscription image fees as deeds. No public bulk download confirmed."
+  judgments:
+    name: "Hawaii State Judiciary - eCourt Kokua (statewide case search)"
+    url: "https://www.courts.state.hi.us/legal_references/records/jims_system_availability"
+    access: free_search
+    note: "One statewide search for District Court civil (including small claims, per court structure; not listed separately on the page), Circuit Court civil, Family Court civil, Land Court, Tax Appeal Court and appellate cases, plus criminal and traffic; search by party name (persons and companies), case ID or filing date. Dockets online; documents cost $3 each for 1-30 pages plus $0.10 per page over 30, or a subscription ($125/quarter or $500/year for unlimited downloads per the Judiciary page; one appellate fee table mentions an 'Enhanced' subscription, current terms not confirmed). Documents filed before 2019-10-07 (District civil), 2019-10-28 (Circuit civil), 2019-11-18 (Land Court/Tax Appeal) and 2022-04-25 (Family civil) are not online; confidential and sealed records excluded; public terminals at courthouses view documents free. No bulk data found. The search application linked from the page (jimspss1.courts.state.hi.us, port 8080 over http) refused the automated connection and its https disclaimer page looped on redirects on 2026-12-10, so free/no-login search status is taken from the Judiciary's descriptions (documents, not searches, are listed as paid), not from a successful search. Recorded judgment liens (HRS 636-3) are in the Bureau of Conveyances index under deeds above; BOC FAQ lists instrument code 'NL' (notice of lien) for lien searches."
+counties:
+  "15001":
+    name: Hawaii County
+    note: "Third Judicial Circuit (island of Hawaii). Instruments recorded at the statewide Bureau of Conveyances. County Real Property Tax Division search (assessments, not source of record) listed by the State Land Use Commission links page as a qPublic/Schneider site; not checked."
+  "15003":
+    name: Honolulu County
+    note: "City and County of Honolulu; First Judicial Circuit (Oahu and islands not in another circuit). Instruments recorded at the statewide Bureau of Conveyances (Kalanimoku Building, Honolulu). County Real Property Assessment search shows assessments and sales, not the source of record; not checked."
+  "15005":
+    name: Kalawao County
+    note: "No elected county government: the peninsula (Kalaupapa, Molokai) is under the jurisdiction of the state Department of Health (HRS ch. 326). Instruments are recorded at the statewide Bureau of Conveyances; court cases fall in the Second Judicial Circuit (HRS 603-1 places Molokai in the second circuit). Which county, if any, administers real property tax here was not confirmed."
+  "15007":
+    name: Kauai County
+    note: "Fifth Judicial Circuit (Kauai and Niihau). Instruments recorded at the statewide Bureau of Conveyances. Kauai's Real Property Tax site (kauaipropertytax.com per kauai.gov) offers owner-history and sales search for assessments, not the source of record; not checked."
+  "15009":
+    name: Maui County
+    note: "Second Judicial Circuit (Maui, Molokai, Lanai, Kahoolawe, Molokini). Instruments recorded at the statewide Bureau of Conveyances. County Real Property Tax search (assessments, sales lists) is not the source of record; mauicounty.gov returned HTTP 403 to automated fetching on 2026-12-10."
