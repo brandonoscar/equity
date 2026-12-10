@@ -85,6 +85,10 @@ Facts and how each is computed (days are calendar days, later date minus earlier
   homestead_exemption_on_parcel  per parcel linked to a person that way (any land use): yes
                              when its latest assessment year with a homestead value says
                              homestead; no row when no year has a value
+  owner_mailing_address_is_situs  per parcel linked to a person that way: yes when a roll
+                             owner listed for it has a mailing address with the parcel's situs
+                             street line and ZIP; no when none of its owners with a mailing
+                             address does; no row without a situs or any owner mailing address
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released,
@@ -537,6 +541,20 @@ GROUP BY h.debt_uid, h.sos_id, h.how, x.debt_kind, x.debt_on, f.formed_on;
 # A debtor's own address (street line and ZIP) is the situs address of a parcel owned by one of
 # the debtor's companies (entities.debtor_company_parcels, auto rule): the debtor may live or
 # work in property held in the company's name.
+# Per parcel linked to a person at confirmed level: whether a roll owner listed for it has the
+# parcel's own situs address as mailing address (same street line and ZIP, resolve.addr).
+OWNER_SITUS_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.owner_mailing_address_is_situs' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'owner_mailing_address_is_situs' AS fact,
+       bool_or(mail_key = situs_key) AS value_bool,
+       list_concat([parcel_uid], list(DISTINCT party_id ORDER BY party_id)) AS citations
+FROM owners
+WHERE coalesce(owner_basis, 'roll') = 'roll' AND situs_key IS NOT NULL AND mail_key IS NOT NULL
+  AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
+GROUP BY parcel_uid;
+"""
+
 COMPANY_SITUS_SQL = """
 INSERT INTO df_rows BY NAME
 SELECT DISTINCT 'derived_facts.debtor_address_at_company_parcel' AS rule_id,
@@ -1235,6 +1253,8 @@ def compute(
         con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
+    if _table_exists(con, "owners"):
+        con.execute(OWNER_SITUS_SQL)
     if court_sources:
         _view(con, "df_jlf", lake, court_sources, "judgment_lien_filing", JLF_COLS)
         recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)

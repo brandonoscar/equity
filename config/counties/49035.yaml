@@ -24,6 +24,8 @@ fields:
   total_value: total_full_mkt
   assessed_value: taxable_value
   tax_year: tax_year
+  year_built: year_built         # 0 on land (read as no value)
+  residential_units: num_housing_units
 extra_pii: [care_of, own_citystate]
 value_basis: "full_mkt_total_land / full_mkt_total_bldg / total_full_mkt are the Assessor's full market values for tax_year ('2026' on every row on 2026-11-24). assessed_value is taxable_value: market value less Utah's 45% primary-residential exemption (324,885 = 55% of 590,700 on a sampled home). total_assessed (equal to total_full_mkt on sampled rows) and the 'adjusted' columns are not mapped. care_of and own_citystate are not mapped (city and state in one field without the ZIP, which is mapped from own_zip)."
 terms:

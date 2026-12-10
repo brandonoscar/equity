@@ -59,6 +59,8 @@ import yaml
 from equity.adapters.arcgis import ArcGISQuery, fetch_all, get_json
 from equity.adapters.arcgis_adapter import ArcGISCountyAdapter
 from equity.adapters.base import Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.building import PARCEL_COLUMNS as BUILDING_COLUMNS
+from equity.adapters.building import parcel_facts
 from equity.adapters.http import PoliteClient
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
@@ -76,7 +78,8 @@ CANONICAL = (
     "total_value", "assessed_value", "tax_year", "deed_book", "deed_page", "deed_ref",
     "deed_number", "deed_date", "deed_type", "situs_line1", "situs_full", "situs_city",
     "situs_state", "situs_zip", "owner_type", "homestead", "land_use_code", "land_use_desc",
-    "zoning",
+    "zoning", "year_built", "effective_year_built", "living_sqft", "building_count",
+    "residential_units", "land_sqft", "census_block",
 )  # fmt: skip
 VALUE_FIELDS = ("land_value", "bldg_value", "total_value", "assessed_value")
 # Situs addresses are often the owner's home: pseudonymized in fixtures like mailing addresses.
@@ -764,7 +767,8 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             yield ctx.fact("parcel", parcel_uid=uid, parid_raw=local_id, situs_address_id=situs_id,
                            land_use_code=_text(self._get(a, "land_use_code")),
                            land_use_desc=_text(self._get(a, "land_use_desc")),
-                           zoning=_text(self._get(a, "zoning")))  # fmt: skip
+                           zoning=_text(self._get(a, "zoning")),
+                           **self._building(a, observed))  # fmt: skip
             addr = self._address(a)
             if addr is not None:
                 yield NormalizedRow("address", addr)
@@ -801,6 +805,18 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                                    valid_from=start,
                                    homestead=parse_homestead(self._get(a, "homestead")),
                                    **values)  # fmt: skip
+
+    def _building(self, a: Mapping[str, Any], observed: date) -> dict[str, Any]:
+        """Building and land facts (equity.adapters.building) from the mapped fields. A year
+        built is checked against the roll's tax year, or the retrieval year without one."""
+        year_raw = _text(self._get(a, "tax_year"))
+        year = (
+            int(year_raw.split(".")[0]) if year_raw and year_raw.split(".")[0].isdigit() else None
+        )
+        return parcel_facts(
+            roll_year=year or observed.year,
+            **{f"{c}_raw": self._get(a, c) for c in BUILDING_COLUMNS},
+        )
 
     def _deed(self, a: Mapping[str, Any]) -> tuple[str | None, str | None]:
         book, page = _text(self._get(a, "deed_book")), _text(self._get(a, "deed_page"))

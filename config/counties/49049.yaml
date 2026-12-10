@@ -26,6 +26,8 @@ fields:
   total_value: MKT_CUR_VALUE
   tax_year: ASMT_YEAR
   land_use_desc: PROP_TYPE_DESCR
+  year_built: YEARBLT_RES        # residential year built (0 or blank on land and non-residential)
+  living_sqft: GLA_RES           # residential gross living area
 extra_pii: [CARE_NAME, OWN_FULL_ADDRESS, SITE_FULL_ADDRESS]
 value_basis: "MKT_LAND_VALUE / MKT_IMP_VALUE / MKT_CUR_VALUE = County Assessor market values for ASMT_YEAR (2027 on 2026-11-23); Utah taxes primary residences at 55% of market value (Utah Code 59-2-103), so taxable value is lower for homes. MKT_PRV_VAL (prior year) and VESTING_DOC (last vesting document, 'number-year') are not mapped."
 terms:

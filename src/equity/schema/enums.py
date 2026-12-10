@@ -384,6 +384,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "company_formed_after_debt",
         "debtor_address_at_company_parcel",
         "homestead_exemption_on_parcel",
+        "owner_mailing_address_is_situs",
         "grantee_resold_days_after",
         "company_control_people",
         "obligor_class",

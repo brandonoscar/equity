@@ -295,6 +295,7 @@ As-of query pattern: `valid_from <= :d AND (valid_to IS NULL OR valid_to > :d) A
 |---|---|---|
 | `parcel` | `parcel_uid` (`54061-01-01-1`), `jurisdiction`, `dist`, `map`, `parcel`, `subparcel`, `parid_raw` | identity only |
 | `parcel_geometry` | `parcel_uid`, `geom` (GEOMETRY, EPSG:4326), `acres`, `valid_from/to`, + provenance | DuckDB spatial |
+| `facility` | `facility_uid` (`eia-plant:<code>`), `facility_kind` (power_plant), `facility_name`, `operator_sos_id`, `operator_name`, `business_sos_id`, `address_id`, `county_fips`, `latitude`, `longitude`, `naics`, `sector`, `capacity_mw`, `valid_from/to`, + provenance | a physical site a register names, with its published coordinates and operator; from us.eia.form860 (power plants) |
 | `parcel_assessment` | `parcel_uid`, `tax_year`, `appraised_land`, `appraised_bldg`, `appraised_total`, `assessed_value` (if published), `class`, + provenance | tax year is the valid-time key |
 | `ownership_period` | `parcel_uid`, `party_id`, `owner_seq`, `pct_owned`, `life_estate`, `survivorship`, `marital_status_raw`, `deed_book`, `deed_page`, `sale_price`, `warranty_type`, `valid_from` (Date From), `valid_to` (Date Thru), + provenance | ParcelWeb history and statewide/assessor snapshots |
 

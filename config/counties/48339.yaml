@@ -15,6 +15,8 @@ fields:
   mail_full: ownerAddress   # '7806 WOODED WAY DR SPRING TX 77389-4159': no commas, so kept whole as the line
   situs_full: situs         # '26082 KINGS MILL LN, KINGWOOD TX 77339': one comma, so kept whole as the line
   land_use_code: stateCd    # Comptroller state property category (A1, C3 ...)
+  year_built: imprvActualYearBuilt   # main improvement's actual year built
+  living_sqft: imprvMainArea          # main improvement area (living area in the CAD roll)
 value_basis: "The layer carries no value fields; pYear (2027 on every row on 2026-11-24) is not mapped. No assessment facts are emitted. exemptions (e.g. 'HS,OV65') is not mapped."
 terms:
   url: https://www.arcgis.com/home/item.html?id=44060ff2f5d94a2381f4c8f52ded3c34

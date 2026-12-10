@@ -121,9 +121,11 @@ def lake(tmp_path: Path) -> Path:
     _write(o / "owner_snapshot" / "0.parquet", [
         {"parcel_uid": p, "party_id": who, "source_id": "zz.parcels",
          "observed_on": "2026-11-25"} for p, who, _ in lots])  # fmt: skip
-    # SMITH HOLDINGS' 36061-5 sits at JOHN A SMITH's own address.
+    # SMITH HOLDINGS' 36061-5 sits at JOHN A SMITH's own address; so does his own 36061-1,
+    # and ACME's 36061-4 sits at MAIN while its owner's mail goes to 1 FAR RD.
     _write(o / "parcel" / "0.parquet", [
-        {"parcel_uid": p, "situs_address_id": "m1" if p == "36061-5" else None,
+        {"parcel_uid": p, "situs_address_id": "m1" if p in ("36061-5", "36061-1", "36061-4")
+         else None,
          "source_id": "zz.parcels", "land_use_code": code} for p, _, code in lots])  # fmt: skip
     _write(o / "parcel_assessment" / "0.parquet", [
         {"parcel_uid": "36061-1", "tax_year": 2024, "appraised_total": 1.0, "homestead": False},
@@ -512,6 +514,24 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "homestead_exemption_on_parcel",
             yes=False,
             cites=("36061-5",),
+        ),
+        # 36061-1's owner SMITH JOHN A has its situs (MAIN, 10001) as mailing address.
+        F(
+            "owner_mailing_address_is_situs",
+            ("parcel", "36061-1"),
+            None,
+            "owner_mailing_address_is_situs",
+            yes=True,
+            cites=("36061-1", "o1"),
+        ),
+        # 36061-4 sits at MAIN, but ACME's tax bill goes to 1 FAR RD.
+        F(
+            "owner_mailing_address_is_situs",
+            ("parcel", "36061-4"),
+            None,
+            "owner_mailing_address_is_situs",
+            yes=False,
+            cites=("36061-4", "o4"),
         ),
         # SMITH HOLDINGS, k1's grantee, grants 36061-2 on (k5) 273 days later.
         F(
@@ -963,7 +983,8 @@ def test_facts_whose_inputs_a_run_lacks_give_no_rows(lake: Path, tmp_path: Path,
     assert facts == {"lien_age_days", "instrument_unmatched", "residential_parcels_owned",
                      "counties_with_parcels", "homestead_exemption_parcels",
                      "name_frequency_in_state", "owner_tenancy",
-                     "homestead_exemption_on_parcel"}  # fmt: skip
+                     "homestead_exemption_on_parcel",
+                     "owner_mailing_address_is_situs"}  # fmt: skip
 
 
 def test_obligor_class_reads_the_names_words() -> None:

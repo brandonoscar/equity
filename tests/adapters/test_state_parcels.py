@@ -651,6 +651,25 @@ def test_land_use_and_zoning_reach_the_parcel_rows(tmp_path: Path) -> None:
     ) == (None, None, None)
 
 
+def test_building_facts_reach_the_parcel_rows(tmp_path: Path) -> None:
+    fields = {"parcel_id": "PID", "tax_year": "TY", "year_built": "YB", "living_sqft": "LA",
+              "residential_units": "U", "land_sqft": "LS", "building_count": "BC"}  # fmt: skip
+    cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"}))
+    assert {"YB", "LA", "U"} <= set(cfg.source_fields)
+    out = _rows(adapter_for(cfg), [
+        {"OID": 1, "PID": "1", "TY": "2026", "YB": 1964, "LA": 3734.4, "U": "2", "LS": 8712,
+         "BC": 1},
+        {"OID": 2, "PID": "2", "TY": "2026", "YB": 0, "LA": 0, "U": "1.5", "LS": -5,
+         "BC": None},
+        {"OID": 3, "PID": "3", "TY": "2026", "YB": 2028}])  # fmt: skip
+    parcels = {r["parid_raw"]: r for t, r in out if t == "parcel"}
+    cols = ("year_built", "living_sqft", "residential_units", "land_sqft", "building_count")
+    assert tuple(parcels["1"][c] for c in cols) == (1964, 3734, 2, 8712, 1)
+    assert tuple(parcels["2"][c] for c in cols) == (None, 0, None, None, None)
+    assert parcels["3"]["year_built"] is None  # later than the roll year + 1
+    assert parcels["3"]["census_block"] is None  # not mapped
+
+
 def test_owner_name_parts_in_separate_fields_are_joined(tmp_path: Path) -> None:
     fields = {"parcel_id": "PID", "owner1": {"join": ["LAST", "FIRST"]}, "mail_line1": "M1"}
     cfg = load_config(_cfg(tmp_path, fields=fields, county={"constant": "001"}))

@@ -4,8 +4,9 @@ its street address, county and operating utility) and the owners of jointly or t
 owned generators (~5.7k ownership rows, with each owner's address and percent owned).
 
 Read from the current year's zip (xls/eia860YYYY.zip on the EIA-860 page, ~24 MB; the
-sheets 1___Utility_YYYYY.xlsx, 2___Plant_YYYYY.xlsx and 4___Owner_YYYYY.xlsx; the generator,
-wind, solar, storage and environmental sheets are not read). Earlier years sit under
+sheets 1___Utility_YYYYY.xlsx, 2___Plant_YYYYY.xlsx, 4___Owner_YYYYY.xlsx and the Operating
+sheet of 3_1_Generator_YYYYY.xlsx, summed per plant; the wind, solar, storage and environmental
+sheets are not read). Earlier years sit under
 /archive/, which eia.gov's robots.txt disallows, so only the current release is read; the
 early-release (ER) zip is not read.
 
@@ -19,6 +20,11 @@ What is emitted, from existing tables only:
   report year (as for utilities); holders (role 'other'): the operating utility (title
   OPERATOR, at the utility's address) and each owner of a generator at the plant (title
   OWNER, at the owner's address).
+- a facility (facility_kind power_plant, facility_uid eia-plant:<code>) for the same plant:
+  its latitude and longitude as published, county, NAICS code and sector name, the operating
+  utility (operator_sos_id EIA-UTIL:<id>), the plant's business row, and capacity_mw = the sum
+  of Nameplate Capacity (MW) over the plant's operating generators (null when the release has
+  no generator sheet or no operating generator for it).
 - address: normalized U.S. addresses.
 
 The workbooks are read with the standard library (equity.adapters.person_lists.xlsx_rows).
@@ -91,6 +97,7 @@ def read_860(zf: zipfile.ZipFile, limit: int | None = None) -> dict[str, list[di
     utilities = sheet(zf, "1___Utility")
     plants = sheet(zf, "2___Plant")
     owners = sheet(zf, "4___Owner")
+    capacity = operating_mw(zf)
     if limit is not None:
         utilities, plants = utilities[:limit], plants[:limit]
     by_plant: dict[str, list[dict[str, str]]] = defaultdict(list)
@@ -98,9 +105,37 @@ def read_860(zf: zipfile.ZipFile, limit: int | None = None) -> dict[str, list[di
     for o in owners:
         if o.get("Plant Code") in wanted:
             by_plant[o["Plant Code"]].append(o)
-    return {"utilities": utilities,
-            "plants": [{**p, "owners": by_plant.get(p.get("Plant Code", ""), [])}
-                       for p in plants]}  # fmt: skip
+    out = []
+    for p in plants:
+        row: dict[str, Any] = {**p, "owners": by_plant.get(p.get("Plant Code", ""), [])}
+        if (mw := capacity.get(p.get("Plant Code", ""))) is not None:
+            row["Operating Nameplate Capacity (MW)"] = mw
+        out.append(row)
+    return {"utilities": utilities, "plants": out}
+
+
+def operating_mw(zf: zipfile.ZipFile) -> dict[str, str]:
+    """Plant code -> the sum of Nameplate Capacity (MW) over its generators on the Operating
+    sheet (the largest sheet of 3_1_Generator), as text with three decimals; empty when the
+    release has no generator workbook."""
+    try:
+        rows = sheet(zf, "3_1_Generator")
+    except KeyError:
+        return {}
+    total: dict[str, float] = defaultdict(float)
+    for r in rows:
+        code, mw = r.get("Plant Code"), _number(r.get("Nameplate Capacity (MW)"))
+        if code and mw is not None and mw >= 0:
+            total[code] += mw
+    return {k: f"{v:.3f}" for k, v in total.items()}
+
+
+def _number(value: Any) -> float | None:
+    try:
+        out = float(str(value).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+    return out if out == out else None  # NaN
 
 
 def place(st: str | None, county: str | None) -> str:
@@ -112,9 +147,18 @@ def place(st: str | None, county: str | None) -> str:
     return jurisdiction(st)
 
 
+def _degrees(value: Any, bound: float) -> float | None:
+    """A published coordinate, rounded to six decimals (about 0.1 m); none outside +/- bound
+    or at exactly 0 (the register's blank)."""
+    v = _number(value)
+    if v is None or v == 0 or abs(v) > bound:
+        return None
+    return round(v, 6)
+
+
 class EIA860(Adapter):
     source_id: ClassVar[str] = "us.eia.form860"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = (*NAMES, *STREETS)
 
@@ -217,11 +261,24 @@ class EIA860(Adapter):
                     holders.append(Holder("other", "OWNER", owner, address(
                         o.get("Owner Street Address"), o.get("Owner City"), o.get("Owner State"),
                         o.get("Owner Zip"))))  # fmt: skip
+            situs = address(pl.get("Street Address"), pl.get("City"), st, pl.get("Zip"))
             yield from emit_business(
                 ctx, source_id=self.source_id, sos_id=f"EIA-PLANT:{code}", name=name,
-                valid_from=start, principal=address(pl.get("Street Address"), pl.get("City"), st,
-                                                    pl.get("Zip")),
-                holders=holders,
+                valid_from=start, principal=situs, holders=holders,
+            )  # fmt: skip
+            uid = text(pl.get("Utility ID"))
+            county = ctx.jurisdiction if len(ctx.jurisdiction) == 5 else None
+            yield ctx.fact(
+                "facility", facility_uid=f"eia-plant:{code}", facility_kind="power_plant",
+                facility_name=name, operator_sos_id=f"EIA-UTIL:{uid}" if uid else None,
+                operator_name=text(pl.get("Utility Name")), business_sos_id=f"EIA-PLANT:{code}",
+                address_id=None if situs is None else situs["address_id"], county_fips=county,
+                latitude=_degrees(pl.get("Latitude"), 90.0),
+                longitude=_degrees(pl.get("Longitude"), 180.0),
+                naics=text(pl.get("Primary Purpose (NAICS Code)")),
+                sector=text(pl.get("Sector Name")),
+                capacity_mw=_number(pl.get("Operating Nameplate Capacity (MW)")),
+                valid_from=start, valid_to=None,
             )  # fmt: skip
 
     def health(self) -> HealthReport:

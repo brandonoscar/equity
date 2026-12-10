@@ -28,6 +28,7 @@ fields:
   deed_page: DeededPage
   land_use_code: PropertyClass
   land_use_desc: SubClass
+  building_count: FullBuildingCount
 extra_pii: [MailOwnerName]
 value_basis: "FullLandValue / FullTotalValue = Assessor full value before exemptions (Iowa assesses at 100% of market value); AssessedTotalValue = full value less exemptions (ExemptLand/Building/Dwelling); TaxableTotalValue (after the state rollback) and Gross/NetTaxes are not mapped. TaxYear is 2026 on every row on 2026-11-24 (mapped as published). bldg_value is not mapped: buildings are split into FullBuildingValue and FullDwellingValue. Homestead is 0 or null on every row, so it is not mapped. MailOwnerName (the tax-statement addressee) is kept out as PII."
 terms:
