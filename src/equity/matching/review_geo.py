@@ -39,7 +39,7 @@ from typing import Any
 import duckdb
 
 from equity.adapters.http import PoliteClient
-from equity.geocode import BATCH, Geocoded, batches, geocode_batch
+from equity.geocode import BATCH, COLUMNS, PLACEHOLDERS, VINTAGE, Geocoded, batches, geocode_batch
 from equity.matching.resolve import DERIVED
 from equity.suppression import export_csv
 
@@ -78,16 +78,12 @@ def _append_cache(derived: Path, results: Sequence[Geocoded]) -> None:
     path = derived / CACHE
     derived.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute(
-        "CREATE TABLE g (key VARCHAR, match VARCHAR, match_type VARCHAR, line1 VARCHAR, "
-        "city VARCHAR, state VARCHAR, zip5 VARCHAR, lon DOUBLE, lat DOUBLE, "
-        "tiger_line_id VARCHAR, side VARCHAR, geocoded_on DATE)"
-    )
-    if path.exists():
-        con.execute(f"INSERT INTO g SELECT * FROM '{path.as_posix()}'")  # noqa: S608
+    con.execute(f"CREATE TABLE g ({COLUMNS.replace('address_id VARCHAR', 'key VARCHAR', 1)})")
+    if path.exists():  # an older cache may lack the geography columns
+        con.execute(f"INSERT INTO g BY NAME SELECT * FROM '{path.as_posix()}'")  # noqa: S608
     today = datetime.now(UTC).date()
-    con.executemany("INSERT INTO g VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    [(*vars(r).values(), today) for r in results])  # fmt: skip
+    con.executemany(f"INSERT INTO g VALUES ({PLACEHOLDERS})",  # noqa: S608
+                    [(*vars(r).values(), VINTAGE, today) for r in results])  # fmt: skip
     tmp = path.with_suffix(".tmp.parquet")
     con.execute(f"COPY (SELECT * FROM g ORDER BY key) TO '{tmp.as_posix()}' (FORMAT parquet)")  # noqa: S608
     tmp.replace(path)

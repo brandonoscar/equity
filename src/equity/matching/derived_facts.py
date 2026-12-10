@@ -89,6 +89,14 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              owner listed for it has a mailing address with the parcel's situs
                              street line and ZIP; no when none of its owners with a mailing
                              address does; no row without a situs or any owner mailing address
+  parcel_census_tract        per parcel linked to a person that way: the 2020 census tract
+                             (11-digit GEOID) the Census geocoder (equity.geocode) places the
+                             parcel's situs address in; only when the parcel has one situs
+                             address, the geocoder matched it, and the matched county is the
+                             parcel's own county (its id before '-')
+  nearest_power_plant_km     per parcel placed that way: great-circle km from the geocoded
+                             point to the nearest EIA-860 plant (facility, power_plant) within
+                             100 km; no row when none is that close
   counties_with_parcels      distinct county prefixes (parcel id before '-') of those parcels
   judgments_against / judgments_satisfied  per person: debts with legal_form court_judgment
                              naming one of the person's parties; of those, released,
@@ -217,6 +225,15 @@ SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DAT
 ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid_to": "DATE"}
 BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
 MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
+SITUS_COLS = {"parcel_uid": V, "situs_address_id": V, "superseded_at": "TIMESTAMPTZ"}
+GEO_COLS = {"address_id": V, "match": V, "county_fips": V, "tract_geoid": V, "lon": "DOUBLE",
+            "lat": "DOUBLE"}  # fmt: skip
+FAC_COLS = {"facility_uid": V, "facility_kind": V, "latitude": "DOUBLE", "longitude": "DOUBLE",
+            "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
+# National inputs read whenever the lake has them: the Census geocoder's answers
+# (equity.geocode) and the EIA-860 plants.
+GEOCODER = ("us.census.geocoder", "address_geocode")
+PLANTS = ("us.eia.form860", "facility")
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
 
@@ -553,6 +570,57 @@ FROM owners
 WHERE coalesce(owner_basis, 'roll') = 'roll' AND situs_key IS NOT NULL AND mail_key IS NOT NULL
   AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)
 GROUP BY parcel_uid;
+"""
+
+# Per parcel linked to a person at confirmed level: where the Census geocoder puts its situs
+# address, kept only when the parcel has one situs address and the geocoder's county is the
+# parcel's own (a street with no city or ZIP can match a same-named street elsewhere).
+PLACE_SQL = """
+CREATE OR REPLACE TEMP TABLE df_place AS
+SELECT s.parcel_uid, min(g.address_id) AS address_id, any_value(g.tract_geoid) AS tract,
+       any_value(g.lon) AS lon, any_value(g.lat) AS lat
+FROM (SELECT DISTINCT parcel_uid, situs_address_id FROM df_situs
+      WHERE superseded_at IS NULL AND situs_address_id IS NOT NULL
+        AND parcel_uid IN (SELECT parcel_uid FROM df_person_lot)) s
+JOIN (SELECT DISTINCT address_id, match, county_fips, tract_geoid, lon, lat FROM df_geo) g
+  ON g.address_id = s.situs_address_id
+WHERE g.match = 'Match' AND g.county_fips = split_part(s.parcel_uid, '-', 1)
+  AND g.lon IS NOT NULL AND g.lat IS NOT NULL
+  AND s.parcel_uid IN (SELECT parcel_uid FROM df_situs WHERE superseded_at IS NULL
+                       AND situs_address_id IS NOT NULL
+                       GROUP BY parcel_uid HAVING count(DISTINCT situs_address_id) = 1)
+GROUP BY s.parcel_uid
+HAVING count(*) = 1;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_census_tract' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'parcel_census_tract' AS fact, tract AS value_text,
+       [parcel_uid, address_id] AS citations
+FROM df_place WHERE tract IS NOT NULL;
+"""
+
+# Great-circle distance (mean Earth radius 6371.0088 km) from each placed parcel to the nearest
+# current EIA-860 plant within 100 km; ties go to the lower facility_uid.
+NEAREST_PLANT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.nearest_power_plant_km' AS rule_id, 'parcel' AS subject_kind,
+       parcel_uid AS subject_id, 'facility' AS related_kind, facility_uid AS related_id,
+       'nearest_power_plant_km' AS fact, round(km, 3) AS value_num,
+       [parcel_uid, address_id, facility_uid] AS citations
+FROM (
+    SELECT p.parcel_uid, p.address_id, f.facility_uid,
+           2 * 6371.0088 * asin(sqrt(
+               pow(sin(radians(f.latitude - p.lat) / 2), 2)
+               + cos(radians(p.lat)) * cos(radians(f.latitude))
+                 * pow(sin(radians(f.longitude - p.lon) / 2), 2))) AS km
+    FROM df_place p
+    JOIN (SELECT DISTINCT facility_uid, latitude, longitude FROM df_fac
+          WHERE superseded_at IS NULL AND facility_kind = 'power_plant'
+            AND latitude IS NOT NULL AND longitude IS NOT NULL) f
+      ON abs(f.latitude - p.lat) <= 1
+     AND abs(f.longitude - p.lon) <= 1 / greatest(cos(radians(p.lat)), 0.1)
+)
+WHERE km <= 100
+QUALIFY row_number() OVER (PARTITION BY parcel_uid ORDER BY km, facility_uid) = 1;
 """
 
 COMPANY_SITUS_SQL = """
@@ -1255,6 +1323,11 @@ def compute(
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
     if _table_exists(con, "owners"):
         con.execute(OWNER_SITUS_SQL)
+    _view(con, "df_situs", lake, owner_sources, "parcel", SITUS_COLS)
+    _view(con, "df_geo", lake, [GEOCODER[0]], GEOCODER[1], GEO_COLS)
+    con.execute(PLACE_SQL)
+    _view(con, "df_fac", lake, [PLANTS[0]], PLANTS[1], FAC_COLS)
+    con.execute(NEAREST_PLANT_SQL)
     if court_sources:
         _view(con, "df_jlf", lake, court_sources, "judgment_lien_filing", JLF_COLS)
         recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)

@@ -342,6 +342,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "case",
         "sale",
         "business",
+        "facility",
     ),
     ("derived_fact", "fact"): (
         "deed_days_after_suit_filed",
@@ -385,6 +386,8 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "debtor_address_at_company_parcel",
         "homestead_exemption_on_parcel",
         "owner_mailing_address_is_situs",
+        "parcel_census_tract",
+        "nearest_power_plant_km",
         "grantee_resold_days_after",
         "company_control_people",
         "obligor_class",

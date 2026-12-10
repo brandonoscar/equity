@@ -1426,3 +1426,45 @@ def test_ucc_filings_past_their_lapse_date(lake: Path, tmp_path: Path, config: N
     ).fetchall()
     # counted: the same debtor's open u2 is an open claim (u3 is released, u4 names no one)
     assert found == [("u1", True, 1 if counted else 0)]
+
+
+def test_geocoded_parcels_get_a_tract_and_the_nearest_plant(lake: Path, tmp_path: Path,
+                                                            config: None) -> None:  # fmt: skip
+    """m1 (MAIN, 10001) geocodes inside 36061; a plant 1.4 km away is nearest, one 40 km away
+    is not, and one 150 km away is out of range. 36047-3's situs m4 geocodes into 36061, not
+    its own county 36047, so it is not placed."""
+    _write(lake / "zz.parcels2" / "parcel" / "9.parquet", [
+        {"parcel_uid": "36047-3", "situs_address_id": "m4", "source_id": "zz.parcels2",
+         "land_use_code": None}])  # fmt: skip
+    gc = lake / "us.census.geocoder" / "address_geocode"
+    _write(gc / "00000.parquet", [
+        {"address_id": "m1", "match": "Match", "county_fips": "36061",
+         "tract_geoid": "36061000100", "lon": -73.99, "lat": 40.75},
+        {"address_id": "m4", "match": "Match", "county_fips": "36061",
+         "tract_geoid": "36061000200", "lon": -73.95, "lat": 40.65},
+    ])  # fmt: skip
+    _write(lake / "us.eia.form860" / "facility" / "0.parquet", [
+        {"facility_uid": f"eia-plant:{u}", "facility_kind": "power_plant", "latitude": la,
+         "longitude": lo, "superseded_at": None}
+        for u, la, lo in (("2", 40.76, -73.98), ("1", 40.75, -73.52), ("3", 42.10, -73.99))
+    ])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = (
+        duckdb.connect()
+        .execute(
+            "SELECT subject_id, fact, value_text, value_num, related_id, "
+            "CAST(citations AS VARCHAR) "
+            f"FROM '{out.as_posix()}/derived_fact.parquet' "
+            "WHERE fact IN ('parcel_census_tract', 'nearest_power_plant_km') ORDER BY ALL"
+        )
+        .fetchall()
+    )
+    placed = sorted({r[0] for r in rows})
+    assert "36061-1" in placed and all(p.startswith("36061-") for p in placed)
+    for uid in placed:
+        assert (uid, "parcel_census_tract", "36061000100", None, None,
+                f'["{uid}","m1"]') in rows  # fmt: skip
+        (near,) = [r for r in rows if r[0] == uid and r[1] == "nearest_power_plant_km"]
+        assert near[4] == "eia-plant:2" and near[3] == pytest.approx(1.4, abs=0.1)
+        assert near[5] == f'["{uid}","m1","eia-plant:2"]'
