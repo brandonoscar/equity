@@ -1,0 +1,44 @@
+# Judgment screens: search settings applied by equity.search.judgments (CLI --judgments, MCP
+# judgments) to the ranked list, never stored and never facts. Each screen reads a stored fact
+# and, when it trips, leaves the row out with a stated reason; include_screened
+# (--include-screened) keeps such rows and shows the reasons. Nothing here says a judgment is
+# paid or worthless: a screen only says where the list should not spend attention first.
+# The owner sets these; while status is draft, the screens are labelled DRAFT.
+status: draft
+approved_by: null
+
+# One row per judgment: the best parcel (highest recoverable, then value) and the count of
+# parcels its name matched (parcels_matched). false: one row per matched parcel, as stored.
+per_judgment: true
+
+# National defendant: judgments against the same debtor name (name_key) in district courts of
+# at least this many federal circuits (court_judgments.court_id; 28 U.S.C. 41). A debtor that
+# loses across the country is a large operating company (a retailer, bank or railroad) that
+# is insured, solvent or already paid, and its name matches unrelated owners. Circuits, not
+# courts: a regional business sued in neighbouring districts stays in. Checked 2026-12-10:
+# every hand-verified lead of 2026-12-07 was in 1 or 2 circuits (Ross Island Sand & Gravel:
+# 3 courts, 1 circuit); Target 10 circuits, Home Depot 8, Conrail 6, Southland 6, JPMorgan
+# Chase Bank 5, Avis 4. null: screen off.
+national_defendant_min_circuits: 3
+
+# Stale: a judgment at least this many years old in a state with no confirmed rule
+# (config/sol.yaml). Without a confirmed rule its last day to enforce is unknown and it is
+# kept; this screen sets such old ones aside until the state's rule is confirmed (a confirmed
+# rule decides it instead). null: screen off.
+stale_years_without_rule: 20
+
+# Government debtor: the debtor name matches search_index.GOVERNMENT (city, county, state,
+# authority, school district, ...). Collecting from a public body runs through
+# appropriations, not property. false: screen off.
+government_debtor: true
+# More public-body words for debtors (regex, on the upper-case name), beyond GOVERNMENT:
+# foreign states and public authorities seen in the 2026-12-10 ranking.
+government_words: '\bGOVERNMENT OF\b|\bREPUBLIC OF\b|\bKINGDOM OF\b|\bMINISTRY OF\b|\bAUTHORITY\b'
+
+# Amount suspect: a nature-of-suit code (per source) whose cases rarely carry money damages,
+# with the amount at or above which the stored amount is set aside as a likely data error.
+# Checked 2026-12-07: FJC suit 446 (ADA, other; Title III gives no damages) rows of $4.5M and
+# $7.7M were 1000x errors (IATB LLC, Clayton Capital Assets LLC). {}: screen off.
+suspect_amount_suits:
+  us.fjc.idb.direct.civil_judgments: {"446": 100000}
+  us.fjc.idb.civil_judgments: {"446": 100000}

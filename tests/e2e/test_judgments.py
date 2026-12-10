@@ -417,3 +417,50 @@ def test_collect_grade_money_judgments_only() -> None:
     assert money(**fjc, nature_of_suit="220") == "fail"  # foreclosure
     assert money(**fjc, nature_of_suit="210") == "fail"  # land condemnation
     assert money(**fjc, nature_of_suit="190") == "pass"  # other contract
+
+
+def test_judgment_screens(court: Any) -> None:
+    """The ranking's DRAFT screens (config/judgment_screens.yaml): one row per judgment with
+    the count of parcels its name matched; a name that lost in many courts, an old judgment
+    in a state with no confirmed rule and a public-body debtor are set aside with a reason,
+    and kept (reasons shown) when asked."""
+    from equity.search import judgment_screens, screen_reasons
+
+    cfg = judgment_screens()
+    assert cfg["status"] == "draft" and cfg["per_judgment"] is True
+    rows = search.judgments(court, "FL", grades=("A", "B", "C"))
+    refs = [r["judgment_ref"] for r in rows]
+    assert len(refs) == len(set(refs)) and rows
+    assert all(r["screened"] == [] and r["parcels_matched"] >= 1 for r in rows)
+    assert all(r["debtor_courts"] == 1 for r in rows)  # each name lost in one court here
+    assert all(r["debtor_circuits"] == 0 for r in rows)  # a state court: no federal circuit
+    strict = {**cfg, "national_defendant_min_circuits": 0}
+    assert search.judgments(court, "FL", grades=("A", "B", "C"), screens=strict) == []
+    kept = search.judgments(court, "FL", grades=("A", "B", "C"), screens=strict,
+                            include_screened=True)  # fmt: skip
+    assert [r["judgment_ref"] for r in kept] == refs
+    assert all(r["screened"][0].startswith("national defendant: judgments against this name "
+                                           "in 1 courts across 0 federal circuits")
+               for r in kept)  # fmt: skip
+    today = date(2026, 12, 10)
+    old = {"recorded_on": date(1995, 2, 28), "state": "PA", "enforce_until": None,
+           "debtor_courts": 1, "debtor_circuits": 1,
+           "debtor_name": "TESTOWNER WIDGETS INC"}  # fmt: skip
+    assert screen_reasons(old, cfg, today)[0].startswith("stale: 32 years old")
+    assert screen_reasons({**old, "enforce_until": date(2030, 1, 1)}, cfg, today) == []
+    assert screen_reasons({**old, "recorded_on": date(2015, 1, 1)}, cfg, today) == []
+    two = {**old, "recorded_on": date(2015, 1, 1), "debtor_courts": 3, "debtor_circuits": 2}
+    assert screen_reasons(two, cfg, today) == []  # a regional business: neighbouring districts
+    assert screen_reasons({**old, "recorded_on": date(2015, 1, 1), "debtor_circuits": 3}, cfg,
+                          today)[0].startswith("national defendant")  # fmt: skip
+    gov = {**old, "recorded_on": date(2020, 1, 1), "debtor_name": "CITY OF TESTOWNER"}
+    assert screen_reasons(gov, cfg, today) == ["government debtor: the name reads as a public body"]
+    assert screen_reasons({**gov, "debtor_name": "GOVERNMENT OF TESTLAND"}, cfg, today)
+    ada = {**gov, "debtor_name": "TESTOWNER PLAZA LLC", "nature_of_suit": "446",
+           "source_id": "us.fjc.idb.direct.civil_judgments", "amount": 4512000}  # fmt: skip
+    assert screen_reasons(ada, cfg, today)[0].startswith("amount suspect: suit 446")
+    assert screen_reasons({**ada, "amount": 5000}, cfg, today) == []
+    off = {**cfg, "stale_years_without_rule": None, "suspect_amount_suits": {},
+           "government_debtor": False, "national_defendant_min_circuits": None}  # fmt: skip
+    assert screen_reasons({**gov, "recorded_on": date(1980, 1, 1), "debtor_circuits": 9}, off,
+                          today) == []  # fmt: skip

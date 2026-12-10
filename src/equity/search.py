@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
@@ -1199,6 +1200,8 @@ def judgments(
     as_of: date | None = None,
     collect_grades: Iterable[str] = ("A", "B", "C", "D"),
     min_value: float | None = None,
+    include_screened: bool = False,
+    screens: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Open judgments backed by the debtor's property, best recoverable first, then largest:
     the stored judgments table (search_index.store_judgments: recorded judgment liens of
@@ -1215,8 +1218,28 @@ def judgments(
     names on a suppression list are left out. Raises
     LookupError when the index has no judgments table (compact builds it). min_amount and
     min_value (parcel value) are search settings: a row whose amount or value is not in the
-    source is left out by them, never assumed to meet them."""
+    source is left out by them, never assumed to meet them. The screens in
+    config/judgment_screens.yaml (or `screens`) give one row per judgment (its best parcel,
+    with parcels_matched) and set aside national defendants, stale judgments in states with no
+    confirmed rule and government debtors; each row carries `screened` (the reasons, empty when
+    none trips), and screened rows are left out unless include_screened."""
     src = judgments_from(con)
+    cfg = judgment_screens() if screens is None else screens
+    if _has(con, "court_judgments"):  # how many courts and circuits the debtor's name lost in
+        circuits = ", ".join(f"('{st}', {c})" for st, c in CIRCUITS.items())
+        src = f"""(SELECT j.*, dc.debtor_courts, dc.debtor_circuits, dc.debtor_judgments
+            FROM {src} j LEFT JOIN (
+                SELECT name_key, count(DISTINCT court_id) AS debtor_courts,
+                       count(DISTINCT cm.circuit) AS debtor_circuits,
+                       count(DISTINCT judgment_ref) AS debtor_judgments
+                FROM court_judgments
+                LEFT JOIN (VALUES {circuits}) cm(st, circuit)
+                       ON court_id LIKE 'us.%' AND cm.st = substr(court_id, 4, 2)
+                WHERE court_id IS NOT NULL AND name_key IS NOT NULL
+                GROUP BY name_key) dc ON dc.name_key = j.name_key)"""  # noqa: S608
+    else:
+        src = (f"(SELECT *, NULL AS debtor_courts, NULL AS debtor_circuits, "  # noqa: S608
+               f"NULL AS debtor_judgments FROM {src})")  # fmt: skip
     conds, params = [f"grade IN {_in(grades)}"], list[Any]()
     if state:
         conds.append("state = ?")
@@ -1241,17 +1264,78 @@ def judgments(
     wanted = {g.upper() for g in collect_grades}
     # its own cursor: the collect grade queries con between batches
     cur = con.cursor().execute(f"""
-        SELECT * FROM {src} WHERE {where}
+        SELECT *, count(*) OVER (PARTITION BY judgment_ref) AS parcels_matched
+        FROM {src} WHERE {where}
         ORDER BY recoverable DESC NULLS LAST, amount DESC NULLS LAST,
-                 parcel_value DESC NULLS LAST, judgment_ref""", params)  # noqa: S608  # fmt: skip
+                 parcel_value DESC NULLS LAST, judgment_ref, parcel_uid""", params)  # noqa: S608  # fmt: skip
     cols = [d[0] for d in cur.description]
     out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    one = bool(cfg.get("per_judgment", True))
+    today = as_of or datetime.now(UTC).date()
     while len(out) < limit and (rows := cur.fetchmany(500)):
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if include_expired or (r.get("enforce_days_left") or 0) >= 0]
-        out += [r for r in add_collect_grade(con, batch) if r["collect_grade"] in wanted]
+        for r in add_collect_grade(con, batch):
+            if r["collect_grade"] not in wanted or (one and r["judgment_ref"] in seen):
+                continue
+            r["screened"] = screen_reasons(r, cfg, today)
+            if r["screened"] and not include_screened:
+                continue
+            seen.add(r["judgment_ref"])
+            out.append(r)
     return out[:limit]
+
+
+SCREENS = Path(__file__).resolve().parents[2] / "config" / "judgment_screens.yaml"
+# Federal judicial circuit of each state's district courts (28 U.S.C. 41); 12 is the D.C.
+# Circuit. A court_id us.<state><district> (us.wawd) reads its state from letters 4-5.
+CIRCUITS = {st.lower(): c for c, sts in {
+    1: "ME MA NH RI PR", 2: "CT NY VT", 3: "DE NJ PA VI", 4: "MD NC SC VA WV", 5: "LA MS TX",
+    6: "KY MI OH TN", 7: "IL IN WI", 8: "AR IA MN MO NE ND SD",
+    9: "AK AZ CA HI ID MT NV OR WA GU MP", 10: "CO KS NM OK UT WY", 11: "AL FL GA", 12: "DC",
+}.items() for st in sts.split()}  # fmt: skip
+
+
+def judgment_screens(path: Path | None = None) -> dict[str, Any]:
+    import yaml
+
+    return dict(yaml.safe_load((path or SCREENS).read_text()) or {})
+
+
+def screen_reasons(row: dict[str, Any], cfg: dict[str, Any], today: date) -> list[str]:
+    """The config/judgment_screens.yaml screens a judgment row trips, each as a reason that
+    names the fact it read; empty when none trips."""
+    from equity.search_index import GOVERNMENT
+
+    out = []
+    circ, need = row.get("debtor_circuits"), cfg.get("national_defendant_min_circuits")
+    if need is not None and circ is not None and int(circ) >= int(need):
+        out.append(f"national defendant: judgments against this name in "
+                   f"{row.get('debtor_courts')} courts across {circ} federal circuits "
+                   f"(screen: {need}+ circuits)")  # fmt: skip
+    years = cfg.get("stale_years_without_rule")
+    when = row.get("recorded_on")
+    if years is not None and when and not row.get("enforce_until"):
+        d = when if isinstance(when, date) else date.fromisoformat(str(when)[:10])
+        age = (today - d).days / 365.25
+        if age >= float(years):
+            st = row.get("state")
+            out.append(f"stale: {age:.0f} years old and no confirmed rule for {st} in "
+                       f"config/sol.yaml (screen: {years}+ years)")  # fmt: skip
+    name = str(row.get("debtor_name") or "").upper()
+    extra = cfg.get("government_words")
+    if cfg.get("government_debtor") and (
+        re.search(GOVERNMENT, name) or (extra and re.search(str(extra), name))
+    ):
+        out.append("government debtor: the name reads as a public body")
+    suits = (cfg.get("suspect_amount_suits") or {}).get(row.get("source_id")) or {}
+    nos, amount = str(row.get("nature_of_suit") or ""), row.get("amount")
+    if nos in suits and amount is not None and float(amount) >= float(suits[nos]):
+        out.append(f"amount suspect: suit {nos} rarely carries damages; ${float(amount):,.0f} "
+                   f"is likely a data error (screen: ${float(suits[nos]):,.0f}+)")  # fmt: skip
+    return out
 
 
 def _print_judgments(rows: list[dict[str, Any]]) -> None:
@@ -1290,6 +1374,10 @@ def _print_judgments(rows: list[dict[str, Any]]) -> None:
                 + (f"fails {'; '.join(fails)}; " if fails else "")
                 + f"missing {', '.join(r['collect_missing']) or 'nothing'}"
             )
+        if (r.get("parcels_matched") or 1) > 1:
+            print(f"     best of {r['parcels_matched']} parcels its name matched")
+        for why in r.get("screened") or []:
+            print(f"     SCREENED (DRAFT): {why}")
         print(f"     -> {r['judgment_ref']}  debtor {r['debtor_ref']}")
 
 
@@ -1537,6 +1625,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
         action="store_true",
         help="with --judgments: keep judgments past their last day to enforce",
     )
+    ap.add_argument(
+        "--include-screened",
+        action="store_true",
+        help="with --judgments: keep rows the screens set aside (config/judgment_screens.yaml)",
+    )
     ap.add_argument("--creditor-type", choices=("government", "private", "unknown"))
     ap.add_argument("--zip")
     ap.add_argument("--city")
@@ -1600,7 +1693,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
                              kinds=("court_judgment",) if args.court_only else None,
                              include_expired=args.include_expired, as_of=args.as_of,
                              min_value=args.min_value,
-                             collect_grades=tuple(args.collect_grades.upper()))  # fmt: skip
+                             collect_grades=tuple(args.collect_grades.upper()),
+                             include_screened=args.include_screened)  # fmt: skip
         except LookupError as e:
             print(e, file=sys.stderr)
             return 1

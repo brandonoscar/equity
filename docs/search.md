@@ -259,6 +259,26 @@ enforce, and court judgments with a recorded satisfaction or vacatur, are hidden
 `--include-expired` (MCP `include_expired`) or MCP `include_satisfied`. `--as-of DATE` moves
 the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
 
+### Screens (DRAFT)
+
+The list shows **one row per judgment**: its best parcel (highest recoverable, then value),
+with `parcels_matched`, the number of parcels its name matched. Screens in
+`config/judgment_screens.yaml` then set rows aside, each with a reason in `screened`.
+`--include-screened` (MCP `include_screened`) keeps those rows and prints the reasons. A screen
+is a search setting, not a fact, and it never says a judgment is paid:
+
+| Screen | Reads | Sets aside |
+|---|---|---|
+| national defendant | `debtor_circuits`: federal circuits whose district courts entered judgments against the same name (`debtor_courts`, `debtor_judgments` alongside) | 3+ circuits: a large operating company (retailer, bank, railroad) that is insured, solvent or already paid, whose name also matches unrelated owners |
+| stale | the judgment's age, and whether the state has a confirmed rule (`enforce_until`) | 20+ years old where `config/sol.yaml` has no rule for the state |
+| government debtor | the debtor name (`GOVERNMENT`, plus `government_words`) | public bodies, foreign governments, authorities |
+| amount suspect | the source's nature of suit and the amount | FJC suit 446 (ADA, other) at $100k+, a known 1000x error |
+
+Without screens, the top of `--judgments ALL --court-only --creditor-type private` was
+Southland (7-Eleven), JPMorgan, Target, Home Depot, SEPTA and Conrail, many of them 1990s
+Pennsylvania judgments. The thresholds were checked against the hand-verified leads of
+2026-12-07: all of those fall in 1 or 2 circuits.
+
 ### Collect grade (A-F, DRAFT)
 
 The identity grade (A, B, C above) says only that the debtor and the owner are the same. Every

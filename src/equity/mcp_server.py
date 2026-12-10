@@ -66,13 +66,17 @@ TOOLS: list[dict[str, Any]] = [
      "fail or unknown per check (amount, standing, enforce window, lien recorded, holder, "
      "senior debt, title, homestead, transfers, bankruptcy, deceased, licensing) with the "
      "fact it read; F (a failed check: dismissed, satisfied, expired, ...) is left out "
-     "unless collect_grades includes it.",
+     "unless collect_grades includes it. One row per judgment (its best parcel, "
+     "parcels_matched). DRAFT screens (config/judgment_screens.yaml) set aside national "
+     "defendants (judgments against the name in many courts), stale judgments in states with "
+     "no confirmed rule and government debtors; include_screened keeps them, with the "
+     "reasons in `screened`.",
      "inputSchema": {"type": "object", "properties": {
          "state": _STR, "min_amount": {"type": "number"}, "min_value": {"type": "number"},
          "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
-         "include_expired": {"type": "boolean"},
+         "include_expired": {"type": "boolean"}, "include_screened": {"type": "boolean"},
          "collect_grades": {"type": "array", "items": _STR}, "limit": _INT}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
@@ -169,7 +173,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                bool(a.get("include_satisfied")),
                                bool(a.get("include_expired")),
                                collect_grades=a.get("collect_grades") or "ABCD",
-                               min_value=a.get("min_value"))  # fmt: skip
+                               min_value=a.get("min_value"),
+                               include_screened=bool(a.get("include_screened")))  # fmt: skip
         if name == "judgment":
             from equity.collect import judgment_sheet
 
