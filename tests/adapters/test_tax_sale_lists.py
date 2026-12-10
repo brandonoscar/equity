@@ -450,3 +450,16 @@ def test_stanislaus_excess_proceeds_fixture_keeps_sold_parcels_with_excess() -> 
     assert "06099-021-089-043-000" in lots
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_fresno_excess_proceeds_fixture_splits_the_merged_amounts() -> None:
+    out = _fixture_rows("ca.fresno.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 14 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert {str(r["recorded_on"]) for r in inst} == {"2026-09-11"}  # 'SEPTEMBER 10-11, 2026'
+    first = next(r for r in inst if r["principal_amount"] == Decimal("39815.12"))
+    assert first["consideration"] == Decimal("47100.00")  # '47,100.0039,815.12' split
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "06019-418-161-06S" in lots  # a lettered APN
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}

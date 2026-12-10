@@ -50,12 +50,13 @@ rules:
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
     every_hours: 168
     mode: append
-  # Erie County in rem lists, Wayne County forfeited-property lists and Sacramento and
-  # Stanislaus County excess proceeds lists: each page links the current proceeding's, year's or auction's list
+  # Erie County in rem lists, Wayne County forfeited-property lists and Sacramento,
+  # Stanislaus and Fresno County excess proceeds lists: each page links the current proceeding's, year's or auction's list
   # and drops or archives older ones, so they are polled weekly in append mode (one file per
   # proceeding, year or auction, rows already stored dropped).
   - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
-            ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds]
+            ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
+            ca.fresno.excess_proceeds]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or

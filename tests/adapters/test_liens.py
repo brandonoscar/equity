@@ -816,6 +816,8 @@ def test_text_dates() -> None:
     assert text_date("June 1, 2020 then 05/05/2026") == "2020-06-01"
     assert text_date("May 14,2021") == "2021-05-14" == text_date("May 14 2021")
     assert text_date("May 142021") is None  # day and year must be apart
+    assert text_date("SALE OF SEPTEMBER 10-11, 2026", "sale of") == "2026-09-11"  # last day
+    assert text_date("Sept. 30 - 31, 2026") is None  # the last day must be a real date
     assert text_date("no marker here", "as of") is None
     assert text_date("as of soon", "as of") is None
     assert text_date("as of 02/30/2026", "as of") is None
