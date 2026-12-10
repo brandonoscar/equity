@@ -1,0 +1,117 @@
+{
+ "rows": [
+  {
+   "amounts": "47,100.0039,815.12",
+   "apn": "190-350-36",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "39,815.12",
+   "item_no": "94",
+   "sale_price": "47,100.00"
+  },
+  {
+   "amounts": "1,800.0035.53",
+   "apn": "004-060-02",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "35.53",
+   "item_no": "116",
+   "sale_price": "1,800.00"
+  },
+  {
+   "amounts": "2,400.0033.09",
+   "apn": "065-101-07",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "33.09",
+   "item_no": "129",
+   "sale_price": "2,400.00"
+  },
+  {
+   "amounts": "100,100.0082,458.26",
+   "apn": "075-224-10",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "82,458.26",
+   "item_no": "135",
+   "sale_price": "100,100.00"
+  },
+  {
+   "amounts": "1,800.0065.92",
+   "apn": "090-230-03",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "65.92",
+   "item_no": "139",
+   "sale_price": "1,800.00"
+  },
+  {
+   "amounts": "23,600.0016,501.67",
+   "apn": "130-354-06",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "16,501.67",
+   "item_no": "145",
+   "sale_price": "23,600.00"
+  },
+  {
+   "amounts": "24,200.0017,612.39",
+   "apn": "158-120-37",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "17,612.39",
+   "item_no": "147",
+   "sale_price": "24,200.00"
+  },
+  {
+   "amounts": "148,100.00133,630.89",
+   "apn": "195-370-54",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "133,630.89",
+   "item_no": "156",
+   "sale_price": "148,100.00"
+  },
+  {
+   "amounts": "81,100.0076,214.31",
+   "apn": "375-151-08",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "76,214.31",
+   "item_no": "176",
+   "sale_price": "81,100.00"
+  },
+  {
+   "amounts": "77,600.0069,712.35",
+   "apn": "418-161-06S",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "69,712.35",
+   "item_no": "185",
+   "sale_price": "77,600.00"
+  },
+  {
+   "amounts": "36,600.0019,632.44",
+   "apn": "454-091-02",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "19,632.44",
+   "item_no": "209",
+   "sale_price": "36,600.00"
+  },
+  {
+   "amounts": "176,100.00145,883.04",
+   "apn": "471-315-10",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "145,883.04",
+   "item_no": "226",
+   "sale_price": "176,100.00"
+  },
+  {
+   "amounts": "260,100.00244,534.87",
+   "apn": "496-041-13",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "244,534.87",
+   "item_no": "233",
+   "sale_price": "260,100.00"
+  },
+  {
+   "amounts": "405,100.00392,463.22",
+   "apn": "553-030-13",
+   "auction_ended": "2026-09-11",
+   "excess_proceeds": "392,463.22",
+   "item_no": "241",
+   "sale_price": "405,100.00"
+  }
+ ],
+ "url": "https://www.fresnocountyca.gov/files/assets/county/v/1/auditor-controller-treasurer-tax-collector/tax-sale-amp-excess-proceeds/september-10-11-2026-excess-proceeds-list.pdf"
+}

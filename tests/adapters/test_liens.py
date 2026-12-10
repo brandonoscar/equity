@@ -814,6 +814,10 @@ def test_text_dates() -> None:
     assert text_date("List is current as of Wednesday, October 7, 2026", "as of") == "2026-10-07"
     assert text_date("as of 05/05/2026 (was June 1, 2020)", "AS OF") == "2026-05-05"
     assert text_date("June 1, 2020 then 05/05/2026") == "2020-06-01"
+    assert text_date("May 14,2021") == "2021-05-14" == text_date("May 14 2021")
+    assert text_date("May 142021") is None  # day and year must be apart
+    assert text_date("SALE OF SEPTEMBER 10-11, 2026", "sale of") == "2026-09-11"  # last day
+    assert text_date("Sept. 30 - 31, 2026") is None  # the last day must be a real date
     assert text_date("no marker here", "as of") is None
     assert text_date("as of soon", "as of") is None
     assert text_date("as of 02/30/2026", "as of") is None
@@ -1632,3 +1636,26 @@ def test_a_lapse_date_is_the_maturity_date_and_9999_is_none(tmp_path: Path) -> N
         Fetched(cls.source_id, "x", AT, 200, body, "")) if r.table == "instrument"}  # fmt: skip
     assert {k: v["maturity_date"] for k, v in inst.items()} == {
         "A": datetime(2031, 1, 5, tzinfo=UTC).date(), "B": None, "C": None}  # fmt: skip
+
+
+def test_us_short_date_reads_two_digit_years() -> None:
+    from datetime import date
+
+    from equity.adapters.liens import us_short_date
+
+    today = date(2026, 12, 10)
+    assert us_short_date("02/02/21", today) == "2021-02-02"
+    assert us_short_date(" 6/3/25 ", today) == "2025-06-03"
+    assert us_short_date("01/15/27", today) == "2027-01-15"  # within a year of today
+    assert us_short_date("03/04/98", today) == "1998-03-04"  # 2098 is past: 1998
+    assert us_short_date("02/30/21", today) is None
+    assert us_short_date("2/2/2021", today) is None  # four digits: us_dates
+    assert us_short_date(None, today) is None
+
+
+def test_xlsx_table_negative_sheet_counts_from_the_last_tab() -> None:
+    from equity.adapters.liens import xlsx_table
+
+    book = _xlsx([], sheets=[("OCT", [["first"]]), ("NOV", [["second"]]), ("DEC", [["third"]])])
+    assert xlsx_table(book, -1) == [["third"]]
+    assert xlsx_table(book, -3) == xlsx_table(book, 0) == [["first"]]

@@ -9,7 +9,8 @@ Config keys:
   source_id, state, portal, dataset, where (optional base filter), order_by (default :id)
   api                 socrata (default), ckan (+ resource_id), arcgis (+ layer_url, no portal or
                       dataset) or xlsx (+ url: one workbook, read whole with python-calamine:
-                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order;
+                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order, or
+                      negative from the last tab (-1: the last);
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
                       (+ url: one page; table = 0-based index of its <table>, default 0),
@@ -99,6 +100,9 @@ Config keys:
   date_is_text        arcgis: date_field is ISO text, so windows compare strings, not DATEs
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
+  us_short_dates      file apis: fields holding M/D/YY dates (a two-digit year), turned into
+                      ISO dates: 20YY, or 19YY when 20YY would be more than a year after the
+                      fetch (a list of past sales)
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
   year_number         socrata: true when date_field is a year held as a number (tax_year
                       2025, with year_dates): the year windows compare numbers
@@ -260,7 +264,11 @@ US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 # 'Sep 30, 2021' and 'Sept. 30, 2021' as well as 'September 30, 2021'
 MONTH_ABBR = {**{m[:3]: i for m, i in MONTHS.items()}, "sept": 9}
 MONTH_NUMBER = {**MONTHS, **MONTH_ABBR}
-LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER) + r")\.?\s+(\d{1,2}),?\s+(\d{4})\b",
+# a comma with or without a space after it ('May 14,2021', as Worcester County MD prints it);
+# a day range gives its last day ('SEPTEMBER 10-11, 2026', a two-day sale as Fresno County CA
+# titles its list)
+LONG_DATE = re.compile(r"\b(" + "|".join(MONTH_NUMBER)
+                       + r")\.?\s+(?:\d{1,2}\s*-\s*)?(\d{1,2})(?:,\s*|\s+)(\d{4})\b",
                        re.IGNORECASE)  # fmt: skip
 SATISFIED = ("true", "1", "yes", "y")
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -468,8 +476,11 @@ def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
     """One worksheet (0-based, in the workbook's own tab order) as a list of rows of cell
     text, read with python-calamine: .xlsx, .xlsm, .xlsb, .xls and .ods. Date-formatted cells
     come out as ISO dates (excel_dates passes those through unchanged); rows that are empty
-    in every cell are dropped, as rows absent from the file always were."""
+    in every cell are dropped, as rows absent from the file always were. A negative sheet
+    counts from the last tab (-1: the last), for a workbook that adds a tab each month."""
     book = CalamineWorkbook.from_filelike(io.BytesIO(content))
+    if sheet < 0:
+        sheet += len(book.sheet_names)
     rows = book.get_sheet_by_index(sheet).to_python(skip_empty_area=False)
     table = [[_cell_text(v) for v in row] for row in rows]
     return [r for r in table if any(c != "" for c in r)]
@@ -789,6 +800,24 @@ def us_date(value: Any) -> str | None:
     as sheriff sale listings print the sale); text that is not one such date -> None."""
     m = US_DATE_TIME.fullmatch(_text(value) or "")
     return text_date(m.group(1)) if m else None
+
+
+US_SHORT_DATE = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2})")
+
+
+def us_short_date(value: Any, today: date) -> str | None:
+    """'02/02/21' -> '2021-02-02': a two-digit year is 20YY, or 19YY when 20YY would be more
+    than a year after `today`; text that is not one such date (or not a real date) -> None."""
+    m = US_SHORT_DATE.fullmatch((_text(value) or "").strip())
+    if not m:
+        return None
+    year = 2000 + int(m[3])
+    if year > today.year + 1:
+        year -= 100
+    try:
+        return date(year, int(m[1]), int(m[2])).isoformat()
+    except ValueError:
+        return None
 
 
 def excel_date(value: Any) -> str | None:
@@ -1231,6 +1260,8 @@ class LienAdapter(Adapter):
                 out[f] = excel_date(out.get(f))
             for f in cfg.get("us_dates") or ():
                 out[f] = us_date(out.get(f))
+            for f in cfg.get("us_short_dates") or ():
+                out[f] = us_short_date(out.get(f), datetime.now(UTC).date())
             if split:
                 parts = split_address(out.get(split["field"]), str(split.get("form", "comma")))
                 for k, v in parts.items():

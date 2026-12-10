@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "excess_funds": "$ 1,914.41",
+   "owner": "TESTOWNER FB70A8",
+   "parcel_number": "05015 017010",
+   "sale_date": "2021-02-02"
+  },
+  {
+   "excess_funds": "$ 3,311.31",
+   "owner": "TESTOWNER CF3BC7",
+   "parcel_number": "05015 017010",
+   "sale_date": "2025-10-07"
+  },
+  {
+   "excess_funds": "$ 44,134.74",
+   "owner": "TESTOWNER 3F6163",
+   "parcel_number": "05213 214013 A07",
+   "sale_date": "2024-11-05"
+  },
+  {
+   "excess_funds": "$ 3,146.12",
+   "owner": "TESTOWNER E77E42",
+   "parcel_number": "05213 235002",
+   "sale_date": "2024-11-05"
+  },
+  {
+   "excess_funds": "$ 3,232.81",
+   "owner": "TESTOWNER 9B6E58",
+   "parcel_number": "05214B F016",
+   "sale_date": "2025-04-01"
+  },
+  {
+   "excess_funds": "$ 10,460.05",
+   "owner": "TESTOWNER 7AE835",
+   "parcel_number": "05215A B013",
+   "sale_date": "2022-09-06"
+  },
+  {
+   "excess_funds": "$ 105,234.59",
+   "owner": "TESTOWNER D8DB88",
+   "parcel_number": "05244C B018",
+   "sale_date": "2025-06-03"
+  },
+  {
+   "excess_funds": "$ 114,546.85",
+   "owner": "TESTOWNER 15FDDC",
+   "parcel_number": "05244D A026",
+   "sale_date": "2025-06-03"
+  },
+  {
+   "excess_funds": "$ 17,623.63",
+   "owner": "TESTOWNER A4DA42",
+   "parcel_number": "05246C D008",
+   "sale_date": "2025-09-02"
+  },
+  {
+   "excess_funds": "$ 3,107.06",
+   "owner": "TESTOWNER 67C972 LLC",
+   "parcel_number": "05247D F005",
+   "sale_date": "2021-10-05"
+  },
+  {
+   "excess_funds": "$ 2,392.82",
+   "owner": "TESTOWNER AC10EB",
+   "parcel_number": "06002C B001",
+   "sale_date": "2025-11-04"
+  },
+  {
+   "excess_funds": "$ 4,377.16",
+   "owner": "TESTOWNER D7B8D8",
+   "parcel_number": "06026C C005",
+   "sale_date": "2023-11-07"
+  },
+  {
+   "excess_funds": "$ 3,264.07",
+   "owner": "TESTOWNER 5F8099",
+   "parcel_number": "06026C B006",
+   "sale_date": "2025-06-03"
+  },
+  {
+   "excess_funds": "$ 1,262.83",
+   "owner": "TESTOWNER 03ECB5 LLC",
+   "parcel_number": "06027D B019",
+   "sale_date": "2022-10-04"
+  },
+  {
+   "excess_funds": "$ 6,248.85",
+   "owner": "TESTOWNER E2A2F2 INC",
+   "parcel_number": "06031C A040",
+   "sale_date": "2020-12-01"
+  }
+ ],
+ "url": "https://publicaccess.claytoncountyga.gov/content/PDF/DQ759GA.pdf"
+}

@@ -1,0 +1,38 @@
+source_id: wa.kitsap.excess_proceeds
+state: WA
+county_fips: "53035"   # Kitsap County
+# Kitsap County Treasurer's tax foreclosure surplus list (PDF, 'Updated Daily', three pages on
+# 2026-12-10): each parcel sold at a tax foreclosure auction since 2019, by sale date and
+# parcel, with its assessed value, the taxes owed, the sale price, the excess proceeds, the
+# surplus paid out, the surplus balance still held and a status (APPLICATION SENT, PAID, 3 YRS
+# EXPIRED, SALE REVERSED, ...). The former owner may claim the balance for three years (RCW
+# 84.64.080). The list names no owner. SURPLUS FUNDS: no doc type holds money owed back to an
+# owner, so each row is OTHER (amount = the surplus balance, consideration = the sale price);
+# rows paid out to 0.00 are skipped. The last line is the column totals (no parcel), dropped.
+api: pdf
+url: https://www.kitsap.gov/treasurer/Documents/Surplus_List.pdf
+header: SALE DATE
+pdf_columns:
+  names: [sale_date, parcel_number, assessed_value, taxes, sales_price, excess_proceeds,
+          surplus_paid, surplus_balance, status]
+  cuts: [85, 180, 260, 330, 410, 505, 600, 690]
+  require: {parcel_number: '^[0-9]{4,6}-[0-9]{1,3}-[0-9]{3}-[0-9]{4}$', sale_date: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}$'}
+us_dates: [sale_date]
+date_field: sale_date
+uid: [parcel_number, sale_date]
+doc_type: OTHER
+doc_type_raw: Kitsap County tax foreclosure sale surplus
+amount: surplus_balance
+consideration: sales_price
+positive_amount: true
+# Each row is also a forced_sale (tax foreclosure auction, surplus held by the county).
+surplus: {sale_type: tax_deed, holder: county, winning_bid: sales_price}
+parties:
+  - {role: other, const: Kitsap County Treasurer, person_names: false}
+parcel: {kind: pin, field: parcel_number, county_fips: "53035"}
+terms:
+  url: https://www.kitsap.gov/treasurer/Documents/Surplus_List.pdf
+  summary: "Kitsap County WA Treasurer's tax foreclosure surplus list, a free PDF on kitsap.gov, no login, CAPTCHA or fee; no license or reuse restriction stated (read 2026-12-10). kitsap.gov/robots.txt disallows only /_layouts/, /_vti_bin/ and /_catalogs/."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

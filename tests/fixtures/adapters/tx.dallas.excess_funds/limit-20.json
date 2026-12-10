@@ -1,0 +1,225 @@
+{
+ "rows": [
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-18-02042",
+   "excess_funds": "$ 28,688.07",
+   "notice_mailed": "2025-02-03",
+   "payment_received": "2024-12-13",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 9A0DEA"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-00278",
+   "excess_funds": "$ 35,108.99",
+   "notice_mailed": "2025-02-03",
+   "payment_received": "2024-12-13",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER E74C03"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-00469",
+   "excess_funds": "$ 24,177.28",
+   "notice_mailed": "2025-01-14",
+   "payment_received": "2024-12-13",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 1DB94C"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-00124",
+   "excess_funds": "$ 4,736.78",
+   "notice_mailed": "2025-02-03",
+   "payment_received": "2024-12-16",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 382BFE"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-00804",
+   "excess_funds": "$ 46,926.42",
+   "notice_mailed": "2025-01-14",
+   "payment_received": "2024-12-16",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 19ED45"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-00813",
+   "excess_funds": "$ 2,888.75",
+   "notice_mailed": "2025-01-14",
+   "payment_received": "2024-12-16",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER C49835"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-00908",
+   "excess_funds": "$ 102,861.18",
+   "notice_mailed": "2025-01-14",
+   "payment_received": "2024-12-16",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER B69980"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-01313",
+   "excess_funds": "$ 15,799.11",
+   "notice_mailed": "2025-01-14",
+   "payment_received": "2024-12-16",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER F2D01F"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-01968",
+   "excess_funds": "$ 31,496.61",
+   "notice_mailed": "2025-01-14",
+   "payment_received": "2024-12-16",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 5EE4C2"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-00762",
+   "excess_funds": "$ 201.94",
+   "notice_mailed": null,
+   "payment_received": "2024-12-20",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER E91DDA"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-00696",
+   "excess_funds": "$ 9,386.07",
+   "notice_mailed": "2025-12-03",
+   "payment_received": "2024-12-20",
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 82BCD1"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-19-00860",
+   "excess_funds": "$ 8,204.59",
+   "notice_mailed": "2025-01-14",
+   "payment_received": null,
+   "redemption_period_ends": "2026-12-03",
+   "sale_date": "2024-12-03",
+   "source": "SHERIFF",
+   "style": "TESTOWNER DD2BB4"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-24-01129",
+   "excess_funds": "$ 1,114.10",
+   "notice_mailed": "2025-03-04",
+   "payment_received": "2024-10-29",
+   "redemption_period_ends": "2026-12-10",
+   "sale_date": "2024-12-10",
+   "source": "DCTO",
+   "style": "TESTOWNER 63C596"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-19-01840",
+   "excess_funds": "$ 9,933.61",
+   "notice_mailed": "2025-01-30",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 341FAD"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-00386",
+   "excess_funds": "$ 22,408.64",
+   "notice_mailed": "2025-02-21",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER EBCC58"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-00510",
+   "excess_funds": "$ 36,404.86",
+   "notice_mailed": "2025-02-21",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 9CD3D8"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-00861",
+   "excess_funds": "$ 715.06",
+   "notice_mailed": "2025-02-21",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 22F767"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-22-01500",
+   "excess_funds": "$ 47,045.39",
+   "notice_mailed": "2025-01-30",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER CD06FE"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-00079",
+   "excess_funds": "$ 62,512.86",
+   "notice_mailed": "2025-02-21",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 306FA5"
+  },
+  {
+   "as_of": "2026-12-01",
+   "case_no": "TX-23-01361",
+   "excess_funds": "$ 20,353.77",
+   "notice_mailed": "2025-02-21",
+   "payment_received": "2025-01-23",
+   "redemption_period_ends": "2027-01-07",
+   "sale_date": "2025-01-07",
+   "source": "SHERIFF",
+   "style": "TESTOWNER 9D1A50"
+  }
+ ],
+ "url": "https://www.dallascounty.org/Assets/uploads/docs/district-clerk/excess-funds/ExcessFunds-120126.pdf"
+}
