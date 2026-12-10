@@ -1,0 +1,247 @@
+state: LA
+checked_on: 2026-12-10
+note: "Louisiana has 64 parishes; in each one the elected Clerk of Court is ex officio recorder of conveyances and mortgages and clerk of the district court, so deeds (conveyance records), mortgages and civil suits all sit with the same parish office (Orleans: Clerk of Civil District Court, whose Land Records Division keeps the conveyance and mortgage records). A money judgment becomes a judicial mortgage on the debtor's immovables in a parish only when it is filed with that parish's recorder of mortgages (La. C.C. art. 3300), so recorded judgments are in each parish's mortgage records/index; the suit and judgment themselves are in the parish civil suit index. There is no statewide trial-court case search. The Louisiana Clerks' Remote Access Authority (LCRAA, created 2014, R.S. 13:754) runs eClerks LA (https://www.eclerksla.com/), whose parish menus list all 64 parishes: its Statewide Portal is advertised as FREE for land records, marriage licenses and civil information, but the search page redirects to an eClerks LA account login (free registration), so it is recorded as login; per a parish clerk page it shows indices only, no document images. Images and full parish indexes are sold per parish, either through eClerks LA 'Parish Search' subscriptions or through the clerk's own vendor system: Clerk Connect (clerkconnect.com; lists Allen, Bossier, Caddo, Claiborne, East Baton Rouge, Jackson, Lafourche, Lincoln, Natchitoches, Ouachita, Richland, St. John; also used by Acadia, Caldwell, Calcasieu, Iberia, Lafayette, St. Landry, West Carroll and others for civil records), Cott Systems eSearch (cotthosting.com: Avoyelles, Evangeline, Livingston, Plaquemines, Sabine, St. Mary, Tangipahoa, West Baton Rouge; Cott RecordHub for St. Tammany), Tyler re:SearchLA (St. Tammany court records), or a clerk-run site (JeffNet in Jefferson, Orleans CDC online records, Rapid-e-Search in Rapides, STBNet in St. Bernard, Terrebonne, St. Charles). Typical prices are $20-25 per day, $40-100 per month, $300-1,200 per year plus about $1 per printed page; these paid systems are described in the parish notes but are not set as the parish source, because the free-account statewide index covers every parish. Three Cott eSearch parishes (Plaquemines, Tangipahoa, West Baton Rouge) offer a no-account 'Sign in as a Guest' index search, recorded as free_search. No free_bulk source (open data, API or free bulk export) was found for any parish; R.S. 13:754 (as quoted in search results, statute text not fetched) bars users from selling, posting or redistributing records obtained through the statewide portal, and the only bulk offer seen is Claiborne's paid volume-discount image purchase. Per a Rapides clerk notice, Act 446 of 2026 raises the LCRAA fee on mortgage and conveyance recordings from $5 to $10 per document from 2027-01-01. Many clerk sites could not be read by automated fetching on 2026-12-10: ten (Assumption, DeSoto, East Feliciana, Iberville, Madison, St. James, Tensas, Union, Washington, West Feliciana) returned a 'One moment, please...' bot-check page; Caddo (HTTP 522), Catahoula (503), Red River and Morehouse (connection failed) did not load; several others are JavaScript apps whose content did not render (noted per parish). Statewide coverage of each parish's civil index on the eClerks LA portal, and the start dates of each parish's index there, were not confirmed (the portal launched in 2015 with land indices of 43 parishes; the legacy portal page says 50; R.S. 13:754 required every clerk to participate by 2026-01-01)."
+statewide:
+  deeds:
+    name: "eClerks LA Statewide Portal (Louisiana Clerks' Remote Access Authority) - land records index, all parishes"
+    url: "https://www.eclerksla.com/"
+    access: login
+    note: "Home page lists 'Statewide Portal - FREE - Quickly locate Land Records, Marriage Licenses, and Civil Information'; /eclerks/statewideportal redirects to an eClerks LA account login (free registration offered), so a free account is needed. Index only: the Sabine clerk's page says document images are not available on the statewide portal, and the Lafayette clerk describes it as a free index search for land, civil, marriage and probate records. Searches conveyance (deed) indices of participating parishes; the home page parish menus list all 64 parishes, but per-parish index start dates were not seen. Images require a per-parish paid subscription (eClerks LA 'Parish Search' or the parish's own vendor). The legacy portal address http://www.laclerksportal.org/ still loads and says the search is free with a login. A free eClerks Alert service (account) notifies of new land/criminal recordings on selected names. No bulk download; R.S. 13:754 bars redistribution of portal records."
+  mortgages:
+    name: "eClerks LA Statewide Portal (Louisiana Clerks' Remote Access Authority) - land records index, all parishes"
+    url: "https://www.eclerksla.com/"
+    access: login
+    note: "Same portal and index as deeds: mortgage records (including judgments recorded as judicial mortgages, La. C.C. art. 3300) are part of each parish's land records. Free with an eClerks LA account; index only, images per parish by paid subscription. Whether released/cancelled status is shown was not confirmed."
+  judgments:
+    name: "eClerks LA Statewide Portal (Louisiana Clerks' Remote Access Authority) - civil information and mortgage index"
+    url: "https://www.eclerksla.com/"
+    access: login
+    note: "The portal advertises free 'Civil Information' (civil suit index) alongside land records; recorded judgments (judicial mortgages) are in the mortgage index described above. Which parishes' civil indexes are on the portal, and from what dates, was not confirmed (one third-party source says civil information is basic case information for a subset of parishes). Louisiana has no statewide trial-court case search; full civil dockets and images are per parish by paid subscription (Clerk Connect, Cott, re:SearchLA or the clerk's own system; see parish notes)."
+counties:
+  "22001":
+    name: Acadia Parish
+    note: "Clerk site (acadiaparishclerk.com) links 'Online Access' to Clerk Connect (https://clerkconnect.com/login) and has a 'Fees & Online Access' page; on-line pricing was not shown in the fetched text."
+  "22003":
+    name: Allen Parish
+    note: "Clerk Connect lists Allen for online inquiry, e-recording and land/civil records (paid subscription). The clerk site (allenparishclerk.org) is a JavaScript app whose content did not render to automated fetching."
+  "22005":
+    name: Ascension Parish
+    note: "Clerk site (ascensionclerk.com) points to eClerks LA Parish Record Search for searching, viewing images and buying subscriptions (paid); no separate clerk search system found."
+  "22007":
+    name: Assumption Parish
+    note: "Clerk site (assumptionclerk.com) returned a bot-check page to automated fetching on 2026-12-10; its online records offering was not checked."
+  "22009":
+    name: Avoyelles Parish
+    note: "Clerk site links its public records search to Cott Systems eSearch (https://cotthosting.com/laavoyelles/User/Login.aspx): account login with subscription; no guest sign-in button on the login page. Prices not seen."
+  "22011":
+    name: Beauregard Parish
+    note: "Clerk online records search (https://beauregardclerk.org/online-records-search) offers conveyance, mortgage, civil and criminal indexes: conveyance index and images since 1913, mortgage index imaged from 1978 and mortgage documents from 2008-03-17, civil index from 1983 with documents imaged from June 2009, criminal from March 2009. The page links to eClerks LA; fee and login terms were not stated in the fetched text (likely the eClerks LA parish subscription, not confirmed)."
+  "22013":
+    name: Bienville Parish
+    note: "Clerk online access (https://clerk.bienvilleparish.org/online_access/index.php) to conveyance and mortgage indexes and images (over 100 years of conveyances), updated daily: $22/day, $100/month, $1/page (paid). Civil and criminal records via Clerk Connect (paid)."
+  "22015":
+    name: Bossier Parish
+    note: "Clerk Connect (https://clerkconnect.com/) for civil, criminal and land records inquiry, e-recording and e-filing (paid subscription; prices not seen); site also links eClerks LA."
+  "22017":
+    name: Caddo Parish
+    note: "Per search-engine copies of the clerk's pages (caddoclerk.com returned HTTP 522 to automated fetching on 2026-12-10): web access accounts are set up on Clerk Connect; mortgage/conveyance/chattel index online, direct conveyance index from 1914-01-01; an e-commerce page gives $20 per 24 hours plus copy fees (paid). The clerk FAQ says property records are also on the statewide portal."
+  "22019":
+    name: Calcasieu Parish
+    note: "Clerk online search services (https://www.calcasieuclerk.gov/online-search-services): Index Records Search for mortgages, conveyances and marriages at search2.calcasieuclerk.gov (account, subscription, $1/page for all account types; no guest sign-in button on the login page), and Clerk Connect for civil suits, successions and civil minutes (subscription). Date ranges in a linked PDF not read."
+  "22021":
+    name: Caldwell Parish
+    note: "Clerk resources page (https://caldwellclerk.org/resources/) lists online land records at $20/day, $100/month, $1/page, and civil, criminal and probate records plus e-filing on Clerk Connect at the same rates (paid). Pre-2017 cancellations are not linked to later filings online."
+  "22023":
+    name: Cameron Parish
+    note: "Clerk site (cameronparishclerk.com) links only eClerks LA for online records; no separate search found."
+  "22025":
+    name: Catahoula Parish
+    note: "Clerk site (catahoulaclerk.com) returned HTTP 503 to automated fetching on 2026-12-10; not checked."
+  "22027":
+    name: Claiborne Parish
+    note: "Clerk online records access (https://www.claiborneclerk.org/services/online-records-access) via Clerk Connect: conveyance and mortgage indexes and images from 1969-11-01, civil from 1986 (not all with images), criminal from 2002, marriage index from 1850; $20/day, $75/month, $625/year, $1/page (paid). Bulk: the clerk sells every image for a block of years at volume discounts ($0.90 to $0.60 per page for 15,000 to 50,000 guaranteed copies, paid up front), the only bulk offer found in Louisiana - paid, not free_bulk."
+  "22029":
+    name: Concordia Parish
+    note: "Clerk site (concordiaclerkofcourt.com) links only eClerks LA; no separate search found."
+  "22031":
+    name: De Soto Parish
+    note: "Clerk site (desotoparishclerk.org) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22033":
+    name: East Baton Rouge Parish
+    note: "Clerk online access (https://www.ebrclerk.com/online-access): since June 2022 all online records - civil, family, probate, criminal, traffic, mortgage, conveyance, map indexes and UCC - are on Clerk Connect (https://clerkconnect.com/recordSearch/ebr for property records, https://clerkconnect.com/civilinquiry/ebr for civil): 24-hour pass $20, 30 days $65, 12 months $780, $0.60/page, $5 per certified document (paid)."
+  "22035":
+    name: East Carroll Parish
+    note: "Clerk site (eastcarrollclerk.com) has an eClerks LA page that returned HTTP 503 to automated fetching; no separate search found."
+  "22037":
+    name: East Feliciana Parish
+    note: "Clerk site (eastfelicianaclerk.org) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22039":
+    name: Evangeline Parish
+    note: "Clerk site links public records search to Cott Systems eSearch (https://cotthosting.com/LaEvangeline/User/Login.aspx): account login and subscription; no guest sign-in button on the login page. Prices not seen."
+  "22041":
+    name: Franklin Parish
+    note: "Clerk site (franklinparishclerkofcourt.com) links eClerks LA for public records; no separate search found."
+  "22043":
+    name: Grant Parish
+    note: "Clerk site (grantparishclerkofcourt.com) is a JavaScript app whose content did not render to automated fetching; online records not checked beyond the statewide portal."
+  "22045":
+    name: Iberia Parish
+    note: "Clerk online subscriptions page (https://www.iberiaclerk.com/online-subscriptions): land records on eClerks LA (conveyances and plats from 1868, mortgages from 1959-01-01) and civil records from 1980-01-01 plus criminal on Clerk Connect; one payment covers both sites (paid; prices not seen)."
+  "22047":
+    name: Iberville Parish
+    note: "Clerk site (ibervilleclerk.com) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22049":
+    name: Jackson Parish
+    note: "Clerk Connect (https://clerkconnect.com/jackson) for online records, e-recording and e-filing (paid); site also links eClerks LA. The clerk's online access information page did not render to automated fetching."
+  "22051":
+    name: Jefferson Parish
+    note: "JeffNet (https://jeffparishclerk.gov/jeffnet-login/), the clerk's online system for property (mortgage/conveyance), civil, criminal and other records plus e-filing and e-recording: 24-hour access $5.00, monthly $50.00, copies $0.75/page (paid; old domain jpclerkofcourt.us redirects here). Covers the 24th JDC and First and Second Parish Courts for e-filing."
+  "22053":
+    name: Jefferson Davis Parish
+    note: "Clerk site (jeffdavisclerk.org) is a JavaScript app whose content did not render to automated fetching; online records not checked beyond the statewide portal."
+  "22055":
+    name: Lafayette Parish
+    note: "Clerk online records (https://www.lpclerk.com/online-records): land records eSearch for mortgage, conveyance and UCC indexes with images from 1935-01-01 ($20/day, $50/30 days, $600/year, $1-1.50/page; paid), and a Court Records subscription for unsealed civil and probate cases on Clerk Connect (civil index from 1986-01-01, images from 2006-05-24; paid). The clerk states a free index search for land, civil, marriage and probate records is on the eClerks LA portal (the statewide source)."
+  "22057":
+    name: Lafourche Parish
+    note: "Clerk records search (https://lafourcheclerk.com/records-search/) for conveyance and mortgage and for civil and criminal records (civil indexes from 1982-07-01, images from March 2018, probate images from 1840): $20/day, $50/30 days, $550/year, separate subscription per system (paid)."
+  "22059":
+    name: LaSalle Parish
+    note: "Clerk land records page (lasalleclerk.com/land-records.html) says online land record subscriptions moved to eClerks LA (paid parish subscription)."
+  "22061":
+    name: Lincoln Parish
+    note: "Clerk Connect (https://clerkconnect.com/) for civil/records and criminal: day pass $25, monthly $100, yearly $1,080, copies $1/page (paid), per https://www.lincolnparish.gov/clerk-court/page/clerk-connectonline-fees."
+  "22063":
+    name: Livingston Parish
+    note: "Clerk public records search on Cott Systems eSearch (https://cotthosting.com/LALPCOCExternal/User/Login.aspx): account login with subscription; no guest sign-in button on the login page. Court records via Clerk Connect (paid)."
+  "22065":
+    name: Madison Parish
+    note: "Clerk site (madisonparishclerk.com) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22067":
+    name: Morehouse Parish
+    note: "Clerk site (morehouseclerkofcourt.com) could not be reached by automated fetching on 2026-12-10 (connection failed); not checked."
+  "22069":
+    name: Natchitoches Parish
+    note: "Clerk Connect (https://clerkconnect.com/login) for online inquiry, e-recording and e-filing (paid); site also links eClerks LA."
+  "22071":
+    name: Orleans Parish
+    note: "Clerk of Civil District Court online records (https://orleanscivilclerk.com/onlinerecords.html): Land Records system (https://onlinerecords.orleanscivilclerk.com) with index from 2014-02-18 and images from 2005; older Mortgage index 1987-09-21 to 2014-02-14 and Conveyance index 1989-01-01 to 2014-02-14 (https://mortgageconveyance.orleanscivilclerk.com); Civil remote access (https://remoteaccess.orleanscivilclerk.com/) with data from 1985 and images back to 2010. Subscription $20/24 hours, $100/30 days, $700/year, plus separate escrow accounts to print images (paid). The page's copyright reads 2015, so terms may be out of date; the clerk's home page returned HTTP 404 to automated fetching. First and Second City Courts (small civil money claims) have their own clerks; no free online case search was found for them or for Civil District Court."
+  "22073":
+    name: Ouachita Parish
+    note: "Clerk site (opclerkofcourt.com) is a JavaScript app whose content did not render to automated fetching; Clerk Connect lists Ouachita for e-filing, and a third-party directory says conveyance, mortgage and civil records are searchable by paid subscription (not confirmed on the clerk site)."
+  "22075":
+    name: Plaquemines Parish
+    note: "The clerk states it offers free online access to all its indices - land, criminal and civil - by signing in as a guest on its Cott Systems eSearch; images need a daily, monthly or annual subscription (paid)."
+    deeds:
+      name: "Plaquemines Parish Clerk of Court - Cott Systems eSearch (guest sign-in, index only)"
+      url: "https://cotthosting.com/laplaquemines/User/Login.aspx"
+      access: free_search
+      note: "Login page has a 'Sign in as a Guest' button (no account); per the clerk's home page (https://clerk25th.com/) guests get free access to all land, criminal and civil indices, images only by paid subscription. Index start dates not seen. The guest search itself was not exercised."
+    mortgages:
+      name: "Plaquemines Parish Clerk of Court - Cott Systems eSearch (guest sign-in, index only)"
+      url: "https://cotthosting.com/laplaquemines/User/Login.aspx"
+      access: free_search
+      note: "Same guest index as deeds (mortgage records, including recorded judgments, are part of the land indices)."
+    judgments:
+      name: "Plaquemines Parish Clerk of Court - Cott Systems eSearch (guest sign-in, index only)"
+      url: "https://cotthosting.com/laplaquemines/User/Login.aspx"
+      access: free_search
+      note: "Per the clerk, the free guest search includes the civil index (25th JDC); recorded judgments are in the mortgage index. Docket detail and images were not checked; civil e-filing is on CottFile."
+  "22077":
+    name: Pointe Coupee Parish
+    note: "Clerk search (https://search.pcclerk.org/, a 'ClerkNet App' JavaScript application) did not render to automated fetching; access terms not determined. Site also links eClerks LA."
+  "22079":
+    name: Rapides Parish
+    note: "Rapid-e-Search (https://rapidesclerkonline.org/pgm/wwpwd.pgm; info at https://rapidesclerk.org/rapid-e-search-online-access/): conveyance and mortgage index and images from January 1984, civil and probate index from October 1984 with images from March 1994; $20/day, $60/month, $600/year plus $0.75-1.00 per page (paid). Site also links Clerk Connect."
+  "22081":
+    name: Red River Parish
+    note: "Clerk site (redriverclerk.com) could not be reached by automated fetching on 2026-12-10 (connection failed); a third-party directory says online case search needs registration. Not checked."
+  "22083":
+    name: Richland Parish
+    note: "Clerk Connect lists Richland for online inquiry (paid). The clerk site (richlandparishclerk.com) is a JavaScript app whose content did not render to automated fetching."
+  "22085":
+    name: Sabine Parish
+    note: "Clerk online access (https://sabineparishclerk.com/online-access/) on Cott Systems eSearch (https://cotthosting.com/lasabine): conveyance and mortgage indices and images from 1843, civil/succession indexes, criminal/traffic from 1990-07-01; $20/day, $100/month, $300/3 months, $1,200/year (paid); no guest sign-in button on the login page. Online cancellation status reflects only cancellations made since 2005-01-01."
+  "22087":
+    name: St. Bernard Parish
+    note: "STBNet (https://records.stbclerk.com/): account and subscription for land, civil and criminal records - e.g. land daily $20, monthly $40, annual $400; land+civil+criminal annual $600; images $1 each (paid)."
+  "22089":
+    name: St. Charles Parish
+    note: "Clerk public records search (https://www.scpclerkofcourt.com/clerk-of-court/public-records-search/): civil indices from 1988 (images from 1999), conveyance indices and images from 1932-01-04, mortgage indices from 1958 (images from 1973), probate from 1965; $50/month, $25/day, $1/page (paid); free on public terminals in the clerk's office."
+  "22091":
+    name: St. Helena Parish
+    note: "Clerk site (sthelenaclerk.org) uses Clerk Connect for e-filing and eClerks LA for e-recording; no separate online search found."
+  "22093":
+    name: St. James Parish
+    note: "Clerk site (stjamesclerk.com) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22095":
+    name: St. John the Baptist Parish
+    note: "Clerk land records page (https://www.sjbparishclerk.gov/land-records) directs users to create an eClerks LA account for land record subscriptions (paid parish subscription); Clerk Connect lists St. John for e-filing."
+  "22097":
+    name: St. Landry Parish
+    note: "Clerk site (stlandry.org): land records via eClerks LA subscription - $20/day, $50/30 days, $500/year, $1/page; civil, criminal, traffic and probate via Clerk Connect - $20/day, $50/30 days, $600/year, $1/page (paid)."
+  "22099":
+    name: St. Martin Parish
+    note: "Clerk online records page (https://www.smpcoc2.com/copy-of-online-records): paid subscription to mortgage, conveyance, civil and criminal files, copies $1/page; vendor and prices not stated in the fetched text."
+  "22101":
+    name: St. Mary Parish
+    note: "Clerk site (stmaryparishclerkofcourt.com): land records with conveyance and mortgage images via eClerks LA (paid parish subscription); civil, probate and criminal index and docket history (no images) on Cott Systems eSearch (https://cotthosting.com/LAstMaryExternal/User/Login.aspx), account login, no guest sign-in button on the login page."
+  "22103":
+    name: St. Tammany Parish
+    note: "Land records on Cott RecordHub (https://recordhub.cottsystems.com/StTammanyLA/Search/Records): $25/day, $50/30 days, $600/year (paid); RecordHub returned HTTP 503 to automated fetching on 2026-12-10. Civil and criminal court records on Tyler re:SearchLA (https://researchla.tylerhost.net/), which needs an eFileLA/re:Search account (login; fees not confirmed); it returned HTTP 403 to automated fetching. Free activity alerts on recordings."
+  "22105":
+    name: Tangipahoa Parish
+    note: "Land Records eSearch on Cott Systems (https://cotthosting.com/LATangipahoa/User/Login.aspx) has a free guest account (index only, no images); full access $20/24 hours, $40/30 days, $300/year, $1/page. Civil Record eSearch (https://www.tangiclerk.org/E-Services/Civil-Record-eSearch) lists only paid memberships (same prices; civil suits back to 1974, images back to 1989), so judgments stay with the statewide source."
+    deeds:
+      name: "Tangipahoa Parish Clerk of Court - Land Records eSearch (Cott Systems, guest account)"
+      url: "https://cotthosting.com/LATangipahoa/User/Login.aspx"
+      access: free_search
+      note: "Login page has a 'Sign in as a Guest' button; the clerk's pricing table (https://www.tangiclerk.org/E-Services/Land-Records-eSearch) lists 'Guest Account - Index only (Images NOT AVAILABLE) $0.00'. Conveyance records back to 1952 (images back to 1951). Search by name, book/page, instrument number or property description; no address search. The guest search itself was not exercised."
+    mortgages:
+      name: "Tangipahoa Parish Clerk of Court - Land Records eSearch (Cott Systems, guest account)"
+      url: "https://cotthosting.com/LATangipahoa/User/Login.aspx"
+      access: free_search
+      note: "Same guest index as deeds: mortgage records back to 1930 (images back to 1972), chattel mortgages back to 1995. Recorded judgments are in the mortgage records."
+  "22107":
+    name: Tensas Parish
+    note: "Clerk site (tensasclerk.org) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22109":
+    name: Terrebonne Parish
+    note: "Clerk online search (https://search.terrebonneclerk.org/External/User/Login.aspx): subscriptions for land records index with civil and criminal index (no images) or with images, e.g. $50-100/30 days, $300-600/6 months, $600-900/year, $20/day for the full package, $1/page (paid); no guest sign-in button on the login page."
+  "22111":
+    name: Union Parish
+    note: "Clerk site (upclerk.com) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22113":
+    name: Vermilion Parish
+    note: "Clerk site (vermilionclerk.com) links conveyance, mortgage and marriage records to eClerks LA (paid parish subscription) and 'Online Records' to a DuProcess web inquiry (https://www.vpcocwebinquiry.net/duprocesswebinquiry), which could not be reached by automated fetching on 2026-12-10."
+  "22115":
+    name: Vernon Parish
+    note: "Clerk site (vernonparishcoc.com) links only eClerks LA for online records; no separate search found."
+  "22117":
+    name: Washington Parish
+    note: "Clerk site (washingtonparishclerk.org) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22119":
+    name: Webster Parish
+    note: "Clerk site (websterclerk.org) links search.websterclerk.org (a 'ClerkNet App' JavaScript application that did not render to automated fetching) and an older Cott eSearch link that returns HTTP 404; access terms not determined."
+  "22121":
+    name: West Baton Rouge Parish
+    note: "Clerk site (wbrclerk.org) links a Cott Systems eSearch with a free guest index, Clerk Connect (court records, paid) and a 'ClerkNet' search (search.wbrclerk.org, JavaScript, not rendered). Cott subscriptions for images: $20/day, $50/30 days, $550/year, $1/page."
+    deeds:
+      name: "West Baton Rouge Parish Clerk of Court - Cott Systems eSearch (guest user, index only)"
+      url: "https://cotthosting.com/LAWBR/User/Login.aspx"
+      access: free_search
+      note: "Login page has a 'Sign in as a Guest' button and lists 'Guest User - Unlimited Access to Index Only - free', printing not available. Which record books the guest index covers (assumed conveyance and mortgage, the usual Cott eSearch content) and its start dates were not confirmed; the guest search itself was not exercised."
+    mortgages:
+      name: "West Baton Rouge Parish Clerk of Court - Cott Systems eSearch (guest user, index only)"
+      url: "https://cotthosting.com/LAWBR/User/Login.aspx"
+      access: free_search
+      note: "Same guest index as deeds; same caveats."
+  "22123":
+    name: West Carroll Parish
+    note: "Clerk site links property records (https://clerkconnect.com/recordSearch/westcarrollcc), civil (https://clerkconnect.com/civilinquiry/westcarrollcc) and criminal inquiries on Clerk Connect (subscription; prices not seen) and the legacy LCRAA portal."
+  "22125":
+    name: West Feliciana Parish
+    note: "Clerk site (westfelicianaclerkofcourt.org) returned a bot-check page to automated fetching on 2026-12-10; not checked."
+  "22127":
+    name: Winn Parish
+    note: "No clerk website is listed for Winn in the Louisiana Clerks of Court Association directory; online access beyond the statewide portal not found."
