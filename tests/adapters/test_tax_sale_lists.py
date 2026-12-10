@@ -349,3 +349,31 @@ def test_a_surplus_list_needs_a_known_sale_type_and_holder(tmp_path: Path) -> No
                 {"sale_type": "tax_deed", "holder": "bank"}):  # fmt: skip
         with pytest.raises(LienConfigError, match="surplus needs"):
             load_lien_config(_cfg(tmp_path, surplus=bad))
+
+
+def test_dallas_excess_funds_fixture_reads_columns_and_dates() -> None:
+    out = _fixture_rows("tx.dallas.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 20 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert {str(r["recorded_on"]) for r in inst} >= {"2024-12-03", "2025-01-07"}  # sale dates
+    assert len({r["instrument_uid"] for r in inst}) == 20  # case + sale date + excess
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"], r["surplus_status"]) for r in sales} == {
+        ("tax_deed", "court_registry", "held")
+    }
+    assert {r["role"] for t, r in out if t == "instrument_party"} == {"other"}
+
+
+def test_fort_bend_excess_proceeds_fixture_reads_wrapped_blocks() -> None:
+    out = _fixture_rows("tx.fort_bend.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    assert len({r["instrument_uid"] for r in inst}) == 15  # case + comment
+    recs = [r for t, r in out if t == "source_record"]
+    assert len(recs) == 15
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
+        ("tax_deed", "court_registry")
+    }
