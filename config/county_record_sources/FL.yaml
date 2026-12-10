@@ -1,0 +1,1145 @@
+state: FL
+checked_on: 2026-12-10
+note: 'Florida has 67 counties; in each, the Clerk of the Circuit Court and Comptroller is county recorder and keeps the Official Records (deeds, mortgages, recorded certified judgments, liens) and the circuit and county court records, except Broward (Records, Taxes and Treasury Division of the county) and Orange (County Comptroller), where a separate office records. A money judgment becomes a lien on real property in a county only when a certified copy meeting Fla. Stat. 55.10 is recorded in that county''s Official Records, so recorded judgments sit in the same OR index as deeds; a judgment lien on personal property is filed with the Department of State (statewide, below). Online court access follows the Florida Supreme Court''s access security matrix (anonymous public users see non-confidential case types; registered users more). Two shared portals cover many small clerks: CiviTek OCRS (civitekflorida.com/ocrs, court records for 33 clerks) and MyFloridaCounty.com''s Official Records Index (OR search for about a dozen small clerks). Statewide case search: the clerks'' CCIS was historically closed to the public (government users); since October 2026 it backs CaseAccess, a PAID subscription through the Florida Courts E-Filing Portal (https://www.myflcourtaccess.com/authority/, $20/month or $200/year, all 67 counties, updated daily; Florida Bar News 2026-10-12), not recorded here as a county source. FREE BULK found: Hillsborough (daily OR index, civil case files), Hernando (weekly OR index, daily civil filings), Putnam (OR index since 1983, judgment amounts), Citrus (civil case/docket export), all already loaded; Volusia''s free daily suits-filed files (filings only) and Broward''s FTP (terms unconfirmed) are leads. Paid bulk: Miami-Dade, Lake, Palm Beach EDIS, Pasco and St. Lucie subscriptions. Limits of this research: the session''s web-search budget ran out after about a third of the counties, so the rest were checked by fetching each clerk''s home page for its OR and court search links; many clerk sites (Pinellas, Orange Comptroller, Sarasota, Escambia, St. Lucie, Baker, Union, Manatee, Palm Beach, Lee, Levy, Broward, myfloridacounty.com, dos.fl.gov) returned HTTP 403 to automated fetching, and no search page was run, so ''free_search'' mostly means a public search is linked, not that no-login access was confirmed. Notes say which.'
+statewide:
+  judgments:
+    name: Florida Department of State, Division of Corporations - Judgment Lien search (judgment lien certificates on personal property)
+    url: https://dos.fl.gov/sunbiz/search/
+    access: free_search
+    note: 'Judgment lien certificates (Fla. Stat. 55.201-55.209) filed with the Department of State create a lien on the debtor''s personal property statewide, valid 5 years, refilable once for 5 more; filing fee $20 (55.209). The Sunbiz search hub lists judgment liens as a searchable category (by debtor name; search results summary), and the database is for public notice only. No judgment lien bulk file found: the free Sunbiz data downloads (sftp.floridados.gov, published public login) list corporations, fictitious names, marks and federal tax liens only. dos.fl.gov and search.sunbiz.org returned HTTP 403 to automated fetching on 2026-12-10, so the search page and its terms were not opened. These are not liens on real property; real-property judgment liens are the recorded certified judgments in each county''s Official Records.'
+counties:
+  '12001':
+    name: Alachua County
+    deeds:
+      name: Alachua County Clerk - Official Records search
+      url: https://isol.alachuaclerk.org/
+      access: free_search
+      note: Clerk's Official Records search (address from a third-party directory, which says index from 1971-08-21 and most images from 1990, updated daily on business days); the clerk's own Official Records page (https://alachuacounty.us/Depts/Clerk/PublicRecords) describes an online index of deeds, mortgages and similar documents with online copy purchase. Not opened on 2026-12-10; no-login status not confirmed. No bulk download found.
+    mortgages:
+      name: Alachua County Clerk - Official Records search
+      url: https://isol.alachuaclerk.org/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Alachua County Clerk - court records index
+      url: https://alachuacounty.us/Depts/Clerk/PublicRecords/Pages/CourtRecords.aspx
+      access: free_search
+      note: Clerk's court records page offers internet access to an index of court records (oldest case filed 1928) limited to what the Supreme Court access rules allow; a separate document portal on alachuaclerk.org needs a username and password. Search page itself not opened on 2026-12-10.
+  '12003':
+    name: Baker County
+    deeds:
+      name: Baker County Clerk - Official Records
+      access: none_found
+      note: The clerk's website returned HTTP 403 to automated fetching (repo research and 2026-12-10), and no Official Records search URL was confirmed from other sources. The clerk surely records deeds; the online search location is unknown.
+    mortgages:
+      name: Baker County Clerk - Official Records
+      access: none_found
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Baker County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/02/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12005':
+    name: Bay County
+    deeds:
+      name: Bay County Clerk - Official Records search
+      url: https://baycoclerk.com/public-records/official-record-search
+      access: free_search
+      note: Clerk's Official Records Search covers final judgments, land records and other documents recorded after 1987-01-01; online copies free and uncertified (clerk page text via search). Not opened directly; no bulk download found.
+    mortgages:
+      name: Bay County Clerk - Official Records search
+      url: https://baycoclerk.com/public-records/official-record-search
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Bay County Clerk - court case and docket search
+      url: https://www.baycoclerk.com/public-records/search-court-cases-court-docket
+      access: free_search
+      note: Address from a third-party directory, not confirmed on the clerk's site. Recorded final judgments are also in the Official Records search (from 1987).
+  '12007':
+    name: Bradford County
+    deeds:
+      name: Bradford County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/04
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Bradford County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/04
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Bradford County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/04/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12009':
+    name: Brevard County
+    deeds:
+      name: Brevard County Clerk - Official Records search
+      url: https://vaclmweb1.brevardclerk.us/AcclaimWeb/
+      access: free_search
+      note: AcclaimWeb search by party, book/page, document type, instrument number, record date, case number, consideration range and legal description; index and images from 1981-01-01 (clerk pages via search). 'Official Records View' is a separate subscription for images of restricted case categories. Repo research found the clerk's 'Download Court Related & Miscellaneous Reports' behind an SAP BusinessObjects login with a published shared user name (not used). No free bulk OR file found.
+    mortgages:
+      name: Brevard County Clerk - Official Records search
+      url: https://vaclmweb1.brevardclerk.us/AcclaimWeb/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Brevard County Clerk - Court Case Search
+      url: https://www.brevardclerk.us/
+      access: free_search
+      note: Court Case Search is under the Public Records Search menu of brevardclerk.us (case number search, Register of Actions); attorneys use a separate subscriber search. Exact search URL not captured on 2026-12-10.
+  '12011':
+    name: Broward County
+    deeds:
+      name: Broward County Clerk - Records, Taxes & Treasury Division - Official Records public search
+      url: https://www.broward.org/RecordsTaxesTreasury/Records/Pages/PublicRecordsSearch.aspx
+      access: free_search
+      note: 'In Broward the Official Records are kept by the Records, Taxes and Treasury Division (Board of County Commissioners), not the Clerk. Public search covers documents from 1978, images since August 1998, free viewing (division pages via search; a 2012 guide gives the AcclaimWeb portal at officialrecords.broward.org). Bulk: the division''s ''Bulk Data Files'' page (https://www.broward.org/RecordsTaxesTreasury/Records/Pages/IndexFiles-Completed.aspx) describes an FTP site holding 10 rolling days of quality-assured index data and images, posted daily; a search summary says the page lists login details and ties the area to registered recording agents, and the fee schedule lists an OR index CD at $30 and image CDs at $20/day. Whether the FTP is free and open to the public is NOT confirmed: broward.org returned HTTP 403 to automated fetching on 2026-12-10. Worth a manual check as a possible free_bulk source.'
+    mortgages:
+      name: Broward County Clerk - Records, Taxes & Treasury Division - Official Records public search
+      url: https://www.broward.org/RecordsTaxesTreasury/Records/Pages/PublicRecordsSearch.aspx
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Broward County Clerk of Courts - public case search (Web2)
+      url: https://www.browardclerk.org/Web2
+      access: free_search
+      note: Anonymous public case search by party name, business name, case number or citation; non-confidential records; free registration adds document viewing; Advanced Search needs purchased units and a notarized form (clerk pages via search). Electronic documents mostly from 2011.
+  '12013':
+    name: Calhoun County
+    deeds:
+      name: Calhoun County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/07
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Calhoun County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/07
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Calhoun County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/07/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12015':
+    name: Charlotte County
+    deeds:
+      name: Charlotte County Clerk - Official Records search
+      url: https://recording.charlotteclerk.com/
+      access: free_search
+      note: Linked as 'Recording - Search' from the clerk's home page on 2026-12-10 (instrument-number search back to 1921 per a third-party directory). Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Charlotte County Clerk - Official Records search
+      url: https://recording.charlotteclerk.com/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Charlotte County Clerk - Court Search (Benchmark)
+      url: https://courts.charlotteclerk.com/Benchmark/Home.aspx/Search
+      access: free_search
+      note: Linked as 'Court Search' from the clerk's home page on 2026-12-10; login requirements for public search not stated.
+  '12017':
+    name: Citrus County
+    deeds:
+      name: Citrus County Clerk - Official Records search
+      url: https://www.citrusclerk.org/landmarkweb
+      access: free_search
+      note: Official Records Search (LandmarkWeb) linked from the clerk's home page on 2026-12-10 as a relative path; not opened. No OR bulk file found.
+    mortgages:
+      name: Citrus County Clerk - Official Records search
+      url: https://www.citrusclerk.org/landmarkweb
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Citrus County Clerk - Court Records Search Bulk Data export
+      url: https://apps.citrusclerk.org/BulkDataExport/
+      access: free_bulk
+      note: 'FREE BULK (already loaded in this repo as fl.citrus.civil, config/courts_state/fl.citrus.civil.yaml). The clerk''s page (https://www.citrusclerk.org/186/Court-Records-Search-SCORSS) says bulk data is available at no charge for filings or dispositions in a chosen period; no login, no captcha. Export has case, party (with mailing address) and docket CSVs; final judgments appear as docket entries carrying the OR book/page/instrument of the recorded judgment; no amounts. Dispositions back to at least 1990. Public per-case search: SCORSS on citrusclerk.org.'
+  '12019':
+    name: Clay County
+    deeds:
+      name: Clay County Clerk - Official Records search
+      url: https://clayclerk.com/search-records/
+      access: free_search
+      note: Clerk's search page for official and court records; unofficial copies free online, certified copies $2.00 per document (clerk pages via search). A third-party directory describes the clerk's inquiry system as searchable by name, document, case number, book/page and record date. Not opened directly; no bulk download found.
+    mortgages:
+      name: Clay County Clerk - Official Records search
+      url: https://clayclerk.com/search-records/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Clay County Clerk - records search (court records)
+      url: https://clayclerk.com/search-records/
+      access: free_search
+      note: Same search page as Official Records. The clerk's site also points to the statewide CaseAccess subscription (paid). Whether court case search needs registration was not confirmed.
+  '12021':
+    name: Collier County
+    deeds:
+      name: Collier County Clerk - Official Records search
+      url: https://collierclerk.com/records-search
+      access: free_search
+      note: 'Clerk''s records search page: Official Records back to 1923, searchable by name or street address; internet users get watermarked images and cannot see redacted items (clerk pages via search; app is app.collierclerk.com/CORPublicAccess). Repo research found collierclerk robots.txt disallows ClaudeBot/anthropic-ai and AI crawlers, and the clerk''s public SSRS Report Portal (cms.collierclerk.com) has monthly civil filings and foreclosure sale reports (not judgments).'
+    mortgages:
+      name: Collier County Clerk - Official Records search
+      url: https://collierclerk.com/records-search
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Collier County Clerk - Online Court Case Search
+      url: https://collierclerk.com/records-search
+      access: free_search
+      note: Civil, criminal, probate and traffic cases; the clerk says there are no fees for viewing online court cases. Linked from the records search page; exact case search URL not captured.
+  '12023':
+    name: Columbia County
+    deeds:
+      name: Columbia County Clerk - Official Records search
+      url: https://columbiaclerk.com/online-services/search-records/
+      access: free_search
+      note: Clerk's 'Records Search' page for court and official records, linked from the home page on 2026-12-10; certified copies via E-Certify. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Columbia County Clerk - Official Records search
+      url: https://columbiaclerk.com/online-services/search-records/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Columbia County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/12/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12027':
+    name: DeSoto County
+    deeds:
+      name: DeSoto County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/14
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: DeSoto County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/14
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: DeSoto County Clerk - court records search
+      url: https://www.desotoclerk.com/court-services/court-records-search/
+      access: free_search
+      note: Linked from the clerk's home page on 2026-12-10. DeSoto is also listed on the CiviTek OCRS portal (https://www.civitekflorida.com/ocrs/county/14/), whose Public option is anonymous. Recorded certified judgments are in the Official Records index.
+  '12029':
+    name: Dixie County
+    deeds:
+      name: Dixie County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/15
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found. The clerk labels it 1983 to now; an older OR archive 1920-1983 is on Kofile (https://kofilequicklinks.com/DixieFL/).
+    mortgages:
+      name: Dixie County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/15
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Dixie County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/15/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12031':
+    name: Duval County
+    deeds:
+      name: Duval County Clerk - Official Records search
+      url: https://or.duvalclerk.com/
+      access: free_search
+      note: 'Official Records portal for documents recorded since 1988 (marriage licenses since 1981); older documents by request (clerk page, 2026-12-10). Login not stated. Repo research: bulk OR data is a ''complex records request'' under the clerk''s cost-recovery policy (request/fee), no free file.'
+    mortgages:
+      name: Duval County Clerk - Official Records search
+      url: https://or.duvalclerk.com/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Duval County Clerk - CORE court records
+      url: https://core.duvalclerk.com/
+      access: free_search
+      note: Public users without registration see non-confidential records in non-confidential case types; family-law and probate cases need a free CORE account plus a signed registration agreement (clerk page, 2026-12-10). Viewing is free; eCertified copies $2 plus $6 processing.
+  '12033':
+    name: Escambia County
+    deeds:
+      name: Escambia County Clerk - Official Records search
+      url: https://escambiaclerk.com/260/Public-Records-Center
+      access: free_search
+      note: The clerk's Public Records Center (address from search results) lists Official Records, Court Records and marriage searches. escambiaclerk.com returned HTTP 403 to automated fetching (repo research; a directory's automated check also got 403), so the OR search URL and its terms are NOT confirmed.
+    mortgages:
+      name: Escambia County Clerk - Official Records search
+      url: https://escambiaclerk.com/260/Public-Records-Center
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Escambia County Clerk - Court Records Search
+      url: https://escambiaclerk.com/343/Court-Records-Search-Registration
+      access: login
+      note: Page title and a low-quality secondary source say online court records need a completed registration agreement first; not confirmed (site blocks automated fetching). Recorded certified judgments are in the Official Records index.
+  '12035':
+    name: Flagler County
+    deeds:
+      name: Flagler County Clerk - Official Records search
+      url: https://records.flaglerclerk.gov/
+      access: free_search
+      note: Official Records index from 1988-09-01 to present (clerk site via search); historic records searched separately. Not opened directly; repo research got HTTP 403 on the clerk's old homepage. No bulk download found.
+    mortgages:
+      name: Flagler County Clerk - Official Records search
+      url: https://records.flaglerclerk.gov/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Flagler County Clerk - Search Court Records (Benchmark)
+      url: https://flaglerclerk.gov/?p=431
+      access: free_search
+      note: Clerk's 'Search Court Records' page (Benchmark case management); an older clerk page says the public can view county and circuit civil, criminal and probate records online. Exact search URL and current terms not confirmed.
+  '12037':
+    name: Franklin County
+    deeds:
+      name: Franklin County Clerk - Official Records search
+      url: https://www.franklinclerk.com/online-services/records-search/
+      access: free_search
+      note: Clerk's single 'Records Search' page for court and official records, linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Franklin County Clerk - Official Records search
+      url: https://www.franklinclerk.com/online-services/records-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Franklin County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/19/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12039':
+    name: Gadsden County
+    deeds:
+      name: Gadsden County Clerk - Official Records search
+      url: https://www.gadsdenclerk.com/
+      access: free_search
+      note: gadsdenclerk.com served only a default IIS placeholder page to automated fetching on 2026-12-10; secondary directories describe a public inquiry by name, document type or case number on the clerk's site. OR search URL and terms NOT confirmed.
+    mortgages:
+      name: Gadsden County Clerk - Official Records search
+      url: https://www.gadsdenclerk.com/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Gadsden County Clerk - court records inquiry
+      url: https://www.gadsdenclerk.com/
+      access: free_search
+      note: A secondary directory points to a court portal at gadsdenclerk.com/unifiedcourtweb/; not confirmed (clerk site served a placeholder page on 2026-12-10).
+  '12041':
+    name: Gilchrist County
+    deeds:
+      name: Gilchrist County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/21
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Gilchrist County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/21
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Gilchrist County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/21/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12043':
+    name: Glades County
+    deeds:
+      name: Glades County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/22
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Glades County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/22
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Glades County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/22/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12045':
+    name: Gulf County
+    deeds:
+      name: Gulf County Clerk - Official Records search
+      url: https://www.gulfclerk.com/record-search/
+      access: free_search
+      note: Clerk's single 'Records Search (Court & Official)' page, linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Gulf County Clerk - Official Records search
+      url: https://www.gulfclerk.com/record-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Gulf County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/23/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12047':
+    name: Hamilton County
+    deeds:
+      name: Hamilton County Clerk - Official Records search
+      url: https://hamiltonclerk.com/official-record-search/
+      access: free_search
+      note: Linked from the clerk's home page on 2026-12-10 (the clerk also links a court search at https://hamiltonclerk.com/court-search/). Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Hamilton County Clerk - Official Records search
+      url: https://hamiltonclerk.com/official-record-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Hamilton County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/24/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12049':
+    name: Hardee County
+    deeds:
+      name: Hardee County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/25index.do
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found. The clerk's Recording page says Hardee Official Records are online from 1984 (indexes and images).
+    mortgages:
+      name: Hardee County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/25index.do
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Hardee County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/25/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12051':
+    name: Hendry County
+    deeds:
+      name: Hendry County Clerk - Official Records search
+      url: https://www.hendryclerk.org/online-services/records-search/
+      access: free_search
+      note: Clerk's 'Records Search (Court & Official)' page, linked from the home page on 2026-12-10; certified copies via E-Certify. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Hendry County Clerk - Official Records search
+      url: https://www.hendryclerk.org/online-services/records-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Hendry County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/26/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12053':
+    name: Hernando County
+    deeds:
+      name: Hernando County Clerk - weekly Official Records index files
+      url: https://hernandoclerk.com/clerk-data-subscriptions/
+      access: free_bulk
+      note: 'FREE BULK (already loaded in this repo as fl.hernando.or, config/recorders/fl.hernando.or.yaml). The clerk''s ''Clerk Data Subscriptions'' page says ''Files no longer require an account''; weekly Official Records index CSVs at https://subscriber.hernandoclerk.com/ (data_files/official_records/MM-DD-YYYY.csv, back to 2024-08-02): grantor, grantee, clerk file number, book, page, document type, legal description, date recorded; no addresses or amounts. No login, no captcha (checked 2026-11-23). Per-document public search: LandmarkWeb at https://or.hernandoclerk.com/LandmarkWeb/.'
+    mortgages:
+      name: Hernando County Clerk - weekly Official Records index files
+      url: https://hernandoclerk.com/clerk-data-subscriptions/
+      access: free_bulk
+      note: Same free weekly OR index files as deeds (MORTGAGE descriptions).
+    judgments:
+      name: Hernando County Clerk - weekly Official Records index files (recorded judgments)
+      url: https://hernandoclerk.com/clerk-data-subscriptions/
+      access: free_bulk
+      note: 'Same free weekly OR files: recorded JUDGMENT and CERT COPY CRT JDGMNT instruments (creditor = grantor). The same open site also has daily Civil Data Index files (new civil filings with party addresses, no judgments; loaded as fl.hernando.civil.filings). Court case search: CiviTek OCRS (https://www.civitekflorida.com/ocrs/county/27/), Public option anonymous.'
+  '12055':
+    name: Highlands County
+    deeds:
+      name: Highlands County Clerk - Official Records search
+      url: https://acclaim.highlandsclerkfl.gov/AcclaimWeb
+      access: free_search
+      note: AcclaimWeb search linked from the clerk's Official Records page on 2026-12-10 (a directory says online from 1981; copies $1/page). Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Highlands County Clerk - Official Records search
+      url: https://acclaim.highlandsclerkfl.gov/AcclaimWeb
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Highlands County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/28/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12057':
+    name: Hillsborough County
+    deeds:
+      name: Hillsborough County Clerk - Official Records daily index files
+      url: https://publicrec.hillsclerk.com/OfficialRecords/DailyIndexes/
+      access: free_bulk
+      note: 'FREE BULK (already loaded in this repo as fl.hillsborough.or, config/recorders/fl.hillsborough.or.yaml): pipe-delimited daily D and P index files (instrument, code, description, book/page, from/to party names), no login, robots.txt 404. Per-document public OR search is also on hillsclerk.com. No parcel id in the index.'
+    mortgages:
+      name: Hillsborough County Clerk - Official Records daily index files
+      url: https://publicrec.hillsclerk.com/OfficialRecords/DailyIndexes/
+      access: free_bulk
+      note: Same free daily OR index files as deeds (MTG codes).
+    judgments:
+      name: Hillsborough County Clerk - civil public data files
+      url: https://publicrec.hillsclerk.com/Civil/
+      access: free_bulk
+      note: 'FREE BULK (already loaded in this repo, config/courts_state/fl.hillsborough.civil.yaml): monthly Circuit and County Civil case files with status and latest judgment/disposition code, plus garnishment events. Recorded judgments (JUD, CCJ) are also in the daily OR index files. Per-case search: HOVER (https://hover.hillsclerk.com/), free viewing of non-certified documents.'
+  '12059':
+    name: Holmes County
+    deeds:
+      name: Holmes County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/30
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Holmes County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/30
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Holmes County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/30/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12061':
+    name: Indian River County
+    deeds:
+      name: Indian River County Clerk - Official Records search
+      url: https://indianriverclerk.com/recording-services/records/
+      access: free_search
+      note: Clerk's page for searching and viewing recorded documents online with free uncertified prints (clerk site via search). Search app URL not captured; no bulk download found.
+    mortgages:
+      name: Indian River County Clerk - Official Records search
+      url: https://indianriverclerk.com/recording-services/records/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Indian River County Clerk - Online Case View
+      url: https://indianriverclerk.com/
+      access: free_search
+      note: Clerk describes a free online database of civil, criminal and traffic court records (Online Case View); online court records registration is offered for further access. Exact URL and no-login scope not confirmed.
+  '12063':
+    name: Jackson County
+    deeds:
+      name: Jackson County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/32
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Jackson County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/32
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Jackson County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/32/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12065':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk - Official Records search
+      url: https://www.jeffersonclerk.com/online-services/records-search/
+      access: free_search
+      note: Clerk's 'Records Search' page linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Jefferson County Clerk - Official Records search
+      url: https://www.jeffersonclerk.com/online-services/records-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Jefferson County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/33/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12067':
+    name: Lafayette County
+    deeds:
+      name: Lafayette County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/34
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Lafayette County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/34
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Lafayette County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/34/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12069':
+    name: Lake County
+    deeds:
+      name: Lake County Clerk - Official Records search
+      url: https://officialrecords.lakecountyclerk.org/
+      access: free_search
+      note: 'Public OR search linked from the clerk''s home page on 2026-12-10. Bulk is PAID: the clerk''s ''Subscription Services - Official Records'' page (https://www.lakecountyclerkfl.gov/departments/records-administrative-services/official-records/recording/subscription-services-official-records/) lists an OR index-and-images FTP for the last 10 business days at $75 setup plus $900/year (archival extraction $25 per day of data), and an OR subscriber search at $75 setup plus $275/year.'
+    mortgages:
+      name: Lake County Clerk - Official Records search
+      url: https://officialrecords.lakecountyclerk.org/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Lake County Clerk - Search Online Court Records
+      url: https://www.lakecountyclerkfl.gov/departments/courts-management/court-data-records-division/search-online-court-records/
+      access: free_search
+      note: Search and registration free per a directory summary; registration agreement for wider access; no online images before 2003. Court data files are a paid subscription (Subscription Services - Courts page).
+  '12071':
+    name: Lee County
+    deeds:
+      name: Lee County Clerk - Official Records search
+      url: https://www.leeclerk.org/records/official-records-search
+      access: free_search
+      note: 'URL from a third-party lien guide; leeclerk.org returned HTTP 403 to automated fetching on 2026-12-10, so the search page and terms are not confirmed. The clerk runs free how-to classes on land/official records search. Repo research: Lee clerk bulk was checked earlier and rejected (no free file).'
+    mortgages:
+      name: Lee County Clerk - Official Records search
+      url: https://www.leeclerk.org/records/official-records-search
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Lee County Clerk - court records inquiry
+      url: https://www.leeclerk.org/
+      access: free_search
+      note: A directory lists a Lee County Clerk records inquiry for court cases; URL and terms not confirmed (site blocks automated fetching).
+  '12073':
+    name: Leon County
+    deeds:
+      name: Leon County Clerk - Official Records search
+      url: https://cvweb.leonclerk.com/public/clerk_services/official_records/official_records.asp
+      access: free_search
+      note: Search, view, print or order certified copies (certification $2, copies $1/page). Repo research found cvweb.leonclerk.com returned HTTP 403 (Akamai) to automated fetching; not opened this session. No bulk download found.
+    mortgages:
+      name: Leon County Clerk - Official Records search
+      url: https://cvweb.leonclerk.com/public/clerk_services/official_records/official_records.asp
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Leon County Clerk - Court Records search
+      url: https://leonclerk.com/court-records
+      access: free_search
+      note: Case search with progress docket; some sensitive case types not online; documents through a separate 'Secure Web' portal (clerk page via search).
+  '12075':
+    name: Levy County
+    deeds:
+      name: Levy County Clerk - Official Records search
+      url: https://levyclerk.com/departments-services/records-management/official-records/
+      access: free_search
+      note: 'Clerk''s Official Records page: online index and images from 1983 after accepting a disclaimer (clerk text via search). levyclerk.com returned HTTP 403 to automated fetching on 2026-12-10. No bulk download found.'
+    mortgages:
+      name: Levy County Clerk - Official Records search
+      url: https://levyclerk.com/departments-services/records-management/official-records/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Levy County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/38/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12077':
+    name: Liberty County
+    deeds:
+      name: Liberty County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www3.myfloridacounty.com/official_records/index.html
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found. Liberty's clerk links the MyFloridaCounty statewide OR page (county chosen there).
+    mortgages:
+      name: Liberty County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www3.myfloridacounty.com/official_records/index.html
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Liberty County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/39/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12079':
+    name: Madison County
+    deeds:
+      name: Madison County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/40
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found. The clerk's site also links a Registration User Agreement for viewing records online; which records it gates was not confirmed.
+    mortgages:
+      name: Madison County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/40
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Madison County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/40/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12081':
+    name: Manatee County
+    deeds:
+      name: Manatee County Clerk - Official Records search
+      url: https://manateeclerk.com/online-searches/
+      access: free_search
+      note: 'Clerk''s ''Online Searches'' page (lists the OR and court searches); returned HTTP 403 to automated fetching on 2026-12-10, so URLs and terms of the searches are not confirmed. Repo research: the clerk offers electronic access to subscribers (subscription); no free bulk file found.'
+    mortgages:
+      name: Manatee County Clerk - Official Records search
+      url: https://manateeclerk.com/online-searches/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Manatee County Clerk - court records search
+      url: https://manateeclerk.com/online-searches/
+      access: free_search
+      note: Linked from the same 'Online Searches' page; not confirmed (403 to automated fetching).
+  '12083':
+    name: Marion County
+    deeds:
+      name: Marion County Clerk - Official Records search
+      url: https://nvweb.marioncountyclerk.org/BrowserView/
+      access: free_search
+      note: '''Remote Viewing of Official Records'' (BrowserView) linked from the clerk''s home page on 2026-12-10; the clerk also has an ''Official Records Registered User Request Form'' (scope not confirmed). No bulk download found.'
+    mortgages:
+      name: Marion County Clerk - Official Records search
+      url: https://nvweb.marioncountyclerk.org/BrowserView/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Marion County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/42/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12085':
+    name: Martin County
+    deeds:
+      name: Martin County Clerk - Official Records search
+      url: https://www.martinclerk.com/335/Records-Search
+      access: free_search
+      note: Clerk's 'Records Search' page (court, official and county records), linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Martin County Clerk - Official Records search
+      url: https://www.martinclerk.com/335/Records-Search
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Martin County Clerk - Records Search (court records)
+      url: https://www.martinclerk.com/335/Records-Search
+      access: free_search
+      note: Same Records Search page; the separate court case search URL and its terms were not captured.
+  '12086':
+    name: Miami-Dade County
+    deeds:
+      name: Miami-Dade County Clerk - Official Records search
+      url: https://onlineservices.miamidadeclerk.gov/officialrecords
+      access: free_search
+      note: 'Linked from the clerk''s Official Records page on 2026-12-10; the page does not state registration or date coverage (not confirmed whether a free account is needed). Bulk is PAID: Commercial Data Services (https://www.miamidadeclerk.gov/clerk/commercial-data-services.page) has daily/weekly/monthly OR files with fees per folder (repo research: OR image FTP $420/month).'
+    mortgages:
+      name: Miami-Dade County Clerk - Official Records search
+      url: https://onlineservices.miamidadeclerk.gov/officialrecords
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Miami-Dade Clerk - civil, family and probate online case search
+      url: https://www2.miamidadeclerk.gov/ocs/
+      access: free_search
+      note: Linked as 'Search for Cases / Order Certified Copies' from the clerk's Official Records page on 2026-12-10; registration requirements and coverage not stated there. Clerk developer/commercial data is paid.
+  '12087':
+    name: Monroe County
+    deeds:
+      name: Monroe County Clerk - Official Records search
+      url: https://or.monroe-clerk.com/LandmarkWeb/search/index
+      access: free_search
+      note: LandmarkWeb search linked from the clerk's home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Monroe County Clerk - Official Records search
+      url: https://or.monroe-clerk.com/LandmarkWeb/search/index
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Monroe County Clerk - civil case records
+      url: https://monroe-clerk.com/disclaimer/civil-case-records-link
+      access: free_search
+      note: Linked (via a disclaimer page) from the clerk's home page on 2026-12-10, alongside all-case, family, probate, criminal and traffic searches; terms not opened.
+  '12089':
+    name: Nassau County
+    deeds:
+      name: Nassau County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/45
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found. The clerk's home page showed an alert 'Official Records system currently unavailable' on 2026-12-10.
+    mortgages:
+      name: Nassau County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/45
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Nassau County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/45/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12091':
+    name: Okaloosa County
+    deeds:
+      name: Okaloosa County Clerk - Official Records search
+      url: https://okaloosaclerk.com/court-services/search-records/
+      access: free_search
+      note: 'Clerk''s ''Search Records'' page for court and official records, linked from the home page on 2026-12-10 (repo research: Landmark/Benchmark portals). Login/fee not stated; no bulk download found.'
+    mortgages:
+      name: Okaloosa County Clerk - Official Records search
+      url: https://okaloosaclerk.com/court-services/search-records/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Okaloosa County Clerk - Search Court Records
+      url: https://okaloosaclerk.com/court-services/court-records-disclaimer/
+      access: free_search
+      note: Court records search behind a disclaimer page, linked from the clerk's home page on 2026-12-10; terms not opened.
+  '12093':
+    name: Okeechobee County
+    deeds:
+      name: Okeechobee County Clerk - Official Records search
+      url: https://pioneer.okeechobeelandmark.com/LandmarkWebLive
+      access: free_search
+      note: LandmarkWeb address from a third-party directory; the clerk's site host did not resolve from this session on 2026-12-10, so not confirmed. No bulk download found.
+    mortgages:
+      name: Okeechobee County Clerk - Official Records search
+      url: https://pioneer.okeechobeelandmark.com/LandmarkWebLive
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Okeechobee County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/47/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12095':
+    name: Orange County
+    deeds:
+      name: Orange County Comptroller - Official Records search
+      url: https://www.occompt.com/
+      access: free_search
+      note: In Orange County the Comptroller (not the Clerk of Courts) is county recorder. occompt.com returned HTTP 403 (Cloudflare) on every path in repo research, so the OR search URL and terms are NOT confirmed this session; no bulk file found.
+    mortgages:
+      name: Orange County Comptroller - Official Records search
+      url: https://www.occompt.com/
+      access: free_search
+      note: Same Official Records index as deeds (Comptroller as county recorder); not confirmed (403).
+    judgments:
+      name: Orange County Clerk of Courts - myeClerk court records search
+      url: https://myeclerk.myorangeclerk.com
+      access: free_search
+      note: 'Linked as ''Court Record Search'' from the clerk''s home page on 2026-12-10; whether public searching needs an account is not stated. Repo research: no bulk or data-download page on myorangeclerk.com.'
+  '12097':
+    name: Osceola County
+    deeds:
+      name: Osceola County Clerk - Official Records search
+      url: https://officialrecords.osceolaclerk.org/searchng_ssl/
+      access: free_search
+      note: 'Linked from the clerk''s home page on 2026-12-10. Login/fee not stated; no bulk download found (repo research: the clerk posts free PDFs of scheduled foreclosure sales, not judgments).'
+    mortgages:
+      name: Osceola County Clerk - Official Records search
+      url: https://officialrecords.osceolaclerk.org/searchng_ssl/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Osceola County Clerk - court records search (BenchmarkWeb)
+      url: https://courts.osceolaclerk.com/BenchmarkWeb/Home.aspx/Search
+      access: free_search
+      note: Linked from the clerk's home page on 2026-12-10; a Court Records Registration page exists for further access.
+  '12099':
+    name: Palm Beach County
+    deeds:
+      name: Palm Beach County Clerk - Official Records search
+      url: https://erec.mypalmbeachclerk.com/
+      access: free_search
+      note: 'Landmark-based OR search; records from 1968-01-01, some document classes after 2002-06-04 not shown online (third-party directory; clerk publishes a Landmark user guide). Bulk: Electronic Distribution Index Service (EDIS), a daily file of verified documents kept at least 45 days; pricing not visible, page and robots.txt returned 403 (repo research). mypalmbeachclerk.com returned HTTP 403 to automated fetching on 2026-12-10.'
+    mortgages:
+      name: Palm Beach County Clerk - Official Records search
+      url: https://erec.mypalmbeachclerk.com/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Palm Beach County Clerk - court case search (eCaseView)
+      url: https://www.mypalmbeachclerk.com/
+      access: free_search
+      note: The clerk's court case search is reached from mypalmbeachclerk.com; exact URL and terms not confirmed (403 to automated fetching on 2026-12-10).
+  '12101':
+    name: Pasco County
+    deeds:
+      name: Pasco County Clerk - Official Records search
+      url: https://www.pascoclerk.com/154/Records
+      access: free_search
+      note: 'Clerk''s Records section (public OR search link not captured from the fetched pages on 2026-12-10). Bulk: ''Subscription Download Data'' (https://www.pascoclerk.com/526/Subscription-Download-Data) lists daily and weekly OR index data, weekly sales data and weekly eviction files, but it is a subscriber-only service (repo research: every link redirects to a subscriber login; fee not stated).'
+    mortgages:
+      name: Pasco County Clerk - Official Records search
+      url: https://www.pascoclerk.com/154/Records
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Pasco County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/51/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12103':
+    name: Pinellas County
+    deeds:
+      name: Pinellas County Clerk - Official Records search
+      url: https://www.mypinellasclerk.gov/
+      access: free_search
+      note: mypinellasclerk.gov returned HTTP 403 (Cloudflare) to automated fetching in repo research; the OR search URL and terms are NOT confirmed this session. No bulk file found.
+    mortgages:
+      name: Pinellas County Clerk - Official Records search
+      url: https://www.mypinellasclerk.gov/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Pinellas County Clerk - court records search
+      url: https://www.mypinellasclerk.gov/
+      access: free_search
+      note: 'Not confirmed: the clerk''s site blocks automated fetching (Cloudflare 403).'
+  '12105':
+    name: Polk County
+    deeds:
+      name: Polk County Clerk - Official Records search
+      url: https://apps.polkcountyclerk.net/browserviewor/
+      access: free_search
+      note: BrowserView OR search, 1957 to present; historical deeds 1861-1956 on Kofile (https://kofilequicklinks.com/PolkFL/) (clerk page, 2026-12-10). Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Polk County Clerk - Official Records search
+      url: https://apps.polkcountyclerk.net/browserviewor/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Polk County Clerk - court case search
+      url: https://pro.polkcountyclerk.net/PRO
+      access: free_search
+      note: Linked as 'Look up Your Case Number' from the clerk's Official Records page on 2026-12-10 (the 'Court Case Search' page is /297 on polkclerkfl.gov). Terms not opened.
+  '12107':
+    name: Putnam County
+    deeds:
+      name: Putnam County Open Data - Clerk Official Records Index downloads
+      url: https://apps.putnam-fl.com/bocc/putsubs/main.php
+      access: free_bulk
+      note: 'FREE BULK (already loaded in this repo as fl.putnam.or, config/recorders/fl.putnam.or.yaml): orimaster.zip (October 1983 to end of last year), oriyear.zip (current year to last Sunday), oriweekly.zip (last 4 weeks); pipe-delimited book, page, date, from/to party, instrument, code, description. No login, no captcha, no fee (checked 2026-11-23).'
+    mortgages:
+      name: Putnam County Open Data - Clerk Official Records Index downloads
+      url: https://apps.putnam-fl.com/bocc/putsubs/main.php
+      access: free_bulk
+      note: Same free ORI files as deeds (MTG code).
+    judgments:
+      name: Putnam County Open Data - Clerk Official Records Index downloads (recorded judgments)
+      url: https://apps.putnam-fl.com/bocc/putsubs/main.php
+      access: free_bulk
+      note: 'Same free ORI files: JUD and CCJ instruments with the judgment amount at the start of the description. Court case search: CiviTek OCRS (https://www.civitekflorida.com/ocrs/county/54/), Public option anonymous.'
+  '12109':
+    name: St. Johns County
+    deeds:
+      name: St. Johns County Clerk - Official Records search
+      url: https://apps.stjohnsclerk.com/Landmark
+      access: free_search
+      note: LandmarkWeb search linked from the clerk's home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: St. Johns County Clerk - Official Records search
+      url: https://apps.stjohnsclerk.com/Landmark
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: St. Johns County Clerk - court records search (Benchmark)
+      url: https://apps.stjohnsclerk.com/Benchmark/Home.aspx/Search
+      access: free_search
+      note: Linked from the clerk's home page on 2026-12-10; terms not opened.
+  '12111':
+    name: St. Lucie County
+    deeds:
+      name: St. Lucie County Clerk - Official Records search
+      url: https://stlucieclerk.gov/
+      access: free_search
+      note: stlucieclerk.gov returned HTTP 403 to automated fetching (repo research); OR search URL and terms NOT confirmed. Repo research found clerk data subscriptions at about $220/year (paid); no free bulk file.
+    mortgages:
+      name: St. Lucie County Clerk - Official Records search
+      url: https://stlucieclerk.gov/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: St. Lucie County Clerk - court records search
+      url: https://stlucieclerk.gov/
+      access: free_search
+      note: Not confirmed (site blocks automated fetching).
+  '12113':
+    name: Santa Rosa County
+    deeds:
+      name: Santa Rosa County Clerk - Official Records search
+      url: https://acclaim.srccol.com/AcclaimWeb/
+      access: free_search
+      note: AcclaimWeb address from a third-party directory; the clerk's home page links one 'Search Public Records Online' page (https://santarosaclerk.com/courts/search-public-records/) on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Santa Rosa County Clerk - Official Records search
+      url: https://acclaim.srccol.com/AcclaimWeb/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Santa Rosa County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/57/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12115':
+    name: Sarasota County
+    deeds:
+      name: Sarasota County Clerk - Official Records search
+      url: https://www.sarasotaclerk.com/
+      access: free_search
+      note: sarasotaclerk.com returned HTTP 403 (Akamai 'Access Denied') in repo research; OR search URL and terms NOT confirmed this session. No bulk file found.
+    mortgages:
+      name: Sarasota County Clerk - Official Records search
+      url: https://www.sarasotaclerk.com/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Sarasota County Clerk - court records search
+      url: https://www.sarasotaclerk.com/
+      access: free_search
+      note: Not confirmed (site blocks automated fetching).
+  '12117':
+    name: Seminole County
+    deeds:
+      name: Seminole County Clerk - Official Records search
+      url: https://www.seminoleclerk.org/home/official-records/
+      access: free_search
+      note: 'Clerk''s Official Records page (repo research: DuProcess OR search), linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.'
+    mortgages:
+      name: Seminole County Clerk - Official Records search
+      url: https://www.seminoleclerk.org/home/official-records/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Seminole County Clerk - court records portal
+      url: https://courtrecords.seminoleclerk.org/
+      access: free_search
+      note: Linked from the clerk's home page on 2026-12-10 (civil cases, criminal cases, court events); terms not opened.
+  '12119':
+    name: Sumter County
+    deeds:
+      name: Sumter County Clerk - Official Records search
+      url: https://www.sumterclerk.com/online-services/records-search/
+      access: free_search
+      note: Clerk's 'Records Search' page, linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Sumter County Clerk - Official Records search
+      url: https://www.sumterclerk.com/online-services/records-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Sumter County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/60/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12121':
+    name: Suwannee County
+    deeds:
+      name: Suwannee County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/61
+      access: free_search
+      note: Official Records search hosted on MyFloridaCounty.com (the clerks' association shared Official Records Index), linked as the county's OR search from the clerk's own site on 2026-12-10. Secondary sources say searching participating counties is free; myfloridacounty.com returned HTTP 403 to automated fetching on 2026-12-10, so no-login/no-fee status, date coverage and image availability are not confirmed. No bulk download found.
+    mortgages:
+      name: Suwannee County Clerk - Official Records search (MyFloridaCounty.com ORI)
+      url: https://www.myfloridacounty.com/orisearch/61
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Suwannee County Clerk - Official Records (recorded judgments)
+      url: https://www.myfloridacounty.com/orisearch/61
+      access: free_search
+      note: The clerk's site (suwgov.org) states 'Court Records are NOT Online' (2026-12-10). Recorded certified judgments (judgment liens, Fla. Stat. 55.10) are in the Official Records index; court case files by request to the clerk.
+  '12123':
+    name: Taylor County
+    deeds:
+      name: Taylor County Clerk - Official Records search
+      url: https://duprocess.taylorclerk.com/DuprocessWebInquiry/
+      access: free_search
+      note: DuProcess OR inquiry linked from the clerk's home page on 2026-12-10 (the clerk also links the MyFloridaCounty statewide OR page). Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Taylor County Clerk - Official Records search
+      url: https://duprocess.taylorclerk.com/DuprocessWebInquiry/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Taylor County Clerk - Official Records (recorded judgments)
+      url: https://duprocess.taylorclerk.com/DuprocessWebInquiry/
+      access: free_search
+      note: No online court case search found; recorded certified judgments (judgment liens, Fla. Stat. 55.10) are in the Official Records index above. The clerk's home page lists no court records search (2026-12-10).
+  '12125':
+    name: Union County
+    deeds:
+      name: Union County Clerk - Official Records
+      access: none_found
+      note: The clerk's website (unionclerk.com) returned HTTP 403 to automated fetching on 2026-12-10 and in repo research; no OR search URL confirmed.
+    mortgages:
+      name: Union County Clerk - Official Records
+      access: none_found
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Union County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/63/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12127':
+    name: Volusia County
+    deeds:
+      name: Volusia County Clerk - Official Records search
+      url: https://app02.clerk.org/or_m/
+      access: free_search
+      note: 'Official Records Document Inquiry: index and images from 1988-04-04, released records only (clerk page, 2026-12-10). No OR bulk file found.'
+    mortgages:
+      name: Volusia County Clerk - Official Records search
+      url: https://app02.clerk.org/or_m/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Volusia County Clerk - Case Inquiry
+      url: https://ccms.clerk.org/
+      access: free_search
+      note: 'Circuit civil, county civil, family, probate and criminal by name or case number; some documents need clerk review before online release (clerk page, 2026-12-10). Free daily downloads on the same page (https://www.clerk.org/Search-Records.aspx) are NEW FILINGS, not judgments: Suits Filed Daily for circuit civil (https://app02.clerk.org/cm_rpt?id=sci) and county civil (id=sco), weekly foreclosures filed, kept about 30 days; no login described. Worth loading as a filings feed.'
+  '12129':
+    name: Wakulla County
+    deeds:
+      name: Wakulla County Clerk - Official Records search
+      url: http://www.wakullaclerk.com/landmarkweb
+      access: login
+      note: LandmarkWeb linked from the clerk's site on 2026-12-10; a third-party directory lists its entry page as an Account/LogOn sign-in page, so a login may be required (not confirmed).
+    mortgages:
+      name: Wakulla County Clerk - Official Records search
+      url: http://www.wakullaclerk.com/landmarkweb
+      access: login
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Wakulla County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/65/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12131':
+    name: Walton County
+    deeds:
+      name: Walton County Clerk - Official Records search
+      url: https://waltonclerkfl.gov/recordsearch
+      access: free_search
+      note: Linked from the clerk's home page on 2026-12-10 (a directory lists the Landmark search at orsearch.clerkofcourts.co.walton.fl.us). Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Walton County Clerk - Official Records search
+      url: https://waltonclerkfl.gov/recordsearch
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Walton County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/66/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
+  '12133':
+    name: Washington County
+    deeds:
+      name: Washington County Clerk - Official Records search
+      url: https://www.washingtonclerk.com/clerk-services/records-search/
+      access: free_search
+      note: Clerk's single 'Records Search' page for court and official records, linked from the home page on 2026-12-10. Login/fee not stated; no bulk download found.
+    mortgages:
+      name: Washington County Clerk - Official Records search
+      url: https://www.washingtonclerk.com/clerk-services/records-search/
+      access: free_search
+      note: Same Official Records index as deeds (mortgages are recorded with the Clerk as county recorder).
+    judgments:
+      name: Washington County Clerk - CiviTek OCRS court records search
+      url: https://www.civitekflorida.com/ocrs/county/67/
+      access: free_search
+      note: 'CiviTek OCRS court records portal (shared vendor site serving 33 Florida clerks: Baker, Bradford, Calhoun, Columbia, DeSoto, Dixie, Franklin, Gilchrist, Glades, Gulf, Hamilton, Hardee, Hendry, Hernando, Highlands, Holmes, Jackson, Jefferson, Lafayette, Levy, Liberty, Madison, Marion, Nassau, Okeechobee, Pasco, Putnam, Santa Rosa, Sumter, Union, Wakulla, Walton, Washington). Its ''Public'' option gives anonymous access to non-confidential court records under Fla. Sup. Ct. AOSC 16-107 (access matrix); Attorney, Registered User and Party levels need a clerk-issued user ID. Case types, date coverage, captcha and whether document images are public were not confirmed (only the county landing page was fetched on 2026-12-10). One case or name at a time; no bulk export. Recorded certified judgments (judgment liens on real property, Fla. Stat. 55.10) are in the Official Records index.'
