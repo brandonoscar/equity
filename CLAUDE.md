@@ -68,6 +68,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Trace assets / hidden property / fraudulent transfer / forensic dossier on <debtor>" | skill `forensic-trace`; saved workflow `asset-trace` for a full dossier |
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
 | "Work this lead / deal board / what's next on deals?" | `uv run python -m equity.deals` (`new`, `set --source`, `check`, `advance`, `board`, `next`, `pacer` pull list, `drop`/`reopen`, `liens --from-index`/`lien`/`equity` computed net equity, `packet` go/no-go page; docs/deals.md, stages in `config/deal_stages.yaml`) |
+| "Which counties do we have deeds / mortgages / judgments for?" | `uv run python -m equity.county_records` (index counts per county; sources researched per state in `config/county_record_sources/`; docs/county-records.md) |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
 | "Did a search change break anything?" | `uv run pytest tests/e2e` (every rule, synthetic) and `uv run python -m equity.search_golden` (owner's private cases) |
