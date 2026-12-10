@@ -1,0 +1,334 @@
+state: IA
+checked_on: 2026-12-10
+note: "Iowa has 99 counties, each with an elected County Recorder who records deeds, real estate contracts, mortgages and liens; all 99 participate in the statewide Iowa Land Records system (iowalandrecords.org), which is free but requires an approved free account (login). Several counties also run their own online search, mostly Fidlar AVA (Black Hawk, Boone, Clayton, Dallas, Jasper, Linn, Pottawattamie, Scott) or Cott Systems (Johnson; Polk has its own), recorded per county below; the other counties were not checked one by one and may also have county-level search tools. Civil judgments are entered by the clerk of the district court (one unified Iowa Judicial Branch); Iowa Courts Online gives a free statewide docket search with disposition entries, but the judgment and lien index is only in the paid Advanced Case Search ($25/month). A judgment is a lien in the county where entered and in other counties once an attested copy is filed with that county's clerk (Iowa Code 624.23-624.24). No free_bulk source was found for any kind: no bulk download of recorded documents, and no bulk court docket or judgment data (no Declaration of Value / transfer dataset found either). Many county sites (polkcountyiowa.gov, scottcountyiowa.gov, linncountyiowa.gov, pottcounty-ia.gov) returned HTTP 403 to automated fetching on 2026-12-10, so their details come from search-engine snippets. The web search budget ran out partway through, so mid-size and small counties were not individually checked."
+statewide:
+  deeds:
+    name: "Iowa Land Records (ILR) - statewide search of county recorder documents (all 99 counties)"
+    url: "https://iowalandrecords.org/search-records/"
+    access: login
+    note: "Run for the Iowa county recorders (Iowa County Recorders Association / Electronic Services System); the site says it connects all 99 counties and gives free access to recorded real estate documents. Its Search Records page and FAQ (read 2026-12-10) say all users must create a free account, applied for and approved, before searching; there are no fees for ILR Search or the ILR Notification System. Per its FAQ as indexed by search: daily limit on viewing/downloading (more by request form), passwords expire every 90 days and accounts go inactive after 120 days without login. Start dates of online index and images vary by county (e.g. Washington 1993-01, Woodbury 1994-06; Humboldt pre-1998 not yet loaded); no statewide coverage table found. No public bulk download or data subscription found. Some counties also run their own search (see county entries); those counties' documents are still in ILR (e.g. Jasper after its 2024 move to Fidlar)."
+  mortgages:
+    name: "Iowa Land Records (ILR) - statewide search of county recorder documents (all 99 counties)"
+    url: "https://iowalandrecords.org/search-records/"
+    access: login
+    note: "Same system as deeds: mortgages, releases and other real estate instruments are recorded with the county recorder and indexed in ILR (free account required, no fees). No public bulk download found."
+  judgments:
+    name: "Iowa Courts Online - Case Search (Iowa Judicial Branch, all district courts)"
+    url: "https://www.iowacourts.state.ia.us/ESAWebApp/DefaultFrame"
+    access: free_search
+    note: "Free public docket search for all 99 counties' district court cases (civil, small claims, probate, criminal, traffic) plus appellate; the site says no registration or subscription is required to view the public docket. Free data: case titles and filings, parties and lawyers, disposition entries, fines/fees (JBConnect support articles, read 2026-12-10). Coverage: all public trial cases after 1998, some earlier; older from the county clerk. Shows cases entered through the prior business day. No documents online (viewable only on courthouse public access terminals; eFile documents are not open to non-parties online). The judgment index and lien index (search by judgment/lien), case schedules, lis pendens and same-day entries are only in Advanced Case Search, a paid subscription of $25/month (registration page, read 2026-12-10), free only at courthouse terminals. A district court judgment is a lien on the debtor's real estate in the county where it is entered in the clerk's judgment docket and lien index, and in another county from when an attested copy is filed with that county's clerk (Iowa Code 624.23-624.24), so judgment liens are indexed by the clerks of district court, not the recorders. Captcha not checked (search form did not load for automated fetching). No public bulk docket or judgment dataset found; electronic data requests go to the State Court Administrator (programming costs may be charged)."
+counties:
+  "19001":
+    name: Adair County
+  "19003":
+    name: Adams County
+  "19005":
+    name: Allamakee County
+  "19007":
+    name: Appanoose County
+  "19009":
+    name: Audubon County
+  "19011":
+    name: Benton County
+  "19013":
+    name: Black Hawk County
+    deeds:
+      name: "Black Hawk County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IABlackHawk/AvaWeb/"
+      access: free_search
+      note: "Black Hawk County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). The county's Recorder page (https://blackhawkcounty.iowa.gov/239/Recorder) says the office fully transitioned to new software and all document indexes and images were converted to the AVA system; date coverage not stated."
+    mortgages:
+      name: "Black Hawk County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IABlackHawk/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Recorder index and images moved to Fidlar AVA; Iowa Land Records also covers the county."
+  "19015":
+    name: Boone County
+    deeds:
+      name: "Boone County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IABoone/AvaWeb/"
+      access: free_search
+      note: "Boone County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). The county's recording page says AVA covers recorded documents from 1996 to the present; documents recorded before 1996 (index books, deeds, miscellaneous, plats) are in an ArcaSearch archive (https://gov.arcasearch.com/usiabon/), access terms not stated."
+    mortgages:
+      name: "Boone County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IABoone/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Boone recorder: AVA 1996-present, ArcaSearch archive before 1996, plus Iowa Land Records."
+  "19017":
+    name: Bremer County
+  "19019":
+    name: Buchanan County
+  "19021":
+    name: Buena Vista County
+  "19023":
+    name: Butler County
+  "19025":
+    name: Calhoun County
+    note: "The recorder's site lists a Cott Systems search of old documents (1856-1988) beside Iowa Land Records (per search snippet; URL and terms not read)."
+  "19027":
+    name: Carroll County
+  "19029":
+    name: Cass County
+  "19031":
+    name: Cedar County
+  "19033":
+    name: Cerro Gordo County
+  "19035":
+    name: Cherokee County
+  "19037":
+    name: Chickasaw County
+  "19039":
+    name: Clarke County
+  "19041":
+    name: Clay County
+  "19043":
+    name: Clayton County
+    deeds:
+      name: "Clayton County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IAClayton/AvaWeb/"
+      access: free_search
+      note: "Clayton County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). Per the AVA page's indexed text (search snippet, not a direct read), data and images are available back to 1951."
+    mortgages:
+      name: "Clayton County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IAClayton/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Clayton recorder uses Fidlar AVA (data and images reported back to 1951)."
+  "19045":
+    name: Clinton County
+  "19047":
+    name: Crawford County
+  "19049":
+    name: Dallas County
+    deeds:
+      name: "Dallas County Recorder - AVA (Fidlar) online search"
+      url: "https://iadallas.fidlar.com/IADallas/AvaWeb/"
+      access: free_search
+      note: "Dallas County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). Linked as 'Online Record Search' from https://www.dallascountyiowa.gov/recorder, which states no date range, fee or login. A 2017 county notice said all recorded documents back to 1850 had been put online (not confirmed to be this system)."
+    mortgages:
+      name: "Dallas County Recorder - AVA (Fidlar) online search"
+      url: "https://iadallas.fidlar.com/IADallas/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Dallas recorder uses Fidlar AVA (hosted at iadallas.fidlar.com)."
+  "19051":
+    name: Davis County
+  "19053":
+    name: Decatur County
+  "19055":
+    name: Delaware County
+  "19057":
+    name: Des Moines County
+  "19059":
+    name: Dickinson County
+  "19061":
+    name: Dubuque County
+    note: "A third-party directory lists a Dubuque County Recorder eSearch on Cott Systems (https://cotthosting.com/iadubuque/); it returned a redirect loop to automated fetching on 2026-12-10 and the county site (dubuquecountyiowa.gov) timed out, so it is not confirmed. Iowa Land Records (statewide entry) covers the county."
+  "19063":
+    name: Emmet County
+  "19065":
+    name: Fayette County
+  "19067":
+    name: Floyd County
+  "19069":
+    name: Franklin County
+  "19071":
+    name: Fremont County
+  "19073":
+    name: Greene County
+  "19075":
+    name: Grundy County
+  "19077":
+    name: Guthrie County
+  "19079":
+    name: Hamilton County
+  "19081":
+    name: Hancock County
+  "19083":
+    name: Hardin County
+  "19085":
+    name: Harrison County
+  "19087":
+    name: Henry County
+  "19089":
+    name: Howard County
+  "19091":
+    name: Humboldt County
+    note: "Per the recorder's Lands & Records Management page (search snippet), historical records 1856-1997 are not yet on Iowa Land Records."
+  "19093":
+    name: Ida County
+  "19095":
+    name: Iowa County
+  "19097":
+    name: Jackson County
+  "19099":
+    name: Jasper County
+    deeds:
+      name: "Jasper County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IAJasper/AvaWeb/"
+      access: free_search
+      note: "Jasper County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). Jasper moved its land records to Fidlar on 2024-07-16 (https://jasperia.org/recorder/). Per the county's AVA search guide (PDF, read 2026-12-10), AVA also holds scanned historical index and record books back to 1847 (general record books 1847-1987, homestead records 1874-2006 and others), and documents recorded from 2024-07-13 carry a new number format (e.g. 2025-01495) in Iowa Land Records."
+    mortgages:
+      name: "Jasper County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IAJasper/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Jasper recorder converted to Fidlar AVA in July 2024; historical books back to 1847 in AVA."
+  "19101":
+    name: Jefferson County
+  "19103":
+    name: Johnson County
+    deeds:
+      name: "Johnson County Recorder - eSearch (Cott Systems)"
+      url: "https://recorder.johnsoncountyiowa.gov/External/LandRecords/CertifiedDates.aspx"
+      access: free_search
+      note: "County recorder's own land-records search (Cott Systems eSearch): search by name, index type, date range and more. Certified dates page read 2026-12-10: GENERAL index 1983-11-01 to 2026-12-09, plats from 1873-04-03. Offers 'Log in as named user' (so guest search appears available) and a shopping cart with service-fee fields, so image copies may carry a fee; fee amounts and guest image viewing not confirmed. No bulk download found. The county is also in Iowa Land Records (free account)."
+    mortgages:
+      name: "Johnson County Recorder - eSearch (Cott Systems)"
+      url: "https://recorder.johnsoncountyiowa.gov/External/LandRecords/CertifiedDates.aspx"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Johnson recorder runs its own Cott eSearch (general index from 1983-11-01)."
+  "19105":
+    name: Jones County
+  "19107":
+    name: Keokuk County
+  "19109":
+    name: Kossuth County
+  "19111":
+    name: Lee County
+  "19113":
+    name: Linn County
+    deeds:
+      name: "Linn County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IALinn/AvaWeb/"
+      access: free_search
+      note: "Linn County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). The AVA page for Linn is indexed by search engines; the county's own recorder page (https://www.linncountyiowa.gov/149/Recorder) returned HTTP 403 to automated fetching on 2026-12-10, so the link was not confirmed from the county site and date coverage is unknown."
+    mortgages:
+      name: "Linn County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IALinn/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Linn recorder search on Fidlar AVA (found via search; county site blocked fetching)."
+  "19115":
+    name: Louisa County
+  "19117":
+    name: Lucas County
+  "19119":
+    name: Lyon County
+  "19121":
+    name: Madison County
+  "19123":
+    name: Mahaska County
+  "19125":
+    name: Marion County
+  "19127":
+    name: Marshall County
+  "19129":
+    name: Mills County
+  "19131":
+    name: Mitchell County
+  "19133":
+    name: Monona County
+  "19135":
+    name: Monroe County
+  "19137":
+    name: Montgomery County
+  "19139":
+    name: Muscatine County
+  "19141":
+    name: O'Brien County
+  "19143":
+    name: Osceola County
+  "19145":
+    name: Page County
+  "19147":
+    name: Palo Alto County
+  "19149":
+    name: Plymouth County
+  "19151":
+    name: Pocahontas County
+  "19153":
+    name: Polk County
+    deeds:
+      name: "Polk County Recorder - online search index and document images"
+      url: "https://www.polkcountyiowa.gov/county-recorder/search-records/"
+      access: free_search
+      note: "County recorder's own online search: per the county's search-index and Imaging pages (as indexed by search; polkcountyiowa.gov returned HTTP 403 to automated fetching on 2026-12-10), the search index covers 1992 to present and all real estate documents from 1992-01-01 can be viewed and printed online free of charge; older copies by request to the Imaging Dept ($0.50/page in office). Login requirement not confirmed. The county also runs a Real Estate Transfer Index Search (https://transferindexsearch.polkcountyiowa.gov, grantor/grantee by date; pre-2005 transfer book images limited to the transfer index). No bulk download found. Polk is also in Iowa Land Records."
+    mortgages:
+      name: "Polk County Recorder - online search index and document images"
+      url: "https://www.polkcountyiowa.gov/county-recorder/search-records/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Polk recorder runs its own free search (1992-present, images free); site blocked fetching."
+  "19155":
+    name: Pottawattamie County
+    deeds:
+      name: "Pottawattamie County Recorder - AVA (Fidlar) search, via Real Estate Record Search page"
+      url: "https://pottcounty-ia.gov/departments/recorder/real_estate_record_search"
+      access: free_search
+      note: "The recorder's Real Estate Record Search page (as indexed by search; pottcounty-ia.gov returned HTTP 403 to automated fetching on 2026-12-10) links 'Search Pottawattamie County Records (AVA)', the county's Index Books, and Iowa Land Records (free account). The county's Recorder Database (https://records.pottcounty-ia.gov/) says to use the online real estate search for records after 1989; original index books are in the office. Direct AVA URL, fees and login not confirmed. No bulk download found."
+    mortgages:
+      name: "Pottawattamie County Recorder - AVA (Fidlar) search, via Real Estate Record Search page"
+      url: "https://pottcounty-ia.gov/departments/recorder/real_estate_record_search"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Pottawattamie recorder links its own AVA search (records after 1989); site blocked fetching."
+  "19157":
+    name: Poweshiek County
+  "19159":
+    name: Ringgold County
+  "19161":
+    name: Sac County
+  "19163":
+    name: Scott County
+    deeds:
+      name: "Scott County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IAScott/AvaWeb/"
+      access: free_search
+      note: "Scott County Recorder's own index and image search on Fidlar AVA, linked from the county recorder's site. Scott County describes AVA as a free web-based public search; for this county no fee or login was stated on the pages read, but AVA is a JavaScript application that showed only 'Loading...' to automated fetching on 2026-12-10, so free/no-login access and image availability are NOT confirmed from the search itself. One document at a time; no bulk download found (Fidlar's Laredo is a separate paid subscription product where offered). The county's records also remain in the statewide Iowa Land Records system (free account required). The county's Land Records page (https://www.scottcountyiowa.gov/recorder/land-records, as indexed by search; it returned HTTP 403 to automated fetching on 2026-12-10) calls AVA a FREE web-based search option for the public that shows the same information as the office terminals; data and images reported online back to March 1971. Laredo (account-based, advanced) and data/image streaming subscriptions are offered by contacting the office (paid; terms not read); Property Fraud Alert is a free notification service."
+    mortgages:
+      name: "Scott County Recorder - AVA (Fidlar) online search"
+      url: "https://ava.fidlar.com/IAScott/AvaWeb/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note for access caveats."
+    note: "Scott recorder: AVA described by the county as free (data and images back to 1971-03)."
+  "19165":
+    name: Shelby County
+  "19167":
+    name: Sioux County
+  "19169":
+    name: Story County
+  "19171":
+    name: Tama County
+  "19173":
+    name: Taylor County
+  "19175":
+    name: Union County
+    note: "The recorder's page (per search snippet; it returned HTTP 503 to automated fetching on 2026-12-10) links a Cott Systems eSearch with recorded documents from 1979 to current (image gap 1979-1995) and says that link will be permanently discontinued on a date to be determined. Iowa Land Records (statewide entry) covers the county."
+  "19177":
+    name: Van Buren County
+  "19179":
+    name: Wapello County
+  "19181":
+    name: Warren County
+  "19183":
+    name: Washington County
+    note: "The county's Land Documents page (read 2026-12-10) says index and images from January 1993 to present are on Iowa Land Records (login, no charge), and links a Cott Systems Record Room guest search of historical records (https://recordroom.cottsystems.com/washingtonia/guest/Search/OIB; contents and terms not confirmed)."
+  "19185":
+    name: Wayne County
+  "19187":
+    name: Webster County
+  "19189":
+    name: Winnebago County
+  "19191":
+    name: Winneshiek County
+  "19193":
+    name: Woodbury County
+    note: "The county's Land and Records Management page (read 2026-12-10) says Iowa Land Records holds index and images from June 1994 to present (new records within 48 hours); older index books (deeds 1970-01-01 to 1994-05-31, mortgages 1972-06-01 to 1994-05-31) and Auditor transfer books (1960 to 2020-02-24) are free to search, view and print on Cott RecordHub (https://recordhub.cottsystems.com/WoodburyIA/Portal/SearchSites/Home?OrganizationId=309)."
+  "19195":
+    name: Worth County
+  "19197":
+    name: Wright County
