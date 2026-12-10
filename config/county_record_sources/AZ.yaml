@@ -1,0 +1,200 @@
+state: AZ
+checked_on: 2026-12-10
+note: "Arizona records deeds, deeds of trust and mortgages with the elected County Recorder in each of the 15 counties; there is no statewide recording index, so every county has its own deeds/mortgages entry. A civil money judgment becomes a lien on the debtor's real property only when a certified copy of the judgment plus a judgment information statement is recorded with the County Recorder of the county where the property lies (A.R.S. 33-961, 33-967), so recorded judgment liens appear in the same county recorder indexes as deeds (searchable by name and document type). Court cases themselves are in the Arizona Judicial Branch's statewide Public Access case search, which covers 177 of 184 courts but not Maricopa County Superior Court civil cases, the Maricopa County justice courts (delinquent cases only) or Pima County Superior Court (delinquent cases only); those have their own county searches (county entries below). Six small counties (Cochise, Graham, Greenlee, La Paz, Navajo, Santa Cruz) use one vendor portal, theCountyRecorder.com (Saul's Creek): index search is free, official copies are sold per document or by subscription, and a paid Data Plan delivers going-forward index and image data by daily FTP. No free_bulk source (open data portal, API or free bulk export) was found for Arizona recording or court indexes: Pima and Maricopa recorders sell bulk daily data (paid), and the Judicial Branch sells Public Access data on electronic media for an annual subscription fee. Several county sites sit behind Cloudflare browser challenges and returned HTTP 403 to automated fetching on 2026-12-10 (noted per county)."
+statewide:
+  judgments:
+    name: "Arizona Judicial Branch - Public Access to Court Information (case search, 177 of 184 courts)"
+    url: "https://apps.azcourts.gov/publicaccess/"
+    access: free_search
+    note: "Free, no login; each search requires typing characters from a verification image (captcha). Covers superior, justice and municipal courts statewide except those listed at https://apps.azcourts.gov/publicaccess/courtsnotinc.aspx: Maricopa Superior Court (criminal only shown), Maricopa justice courts, Chandler and Mesa municipal courts (delinquent cases only) and Pima County Superior Court (delinquent cases only); appellate courts also excluded. Shows case parties, events and dispositions (docket information, not documents); excludes sealed cases, orders of protection, mental health and probate cases. Updated weekly (Fridays, through the prior Wednesday). Bulk data is offered on electronic media for an annual subscription fee (paid; terms not checked). Superior Court documents (civil and criminal filed on or after 2010-07-01, all counties including Maricopa and Pima) are on eAccess (https://www.azcourts.gov/eaccess/), which needs registration and charges $10 per document or a monthly subscription; justice and municipal court documents are not on eAccess. Recorded judgment liens are in each county recorder's index, not here."
+counties:
+  "04001":
+    name: Apache County
+    deeds:
+      name: "Apache County Recorder - self-service document search"
+      url: "https://www.apachecountyaz.gov/recorder"
+      access: free_search
+      note: "The county states that Apache County document images are available online via self-service with an 'Unofficial Document' watermark; recorded documents date back to 1879 at the office. The county recorder page returned HTTP 403 (Cloudflare browser challenge) to automated fetching on 2026-12-10, so the self-service portal's own URL, online index start year (third-party sources say 1984 or 1986) and no-fee status were not confirmed; the URL here is the county recorder page that links to it. CourthouseDirect (paid, login) also resells Apache County index and images."
+    mortgages:
+      name: "Apache County Recorder - self-service document search"
+      url: "https://www.apachecountyaz.gov/recorder"
+      access: free_search
+      note: "Same index as deeds (deeds of trust and mortgages are recorded with the County Recorder); same caveats as the deeds entry."
+  "04003":
+    name: Cochise County
+    deeds:
+      name: "Cochise County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=18"
+      access: free_search
+      note: "Vendor portal (theCountyRecorder.com, Saul's Creek) listed for Cochise County on the vendor's county list; the county Recorder page (https://www.cochise.az.gov/498/Recorder) points to it for recording notification. Index and images from 1986 per the vendor's Data Availability page. Searching is free per the vendor; unofficial image viewing depends on the county, official copies are purchased by card or subscription; a paid Data Plan offers going-forward index and image data by daily FTP. Search pages themselves were not exercised."
+    mortgages:
+      name: "Cochise County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=18"
+      access: free_search
+      note: "Same index as deeds."
+  "04005":
+    name: Coconino County
+    deeds:
+      name: "Coconino County Recorder - online public records search (Tyler Eagle/Self-Service)"
+      url: "https://eagleassessor.coconino.az.gov:8444/web/user/disclaimer"
+      access: free_search
+      note: "Per the portal's disclaimer (as indexed by search engines) the grantor/grantee index covers official records from 1983 to present and images from 1999-03-29; no search by address or parcel number for recorded documents; legal descriptions searchable but not verified. An older entry point is https://eagleassessor.coconino.az.gov:8443/recorder/web/splash.jsp. Official copies $1.00/page. The portal on ports 8443/8444 could not be reached from this environment on 2026-12-10, so no-fee/no-login status was not confirmed directly."
+    mortgages:
+      name: "Coconino County Recorder - online public records search (Tyler Eagle/Self-Service)"
+      url: "https://eagleassessor.coconino.az.gov:8444/web/user/disclaimer"
+      access: free_search
+      note: "Same index as deeds; same caveats."
+  "04007":
+    name: Gila County
+    deeds:
+      name: "Gila County Recorder - EagleWeb document search (guest access)"
+      url: "https://recorder.gilacountyaz.gov/recorder/web/"
+      access: free_search
+      note: "Tyler EagleWeb with a public guest login (loginPOST.jsp?guest=true), no account. Per the portal text indexed by search engines: grantor/grantee index from 1985, images from 1998; no search by address, legal description or parcel number. A newer Tyler Self-Service address (https://selfservice.gilacountyaz.gov/web) also appears in search results. Neither host could be reached from this environment on 2026-12-10 (connection failure / HTTP 523), so details were not confirmed directly."
+    mortgages:
+      name: "Gila County Recorder - EagleWeb document search (guest access)"
+      url: "https://recorder.gilacountyaz.gov/recorder/web/"
+      access: free_search
+      note: "Same index as deeds; same caveats."
+  "04009":
+    name: Graham County
+    deeds:
+      name: "Graham County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=1"
+      access: free_search
+      note: "Vendor portal (theCountyRecorder.com). Per the vendor's Data Availability page: fully indexed and searchable 1964 to current with images; 1948-09-30 to 1963 images only (docket book/page lookup, not indexed); 1881 to 1948-09-29 images by book/page (deeds, homestead, land patent, misc. books). Free search; official copies paid; paid daily-FTP Data Plan."
+    mortgages:
+      name: "Graham County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=1"
+      access: free_search
+      note: "Same index as deeds."
+  "04011":
+    name: Greenlee County
+    deeds:
+      name: "Greenlee County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=2"
+      access: free_search
+      note: "Vendor portal (theCountyRecorder.com). Index and images from 1975 per the vendor's Data Availability page. Free search; official copies paid; paid daily-FTP Data Plan."
+    mortgages:
+      name: "Greenlee County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=2"
+      access: free_search
+      note: "Same index as deeds."
+  "04012":
+    name: La Paz County
+    deeds:
+      name: "La Paz County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=3"
+      access: free_search
+      note: "Vendor portal (theCountyRecorder.com). Index and images from 1983 per the vendor's Data Availability page (La Paz County was formed from Yuma County in 1983; earlier records are with Yuma County). Free search; official copies paid; paid daily-FTP Data Plan."
+    mortgages:
+      name: "La Paz County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=3"
+      access: free_search
+      note: "Same index as deeds."
+  "04013":
+    name: Maricopa County
+    deeds:
+      name: "Maricopa County Recorder - Recorded Document Search"
+      url: "https://recorder.maricopa.gov/recording/document-search.html"
+      access: free_search
+      note: "The Recorder states all documents recorded with the office are searchable online, with images, free (over 50 million documents back to 1871). The legacy search (https://legacy.recorder.maricopa.gov/recdocdata/) loaded on 2026-12-10 and uses captcha images on its search panels; recorder.maricopa.gov pages returned HTTP 403 (Cloudflare browser challenge) to automated fetching, so the current search page was not exercised. Bulk: the account application lists 'Bulk Image Data' and 'Bulk Name Data' accounts and the fee schedule (per search-engine summaries) lists daily recorded-document data at $250 per day of recordings - paid, not free_bulk. No public API was found (publicapi.recorder.maricopa.gov returned 404)."
+    mortgages:
+      name: "Maricopa County Recorder - Recorded Document Search"
+      url: "https://recorder.maricopa.gov/recording/document-search.html"
+      access: free_search
+      note: "Same index as deeds (deeds of trust, mortgages, releases); same caveats."
+    judgments:
+      name: "Maricopa County Superior Court - Public Access to Civil Court Case Information (docket)"
+      url: "https://www.superiorcourt.maricopa.gov/docket/CivilCourtCases/caseSearch.asp"
+      access: free_search
+      note: "Free, no login; search by last/first name, business name or case number; shows case information, parties and docket/minute entries, not documents (documents via eAccess, paid, or the Clerk). Maricopa Superior civil cases are NOT in the statewide Public Access search. Unavailable nightly maintenance window per the court. Maricopa County Justice Courts (small claims and civil up to their limit) have a separate free case search by name, business name or case number at https://justicecourts.maricopa.gov/app/courtrecords/CaseSearch (subject to the limited-jurisdiction records retention schedule). Recorded judgment liens are in the Recorder index above."
+  "04015":
+    name: Mohave County
+    deeds:
+      name: "Mohave County Recorder - online public records search (Tyler Self-Service)"
+      url: "https://eaglerss.mohave.gov/web/user/disclaimer"
+      access: free_search
+      note: "Disclaimer page loaded 2026-12-10: grantor/grantee index of the Recorder's official records from 1988 to present, official maps searchable and viewable; accept the disclaimer to search, no account. Data appears only after indexing and proofreading. An older EagleWeb host (https://eaglerw.mohavecounty.us/recorder/web/) with guest login also appears in search results but was unreachable from this environment. Image fees not confirmed."
+    mortgages:
+      name: "Mohave County Recorder - online public records search (Tyler Self-Service)"
+      url: "https://eaglerss.mohave.gov/web/user/disclaimer"
+      access: free_search
+      note: "Same index as deeds."
+  "04017":
+    name: Navajo County
+    deeds:
+      name: "Navajo County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=4"
+      access: free_search
+      note: "Vendor portal (theCountyRecorder.com). Index from 1989, images from 1996 per the vendor's Data Availability page. Free search; official copies paid; paid daily-FTP Data Plan."
+    mortgages:
+      name: "Navajo County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=4"
+      access: free_search
+      note: "Same index as deeds."
+  "04019":
+    name: Pima County
+    deeds:
+      name: "Pima County Recorder - Public Search Portal"
+      url: "https://recorder.pima.gov/PublicSearch"
+      access: free_search
+      note: "Per the Recorder: documents from June 1982 to today are indexed (private information redacted) and can be viewed, printed or downloaded free with an 'unofficial' watermark; older records via a separate Historical Index Search, many not yet indexed; clean copies are paid. Paid web subscriptions also exist. Bulk: the Recorder's Bulk Subscriber Agreement (2025) sells daily zip files of images plus index data ($50 setup, $500/year; historical set $8,000 per search-engine summary of the agreement) - paid, not free_bulk. recorder.pima.gov returned HTTP 403 (Cloudflare browser challenge) or connection failure to automated fetching on 2026-12-10, so the portal was not exercised."
+    mortgages:
+      name: "Pima County Recorder - Public Search Portal"
+      url: "https://recorder.pima.gov/PublicSearch"
+      access: free_search
+      note: "Same index as deeds; same caveats."
+    judgments:
+      name: "Pima County Clerk of the Superior Court - Agave Online Public Record Search"
+      url: "https://wwww.cosc.pima.gov/PublicDocs/"
+      access: free_search
+      note: "Linked from the Clerk's case records page (https://www.cosc.pima.gov/services/case-records/) as 'Public Record Search' (the link uses the 'wwww' host as published). Case/party search by last or business name, first name or case number; 'limited viewing' of Superior Court case information, not an official record; documents are purchased from the Clerk's Legal Records department or via eAccess (paid). Pima Superior Court is not in the statewide Public Access search except delinquent cases. Pima County justice courts are covered by the statewide search. The Clerk's ECR Online (ecrpublic.sc.pima.gov) is for case parties only (driver's license validation) and is not a public source."
+  "04021":
+    name: Pinal County
+    deeds:
+      name: "Pinal County Recorder - AcclaimWeb Official Records search"
+      url: "https://acclaim.pinalcountyaz.gov/AcclaimWeb/"
+      access: free_search
+      note: "Per search-engine summaries of the portal: search by party name, fee number, document type, record date, legal description or docket/page. The portal returned HTTP 403 (Cloudflare browser challenge) to automated fetching on 2026-12-10, so index start year, image availability and no-fee status were not confirmed. The same host runs a Recording Notification Service (name alerts, sign-up required)."
+    mortgages:
+      name: "Pinal County Recorder - AcclaimWeb Official Records search"
+      url: "https://acclaim.pinalcountyaz.gov/AcclaimWeb/"
+      access: free_search
+      note: "Same index as deeds; same caveats."
+  "04023":
+    name: Santa Cruz County
+    deeds:
+      name: "Santa Cruz County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=8"
+      access: free_search
+      note: "Vendor portal (theCountyRecorder.com). Per the vendor's Data Availability page: indexed and searchable 1983 to current with images; mid-1955 to 1982 documents and images reachable by reception number or docket book/page only (not indexed). Free search; official copies paid; paid daily-FTP Data Plan."
+    mortgages:
+      name: "Santa Cruz County Recorder on theCountyRecorder.com (vendor portal)"
+      url: "https://www.thecountyrecorder.com/Introduction.aspx?CK=8"
+      access: free_search
+      note: "Same index as deeds."
+  "04025":
+    name: Yavapai County
+    deeds:
+      name: "Yavapai County Recorder - Self Service Online Search (Tyler)"
+      url: "https://yavapaicountyaz-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Linked from the county's Recorded Documents Search page (https://www.yavapaiaz.gov/Mapping-and-Properties/Recorders-Office/Documents-Search): general documents (deeds, deeds of trust, liens) indexed and verified from 1904-01-01 to present, subdivision maps and land surveys from 1864. Accept the disclaimer to search, no account. Image viewing fees not confirmed. Commercial users must file a Statement of Commercial Purpose and pay fees under A.R.S. 39-121.03 per the county page."
+    mortgages:
+      name: "Yavapai County Recorder - Self Service Online Search (Tyler)"
+      url: "https://yavapaicountyaz-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same index as deeds."
+  "04027":
+    name: Yuma County
+    deeds:
+      name: "Yuma County Recorder - Self-Service County Recorder search (Tyler)"
+      url: "https://yumacountyaz-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Tyler Self-Service portal titled 'Yuma County Recorder'; disclaimer page loaded 2026-12-10 (accept to search, no account seen). The county site lists a 'Search Recorded Documents' link but yumacountyaz.gov returned HTTP 403 to automated fetching, so the link target was matched by vendor host name, not read from the county page. A county notice says 1864-1993 historical records went to a vendor (KoFile) from 2023-10-16 and images are supplied on request by docket/page or document number. Index start year and image fees not confirmed."
+    mortgages:
+      name: "Yuma County Recorder - Self-Service County Recorder search (Tyler)"
+      url: "https://yumacountyaz-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same index as deeds; same caveats."
