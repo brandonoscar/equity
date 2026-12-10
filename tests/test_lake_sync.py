@@ -229,6 +229,12 @@ def test_push_dir_uploads_a_folder_under_a_checked_prefix(
     for bad in ("../x", "derived/../aa", "Derived/x", "/derived", ""):
         with pytest.raises(ValueError, match="prefix"):
             push_dir(make_store(bucket), out, bad)
+    # A file over the storage limit is reported, not sent (storage answers 400 to it).
+    monkeypatch.setattr("equity.lake_sync.MAX_BYTES", 5)
+    (out / "sub" / "snapshot.parquet").write_bytes(b"far too big")
+    big: list[str] = []
+    assert push_dir(make_store(FakeBucket()), out, "derived/tx-travis", big) == 2
+    assert big == ["derived/tx-travis/sub/snapshot.parquet"]
     real_init = Store.__init__
 
     def init(self, *a, **kw) -> None:  # type: ignore[no-untyped-def]

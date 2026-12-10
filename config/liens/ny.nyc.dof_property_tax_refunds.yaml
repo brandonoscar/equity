@@ -1,0 +1,35 @@
+source_id: ny.nyc.dof_property_tax_refunds
+state: NY
+county_fips: "36061"
+# NYC Department of Finance "DOF: Refund List - Real Property Tax" (data.cityofnewyork.us
+# w5ea-ydu3, 697,556 rows on 2026-12-09: checks issued 2019-04 to 2026-11 for refund years
+# 1994-2027): every real property tax refund the City issued, with the lot (BBL printed
+# '1-01553-0104'), refund year and number, the date the refund takes effect from
+# (effective_date), the check or ACH issue date, the check number, the case number and the
+# amount. No name and no address: the lot's owner is the roll's (ny.nyc.parcels), joined on the
+# BBL. One OTHER instrument per refund (refund_year-refund_number; a refund reissued as a new
+# check or ACH is merged into it), dated by the first issue date, amount = the refund issued.
+# A LEAD, NOT PROOF OF A REFUND OWED: each row is a refund the City already paid out. A lot with
+# refunds was overpaid at least once (an assessment reduced on appeal, an exemption granted
+# late, a double payment); whether more is owed for other years the data does not say.
+# In no match run.
+portal: https://data.cityofnewyork.us
+dataset: w5ea-ydu3
+order_by: [":id"]
+select: [case_number, issue_date, check_number, bbl, effective_date, refund_year, refund_number,
+         amount]
+date_field: issue_date
+partition: year
+first_year: 2019   # no check is dated before 2019-04
+uid: [refund_year, refund_number]
+doc_type: OTHER
+doc_type_raw: NYC DOF real property tax refund issued
+amount: amount
+parties: []
+parcel: {kind: nyc_bbl10, field: bbl, strip: "-"}   # = ny.nyc.parcels BBL
+terms:
+  url: https://data.cityofnewyork.us/d/w5ea-ydu3
+  summary: "NYC Open Data (Socrata), NYC Department of Finance, free, no login; NYC Open Data terms of use (no license field on the dataset). robots.txt (Crawl-delay 1) allows /resource/."
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09
+  cost_model: free

@@ -1,0 +1,27 @@
+# Comptroller of Maryland, "State of Maryland Payments Data: FY2008 to FY2024"
+# (opendata.maryland.gov 7syw-q4cy, ~414K rows; a closed series). One row per vendor,
+# agency, category and year: vendor name and ZIP, amount. The `date` column holds January 1
+# of a year only (no payment day), so partitions are fiscal years and no date is read.
+# Names individuals as payees: possibly (no payee-type column; 1,086 of 3,000 sampled
+# distinct vendor names are not classified as organizations, 2026-12-09).
+source_id: md.comptroller.payments
+state: MD
+jurisdiction: "24"
+portal: https://opendata.maryland.gov
+dataset: 7syw-q4cy
+id_prefix: "MD-COMP:"
+payee:
+  name: vendor_name
+  address: {zip: vendor_zip}
+amount: amount
+partition: {by: value, field: fiscal_year, numeric: true}
+keep: [agency_name, category, date]
+pii_fields: [vendor_name]
+terms:
+  url: https://opendata.maryland.gov/d/7syw-q4cy
+  summary: >-
+    Public Domain (dataset license field, read 2026-12-09). Maryland open data portal
+    (Socrata), Comptroller of Maryland; free, no login. robots.txt allows /resource/
+    (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

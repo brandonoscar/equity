@@ -201,3 +201,22 @@ def test_fixture_normalizes() -> None:
     src = a.source_row()
     assert src["access_method"] == "manual" and src["cost_model"] == "free"
     assert src["terms_checked_on"] == date(2026, 11, 23)
+
+
+def test_the_disposition_code_is_the_entry_method() -> None:
+    got = norm([row(DISP="4"), row(DOCKET="2300001", DISP="5"),
+                row(DOCKET="2300002", DISP="7"), row(DOCKET="2300003", DISP="15"),
+                row(DOCKET="2300004", DISP="6", PROSE="2"),
+                row(DOCKET="2300005", DISP="-8", PROSE="1")])  # fmt: skip
+    judgments = {j["case_uid"]: j["judgment_uid"] for j in of(got, "judgment")}
+    cases = {c["case_number_raw"]: judgments[c["case_uid"]] for c in of(got, "court_case")}
+    detail = {d["judgment_uid"]: d for d in of(got, "judgment_detail")}
+    method = {docket: detail[uid]["entry_method"] for docket, uid in cases.items()}
+    assert method == {"2307217": "default", "2300001": "consent", "2300002": "trial",
+                      "2300003": "arbitration_award", "2300004": "other",
+                      "2300005": "unknown"}  # fmt: skip
+    assert {d["court_level"] for d in detail.values()} == {"federal_district"}
+    # a pro se defendant had no lawyer; no pro se defendant is not proof of one
+    lawyer = {docket: detail[uid]["defendant_represented"] for docket, uid in cases.items()}
+    assert lawyer["2300004"] is False
+    assert {v for k, v in lawyer.items() if k != "2300004"} == {None}

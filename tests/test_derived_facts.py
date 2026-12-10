@@ -54,10 +54,12 @@ def lake(tmp_path: Path) -> Path:
     _write(d / "party" / "0.parquet", [
         _party("d1", "JOHN A SMITH", addr="a1"),
         _party("d2", "ACME HOLDINGS LLC", "org", "ACME HOLDINGS", "a3"),
-        _party("d3", "MARY JONES", addr=None)])  # fmt: skip
+        _party("d3", "MARY JONES", addr=None),
+        _party("c9", "OLD BANK", "org", "OLD BANK")])  # fmt: skip
     _write(
         d / "instrument_party" / "0.parquet",
-        [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in (1, 2, 3)],
+        [{"instrument_uid": f"i{n}", "party_id": f"d{n}", "role": "debtor"} for n in (1, 2, 3)]
+        + [{"instrument_uid": "i1", "party_id": "c9", "role": "creditor"}],
     )
     _write(d / "instrument" / "0.parquet", [
         _inst("i1", "zz.debts", "TAX_LIEN_STATE", "2020-01-01", amount=1000.0),
@@ -99,13 +101,19 @@ def lake(tmp_path: Path) -> Path:
             {"judgment_uid": "j1", "event": "assigned", "event_date": "2020-09-01"},
         ],
     )
+    # j1 is recorded in New York County's land records (36061) only; the court loads no
+    # filings for Kings (36047).
+    _write(c / "judgment_lien_filing" / "0.parquet", [
+        {"judgment_uid": "j1", "county_fips": "36061", "venue": "land_records",
+         "filing_kind": "certified_copy", "filed_on": "2020-06-10",
+         "source_id": "zz.court"}])  # fmt: skip
 
     o = lk / "zz.parcels"
     _write(o / "address" / "0.parquet", [_addr("m1", MAIN, "10001"),
                                          _addr("m4", "1 FAR RD", "10002")])  # fmt: skip
     _write(o / "party" / "0.parquet", [
         _party("o1", "SMITH JOHN A", addr="m1"), _party("o1b", "SMITH JOHN A", addr="m1"),
-        _party("o1c", "SMITH JOHN A", addr="m1"),
+        _party("o1c", "SMITH JOHN A & JANE B H/W", addr="m1"),
         _party("o4", "ACME HOLDINGS L.L.C.", "org", "ACME HOLDINGS", "m4"),
         _party("o5", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
     lots = [("36061-1", "o1", "210"), ("36061-2", "o1b", "210"), ("36047-3", "o1c", "411"),
@@ -113,9 +121,10 @@ def lake(tmp_path: Path) -> Path:
     _write(o / "owner_snapshot" / "0.parquet", [
         {"parcel_uid": p, "party_id": who, "source_id": "zz.parcels",
          "observed_on": "2026-11-25"} for p, who, _ in lots])  # fmt: skip
+    # SMITH HOLDINGS' 36061-5 sits at JOHN A SMITH's own address.
     _write(o / "parcel" / "0.parquet", [
-        {"parcel_uid": p, "situs_address_id": None, "source_id": "zz.parcels",
-         "land_use_code": code} for p, _, code in lots])  # fmt: skip
+        {"parcel_uid": p, "situs_address_id": "m1" if p == "36061-5" else None,
+         "source_id": "zz.parcels", "land_use_code": code} for p, _, code in lots])  # fmt: skip
     _write(o / "parcel_assessment" / "0.parquet", [
         {"parcel_uid": "36061-1", "tax_year": 2024, "appraised_total": 1.0, "homestead": False},
         {"parcel_uid": "36061-1", "tax_year": 2025, "appraised_total": 1.0, "homestead": True},
@@ -149,6 +158,8 @@ def lake(tmp_path: Path) -> Path:
         ("k1", "2020-09-01", 10.0, "36061-2"),
         ("k2", "2021-02-01", None, "36047-9"),
         ("k4", "2021-06-30", 1.0, "99999-1"),
+        # SMITH HOLDINGS resells 36061-2, 273 days after k1.
+        ("k5", "2021-06-01", 300000.0, "36061-2"),
     ]
     _write(
         k / "instrument" / "0.parquet",
@@ -166,6 +177,7 @@ def lake(tmp_path: Path) -> Path:
             _party("g3", "ROE RICHARD"),
             _party("g5", "JONES, MARY"),
             _party("g6", "JONES PETER"),
+            _party("g7", "BROWN ANN"),
         ],
     )
     _write(k / "instrument_party" / "0.parquet", [
@@ -173,37 +185,78 @@ def lake(tmp_path: Path) -> Path:
             ("k0", "g3", "grantor"), ("k0", "g1", "grantee"),
             ("k1", "g1", "grantor"), ("k1", "g2", "grantee"),
             ("k2", "g5", "grantor"), ("k2", "g6", "grantee"),
-            ("k4", "g1", "grantor"), ("k4", "g3", "grantee"))])  # fmt: skip
+            ("k4", "g1", "grantor"), ("k4", "g3", "grantee"),
+            ("k5", "g2", "grantor"), ("k5", "g7", "grantee"))])  # fmt: skip
 
     s = lk / "zz.sos"
     _write(s / "business" / "0.parquet", [
         {"sos_id": "B9", "name": "Smith Holdings, LLC", "status": "Active",
-         "formed_on": "2020-08-01"}])  # fmt: skip
-    _write(s / "address" / "0.parquet", [_addr("ha9", MAIN, "10001")])
-    _write(s / "party" / "0.parquet", [_party("h9", "JOHN A SMITH", addr="ha9")])
+         "formed_on": "2020-08-01"},
+        # M0's lender, out of business (as an FDIC institution would be listed).
+        {"sos_id": "FDIC:1", "name": "Old Bank", "status": "Inactive",
+         "formed_on": "1950-01-01"},
+        # ACME HOLDINGS (debtor d2, i2 2019-06-01) is run by PAUL KING; he runs ACME TWO (A2,
+        # formed after i2) at the same address, and KING VENTURES (A3) at another one. An
+        # agent shared with A4 does not count.
+        {"sos_id": "A1", "name": "Acme Holdings, LLC", "status": "Active",
+         "formed_on": "2010-01-01"},
+        {"sos_id": "A2", "name": "Acme Two LLC", "status": "Active", "formed_on": "2019-09-01"},
+        {"sos_id": "A3", "name": "King Ventures LLC", "status": "Active",
+         "formed_on": "2019-10-01"},
+        {"sos_id": "A4", "name": "Agent Client LLC", "status": "Active",
+         "formed_on": "2019-11-01"}])  # fmt: skip
+    _write(s / "address" / "0.parquet", [_addr("ha9", MAIN, "10001"),
+                                         _addr("hk1", "5 OAK ST", "10003"),
+                                         _addr("hk2", "9 ELM ST", "10004")])  # fmt: skip
+    _write(s / "party" / "0.parquet", [
+        _party("h9", "JOHN A SMITH", addr="ha9"),
+        _party("hk", "PAUL KING", addr="hk1"), _party("hk2", "PAUL KING", addr="hk2"),
+        _party("ag", "SAM AGENT", addr="hk1")])  # fmt: skip
     _write(s / "business_role" / "0.parquet", [
         {"sos_id": "B9", "party_id": "h9", "role": "manager", "title": "MANAGER",
          "valid_from": "2020-08-01", "valid_to": None},
         {"sos_id": "B9", "party_id": "h9", "role": "registered_agent", "title": "AGENT",
-         "valid_from": "2021-01-01", "valid_to": None}])  # fmt: skip
+         "valid_from": "2021-01-01", "valid_to": None},
+        {"sos_id": "A1", "party_id": "hk", "role": "member", "title": "MEMBER",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A2", "party_id": "hk", "role": "manager", "title": "MANAGER",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A3", "party_id": "hk2", "role": "manager", "title": "MANAGER",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A1", "party_id": "ag", "role": "registered_agent", "title": "AGENT",
+         "valid_from": None, "valid_to": None},
+        {"sos_id": "A4", "party_id": "ag", "role": "registered_agent", "title": "AGENT",
+         "valid_from": None, "valid_to": None}])  # fmt: skip
 
     r = lk / "zz.recorder"
+    # M2's lender is SMITH HOLDINGS LLC, the company JOHN A SMITH manages (zz.sos B9).
+    # FIRST BANK released M1 (R1) eleven days after lending again on the lot (M3); M2 has a
+    # partial release (P1) and a modification (X1) recorded against it.
     morts = [("M0", "2018-01-01", "2020-01-01", "OLD BANK"),
-             ("M1", "2021-01-15", "2051-01-15", "FIRST BANK")]  # fmt: skip
+             ("M1", "2021-01-15", "2051-01-15", "FIRST BANK"),
+             ("M2", "2021-03-01", None, "SMITH HOLDINGS LLC"),
+             ("M3", "2021-05-20", None, "FIRST BANK")]  # fmt: skip
+    later = [("R1", "RELEASE", "2021-05-31", "M1", "releases"),
+             ("P1", "PARTIAL_RELEASE", "2021-04-01", "M2", "partial_release"),
+             ("X1", "MODIFICATION", "2021-04-15", "M2", "modifies")]  # fmt: skip
     _write(r / "instrument" / "0.parquet", [
         _inst(u, "zz.recorder", "MORTGAGE", on, amount=100000.0, maturity=mat)
-        for u, on, mat, _ in morts])  # fmt: skip
+        for u, on, mat, _ in morts]
+        + [_inst(u, "zz.recorder", dt_, on) for u, dt_, on, _, _ in later])  # fmt: skip
     _write(
         r / "instrument_parcel" / "0.parquet",
-        [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, *_ in morts],
+        [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, *_ in morts + later],
     )
-    _write(r / "party" / "0.parquet", [_party(f"L{u}", bank, "org", bank)
+    _write(r / "instrument_ref" / "0.parquet",
+           [{"from_uid": u, "to_uid": m, "ref_type": t} for u, _, _, m, t in later])  # fmt: skip
+    _write(r / "party" / "0.parquet", [_party(f"L{u}", bank, "org", bank.removesuffix(" LLC"))
                                        for u, _, _, bank in morts]
            + [_party("B1", "SMITH HOLDINGS LLC", "org", "SMITH HOLDINGS")])  # fmt: skip
     _write(
         r / "instrument_party" / "0.parquet",
         [{"instrument_uid": u, "party_id": f"L{u}", "role": "lender"} for u, *_ in morts]
-        + [{"instrument_uid": u, "party_id": "B1", "role": "borrower"} for u, *_ in morts],
+        + [{"instrument_uid": u, "party_id": "B1", "role": "borrower"} for u, *_ in morts]
+        + [{"instrument_uid": "R1", "party_id": "LM1", "role": "lender"}],
     )
     return lk
 
@@ -355,6 +408,188 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             "lien_age_days",
             num=_days("2021-01-15", AS_OF),
             cites=("M1",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "M2"),
+            None,
+            "lien_age_days",
+            num=_days("2021-03-01", AS_OF),
+            cites=("M2",),
+        ),
+        F(
+            "lien_age_days",
+            (inst, "M3"),
+            None,
+            "lien_age_days",
+            num=_days("2021-05-20", AS_OF),
+            cites=("M3",),
+        ),
+        # Recorded against M2 without closing it: a partial release and a modification.
+        F(
+            "mortgage_later_instrument",
+            (inst, "M2"),
+            (inst, "P1"),
+            "mortgage_later_instrument",
+            text="partial_release",
+            cites=("M2", "P1"),
+        ),
+        F(
+            "mortgage_later_instrument",
+            (inst, "M2"),
+            (inst, "X1"),
+            "mortgage_later_instrument",
+            text="modifies",
+            cites=("M2", "X1"),
+        ),
+        # JOHN A SMITH (same name and address as the debtor) manages SMITH HOLDINGS (B9),
+        # formed 2020-08-01: after i1 (2020-01-01) and j1 (2020-06-01).
+        F(
+            "company_formed_after_debt",
+            (inst, "i1"),
+            ("business", "B9"),
+            "company_formed_after_debt.debtor_officer",
+            num=213.0,
+            cites=("i1", "B9", "d1"),
+        ),
+        F(
+            "company_formed_after_debt",
+            (judg, "j1"),
+            ("business", "B9"),
+            "company_formed_after_debt.debtor_officer",
+            num=61.0,
+            cites=("j1", "B9", "cp1"),
+        ),
+        # PAUL KING runs ACME HOLDINGS (A1) and, at the same address, ACME TWO (A2), formed
+        # 92 days after i2. KING VENTURES (other address) and the agent's A4 are not listed.
+        F(
+            "company_formed_after_debt",
+            (inst, "i2"),
+            ("business", "A2"),
+            "company_formed_after_debt.shared_officer",
+            num=92.0,
+            cites=("i2", "A2", "A1"),
+        ),
+        # JOHN A SMITH's address is 36061-5's situs; SMITH HOLDINGS (B9, his company) owns it.
+        F(
+            "debtor_address_at_company_parcel",
+            ("party", "d1"),
+            ("parcel", "36061-5"),
+            "debtor_address_at_company_parcel",
+            yes=True,
+            cites=("d1", "B9", "36061-5"),
+        ),
+        F(
+            "debtor_address_at_company_parcel",
+            ("party", "cp1"),
+            ("parcel", "36061-5"),
+            "debtor_address_at_company_parcel",
+            yes=True,
+            cites=("cp1", "B9", "36061-5"),
+        ),
+        # Latest assessment year with a homestead value: 36061-1 says yes (2025; 2026 has
+        # none), 36061-2 and 36061-5 say no.
+        F(
+            "homestead_exemption_on_parcel",
+            ("parcel", "36061-1"),
+            None,
+            "homestead_exemption_on_parcel",
+            yes=True,
+            cites=("36061-1",),
+        ),
+        F(
+            "homestead_exemption_on_parcel",
+            ("parcel", "36061-2"),
+            None,
+            "homestead_exemption_on_parcel",
+            yes=False,
+            cites=("36061-2",),
+        ),
+        F(
+            "homestead_exemption_on_parcel",
+            ("parcel", "36061-5"),
+            None,
+            "homestead_exemption_on_parcel",
+            yes=False,
+            cites=("36061-5",),
+        ),
+        # SMITH HOLDINGS, k1's grantee, grants 36061-2 on (k5) 273 days later.
+        F(
+            "grantee_resold_days_after",
+            (deed, "k1"),
+            (deed, "k5"),
+            "grantee_resold_days_after",
+            num=273.0,
+            cites=("k1", "k5"),
+        ),
+        # One person runs each debtor company the registry lists people for (B9, A1).
+        F(
+            "company_control_people",
+            ("business", "B9"),
+            None,
+            "company_control_people",
+            num=1.0,
+            cites=("B9",),
+        ),
+        F(
+            "company_control_people",
+            ("business", "A1"),
+            None,
+            "company_control_people",
+            num=1.0,
+            cites=("A1",),
+        ),
+        # FIRST BANK's M3 was recorded 11 days before its release of M1 (R1).
+        F(
+            "same_lender_mortgage_days_from_release",
+            (inst, "M1"),
+            (inst, "M3"),
+            "same_lender_mortgage_days_from_release",
+            num=-11.0,
+            cites=("M1", "R1", "M3"),
+        ),
+        # i1's creditor of record, OLD BANK, is one registry entity, now inactive.
+        F(
+            "holder_registry_status",
+            (inst, "i1"),
+            ("business", "FDIC:1"),
+            "holder_registry_status",
+            text="inactive",
+            cites=("i1", "c9", "FDIC:1"),
+        ),
+        # Lenders named by exactly one registry entity: M0's is inactive, M2's active.
+        F(
+            "lender_registry_status",
+            (inst, "M0"),
+            ("business", "FDIC:1"),
+            "lender_registry_status",
+            text="inactive",
+            cites=("M0", "LM0", "FDIC:1"),
+        ),
+        F(
+            "lender_registry_status",
+            (inst, "M2"),
+            ("business", "B9"),
+            "lender_registry_status",
+            text="active",
+            cites=("M2", "LM2", "B9"),
+        ),
+        # M2's lender is the company both of JOHN A SMITH's debtor parties are linked to.
+        F(
+            "lender_related_to_debtor",
+            (inst, "M2"),
+            ("party", "d1"),
+            "lender_related_to_debtor",
+            text="debtor_company",
+            cites=("M2", "d1", "LM2"),
+        ),
+        F(
+            "lender_related_to_debtor",
+            (inst, "M2"),
+            ("party", "cp1"),
+            "lender_related_to_debtor",
+            text="debtor_company",
+            cites=("M2", "cp1", "LM2"),
         ),
         F(
             "days_past_maturity",
@@ -522,6 +757,32 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             num=0.0,
             cites=("36061-4",),
         ),
+        # j1 is recorded in 36061, where JOHN A SMITH's 36061-1 and 36061-2 are; for his
+        # 36047-3 the court loads no Kings filings, so no row (unknown, not "no").
+        F(
+            "judgment_recorded_in_parcel_county",
+            (judg, "j1"),
+            ("parcel", "36061-1"),
+            "judgment_recorded_in_parcel_county",
+            yes=True,
+            cites=("j1", "36061-1"),
+        ),
+        F(
+            "judgment_recorded_in_parcel_county",
+            (judg, "j1"),
+            ("parcel", "36061-2"),
+            "judgment_recorded_in_parcel_county",
+            yes=True,
+            cites=("j1", "36061-2"),
+        ),
+        F(
+            "counties_with_judgment_recorded",
+            ("entity", smith),
+            None,
+            "counties_with_judgment_recorded",
+            num=1.0,
+            cites=("j1",),
+        ),
         F(
             "judgments_against",
             ("entity", smith),
@@ -563,7 +824,8 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             num=_days("2021-03-15", AS_OF),
             cites=("j1",),
         ),
-        # j1 is auto-matched to three parcels; 36061-2 also has DOE JANE (zz.parcels2).
+        # j1 is auto-matched to three parcels; 36061-2 also has DOE JANE (zz.parcels2), 36047-3
+        # also JANE B SMITH (a joint owner string).
         F(
             "co_owner_on_same_judgment",
             ("parcel", "36061-1"),
@@ -585,8 +847,17 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             ("parcel", "36047-3"),
             (judg, "j1"),
             "co_owner_on_same_judgment",
-            yes=True,
+            yes=False,
             cites=("36047-3", "j1"),
+        ),
+        # 36047-3's owner string says H/W: owned with a spouse, form not stated.
+        F(
+            "owner_tenancy",
+            ("parcel", "36047-3"),
+            None,
+            "owner_tenancy",
+            text="spouses",
+            cites=("36047-3",),
         ),
         F(
             "owner_sources_disagree",
@@ -604,13 +875,14 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             yes=True,
             cites=("36061-2", "o1b", "q2"),
         ),
-        # Parties named A JOHN SMITH in the run's sources: d1, cp1, o1, o1b, o1c, q1, g1, h9.
+        # Parties named A JOHN SMITH in the run's sources: d1, cp1, o1, o1b, q1, g1, h9 (o1c's
+        # raw name also names JANE B, so its name key differs).
         F(
             "name_frequency_in_state",
             ("party", "d1"),
             None,
             "name_frequency_in_state",
-            num=8.0,
+            num=7.0,
             cites=("d1",),
         ),
         F(
@@ -618,7 +890,7 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
             ("party", "cp1"),
             None,
             "name_frequency_in_state",
-            num=8.0,
+            num=7.0,
             cites=("cp1",),
         ),
         # ACME HOLDINGS: d2, o4. MARY JONES: d3 and g5 ("JONES, MARY").
@@ -652,7 +924,7 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
     assert run_ids[0][0].startswith("derived_facts@1:2021-06-30:")
     facts = result["derived_facts"]
     assert isinstance(facts, dict)
-    assert facts["derived_facts_by_fact"]["lien_age_days"] == 6
+    assert facts["derived_facts_by_fact"]["lien_age_days"] == 8
     assert facts["derived_facts_true"]["instrument_unmatched"] == 1
     # A re-run on the same lake gives the same rows, ids included.
     again = tmp_path / "again"
@@ -690,7 +962,30 @@ def test_facts_whose_inputs_a_run_lacks_give_no_rows(lake: Path, tmp_path: Path,
     }
     assert facts == {"lien_age_days", "instrument_unmatched", "residential_parcels_owned",
                      "counties_with_parcels", "homestead_exemption_parcels",
-                     "name_frequency_in_state"}  # fmt: skip
+                     "name_frequency_in_state", "owner_tenancy",
+                     "homestead_exemption_on_parcel"}  # fmt: skip
+
+
+def test_obligor_class_reads_the_names_words() -> None:
+    con = duckdb.connect()
+    con.execute(derived_facts.ROWS_SQL)
+    con.execute("CREATE TABLE debtors (party_id VARCHAR, raw_name VARCHAR, party_kind VARCHAR)")
+    con.execute("""INSERT INTO debtors VALUES
+        ('p1', 'CITY OF NEW YORK', 'unknown'), ('p2', 'FIRST BAPTIST CHURCH OF X', 'org'),
+        ('p3', 'SMITH FAMILY FOUNDATION INC', 'org'), ('p4', 'ACME HOLDINGS LLC', 'org'),
+        ('p5', 'SHIRLEY TEMPLE', 'person'), ('p6', 'TEMPLE FOUNDATION', 'org'),
+        ('owner-of:x', 'TOWN OF Y', 'org')""")
+    con.execute("CREATE TABLE df_obligor_pat (cls VARCHAR, pattern VARCHAR, ord INTEGER)")
+    con.executemany(
+        "INSERT INTO df_obligor_pat VALUES (?, ?, ?)",
+        [(c, p, i) for i, (c, p) in enumerate(derived_facts.obligor_classes())],
+    )
+    con.execute(derived_facts.OBLIGOR_SQL)
+    got = con.execute("SELECT subject_id, value_text FROM df_rows ORDER BY 1").fetchall()
+    # A person is never classed; the first class in config order wins (religious before
+    # nonprofit); an owner placeholder is not a debtor of record.
+    assert got == [("p1", "public"), ("p2", "religious"), ("p3", "nonprofit"),
+                   ("p6", "religious")]  # fmt: skip
 
 
 def test_surnames_follow_the_sources_name_order(tmp_path: Path) -> None:
@@ -765,8 +1060,61 @@ def test_saved_searches_over_the_run(lake: Path, tmp_path: Path, config: None) -
     assert rows("lien_may_have_survived_sale") == [
         ("instrument", "i1", "36061-2", 244.0, "matched_parcel", False, "FIRST BANK")
     ]
-    # The mortgages' county has no release loaded: nothing is "no release found".
+    # The county's first release (R1) is later than every open mortgage: nothing is "no
+    # release found".
     assert rows("expired_not_released") == []
+    # 36047-3 is held SMITH JOHN A & JANE B H/W and only JOHN A SMITH owes j1.
+    assert rows("one_owner_owes_on_shared_title") == [("36047-3", "spouses", "judgment", "j1")]
+    # M2 (lender SMITH HOLDINGS LLC, the debtor's company) has no release matched.
+    assert [r[:2] + r[5:7] for r in rows("insider_lender")] == [
+        ("M2", "36061-2", "cp1", "debtor_company"),
+        ("M2", "36061-2", "d1", "debtor_company"),
+    ]
+    # JOHN A SMITH's one unpaid claim of record is i1 (1,000; j1 is satisfied): below the
+    # default minimums, listed when they are lowered.
+    assert rows("lead_minimum") == []
+    spec = _search("lead_minimum")
+    spec["params"] = {"min_claim_amount": 1000}
+    assert [r[:4] for r in rows("lead_minimum", spec)] == [("cp1", "JOHN A SMITH", 1, 1000.0)]
+    spec = _search("involuntary_bankruptcy_inputs")
+    spec["params"] = {"min_claim_amount": 800, "min_open_claims": 1}
+    assert [r[:6] for r in rows("involuntary_bankruptcy_inputs", spec)] == [
+        ("cp1", "JOHN A SMITH", 1, 1000.0, 1.0, 1.0)
+    ]
+    # The two owner layers name different owners of 36061-2; i3 matched no parcel.
+    assert [r[0] for r in rows("owner_sources_disagree")] == ["36061-2"]
+    assert [r[0] for r in rows("unmatched_instruments")] == ["i3"]
+    # M0's lender is inactive in the registry and no release of M0 is matched.
+    assert [r[:2] + r[5:7] for r in rows("lender_not_active")] == [
+        ("M0", "36061-2", "FDIC:1", "inactive")
+    ]
+    # M2 is open with a partial release and a modification recorded against it.
+    assert [r[:3] + r[5:8] for r in rows("mortgage_later_documents")] == [
+        ("M2", "36061-2", "releases_not_loaded", "modifies | partial_release", 2, "P1 | X1")
+    ]
+    # Unpaid claims: i1 (1,000, matched to JOHN A SMITH's parcels) and i3 (700, no match);
+    # i2 is released and j1 satisfied.
+    assert [(r[0], r[5], r[9]) for r in rows("open_claims")] == [("i1", 1000.0, 3),
+                                                                  ("i3", 700.0, 0)]  # fmt: skip
+    # k1 went to SMITH HOLDINGS (JOHN A SMITH manages it), which sold 36061-2 on in k5.
+    assert [r[:3] for r in rows("transfer_then_resale")] == [("k1", "k5", 273)]
+    # i1 is unpaid and its creditor of record, OLD BANK, is inactive in the registry.
+    assert [r[:2] + r[5:7] for r in rows("holder_not_active")] == [
+        ("i1", "instrument", "FDIC:1", "inactive")
+    ]
+    # B9 (JOHN A SMITH) after j1 and i1; A2 (ACME's PAUL KING) after i2.
+    assert [r[:5] for r in rows("possible_successor_company")] == [
+        ("judgment", "j1", "B9", "debtor_officer", 61),
+        ("instrument", "i2", "A2", "shared_officer", 92),
+        ("instrument", "i1", "B9", "debtor_officer", 213),
+    ]
+    # FIRST BANK's M3 came 11 days before its release of M1; not within 10 days.
+    assert [r[:7] for r in rows("same_lender_refinance")] == [
+        ("M1", "36061-2", "R1", "M3", -11, 100000.0, "releases_not_loaded")
+    ]
+    spec = _search("same_lender_refinance")
+    spec["params"] = {"max_days": 10}
+    assert rows("same_lender_refinance", spec) == []
 
 
 def test_expired_not_released_compares_maturity_and_age(tmp_path: Path) -> None:
@@ -818,6 +1166,13 @@ def test_every_saved_search_file_is_valid() -> None:
         "transfer_to_related_party",
         "more_than_one_home",
         "lien_may_have_survived_sale",
+        "one_owner_owes_on_shared_title",
+        "insider_lender",
+        "lender_not_active",
+        "owner_sources_disagree",
+        "unmatched_instruments",
+        "lead_minimum",
+        "involuntary_bankruptcy_inputs",
     }
     for f in files:
         name, *_ = searches.validate(searches.load(f))
@@ -847,10 +1202,206 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
     assert {x["search"]: x["rows"] for x in lines} == {
+        "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
+        "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
+        "holder_not_active": 1,
+        "insider_lender": 2,
+        "lapsed_ucc_filings": 0,  # no UCC filing in this lake
+        "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings
+        "involuntary_bankruptcy_inputs": 0,
+        "lead_minimum": 0,
+        "lender_not_active": 1,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,
+        "mortgage_later_documents": 1,
+        "one_owner_owes_on_shared_title": 1,
+        "open_claims": 2,
+        "owner_sources_disagree": 1,
+        "possible_successor_company": 3,
+        "review_by_value": 0,  # every match in this run is auto
+        "same_lender_refinance": 1,
+        "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
+        "unmatched_instruments": 1,
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])
+
+
+def test_a_judgment_not_recorded_where_the_court_loads_filings_is_no(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # The court also loads Kings (36047) land-record filings (for another judgment), so j1's
+    # absence there is a "no" on JOHN A SMITH's 36047-3.
+    _write(lake / "zz.court" / "judgment_lien_filing" / "1.parquet", [
+        {"judgment_uid": "j9", "county_fips": "36047", "venue": "land_records",
+         "filing_kind": "abstract", "filed_on": "2020-01-01",
+         "source_id": "zz.court"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT related_id, value_bool FROM "
+        f"'{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE fact = 'judgment_recorded_in_parcel_county' ORDER BY 1").fetchall()  # fmt: skip
+    assert rows == [("36047-3", False), ("36061-1", True), ("36061-2", True)]
+    spec = searches.load(Path(__file__).parents[1] / "config/searches"
+                         / "judgment_not_recorded_where_owned.yaml")  # fmt: skip
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "judgment_not_recorded_where_owned.parquet").as_posix()
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT judgment_uid, parcel_uid, county_fips, released FROM '{found}'")
+        .fetchall()
+    )
+    assert got == [("j1", "36047-3", "36047", True)]  # satisfied j1 still listed, last
+
+
+def test_a_lis_pendens_has_an_age_and_no_debt_facts(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "1.parquet",
+           [_inst("lp1", "zz.debts", "LIS_PENDENS", "2019-01-01")])  # fmt: skip
+    _write(d / "instrument_party" / "1.parquet",
+           [{"instrument_uid": "lp1", "party_id": "d1", "role": "debtor"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT subject_id, fact, value_num FROM "
+        f"'{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE subject_id IN ('lp1', 'i1') AND fact LIKE 'li%age_days'").fetchall()  # fmt: skip
+    got = {(r[0], r[1]): r[2] for r in rows}
+    # a notice of suit, not a debt: its own age fact, no lien_age_days
+    assert set(got) == {("lp1", "lis_pendens_age_days"), ("i1", "lien_age_days")}
+    assert got[("lp1", "lis_pendens_age_days")] == got[("i1", "lien_age_days")] + 365
+
+
+def test_an_unpaid_default_judgment_on_owned_land_is_listed(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    c = lake / "zz.court"
+    # j1 unpaid this time (the only satisfaction names another judgment), entered by default
+    # against a defendant who filed pro se.
+    _write(c / "judgment_event" / "0.parquet",
+           [{"judgment_uid": "j0", "event": "satisfied", "event_date": "2021-03-15"}])  # fmt: skip
+    _write(c / "judgment_detail" / "0.parquet", [
+        {"judgment_uid": "j1", "entry_method": "default", "court_level": "federal_district",
+         "defendant_represented": False, "source_id": "zz.court"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    claim = duckdb.connect().execute(
+        f"SELECT entry_method, defendant_represented FROM '{(out / 'claims.parquet').as_posix()}'"
+        " WHERE claim_uid = 'j1'").fetchall()  # fmt: skip
+    assert claim == [("default", False)]
+    spec = searches.load(Path(__file__).parents[1] / "config/searches"
+                         / "default_judgments_on_owned_land.yaml")  # fmt: skip
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "default_judgments_on_owned_land.parquet").as_posix()
+    cols = "judgment_uid, amount, defendant_represented"
+    got = duckdb.connect().execute(f"SELECT {cols} FROM '{found}'").fetchall()
+    assert got == [("j1", 5000.0, False)]
+
+
+def test_a_claim_lists_the_creditors_attorney_where_the_court_names_one(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    c = lake / "zz.court"
+    _write(c / "party" / "1.parquet", [_party("at1", "LAW FIRM PC", "org", "LAW FIRM")])
+    _write(c / "claim_holder" / "0.parquet", [
+        {"claim_uid": "j1", "claim_kind": "judgment", "holder_party_id": "cp2",
+         "holder_type": "original_creditor", "via": "original", "attorney_party_id": "at1",
+         "source_id": "zz.court"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    got = dict(duckdb.connect().execute(
+        f"SELECT claim_uid, attorney_names FROM '{(out / 'claims.parquet').as_posix()}'"
+    ).fetchall())  # fmt: skip
+    assert got["j1"] == ["LAW FIRM PC"] and got["i1"] is None
+
+
+def test_a_one_lot_deeds_price_is_a_sale_value_of_the_matched_parcel(
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.matching import transfers
+
+    # rules.yaml sets nominal_consideration_max; this test reads the rule with it unset.
+    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: None)
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT parcel_uid, source_id, tax_year, value, latest FROM "
+        f"'{(out / 'value_estimates.parquet').as_posix()}' WHERE basis = 'sale' ORDER BY 3"
+    ).fetchall()  # fmt: skip
+    # 36061-2 (auto-matched to JOHN A SMITH): k0, the $10 k1 (nominal_consideration_max is
+    # unset) and the resale k5, latest marked; k2 states no price and 36047-9, 99999-1 are not
+    # auto-matched lots.
+    assert rows == [("36061-2", "zz.deeds", 2015, 250000.0, False),
+                    ("36061-2", "zz.deeds", 2020, 10.0, False),
+                    ("36061-2", "zz.deeds", 2021, 300000.0, True)]  # fmt: skip
+
+
+def test_a_nominal_price_is_no_sale_value_once_the_limit_is_set(
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.matching import transfers
+
+    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: 100.0)
+    out = tmp_path / "out"
+    _run(lake, out)
+    values = duckdb.connect().execute(
+        f"SELECT value FROM '{(out / 'value_estimates.parquet').as_posix()}' "
+        "WHERE basis = 'sale' ORDER BY 1").fetchall()  # fmt: skip
+    assert values == [(250000.0,), (300000.0,)]
+
+
+def _ucc(lake: Path) -> None:
+    """zz.ucc: JOHN A SMITH's financing statement to OLD BANK past its 2019 lapse date (u1),
+    one lapsing in 2099 (u2) and one past lapse but terminated (u3)."""
+    u = lake / "zz.ucc"
+    _write(u / "party" / "0.parquet", [_party("ud1", "JOHN A SMITH"),
+                                       _party("us1", "OLD BANK", "org", "OLD BANK")])  # fmt: skip
+    _write(u / "instrument_party" / "0.parquet", [
+        {"instrument_uid": f"u{n}", "party_id": pid, "role": role}
+        for n in (1, 2, 3) for pid, role in (("ud1", "debtor"), ("us1", "creditor"))])  # fmt: skip
+    _write(u / "instrument" / "0.parquet", [
+        _inst("u1", "zz.ucc", "FIXTURE_FILING", "2014-03-01", maturity="2019-03-01"),
+        _inst("u2", "zz.ucc", "FIXTURE_FILING", "2024-03-01", maturity="2099-03-01"),
+        _inst("u3", "zz.ucc", "FIXTURE_FILING", "2014-03-01", maturity="2019-03-01"),
+        _inst("u3r", "zz.ucc", "RELEASE", "2018-01-01"),
+        _inst("u4", "zz.ucc", "TAX_LIEN_FEDERAL", "2014-03-01")])  # fmt: skip
+    _write(u / "instrument_ref" / "0.parquet",
+           [{"from_uid": "u3r", "to_uid": "u3", "ref_type": "releases"}])  # fmt: skip
+
+
+@pytest.mark.parametrize("counted", [True, False])
+def test_ucc_filings_past_their_lapse_date(lake: Path, tmp_path: Path, config: None,
+                                           counted: bool) -> None:  # fmt: skip
+    _ucc(lake)
+    derived = tmp_path / "derived"
+    out = derived / "zz"
+    # CT counts every filing as a debt; CO and OR only their tax and statutory liens.
+    run(lake, out, ["zz.debts", "zz.ucc"], ["zz.parcels", "zz.parcels2"],
+        debtor_doc_types=None if counted else {"zz.ucc": ["TAX_LIEN_FEDERAL"]})  # fmt: skip
+    con = duckdb.connect()
+    rows = con.execute(
+        "SELECT filing_uid, filed_on, lapse_on, past_lapse_date, released, debtor_names, "
+        f"secured_party_names, len(person_ids) > 0 FROM '{out.as_posix()}/ucc_filings.parquet'"
+        " ORDER BY filing_uid").fetchall()  # fmt: skip
+    linked = counted  # person_of covers only the run's debtors
+    assert rows == [
+        ("u1", date(2014, 3, 1), date(2019, 3, 1), True, False, ["JOHN A SMITH"], ["OLD BANK"],
+         linked),
+        ("u2", date(2024, 3, 1), date(2099, 3, 1), False, False, ["JOHN A SMITH"], ["OLD BANK"],
+         linked),
+        ("u3", date(2014, 3, 1), date(2019, 3, 1), True, True, ["JOHN A SMITH"], ["OLD BANK"],
+         linked),
+    ]  # fmt: skip
+    assert searches.main(["--run", "ZZ", "--derived", str(derived),
+                          "--search", "lapsed_ucc_filings"]) == 0  # fmt: skip
+    found = con.execute(
+        "SELECT filing_uid, days_past_lapse > 0, open_claims FROM "
+        f"'{out.as_posix()}/searches/lapsed_ucc_filings.parquet'"
+    ).fetchall()
+    # counted: the same debtor's open u2 is an open claim (u3 is released, u4 names no one)
+    assert found == [("u1", True, 1 if counted else 0)]

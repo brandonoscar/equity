@@ -1,0 +1,146 @@
+{
+ "dataset": "7syw-q4cy",
+ "label": "V-2024",
+ "part": {
+  "value": "2024"
+ },
+ "portal": "https://opendata.maryland.gov",
+ "rows": [
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "80900.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 86AE2F LLC",
+   "vendor_zip": "21114"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "78177.05",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 1D6D7C INC",
+   "vendor_zip": "20910"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "51204.8",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 73370B LLC",
+   "vendor_zip": "21146"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "116350.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 66BA13",
+   "vendor_zip": "21228"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "46840.48",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 4A86B4",
+   "vendor_zip": "19073"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "37000.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 693AF7",
+   "vendor_zip": "20037"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "182325.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 571021 INC",
+   "vendor_zip": "21117"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "137668.55",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 7F6084",
+   "vendor_zip": "19081"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "28685.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 9F3654",
+   "vendor_zip": "21131"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "48950.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER EC7915",
+   "vendor_zip": "01970"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "55250.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 7BE5F1",
+   "vendor_zip": "21046"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "72696.62",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 7595F6",
+   "vendor_zip": "19130"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "71261.74",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER B82C91 INC",
+   "vendor_zip": "48858"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "297950.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER E2B24E",
+   "vendor_zip": "20037"
+  },
+  {
+   "agency_name": "ACCOUNTABILITY & IMPLEMENTATION BOARD",
+   "amount": "59100.0",
+   "category": "R12",
+   "date": "2024-01-01T00:00:00.000",
+   "fiscal_year": "2024",
+   "vendor_name": "TESTOWNER 8F44C4",
+   "vendor_zip": "20016"
+  }
+ ],
+ "where": "fiscal_year = 2024"
+}

@@ -18,6 +18,8 @@ uid: parcel_id
 doc_type: OTHER
 doc_type_raw: DeKalb County tax sale excess funds
 amount: excess_amount
+# Each row is also a forced_sale (tax sale, excess held by the Tax Commissioner).
+surplus: {sale_type: tax_deed, holder: county}
 parties:
   - {role: other, const: DeKalb County Tax Commissioner}
 parcel: {kind: pin, field: parcel_id, county_fips: "13089"}   # '06 307 01 032' = ga.dekalb PARCELID

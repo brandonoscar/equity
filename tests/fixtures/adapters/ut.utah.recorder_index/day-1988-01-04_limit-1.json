@@ -1,0 +1,620 @@
+{
+ "day": "1988-01-04",
+ "entries": [
+  {
+   "code": "REC",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER E49A0E",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER B3B5C1",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 0596BD",
+      "tag": "TEE"
+     }
+    ],
+    "instrument_date": "12/31/1987",
+    "kind": "REC - RECONVEYANCE (DEED OF)",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 9:10:00 AM",
+    "releases": [],
+    "serials": [
+     "12:031:0024",
+     "52:077:0008"
+    ],
+    "ties": []
+   },
+   "entry": "1",
+   "party1": "TESTOWNER B01855",
+   "party2": "TESTOWNER 6AC8FB",
+   "recorded": "1/4/1988 9:10:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "R OG LS",
+   "detail": null,
+   "entry": "3",
+   "party1": "TESTOWNER A3E552",
+   "party2": "TESTOWNER 58ED36",
+   "recorded": "1/4/1988 9:20:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "TR D",
+   "detail": {
+    "consideration": "$750,717.58",
+    "grantees": [
+     {
+      "name": "TESTOWNER C2EF3E CO",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 73BFB9",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER DE0F4D",
+      "tag": "BY ATY"
+     },
+     {
+      "name": "TESTOWNER F272B4",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 1D2915",
+      "tag": "BY ATY"
+     }
+    ],
+    "instrument_date": "11/5/1987",
+    "kind": "TR D - TRUST DEED",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 9:26:00 AM",
+    "releases": [],
+    "serials": [
+     "12:040:0001",
+     "13:026:0023",
+     "13:026:0024",
+     "13:026:0026",
+     "13:026:0031",
+     "13:026:0047"
+    ],
+    "ties": []
+   },
+   "entry": "4",
+   "party1": "TESTOWNER 39136D",
+   "party2": "TESTOWNER C2EF3E CO",
+   "recorded": "1/4/1988 9:26:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "REL",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 2644E6",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 425713",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER D4E3A3",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 9192F4",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/28/1987",
+    "kind": "REL - MORTGAGE RELEASE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 9:36:00 AM",
+    "releases": [],
+    "serials": [
+     "30:019:0013",
+     "18:014:0006"
+    ],
+    "ties": []
+   },
+   "entry": "5",
+   "party1": "TESTOWNER 7E5AD3",
+   "party2": "TESTOWNER 717047",
+   "recorded": "1/4/1988 9:36:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "QCD",
+   "detail": {
+    "consideration": "$10.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 5073ED",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 103462",
+      "tag": "AKA"
+     },
+     {
+      "name": "TESTOWNER 857B3A",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/31/1987",
+    "kind": "QCD - QUIT CLAIM DEED",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 9:36:00 AM",
+    "releases": [],
+    "serials": [
+     "32:006:0007",
+     "54:067:0015"
+    ],
+    "ties": []
+   },
+   "entry": "6",
+   "party1": "TESTOWNER 79331A",
+   "party2": "TESTOWNER 5073ED",
+   "recorded": "1/4/1988 9:36:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "WD",
+   "detail": {
+    "consideration": "$10.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 112A98",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 70A4FA",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "11/30/1987",
+    "kind": "WD - WARRANTY DEED",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 9:47:00 AM",
+    "releases": [],
+    "serials": [
+     "30:011:0025",
+     "47:006:0004",
+     "30:021:0021"
+    ],
+    "ties": []
+   },
+   "entry": "8",
+   "party1": "TESTOWNER 70A4FA",
+   "party2": "TESTOWNER 112A98",
+   "recorded": "1/4/1988 9:47:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "SUB TEE",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER B2B1C8",
+      "tag": "SUCTEE"
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 4B51A1",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/18/1987",
+    "kind": "SUB TEE - TRUSTEE-SUBSTITUTION",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 10:10:00 AM",
+    "releases": [],
+    "serials": [
+     "12:064:0021",
+     "52:013:0009"
+    ],
+    "ties": []
+   },
+   "entry": "13",
+   "party1": "TESTOWNER 4B51A1",
+   "party2": "TESTOWNER EBF4A5",
+   "recorded": "1/4/1988 10:10:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "ND",
+   "detail": null,
+   "entry": "14",
+   "party1": "TESTOWNER 650877",
+   "party2": "TESTOWNER 7E1879",
+   "recorded": "1/4/1988 10:10:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "AS",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 4E2F5D CORP",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER F64AB8 CO",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/28/1987",
+    "kind": "AS - DEED OF TRUST/TRUST DEED ASSIGNMENT",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 10:12:00 AM",
+    "releases": [],
+    "serials": [
+     "44:021:0054",
+     "17:054:0024"
+    ],
+    "ties": []
+   },
+   "entry": "15",
+   "party1": "TESTOWNER F64AB8 CO",
+   "party2": "TESTOWNER 4E2F5D CORP",
+   "recorded": "1/4/1988 10:12:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "FARM",
+   "detail": null,
+   "entry": "23",
+   "party1": "TESTOWNER 215EB8",
+   "party2": "TESTOWNER E91528",
+   "recorded": "1/4/1988 10:35:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "SUB AGR",
+   "detail": null,
+   "entry": "44",
+   "party1": "TESTOWNER F2B5FA CORP",
+   "party2": "TESTOWNER C2EF3E CO",
+   "recorded": "1/4/1988 11:42:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "DISCLMR",
+   "detail": null,
+   "entry": "45",
+   "party1": "TESTOWNER E4758E CO",
+   "party2": "TESTOWNER 96F135",
+   "recorded": "1/4/1988 11:50:00 AM",
+   "year": "1988"
+  },
+  {
+   "code": "PA",
+   "detail": null,
+   "entry": "58",
+   "party1": "TESTOWNER 94D439",
+   "party2": "TESTOWNER 44348B",
+   "recorded": "1/4/1988 12:41:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "TEE D",
+   "detail": {
+    "consideration": "$54,462.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER B11978 CORP",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 19232F CO",
+      "tag": "SUCTEE"
+     },
+     {
+      "name": "TESTOWNER A65ED1",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/9/1987",
+    "kind": "TEE D - DEED TRUSTEES",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 1:04:00 PM",
+    "releases": [],
+    "serials": [
+     "01:071:0002",
+     "13:042:0013",
+     "13:042:0031"
+    ],
+    "ties": []
+   },
+   "entry": "63",
+   "party1": "TESTOWNER B69B41",
+   "party2": "TESTOWNER B11978 CORP",
+   "recorded": "1/4/1988 1:04:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "N LN",
+   "detail": {
+    "consideration": "$1,345.44",
+    "grantees": [
+     {
+      "name": "TESTOWNER 269FC7 INC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 055329",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER C0D08D",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "1/4/1988",
+    "kind": "N LN - LIEN NOTICE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 2:04:00 PM",
+    "releases": [],
+    "serials": [
+     "25:002:0002",
+     "46:138:0013"
+    ],
+    "ties": []
+   },
+   "entry": "64",
+   "party1": "TESTOWNER 794CBC",
+   "party2": "TESTOWNER 269FC7 INC",
+   "recorded": "1/4/1988 2:04:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "D TR",
+   "detail": {
+    "consideration": "$40,000.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER D010FD",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 95F173",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 62AE92",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/24/1987",
+    "kind": "D TR - DEED OF TRUST",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 2:35:00 PM",
+    "releases": [],
+    "serials": [
+     "18:061:0034",
+     "46:174:0014"
+    ],
+    "ties": []
+   },
+   "entry": "68",
+   "party1": "TESTOWNER F1D516",
+   "party2": "TESTOWNER D010FD",
+   "recorded": "1/4/1988 2:35:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "FLA",
+   "detail": null,
+   "entry": "70",
+   "party1": "TESTOWNER 7F6236",
+   "party2": "TESTOWNER 7F6236",
+   "recorded": "1/4/1988 2:36:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "R LN",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER E91528",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER F1DEB7",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/23/1987",
+    "kind": "R LN - LIEN RELEASE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 2:42:00 PM",
+    "releases": [],
+    "serials": [
+     "19:060:0050",
+     "48:004:0013"
+    ],
+    "ties": []
+   },
+   "entry": "80",
+   "party1": "TESTOWNER F1DEB7",
+   "party2": "TESTOWNER E91528",
+   "recorded": "1/4/1988 2:42:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "SP PA",
+   "detail": null,
+   "entry": "86",
+   "party1": "TESTOWNER B67B43",
+   "party2": "TESTOWNER CE8AA3",
+   "recorded": "1/4/1988 2:44:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "RC",
+   "detail": null,
+   "entry": "90",
+   "party1": "TESTOWNER CE23FB",
+   "party2": "TESTOWNER E91528",
+   "recorded": "1/4/1988 3:03:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "BLA",
+   "detail": null,
+   "entry": "95",
+   "party1": "TESTOWNER FE1845",
+   "party2": "TESTOWNER FE1845",
+   "recorded": "1/4/1988 3:18:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "SP WD",
+   "detail": {
+    "consideration": "$10.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 857CB2 CORP",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER CF4842 CO",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "11/10/1987",
+    "kind": "SP WD - WARRANTY DEED-SPECIAL",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 3:28:00 PM",
+    "releases": [],
+    "serials": [
+     "04:114:0011",
+     "36:155:0002"
+    ],
+    "ties": []
+   },
+   "entry": "97",
+   "party1": "TESTOWNER CF4842 CO",
+   "party2": "TESTOWNER 857CB2 CORP",
+   "recorded": "1/4/1988 3:28:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "LS",
+   "detail": null,
+   "entry": "98",
+   "party1": "TESTOWNER DA3C2E",
+   "party2": "TESTOWNER 1C2674",
+   "recorded": "1/4/1988 3:34:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "NI",
+   "detail": null,
+   "entry": "99",
+   "party1": "TESTOWNER 1C2674",
+   "party2": "TESTOWNER E91528",
+   "recorded": "1/4/1988 3:35:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "MOD AGR",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 69BF70",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER FF2006",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 4AE0CD",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "12/31/1987",
+    "kind": "MOD AGR - MODIFICATION AGREEMENT",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "1/4/1988 3:43:00 PM",
+    "releases": [],
+    "serials": [
+     "20:029:0029",
+     "36:177:0058"
+    ],
+    "ties": []
+   },
+   "entry": "106",
+   "party1": "TESTOWNER 64065B",
+   "party2": "TESTOWNER 69BF70",
+   "recorded": "1/4/1988 3:43:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "REAS CN",
+   "detail": null,
+   "entry": "107",
+   "party1": "TESTOWNER 52C2D1",
+   "party2": "TESTOWNER CBD642",
+   "recorded": "1/4/1988 3:43:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "DECLHOM",
+   "detail": null,
+   "entry": "115",
+   "party1": "TESTOWNER B167FA",
+   "party2": "TESTOWNER E91528",
+   "recorded": "1/4/1988 3:49:00 PM",
+   "year": "1988"
+  },
+  {
+   "code": "WD W",
+   "detail": null,
+   "entry": "124",
+   "party1": "TESTOWNER 0C898C",
+   "party2": "TESTOWNER D1820C",
+   "recorded": "1/4/1988 4:43:00 PM",
+   "year": "1988"
+  }
+ ],
+ "paginated": false
+}

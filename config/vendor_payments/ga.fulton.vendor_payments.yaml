@@ -1,0 +1,31 @@
+# Fulton County (GA) Finance, "Vendor Payments" (data.fultoncountyga.gov mxhc-krcg, ~235K
+# rows, 2022-01 to date; updated weekly). One row per disbursement: vendor legal name, a
+# vendor code (published hashed, stable across rows), city, disbursement date, amount,
+# department, check number and status. PC-MISCELLANEOUS VENDOR is skipped.
+# Names individuals as payees: possibly (no payee-type column; 1,271 of 3,000 sampled
+# distinct vendor names are not classified as organizations, 2026-12-09).
+source_id: ga.fulton.vendor_payments
+state: GA
+jurisdiction: "13121"
+portal: https://data.fultoncountyga.gov
+dataset: mxhc-krcg
+id_prefix: "FUL-PAY:"
+payee:
+  name: vendor_legal_name
+  id: vendor_code
+  address: {city: city}
+amount: amount
+date: disb_date
+partition: {by: month, field: disb_date}
+keep: [department_name, check_no, check_status, payment_document, payment_type]
+skip_names: [PC-MISCELLANEOUS VENDOR]
+# vendor_code is scrubbed in fixtures too: its hex hash reads as a secret to the scan.
+pii_fields: [vendor_legal_name, vendor_code]
+terms:
+  url: https://data.fultoncountyga.gov/d/mxhc-krcg
+  summary: >-
+    Creative Commons Attribution 4.0 International (dataset license field, read 2026-12-09):
+    attribute Fulton County. Socrata portal; free, no login. robots.txt allows /resource/
+    (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

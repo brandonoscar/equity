@@ -1,0 +1,24 @@
+# One creditor's unpaid claims summed (docs/definitions.md "Searches"): unpaid claims of record
+# grouped by the creditor of record's name as written (upper case, spaces collapsed), largest
+# total first. A claim naming two creditors counts under each. Names are grouped as written,
+# so one creditor spelled two ways is two rows. min_total is a setting.
+name: claims_by_creditor
+description: Unpaid claims summed per creditor of record, largest total first
+requires: [claims]
+params:
+  min_total: 0
+sql: |
+  WITH c AS (
+      SELECT claim_uid, CAST(amount AS DOUBLE) AS amount, claim_on, source_id,
+             upper(trim(regexp_replace(unnest(creditor_names), '\s+', ' ', 'g'))) AS creditor
+      FROM claims
+      WHERE is_claim AND NOT released AND creditor_names IS NOT NULL
+  )
+  SELECT creditor, count(DISTINCT claim_uid) AS claims, sum(amount) AS total_amount,
+         count(*) FILTER (WHERE amount IS NULL) AS claims_without_amount,
+         min(claim_on) AS oldest, max(claim_on) AS newest,
+         list(DISTINCT source_id ORDER BY source_id) AS sources
+  FROM c
+  GROUP BY creditor
+  HAVING coalesce(sum(amount), 0) >= $min_total
+  ORDER BY total_amount DESC NULLS LAST, claims DESC, creditor

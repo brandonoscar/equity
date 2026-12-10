@@ -318,7 +318,9 @@ def test_fixture_normalizes() -> None:
     a = by_source_id(FJCCivilJudgments.source_id)()  # type: ignore[abstract]
     rows = [(r.table, dict(r.row)) for r in a.normalize(f)]
     t = Counter(table for table, _ in rows)
-    assert t["court_case"] == t["judgment"] == t["source_record"] > 0
+    assert t["court_case"] == t["judgment"] == t["judgment_detail"] == t["source_record"] > 0
+    methods = Counter(r["entry_method"] for r in of(rows, "judgment_detail"))
+    assert methods["default"] == 14 and methods["consent"] == 5  # disposition 4 and 5
     assert {r["role"] for r in of(rows, "case_party")} == {"creditor", "debtor"}
     assert all(r["court_id"].startswith("us.") for r in of(rows, "court_case"))
     src = a.source_row()

@@ -1,6 +1,6 @@
 # State rule tables: Plains states (IA, KS, MN, NE, ND, SD)
 
-Research notes for the draft fragments of the state judgment-enforcement rule table (26 rule keys per state, drafts for Trey's approval; every `approved_by` is null). All sources were accessed on 2026-12-05. Statute text was read on the official legislature site unless noted. Nebraska is the exception: see below.
+Research notes for the draft fragments of the state judgment-enforcement rule table (26 rule keys per state, drafts for the buyer's approval; every `approved_by` is null). All sources were accessed on 2026-12-05. Statute text was read on the official legislature site unless noted. Nebraska is the exception: see below.
 
 Confidence counts per state (out of 26 rules):
 
@@ -33,7 +33,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** nothing blocked. Not read: ch. 633 (probate claims), ch. 654 (whether 626.82 governs foreclosure special executions), Des Moines municipal code.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - Does a judgment obtained in an action on an earlier judgment (614.3) keep the earlier lien's priority? The statute is silent.
 - Iowa Code 331.609 requires notices of liens "for obligations payable to the United States" to be recorded with the county recorder. Does it also reach a federal money judgment in favor of the United States, alongside 624.23/624.24?
 - Iowa tax sales sell a certificate for the amount due, so no sale surplus arises. No post-*Tyler* provision was found. Is any surplus right owed at the tax deed?
@@ -56,7 +56,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** several www.ksrevisor.gov section URLs returned an error page: 60-2304 (exemptions), 60-2401, 60-2402, 58-2312 (returned a different section), 79-2804a to 79-2804e. The general execution-sale surplus section was not located. Kansas AG Op. 1990-129 on 79-2803 was seen only in a search snippet. Not researched: old-mortgage expiry, religious corporations (ch. 17 art. 17), Wichita administrative judgments.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - 16-204(e)(1): the rate "shall change effective July 1 of each year for both judgments rendered prior to such July 1 and judgments rendered during the twelve-month period". Does the rate float on old judgments?
 - How does "county in which judgment is rendered" apply to a federal judgment (60-2202(a))?
 - Does a revived judgment's lien keep its rank against liens that attached during dormancy?
@@ -81,7 +81,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** nothing blocked. Not read: 550.175 (homestead value over the cap), ch. 581 (foreclosure by action), ch. 524 (probate), ch. 315 in full, Minneapolis Code of Ordinances.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - `sol_proposed.yaml` says "no renewal except child support". 541.04 allows an action on a judgment within 10 years. Should the table treat that as renewal, and does the new judgment keep priority?
 - 510.02 now reads $540,000 / $1,350,000. `exemptions_proposed.yaml` says the statute "still shows $510,000", which is out of date. The amount matches.
 - Which county is a federal judgment "docketed" in (548.11)?
@@ -108,7 +108,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** justia.com returned 403 and casetext returned 410 to direct reads, and nebraska.public.law did not respond. Not read: 40-102 to 40-116 (homestead selection), 45-103.01 to 45-103.04, ch. 30 (probate), judicial-foreclosure surplus, any statute on assigning a judgment (25-302 was seen only in search results), religious-corporation statutes, Omaha ordinances.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - 25-1515 says the lien ceases if execution is not *sued out* within 5 years. 25-1542 says the lien loses preference against other good-faith creditors and purchasers unless execution is *taken out and levied* within 5 years. Which test controls for the table?
 - Does the 25-1542 saving clause (appeal, injunction) also suspend dormancy under 25-1515?
 - Is a homestead declaration needed? The answer is unverified. The table value is null.
@@ -130,7 +130,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** t57c26.pdf does not exist (142 bytes). Not read: 28-23-09, title 30.1, ch. 47-19, Fargo ordinances.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - 28-20-13 covers judgments docketed "before August 1, 2021" and those docketed "after August 1, 2021". A judgment docketed on that date itself falls under neither. 28-20-35 says "on or after".
 - 28-20-34 sets a prime + 3 rate "in effect" each calendar year. Is it fixed at entry or floating?
 - The 2026-11-25 notes flagged 28-20-34 as truncated. The full text shows that the 12% rate applied only through 2005.
@@ -152,7 +152,7 @@ Tenancy by the entirety, the creditor-of-one-spouse rule and community property 
 
 **Not reached:** nothing blocked. Not read: probate (title 29A), religious corporations (title 47), condominium assessment-lien rules (none in ch. 43-15A), Sioux Falls ordinances.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - Is the $170,000 limit for owners 70 and older a cap on the creditor exemption? 43-45-3 (2025) says "The exemption is limited to one hundred seventy thousand dollars", while 43-31-1 uses $170,000 for the 70+ exemption from tax sale. `exemptions_proposed.yaml` reads it as a creditor cap.
 - 15-16-33 allows renewal "prior to the expiration of ten years from the first docketing". Is a second renewal possible?
 - Does a renewal keep the original priority (15-16-35 "continue")?

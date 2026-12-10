@@ -51,6 +51,7 @@ def _cfg(tmp_path: Path, **over: Any) -> Path:
         ({"partition": "week"}, "partition"),
         ({"parcel": {"kind": "gps"}}, "unknown parcel kind"),
         ({"parcel": None}, "needs parcel or county_fips"),
+        ({"facts": {"balance": "due"}}, "unknown facts"),
     ],
 )
 def test_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
@@ -266,6 +267,28 @@ def test_ten_digit_bbl_and_extra_pii(tmp_path: Path) -> None:
     juris = {r["instrument_number"]: r["jurisdiction"] for t, r in out if t == "instrument"}
     # A short bbl names no lot, but its first digit still names the borough (2 = Bronx).
     assert juris == {"E1": "36005", "E2": "36005"}
+
+
+def test_dashed_bbl_is_stripped_before_it_is_read(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, parcel={"kind": "nyc_bbl10", "field": "bbl", "strip": "-"}, parties=[])
+    cls = lien_adapter_for(load_lien_config(cfg))
+    rows = [{"ticket": "R1", "docketed": "2025-03-01T00:00:00", "bbl": "1-01553-0104"}]
+    body = json.dumps({"rows": rows}).encode()
+    out = [
+        (r.table, r.row) for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200, body, ""))
+    ]
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == [
+        "36061-6201001015530104"]  # fmt: skip
+
+
+def test_year_number_windows_compare_numbers(tmp_path: Path) -> None:
+    cfg = _cfg(tmp_path, date_field="tax_year", year_dates=["tax_year"], year_number=True,
+               first_year=2024, where="result = 'Decrease'")  # fmt: skip
+    a = lien_adapter_for(load_lien_config(cfg))()
+    assert next(iter(a.partitions())) == {"from": "2024-01-01", "to": "2025-01-01"}
+    assert a.where({"from": "2024-01-01", "to": "2025-01-01"}) == (
+        "(result = 'Decrease') AND tax_year >= 2024 AND tax_year < 2025"
+    )
 
 
 def test_rows_sharing_a_uid_are_one_lien(tmp_path: Path) -> None:
@@ -642,6 +665,32 @@ def test_zipped_csv_drops_paid_off_rows(tmp_path: Path) -> None:
                date_field="d")  # fmt: skip
     with pytest.raises(LienConfigError, match=r"nope\.csv not in the zip"):
         _rows_of(lien_adapter_for(load_lien_config(bad)), {"DELQ_7.zip": buf.getvalue()})
+
+
+def test_zip_member_wildcard_reads_a_dated_spreadsheet(tmp_path: Path) -> None:
+    import io
+    import zipfile
+
+    cfg = _cfg(tmp_path, api="xlsx", url="https://l.test/Open20261102.zip",
+               zip_member="OpenCertificates*.xlsx", portal=None, dataset=None,
+               county_fips="12073", state="FL", released_on=None, year_dates=["rollyear"],
+               date_field="rollyear", uid=["ceryear", "cernumber"], amount="faceamt",
+               parcel={"kind": "pin", "field": "propertynumber", "county_fips": "12073"},
+               parties=[{"role": "debtor", "name": "ownername"},
+                        {"role": "creditor", "name": "holdername"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    book = _xlsx([["ceryear ", "cernumber ", "rollyear ", "holdername ", "propertynumber ",
+                   "ownername ", "faceamt "],
+                  ["2025", "3377", "2024", "FIG 25, LLC", "     223516  D0490", "SIMPSON DORIS",
+                   "184.75"]])  # fmt: skip
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("OpenCertificates20261102.xlsx", book)
+    out = _rows_of(cls, {"Open20261102.zip": buf.getvalue()})
+    (inst,) = [r for t, r in out if t == "instrument"]
+    assert (inst["instrument_number"], str(inst["recorded_on"])) == ("2025-3377", "2024-01-01")
+    assert [r["parcel_uid"] for t, r in out if t == "instrument_parcel"] == ["12073-223516D0490"]
+    assert {r["raw_name"] for t, r in out if t == "party"} == {"SIMPSON DORIS", "FIG 25, LLC"}
 
 
 def test_list_date_stamps_an_annual_list_and_amounts_sum(tmp_path: Path) -> None:
@@ -1456,6 +1505,33 @@ def test_cut_at_names_and_split_lots_without_leading_zeros(tmp_path: Path) -> No
         "39151-224227", "39151-224228"]  # an all-zeros placeholder names no lot  # fmt: skip
 
 
+def test_html_rowspan_repeats_down_and_text_dates_read_months(tmp_path: Path) -> None:
+    from equity.adapters.liens import html_tables, text_date
+
+    page = (b"<table><tr><th>Rank</th><th>Taxpayer name</th><th>Warrant ID</th>"
+            b"<th>Filed date</th></tr>"
+            b"<tr><td rowspan='2'>1</td><td>ANN LEE AND/OR BOB LEE</td><td>W1</td>"
+            b"<td>Sep 30, 2021</td></tr>"
+            b"<tr><td>BOB LEE</td><td>W2</td><td>Sept. 3, 2020</td></tr>"
+            b"<tr><td>2</td><td>ACME INC</td><td>W3</td><td>March 2, 2016</td></tr>"
+            b"</table>")  # fmt: skip
+    (table,), _ = html_tables(page)
+    assert table[1:] == [["1", "ANN LEE AND/OR BOB LEE", "W1", "Sep 30, 2021"],
+                         ["1", "BOB LEE", "W2", "Sept. 3, 2020"],
+                         ["2", "ACME INC", "W3", "March 2, 2016"]]  # fmt: skip
+    assert [text_date(r[3]) for r in table[1:]] == ["2021-09-30", "2020-09-03", "2016-03-02"]
+    assert text_date("Decimal 5, 2020") is None
+    cfg = _cfg(tmp_path, api="html", url="https://t.test/top.htm", portal=None, dataset=None,
+               county_fips="36001", state="NY", released_on=None, text_dates=["filed_date"],
+               date_field="filed_date", uid="warrant_id",
+               parties=[{"role": "debtor", "name": "taxpayer_name",
+                         "split": " AND/OR "}])  # fmt: skip
+    out = _rows_of(lien_adapter_for(load_lien_config(cfg)), {"top.htm": page})
+    inst = {r["instrument_number"]: str(r["recorded_on"]) for t, r in out if t == "instrument"}
+    assert inst == {"W1": "2021-09-30", "W2": "2020-09-03", "W3": "2016-03-02"}
+    assert {r["raw_name"] for t, r in out if t == "party"} >= {"ANN LEE", "BOB LEE", "ACME INC"}
+
+
 def _trailed(pdf: bytes) -> bytes:
     """The test PDF with the trailer every real file has (pdfminer needs its /Root)."""
     return pdf.replace(b"\n%%EOF", b"\ntrailer <</Root 1 0 R/Size 8>>\n%%EOF")
@@ -1515,3 +1591,44 @@ def test_lien_config_chooses_the_pdf_engine(tmp_path: Path) -> None:
         (inst,) = [r for t, r in rows if t == "instrument"]
         out[engine] = (str(inst["recorded_on"]), str(inst["principal_amount"]))
     assert out["builtin"] == out["pdfminer"] == ("2026-09-30", "1000.00")
+
+
+def test_facts_keep_published_status_as_instrument_facts(tmp_path: Path) -> None:
+    facts = {"hearing_status": "status", "paid_amount": "paid", "penalty_imposed": "penalty",
+             "compliance_status": "compliance", "charge_description": "charge"}  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path, facts=facts)))
+    rows = [
+        {"ticket": "T1", "docketed": "2026-10-01", "due": "300", "status": "DOCKETED",
+         "paid": "0", "penalty": "300", "compliance": "Penalty Due", "charge": " NO  PERMIT ",
+         "last": "ROE LLC", "boro": "BRONX", "block": "1", "lot": "2"},
+        {"ticket": "T2", "docketed": "2026-10-02", "due": "0", "status": "PAID IN FULL",
+         "paid": "1,250.50", "penalty": "", "compliance": "All Terms Met",
+         "last": "DOE LLC", "boro": "BRONX", "block": "1", "lot": "3"},
+    ]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    out = [r.row for r in cls().normalize(Fetched(cls.source_id, "x", AT, 200, body, ""))
+           if r.table == "instrument_fact"]  # fmt: skip
+    got = {(r["record_key"], r["fact"]): (r["value_num"], r["value_text"], r["source_field"])
+           for r in out}  # fmt: skip
+    assert got[("T1", "hearing_status")] == (None, "DOCKETED", "status")
+    assert got[("T1", "charge_description")] == (None, "NO PERMIT", "charge")
+    assert got[("T1", "paid_amount")][0] == 0  # a zero paid amount is a fact, not a gap
+    assert got[("T2", "hearing_status")][1] == "PAID IN FULL"
+    assert str(got[("T2", "paid_amount")][0]) == "1250.50"
+    assert ("T2", "penalty_imposed") not in got  # blank: no row
+    assert ("T2", "charge_description") not in got  # field missing from the row: no row
+    assert all(r["value_date"] is None for r in out)
+
+
+def test_a_lapse_date_is_the_maturity_date_and_9999_is_none(tmp_path: Path) -> None:
+    cls = lien_adapter_for(load_lien_config(_cfg(tmp_path, lapse_date="lapse")))
+    rows = [{"ticket": "A", "docketed": "2026-01-05T00:00:00", "lapse": "2031-01-05T00:00:00",
+             "last": "X"},
+            {"ticket": "B", "docketed": "2026-01-05T00:00:00", "lapse": "9999-12-31T00:00:00",
+             "last": "Y"},
+            {"ticket": "C", "docketed": "2026-01-05T00:00:00", "last": "Z"}]  # fmt: skip
+    body = json.dumps({"rows": rows}).encode()
+    inst = {r.row["instrument_number"]: r.row for r in cls().normalize(
+        Fetched(cls.source_id, "x", AT, 200, body, "")) if r.table == "instrument"}  # fmt: skip
+    assert {k: v["maturity_date"] for k, v in inst.items()} == {
+        "A": datetime(2031, 1, 5, tzinfo=UTC).date(), "B": None, "C": None}  # fmt: skip

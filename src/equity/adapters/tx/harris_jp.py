@@ -101,6 +101,7 @@ class JPConfig:
     judgment_types: Mapping[str, str]
     costs_only_counts: bool
     terms: Mapping[str, Any]
+    entry_methods: Mapping[str, str]
 
 
 @cache
@@ -120,7 +121,18 @@ def load_config() -> JPConfig:
         judgment_types=dict(d["judgment_types"]),
         costs_only_counts=bool(d["costs_only_counts"]),
         terms=dict(d["terms"]),
+        entry_methods=_entry_methods(d["entry_methods"]),
     )
+
+
+def _entry_methods(raw: Mapping[str, Any]) -> dict[str, str]:
+    from equity.schema.enums import VOCABULARIES
+
+    out = {" ".join(str(k).split()): str(v) for k, v in raw.items()}
+    bad = sorted(set(out.values()) - set(VOCABULARIES[("judgment_detail", "entry_method")]))
+    if bad:
+        raise ValueError(f"{CONFIG}: entry_methods names unknown methods {bad}")
+    return out
 
 
 # -- parsing helpers -----------------------------------------------------------------------
@@ -195,6 +207,25 @@ def winner(row: Mapping[str, str]) -> str | None:
     if for_df > for_pl:
         return "defendant"
     return None
+
+
+def attorney_name(row: Mapping[str, str], side: str) -> str | None:
+    """The first attorney the row names for `side` ('plaintiff' or 'defendant'), or None."""
+    word = side.capitalize()
+    for pre in ("", "Second "):
+        name = " ".join(row.get(f"{pre}{word} Atty Name", "").split())
+        if name:
+            return name
+    return None
+
+
+def lawyer_named(row: Mapping[str, str], side: str | None) -> bool:
+    """True when the row names an attorney for `side` ('plaintiff' or 'defendant')."""
+    if side is None:
+        return False
+    word = side.capitalize()
+    return any(" ".join(row.get(f"{pre}{word} Atty Name", "").split())
+               for pre in ("", "Second "))  # fmt: skip
 
 
 def address(row: Mapping[str, str], prefix: str) -> dict[str, Any] | None:
@@ -347,7 +378,8 @@ class HarrisJPCivilJudgments(Adapter):
         cfg = self.config
         found: dict[tuple[Any, ...], dict[str, Any]] = {}
         for r in rows:
-            jtype = cfg.judgment_types.get(" ".join(r.get("Judgment Text", "").split()))
+            text = " ".join(r.get("Judgment Text", "").split())
+            jtype = cfg.judgment_types.get(text)
             entered = us_date(r.get("Judgment Date"))
             if jtype is None or entered is None or entered > today:
                 continue
@@ -358,11 +390,14 @@ class HarrisJPCivilJudgments(Adapter):
             if not (amount or (costs and (cfg.costs_only_counts or fees))):
                 continue
             key = (entered, jtype, amount, costs, rate(r.get("Post-Judg Int Rate")))
-            j = found.setdefault(key, {"winners": set()})
+            j = found.setdefault(key, {"winners": set(), "methods": set()})
             j["winners"].add(winner(r))
+            j["methods"].add(cfg.entry_methods.get(text, "unknown"))
         return [
             {"entered_on": k[0], "judgment_type": k[1], "principal": k[2], "costs": k[3],
-             "rate": k[4], "winners": v["winners"]}
+             "rate": k[4], "winners": v["winners"],
+             # one method when every text of the judgment says the same, else unknown
+             "entry_method": next(iter(v["methods"])) if len(v["methods"]) == 1 else "unknown"}
             for k, v in sorted(found.items(), key=lambda kv: canonical_json(
                 [str(x) for x in kv[0]]))
         ]  # fmt: skip
@@ -394,10 +429,15 @@ class HarrisJPCivilJudgments(Adapter):
             winners: set[str | None] = set().union(*(j["winners"] for j in judgments))
             won = next(iter(winners)) if len(winners) == 1 else None
             roles = {"plaintiff": "plaintiff", "defendant": "defendant"}
+            lost = None
             if won is not None:
                 lost = "defendant" if won == "plaintiff" else "plaintiff"
                 roles = {won: "creditor", lost: "debtor"}
+            # The losing side had a lawyer when the extract names an attorney for it; a blank
+            # attorney column is not proof of none (unknown).
+            lawyer = True if won is not None and any(lawyer_named(r, lost) for r in group) else None
             seen: set[tuple[str, str]] = set()
+            holders: list[str] = []
             for side, cols in SIDES.items():
                 for name_col, addr_prefix in cols:
                     raw = " ".join(first.get(name_col, "").split())
@@ -406,8 +446,16 @@ class HarrisJPCivilJudgments(Adapter):
                     if not key[1] or key in seen:
                         continue
                     seen.add(key)
+                    if key[0] == "creditor":
+                        holders.append(stable_id(self.source_id, uid, key[0], key[1]))
                     yield from self._party(ctx, uid, roles[side], name,
                                            address(first, addr_prefix))  # fmt: skip
+            attorney = None
+            if won is not None:
+                atty = next((n for r in group if (n := attorney_name(r, won))), None)
+                if atty is not None:
+                    yield from self._attorney(ctx, uid, atty)
+                    attorney = stable_id(self.source_id, uid, "attorney", clean(atty))
             for j in judgments:
                 suffix = (
                     f"{j['entered_on'].isoformat()}:{j['judgment_type']}:"
@@ -421,6 +469,30 @@ class HarrisJPCivilJudgments(Adapter):
                     costs=j["costs"], rate=j["rate"], judgment_type=j["judgment_type"],
                     lien_instrument_uid=None,
                 )  # fmt: skip
+                yield ctx.fact(
+                    "judgment_detail", judgment_uid=f"{uid}:{suffix}",
+                    entry_method=j["entry_method"], court_level="justice",
+                    service_method=None, served_on=None, defendant_appeared=None,
+                    defendant_represented=lawyer, vacate_motion_on=None, vacate_result=None,
+                    appeal_filed_on=None, appeal_result=None,
+                )  # fmt: skip
+                # who holds it: the creditor of record, from entry, with its attorney
+                for holder in sorted(set(holders)):
+                    yield ctx.fact(
+                        "claim_holder", claim_uid=f"{uid}:{suffix}", claim_kind="judgment",
+                        holder_party_id=holder, holder_type="original_creditor",
+                        held_from=j["entered_on"], via="original", via_uid=None,
+                        attorney_party_id=attorney,
+                    )  # fmt: skip
+
+    def _attorney(self, ctx: RecordContext, uid: str, name: str) -> Iterator[NormalizedRow]:
+        """The creditor's attorney as a party (no case_party row: never a debtor or owner)."""
+        nc = classify(name)
+        yield ctx.fact(
+            "party", party_id=stable_id(self.source_id, uid, "attorney", clean(name)),
+            raw_name=name, party_kind=nc.party_kind, org_form=nc.org_form,
+            org_name_norm=nc.org_name_norm, address_id=None,
+        )  # fmt: skip
 
     def _party(
         self, ctx: RecordContext, uid: str, role: str, name: str, addr: dict[str, Any] | None

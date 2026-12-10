@@ -12,8 +12,10 @@ bucket), `research_notes/Court judgment survey/summary.md` (2026-12-07).
   behind a CAPTCHA, login, bot wall, robots rule, or a court rule that bars bulk use. Bulk is sold.
 - **New today: Utah County, UT** (Provo, ~700k people). Its recorder publishes every recorded
   default judgment, judgment lien, federal and state tax lien, deed of trust (with amount and
-  parcel) and release, free, back to 1979. Built as `ut.utah.recorder` (judgments and liens from
-  2005, mortgages and deeds from 2016). That makes **4 states with private judgments**.
+  parcel) and release, free, back to 1979. Another session merged `ut.utah.recorder_index` for
+  it first; the duplicate built here was dropped. Its `first_day` is still an owner decision
+  (config/recorders/ut.utah.recorder_index.yaml), so nothing is loaded yet. That makes
+  **4 states with private judgments**.
 - Judgments of other kinds already loaded: recorded judgment liens (NYC ACRIS, CT, FL recorders),
   government judgments (NYC OATH, Chicago DOAH, Detroit blight, New Orleans, NJ labor), federal
   civil judgments (FJC, national). The money-judgments category now covers **11 states + federal**.
@@ -110,10 +112,11 @@ other leads the query returned. Three things are missing to say "top 5 in the NB
 | `nv.clark.property_sales` | Clark NV (Las Vegas) sales, 1999-2004 so far | 1,611,968 (local; resumes next build) |
 | `fl.dor.sdf` | Florida statewide sales file (every county, on parcels) | 1,803,049 sales |
 | `us.sba.7a_504_loans` | SBA 7(a) and 504 loans: borrowers, lenders, amounts | 2,207,386 loans |
-| `ut.utah.recorder` | Utah County recorder, Nov 1-25 2026 (backfill continues month by month) | 5,020 instruments: 76 judgment liens, 30 federal tax liens, 93 statutory liens, 1,372 mortgages (all on parcels) |
 
-Utah County note: the county adds parcel serials to a recording about a week later (on 12-09, days
-from 12-03 on had almost none). The adapter now reads a day only once it is 14 days old, so every
-mortgage and lien lands on its parcel. Before the fix, 218 of 356 Dec 1-8 mortgages had no parcel; after it, all 1,372 November
-mortgages do. One month takes about 1.5 hours at one request a second, so the full 2005 backfill
-is roughly two weeks of fetching; judgments since 2014 (Utah's 8-year life) are a few days.
+Utah County note (test load with the dropped duplicate, deleted from the lake since): Nov 1-25
+2026 held 5,020 instruments, 76 judgment liens, 30 federal tax liens, 93 statutory liens and
+1,372 mortgages. The county adds parcel serials about a week after recording: 218 of 356
+Dec 1-8 mortgages had none, all 1,372 November mortgages did. `ut.utah.recorder_index` now
+reads a day only once it is 14 days old. About 1.5 hours per month at one request a second:
+back to 2014 (Utah's 8-year judgment life) is a few days of fetching, back to 2005 about two
+weeks.

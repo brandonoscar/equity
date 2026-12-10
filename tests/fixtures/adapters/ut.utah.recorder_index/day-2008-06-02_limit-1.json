@@ -1,0 +1,1026 @@
+{
+ "day": "2008-06-02",
+ "entries": [
+  {
+   "code": "D TR",
+   "detail": {
+    "consideration": "$223,492.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 5A9B6B CORP",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 4B2161",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 0A8FFB",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/27/2008",
+    "kind": "D TR - DEED OF TRUST",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 8:35:29 AM",
+    "releases": [
+     {
+      "entry": "43765",
+      "type": "R",
+      "year": "2013"
+     }
+    ],
+    "serials": [
+     "47:243:0176"
+    ],
+    "ties": []
+   },
+   "entry": "63688",
+   "party1": "TESTOWNER F25A30",
+   "party2": "TESTOWNER 5A9B6B CORP",
+   "recorded": "6/2/2008 8:35:29 AM",
+   "year": "2008"
+  },
+  {
+   "code": "WD",
+   "detail": {
+    "consideration": "$10.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER B72872",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER B4A914",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/30/2008",
+    "kind": "WD - WARRANTY DEED",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 8:35:44 AM",
+    "releases": [],
+    "serials": [
+     "36:407:0062"
+    ],
+    "ties": []
+   },
+   "entry": "63691",
+   "party1": "TESTOWNER B4A914",
+   "party2": "TESTOWNER B72872",
+   "recorded": "6/2/2008 8:35:44 AM",
+   "year": "2008"
+  },
+  {
+   "code": "FARM",
+   "detail": null,
+   "entry": "63693",
+   "party1": "TESTOWNER 0909F2",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 8:36:32 AM",
+   "year": "2008"
+  },
+  {
+   "code": "W QCD",
+   "detail": null,
+   "entry": "63695",
+   "party1": "TESTOWNER AFF961",
+   "party2": "TESTOWNER 82A6EC",
+   "recorded": "6/2/2008 8:38:39 AM",
+   "year": "2008"
+  },
+  {
+   "code": "SP PA",
+   "detail": null,
+   "entry": "63696",
+   "party1": "TESTOWNER C1D113",
+   "party2": "TESTOWNER DC8F2A",
+   "recorded": "6/2/2008 8:44:57 AM",
+   "year": "2008"
+  },
+  {
+   "code": "TEE D",
+   "detail": {
+    "consideration": "$147,600.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER DAB6F7 LLC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 1DC252",
+      "tag": "TEE"
+     },
+     {
+      "name": "TESTOWNER EDF000",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 1D2FA2",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/23/2008",
+    "kind": "TEE D - DEED TRUSTEES",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 8:45:21 AM",
+    "releases": [
+     {
+      "entry": "43543",
+      "type": "X",
+      "year": "2006"
+     }
+    ],
+    "serials": [
+     "41:620:0102"
+    ],
+    "ties": []
+   },
+   "entry": "63697",
+   "party1": "TESTOWNER 1840A2",
+   "party2": "TESTOWNER DAB6F7 LLC",
+   "recorded": "6/2/2008 8:45:21 AM",
+   "year": "2008"
+  },
+  {
+   "code": "P REC",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 3AB005 LLC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 38E750",
+      "tag": "TEE"
+     }
+    ],
+    "instrument_date": "5/27/2008",
+    "kind": "P REC - RECONVEYANCE PARTIAL",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:06:01 AM",
+    "releases": [
+     {
+      "entry": "175806",
+      "type": "X",
+      "year": "2006"
+     }
+    ],
+    "serials": [
+     "11:049:0127",
+     "11:049:0134"
+    ],
+    "ties": []
+   },
+   "entry": "63703",
+   "party1": "TESTOWNER 6582D5",
+   "party2": "TESTOWNER 3AB005 LLC",
+   "recorded": "6/2/2008 9:06:01 AM",
+   "year": "2008"
+  },
+  {
+   "code": "SP WD",
+   "detail": {
+    "consideration": "$10.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 6E4AAF",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 833B2F",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "6/2/2008",
+    "kind": "SP WD - WARRANTY DEED-SPECIAL",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:07:05 AM",
+    "releases": [],
+    "serials": [
+     "39:181:0046"
+    ],
+    "ties": []
+   },
+   "entry": "63704",
+   "party1": "TESTOWNER 833B2F",
+   "party2": "TESTOWNER 6E4AAF",
+   "recorded": "6/2/2008 9:07:05 AM",
+   "year": "2008"
+  },
+  {
+   "code": "ND",
+   "detail": null,
+   "entry": "63705",
+   "party1": "TESTOWNER 4172BC",
+   "party2": "TESTOWNER 5881E1",
+   "recorded": "6/2/2008 9:13:10 AM",
+   "year": "2008"
+  },
+  {
+   "code": "SUB TEE",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 5BBFF9",
+      "tag": "SUCTEE"
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 939361 INC",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/29/2008",
+    "kind": "SUB TEE - TRUSTEE-SUBSTITUTION",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:13:50 AM",
+    "releases": [
+     {
+      "entry": "49395",
+      "type": "X",
+      "year": "2007"
+     }
+    ],
+    "serials": [
+     "07:059:0014"
+    ],
+    "ties": []
+   },
+   "entry": "63707",
+   "party1": "TESTOWNER 939361 INC",
+   "party2": "TESTOWNER 4E475A",
+   "recorded": "6/2/2008 9:13:50 AM",
+   "year": "2008"
+  },
+  {
+   "code": "QCD",
+   "detail": {
+    "consideration": "$10.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER EFE2F9",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 94D095",
+      "tag": "JT"
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER EFE2F9",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/30/2008",
+    "kind": "QCD - QUIT CLAIM DEED",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:31:47 AM",
+    "releases": [],
+    "serials": [
+     "53:045:0009"
+    ],
+    "ties": []
+   },
+   "entry": "63709",
+   "party1": "TESTOWNER EFE2F9",
+   "party2": "TESTOWNER 9B5A23",
+   "recorded": "6/2/2008 9:31:47 AM",
+   "year": "2008"
+  },
+  {
+   "code": "CEM D",
+   "detail": null,
+   "entry": "63712",
+   "party1": "TESTOWNER 1B10CB",
+   "party2": "TESTOWNER 5D913A",
+   "recorded": "6/2/2008 9:40:47 AM",
+   "year": "2008"
+  },
+  {
+   "code": "RC",
+   "detail": null,
+   "entry": "63714",
+   "party1": "TESTOWNER E2743A",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 9:41:20 AM",
+   "year": "2008"
+  },
+  {
+   "code": "PAYAGLN",
+   "detail": null,
+   "entry": "63715",
+   "party1": "TESTOWNER E45C6D LLC",
+   "party2": "TESTOWNER 2672B4",
+   "recorded": "6/2/2008 9:45:36 AM",
+   "year": "2008"
+  },
+  {
+   "code": "N LN",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 6C0877",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER E91528",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/13/2008",
+    "kind": "N LN - LIEN NOTICE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:45:50 AM",
+    "releases": [
+     {
+      "entry": "104115",
+      "type": "R",
+      "year": "2008"
+     }
+    ],
+    "serials": [
+     "30:025:0242"
+    ],
+    "ties": []
+   },
+   "entry": "63716",
+   "party1": "TESTOWNER E91528",
+   "party2": "TESTOWNER 6C0877",
+   "recorded": "6/2/2008 9:45:50 AM",
+   "year": "2008"
+  },
+  {
+   "code": "TR D",
+   "detail": {
+    "consideration": "$283,500.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 4E7DF4 INC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 249876",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 53D75F",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/29/2008",
+    "kind": "TR D - TRUST DEED",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:45:59 AM",
+    "releases": [],
+    "serials": [
+     "52:034:0005"
+    ],
+    "ties": []
+   },
+   "entry": "63717",
+   "party1": "TESTOWNER 050E88",
+   "party2": "TESTOWNER 4E7DF4 INC",
+   "recorded": "6/2/2008 9:45:59 AM",
+   "year": "2008"
+  },
+  {
+   "code": "REC",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 550233 CORP",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 4ABD8B LTD",
+      "tag": "TEE BY"
+     },
+     {
+      "name": "TESTOWNER 69B99F",
+      "tag": "G PTNR"
+     }
+    ],
+    "instrument_date": "5/14/2008",
+    "kind": "REC - RECONVEYANCE (DEED OF)",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 9:48:53 AM",
+    "releases": [
+     {
+      "entry": "150780",
+      "type": "R",
+      "year": "2007"
+     }
+    ],
+    "serials": [
+     "37:246:0307"
+    ],
+    "ties": []
+   },
+   "entry": "63721",
+   "party1": "TESTOWNER B9D24D",
+   "party2": "TESTOWNER 550233 CORP",
+   "recorded": "6/2/2008 9:48:53 AM",
+   "year": "2008"
+  },
+  {
+   "code": "R NI",
+   "detail": null,
+   "entry": "63725",
+   "party1": "TESTOWNER E29C69",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 9:49:22 AM",
+   "year": "2008"
+  },
+  {
+   "code": "SP WD W",
+   "detail": null,
+   "entry": "63775",
+   "party1": "TESTOWNER 05EC96",
+   "party2": "TESTOWNER 987B9C",
+   "recorded": "6/2/2008 10:48:12 AM",
+   "year": "2008"
+  },
+  {
+   "code": "RSUBTEE",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 492CEC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 40F00C INC",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 71594F INC",
+      "tag": "SUCTEE"
+     }
+    ],
+    "instrument_date": "5/20/2008",
+    "kind": "RSUBTEE - TRUSTEE-SUBSTITUTION & DEED OF RECONV",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 10:48:48 AM",
+    "releases": [
+     {
+      "entry": "96586",
+      "type": "R",
+      "year": "1999"
+     }
+    ],
+    "serials": [
+     "11:023:0110"
+    ],
+    "ties": []
+   },
+   "entry": "63782",
+   "party1": "TESTOWNER 768539",
+   "party2": "TESTOWNER 492CEC",
+   "recorded": "6/2/2008 10:48:48 AM",
+   "year": "2008"
+  },
+  {
+   "code": "N SPREC",
+   "detail": null,
+   "entry": "63789",
+   "party1": "TESTOWNER E43DF1",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 11:02:33 AM",
+   "year": "2008"
+  },
+  {
+   "code": "SCRIVAF",
+   "detail": null,
+   "entry": "63791",
+   "party1": "TESTOWNER 8CBE57",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 11:08:09 AM",
+   "year": "2008"
+  },
+  {
+   "code": "AS",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 566337 CORP",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 6E6593 INC",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/28/2008",
+    "kind": "AS - DEED OF TRUST/TRUST DEED ASSIGNMENT",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 11:16:34 AM",
+    "releases": [
+     {
+      "entry": "129578",
+      "type": "A",
+      "year": "2007"
+     }
+    ],
+    "serials": [
+     "55:401:0003"
+    ],
+    "ties": []
+   },
+   "entry": "63796",
+   "party1": "TESTOWNER 6E6593 INC",
+   "party2": "TESTOWNER 566337 CORP",
+   "recorded": "6/2/2008 11:16:34 AM",
+   "year": "2008"
+  },
+  {
+   "code": "SUB AGR",
+   "detail": null,
+   "entry": "63811",
+   "party1": "TESTOWNER 2D7DB2",
+   "party2": "TESTOWNER 2D7DB2",
+   "recorded": "6/2/2008 11:33:39 AM",
+   "year": "2008"
+  },
+  {
+   "code": "R ATYLN",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER E91528",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 0F57C1",
+      "tag": "ATY"
+     }
+    ],
+    "instrument_date": "4/3/2008",
+    "kind": "R ATYLN - LIEN NOTICE-ATTORNEYS RELEASE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 11:46:28 AM",
+    "releases": [
+     {
+      "entry": "165917",
+      "type": "R",
+      "year": "2007"
+     }
+    ],
+    "serials": [
+     "53:125:0006"
+    ],
+    "ties": []
+   },
+   "entry": "63822",
+   "party1": "TESTOWNER A34027",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 11:46:28 AM",
+   "year": "2008"
+  },
+  {
+   "code": "N FT LN",
+   "detail": {
+    "consideration": "$15,515.22",
+    "grantees": [
+     {
+      "name": "TESTOWNER CA9DBC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 4E298C INC",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/19/2008",
+    "kind": "N FT LN - FEDERAL TAX LIEN NOTICE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 12:08:49 PM",
+    "releases": [],
+    "serials": [
+     "99:999:9999"
+    ],
+    "ties": []
+   },
+   "entry": "63845",
+   "party1": "TESTOWNER 4E298C INC",
+   "party2": "TESTOWNER CA9DBC",
+   "recorded": "6/2/2008 12:08:49 PM",
+   "year": "2008"
+  },
+  {
+   "code": "RELFTLN",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 5A16A8",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER CA9DBC",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/20/2008",
+    "kind": "RELFTLN - FEDERAL TAX LIEN CERTIFICATE OF RELEASE",
+    "legal": "NO LEGAL DESC",
+    "recorded": "6/2/2008 12:09:19 PM",
+    "releases": [
+     {
+      "entry": "178916",
+      "type": "R",
+      "year": "2003"
+     }
+    ],
+    "serials": [
+     "99:999:9999"
+    ],
+    "ties": []
+   },
+   "entry": "63850",
+   "party1": "TESTOWNER CA9DBC",
+   "party2": "TESTOWNER 5A16A8",
+   "recorded": "6/2/2008 12:09:19 PM",
+   "year": "2008"
+  },
+  {
+   "code": "R LP",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 44BA77",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 664E15",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 44BA77",
+      "tag": "TEE"
+     },
+     {
+      "name": "TESTOWNER E52FA4",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 1CFFAE INC",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/29/2008",
+    "kind": "R LP - LIS PENDENS RELEASE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 12:12:50 PM",
+    "releases": [
+     {
+      "entry": "163495",
+      "type": "R",
+      "year": "2007"
+     }
+    ],
+    "serials": [
+     "54:220:0018"
+    ],
+    "ties": []
+   },
+   "entry": "63863",
+   "party1": "TESTOWNER 1CFFAE INC",
+   "party2": "TESTOWNER ADEB20",
+   "recorded": "6/2/2008 12:12:50 PM",
+   "year": "2008"
+  },
+  {
+   "code": "PR J LN",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER C190BB INC",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 376314 INC",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/29/2008",
+    "kind": "PR J LN - JUDGMENT LIEN PARTIAL RELEASE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 12:48:20 PM",
+    "releases": [],
+    "serials": [
+     "66:067:0145"
+    ],
+    "ties": []
+   },
+   "entry": "63940",
+   "party1": "TESTOWNER 376314 INC",
+   "party2": "TESTOWNER C190BB INC",
+   "recorded": "6/2/2008 12:48:20 PM",
+   "year": "2008"
+  },
+  {
+   "code": "MOD AGR",
+   "detail": {
+    "consideration": "$250,000.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER E91528",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 9D1B66",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER 822EA7",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/17/2008",
+    "kind": "MOD AGR - MODIFICATION AGREEMENT",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 1:24:35 PM",
+    "releases": [
+     {
+      "entry": "18725",
+      "type": "X",
+      "year": "2006"
+     }
+    ],
+    "serials": [
+     "41:224:0032"
+    ],
+    "ties": []
+   },
+   "entry": "64005",
+   "party1": "TESTOWNER C6C7CA",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 1:24:35 PM",
+   "year": "2008"
+  },
+  {
+   "code": "R LN",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER E91528",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER F3A6AE",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "4/23/2008",
+    "kind": "R LN - LIEN RELEASE",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 1:35:55 PM",
+    "releases": [
+     {
+      "entry": "4942",
+      "type": "R",
+      "year": "2008"
+     },
+     {
+      "entry": "39055",
+      "type": "R",
+      "year": "2008"
+     }
+    ],
+    "serials": [
+     "65:118:0005"
+    ],
+    "ties": []
+   },
+   "entry": "64020",
+   "party1": "TESTOWNER F3A6AE",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 1:35:55 PM",
+   "year": "2008"
+  },
+  {
+   "code": "EAS",
+   "detail": null,
+   "entry": "64061",
+   "party1": "TESTOWNER 580323",
+   "party2": "TESTOWNER 9F19F8",
+   "recorded": "6/2/2008 1:56:02 PM",
+   "year": "2008"
+  },
+  {
+   "code": "Z ORDIN",
+   "detail": null,
+   "entry": "64063",
+   "party1": "TESTOWNER 69A46C CORP",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 1:57:35 PM",
+   "year": "2008"
+  },
+  {
+   "code": "N",
+   "detail": null,
+   "entry": "64069",
+   "party1": "TESTOWNER AB59E3",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 2:01:06 PM",
+   "year": "2008"
+  },
+  {
+   "code": "J LN",
+   "detail": {
+    "consideration": "$1,011.83",
+    "grantees": [
+     {
+      "name": "TESTOWNER F97D99",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER 7BFD3C",
+      "tag": ""
+     },
+     {
+      "name": "TESTOWNER E8ED51",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "5/23/2008",
+    "kind": "J LN - JUDGMENT LIEN NOTICE",
+    "legal": "NO LEGAL DESC",
+    "recorded": "6/2/2008 2:01:54 PM",
+    "releases": [],
+    "serials": [
+     "99:999:9999"
+    ],
+    "ties": []
+   },
+   "entry": "64071",
+   "party1": "TESTOWNER CA43BC",
+   "party2": "TESTOWNER F97D99",
+   "recorded": "6/2/2008 2:01:54 PM",
+   "year": "2008"
+  },
+  {
+   "code": "S PLAT",
+   "detail": null,
+   "entry": "64099",
+   "party1": "TESTOWNER 2149F6",
+   "party2": "TESTOWNER F08D54",
+   "recorded": "6/2/2008 2:22:02 PM",
+   "year": "2008"
+  },
+  {
+   "code": "W FARM",
+   "detail": null,
+   "entry": "64100",
+   "party1": "TESTOWNER C01BE7 CORP",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 2:27:45 PM",
+   "year": "2008"
+  },
+  {
+   "code": "LP",
+   "detail": {
+    "consideration": "$0.00",
+    "grantees": [
+     {
+      "name": "TESTOWNER 6FDDAE",
+      "tag": ""
+     }
+    ],
+    "grantors": [
+     {
+      "name": "TESTOWNER F221A9",
+      "tag": ""
+     }
+    ],
+    "instrument_date": "6/2/2008",
+    "kind": "LP - LIS PENDENS",
+    "legal": "Lot 1 - TEST SUBDIVISION",
+    "recorded": "6/2/2008 2:31:38 PM",
+    "releases": [],
+    "serials": [
+     "40:005:0011"
+    ],
+    "ties": []
+   },
+   "entry": "64107",
+   "party1": "TESTOWNER F221A9",
+   "party2": "TESTOWNER 6FDDAE",
+   "recorded": "6/2/2008 2:31:38 PM",
+   "year": "2008"
+  },
+  {
+   "code": "NI PREL",
+   "detail": null,
+   "entry": "64116",
+   "party1": "TESTOWNER 908078",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 2:44:03 PM",
+   "year": "2008"
+  },
+  {
+   "code": "BLA",
+   "detail": null,
+   "entry": "64131",
+   "party1": "TESTOWNER A13E60",
+   "party2": "TESTOWNER 5104FC",
+   "recorded": "6/2/2008 2:59:17 PM",
+   "year": "2008"
+  },
+  {
+   "code": "PSUBTEE",
+   "detail": null,
+   "entry": "64132",
+   "party1": "TESTOWNER B41660",
+   "party2": "TESTOWNER 88252A",
+   "recorded": "6/2/2008 3:00:06 PM",
+   "year": "2008"
+  },
+  {
+   "code": "CORR AF",
+   "detail": null,
+   "entry": "64166",
+   "party1": "TESTOWNER B99055",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 3:11:28 PM",
+   "year": "2008"
+  },
+  {
+   "code": "CAN ND",
+   "detail": null,
+   "entry": "64175",
+   "party1": "TESTOWNER 4799FD",
+   "party2": "TESTOWNER 174ED7 INC",
+   "recorded": "6/2/2008 3:17:47 PM",
+   "year": "2008"
+  },
+  {
+   "code": "ADECCOV",
+   "detail": null,
+   "entry": "64214",
+   "party1": "TESTOWNER 069487",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 3:51:12 PM",
+   "year": "2008"
+  },
+  {
+   "code": "AF",
+   "detail": null,
+   "entry": "64221",
+   "party1": "TESTOWNER D2F7F7",
+   "party2": "TESTOWNER E91528",
+   "recorded": "6/2/2008 3:54:56 PM",
+   "year": "2008"
+  }
+ ],
+ "paginated": false
+}

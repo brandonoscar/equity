@@ -1,7 +1,7 @@
-# DRAFT state rule tables for Trey's review (15 states researched 2026-12-02; the other 35 states,
+# DRAFT state rule tables for the buyer's review (15 states researched 2026-12-02; the other 35 states,
 # DC and three new rule keys researched 2026-12-05). NOTHING HERE IS APPLIED.
 # Every rule carries approved_by: null. Code reads no value from this file; a rule is used only
-# after Trey approves it and Brandon copies it into a confirmed table (config/sol.yaml today, or
+# after the buyer approves it and Brandon copies it into a confirmed table (config/sol.yaml today, or
 # the dated layout proposed in docs/sol_schema_proposal.md). tests/test_state_rules_proposed.py
 # fails if any approved_by is set here, so nothing is applied by accident.
 #
@@ -37,7 +37,7 @@ schema_version: 1
 status: draft_for_approval
 researched_on: 2026-12-02
 researched_on_all: "2026-12-02 (15 states) and 2026-12-05 (35 states, DC, and the three new rule keys in every state)"
-approver: Trey
+approver: the buyer
 rule_keys:
   - judgment_lien_method
   - judgment_lien_creation
@@ -150,7 +150,7 @@ states:
         quote: "The extension shall be effective from the date the certified copy of the judgment, order, or decree is rerecorded."
         confidence: low
         approved_by: null
-        note: "Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For Trey."
+        note: "Statute does not say whether a timely extension keeps the original rank; the quoted sentence could be read either way. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -291,7 +291,7 @@ states:
         quote: "the term “foreign judgment” means a judgment, decree, or order of a court of any other state, territory or commonwealth of the United States, or of the United States if such judgment, decree, or order is entitled to full faith and credit in this state ... A copy of any foreign judgment certified in accordance with the laws of the United States or of this state may be recorded in the office of the clerk of the circuit court of any county. The clerk shall file, record, and index the foreign judgment in the same manner as a judgment of a circuit or county court of this state."
         confidence: high
         approved_by: null
-        note: "Official site, Accessed 2026-12-05. 55.10(1) (lien on real property when a certified copy is recorded in the county official records) does not name federal courts; whether a judgment of a Florida federal district court must go through 55.503 (and the 55.504 notice) or may simply be recorded under 55.10 is not stated (for Trey). Judgments in favor of the United States (28 U.S.C. 3201) are filed under the Florida Uniform Federal Lien Registration Act, Fla. Stat. 713.901(2)-(3): it 'applies only to federal tax liens and to other federal liens, notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens'; real-property notices go to the clerk of the circuit court of the county."
+        note: "Official site, Accessed 2026-12-05. 55.10(1) (lien on real property when a certified copy is recorded in the county official records) does not name federal courts; whether a judgment of a Florida federal district court must go through 55.503 (and the 55.504 notice) or may simply be recorded under 55.10 is not stated (for the buyer). Judgments in favor of the United States (28 U.S.C. 3201) are filed under the Florida Uniform Federal Lien Registration Act, Fla. Stat. 713.901(2)-(3): it 'applies only to federal tax liens and to other federal liens, notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens'; real-property notices go to the clerk of the circuit court of the county."
       religious_property_enforcement:
         value: "No statute found"
         cite: null
@@ -299,7 +299,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Searched the web for Florida statutes on execution against church/religious-corporation property and church or cemetery exemptions; did not read Fla. Stat. ch. 617 (not-for-profit corporations) or ch. 497 (cemeteries) in full. Not found in this pass (for Trey)."
+        note: "Searched the web for Florida statutes on execution against church/religious-corporation property and church or cemetery exemptions; did not read Fla. Stat. ch. 617 (not-for-profit corporations) or ch. 497 (cemeteries) in full. Not found in this pass (for the buyer)."
       admin_judgment_assignment:
         value: "No statute found authorizing assignment or sale of a code-enforcement fine lien; a recorded fine order is a lien that runs in favor of the local governing body, enforceable like a judgment on petition to circuit court, and may be foreclosed (not on homestead) or sued on by the local government"
         cite: "Fla. Stat. 162.09(3)"
@@ -358,7 +358,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Not addressed in 2329.02 or 2329.07; for Trey."
+        note: "Not addressed in 2329.02 or 2329.07; for the buyer."
       judgment_dormancy:
         value: "Dormant after 5 years without a renewal act (state: 10/15); no interest accrues while dormant if later revived"
         cite: "Ohio Rev. Code 2329.07(B); 2325.18(B)"
@@ -459,7 +459,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No Ohio statute or Columbus/Cleveland ordinance on assigning administrative-hearing judgments or code-enforcement liens was read. Searched: web search only; ORC 715.261 (abatement costs certified to auditor) and city codes not read. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No Ohio statute or Columbus/Cleveland ordinance on assigning administrative-hearing judgments or code-enforcement liens was read. Searched: web search only; ORC 715.261 (abatement costs certified to auditor) and city codes not read. Not found in this pass; needs a dedicated search (for the buyer)."
 
   LA:
     name: Louisiana
@@ -576,7 +576,7 @@ states:
         quote: "Property dedicated for cemetery purposes, including cemetery spaces and the land on which they stand, shall be exempt from seizure and sale for debt and shall not be susceptible for mortgage or other hypothecation, whether legal or conventional, and it shall be unlawful for any clerk of court or recorder of mortgages to record or certify any mortgage or encumbrance as bearing against any such property."
         confidence: medium
         approved_by: null
-        note: "8:313 read on the official site, Accessed 2026-12-05. Medium because the church-property part rests on absence (no search of La. R.S. title 12 religious corporations or the Code of Civil Procedure exemptions beyond a web search). A judicial mortgage recorded against a parcel later dedicated to cemetery use may be affected (for Trey)."
+        note: "8:313 read on the official site, Accessed 2026-12-05. Medium because the church-property part rests on absence (no search of La. R.S. title 12 religious corporations or the Code of Civil Procedure exemptions beyond a web search). A judicial mortgage recorded against a parcel later dedicated to cemetery use may be affected (for the buyer)."
       admin_judgment_assignment:
         value: "No statute text found on assigning or selling administrative-adjudication liens; a recorded final order creates a lien and privilege for the municipality or parish, which is added to the next ad valorem tax bill, and nonpayment subjects the property to tax-sale law and to enforcement under R.S. 13:2576"
         cite: "La. R.S. 13:2575(C)"
@@ -584,7 +584,7 @@ states:
         quote: "The municipality or parish shall have a lien and privilege against the immovable property in or on which the violation occurred ... Any liens placed against such immovable property shall be included in the next annual ad valorem tax bill and shall be paid along with such taxes ... Failure to pay the liens shall cause the immovable property in or on which the violation occurred to be subject to the same provisions of law as govern tax sales of immovable property"
         confidence: medium
         approved_by: null
-        note: "Official site, Accessed 2026-12-05. Used by New Orleans (code enforcement / blight hearings). The lien itself is not said to be assignable; the route to a private party is indirect, through a tax sale (for Trey). R.S. 13:2576 (enforcement, waiver) also read; no assignment language found."
+        note: "Official site, Accessed 2026-12-05. Used by New Orleans (code enforcement / blight hearings). The lien itself is not said to be assignable; the route to a private party is indirect, through a tax sale (for the buyer). R.S. 13:2576 (enforcement, waiver) also read; no assignment language found."
 
   NY:
     name: New York
@@ -628,7 +628,7 @@ states:
         quote: "An action may be commenced under subdivision one of this section during the year prior to the expiration of ten years since the first docketing of the judgment. ... The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment."
         confidence: high
         approved_by: null
-        disagreement: "5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For Trey."
+        disagreement: "5014 says the action 'may only be maintained between the original parties' to the judgment; whether an assignee may bring it is not stated in the text. For the buyer."
       renewal_keeps_priority:
         value: null
         cite: "N.Y. CPLR 5014"
@@ -636,7 +636,7 @@ states:
         quote: "The lien of a renewal judgment shall take effect upon the expiration of ten years from the first docketing of the original judgment."
         confidence: medium
         approved_by: null
-        note: "The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For Trey."
+        note: "The text makes the renewal lien continuous with the original; it does not state priority over liens docketed in between. For the buyer."
       judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year lien and 20-year presumption instead."}
       judgment_interest_basis:
         value: "9% a year; 2% for consumer-debt judgments against natural persons entered on or after the 2021 amendment's effective date"
@@ -741,7 +741,7 @@ states:
         quote: "A religious corporation shall not sell, mortgage or lease for a term exceeding five years any of its real property without applying for and obtaining leave of the court or the attorney general therefor pursuant to section five hundred eleven of the not-for-profit corporation law ... or section five hundred eleven-a of the not-for-profit corporation law, except that a religious corporation may execute a purchase money mortgage"
         confidence: high
         approved_by: null
-        note: "Verbatim mirror newyork.public.law (cites https://www.nysenate.gov/legislation/laws/RCO/12, updated Oct. 3, 2025), Accessed 2026-12-05. RCL 12(2)-(3) add consent of the Episcopal bishop/standing committee and of the Roman Catholic archbishop/bishop before applying to court. N-PCL 511(a): 'To obtain court approval to sell, lease, exchange or otherwise dispose of all or substantially all its assets, a corporation shall present a verified petition to the supreme court'. CPLR 5206(f): 'Land, set apart as a family or private burying ground, is exempt from application to the satisfaction of a money judgment' (conditions: used, max one-fourth acre, no structures but vaults/monuments). The text regulates the corporation's own sale or mortgage; it does not say whether an execution sale, or foreclosure of a judgment lien, against religious-corporation land needs RCL 12 leave (for Trey; case law not read)."
+        note: "Verbatim mirror newyork.public.law (cites https://www.nysenate.gov/legislation/laws/RCO/12, updated Oct. 3, 2025), Accessed 2026-12-05. RCL 12(2)-(3) add consent of the Episcopal bishop/standing committee and of the Roman Catholic archbishop/bishop before applying to court. N-PCL 511(a): 'To obtain court approval to sell, lease, exchange or otherwise dispose of all or substantially all its assets, a corporation shall present a verified petition to the supreme court'. CPLR 5206(f): 'Land, set apart as a family or private burying ground, is exempt from application to the satisfaction of a money judgment' (conditions: used, max one-fourth acre, no structures but vaults/monuments). The text regulates the corporation's own sale or mortgage; it does not say whether an execution sale, or foreclosure of a judgment lien, against religious-corporation land needs RCL 12 leave (for the buyer; case law not read)."
       admin_judgment_assignment:
         value: "No Charter text found on assigning or selling ECB/OATH judgments; a final ECB civil-penalty order is a judgment that may be entered in Civil Court (or elsewhere civil judgments are entered), is enforceable without court proceedings like a civil money judgment, is capped at $25,000 per respondent, and stays in force for eight years"
         cite: "NYC Charter 1049-a(d)(1)(g), (i)"
@@ -749,7 +749,7 @@ states:
         quote: "Any final order of the board imposing a civil penalty, whether the adjudication was had by hearing or upon default or otherwise, shall constitute a judgment rendered by the board which may be entered in the civil court of the city of New York or any other place provided for the entry of civil judgments within the state, and may be enforced without court proceedings in the same manner as the enforcement of money judgments entered in civil actions; provided, however, that no such judgment shall be entered which exceeds the sum of twenty-five thousand dollars for each respondent. ... A judgment entered pursuant to this paragraph shall remain in full force and effect for eight years."
         confidence: medium
         approved_by: null
-        note: "Charter text read in the OATH-hosted PDF (undated reprint), Accessed 2026-12-05. Nothing in 1049-a addresses assignment or sale. Web search found the Department of Finance refers unpaid ECB judgments to contracted collection agencies (DOF ECB annual reports) and sells property-tax liens to a single authorized buyer (nyc.gov/liensale), but no sale of ECB judgments; DOF reports not read in full. If a judgment were assigned, CPLR 5019(c) (assignee files the instrument with the clerk) would be the filing step (for Trey). Medium because the 'no assignment' part rests on absence; NYC Admin. Code 11-319 et seq. (tax lien sale) not checked for ECB charges."
+        note: "Charter text read in the OATH-hosted PDF (undated reprint), Accessed 2026-12-05. Nothing in 1049-a addresses assignment or sale. Web search found the Department of Finance refers unpaid ECB judgments to contracted collection agencies (DOF ECB annual reports) and sells property-tax liens to a single authorized buyer (nyc.gov/liensale), but no sale of ECB judgments; DOF reports not read in full. If a judgment were assigned, CPLR 5019(c) (assignee files the instrument with the clerk) would be the filing step (for the buyer). Medium because the 'no assignment' part rests on absence; NYC Admin. Code 11-319 et seq. (tax lien sale) not checked for ECB charges."
 
   NJ:
     name: New Jersey
@@ -861,7 +861,7 @@ states:
         quote: "A judgment in this Court is accorded the same status as a judgment in the New Jersey state courts."
         confidence: medium
         approved_by: null
-        note: "Opinion read (justia PDF), Accessed 2026-12-05. Secondary sources (Stewart Title NJ presentation 2023, In re Fornabai, 227 F. Supp. 928 (D.N.J. 1964); Trend Mills v. Socher, 4 B.R. 465 (D.N.J. 1980)) say D.N.J. judgments are liens on NJ property without state docketing; not read in full. N.J.S.A. title 2A ch. 16 not searched section by section for a federal-docketing provision (for Trey). Searches for judgments against federal-court records need the PACER/D.N.J. docket, not only the Superior Court judgment index."
+        note: "Opinion read (justia PDF), Accessed 2026-12-05. Secondary sources (Stewart Title NJ presentation 2023, In re Fornabai, 227 F. Supp. 928 (D.N.J. 1964); Trend Mills v. Socher, 4 B.R. 465 (D.N.J. 1980)) say D.N.J. judgments are liens on NJ property without state docketing; not read in full. N.J.S.A. title 2A ch. 16 not searched section by section for a federal-docketing provision (for the buyer). Searches for judgments against federal-court records need the PACER/D.N.J. docket, not only the Superior Court judgment index."
       religious_property_enforcement:
         value: "No statute found limiting creditor enforcement; Title 16 governs voluntary sales and mortgages by church trustees (e.g. 16:1-6) and requires congregational authorization in some acts (e.g. 16:3-4, 16:10A-11)"
         cite: "N.J.S.A. 16:1-6; 16:3-4; 16:10A-11"
@@ -877,7 +877,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Newark has no administrative hearing office whose code was located; NJ abatement costs are generally made liens collected like taxes (and so may pass to tax-sale certificate holders), but that was not verified. Searched: web search; N.J.S.A. 40:48-2.5 and 54:5 (tax sale law) not read. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "Newark has no administrative hearing office whose code was located; NJ abatement costs are generally made liens collected like taxes (and so may pass to tax-sale certificate holders), but that was not verified. Searched: web search; N.J.S.A. 40:48-2.5 and 54:5 (tax sale law) not read. Not found in this pass; needs a dedicated search (for the buyer)."
 
   IN:
     name: Indiana
@@ -917,7 +917,7 @@ states:
       renewal_keeps_priority: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "Not found."}
       judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: low, approved_by: null, note: "No dormancy rule found."}
       judgment_interest_basis: {value: "Up to 8% or the contract rate", cite: "Ind. Code 24-4.6-1-101", url: null, quote: null, confidence: low, approved_by: null, note: "From sol_proposed.yaml; text not read."}
-      tolling_bankruptcy: {value: null, cite: "Ind. Code 34-55-9-2", url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2", quote: null, confidence: low, approved_by: null, note: "Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for Trey."}
+      tolling_bankruptcy: {value: null, cite: "Ind. Code 34-55-9-2", url: "https://www.lawserver.com/law/state/indiana/in-code/indiana_code_34-55-9-2", quote: null, confidence: low, approved_by: null, note: "Bankruptcy is not among the listed exclusions (appeal, injunction, death, agreement); whether a bankruptcy stay counts as an 'injunction' is for the buyer."}
       tolling_appeal:
         value: "Time restrained by an appeal is excluded from the 10-year lien period"
         cite: "Ind. Code 34-55-9-2"
@@ -971,7 +971,7 @@ states:
         quote: "All final judgments for the recovery of money or costs in the circuit court and other courts of record of general original jurisdiction in Indiana, whether state or federal, constitute a lien upon real estate and chattels real liable to execution in the county where the judgment has been duly entered and indexed in the judgment docket as provided by law"
         confidence: medium
         approved_by: null
-        note: "Statute text read on a mirror current as of 2024 (iga.in.gov needs JavaScript), Accessed 2026-12-05. How a federal judgment is entered and indexed in a county judgment docket outside the federal courthouse county (transcript to circuit court clerk) not read (for Trey)."
+        note: "Statute text read on a mirror current as of 2024 (iga.in.gov needs JavaScript), Accessed 2026-12-05. How a federal judgment is entered and indexed in a county judgment docket outside the federal courthouse county (transcript to circuit court clerk) not read (for the buyer)."
       religious_property_enforcement:
         value: "No statute found"
         cite: null
@@ -987,7 +987,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No Indiana statute or Indianapolis ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; Ind. Code 36-7-9 (unsafe buildings) not read. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No Indiana statute or Indianapolis ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; Ind. Code 36-7-9 (unsafe buildings) not read. Not found in this pass; needs a dedicated search (for the buyer)."
 
   MI:
     name: Michigan
@@ -1242,7 +1242,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No Georgia statute or Atlanta ordinance on assigning administrative or code-enforcement judgments was read. O.C.G.A. 41-2-9 makes repair/demolition costs a lien; whether such liens can pass to third parties via transfer of tax executions (O.C.G.A. 48-3-19) is unverified. Searched: web search; 41-2-9 and 48-3-19 text not read (mirrors blocked). Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No Georgia statute or Atlanta ordinance on assigning administrative or code-enforcement judgments was read. O.C.G.A. 41-2-9 makes repair/demolition costs a lien; whether such liens can pass to third parties via transfer of tax executions (O.C.G.A. 48-3-19) is unverified. Searched: web search; 41-2-9 and 48-3-19 text not read (mirrors blocked). Not found in this pass; needs a dedicated search (for the buyer)."
 
   AL:
     name: Alabama
@@ -1347,7 +1347,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No Alabama statute or Birmingham ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No Alabama statute or Birmingham ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for the buyer)."
 
   TX:
     name: Texas
@@ -1390,7 +1390,7 @@ states:
         quote: "A dormant judgment may be revived by scire facias or by an action of debt brought not later than the second anniversary of the date that the judgment becomes dormant."
         confidence: high
         approved_by: null
-      renewal_keeps_priority: {value: null, cite: "Tex. Prop. Code 52.001", url: "https://texas.public.law/statutes/tex._prop._code_section_52.001", quote: "a first or subsequent abstract of judgment, when it is recorded and indexed", confidence: low, approved_by: null, note: "A subsequent abstract is a new recording; whether it relates back is not stated. For Trey."}
+      renewal_keeps_priority: {value: null, cite: "Tex. Prop. Code 52.001", url: "https://texas.public.law/statutes/tex._prop._code_section_52.001", quote: "a first or subsequent abstract of judgment, when it is recorded and indexed", confidence: low, approved_by: null, note: "A subsequent abstract is a new recording; whether it relates back is not stated. For the buyer."}
       judgment_dormancy:
         value: "Dormant if no writ issues within 10 years of rendition, or no second writ within 10 years of the first; child support excepted; lien ends on dormancy"
         cite: "Tex. Civ. Prac. & Rem. Code 34.001; Prop. Code 52.006(a)"
@@ -1477,7 +1477,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Tex. Loc. Gov't Code 214.001 (substandard building liens, read on texas.public.law) has no assignment or transfer language. Houston's administrative adjudication ordinances not read. Searched: 214.001 text; web search for Texas municipal lien assignment. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "Tex. Loc. Gov't Code 214.001 (substandard building liens, read on texas.public.law) has no assignment or transfer language. Houston's administrative adjudication ordinances not read. Searched: 214.001 text; web search for Texas municipal lien assignment. Not found in this pass; needs a dedicated search (for the buyer)."
 
   CA:
     name: California
@@ -1526,7 +1526,7 @@ states:
         quote: "the duration of the judgment lien is extended until 10 years from the date of the filing of the application for renewal if, before the expiration of the judgment lien, a certified copy of the application for renewal is recorded"
         confidence: medium
         approved_by: null
-        note: "Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for Trey."
+        note: "Text extends the same lien (so its date stands); not extended against property transferred subject to the lien before the renewal application (683.180(b)). 'Keeps priority' is an inference for the buyer."
       judgment_dormancy: {value: null, cite: null, url: null, quote: null, confidence: medium, approved_by: null, note: "No dormancy concept; 10-year enforceability with renewal."}
       judgment_interest_basis:
         value: "10% a year; 5% for judgments entered (or renewed) on or after 2023-01-01 on medical-expense claims under $200,000 or personal-debt claims under $50,000"
@@ -1605,7 +1605,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No California statute or Los Angeles ordinance on assigning administrative-citation judgments or nuisance-abatement liens was read. Searched: web search only; Gov. Code 53069.4, 38773.1 and LAMC administrative citation chapter not read. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No California statute or Los Angeles ordinance on assigning administrative-citation judgments or nuisance-abatement liens was read. Searched: web search only; Gov. Code 53069.4, 38773.1 and LAMC administrative citation chapter not read. Not found in this pass; needs a dedicated search (for the buyer)."
 
   NC:
     name: North Carolina
@@ -1669,7 +1669,7 @@ states:
         quote: "the time during which the party recovering or owning such judgment shall be, or shall have been, restrained from proceeding thereon by an order of injunction, or other order, or by the operation of any appeal, or by a statutory prohibition, does not constitute any part of the 10 years aforesaid"
         confidence: medium
         approved_by: null
-        note: "Whether the bankruptcy stay counts as a 'statutory prohibition' is for Trey; the exclusion does not run against a purchaser, creditor or mortgagee in good faith."
+        note: "Whether the bankruptcy stay counts as a 'statutory prohibition' is for the buyer; the exclusion does not run against a purchaser, creditor or mortgagee in good faith."
       tolling_appeal:
         value: "Time restrained by an appeal is not counted in the 10-year lien period (not against good-faith purchasers, creditors or mortgagees)"
         cite: "N.C.G.S. 1-234"
@@ -1758,7 +1758,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No North Carolina statute or Charlotte ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; G.S. 160A-175 / 160D-1129 not read. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No North Carolina statute or Charlotte ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; G.S. 160A-175 / 160D-1129 not read. Not found in this pass; needs a dedicated search (for the buyer)."
 
   SC:
     name: South Carolina
@@ -1848,7 +1848,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No South Carolina statute or Columbia/Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No South Carolina statute or Columbia/Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only. Not found in this pass; needs a dedicated search (for the buyer)."
 
   PA:
     name: Pennsylvania
@@ -1944,7 +1944,7 @@ states:
         quote: "every judgment of a United States court within this Commonwealth shall, as provided by 28 United States Code § 1962 (relating to lien) or otherwise, be a lien on property located within this Commonwealth in the same manner, to the same extent and under the same conditions as a judgment of a court of common pleas of this Commonwealth and shall cease to be a lien in the same manner and time. (b) Filing requirement.--The certified transcript of the judgment of the United States court shall be filed in the office of the clerk of the court of common pleas of the county where the property is located unless the judgment was rendered by such United States court within the county where the property is located."
         confidence: high
         approved_by: null
-        note: "Official PDF from palegis.us, Accessed 2026-12-05. So a judgment of E.D. Pa. entered in Philadelphia binds Philadelphia land without a prothonotary filing; searches there must include the federal docket (for Trey)."
+        note: "Official PDF from palegis.us, Accessed 2026-12-05. So a judgment of E.D. Pa. entered in Philadelphia binds Philadelphia land without a prothonotary filing; searches there must include the federal docket (for the buyer)."
       religious_property_enforcement:
         value: "No statute found"
         cite: null
@@ -1960,7 +1960,7 @@ states:
         quote: "Any tax or municipal claim filed or to be filed, under the provisions of this act, and any judgment recovered thereon, may be assigned or transferred to a third party, either absolutely or as collateral security for an amount to be determined by the municipality or other assignor. The lien of such tax or municipal claim assigned shall continue as a tax or municipal claim in favor of the assignee."
         confidence: medium
         approved_by: null
-        note: "Official PDF of the Act of May 16, 1923, P.L. 207, No. 153, Accessed 2026-12-05. Definition (sec. 1): municipal claim includes claims 'for the removal of nuisances' and 'shall be together with and shall include all penalties, interest, costs, fines, charges, expenses and fees'. Medium because the text does not say whether a code-violation fine adjudicated by a city hearing body (Philadelphia Office of Administrative Review / L&I) is itself a 'municipal claim' filable under the Act (for Trey). Philadelphia Code not read."
+        note: "Official PDF of the Act of May 16, 1923, P.L. 207, No. 153, Accessed 2026-12-05. Definition (sec. 1): municipal claim includes claims 'for the removal of nuisances' and 'shall be together with and shall include all penalties, interest, costs, fines, charges, expenses and fees'. Medium because the text does not say whether a code-violation fine adjudicated by a city hearing body (Philadelphia Office of Administrative Review / L&I) is itself a 'municipal claim' filable under the Act (for the buyer). Philadelphia Code not read."
 
   WV:
     name: West Virginia
@@ -2020,7 +2020,7 @@ states:
         quote: "any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted from the computation"
         confidence: medium
         approved_by: null
-        note: "Whether a bankruptcy stay is 'legal process' here is for Trey."
+        note: "Whether a bankruptcy stay is 'legal process' here is for the buyer."
       tolling_appeal:
         value: "Same 38-3-19 exclusion applies to suspension by legal process (e.g. a supersedeas)"
         cite: "W. Va. Code 38-3-19"
@@ -2118,7 +2118,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No West Virginia statute or Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; W. Va. Code 8-12-16 not read. Not found in this pass; needs a dedicated search (for Trey)."
+        note: "No West Virginia statute or Charleston ordinance on assigning administrative or code-enforcement judgments was read. Searched: web search only; W. Va. Code 8-12-16 not read. Not found in this pass; needs a dedicated search (for the buyer)."
   AK:
     name: "Alaska"
     rules:
@@ -2152,7 +2152,7 @@ states:
         quote: "A person may not bring an action upon a judgment or decree of a court of the United States, or of a state or territory within the United States, and an action may not be brought upon a sealed instrument, unless the action is commenced within 10 years."
         confidence: medium
         approved_by: null
-        note: "An action on the judgment must be brought within 10 years (09.10.040). Execution after 5 years without a writ needs a court order (09.35.020), and 09.30.010 lets the court allow execution after the lien expires; no statutory outer limit on execution was found. Alaska Civil Rule 69 was not read. For Trey."
+        note: "An action on the judgment must be brought within 10 years (09.10.040). Execution after 5 years without a writ needs a court order (09.35.020), and 09.30.010 lets the court allow execution after the lien expires; no statutory outer limit on execution was found. Alaska Civil Rule 69 was not read. For the buyer."
       judgment_renewal:
         value: "No renewal filing. After the 10-year lien expires the court may grant leave to issue execution; recording the judgment together with that order creates a lien from the date of that recording"
         cite: "Alaska Stat. 09.30.010"
@@ -2167,7 +2167,7 @@ states:
         quote: "From the date of recording the judgment or decree, together with the order allowing issuance of execution, the judgment or decree becomes a lien"
         confidence: low
         approved_by: null
-        note: "The text dates the later lien from the new recording; it does not say whether any earlier rank carries over. For Trey."
+        note: "The text dates the later lien from the new recording; it does not say whether any earlier rank carries over. For the buyer."
       judgment_dormancy:
         value: "After 5 years from entry with no execution issued, execution needs a court order, granted for just and sufficient reasons for the delay"
         cite: "Alaska Stat. 09.35.020"
@@ -2189,7 +2189,7 @@ states:
         quote: "When the commencement of an action is stayed by injunction or a statutory prohibition, the time of the continuance of the injunction or prohibition is not a part of the time limited for the commencement of the action."
         confidence: medium
         approved_by: null
-        note: "Applies to actions (e.g. the 10-year action on a judgment, 09.10.040), not by its words to the 09.30.010 lien period. Whether a bankruptcy stay is a 'statutory prohibition' here is for Trey."
+        note: "Applies to actions (e.g. the 10-year action on a judgment, 09.10.040), not by its words to the 09.30.010 lien period. Whether a bankruptcy stay is a 'statutory prohibition' here is for the buyer."
       tolling_appeal:
         value: "A judgment whose enforcement is stayed cannot be recorded as a lien; no provision found tolling the 10-year lien period during a stay"
         cite: "Alaska Stat. 09.30.010"
@@ -2307,7 +2307,7 @@ states:
         quote: "A certified copy of the judgment or decree of a court of this state or a court of record of the United States upon which execution may issue, the enforcement of which has not been stayed, may be recorded with the recorder of a recording district."
         confidence: high
         approved_by: null
-        note: "Alaska's Uniform Federal Lien Registration Act (AS 40.19) 'appl[ies] to federal tax liens and to other federal liens notice of which ... is required or permitted to be filed or recorded in the same manner as a notice of federal tax lien'; it does not name district-court judgments generally. Whether a U.S.-as-creditor judgment lien (28 U.S.C. 3201) goes through AS 40.19 is for Trey."
+        note: "Alaska's Uniform Federal Lien Registration Act (AS 40.19) 'appl[ies] to federal tax liens and to other federal liens notice of which ... is required or permitted to be filed or recorded in the same manner as a notice of federal tax lien'; it does not name district-court judgments generally. Whether a U.S.-as-creditor judgment lien (28 U.S.C. 3201) goes through AS 40.19 is for the buyer."
       religious_property_enforcement:
         value: "No statute found limiting enforcement against church property; burial plots and cemetery-association land up to 80 acres are exempt from execution"
         cite: "Alaska Stat. 09.38.015(a)(1), (d)"
@@ -2590,7 +2590,7 @@ states:
         quote: "No lien on or against the real property of the judgment debtor shall be continued by an affidavit of renewal until a copy of the affidavit, certified by the clerk of the court, is recorded in the office of the county recorder."
         confidence: low
         approved_by: null
-        note: "'Continued' suggests the original lien carries on if the certified copy is recorded, but the statute does not mention priority, and it does not say what happens if the copy is recorded after the original 10 years end. For Trey."
+        note: "'Continued' suggests the original lien carries on if the certified copy is recorded, but the statute does not mention priority, and it does not say what happens if the copy is recorded after the original 10 years end. For the buyer."
       judgment_dormancy:
         value: null
         cite: "Ariz. Rev. Stat. 12-1551(B)"
@@ -2629,7 +2629,7 @@ states:
         quote: "The time of such person's absence shall not be counted or taken as a part of the time limited by the provisions of this chapter."
         confidence: medium
         approved_by: null
-        note: "12-1551 is in title 12, chapter 9, not chapter 5. Whether 12-501 applies to judgment enforcement is for Trey (case law not read). 12-502 covers minority and unsound mind of the person entitled to sue."
+        note: "12-1551 is in title 12, chapter 9, not chapter 5. Whether 12-501 applies to judgment enforcement is for the buyer (case law not read). 12-502 covers minority and unsound mind of the person entitled to sue."
       tolling_death:
         value: "No writ of execution after the judgment debtor's death unless it is for recovery of property or enforcement of a lien; no tolling provision found"
         cite: "Ariz. Rev. Stat. 12-1551(C)"
@@ -2645,7 +2645,7 @@ states:
         quote: "The trustee's sale of trust property under a trust deed shall be made, or any action to foreclose a trust deed as provided by law for the foreclosure of mortgages on real property shall be commenced, within the period prescribed by law for the commencement of an action on the contract secured by the trust deed."
         confidence: high
         approved_by: null
-        note: "The underlying contract limitation period (12-548) and any statute releasing a stale mortgage of record were not read. For Trey."
+        note: "The underlying contract limitation period (12-548) and any statute releasing a stale mortgage of record were not read. For the buyer."
       tenancy_by_entirety_exists:
         value: false
         cite: "Ariz. Rev. Stat. 33-431"
@@ -2716,7 +2716,7 @@ states:
         quote: "To the property owner whose right to redeem was foreclosed, any remaining proceeds of the sale. The property owner is not required to be present at the excess proceeds sale in order to receive the property owner's distribution of proceeds from the sale under this subsection."
         confidence: high
         approved_by: null
-        note: "42-18204(B) read in Laws 2026, ch. 256 (HB 2780, approved by the governor June 22, 2026; https://www.azleg.gov/legtext/57leg/2R/laws/0256.htm): 'The court shall determine that the sale of the property for excess proceeds is reasonable if the sale price of the property is likely to be more than $2,500 above the total of the amounts described'. The session-law text does not show which words were added or struck, and its effective date was not confirmed. 42-18303(C): 'Any balance remaining with the treasurer after payment of the taxes, interest, penalties, fees and costs shall be paid to the owner of the property who was dispossessed by the sale.' If no excess-proceeds sale is requested, the court directs a treasurer's deed to the lienholder (42-18204(A)(1)); whether the owner then gets anything is not stated in the text read. For Trey."
+        note: "42-18204(B) read in Laws 2026, ch. 256 (HB 2780, approved by the governor June 22, 2026; https://www.azleg.gov/legtext/57leg/2R/laws/0256.htm): 'The court shall determine that the sale of the property for excess proceeds is reasonable if the sale price of the property is likely to be more than $2,500 above the total of the amounts described'. The session-law text does not show which words were added or struck, and its effective date was not confirmed. 42-18303(C): 'Any balance remaining with the treasurer after payment of the taxes, interest, penalties, fees and costs shall be paid to the owner of the property who was dispossessed by the sale.' If no excess-proceeds sale is requested, the court directs a treasurer's deed to the lienholder (42-18204(A)(1)); whether the owner then gets anything is not stated in the text read. For the buyer."
       judgment_assignment:
         value: "Assignable; an assignee may file the renewal affidavit, which must name the owner of the judgment and the owner's source and succession of title"
         cite: "Ariz. Rev. Stat. 12-1612(B)"
@@ -2802,7 +2802,7 @@ states:
         quote: "timely recording of a transcript of the revived judgment in such other county or city and county is necessary to continue the lien of the original judgment and the priority thereof"
         confidence: low
         approved_by: null
-        note: "Only the county-merger/annexation clause speaks of continuing 'the lien of the original judgment and the priority thereof' by timely recording of the revived transcript; the general rule in (1) does not say. For Trey."
+        note: "Only the county-merger/annexation clause speaks of continuing 'the lien of the original judgment and the priority thereof' by timely recording of the revived transcript; the general rule in (1) does not say. For the buyer."
       judgment_dormancy:
         value: "No dormancy rule; after 20 years from entry (6 for county court) the judgment is considered satisfied in full unless revived"
         cite: "C.R.S. 13-52-102(2)(a)"
@@ -2841,7 +2841,7 @@ states:
         quote: "the period limited for the commencement of the action by any statute of limitations shall not begin to run until he comes into this state or while he is so concealed"
         confidence: medium
         approved_by: null
-        note: "Text read (high), but whether 13-80-118 extends the 13-52-102 execution or lien periods (which are not framed as limits on 'the commencement of the action') is not stated. For Trey."
+        note: "Text read (high), but whether 13-80-118 extends the 13-52-102 execution or lien periods (which are not framed as limits on 'the commencement of the action') is not stated. For the buyer."
       tolling_death:
         value: null
         cite: null
@@ -2937,7 +2937,7 @@ states:
         quote: "Debt buyers are collection agencies for the purposes of this article 16."
         confidence: medium
         approved_by: null
-        note: "Applies to consumer debt; whether buying a consumer judgment makes the buyer a 'debt buyer' needs Trey's view. Assignment of structured-payment judgments limited by 13-64-209 (medical malpractice; not general)."
+        note: "Applies to consumer debt; whether buying a consumer judgment makes the buyer a 'debt buyer' needs the buyer's view. Assignment of structured-payment judgments limited by 13-64-209 (medical malpractice; not general)."
       federal_judgment_lien:
         value: "A certified transcript of the docket entry of a U.S. district court judgment may be recorded in any county like a state-court transcript; it is a lien from recording in that county, on the same conditions as a state judgment"
         cite: "C.R.S. 13-52-104"
@@ -3029,7 +3029,7 @@ states:
         quote: "interest at the rate of ten per cent a year, and no more, may be recovered and allowed in civil actions or arbitration proceedings under chapter 909, including actions to recover money loaned at a greater rate, as damages for the detention of money after it becomes payable"
         confidence: high
         approved_by: null
-        note: "Whether post-judgment interest under 37-3a is discretionary is case law (not read). 37-3a also has a lower rate for hospital-services debt (not tabulated). For Trey."
+        note: "Whether post-judgment interest under 37-3a is discretionary is case law (not read). 37-3a also has a lower rate for hospital-services debt (not tabulated). For the buyer."
       tolling_bankruptcy:
         value: null
         cite: null
@@ -3053,7 +3053,7 @@ states:
         quote: "the time during which the party, against whom there may be any such cause of action, is without this state shall be excluded from the computation, except that the time so excluded shall not exceed seven years"
         confidence: medium
         approved_by: null
-        note: "52-598 is in ch. 926, so 52-590 may reach the execution/action periods; it does not mention the 52-380a lien period. For Trey."
+        note: "52-598 is in ch. 926, so 52-590 may reach the execution/action periods; it does not mention the 52-380a lien period. For the buyer."
       tolling_death:
         value: null
         cite: "Conn. Gen. Stat. 52-594"
@@ -3155,7 +3155,7 @@ states:
         quote: "Legislative intent of section is to achieve the conformity necessary to make procedures for recording of state judgment liens applicable to in-state federal judgment liens under 28 USC 1962. 78 CA 305."
         confidence: medium
         approved_by: null
-        note: "Quote is the official annotation, not statute text; the case was not read. 49-32a (Connecticut's federal lien filing statute) covers liens 'for taxes payable to the United States' and 'for costs and damages payable to the United States', filed with the town clerk; whether a private party's federal judgment is within it is for Trey (text suggests not)."
+        note: "Quote is the official annotation, not statute text; the case was not read. 49-32a (Connecticut's federal lien filing statute) covers liens 'for taxes payable to the United States' and 'for costs and damages payable to the United States', filed with the town clerk; whether a private party's federal judgment is within it is for the buyer (text suggests not)."
       religious_property_enforcement:
         value: "No statute found limiting creditor enforcement against religious corporations or requiring court approval to sell or encumber their land; a natural person's burial plot for self and family is exempt"
         cite: "Conn. Gen. Stat. 33-264c(a); 52-352b(3)"
@@ -3171,7 +3171,7 @@ states:
         quote: "the hearing officer's assessment, when so entered as a judgment, shall have the effect of a civil money judgment and a levy of execution on such judgment may issue without further notice to such person"
         confidence: medium
         approved_by: null
-        note: "12-195h(a): 'Any municipality, by resolution of its legislative body ... may assign, for consideration, any and all liens filed by the tax collector to secure unpaid taxes on real property' (tax liens, not citation judgments). Bridgeport/Hartford ordinances not checked. Whether a 7-152c judgment is assignable like other money judgments is for Trey."
+        note: "12-195h(a): 'Any municipality, by resolution of its legislative body ... may assign, for consideration, any and all liens filed by the tax collector to secure unpaid taxes on real property' (tax liens, not citation judgments). Bridgeport/Hartford ordinances not checked. Whether a 7-152c judgment is assignable like other money judgments is for the buyer."
   DC:
     name: "District of Columbia"
     rules:
@@ -3216,7 +3216,7 @@ states:
         quote: "An order of revival issued upon a judgment or decree during the period of twelve years from the rendition or from the date of an order reviving the judgment or decree, extends the effect and operation of the judgment or decree with the lien thereby created and all the remedies for its enforcement for the period of twelve years from the date of the order."
         confidence: high
         approved_by: null
-        note: "15-103(b) bars revival of medical-debt judgments, but the code's Applicability note says the D.C. Law 26-172 amendment 'is subject to the inclusion of the law's fiscal effect in an approved budget and financial plan. Therefore that amendment has not been implemented.' Status for Trey."
+        note: "15-103(b) bars revival of medical-debt judgments, but the code's Applicability note says the D.C. Law 26-172 amendment 'is subject to the inclusion of the law's fiscal effect in an approved budget and financial plan. Therefore that amendment has not been implemented.' Status for the buyer."
         disagreement: "sol_proposed.yaml 'revival +12 (15-101, 15-103)' matches; it does not mention the medical-debt bar or the child-support change."
       renewal_keeps_priority:
         value: null
@@ -3225,7 +3225,7 @@ states:
         quote: "extends the effect and operation of the judgment or decree with the lien thereby created"
         confidence: medium
         approved_by: null
-        note: "The text extends 'the lien thereby created' (suggesting continuity) but does not state priority against intervening liens or what happens if revival comes after expiry (15-101(b) bars revival after the period). For Trey."
+        note: "The text extends 'the lien thereby created' (suggesting continuity) but does not state priority against intervening liens or what happens if revival comes after expiry (15-101(b) bars revival after the period). For the buyer."
       judgment_dormancy:
         value: "No dormancy stage: at the end of the period the judgment ceases to have any operation or effect and cannot be sued on or revived, except a pending enforcement proceeding"
         cite: "D.C. Code 15-101(b)"
@@ -3249,7 +3249,7 @@ states:
         quote: "The time during which the judgment creditor is stayed from enforcing the judgment, by written agreement filed in the case, or other order, or by the operation of an appeal, may not be computed as a part of the period within which the judgment is enforceable by execution."
         confidence: low
         approved_by: null
-        note: "Stays 'by ... other order' are excluded from the 12 years; whether the automatic bankruptcy stay (11 U.S.C. 362) counts as an 'order' is not stated. For Trey."
+        note: "Stays 'by ... other order' are excluded from the 12 years; whether the automatic bankruptcy stay (11 U.S.C. 362) counts as an 'order' is not stated. For the buyer."
       tolling_appeal:
         value: "Time the creditor is stayed by the operation of an appeal (or a filed written agreement or other order) is not counted in the 12 years"
         cite: "D.C. Code 15-101(a)"
@@ -3296,7 +3296,7 @@ states:
         quote: "shall be presumed to have the same immunity from the claims of the separate creditors of the spouses or domestic partners as would exist if the property were still held by the spouses or domestic partners as tenants by the entirety"
         confidence: medium
         approved_by: null
-        note: "The general immunity is case law (not read); 42-516(d) assumes it. 46-601(b)(2): 'both spouses or domestic partners shall be liable on any debt ... for necessaries'; 46-601(c) preserves TBE law 'except as to necessaries'. Whether a necessaries creditor can reach TBE land is not stated. For Trey."
+        note: "The general immunity is case law (not read); 42-516(d) assumes it. 46-601(b)(2): 'both spouses or domestic partners shall be liable on any debt ... for necessaries'; 46-601(c) preserves TBE law 'except as to necessaries'. Whether a necessaries creditor can reach TBE land is not stated. For the buyer."
       community_property:
         value: false
         cite: null
@@ -3352,7 +3352,7 @@ states:
         confidence: high
         approved_by: null
         note: "Read in the chapter 13A full text (code.dccouncil.gov/us/dc/council/code/titles/47/chapters/13A/index.full.html). 47-1382(g): surplus paid by a purchaser is applied against other taxes owed when the purchaser seeks a deed; 47-1382(h): overpayments go back to the payer. 47-1330 et seq. define 'surplus' as the bid amount above taxes, penalties, interest and costs."
-        disagreement: "Non-owner-occupied property has no stated equity-distribution path in the text read; Tyler v. Hennepin County (2023) exposure for Trey."
+        disagreement: "Non-owner-occupied property has no stated equity-distribution path in the text read; Tyler v. Hennepin County (2023) exposure for the buyer."
       judgment_assignment:
         value: null
         cite: null
@@ -3384,7 +3384,7 @@ states:
         quote: "The Mayor may contract with any person to collect the amount of the lien and remunerate the person by fee, by a percentage of the amount collected, or both."
         confidence: medium
         approved_by: null
-        note: "(h): 'The Mayor may cause to be entered any final order requiring a respondent to pay fines, penalties, or costs as a judgment against the respondent in the Civil Actions Branch'. (i)(1): the amount is 'a continuing and perpetual lien in favor of the District'; (i)(3) priority over all liens except District taxes and water charges, but not valid against bona fide purchasers etc. until filed with the Recorder of Deeds; the lien can be converted to a real property tax lien and sold at tax sale (47-1340). The text speaks of collection contracts, not assignment; whether the District could assign is not stated. For Trey."
+        note: "(h): 'The Mayor may cause to be entered any final order requiring a respondent to pay fines, penalties, or costs as a judgment against the respondent in the Civil Actions Branch'. (i)(1): the amount is 'a continuing and perpetual lien in favor of the District'; (i)(3) priority over all liens except District taxes and water charges, but not valid against bona fide purchasers etc. until filed with the Recorder of Deeds; the lien can be converted to a real property tax lien and sold at tax sale (47-1340). The text speaks of collection contracts, not assignment; whether the District could assign is not stated. For the buyer."
   DE:
     name: "Delaware"
     rules:
@@ -3436,7 +3436,7 @@ states:
         quote: "from the time of such revival, but such lien shall not relate back, nor shall it in any manner affect any prior bona fide purchaser or mortgagee from or judgment creditor of such defendant"
         confidence: medium
         approved_by: null
-        note: "4712 says a timely renewed lien 'shall continue for the further term of 10 years'; it does not use the word priority. For Trey."
+        note: "4712 says a timely renewed lien 'shall continue for the further term of 10 years'; it does not use the word priority. For the buyer."
       judgment_dormancy:
         value: "After 5 years without execution, execution needs a scire facias (revival); a lien lost after 10 years can be revived by scire facias but only from the revival date"
         cite: "10 Del. C. 5072(a); 4714"
@@ -3444,7 +3444,7 @@ states:
         quote: "This section shall only apply to cases when no execution has been previously issued to collect such judgment or instalment"
         confidence: medium
         approved_by: null
-        note: "Delaware does not use the word 'dormant' in the text read; recorded here as the nearest equivalent. For Trey."
+        note: "Delaware does not use the word 'dormant' in the text read; recorded here as the nearest equivalent. For the buyer."
       judgment_interest_basis:
         value: "Legal rate is 5% over the Federal Reserve discount rate; judgments on agreements carry post-judgment interest at 5% over the discount rate or the contract rate, whichever is less"
         cite: "6 Del. C. 2301(a)"
@@ -3580,7 +3580,7 @@ states:
         quote: "shall be filed and docketed in the office of the prothonotary of each county of this State other than the county in which such judgment was rendered and when so filed and docketed, and only when so filed and docketed, such judgments, shall have the same force and effect as a lien as judgments rendered and docketed in the Superior Court"
         confidence: high
         approved_by: null
-        note: "The section does not say how a federal judgment binds land in the county where the federal court sits (Wilmington, New Castle County). For Trey."
+        note: "The section does not say how a federal judgment binds land in the county where the federal court sits (Wilmington, New Castle County). For the buyer."
       religious_property_enforcement:
         value: "No statute found limiting execution against church property or requiring court approval; religious corporations may mortgage or dispose of real estate at pleasure; a church pew and a burial-ground lot are exempt from execution"
         cite: "27 Del. C. 110; 10 Del. C. 4902(a)"
@@ -3639,7 +3639,7 @@ states:
         quote: "No extension of a judgment or decree shall be granted unless the extension is sought within ten years of the date the original judgment or decree was rendered. A court shall not extend any judgment or decree beyond twenty years from the date of the original judgment or decree."
         confidence: high
         approved_by: null
-        note: "Statute does not say whether the extension order must be recorded at the Bureau to keep the lien; 636-3 ties the lien to the judgment being in force. For Trey."
+        note: "Statute does not say whether the extension order must be recorded at the Bureau to keep the lien; 636-3 ties the lien to the judgment being in force. For the buyer."
       renewal_keeps_priority:
         value: null
         cite: null
@@ -3670,7 +3670,7 @@ states:
         quote: "Whenever the commencement of any action is stayed by an injunction of any court, the time during which the injunction is in force shall not be deemed any portion of the time limited in this part or section 663-3 for the commencement of the action."
         confidence: medium
         approved_by: null
-        note: "Names court injunctions only, not statutory stays. Whether it reaches a bankruptcy automatic stay, or the 657-5 extension deadline, is for Trey."
+        note: "Names court injunctions only, not statutory stays. Whether it reaches a bankruptcy automatic stay, or the 657-5 extension deadline, is for the buyer."
       tolling_appeal:
         value: null
         cite: null
@@ -3789,7 +3789,7 @@ states:
         quote: "Any money judgment, order, or decree of a state court or the United States District Court for the District of Hawaii shall be a lien upon real property when a copy thereof, certified as correct by a clerk of the court where it is entered, is recorded in the bureau of conveyances."
         confidence: high
         approved_by: null
-        note: "Hawaii has no Uniform Federal Lien Registration Act; HRS 505-1 covers only 'Notices of liens for internal revenue taxes payable to the United States'. Judgments of other federal districts are not named in 636-3 (registration under 28 U.S.C. 1963 first; for Trey)."
+        note: "Hawaii has no Uniform Federal Lien Registration Act; HRS 505-1 covers only 'Notices of liens for internal revenue taxes payable to the United States'. Judgments of other federal districts are not named in 636-3 (registration under 28 U.S.C. 1963 first; for the buyer)."
       religious_property_enforcement:
         value: "No statute found limiting enforcement against church property; land dedicated to cemetery purposes and plot titles are not affected by sale under execution, except as provided by law"
         cite: "Haw. Rev. Stat. 441-11"
@@ -3858,7 +3858,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Statute is silent on the priority of the lien of a judgment obtained in an action on an earlier judgment. For Trey."
+        note: "Statute is silent on the priority of the lien of a judgment obtained in an action on an earlier judgment. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -3898,7 +3898,7 @@ states:
         quote: "The period of limitation specified in sections 614.1 through 614.5 shall be computed omitting any time when: a. The defendant is a nonresident of the state"
         confidence: high
         approved_by: null
-        note: "Does not say it extends the 624.23 lien period. For Trey."
+        note: "Does not say it extends the 624.23 lien period. For the buyer."
       tolling_death:
         value: "If the debtor's death delayed suit beyond the statutory period, the time to sue the estate is extended 6 months from death; a judgment obtained in the decedent's lifetime may be executed against the decedent's real estate by petition against the executor, heirs and devisees"
         cite: "Iowa Code 614.2; 626.88"
@@ -3984,7 +3984,7 @@ states:
         quote: "The person who offers to pay the total amount due, which is a lien on any parcel, for the smallest percentage of the parcel is the purchaser"
         confidence: low
         approved_by: null
-        note: "Iowa sells a certificate for the amount due (bidding down the percentage of the parcel), so no sale surplus arises at the tax sale; no surplus provision found in chs. 446-448 text searched. Post-Tyler (2023) changes not found. For Trey."
+        note: "Iowa sells a certificate for the amount due (bidding down the percentage of the parcel), so no sale surplus arises at the tax sale; no surplus provision found in chs. 446-448 text searched. Post-Tyler (2023) changes not found. For the buyer."
       judgment_assignment:
         value: "No general statute found requiring an assignment of judgment to be filed; a rent-claim judgment sold or assigned for value to a third party other than a bank or credit union is void and its liens extinguished 2 years after entry"
         cite: "Iowa Code 615.1A"
@@ -4000,7 +4000,7 @@ states:
         quote: "Such clerk shall, on the filing of such transcript of the judgment of the appellate or district court of this state or of the circuit or district court of the United States in the clerk’s office, immediately proceed to docket and index the same, in the same manner as though rendered in the court of the clerk’s own county."
         confidence: high
         approved_by: null
-        note: "Iowa Code 331.609 (federal liens) requires notices of liens on real property 'for obligations payable to the United States' to be recorded with the county recorder; whether that also reaches a federal money judgment in favor of the United States is not stated. For Trey."
+        note: "Iowa Code 331.609 (federal liens) requires notices of liens on real property 'for obligations payable to the United States' to be recorded with the county recorder; whether that also reaches a federal money judgment in favor of the United States is not stated. For the buyer."
       religious_property_enforcement:
         value: "No statute found"
         cite: null
@@ -4068,7 +4068,7 @@ states:
         quote: "Entry of an order renewing judgment maintains both the date of the original judgment and the priority of collection thereof, and it begins anew the time limitation for an action upon a judgment set forth in section 5-215 , Idaho Code."
         confidence: high
         approved_by: null
-        note: "'Priority of collection' is the statute's phrase; whether it means lien priority against intervening encumbrancers is for Trey."
+        note: "'Priority of collection' is the statute's phrase; whether it means lien priority against intervening encumbrancers is for the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -4100,7 +4100,7 @@ states:
         quote: "unless the enforcement of the judgment be stayed upon an appeal as provided by law"
         confidence: medium
         approved_by: null
-        note: "Text says the lien 'continues ten (10) years ... unless' enforcement is stayed on appeal; whether that suspends or ends the lien is not stated. For Trey."
+        note: "Text says the lien 'continues ten (10) years ... unless' enforcement is stayed on appeal; whether that suspends or ends the lien is not stated. For the buyer."
       tolling_debtor_absence:
         value: "Time the defendant is out of the state is not counted in limitation periods for actions (incl. the 11-year action on a judgment)"
         cite: "Idaho Code 5-229"
@@ -4108,7 +4108,7 @@ states:
         quote: "if, after the cause of action accrues, he departs from the state, the time of his absence is not part of the time limited for the commencement of the action"
         confidence: medium
         approved_by: null
-        note: "Text read (high); whether it extends the 10-1110 lien or 11-101 execution period is not stated. For Trey."
+        note: "Text read (high); whether it extends the 10-1110 lien or 11-101 execution period is not stated. For the buyer."
       tolling_death:
         value: null
         cite: null
@@ -4279,7 +4279,7 @@ states:
         quote: "When a judgment is revived it is a lien on the real estate of the person against whom it was entered in any county in this State from the time a transcript, certified copy or memorandum of the order of revival is filed in the office of the recorder in the county in which the real estate is located."
         confidence: medium
         approved_by: null
-        note: "Ambiguous for Trey: the same section requires revival within 7 years and a new memorandum recorded before the old one becomes dormant, which may be read as continuity; no text read states the priority date."
+        note: "Ambiguous for the buyer: the same section requires revival within 7 years and a new memorandum recorded before the old one becomes dormant, which may be read as continuity; no text read states the priority date."
       judgment_dormancy:
         value: "No enforcement after 7 years from rendition except on revival; real estate levied on within 7 years may be sold within 1 more year"
         cite: "735 ILCS 5/12-108(a)"
@@ -4303,7 +4303,7 @@ states:
         quote: "the judgment may be revived only as to the property to which a lien attached before the filing of the bankruptcy action"
         confidence: high
         approved_by: null
-        note: "13-216: 'When the commencement of an action is stayed by injunction, order of a court, or statutory prohibition, the time of the continuance of the injunction or prohibition is not part of the time limited'. Whether this extends the 7-year lien or the 20-year revival limit during a bankruptcy stay is for Trey."
+        note: "13-216: 'When the commencement of an action is stayed by injunction, order of a court, or statutory prohibition, the time of the continuance of the injunction or prohibition is not part of the time limited'. Whether this extends the 7-year lien or the 20-year revival limit during a bankruptcy stay is for the buyer."
       tolling_appeal:
         value: null
         cite: "735 ILCS 5/13-216"
@@ -4311,7 +4311,7 @@ states:
         quote: "When the commencement of an action is stayed by injunction, order of a court, or statutory prohibition, the time of the continuance of the injunction or prohibition is not part of the time limited"
         confidence: low
         approved_by: null
-        note: "No section read speaks of appeals and the judgment lien. 13-216 covers stays by court order; whether an appeal stay tolls the 7-year lien is for Trey."
+        note: "No section read speaks of appeals and the judgment lien. 13-216 covers stays by court order; whether an appeal stay tolls the 7-year lien is for the buyer."
       tolling_debtor_absence:
         value: "Time the defendant resides out of state after the cause accrues is not counted, unless the defendant is subject to long-arm service"
         cite: "735 ILCS 5/13-208"
@@ -4319,7 +4319,7 @@ states:
         quote: "if, after the cause of action accrues, he or she departs from and resides out of the state, the time of his or her absence is no part of the time limited"
         confidence: high
         approved_by: null
-        note: "General limitations rule; whether it applies to the judgment lien or revival periods is for Trey."
+        note: "General limitations rule; whether it applies to the judgment lien or revival periods is for the buyer."
       tolling_death:
         value: "Action by a deceased claimant's representative within the period or 1 year after death, whichever is later; actions against a decedent's representative per 13-209(b)"
         cite: "735 ILCS 5/13-209"
@@ -4382,7 +4382,7 @@ states:
         quote: "The purchaser of a condominium unit at a judicial foreclosure sale, other than a mortgagee, who takes possession of a condominium unit pursuant to a court order or a purchaser who acquires title from a mortgagee shall have the duty to pay the proportionate share, if any, of the common expenses for the unit which would have become due in the absence of any assessment acceleration during the 6 months immediately preceding institution of an action to enforce the collection of assessments"
         confidence: high
         approved_by: null
-        note: "This is a post-sale payment duty, not a lien priority over the mortgage; whether it counts as superpriority is for Trey. 12-903: the homestead is not exempt from enforcement of 9(g)(1). Common-interest community (non-condo) rules not read."
+        note: "This is a post-sale payment duty, not a lien priority over the mortgage; whether it counts as superpriority is for the buyer. 12-903: the homestead is not exempt from enforcement of 9(g)(1). Common-interest community (non-condo) rules not read."
       mechanics_lien_enforcement_deadline:
         value: "Suit or counterclaim within 2 years after completion of the contract (4 months as against third parties under 60/7)"
         cite: "770 ILCS 60/9; 60/7"
@@ -4404,7 +4404,7 @@ states:
         quote: "A previous owner of property sold under any provision of this Code who sustains loss or damage by reason of the issuance of a tax deed shall have the right to recover surplus equity that was lost in the property through an award from a surplus equity fund"
         confidence: high
         approved_by: null
-        note: "Public Act text read on ftp.ilga.gov; the Act 'takes effect upon becoming law' and its approval date was not read, so the effective date is open (for Trey). The award is limited to value less mortgages and liens; it also adds a county-trustee tax deed auction (21-90) with surplus to the former owner. The codified 35 ILCS 200/21-302 page was not read."
+        note: "Public Act text read on ftp.ilga.gov; the Act 'takes effect upon becoming law' and its approval date was not read, so the effective date is open (for the buyer). The award is limited to value less mortgages and liens; it also adds a county-trustee tax deed auction (21-90) with surplus to the former owner. The codified 35 ILCS 200/21-302 page was not read."
       judgment_assignment:
         value: "No statute read requires an assignment of judgment to be recorded; an assignee of a chose in action may sue in its own name, and 12-101 refers to foreclosure by an 'assignee of record'"
         cite: "735 ILCS 5/2-403(a); 5/12-101"
@@ -4412,7 +4412,7 @@ states:
         quote: "The assignee and owner of a non-negotiable chose in action may sue thereon in his or her own name"
         confidence: medium
         approved_by: null
-        note: "No Illinois section specific to assignment of judgments was found; what 'assignee of record' requires is for Trey."
+        note: "No Illinois section specific to assignment of judgments was found; what 'assignee of record' requires is for the buyer."
       federal_judgment_lien:
         value: "A U.S. court judgment entered in Illinois is a lien on real estate in a county from recording a transcript, certified copy or memorandum with that county recorder, like a state judgment"
         cite: "735 ILCS 5/12-502; 5/12-501"
@@ -4436,7 +4436,7 @@ states:
         quote: "shall be a debt due and owing the city and, as such, may be collected in accordance with applicable law. After the expiration of the period in which judicial review may be sought, unless stayed by a court of competent jurisdiction, the findings, decision and order of an administrative law officer may be enforced in the same manner as a judgment entered by a court of competent jurisdiction"
         confidence: medium
         approved_by: null
-        note: "Code text read on chicago.gov (official, but a department page, not the codified municipal code). State law (65 ILCS 5/1-2.1-8) has the same wording. The sale: City Bureau (secondary, July 2026, https://www.citybureau.org/newswire/debt-guide and /notebook/tracking-chicagos-debt-sale) reports City Council approved selling at least $1 billion of individual debt, mostly parking and red-light camera debt, to private collectors, and that relief programs will not apply to sold debt. No ordinance or contract authorizing the sale was read, and whether recorded DOAH judgments or liens are included is for Trey."
+        note: "Code text read on chicago.gov (official, but a department page, not the codified municipal code). State law (65 ILCS 5/1-2.1-8) has the same wording. The sale: City Bureau (secondary, July 2026, https://www.citybureau.org/newswire/debt-guide and /notebook/tracking-chicagos-debt-sale) reports City Council approved selling at least $1 billion of individual debt, mostly parking and red-light camera debt, to private collectors, and that relief programs will not apply to sold debt. No ordinance or contract authorizing the sale was read, and whether recorded DOAH judgments or liens are included is for the buyer."
   KS:
     name: "Kansas"
     rules:
@@ -4488,7 +4488,7 @@ states:
         quote: "have the same force and effect as if it had not become dormant"
         confidence: low
         approved_by: null
-        note: "Timely renewal keeps the judgment from going dormant; whether a revived judgment's lien keeps its original rank against liens attaching during dormancy is not stated. For Trey."
+        note: "Timely renewal keeps the judgment from going dormant; whether a revived judgment's lien keeps its original rank against liens attaching during dormancy is not stated. For the buyer."
       judgment_dormancy:
         value: "Dormant after 5 years with no renewal affidavit or execution; lien ends on dormancy; judge must release a judgment dormant 2 years on request"
         cite: "K.S.A. 60-2403(a)(1)"
@@ -4503,7 +4503,7 @@ states:
         quote: "which is equal to an amount that is four percentage points above the discount rate (the charge on loans to depository institutions by the New York federal reserve bank as reported in the money rates column of the Wall Street Journal) as of July 1 preceding the date the judgment was rendered"
         confidence: high
         approved_by: null
-        note: "(e)(1)(A): the rate 'shall change effective July 1 of each year for both judgments rendered prior to such July 1 and judgments rendered during the twelve-month period'. The two clauses read together are ambiguous on whether old judgments float; for Trey."
+        note: "(e)(1)(A): the rate 'shall change effective July 1 of each year for both judgments rendered prior to such July 1 and judgments rendered during the twelve-month period'. The two clauses read together are ambiguous on whether old judgments float; for the buyer."
       tolling_bankruptcy:
         value: "The 5-year dormancy clock does not run while enforcement by legal process is stayed or prohibited"
         cite: "K.S.A. 60-2403(c)"
@@ -4511,7 +4511,7 @@ states:
         quote: "The time within which action must be taken to prevent a judgment from becoming dormant does not run during any period in which the enforcement of the judgment by legal process is stayed or prohibited."
         confidence: high
         approved_by: null
-        note: "Text does not name bankruptcy; a bankruptcy stay is a stay of enforcement on its face. For Trey."
+        note: "Text does not name bankruptcy; a bankruptcy stay is a stay of enforcement on its face. For the buyer."
       tolling_appeal:
         value: "Same: the dormancy clock does not run while enforcement is stayed (e.g. a supersedeas stay)"
         cite: "K.S.A. 60-2403(c)"
@@ -4526,7 +4526,7 @@ states:
         quote: "the time of the absence or concealment shall not be computed as any part of the period within which the action must be brought"
         confidence: medium
         approved_by: null
-        note: "Applies to periods for bringing actions; whether it extends the 60-2403 dormancy period is not stated (dormancy is not an action). For Trey."
+        note: "Applies to periods for bringing actions; whether it extends the 60-2403 dormancy period is not stated (dormancy is not an action). For the buyer."
       tolling_death:
         value: "Probate: no creditor has a claim against or lien on a decedent's property other than liens existing at death unless probate or administration is opened within 6 months of death and the demand is exhibited in time (4 months after first notice publication, or 30 days after actual notice)"
         cite: "K.S.A. 59-2239(1)"
@@ -4628,7 +4628,7 @@ states:
         quote: "Any judgment rendered in this state by a court of the United States or by a district court of this state in an action commenced under chapter 60 of the Kansas Statutes Annotated shall be a lien on the real estate of the judgment debtor within the county in which judgment is rendered."
         confidence: high
         approved_by: null
-        note: "How 'county in which judgment is rendered' applies to a federal court sitting in Kansas City, Topeka or Wichita is not stated. For Trey. Kansas UFLRA-type statute for federal liens not checked."
+        note: "How 'county in which judgment is rendered' applies to a federal court sitting in Kansas City, Topeka or Wichita is not stated. For the buyer. Kansas UFLRA-type statute for federal liens not checked."
       religious_property_enforcement:
         value: "No statute found"
         cite: null
@@ -4720,7 +4720,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No bankruptcy-specific rule found. 413.260(1) excludes time restrained 'by injunction or other lawful restraint'; whether a bankruptcy stay counts is for Trey."
+        note: "No bankruptcy-specific rule found. 413.260(1) excludes time restrained 'by injunction or other lawful restraint'; whether a bankruptcy stay counts is for the buyer."
       tolling_appeal:
         value: null
         cite: null
@@ -4751,7 +4751,7 @@ states:
         quote: "No promise, acknowledgment, or payment of money by any person bound on any bond or obligation for the payment of money secured by a lien shall operate as an extension of the time within which the lien may be enforced as against purchasers or creditors"
         confidence: medium
         approved_by: null
-        note: "Whether the lien ends with the limitation on the debt is for Trey."
+        note: "Whether the lien ends with the limitation on the debt is for the buyer."
       tenancy_by_entirety_exists:
         value: true
         cite: "KRS 381.050"
@@ -4822,7 +4822,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Kentucky sells certificates of delinquency; holders foreclose by court action (134.546). No section on surplus from that foreclosure sale was read; 426.500 (execution sale excess to defendant) may apply but that is for Trey."
+        note: "Kentucky sells certificates of delinquency; holders foreclose by court action (134.546). No section on surplus from that foreclosure sale was read; 426.500 (execution sale excess to defendant) may apply but that is for the buyer."
       judgment_assignment:
         value: null
         cite: "KRS 426.380"
@@ -4854,7 +4854,7 @@ states:
         quote: "Subject to KRS 65.8836, shall take precedence over all other liens, except state, county, school board, and city taxes; (d) Shall continue for ten (10) years following the date of the nonappealable final order, or final judgment of the court"
         confidence: medium
         approved_by: null
-        note: "Priority depends on the lienholder notification system in 65.8836. 65.8834 lets the lien be added to the tax bill and collected like taxes. Louisville Metro ordinance not read; a Louisville Community Progress memo (louccp, Nov 2025) on code liens says nothing about sale. Whether these liens may be assigned is for Trey."
+        note: "Priority depends on the lienholder notification system in 65.8836. 65.8834 lets the lien be added to the tax bill and collected like taxes. Louisville Metro ordinance not read; a Louisville Community Progress memo (louccp, Nov 2025) on code liens says nothing about sale. Whether these liens may be assigned is for the buyer."
   MA:
     name: "Massachusetts"
     rules:
@@ -4865,7 +4865,7 @@ states:
         quote: "If land, which was not attached on mesne process in the action in which the execution issued, is taken on execution, the officer shall forthwith deposit in the registry of deeds for the county or district where the land lies a copy of the execution"
         confidence: medium
         approved_by: null
-        note: "No statute read makes a judgment itself a lien on land. Land is reached by attachment on mesne process recorded in the registry of deeds (c. 223, s. 63) or by taking on execution with a copy deposited in the registry (c. 236, s. 4). Coded X (as in sol_proposed.yaml), not E: the deposited execution starts a levy (sale or set-off), not a standing lien of fixed term like Maine's. E is arguable; for Trey. Scope is the registry district."
+        note: "No statute read makes a judgment itself a lien on land. Land is reached by attachment on mesne process recorded in the registry of deeds (c. 223, s. 63) or by taking on execution with a copy deposited in the registry (c. 236, s. 4). Coded X (as in sol_proposed.yaml), not E: the deposited execution starts a levy (sale or set-off), not a standing lien of fixed term like Maine's. E is arguable; for the buyer. Scope is the registry district."
       judgment_lien_creation:
         value: "No judgment lien. Pre-judgment attachment of land binds subsequent attaching creditors and good-faith purchasers only when a certified copy of the writ and return is deposited in the registry of deeds; after judgment, a copy of the execution must be deposited within 40 days of the execution date (70 days for Nantucket cases) or the attachment is void"
         cite: "M.G.L. c. 223, s. 63; c. 236, s. 4"
@@ -4906,7 +4906,7 @@ states:
         quote: "unless said register shall, within said period, at the written request of the plaintiff or his attorney bring forward the same upon the books of attachments"
         confidence: low
         approved_by: null
-        note: "The text implies a timely brought-forward attachment continues (it does not expire), but does not state priority. For Trey."
+        note: "The text implies a timely brought-forward attachment continues (it does not expire), but does not state priority. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -4938,7 +4938,7 @@ states:
         quote: "An original execution shall not issue after the expiration of one year after the party is first entitled to take it out"
         confidence: low
         approved_by: null
-        note: "The one-year period runs from when the party is first entitled to execution, which may postpone it during a stay; the text does not say so expressly. For Trey."
+        note: "The one-year period runs from when the party is first entitled to execution, which may postpone it during a stay; the text does not say so expressly. For the buyer."
       tolling_debtor_absence:
         value: "Time the person liable resides out of the Commonwealth is excluded from limitation periods in c. 260"
         cite: "M.G.L. c. 260, s. 9"
@@ -4946,7 +4946,7 @@ states:
         quote: "if, after a cause of action has accrued, the person against whom it has accrued resides out of the commonwealth, the time of such residence shall be excluded in determining the time limited for the commencement of the action"
         confidence: medium
         approved_by: null
-        note: "Applies to 'a cause of action hereinbefore mentioned'; whether it reaches the c. 260 s. 20 presumption (a later section) is for Trey."
+        note: "Applies to 'a cause of action hereinbefore mentioned'; whether it reaches the c. 260 s. 20 presumption (a later section) is for the buyer."
       tolling_death:
         value: "Actions against an executor or administrator follow the c. 197 creditor limitations"
         cite: "M.G.L. c. 260, s. 10"
@@ -4992,7 +4992,7 @@ states:
         quote: "''Automatic homestead exemption'', an exemption in the amount of $125,000 pursuant to section 4"
         confidence: high
         approved_by: null
-        disagreement: "Current s. 1 text read 2026-12-05 defines the declared homestead exemption as '$1,000,000 created by a written declaration, executed and recorded pursuant to section 5'; exemptions_proposed.yaml and sol_proposed.yaml say $500,000 declared (with $1,000,000 only for elderly/disabled per NCLC). The automatic $125,000 matches. The enacting act and effective date of the $1,000,000 figure were not traced. For Trey."
+        disagreement: "Current s. 1 text read 2026-12-05 defines the declared homestead exemption as '$1,000,000 created by a written declaration, executed and recorded pursuant to section 5'; exemptions_proposed.yaml and sol_proposed.yaml say $500,000 declared (with $1,000,000 only for elderly/disabled per NCLC). The automatic $125,000 matches. The enacting act and effective date of the $1,000,000 figure were not traced. For the buyer."
       homestead_declaration_required:
         value: true
         cite: "M.G.L. c. 188, s. 3(a)"
@@ -5047,7 +5047,7 @@ states:
         quote: "Notice of a federal tax lien which may be filed in the commonwealth or any other federal lien on any real property or fixtures shall be filed with the register of deeds of the county in which such real property or fixtures are situated."
         confidence: medium
         approved_by: null
-        note: "Whether a private creditor's federal judgment is an 'other federal lien' under s. 24 is not stated (the section speaks of liens certified by U.S. officials). For Trey."
+        note: "Whether a private creditor's federal judgment is an 'other federal lien' under s. 24 is not stated (the section speaks of liens certified by U.S. officials). For the buyer."
       religious_property_enforcement:
         value: "Supreme Judicial Court may, on petition, order the sale or transfer of property held for churches or cemeteries (permissive); one pew in a house of public worship and rights of burial and tombs in use are exempt from seizure on execution"
         cite: "M.G.L. c. 204, s. 12; c. 235, s. 34 (Eighth, Eleventh)"
@@ -5063,7 +5063,7 @@ states:
         quote: "any fine and additional penalties and interest that may be attached and which remain unpaid shall become an additional assessment on the property owner's tax bill"
         confidence: low
         approved_by: null
-        note: "No statute found on assigning municipal administrative fines or hearing-officer judgments. Under c. 40U unpaid code-violation fines become a tax-bill assessment, and c. 60, s. 52 lets a treasurer 'assign and transfer such tax title or titles, individually or bundled, to the highest bidder after a public auction'; whether that reaches the fine component is for Trey. Boston ordinances not checked."
+        note: "No statute found on assigning municipal administrative fines or hearing-officer judgments. Under c. 40U unpaid code-violation fines become a tax-bill assessment, and c. 60, s. 52 lets a treasurer 'assign and transfer such tax title or titles, individually or bundled, to the highest bidder after a public auction'; whether that reaches the fine component is for the buyer. Boston ordinances not checked."
   MD:
     name: "Maryland"
     rules:
@@ -5117,7 +5117,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Rules 2-625/3-625 say the clerk enters the judgment 'renewed'; whether the lien keeps its original date and rank is not stated. For Trey."
+        note: "Rules 2-625/3-625 say the clerk enters the judgment 'renewed'; whether the lien keeps its original date and rank is not stated. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -5275,7 +5275,7 @@ states:
         quote: "if the offense involves real property owned by that person, creates a lien on that property in favor of the City"
         confidence: medium
         approved_by: null
-        note: "Section also says penalties 'may be collected and enforced in the same way that the City collects and enforces other debts due to it or liens in its favor'. Whether City liens can be sold through tax sale (Baltimore City Charter limits for environmental citations under $1,000, secondary source only) not verified. For Trey."
+        note: "Section also says penalties 'may be collected and enforced in the same way that the City collects and enforces other debts due to it or liens in its favor'. Whether City liens can be sold through tax sale (Baltimore City Charter limits for environmental citations under $1,000, secondary source only) not verified. For the buyer."
   ME:
     name: "Maine"
     rules:
@@ -5326,7 +5326,7 @@ states:
         quote: "If the renewal writ is filed or recorded before the expiration of the 10-year period of the original writ of execution, the renewal writ relates back to the date that the original writ of execution was filed or recorded and prevents the expiration of the lien."
         confidence: high
         approved_by: null
-        note: "'Relates back' is the statute's word; the priority effect against intervening liens is for Trey."
+        note: "'Relates back' is the statute's word; the priority effect against intervening liens is for the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -5350,7 +5350,7 @@ states:
         quote: "If a person is adjudged an insolvent debtor after a cause of action has accrued against him, and such cause of action is one provable in insolvency, the time of the pendency of his insolvency proceedings shall not be taken as a part of the time limited for the commencement of the action."
         confidence: low
         approved_by: null
-        note: "Whether 'insolvency proceedings' includes a federal bankruptcy case, and whether this reaches the 4651-A lien term or 864 presumption, is for Trey. 4651-A has no tolling clause."
+        note: "Whether 'insolvency proceedings' includes a federal bankruptcy case, and whether this reaches the 4651-A lien term or 864 presumption, is for the buyer. 4651-A has no tolling clause."
       tolling_appeal:
         value: "First-execution year runs from when the judgment becomes final (appeal time expired, appeal dismissed, or Law Court certificate of decision)"
         cite: "14 M.R.S. 4652"
@@ -5414,7 +5414,7 @@ states:
         confidence: medium
         approved_by: null
         note: "Statute: 'The exemptions set forth in this section are automatically adjusted ... beginning April 1, 2024 and every 3 years thereafter. The Supreme Judicial Court shall publish the 3-year adjustment'. The adjusted figures were not read. Paragraph B's higher amount covers debtors (or dependents) 60 or older or disabled; minor dependents qualify under paragraph A. Paragraph D: no exemption against judgments for torts beyond ordinary negligence. Paragraph E: exemption limited to the amount in effect when the lien was recorded. Paragraph F: principal residence fully exempt for medical debt."
-        disagreement: "sol_proposed.yaml homestead '$188,550' is the adjusted elder/disabled figure, not the base; NCLC's 'minor dependents' tier at $188,550 differs from the statute, which puts minor dependents in paragraph A (base $160,000). For Trey."
+        disagreement: "sol_proposed.yaml homestead '$188,550' is the adjusted elder/disabled figure, not the base; NCLC's 'minor dependents' tier at $188,550 differs from the statute, which puts minor dependents in paragraph A (base $160,000). For the buyer."
       homestead_declaration_required:
         value: false
         cite: "14 M.R.S. 4422"
@@ -5469,7 +5469,7 @@ states:
         quote: "This chapter applies only to federal tax liens and to other federal lien notices that under any Act of Congress or any federal regulation adopted pursuant to any Act of Congress are required or permitted to be filed in the same manner as notices of federal tax liens."
         confidence: medium
         approved_by: null
-        note: "Whether a federal execution filed in the registry gets a 4651-A lien through 28 U.S.C. 1962 ('in the same manner ... as a judgment of a court of general jurisdiction') is for Trey."
+        note: "Whether a federal execution filed in the registry gets a 4651-A lien through 28 U.S.C. 1962 ('in the same manner ... as a judgment of a court of general jurisdiction') is for the buyer."
       religious_property_enforcement:
         value: "No statute found limiting enforcement against church property or requiring court approval to sell it; burying grounds up to 1/2 acre, one cemetery lot per person, and cemetery corporation property are exempt from attachment"
         cite: "13 M.R.S. 1141, 1143, 1301"
@@ -5529,7 +5529,7 @@ states:
         quote: "No action shall be maintained upon a judgment or decree of a court of the United States, or of any state or territory thereof, unless begun within ten years after the entry of such judgment."
         confidence: medium
         approved_by: null
-        note: "548.09 subd. 1: 'Child support judgments may be renewed pursuant to section 548.091.' That an action on a judgment yields a new 10-year judgment and lien is inferred from 541.04 and the general docketing rule, not stated; for Trey."
+        note: "548.09 subd. 1: 'Child support judgments may be renewed pursuant to section 548.091.' That an action on a judgment yields a new 10-year judgment and lien is inferred from 541.04 and the general docketing rule, not stated; for the buyer."
         disagreement: "sol_proposed.yaml says 'no renewal except child support'; 541.04 allows an action on the judgment within 10 years, which other sources treat as renewal."
       renewal_keeps_priority:
         value: null
@@ -5538,7 +5538,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Not addressed in chs. 541, 548 or 550. A judgment on a judgment would be docketed anew; whether it keeps the old lien's rank is not stated. For Trey."
+        note: "Not addressed in chs. 541, 548 or 550. A judgment on a judgment would be docketed anew; whether it keeps the old lien's rank is not stated. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -5578,7 +5578,7 @@ states:
         quote: "the time of the person's absence is not part of the time limited for the commencement of the action"
         confidence: medium
         approved_by: null
-        note: "Applies to the time to commence an action (e.g. 541.04 action on a judgment); 548.09's lien period has no tolling clause. For Trey."
+        note: "Applies to the time to commence an action (e.g. 541.04 action on a judgment); 548.09's lien period has no tolling clause. For the buyer."
       tolling_death:
         value: "Execution may issue, after 1 year from the debtor's death, against property on which the judgment was a lien at death, as if the debtor were living"
         cite: "Minn. Stat. 550.06"
@@ -5681,7 +5681,7 @@ states:
         quote: "Every judgment requiring the payment of money rendered in a circuit or district court of the United States within this state shall be, from the docketing thereof in said court, a lien upon the real property of the judgment debtor situated in the county in which it is so docketed, the same as a judgment of the state court."
         confidence: high
         approved_by: null
-        note: "Minnesota's Uniform Federal Lien Registration Act (272.479-272.488) applies 'only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens' (272.479), with real-property notices filed with the county recorder (272.481(b)). Which county a federal judgment is 'docketed' in is not stated. For Trey."
+        note: "Minnesota's Uniform Federal Lien Registration Act (272.479-272.488) applies 'only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens' (272.479), with real-property notices filed with the county recorder (272.481(b)). Which county a federal judgment is 'docketed' in is not stated. For the buyer."
       religious_property_enforcement:
         value: "No statute limiting enforcement against church property found; a pew or seat in a place of public worship and a burial-ground lot are exempt from execution"
         cite: "Minn. Stat. 550.37, subd. 3"
@@ -5749,7 +5749,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "511.370 revives 'a judgment and lien'; no text read says whether the revived lien keeps its original priority (for Trey)."
+        note: "511.370 revives 'a judgment and lien'; no text read says whether the revived lien keeps its original priority (for the buyer)."
       judgment_dormancy:
         value: "No dormancy statute; judgment presumed paid after 10 years unless revived or a payment is recorded"
         cite: "RSMo 516.350.1"
@@ -5787,7 +5787,7 @@ states:
         quote: "such action may be commenced within the times herein respectively limited, after the return of such person into the state"
         confidence: medium
         approved_by: null
-        note: "Revisor annotations: Rademeyer v. Farris, 145 F.Supp.2d 1096 (E.D.Mo. 2001), aff'd 284 F.3d 833 (8th Cir. 2002); State ex rel. Bloomquist v. Schneider, 244 S.W.3d 139 (Mo. banc 2008) (Commerce Clause). Cases not read. Whether 516.200 reaches 516.350 is for Trey."
+        note: "Revisor annotations: Rademeyer v. Farris, 145 F.Supp.2d 1096 (E.D.Mo. 2001), aff'd 284 F.3d 833 (8th Cir. 2002); State ex rel. Bloomquist v. Schneider, 244 S.W.3d 139 (Mo. banc 2008) (Commerce Clause). Cases not read. Whether 516.200 reaches 516.350 is for the buyer."
       tolling_death:
         value: "Defendant dying before judgment: new action within 1 year of death, or 9 months after first notice of letters; no deed-of-trust sale within 6 months after the owner's death"
         cite: "RSMo 516.240; 443.300"
@@ -5835,7 +5835,7 @@ states:
         confidence: high
         approved_by: null
         note: "Value kept at the exemptions_proposed.yaml cap ($15,000, the amount in force today). The quote is from the version the revisor shows as 'Effective - 01 Jan 2027'."
-        disagreement: "exemptions_proposed.yaml says the rise to $40,000 on 2027-01-01 is reported but signing is not confirmed. revisor.mo.gov now shows 513.475 at $40,000, effective 1-1-2027 (A.L. 2026 H.B. 1870 merged with S.B. 835 & 1111), so the change appears enacted; update the cap for 2027 (for Trey)."
+        disagreement: "exemptions_proposed.yaml says the rise to $40,000 on 2027-01-01 is reported but signing is not confirmed. revisor.mo.gov now shows 513.475 at $40,000, effective 1-1-2027 (A.L. 2026 H.B. 1870 merged with S.B. 835 & 1111), so the change appears enacted; update the cap for 2027 (for the buyer)."
       homestead_declaration_required:
         value: false
         cite: "RSMo 513.475"
@@ -5866,7 +5866,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No statute on surplus from a deed-of-trust trustee's sale was found (443.410 read: sale and 1-year redemption if the holder buys). 140.230 covers land 'sold for taxes or other debt by the sheriff or collector' (see tax_sale_surplus); whether it covers sheriff's execution sales is for Trey."
+        note: "No statute on surplus from a deed-of-trust trustee's sale was found (443.410 read: sale and 1-year redemption if the holder buys). 140.230 covers land 'sold for taxes or other debt by the sheriff or collector' (see tax_sale_surplus); whether it covers sheriff's execution sales is for the buyer."
       tax_sale_surplus:
         value: "Surplus paid into the county treasury, held up to 3 years (no payout until 90 days after redemption ends); paid first to former lienholders by priority, then to the former owner; unclaimed goes to the county school fund"
         cite: "RSMo 140.230.2"
@@ -6163,7 +6163,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No renewal statute found in ch. 9 or 13, title 25; the only route seen is an action upon the judgment within 10 years (27-2-201). Whether that action's new judgment carries a new lien is not stated. For Trey."
+        note: "No renewal statute found in ch. 9 or 13, title 25; the only route seen is an action upon the judgment within 10 years (27-2-201). Whether that action's new judgment carries a new lien is not stated. For the buyer."
       renewal_keeps_priority:
         value: null
         cite: null
@@ -6195,7 +6195,7 @@ states:
         quote: "When the commencement of an action is stayed by injunction or other order of the court or judge or statutory prohibition, the time of the continuance of the injunction or prohibition is not part of the time limited for the commencement of the action."
         confidence: medium
         approved_by: null
-        note: "Whether the bankruptcy automatic stay is a 'statutory prohibition' here, and whether this extends the 25-9-301 lien (not an action), is for Trey."
+        note: "Whether the bankruptcy automatic stay is a 'statutory prohibition' here, and whether this extends the 25-9-301 lien (not an action), is for the buyer."
       tolling_appeal:
         value: null
         cite: null
@@ -6357,7 +6357,7 @@ states:
         quote: "For a judgment docketed after August 1, 2021, the judgment is a lien on all the real property, except the homestead ... for twenty years from the time of docketing the judgment in the county in which it was rendered."
         confidence: high
         approved_by: null
-        note: "Subsection 2 covers judgments docketed 'before August 1, 2021' and subsection 3 those 'after August 1, 2021'; a judgment docketed on 2021-08-01 itself is not covered by either (28-20-35(2) says 'on or after'). For Trey."
+        note: "Subsection 2 covers judgments docketed 'before August 1, 2021' and subsection 3 those 'after August 1, 2021'; a judgment docketed on 2021-08-01 itself is not covered by either (28-20-35(2) says 'on or after'). For the buyer."
       judgment_enforceable_years:
         value: 20
         runs_from: "docketing (judgments docketed on or after 2021-08-01; then canceled of record); older judgments 10 years from entry, or 20 if renewed"
@@ -6382,7 +6382,7 @@ states:
         quote: "the entry and docketing of an affidavit of renewal of a judgment operates to continue the lien of the judgment to the extent of the balance due on said judgment as shown by the affidavit"
         confidence: medium
         approved_by: null
-        note: "'Continue' suggests the original lien persists, but priority is not addressed expressly. For Trey."
+        note: "'Continue' suggests the original lien persists, but priority is not addressed expressly. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -6398,7 +6398,7 @@ states:
         quote: "Beginning January 1, 2006, the interest is payable at a rate equal to the prime rate published in the Wall Street Journal on the first Monday in December of each year plus three percentage points rounded up to the next one-half percentage point and may not be compounded in any manner or form."
         confidence: high
         approved_by: null
-        note: "The text sets a rate 'in effect' each calendar year; whether a judgment's rate floats yearly or is fixed at entry is not stated (pre-2006 judgments keep the rate at entry). For Trey."
+        note: "The text sets a rate 'in effect' each calendar year; whether a judgment's rate floats yearly or is fixed at entry is not stated (pre-2006 judgments keep the rate at entry). For the buyer."
         disagreement: "research_notes debts_enforceability.md flagged this section as truncated ('a 12% branch'); full text read: 12% applied only through 2005-12-31."
       tolling_bankruptcy:
         value: "Time during which commencement of an action is stayed by injunction, court order or statutory prohibition is not counted (actions only)"
@@ -6407,7 +6407,7 @@ states:
         quote: "When the commencement of an action is stayed by injunction or other order of a court, or by a statutory prohibition, the time of the continuance of the stay is not a part of the time limited for the commencement of the action."
         confidence: medium
         approved_by: null
-        note: "Applies to commencing actions; no tolling of the 28-20-13 lien period found. Whether the bankruptcy stay is a 'statutory prohibition' here is for Trey."
+        note: "Applies to commencing actions; no tolling of the 28-20-13 lien period found. Whether the bankruptcy stay is a 'statutory prohibition' here is for the buyer."
       tolling_appeal:
         value: "No tolling found; on motion the clerk may note that a judgment is secured on appeal, and it then ceases to be a lien against good-faith purchasers and mortgagees during the appeal"
         cite: "N.D.C.C. 28-20-14"
@@ -6525,7 +6525,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "The former section on docketing U.S. court judgments (28-20-18) was repealed by S.L. 1969, ch. 294. ND's Uniform Federal Lien Registration Act (ch. 35-29) 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens', with real-property notices filed in the central indexing system for the county (35-29-02(2)). No current statute found on docketing federal money judgments; for Trey."
+        note: "The former section on docketing U.S. court judgments (28-20-18) was repealed by S.L. 1969, ch. 294. ND's Uniform Federal Lien Registration Act (ch. 35-29) 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens', with real-property notices filed in the central indexing system for the county (35-29-02(2)). No current statute found on docketing federal money judgments; for the buyer."
       religious_property_enforcement:
         value: "No statute limiting enforcement against church property found; a pew or seat in a house of worship and burial-ground lots are absolutely exempt from process, levy or sale"
         cite: "N.D.C.C. 28-22-02(2), (3)"
@@ -6569,7 +6569,7 @@ states:
         quote: "If execution is not sued out within five years after the date of entry of any judgment ... or if five years have intervened between the date of the last execution issued on such judgment and the time of suing out another writ of execution thereon, such judgment, and all taxable costs in the action in which such judgment was obtained, shall become dormant and shall cease to operate as a lien on the estate of the judgment debtor."
         confidence: high
         approved_by: null
-        note: "Separately, 25-1542: a judgment on which execution has not been 'taken out and levied' within 5 years after entry does not operate as a lien 'to the preference of any other bona fide judgment creditor or purchaser'. The two tests differ (issued vs issued and levied); for Trey."
+        note: "Separately, 25-1542: a judgment on which execution has not been 'taken out and levied' within 5 years after entry does not operate as a lien 'to the preference of any other bona fide judgment creditor or purchaser'. The two tests differ (issued vs issued and levied); for the buyer."
       judgment_enforceable_years:
         value: null
         cite: "Neb. Rev. Stat. 25-1515; 25-1420"
@@ -6593,7 +6593,7 @@ states:
         quote: "Orders reviving dormant judgments shall become liens upon the lands and tenements of the judgment debtor only when such order is entered on the judgment index in the same manner as an original judgment."
         confidence: medium
         approved_by: null
-        note: "Text read on the mirror. Whether timely execution alone preserves the original priority (25-1515) or levy is also needed (25-1542) is for Trey."
+        note: "Text read on the mirror. Whether timely execution alone preserves the original priority (25-1515) or levy is also needed (25-1542) is for the buyer."
       judgment_dormancy:
         value: "Dormant after 5 years without execution (from entry or the last execution); lien ceases; revival action within 10 years of dormancy"
         cite: "Neb. Rev. Stat. 25-1515; 25-1420"
@@ -6616,7 +6616,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No bankruptcy-specific tolling of the 5-year dormancy found. 25-1542 saves a lien where failure to levy was 'occasioned by appeal, proceedings in error, or injunction' (a bankruptcy stay is not named). For Trey."
+        note: "No bankruptcy-specific tolling of the 5-year dormancy found. 25-1542 saves a lien where failure to levy was 'occasioned by appeal, proceedings in error, or injunction' (a bankruptcy stay is not named). For the buyer."
       tolling_appeal:
         value: "Failure to execute and levy within 5 years caused by appeal, error proceedings, injunction or a sheriff vacancy does not defeat the lien, until 1 year after the disability ends; appellate judgments with a mandate keep the lien 5 years from the next district court term"
         cite: "Neb. Rev. Stat. 25-1542"
@@ -6632,7 +6632,7 @@ states:
         quote: "If the person departs from the state or absconds or conceals himself or herself after the cause of action accrues, the time of his or her absence or concealment shall not be computed as any part of the period within which the action must be brought."
         confidence: medium
         approved_by: null
-        note: "Applies to actions (e.g. a revivor action), not to the 25-1515 execution clock. For Trey."
+        note: "Applies to actions (e.g. a revivor action), not to the 25-1515 execution clock. For the buyer."
       tolling_death:
         value: null
         cite: null
@@ -6923,7 +6923,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "The fetch tool found no surplus provision in RSA 479 (power of sale: 479:23 report of sale, 479:25, 479:26). Not found; for Trey."
+        note: "The fetch tool found no surplus provision in RSA 479 (power of sale: 479:23 report of sale, 479:25, 479:26). Not found; for the buyer."
       tax_sale_surplus:
         value: "Municipality selling tax-deeded property pays excess proceeds to the owner(s) where there are no recorded lienholders and the owners are readily found; otherwise files a bill of interpleader within 60 days of the purchaser's settlement and the court decides; if no valid claims, the funds are decreed to the municipality"
         cite: "RSA 80:88"
@@ -6947,7 +6947,7 @@ states:
         quote: "This chapter applies only to federal tax liens and to other federal liens"
         confidence: medium
         approved_by: null
-        note: "The rest of 454-B:1 (which 'other federal liens') was not returned; in the uniform act it is liens filed like tax-lien notices. Whether it reaches a private creditor's federal judgment is for Trey."
+        note: "The rest of 454-B:1 (which 'other federal liens') was not returned; in the uniform act it is liens filed like tax-lien notices. Whether it reaches a private creditor's federal judgment is for the buyer."
       religious_property_enforcement:
         value: "No court-approval statute found; a conveyance of church lands needs the church's consent; one pew and one burial lot are exempt from attachment"
         cite: "RSA 306:7; 511:2 XIV, XV"
@@ -6955,7 +6955,7 @@ states:
         quote: "No conveyance of the lands of a church shall be effectual to pass the same without the consent of the church"
         confidence: medium
         approved_by: null
-        note: "511:2 XIV: 'The debtor's interest in one pew in any meetinghouse'; XV: 'The debtor's interest in one lot or right of burial in any cemetery.' Whether 306:7 limits an involuntary execution sale is for Trey. Searched RSA 306 (Religious Societies) and 511:2; cemetery title XXVI not read."
+        note: "511:2 XIV: 'The debtor's interest in one pew in any meetinghouse'; XV: 'The debtor's interest in one lot or right of burial in any cemetery.' Whether 306:7 limits an involuntary execution sale is for the buyer. Searched RSA 306 (Religious Societies) and 511:2; cemetery title XXVI not read."
       admin_judgment_assignment:
         value: null
         cite: null
@@ -6985,7 +6985,7 @@ states:
         note: "39-1-7: 'Transcripts of judgments shall be recorded in the county clerk's records.' Magistrate-court judgments not checked. lawserver mirror (2024)."
       judgment_lien_years:
         value: 14
-        runs_from: "date of judgment (reading 'fourteen years thereof' as from the judgment; for Trey)"
+        runs_from: "date of judgment (reading 'fourteen years thereof' as from the judgment; for the buyer)"
         cite: "NMSA 1978, 39-1-6; 37-1-2"
         url: "https://www.lawserver.com/law/state/new-mexico/nm-statutes/new_mexico_statutes_39-1-6"
         quote: "Judgment shall be enforced for not more than fourteen years thereof."
@@ -7024,7 +7024,7 @@ states:
         quote: "An execution may issue at any time, on behalf of anyone interested in a judgment, within seven years after the rendition or revival of the judgment."
         confidence: low
         approved_by: null
-        note: "No dormancy statute found; whether failure to issue execution within 7 years affects the lien is not stated. For Trey."
+        note: "No dormancy statute found; whether failure to issue execution within 7 years affects the lien is not stated. For the buyer."
       judgment_interest_basis:
         value: "8.75% per year from entry; contract rate (no higher than the instrument's) on a written instrument; 15% if based on tortious conduct, bad faith or intentional or willful acts; state and political subdivisions exempt"
         cite: "NMSA 1978, 56-8-4(A), (D)"
@@ -7040,7 +7040,7 @@ states:
         quote: "When the commencement of any action shall be stayed or prevented by injunction order or other lawful proceeding, the time such injunction order or proceeding shall continue in force shall not be counted in computing the period of limitation."
         confidence: medium
         approved_by: null
-        note: "Whether the automatic stay is an 'other lawful proceeding' and whether 37-1-12 extends the 37-1-2 cap (which says 'and not afterward') is for Trey. 2007 S.B. 892 proposed express bankruptcy tolling of 37-1-2; current 37-1-2 has no such clause."
+        note: "Whether the automatic stay is an 'other lawful proceeding' and whether 37-1-12 extends the 37-1-2 cap (which says 'and not afterward') is for the buyer. 2007 S.B. 892 proposed express bankruptcy tolling of 37-1-2; current 37-1-2 has no such clause."
       tolling_appeal:
         value: "Lien is void once a supersedeas bond on appeal is approved and filed"
         cite: "NMSA 1978, 39-1-6"
@@ -7056,7 +7056,7 @@ states:
         quote: "If, at any time after the incurring of an indebtedness or liability or the accrual of a cause of action against him or the entry of judgment against him in this state, a debtor shall have been or shall be absent from or out of the state or concealed within the state, the time during which he may have been or may be out of or absent from the state or may have concealed or may conceal himself within the state shall not be included in computing any of the periods of limitation above provided."
         confidence: medium
         approved_by: null
-        note: "Text expressly covers time after 'entry of judgment', but 37-1-2's last sentence caps revived judgments at 14 years from the original; how the two interact is for Trey. lawserver mirror (2024)."
+        note: "Text expressly covers time after 'entry of judgment', but 37-1-2's last sentence caps revived judgments at 14 years from the original; how the two interact is for the buyer. lawserver mirror (2024)."
       tolling_death:
         value: "If the person entitled to sue dies within the last year of the limitation period, representatives have 1 year after death"
         cite: "NMSA 1978, 37-1-11"
@@ -7194,7 +7194,7 @@ states:
         quote: "a judgment creditor who records a judgment or decree for the purpose of creating a lien upon the real property of the judgment debtor pursuant to subsection 2 shall record at that time an affidavit of judgment stating"
         confidence: high
         approved_by: null
-        note: "The statute does not say what happens to the lien if the affidavit is missing. For Trey."
+        note: "The statute does not say what happens to the lien if the affidavit is missing. For the buyer."
       judgment_lien_years:
         value: 6
         runs_from: "docketing of the judgment; continued by each renewal"
@@ -7228,7 +7228,7 @@ states:
         quote: "is continued each time the judgment or decree is renewed"
         confidence: low
         approved_by: null
-        note: "'Continued' suggests the same lien carries on, but the statute does not mention priority. For Trey."
+        note: "'Continued' suggests the same lien carries on, but the statute does not mention priority. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -7252,7 +7252,7 @@ states:
         quote: "The time during which the execution of the judgment is suspended by appeal, action of the court or defendant must not be counted in computing the time of expiration."
         confidence: medium
         approved_by: null
-        note: "11.350: 'When the commencement of one action shall be stayed by injunction or statutory prohibition, the time of the continuance of the injunction or prohibition shall not be part of the time limited'. Whether a bankruptcy stay is 'action of the court' or a 'statutory prohibition' is for Trey."
+        note: "11.350: 'When the commencement of one action shall be stayed by injunction or statutory prohibition, the time of the continuance of the injunction or prohibition shall not be part of the time limited'. Whether a bankruptcy stay is 'action of the court' or a 'statutory prohibition' is for the buyer."
       tolling_appeal:
         value: "Time execution is suspended by appeal is not counted toward lien expiry; but a stay on appeal secured by a sufficient undertaking ends the lien"
         cite: "Nev. Rev. Stat. 17.150(2)(a)"
@@ -7275,7 +7275,7 @@ states:
         quote: "That no real estate of a deceased person shall be liable for the debts of the deceased person other than recorded encumbrances, unless letters testamentary or of administration be granted within 3 years from the date of the death of such decedent"
         confidence: high
         approved_by: null
-        note: "Whether a recorded judgment lien is a 'recorded encumbrance' here is for Trey. 17.140: a judgment entered after a party dies post-verdict 'shall not be a lien on the real property of the deceased party'."
+        note: "Whether a recorded judgment lien is a 'recorded encumbrance' here is for the buyer. 17.140: a judgment entered after a party dies post-verdict 'shall not be a lien on the real property of the deceased party'."
       old_mortgage_expiry:
         value: "Mortgage or deed of trust lien terminates 10 years after the secured debt becomes wholly due under its terms or a recorded extension; debt then conclusively presumed paid"
         cite: "Nev. Rev. Stat. 106.240"
@@ -7283,7 +7283,7 @@ states:
         quote: "shall at the expiration of 10 years after the debt secured by the mortgage or deed of trust according to the terms thereof or any recorded written extension thereof become wholly due, terminate, and it shall be conclusively presumed that the debt has been regularly satisfied and the lien discharged"
         confidence: high
         approved_by: null
-        note: "Whether acceleration makes the debt 'wholly due' is case law (not read). For Trey."
+        note: "Whether acceleration makes the debt 'wholly due' is case law (not read). For the buyer."
       tenancy_by_entirety_exists:
         value: false
         cite: null
@@ -7323,7 +7323,7 @@ states:
         quote: "The selection must be made by either spouse, or both of them, or the single person, declaring an intention in writing to claim the property as a homestead."
         confidence: medium
         approved_by: null
-        note: "115.020(3): the declaration 'must be signed ... and acknowledged and recorded as conveyances affecting real property are required to be acknowledged and recorded'. A dwelling on land the debtor does not own is exempt to $605,000 under 21.090(1)(m) without a declaration in the text read. Effect of a declaration recorded after the judgment lien is case law (not read). For Trey."
+        note: "115.020(3): the declaration 'must be signed ... and acknowledged and recorded as conveyances affecting real property are required to be acknowledged and recorded'. A dwelling on land the debtor does not own is exempt to $605,000 under 21.090(1)(m) without a declaration in the text read. Effect of a declaration recorded after the judgment lien is case law (not read). For the buyer."
       hoa_superpriority:
         value: "Yes: 9 months of budgeted common-expense assessments before the notice of default, plus association charges under 116.310312 and capped collection costs, rank ahead of the first security interest (never less than 6 months if Fannie/Freddie rules require less)"
         cite: "Nev. Rev. Stat. 116.3116(3)"
@@ -7331,7 +7331,7 @@ states:
         quote: "The unpaid amount of assessments, not to exceed an amount equal to assessments for common expenses based on the periodic budget adopted by the association pursuant to NRS 116.3115 which would have become due in the absence of acceleration during the 9 months immediately preceding the date on which the notice of default and election to sell is recorded"
         confidence: high
         approved_by: null
-        note: "Associations can foreclose nonjudicially (NRS 116.31162 et seq., not read); the effect of an association sale on a first deed of trust is case law (SFR Investments v. U.S. Bank, Nev. 2014; not read). For Trey."
+        note: "Associations can foreclose nonjudicially (NRS 116.31162 et seq., not read); the effect of an association sale on a first deed of trust is case law (SFR Investments v. U.S. Bank, Nev. 2014; not read). For the buyer."
       mechanics_lien_enforcement_deadline:
         value: "Action within 6 months after recording the notice of lien, unless extended by a recorded written agreement signed within the 6 months (one extension only)"
         cite: "Nev. Rev. Stat. 108.233(1)"
@@ -7354,7 +7354,7 @@ states:
         quote: "If no claim is made for the excess proceeds within 1 year after the deed given by the county treasurer is recorded, the county treasurer shall pay"
         confidence: high
         approved_by: null
-        note: "The persons in 361.585(4) (lienholders and the former owner) were not read. Whether the county's $300 + 10% retention is affected by Tyler v. Hennepin County (2023) is for Trey."
+        note: "The persons in 361.585(4) (lienholders and the former owner) were not read. Whether the county's $300 + 10% retention is affected by Tyler v. Hennepin County (2023) is for the buyer."
       judgment_assignment:
         value: "A judgment creditor's successor in interest may renew the judgment; the renewal affidavit must state the source and succession of the successor's title"
         cite: "Nev. Rev. Stat. 17.214(1)(a)(1)"
@@ -7414,7 +7414,7 @@ states:
         quote: "To extend a judgment lien beyond the initial or any subsequent statutory period, prior to the expiration of such period, a certified copy of one of the following must be filed and indexed in the same manner as judgments in the office of the county clerk"
         confidence: medium
         approved_by: null
-        note: "The lien statute (706) does not state a number of years; the 5 years comes from 735 (judgment unenforceable after 5 years without an enforcement act) read with 759(C). Treating the lien period as 5 years is a reading for Trey. Matches sol_proposed.yaml."
+        note: "The lien statute (706) does not state a number of years; the 5 years comes from 735 (judgment unenforceable after 5 years without an enforcement act) read with 759(C). Treating the lien period as 5 years is a reading for the buyer. Matches sol_proposed.yaml."
       judgment_enforceable_years:
         value: 5
         runs_from: "filing of the judgment, or the last execution, renewal notice, garnishment summons or income assignment"
@@ -7438,7 +7438,7 @@ states:
         quote: "To extend a judgment lien beyond the initial or any subsequent statutory period"
         confidence: low
         approved_by: null
-        note: "759(C) speaks of extending the lien, which suggests continuity, but no text read states the priority date of an extended lien (for Trey)."
+        note: "759(C) speaks of extending the lien, which suggests continuity, but no text read states the priority date of an extended lien (for the buyer)."
       judgment_dormancy:
         value: "Judgment becomes unenforceable and of no effect after 5 years without an execution, renewal notice, garnishment summons or income assignment"
         cite: "12 O.S. 735(B)"
@@ -7469,7 +7469,7 @@ states:
         quote: "a party may obtain a stay of the enforcement of a judgment, decree or final order: 1. While a posttrial motion is pending; 2. During the time in which an appeal may be commenced in any court in or outside of this state; or 3. While an appeal is pending in any court in or outside of this state."
         confidence: medium
         approved_by: null
-        note: "Whether a stayed judgment can go dormant under 735 is for Trey."
+        note: "Whether a stayed judgment can go dormant under 735 is for the buyer."
       tolling_debtor_absence:
         value: "Absence or concealment is not counted, unless long-arm, substituted or publication service could reach the defendant"
         cite: "12 O.S. 98"
@@ -7477,7 +7477,7 @@ states:
         quote: "If, after a cause of action accrues against a person and that person leaves the state or conceals himself, the time of his absence or concealment shall not be computed as any part of the period within which the action must be brought."
         confidence: high
         approved_by: null
-        note: "General limitations rule for commencing actions; whether it reaches the 735 dormancy period is for Trey."
+        note: "General limitations rule for commencing actions; whether it reaches the 735 dormancy period is for the buyer."
       tolling_death:
         value: "Plaintiff's death: substitution any time before dormancy, and delay does not affect the judgment lien; defendant's death: the judgment is filed with the representative as a claim"
         cite: "12 O.S. 1081(b)-(c)"
@@ -7554,7 +7554,7 @@ states:
         quote: "the sheriff or other officer shall, on demand, pay the balance to the defendant in execution"
         confidence: medium
         approved_by: null
-        note: "Covers sheriff's sales on execution; whether it governs mortgage foreclosure sales (sold under the same chapter) and junior lienholders' claims is for Trey."
+        note: "Covers sheriff's sales on execution; whether it governs mortgage foreclosure sales (sold under the same chapter) and junior lienholders' claims is for the buyer."
       tax_sale_surplus:
         value: "County resale: excess proceeds (after Tax Commission liabilities) are held for the record owner for 1 year, then go to the county resale property fund; assignment of the right on or after the resale date is invalid"
         cite: "68 O.S. 3131"
@@ -7577,7 +7577,7 @@ states:
         quote: "judgments of courts of record of the United States not subject to the registration procedures of the Uniform Federal Lien Registration Act"
         confidence: high
         approved_by: null
-        note: "68 O.S. 3402: the UFLRA 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens'; real property notices go to the county clerk (3403). Which federal judgments fall under the UFLRA is for Trey."
+        note: "68 O.S. 3402: the UFLRA 'applies only to federal tax liens and to other federal liens notices of which ... are required or permitted to be filed in the same manner as notices of federal tax liens'; real property notices go to the county clerk (3403). Which federal judgments fall under the UFLRA is for the buyer."
       religious_property_enforcement:
         value: "No statute limiting creditor enforcement against church property found; cemetery lots held for burial are exempt from forced sale"
         cite: "31 O.S. 1(A)(4); 18 O.S. 562"
@@ -7647,7 +7647,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "18.182 extends the 'judgment remedies' without saying whether the lien's original rank continues. For Trey."
+        note: "18.182 extends the 'judgment remedies' without saying whether the lien's original rank continues. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -7748,7 +7748,7 @@ states:
         quote: "Notwithstanding the priority established for a lien for unpaid assessments and interest under subsection (1) of this section, the lien shall also be prior to the lien of a first mortgage or trust deed of record for the unit and the undivided interest in the common elements, if: (a) The association of unit owners for the condominium in which the unit is located has given the lender under the mortgage or trust deed 90 days prior written notice that the owner of the unit is in default in payment of an assessment."
         confidence: high
         approved_by: null
-        note: "Planned communities (94.709(1)): prior to 'a homestead exemption and all other liens or encumbrances upon the lot except: (a) Tax and assessment liens; and (b) A first mortgage or trust deed of record.' No amount cap on the condominium priority was seen in the text read; for Trey."
+        note: "Planned communities (94.709(1)): prior to 'a homestead exemption and all other liens or encumbrances upon the lot except: (a) Tax and assessment liens; and (b) A first mortgage or trust deed of record.' No amount cap on the condominium priority was seen in the text read; for the buyer."
       mechanics_lien_enforcement_deadline:
         value: "Suit within 120 days after the claim of lien is filed (or 120 days after a stated extended-payment period ends, never beyond 2 years from filing)"
         cite: "Or. Rev. Stat. 87.055"
@@ -7786,7 +7786,7 @@ states:
         quote: "A certified copy of any foreign judgment authenticated in accordance with the Act of Congress or the statutes of this state shall be recorded in the County Clerk Lien Record of any county other than the county in which the judgment is originally filed, in order to become a lien upon the real property of the judgment debtor in that county as provided in ORS 18.152."
         confidence: medium
         approved_by: null
-        note: "24.105 defines 'foreign judgment' to include 'Any judgment, decree or order of a court of the United States'. Whether a federal judgment can also be recorded directly under 18.152 without filing under 24.115 is not stated. Oregon's Uniform Federal Tax Lien Registration Act (ORS 87.806-87.855) covers 'federal tax liens or other federal liens' noticed by federal officials, not judgments generally. For Trey."
+        note: "24.105 defines 'foreign judgment' to include 'Any judgment, decree or order of a court of the United States'. Whether a federal judgment can also be recorded directly under 18.152 without filing under 24.115 is not stated. Oregon's Uniform Federal Tax Lien Registration Act (ORS 87.806-87.855) covers 'federal tax liens or other federal liens' noticed by federal officials, not judgments generally. For the buyer."
       religious_property_enforcement:
         value: "No statute found limiting enforcement against church property; burial lots sold by a nonprofit cemetery or crematory corporation are exempt from execution, attachment or other lien while used for burial"
         cite: "Or. Rev. Stat. 97.675"
@@ -7814,7 +7814,7 @@ states:
         confidence: high
         approved_by: null
         note: "The judgment is not a lien by itself; filing a copy of the execution in the city/town land evidence records is the levy, and 9-26-33 calls a recorded levy a 'lien' that lasts until 20 years from judgment. That matches E (recorded execution). Pre-judgment attachment of land is also possible and gives priority from the attachment (9-26-30, -31). Scope is the city or town."
-        disagreement: "sol_proposed.yaml codes RI as X ('Execution levied/recorded in land evidence records'). The statute text supports E. For Trey."
+        disagreement: "sol_proposed.yaml codes RI as X ('Execution levied/recorded in land evidence records'). The statute text supports E. For the buyer."
       judgment_lien_creation:
         value: "Officer files a copy of the execution with his doings and a description of the land with the recorder of deeds or city/town clerk where the land lies; the filing is the levy. Priority goes to the first attachment, or if none, the first levy"
         cite: "R.I. Gen. Laws 9-26-14; 9-26-31"
@@ -7972,7 +7972,7 @@ states:
         quote: "rendering and paying the surplus of the proceeds of sale, if any there be, over and above the amounts so to be retained"
         confidence: high
         approved_by: null
-        note: "Junior lienholders' claims to surplus are not addressed in the words read; for Trey."
+        note: "Junior lienholders' claims to surplus are not addressed in the words read; for the buyer."
       tax_sale_surplus:
         value: "Sale without foreclosure (44-9-36): surplus is deposited with the city or town treasurer for the person entitled if demanded within 5 years, otherwise it goes to the city or town. No surplus provision found for ordinary collector's tax sales and foreclosure of redemption"
         cite: "R.I. Gen. Laws 44-9-37"
@@ -7980,7 +7980,7 @@ states:
         quote: "the balance shall be deposited with the city or town treasurer to be paid to the person entitled to it if demanded within five (5) years, otherwise it shall enure to the city or town"
         confidence: medium
         approved_by: null
-        note: "Checked 44-9-8.2, -12, -18, -24, -30, -34 for 'surplus', 'excess', 'equity': none. Any post-Tyler (2023) amendment elsewhere was not found. For Trey."
+        note: "Checked 44-9-8.2, -12, -18, -24, -30, -34 for 'surplus', 'excess', 'equity': none. Any post-Tyler (2023) amendment elsewhere was not found. For the buyer."
       judgment_assignment:
         value: null
         cite: null
@@ -7996,7 +7996,7 @@ states:
         quote: "to receive, file and index any and all notices of liens in favor of the United States for taxes due the United States, and of other liens notices of which under any act of congress or any regulation adopted pursuant thereto are required or permitted to be filed"
         confidence: medium
         approved_by: null
-        note: "Under 1962 a federal judgment would reach RI land as a state one does, by recorded execution levy (9-26-14). Whether 34-34-1 covers a private creditor's federal judgment is for Trey."
+        note: "Under 1962 a federal judgment would reach RI land as a state one does, by recorded execution levy (9-26-14). Whether 34-34-1 covers a private creditor's federal judgment is for the buyer."
       religious_property_enforcement:
         value: "No statute found limiting enforcement against church property or requiring court approval to sell it; one burial lot or right of burial is exempt from attachment"
         cite: "R.I. Gen. Laws 9-26-4(5)"
@@ -8057,7 +8057,7 @@ states:
         quote: "The entry and docketing of an affidavit of renewal of a judgment shall operate to continue the lien of the judgment to the extent of the balance due on the judgment as shown by the affidavit on all real property, except the homestead ... for a period of ten years from the time of the docketing of such affidavit."
         confidence: high
         approved_by: null
-        note: "15-16-33 allows renewal 'at any time prior to the expiration of ten years from the first docketing'; it does not say whether a second renewal is possible. For Trey."
+        note: "15-16-33 allows renewal 'at any time prior to the expiration of ten years from the first docketing'; it does not say whether a second renewal is possible. For the buyer."
       renewal_keeps_priority:
         value: "Renewal 'continues' the lien to the extent of the balance shown in the affidavit"
         cite: "SDCL 15-16-35"
@@ -8065,7 +8065,7 @@ states:
         quote: "shall operate to continue the lien of the judgment to the extent of the balance due on the judgment as shown by the affidavit"
         confidence: medium
         approved_by: null
-        note: "Priority not addressed expressly; 15-16-34 gives the affidavit 'a current filing date'. For Trey."
+        note: "Priority not addressed expressly; 15-16-34 gives the affidavit 'a current filing date'. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -8153,7 +8153,7 @@ states:
         confidence: high
         approved_by: null
         note: "Kind unlimited per exemptions_proposed.yaml. 43-31-4: 'If within a town plat the homestead must not exceed one acre in extent, and if not within a town plat, it must not embrace in the aggregate more than one hundred sixty acres.' Sale proceeds exempt to $100,000 for 1 year (43-45-3(2))."
-        disagreement: "exemptions_proposed.yaml reads '($170,000 if 70+)' as a cap on the creditor exemption. 43-45-3 (amended SL 2025, ch 185) says 'The exemption is limited to one hundred seventy thousand dollars for a homestead of a person seventy years of age or older'; 43-31-1 uses $170,000 for the 70+ exemption from sale for taxes. Whether the 70+ limit caps the creditor exemption is ambiguous; for Trey."
+        disagreement: "exemptions_proposed.yaml reads '($170,000 if 70+)' as a cap on the creditor exemption. 43-45-3 (amended SL 2025, ch 185) says 'The exemption is limited to one hundred seventy thousand dollars for a homestead of a person seventy years of age or older'; 43-31-1 uses $170,000 for the 70+ exemption from sale for taxes. Whether the 70+ limit caps the creditor exemption is ambiguous; for the buyer."
       homestead_declaration_required:
         value: false
         cite: "SDCL 43-31-6"
@@ -8252,7 +8252,7 @@ states:
         quote: "Once a judgment lien is created by registration as provided in § 25-5-101 (b) , it will last for the time remaining in a ten-year period from the date of final judgment entry in the court clerk's office."
         confidence: medium
         approved_by: null
-        note: "Applies to liens registered on or after May 17, 2000 (25-5-105(b)). No text read says the lien is extended when the judgment is extended under Rule 69.04 (for Trey). 2024 mirror."
+        note: "Applies to liens registered on or after May 17, 2000 (25-5-105(b)). No text read says the lien is extended when the judgment is extended under Rule 69.04 (for the buyer). 2024 mirror."
       judgment_enforceable_years:
         value: 10
         runs_from: "accrual (entry of judgment); extendable by motion for further 10-year periods"
@@ -8277,7 +8277,7 @@ states:
         quote: "in no event shall any judgment lien which had expired on or before May 17, 2000, be deemed to be revived by such registration"
         confidence: low
         approved_by: null
-        note: "No text read on whether an extended judgment keeps or regains its lien or priority; the lien runs only for the remainder of 10 years from entry (25-5-105(a)). For Trey."
+        note: "No text read on whether an extended judgment keeps or regains its lien or priority; the lien runs only for the remainder of 10 years from entry (25-5-105(a)). For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -8301,7 +8301,7 @@ states:
         quote: "When the commencement of an action is stayed by injunction , the time of the continuance of the injunction is not to be counted."
         confidence: low
         approved_by: null
-        note: "Bankruptcy is not named; whether the automatic stay counts as an injunction, and whether this reaches the 25-5-105 lien, is for Trey. 2024 mirror."
+        note: "Bankruptcy is not named; whether the automatic stay counts as an injunction, and whether this reaches the 25-5-105 lien, is for the buyer. 2024 mirror."
       tolling_appeal:
         value: "If the judgment is appealed, the 25-5-105 period runs from the final determination of the case"
         cite: "Tenn. Code Ann. 25-5-106"
@@ -8309,7 +8309,7 @@ states:
         quote: "If an appeal is taken from any judgment for which the lien provided by this chapter would apply, the time for sale provided in § 25-5-105 shall commence upon the final determination of such case."
         confidence: medium
         approved_by: null
-        note: "25-5-106 speaks of 'the time for sale' while current 25-5-105 speaks of lien duration; how they fit is for Trey. 2024 mirror."
+        note: "25-5-106 speaks of 'the time for sale' while current 25-5-105 speaks of lien duration; how they fit is for the buyer. 2024 mirror."
       tolling_debtor_absence:
         value: "Time the person liable is absent from or resides out of the state is not counted"
         cite: "Tenn. Code Ann. 28-1-111"
@@ -8333,7 +8333,7 @@ states:
         quote: "liens of mortgages, deeds of trust, and assignments of realty executed to secure debts, shall be barred, and the liens discharged, unless suits to enforce the same be brought within ten (10) years from the maturity of the debt"
         confidence: medium
         approved_by: null
-        note: "Whether exercising a power of sale counts as a 'suit' is for Trey. 2024 mirror."
+        note: "Whether exercising a power of sale counts as a 'suit' is for the buyer. 2024 mirror."
       tenancy_by_entirety_exists:
         value: true
         cite: "Tenn. Code Ann. 36-3-505"
@@ -8357,7 +8357,7 @@ states:
         quote: "\"Community property\" means property owned by a community property trust during the marriage of the settlor spouses"
         confidence: medium
         approved_by: null
-        note: "Not a community property state by default; spouses may opt in through a community property trust (Tennessee Community Property Trust Act, ch. 35-17). Whether to treat trust property differently is for Trey. 2024 mirror."
+        note: "Not a community property state by default; spouses may opt in through a community property trust (Tennessee Community Property Trust Act, ch. 35-17). Whether to treat trust property differently is for the buyer. 2024 mirror."
       homestead_exemption:
         value: 35000
         cite: "Tenn. Code Ann. 26-2-301(a)"
@@ -8421,7 +8421,7 @@ states:
         quote: "Notices of liens for taxes or other obligations payable to the United States , and certificates discharging and notices affecting such liens, including certificates of redemption relating to the liens, shall be recorded in the office of the register of deeds"
         confidence: low
         approved_by: null
-        note: "66-21-201 (federal lien recording) covers notices of liens for obligations payable to the United States; it does not mention judgments. Whether a federal court is a 'court of record' under 25-5-101 is for Trey. 2024 mirror."
+        note: "66-21-201 (federal lien recording) covers notices of liens for obligations payable to the United States; it does not mention judgments. Whether a federal court is a 'court of record' under 25-5-101 is for the buyer. 2024 mirror."
       religious_property_enforcement:
         value: "No statute limiting enforcement against church property found; a family cemetery up to one acre, burial lots and mausoleum spaces are exempt from execution and attachment"
         cite: "Tenn. Code Ann. 26-2-305"
@@ -8437,7 +8437,7 @@ states:
         quote: "A municipality may collect a fine levied pursuant to this section by any legal means available to a municipality to collect any other fine, judgment or debt."
         confidence: low
         approved_by: null
-        note: "Municipal Administrative Hearing Officer Act (6-54-1001 ff.; 1004, 1009, 1013 and 1016 read). Whether 'any legal means' includes sale is for Trey. Memphis and Nashville codes not read. 2024 mirror."
+        note: "Municipal Administrative Hearing Officer Act (6-54-1001 ff.; 1004, 1009, 1013 and 1016 read). Whether 'any legal means' includes sale is for the buyer. Memphis and Nashville codes not read. 2024 mirror."
   UT:
     name: "Utah"
     rules:
@@ -8490,7 +8490,7 @@ states:
         quote: "Entry of an order renewing a judgment: (i) maintains the date of the original judgment; (ii) maintains the priority of collection of the judgment; and (iii) except as explicitly provided otherwise by law or contract, begins anew the time limitation for an action upon the judgment."
         confidence: high
         approved_by: null
-        note: "'Priority of collection' is the statute's phrase; whether it preserves lien rank against intervening buyers is for Trey."
+        note: "'Priority of collection' is the statute's phrase; whether it preserves lien rank against intervening buyers is for the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -8515,7 +8515,7 @@ states:
         quote: "unless enforcement of the judgment is stayed in accordance with law"
         confidence: low
         approved_by: null
-        note: "Whether a bankruptcy stay suspends the 8 years (vs. ending the judgment's continuation) is not stated. For Trey. See federal.bankruptcy_stay_extension."
+        note: "Whether a bankruptcy stay suspends the 8 years (vs. ending the judgment's continuation) is not stated. For the buyer. See federal.bankruptcy_stay_extension."
       tolling_appeal:
         value: "On appeal, depositing sufficient security lets the court terminate the judgment lien and give the creditor a perfected lien on the deposit as of the judgment date; 8-year period subject to stays 'in accordance with law'"
         cite: "Utah Code 78B-5-202(5)(b)"
@@ -8704,7 +8704,7 @@ states:
         quote: "The clerk of the court shall index the certificate in both names in the index of the judgment lien book and give reference to the book and page in which the original lien is recorded."
         confidence: low
         approved_by: null
-        note: "The certificate extends the limitations period of the original docketed judgment (no new judgment), which suggests the original lien date continues; the text does not state priority. For Trey."
+        note: "The certificate extends the limitations period of the original docketed judgment (no new judgment), which suggests the original lien date continues; the text does not state priority. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -8727,7 +8727,7 @@ states:
         quote: "When the filing of an action is obstructed by a defendant's (i) filing a petition in bankruptcy or filing a petition for an extension or arrangement under the United States Bankruptcy Act or (ii) using any other direct or indirect means to obstruct the filing of an action, then the time that such obstruction has continued shall not be counted"
         confidence: medium
         approved_by: null
-        note: "8.01-251(D): 'any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted. §§ 8.01-230 et seq., 8.01-247 and 8.01-256 shall apply'. The official text cross-references 8.01-230 et seq. (not 8.01-229 by number); whether 8.01-229(D) applies to judgment enforcement is for Trey."
+        note: "8.01-251(D): 'any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted. §§ 8.01-230 et seq., 8.01-247 and 8.01-256 shall apply'. The official text cross-references 8.01-230 et seq. (not 8.01-229 by number); whether 8.01-229(D) applies to judgment enforcement is for the buyer."
       tolling_appeal:
         value: "Time during which the right to execution is suspended by the judgment's terms or by legal process (e.g. a suspending bond) is omitted"
         cite: "Va. Code 8.01-251(D)"
@@ -8735,7 +8735,7 @@ states:
         quote: "any time during which the right to sue out execution on the judgment is suspended by the terms thereof, or by legal process, shall be omitted"
         confidence: medium
         approved_by: null
-        note: "Whether a particular appeal stay is 'legal process' is for Trey."
+        note: "Whether a particular appeal stay is 'legal process' is for the buyer."
       tolling_debtor_absence:
         value: null
         cite: null
@@ -8828,7 +8828,7 @@ states:
         confidence: high
         approved_by: null
         note: "'within two years after the date of confirmation of such sale, then such amount ... shall be paid by the clerk of the court ... to the county, city, or town'."
-        disagreement: "Forfeiture of unclaimed surplus after 2 years may be open to challenge under Tyler v. Hennepin County (2023); for Trey."
+        disagreement: "Forfeiture of unclaimed surplus after 2 years may be open to challenge under Tyler v. Hennepin County (2023); for the buyer."
       judgment_assignment:
         value: "Written assignment (acknowledged, or signed and attested by two witnesses) recorded as a separate instrument referencing the docket page; then executions issue in the assignee's name"
         cite: "Va. Code 8.01-452; 8.01-446.1"
@@ -8852,7 +8852,7 @@ states:
         quote: "may file their petition in the circuit court of the county or the city wherein the land, or the greater part thereof held by them as trustees, lies, or before the judge of such court in vacation, asking leave to sell, encumber, extend encumbrances, improve, make a gift of, or exchange the land"
         confidence: medium
         approved_by: null
-        note: "57-15 governs voluntary sales and encumbrances by trustees; it says nothing about a creditor's execution sale. Whether a judgment creditor of a trustee-held church needs the 57-15 order is for Trey. 34-26(3) exempts '(i) A lot in a burial ground' for a householder debtor."
+        note: "57-15 governs voluntary sales and encumbrances by trustees; it says nothing about a creditor's execution sale. Whether a judgment creditor of a trustee-held church needs the 57-15 order is for the buyer. 34-26(3) exempts '(i) A lot in a burial ground' for a householder debtor."
       admin_judgment_assignment:
         value: null
         cite: null
@@ -8911,7 +8911,7 @@ states:
         quote: "The renewed or revived judgment shall relate back to the date on which the original lien was first recorded if a copy of the complaint to renew the judgment was recorded in the land records where the property lies within eight years after the rendition of the judgment"
         confidence: high
         approved_by: null
-        note: "'Relate back' is the statute's word; the priority effect is for Trey."
+        note: "'Relate back' is the statute's word; the priority effect is for the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -8935,7 +8935,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No bankruptcy tolling found in 12 V.S.A. ch. 23 or ch. 113. 12 V.S.A. 556 excludes time an action is 'stayed by injunction' (whether that reaches a bankruptcy stay is for Trey)."
+        note: "No bankruptcy tolling found in 12 V.S.A. ch. 23 or ch. 113. 12 V.S.A. 556 excludes time an action is 'stayed by injunction' (whether that reaches a bankruptcy stay is for the buyer)."
       tolling_appeal:
         value: null
         cite: null
@@ -9038,7 +9038,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No provision returning tax-sale surplus to the owner found in 32 V.S.A. ch. 133 (full chapter searched for 'surplus', 'excess', 'overplus'; only 4698 on tax bills). The collector sells the property to pay taxes and costs (5254), the owner may redeem within 1 year (5260), then the collector's deed issues (5261). Post-Tyler status for Trey."
+        note: "No provision returning tax-sale surplus to the owner found in 32 V.S.A. ch. 133 (full chapter searched for 'surplus', 'excess', 'overplus'; only 4698 on tax bills). The collector sells the property to pay taxes and costs (5254), the owner may redeem within 1 year (5260), then the collector's deed issues (5261). Post-Tyler status for the buyer."
       judgment_assignment:
         value: null
         cite: null
@@ -9054,7 +9054,7 @@ states:
         quote: "Notices of liens upon real or personal property for taxes or other obligations payable to the United States of America, certificates and notices affecting the liens, and certificates discharging the liens shall be filed in the office of the town clerk of the town in this State within which the property subject to the lien is situated."
         confidence: medium
         approved_by: null
-        note: "9 V.S.A. 2051 is about obligations payable to the U.S., not private judgments. Whether 2901 reaches a federal judgment directly is for Trey."
+        note: "9 V.S.A. 2051 is about obligations payable to the U.S., not private judgments. Whether 2901 reaches a federal judgment directly is for the buyer."
       religious_property_enforcement:
         value: "No statute found"
         cite: null
@@ -9124,7 +9124,7 @@ states:
         quote: "A lien based upon an underlying judgment continues in force for an additional ten-year period"
         confidence: low
         approved_by: null
-        note: "'Continues in force' suggests the same lien carries on, but priority is not mentioned. For Trey."
+        note: "'Continues in force' suggests the same lien carries on, but priority is not mentioned. For the buyer."
       judgment_dormancy:
         value: null
         cite: null
@@ -9148,7 +9148,7 @@ states:
         quote: "When the commencement of an action is stayed by injunction or a statutory prohibition, the time of the continuance of the injunction or prohibition shall not be a part of the time limited for the commencement of the action."
         confidence: medium
         approved_by: null
-        note: "Applies to actions; whether it reaches the 6.17.020 execution period or the 4.56.210 lien, and whether a bankruptcy stay counts, is for Trey."
+        note: "Applies to actions; whether it reaches the 6.17.020 execution period or the 4.56.210 lien, and whether a bankruptcy stay counts, is for the buyer."
       tolling_appeal:
         value: null
         cite: "Rev. Code Wash. 6.17.040"
@@ -9329,7 +9329,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No statute renewing or extending the 10-year lien was found. 806.23 bars an action on a judgment between the same parties without leave of court. Whether a new judgment on the judgment creates a new lien is for Trey."
+        note: "No statute renewing or extending the 10-year lien was found. 806.23 bars an action on a judgment between the same parties without leave of court. Whether a new judgment on the judgment creates a new lien is for the buyer."
       renewal_keeps_priority:
         value: null
         cite: null
@@ -9361,7 +9361,7 @@ states:
         quote: "When the collection of the judgment or the sale of the real estate upon which the judgment is a lien shall be delayed by law, and the judgment creditor shall have caused to be entered on the judgment and lien docket"
         confidence: medium
         approved_by: null
-        note: "Bankruptcy is not named; whether an automatic stay is a delay 'by law' is for Trey. 2024 mirror."
+        note: "Bankruptcy is not named; whether an automatic stay is a delay 'by law' is for the buyer. 2024 mirror."
       tolling_appeal:
         value: "During an appeal with a stay bond, the court may order the docket marked 'secured on appeal' and the judgment then ceases to be a lien until the appeal ends"
         cite: "Wis. Stat. 806.15(2)(b), (3)"
@@ -9369,7 +9369,7 @@ states:
         quote: "direct the clerk of circuit court to enter on the judgment and lien docket that the judgment is \"secured on appeal\" and the judgment shall cease, during the pendency of the appeal, to be a lien"
         confidence: medium
         approved_by: null
-        note: "806.15(3) restores the lien if the judgment is affirmed or the appeal dismissed (wording not quoted). Whether the 10-year period is extended is not stated in the text read (for Trey). 2024 mirror."
+        note: "806.15(3) restores the lien if the judgment is affirmed or the appeal dismissed (wording not quoted). Whether the 10-year period is extended is not stated in the text read (for the buyer). 2024 mirror."
       tolling_debtor_absence:
         value: "If the defendant is out of state when the cause accrues, the period runs after return; departure afterwards also tolls"
         cite: "Wis. Stat. 893.19(1)"
@@ -9393,7 +9393,7 @@ states:
         quote: "no action affecting the possession or title of any real estate may be commenced, and no defense or counterclaim may be asserted, by any person, the state , or a political subdivision or municipal corporation of the state after January 1, 1943, that is founded upon any unrecorded instrument executed more than 30 years prior to the date of commencement of the action, or upon any instrument recorded more than 30 years prior to the date of commencement of the action"
         confidence: medium
         approved_by: null
-        note: "No mortgage-specific expiry statute read. Whether and how 893.33 applies to a recorded mortgage (and its exceptions in subs. (5)-(9)) is for Trey. 2024 mirror."
+        note: "No mortgage-specific expiry statute read. Whether and how 893.33 applies to a recorded mortgage (and its exceptions in subs. (5)-(9)) is for the buyer. 2024 mirror."
       tenancy_by_entirety_exists:
         value: false
         cite: "Wis. Stat. 700.18; 766.60(4)"
@@ -9409,7 +9409,7 @@ states:
         quote: null
         confidence: medium
         approved_by: null
-        note: "806.15(4): no lien on property held by the debtor's spouse unless expressly determined available under 766.55 or acquired after entry. 766.55 (which marital debts reach which property) was read but its rules are not summarized here (for Trey)."
+        note: "806.15(4): no lien on property held by the debtor's spouse unless expressly determined available under 766.55 or acquired after entry. 766.55 (which marital debts reach which property) was read but its rules are not summarized here (for the buyer)."
       community_property:
         value: true
         cite: "Wis. Stat. 766.31(1), (3)"
@@ -9433,7 +9433,7 @@ states:
         quote: "selected by a resident owner and occupied by him or her"
         confidence: medium
         approved_by: null
-        note: "No recorded declaration is required by the text read; the homestead must be 'selected' and occupied. How selection is made was not read (for Trey). 2024 mirror."
+        note: "No recorded declaration is required by the text read; the homestead must be 'selected' and occupied. How selection is made was not read (for the buyer). 2024 mirror."
       hoa_superpriority:
         value: "No superpriority: condominium assessment liens are junior to a first mortgage recorded before the assessment"
         cite: "Wis. Stat. 703.165(5)"
@@ -9465,7 +9465,7 @@ states:
         quote: "the county treasurer shall notify the former owner, by registered mail or certified mail sent to the former owner's mailing address on the tax bill, that the former owner may be entitled to a share of the proceeds of a future sale"
         confidence: medium
         approved_by: null
-        note: "Deductions: other delinquent taxes owed to the county, sale costs and disbursements, and a year's taxes. Returned or unclaimed payments go to unclaimed funds (75.36(2m)(b), not quoted). The 2024 mirror may predate later amendments (for Trey)."
+        note: "Deductions: other delinquent taxes owed to the county, sale costs and disbursements, and a year's taxes. Returned or unclaimed payments go to unclaimed funds (75.36(2m)(b), not quoted). The 2024 mirror may predate later amendments (for the buyer)."
       judgment_assignment:
         value: "A duly acknowledged assignment filed with the clerk is entered on the judgment and lien docket; or assign by a signed docket entry witnessed by the clerk"
         cite: "Wis. Stat. 806.18"
@@ -9497,7 +9497,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "No statute or Milwaukee ordinance on selling administrative or municipal judgments was found. Municipal court judgments over $10 may be docketed in circuit court by transcript and are then 'considered the judgment of the circuit court' (806.12(2)), so 806.18 assignment may then apply (for Trey). Milwaukee code not read."
+        note: "No statute or Milwaukee ordinance on selling administrative or municipal judgments was found. Municipal court judgments over $10 may be docketed in circuit court by transcript and are then 'considered the judgment of the circuit court' (806.12(2)), so 806.18 assignment may then apply (for the buyer). Milwaukee code not read."
   WY:
     name: "Wyoming"
     rules:
@@ -9548,7 +9548,7 @@ states:
         quote: "The lien of the judgment for the amount due shall be revived and shall operate from the time of the entry of the conditional order or the filing of the motion."
         confidence: high
         approved_by: null
-        note: "Applies to revival of a dormant judgment; a judgment kept alive by timely executions never loses its lien. Effect on intervening encumbrances is for Trey."
+        note: "Applies to revival of a dormant judgment; a judgment kept alive by timely executions never loses its lien. Effect on intervening encumbrances is for the buyer."
       judgment_dormancy:
         value: "Dormant, and no longer a lien, if no execution issues within 5 years of the judgment or of the last execution"
         cite: "Wyo. Stat. 1-17-307"
@@ -9586,7 +9586,7 @@ states:
         quote: "If after the cause of action accrues he departs from the state or absconds or conceals himself, the time of his absence or concealment is not computed as a part of the period within which the action shall be brought."
         confidence: medium
         approved_by: null
-        note: "Text read (high); whether it extends the 1-17-307 dormancy period or the 1-16-503 revival period is not stated. For Trey."
+        note: "Text read (high); whether it extends the 1-17-307 dormancy period or the 1-16-503 revival period is not stated. For the buyer."
       tolling_death:
         value: "If either party dies after judgment, representatives may be made parties as in revival, and execution awarded against the decedent's representatives"
         cite: "Wyo. Stat. 1-16-504"
@@ -9672,7 +9672,7 @@ states:
         quote: null
         confidence: low
         approved_by: null
-        note: "Wyoming sells tax-lien certificates; tax deeds issue 4-6 years after sale. No provision paying a surplus to the former owner on a tax deed was found in 39-13-108 as published (Oct. 2026 PDF); the only 'surplus' clause found is for distraint sales of personal property. For Trey (Tyler v. Hennepin County)."
+        note: "Wyoming sells tax-lien certificates; tax deeds issue 4-6 years after sale. No provision paying a surplus to the former owner on a tax deed was found in 39-13-108 as published (Oct. 2026 PDF); the only 'surplus' clause found is for distraint sales of personal property. For the buyer (Tyler v. Hennepin County)."
       judgment_assignment:
         value: "No recording rule found; the continuing-garnishment statute names a judgment creditor 'or his assignees'"
         cite: "Wyo. Stat. 1-15-502(a)"

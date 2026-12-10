@@ -29,7 +29,10 @@ are taken to be every release since; a county with no release at all is never co
 
 release_problem: the matched release cites the mortgage but was recorded before it, or it
 was matched by parties and names none of the mortgage's borrowers (the party rule requires a
-shared borrower name, so this should not happen). False otherwise. When several releases
+shared borrower name, so this should not happen), or its releasing (lender) party has the
+name key of one of the mortgage's own borrowers: a release signed by the borrower side, not
+by the lender of record (version 2). False otherwise. The release still matches: the flag
+says what the record shows, a person decides whether the release is good. When several releases
 match, a release without a problem is cited first, then the earliest.
 
 legal_form, creditor, attaches_to and restricted come from config/debt_kinds.yaml (kind
@@ -53,7 +56,7 @@ import duckdb
 from equity.matching.resolve import _view, kind_attributes
 
 RULE_ID = "lien_status.recorded_mortgage"
-RULE_VERSION = "1"
+RULE_VERSION = "2"
 KIND = "mortgage"
 TABLES = ("lien_status",)
 
@@ -76,13 +79,19 @@ QUALIFY row_number() OVER (PARTITION BY instrument_uid, lot_uid
 CREATE OR REPLACE TEMP TABLE ls_release AS
 SELECT mortgage_uid, release_uid, problem FROM (
     SELECT m.instrument_uid AS mortgage_uid, x.release_uid, r.recorded_on AS release_on,
-        CASE WHEN x.status = 'released_ref' THEN coalesce(r.recorded_on < m.recorded_on, false)
+        (CASE WHEN x.status = 'released_ref' THEN coalesce(r.recorded_on < m.recorded_on, false)
              ELSE NOT EXISTS (
                 SELECT 1 FROM m_names sn
                 JOIN m_names mn ON mn.instrument_uid = m.instrument_uid
                                AND mn.role = 'borrower' AND mn.k = sn.k
                 WHERE sn.instrument_uid = x.release_uid AND sn.role = 'borrower')
-        END AS problem
+        END)
+        -- The release's releasing (lender) party is one of the mortgage's own borrowers.
+        OR EXISTS (
+            SELECT 1 FROM m_names sl
+            JOIN m_names mb ON mb.instrument_uid = m.instrument_uid
+                           AND mb.role = 'borrower' AND mb.k = sl.k
+            WHERE sl.instrument_uid = x.release_uid AND sl.role = 'lender') AS problem
     FROM (SELECT DISTINCT instrument_uid, recorded_on, status FROM ls_mortgage
           WHERE status <> 'open') m
     JOIN (SELECT mortgage_uid, release_uid, 'released_ref' AS status FROM cited

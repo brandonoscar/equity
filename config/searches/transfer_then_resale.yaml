@@ -1,0 +1,30 @@
+# The buyer's "transferred, then sold on" check (docs/definitions.md "Searches"): a deed by a
+# debtor to a grantee tied to the grantor (same mailing address, same surname, or a company the
+# grantor holds a registry role in), after which that grantee granted the same parcel on. The
+# resale may have put the property out of reach, or may show what it was worth; the reader
+# looks at both deeds.
+name: transfer_then_resale
+description: Deeds by a debtor to a tied grantee who later sold the parcel on
+requires: [derived_fact]
+params: {}
+sql: |
+  WITH tie AS (
+      SELECT subject_id AS deed_uid,
+             coalesce(bool_or(value_bool) FILTER (
+                 WHERE fact = 'grantee_shares_mailing_address'), false) AS shares_mailing_address,
+             coalesce(bool_or(value_bool) FILTER (
+                 WHERE fact = 'grantee_shares_surname'), false) AS shares_surname,
+             string_agg(DISTINCT value_text, ',' ORDER BY value_text) FILTER (
+                 WHERE fact = 'grantor_holds_grantee_registry_role') AS registry_roles,
+             max(value_num) FILTER (WHERE fact = 'deed_consideration') AS consideration
+      FROM derived_fact WHERE subject_kind = 'instrument'
+      GROUP BY subject_id
+  ), resale AS (
+      SELECT subject_id AS deed_uid, related_id AS resale_uid, value_num AS days_to_resale, as_of
+      FROM derived_fact WHERE fact = 'grantee_resold_days_after'
+  )
+  SELECT r.deed_uid, r.resale_uid, CAST(r.days_to_resale AS INTEGER) AS days_to_resale,
+         t.shares_mailing_address, t.shares_surname, t.registry_roles, t.consideration, r.as_of
+  FROM resale r JOIN tie t USING (deed_uid)
+  WHERE t.shares_mailing_address OR t.shares_surname OR t.registry_roles IS NOT NULL
+  ORDER BY r.days_to_resale, r.deed_uid

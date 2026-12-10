@@ -1,6 +1,6 @@
 # State rule tables: South and Mid-Atlantic (AR, MS, VA, MD, DE, DC)
 
-These are research notes for the draft fragments of the state judgment-enforcement rule table. Each state has 26 rule keys. The fragments are drafts for Trey to approve, and every `approved_by` is null. All sources were accessed on 2026-12-05.
+These are research notes for the draft fragments of the state judgment-enforcement rule table. Each state has 26 rule keys. The fragments are drafts for the buyer to approve, and every `approved_by` is null. All sources were accessed on 2026-12-05.
 
 Quotes were checked by script against the page text saved in this session, with whitespace normalized. Where a site uses curly apostrophes (’), the quote keeps them.
 
@@ -15,7 +15,7 @@ Confidence counts per state (out of 26 rules):
 | DE | 8 | 10 | 8 | 8 | delcode.delaware.gov (official) |
 | DC | 14 | 6 | 6 | 7 | code.dccouncil.gov (official) |
 
-**Why no AR or MS row is high.** Both legislatures' official code sites are run through LexisNexis, and I did not use them in this pass. Justia and Casetext refused automated access. I read the text on getpocketlaw.com, which gives no currency date, and compared the main sections with FindLaw. FindLaw was reachable only through a fetch tool that returns short excerpts. That mirror is about a year (MS) or two years (AR) old. The Indiana rows in the repo were sourced the same way and graded medium, so these follow that precedent. Before approval, Trey should check the sections against the official LexisNexis-hosted codes.
+**Why no AR or MS row is high.** Both legislatures' official code sites are run through LexisNexis, and I did not use them in this pass. Justia and Casetext refused automated access. I read the text on getpocketlaw.com, which gives no currency date, and compared the main sections with FindLaw. FindLaw was reachable only through a fetch tool that returns short excerpts. That mirror is about a year (MS) or two years (AR) old. The Indiana rows in the repo were sourced the same way and graded medium, so these follow that precedent. Before approval, the buyer should check the sections against the official LexisNexis-hosted codes.
 
 The rows on tenancy by the entirety, the rule for a creditor of one spouse, and community property were not researched again. They repeat `config/exemptions_proposed.yaml` or general knowledge.
 
@@ -56,7 +56,7 @@ The rows on tenancy by the entirety, the rule for a creditor of one spouse, and 
 - Arkansas Rules of Appellate Procedure (supersedeas) were not read.
 - No search for Arkansas administrative-judgment assignment.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Interest (disagreement).** `sol_proposed.yaml` says "10% cap or rule rate (16-65-114)". The text read sets the Federal Reserve primary credit rate on the judgment date plus 2%, or the contract rate if that is greater. It caps the rate at the Amendment 89 maximum. The statute has no 10% figure.
 - **Homestead (disagreement).** `exemptions_proposed.yaml` says "No $ cap". 16-66-210(c) states a $2,500 value limit, but never reduces the homestead below 80 acres (rural) or ¼ acre (urban), "without regard to value". So it is unlimited in value only up to that acreage floor; between the floor and 160 acres or 1 acre, value above $2,500 may be reachable. How should the model treat this?
   - The homestead also blocks the judgment lien from attaching, not just the execution sale (16-66-210(b)), for married persons and heads of family only. This matches `homestead_blocks_lien: true`.
@@ -91,7 +91,7 @@ The rows on tenancy by the entirety, the rule for a creditor of one spouse, and 
 - Mississippi administrative-judgment assignment was not researched.
 - Amendments after 2025-01-01 were not checked.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Disagreements.** None found against `sol_proposed.yaml` or `exemptions_proposed.yaml`; the 7 years, $75,000 and judge-set interest all match.
 - **Federal judgments.** Under 11-7-197, a federal judgment, and a Supreme Court or chancery judgment, is a lien even in the county of rendition only after an abstract is enrolled. Circuit court judgments lien "from the rendition" once enrolled (11-7-191).
 - **Bankruptcy and absence.** Does the bankruptcy automatic stay toll the 7 years under 15-1-57 ("restrained or enjoined by the order ... of any court in this state") or 15-1-47 ("other process")? Does absence from the state (15-1-63) extend the lien against third parties?
@@ -111,7 +111,7 @@ The rows on tenancy by the entirety, the rule for a creditor of one spouse, and 
 
 **Not reached:** nothing blocked; FindLaw was used only to check currency.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Disagreement on renewal.** Under 8.01-251(F) as amended by 2026 c. 848, a General District Court judgment entered on or after 2026-07-01 and bought by a debt buyer keeps the 10-year GDC limit. This applies even if the judgment is docketed in circuit court. `sol_proposed.yaml` does not show this.
 - **Bankruptcy tolling.** 8.01-251(D) refers to tolling under 8.01-230 et seq., not 8.01-229. Confirm which tolling provisions, including bankruptcy, apply to the 20-year period.
 - **Church property.** 57-15 requires court leave for church trustees to sell or encumber. Does it limit a creditor's execution sale against church property?
@@ -130,7 +130,7 @@ The rows on tenancy by the entirety, the rule for a creditor of one spouse, and 
 
 **Not reached:** the official Maryland Rules on govt.westlaw.com returned 403.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **One-renewal rule (disagreement on renewal).** A Rules Committee proposal (minutes 2025-06-26; 227th Report) would allow only one 12-year renewal for judgments entered after the change. Was it adopted, and when does it take effect?
 - **Homestead (disagreement).** `exemptions_proposed.yaml` says "$31,575 in bankruptcy". The current 11-504(f)(1)(ii) text read says the owner-occupied residence exemption in bankruptcy "may not exceed $125,000 for an individual", adjusted for CPI from fiscal year 2028. The $6,000 figure for judgment creditors is unchanged.
 - **Baltimore City.** The Environmental Control Board lien under art. 1 § 40-11 is a local, administrative-judgment-style lien. Do other counties have equivalents?
@@ -155,7 +155,7 @@ The rows on tenancy by the entirety, the rule for a creditor of one spouse, and 
 - Testatum process to other counties (4757).
 - Case law on the presumption of payment.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Federal judgments.** Is a federal judgment a lien in its home county (New Castle) without a transcript? 4736 addresses only other counties.
 - **Enforceable term.** There is no outer limit on the judgment itself: execution issues freely for 5 years, then needs scire facias; the lien runs 10 years. Should `judgment_enforceable_years` stay null?
 - **Church property.** 27 Del. C. 110 lets religious corporations encumber "at pleasure", and 4902(a) exempts a church pew and burial lot. No court-approval rule was found.
@@ -174,7 +174,7 @@ The rows on tenancy by the entirety, the rule for a creditor of one spouse, and 
 
 **Not reached:** nothing blocked.
 
-**Open questions for Trey:**
+**Open questions for the buyer:**
 - **Child support.** 15-101(a-1) on child-support judgments was added by D.C. Law 26-189, effective 2026-10-02. Confirm it is in force.
 - **Medical-debt revival bar.** 15-103(b) bars revival of medical-debt judgments, but the provision is subject to a budget contingency and is not yet in effect. Track it.
 - **Bankruptcy.** Does the automatic stay count as an "order" suspending enforcement for tolling? This is not settled.

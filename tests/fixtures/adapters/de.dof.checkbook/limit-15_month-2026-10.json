@@ -1,0 +1,146 @@
+{
+ "dataset": "5s6n-7hpx",
+ "label": "2026-10",
+ "part": {
+  "month": "2026-10"
+ },
+ "portal": "https://data.delaware.gov",
+ "rows": [
+  {
+   "amount": "30222.7",
+   "category": "BUILDINGS - OFFICE SPACE",
+   "check_date": "2026-10-19T00:00:00.000",
+   "check_number": "0000809066",
+   "department": "DEPARTMENT OF HUMAN RESOURCES",
+   "division": "OFFICE OF THE SECRETARY",
+   "vendor": "TESTOWNER F943C4 LLC"
+  },
+  {
+   "amount": "14685.0",
+   "category": "BUILDINGS - OFFICE SPACE",
+   "check_date": "2026-10-07T00:00:00.000",
+   "check_number": "0000801665",
+   "department": "DEPT OF EDUCATION",
+   "division": "COLONIAL SCHOOL DISTRICT",
+   "vendor": "TESTOWNER F943C4 LLC"
+  },
+  {
+   "amount": "845.88",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-02T00:00:00.000",
+   "check_number": "0000799067",
+   "department": "DEPT OF EDUCATION",
+   "division": "SMYRNA SCHOOL DISTRICT",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "457.53",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-12T00:00:00.000",
+   "check_number": "0000804578",
+   "department": "DEPT OF EDUCATION",
+   "division": "SMYRNA SCHOOL DISTRICT",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "445.2",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-19T00:00:00.000",
+   "check_number": "0000808953",
+   "department": "DEPT OF EDUCATION",
+   "division": "SMYRNA SCHOOL DISTRICT",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "13.1",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "0000798546",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "251.92",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-01T00:00:00.000",
+   "check_number": "0000798546",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "154.32",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-06T00:00:00.000",
+   "check_number": "0000801145",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "121.99",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "258.7",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "35.98",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "152.34",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "346.48",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "17.97",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  },
+  {
+   "amount": "5.99",
+   "category": "CAFETERIA SUPPLIES",
+   "check_date": "2026-10-15T00:00:00.000",
+   "check_number": "0000807552",
+   "department": "DEPT OF EDUCATION",
+   "division": "RED CLAY CONSOLIDATED SCH DIST",
+   "vendor": "TESTOWNER 7E7D54 LLC"
+  }
+ ],
+ "where": "(check_date >= '2026-10-01T00:00:00' AND check_date < '2026-11-01T00:00:00') AND (check_number IS NULL OR check_number != 'PAYROLL')"
+}

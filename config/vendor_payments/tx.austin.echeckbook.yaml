@@ -1,0 +1,27 @@
+# City of Austin, "Austin Finance Online eCheckbook" (datahub.austintexas.gov 8c6z-qnmj,
+# ~2.16M rows, 2008-10 to date; updated monthly). One row per payment line: legal name and
+# vendor code, check or EFT issue date, amount, department, referenced document (contract or
+# PO), object. Every row is a vendor (vend_cust_ind V). No address.
+# Names individuals as payees: likely (no payee-type column; 2,084 of 3,000 sampled distinct
+# legal names are not classified as organizations, 2026-12-09).
+source_id: tx.austin.echeckbook
+state: TX
+jurisdiction: "48453"
+portal: https://datahub.austintexas.gov
+dataset: 8c6z-qnmj
+id_prefix: "ATX-CHK:"
+payee:
+  name: lgl_nm
+  id: vend_cust_cd
+amount: amount
+date: chk_eft_iss_dt
+partition: {by: month, field: chk_eft_iss_dt}
+keep: [dept_nm, rfed_doc_cd, rfed_doc_id, obj_nm]
+pii_fields: [lgl_nm]
+terms:
+  url: https://datahub.austintexas.gov/d/8c6z-qnmj
+  summary: >-
+    City of Austin open data portal (Socrata); public, free, no login; no license on the
+    dataset (read 2026-12-09). robots.txt allows /resource/ (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

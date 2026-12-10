@@ -1,0 +1,156 @@
+{
+ "dataset": "w5ea-ydu3",
+ "rows": [
+  {
+   "amount": "6031.57",
+   "bbl": "3-04114-0018",
+   "case_number": "101204",
+   "check_number": "ACH",
+   "effective_date": "2020-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "315823",
+   "refund_year": "2021"
+  },
+  {
+   "amount": "1876.56",
+   "bbl": "3-05172-0023",
+   "case_number": "102942",
+   "check_number": "2700007",
+   "effective_date": "2020-07-01T00:00:00.000",
+   "issue_date": "2026-06-04T00:00:00.000",
+   "refund_number": "315953",
+   "refund_year": "2021"
+  },
+  {
+   "amount": "4043.71",
+   "bbl": "1-00913-0040",
+   "case_number": "1236819",
+   "check_number": "2607475",
+   "effective_date": "2019-01-01T00:00:00.000",
+   "issue_date": "2026-04-30T00:00:00.000",
+   "refund_number": "592088",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "4176.18",
+   "bbl": "1-01385-1005",
+   "case_number": "1240303",
+   "check_number": "2607629",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "572769",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "279.95",
+   "bbl": "1-01271-0410",
+   "case_number": "1254325",
+   "check_number": "2700140",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-06-18T00:00:00.000",
+   "refund_number": "596908",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "594.81",
+   "bbl": "1-01271-0906",
+   "case_number": "1254325",
+   "check_number": "2700140",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-06-18T00:00:00.000",
+   "refund_number": "596909",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "626.93",
+   "bbl": "1-01271-2102",
+   "case_number": "1254325",
+   "check_number": "2700140",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-06-18T00:00:00.000",
+   "refund_number": "596910",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "184.62",
+   "bbl": "1-01552-1103",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584623",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "112.61",
+   "bbl": "1-01552-1105",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584624",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "116.84",
+   "bbl": "1-01552-1106",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584625",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "132.52",
+   "bbl": "1-01552-1107",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584626",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "115.68",
+   "bbl": "1-01552-1108",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584627",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "115.68",
+   "bbl": "1-01552-1108",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584628",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "115.68",
+   "bbl": "1-01552-1108",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584629",
+   "refund_year": "2024"
+  },
+  {
+   "amount": "113.37",
+   "bbl": "1-01552-1108",
+   "case_number": "1258280",
+   "check_number": "ACH",
+   "effective_date": "2023-07-01T00:00:00.000",
+   "issue_date": "2026-05-28T00:00:00.000",
+   "refund_number": "584630",
+   "refund_year": "2024"
+  }
+ ],
+ "where": "issue_date >= '2026-01-01T00:00:00' AND issue_date < '2027-01-01T00:00:00'"
+}

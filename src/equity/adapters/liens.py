@@ -100,6 +100,9 @@ Config keys:
   excel_dates         xlsx: fields holding Excel serial day numbers, turned into ISO dates
   us_dates            file apis: fields holding M/D/YYYY dates, turned into ISO dates
   year_dates          fields holding a year (levy / tax year), read as Jan 1 of that year
+  year_number         socrata: true when date_field is a year held as a number (tax_year
+                      2025, with year_dates): the year windows compare numbers
+                      (tax_year >= 2025 AND tax_year < 2026), not dates
   listed_on           a field name: set to the fetch date on every row (a current list with no
                       per-row date); use it as date_field
   list_date           with listed_on: the list's own as-of date (YYYY-MM-DD) instead of the
@@ -116,7 +119,9 @@ Config keys:
                       <prefix>line1/city/state/zip (the whole text stays line1 when it does
                       not split that way)
   zip_member          file apis: the download is a zip; read this member (matched on its file
-                      name, any case) as the file
+                      name, any case; shell wildcards allowed for a name that carries the
+                      issue date, e.g. 'OpenCertificates*.xlsx': the first match in name order) as
+                      the file
   positive_amount     file apis: true drops rows whose amount is blank or zero (a list that
                       keeps paid-off parcels at 0.00)
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
@@ -133,7 +138,20 @@ Config keys:
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
+  facts               {fact: field}: published status facts kept as instrument_fact rows (V0029),
+                      one per fact the row fills (the first filled row of the lien in content
+                      order); fact is one of VOCABULARIES[instrument_fact.fact]. Money facts
+                      (FACT_MONEY) are stored as value_num, the rest as value_text, as given
+  surplus             a list of money left over from forced sales and held for claimants:
+                      {sale_type, holder, winning_bid (optional field)}: each row is also a
+                      forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
+                      the row's amount, surplus_status held, the first lot named); sale_type is
+                      one of VOCABULARIES[forced_sale.sale_type], holder of
+                      [forced_sale.surplus_holder]
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
+  lapse_date          optional field: the filing's lapse date as the filing office states it
+                      (a UCC financing statement's), loaded as maturity_date; a year-9999 date
+                      means none (ct.sots.liens)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -146,7 +164,8 @@ Config keys:
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
                                list with one row per party and a party-type column)}
-  parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field}
+  parcel              {kind: nyc_bbl, borough, block, lot} | {kind: nyc_bbl10, field, strip
+                         (optional characters removed first, e.g. '-': '1-01553-0104')}
                       | {kind: pin, field (or a list of fields, one lot each), county_fips
                          (or none: the row's county from county_name_field), strip (optional
                          characters removed from the id, e.g. '-'), zfill (optional width:
@@ -189,6 +208,7 @@ parcel was entered) names no lot.
 from __future__ import annotations
 
 import csv
+import fnmatch
 import html
 import io
 import json
@@ -221,6 +241,7 @@ from equity.adapters.state_parcels import norm_parcel_id, normalized_address
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
+from equity.schema.enums import VOCABULARIES
 from equity.schema.ids import stable_id
 
 LIENS_DIR = CONFIG_DIR / "liens"
@@ -306,7 +327,19 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
+    if unknown:
+        raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
+    surplus = data.get("surplus")
+    if surplus is not None and (
+        surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
+        or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
+    ):
+        raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
     return LienConfig(data)
+
+
+FACT_MONEY = frozenset({"penalty_imposed", "paid_amount"})  # instrument_fact.value_num
 
 
 def _text(value: Any) -> str | None:
@@ -916,6 +949,9 @@ class LienAdapter(Adapter):
                 else (f"DATE '{params['from']}'", f"DATE '{params['to']}'")
             )
             clauses.append(f"{f} >= {lo} AND {f} < {hi}")
+        elif "from" in params and self.config.get("year_number"):
+            # A year held as a number: the window's years (from repo config, never fetched data).
+            clauses.append(f"{f} >= {int(params['from'][:4])} AND {f} < {int(params['to'][:4])}")
         elif "from" in params:
             t = "" if self.api in ("ckan", "carto") else "T00:00:00"  # SQL: plain dates
             if self.ckan and not re.fullmatch(r"[a-z_][a-z0-9_]*", f):
@@ -1143,8 +1179,9 @@ class LienAdapter(Adapter):
         member = cfg.get("zip_member")
         if member:
             with zipfile.ZipFile(io.BytesIO(content)) as z:
-                names = [n for n in z.namelist()
-                         if n.rsplit("/", 1)[-1].lower() == str(member).lower()]  # fmt: skip
+                names = sorted(n for n in z.namelist()
+                               if fnmatch.fnmatchcase(n.rsplit("/", 1)[-1].lower(),
+                                                      str(member).lower()))  # fmt: skip
                 if not names:
                     raise LienConfigError(f"{self.source_id}: {member} not in the zip")
                 content = z.read(names[0])
@@ -1349,6 +1386,8 @@ class LienAdapter(Adapter):
             return f"{county}-{swis}{b}", county
         if spec.get("kind") == "nyc_bbl10":
             raw = str(row.get(spec["field"]) or "").strip().split(".")[0]
+            if spec.get("strip"):  # '1-01553-0104' -> '1015530104'
+                raw = "".join(ch for ch in raw if ch not in str(spec["strip"]))
             b = nyc_bbl(raw[:1], raw[1:6], raw[6:]) if len(raw) == 10 and raw.isdigit() else None
             if b is None:
                 return None, None
@@ -1444,6 +1483,10 @@ class LienAdapter(Adapter):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            lapse_field = cfg.get("lapse_date")
+            lapse = _date(first.get(lapse_field)) if lapse_field else None
+            if lapse is not None and lapse.year >= 9999:
+                lapse = None
             price_field = cfg.get("consideration")
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
@@ -1453,7 +1496,7 @@ class LienAdapter(Adapter):
                 "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
                 book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
-                principal_amount=amount, max_secured_amount=None, maturity_date=None,
+                principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,
                 legal_desc_raw=None,
             )  # fmt: skip
@@ -1461,7 +1504,23 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
                                method="index_parcel_id",
                                evidence={"source_fields": cfg["parcel"]})  # fmt: skip
+            yield from self._facts(ctx, uid, rows)
             yield from self._parties(ctx, uid, rows)
+            surplus = cfg.get("surplus")
+            if surplus is not None:
+                bid_field = surplus.get("winning_bid")
+                bid = _amount(first.get(bid_field)) if bid_field else None
+                left = amount if amount is not None and amount >= 0 else None
+                yield ctx.fact(
+                    "forced_sale", sale_uid=uid, sale_type=surplus["sale_type"],
+                    parcel_uid=lots[0][0] if lots else None, case_uid=None,
+                    foreclosed_uid=None, foreclosing_party_id=None, status="held",
+                    scheduled_on=None, held_on=None, opening_bid=None, opening_bid_basis=None,
+                    winning_bid=bid if bid is not None and bid > 0 else None, credit_bid=None,
+                    buyer_party_id=None, redemption_deadline=None, surplus_amount=left,
+                    surplus_holder=surplus["holder"], surplus_status="held",
+                    surplus_claim_deadline=None, deadline_basis=None,
+                )  # fmt: skip
             rel_field = cfg.get("released_on")
             rel_dates = [d for d in (_date(r.get(rel_field)) for r in rows)
                          if d is not None and d >= recorded] if rel_field else []  # fmt: skip
@@ -1478,6 +1537,26 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+
+    def _facts(
+        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
+    ) -> Iterator[NormalizedRow]:
+        """instrument_fact rows for config `facts`, from the first row that fills each field."""
+        for fact, field in sorted((self.config.get("facts") or {}).items()):
+            for r in rows:
+                if fact in FACT_MONEY:
+                    num = _amount(r.get(field)) if _text(r.get(field)) else None
+                    if num is None:
+                        continue
+                    value: dict[str, Any] = {"value_num": num, "value_text": None}
+                else:
+                    text = _text(r.get(field))
+                    if text is None:
+                        continue
+                    value = {"value_num": None, "value_text": text}
+                yield ctx.fact("instrument_fact", instrument_uid=uid, fact=fact,
+                               value_date=None, source_field=field, **value)  # fmt: skip
+                break
 
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         """Fields computed from the raw row: a case caption 'A vs B' split into

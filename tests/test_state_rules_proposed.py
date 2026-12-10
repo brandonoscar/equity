@@ -1,6 +1,6 @@
-"""The state-rule draft for Trey loads, follows its schema and has no approved rule.
+"""The state-rule draft for the buyer loads, follows its schema and has no approved rule.
 
-Nothing reads config/state_rules_proposed.yaml. A rule leaves the draft only when Trey approves
+Nothing reads config/state_rules_proposed.yaml. A rule leaves the draft only when the buyer approves
 it and Brandon copies it into a confirmed table, so approved_by must stay null here: a set value
 would mean a rule was approved in the wrong place.
 """

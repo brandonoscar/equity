@@ -274,3 +274,47 @@ def test_scrub_unclear_winner_still_pseudonymized() -> None:
     (out,) = json.loads(HarrisJPCivilJudgments.scrub_fixture(body))["rows"]
     assert out["Judgment In Favor Of"].startswith("TESTOWNER")
     assert out["Judgment Against"].startswith("TESTOWNER")
+
+
+def test_a_judgment_has_its_entry_method_in_a_justice_court() -> None:
+    out = _norm([
+        BASE,
+        {**BASE, "Case Number": "2", "Judgment Text": "Final Judgment"},
+        {**BASE, "Case Number": "3", "Judgment Text": "Summary Judgment"},
+        # one judgment (same date and amounts) printed under two texts that disagree
+        {**BASE, "Case Number": "4"}, {**BASE, "Case Number": "4", "Judgment Text": "Awarded"},
+    ])  # fmt: skip
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    detail = {
+        judgments[d["judgment_uid"]].rsplit(":", 1)[1]: d for d in _of(out, "judgment_detail")
+    }
+    assert {k: d["entry_method"] for k, d in detail.items()} == {
+        "255100500001": "default", "2": "unknown", "3": "summary", "4": "unknown"}  # fmt: skip
+    assert {d["court_level"] for d in detail.values()} == {"justice"}
+
+
+def test_a_lawyer_named_for_the_losing_side_is_recorded() -> None:
+    out = _norm([
+        {**BASE, "Defendant Atty Name": "Lee Counsel"},
+        {**BASE, "Case Number": "2", "Plaintiff Atty Name": "Pat Counsel"},
+    ])  # fmt: skip
+    judgments = {j["judgment_uid"]: j["case_uid"] for j in _of(out, "judgment")}
+    got = {judgments[d["judgment_uid"]].rsplit(":", 1)[1]: d["defendant_represented"]
+           for d in _of(out, "judgment_detail")}  # fmt: skip
+    # the winner's lawyer says nothing about the debtor: unknown, not "no lawyer"
+    assert got == {"255100500001": True, "2": None}
+
+
+def test_the_creditor_holds_the_judgment_with_its_attorney() -> None:
+    out = _norm([{**BASE, "Plaintiff Atty Name": "Pat Counsel", "Defendant Atty Name": "Lee"}])
+    (h,) = _of(out, "claim_holder")
+    (j,) = _of(out, "judgment")
+    names = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    assert (
+        h["claim_uid"] == j["judgment_uid"] and names[h["holder_party_id"]] == "Acme Funding, LLC"
+    )
+    assert (h["via"], h["holder_type"], h["held_from"]) == ("original", "original_creditor",
+                                                          date(2026, 10, 5))  # fmt: skip
+    assert names[h["attorney_party_id"]] == "Pat Counsel"  # the winner's attorney
+    # the attorney is a party of the record, never a party to the case
+    assert h["attorney_party_id"] not in {cp["party_id"] for cp in _of(out, "case_party")}

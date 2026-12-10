@@ -1,6 +1,6 @@
 # State rule tables: Mountain states (CO, ID, MT, UT, WY, NM)
 
-Research notes for the draft fragments of `config/state_rules_proposed.yaml` (26 rule keys per state). All sources were accessed on 2026-12-05. Nothing here is approved: every rule has `approved_by: null` and waits for Trey.
+Research notes for the draft fragments of `config/state_rules_proposed.yaml` (26 rule keys per state). All sources were accessed on 2026-12-05. Nothing here is approved: every rule has `approved_by: null` and waits for the buyer.
 
 Every `quote` in the fragments was checked by script against the text fetched or downloaded in this session, after whitespace and quote-mark normalization.
 

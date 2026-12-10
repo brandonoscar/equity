@@ -289,6 +289,46 @@ The owner approved four held sources (API keys stay on hold):
 | Alabama Department of Revenue transcripts of tax-delinquent land held by the State | **Built:** `al.dor.state_held_tax_land`: one weekly PDF per DOR county code (68), 15,992 State-held certificates of sale in 40 counties, $7.84M bid at tax sale, sold to the State 1983-2026; parcel-linked to the 16 county layers (exact ids checked live: 12/12 in most counties, 8/12 Mobile), in the AL run. The in-house PDF reader now decodes ASCII85 streams (Oracle Reports). |
 | Jefferson County KY (Louisville) Clerk delinquent property listing | **Built:** `ky.jefferson.delinquent_tax_bills`: the real estate bills eligible for the July 2026 certificate-of-delinquency sale (3,568 bills, tax year 2025, $9.64M), in the KY run. No Jefferson County owner layer is loaded (LOJIC's services answered "maintenance" on 2026-11-28; the PVA's owner data is not offered free), so they meet owners in the Northern Kentucky layers only. The tangible-property .xlsx (367 business accounts, bill number and name in one cell) is not read. |
 | Oklahoma County Treasurer active resale list | The 2026 resale is complete ("See You Next Year"); the list is empty until the next resale. Revisit in May. |
+| Knox County TN Trustee Tax Sale 25 results (trustee.knoxcounty.org) | 4-page PDF of the June 2026 sale: defendants, minimum bid and excess proceeds (about 100 parcels). Knox is outside the TN Comptroller's statewide parcel system and no Knox owner layer is loaded, so it would match no parcel; small. Not loaded for now (excess proceeds are a possible lead type later). |
+| Nashville (Davidson) Clerk and Master delinquent tax sales | The sale lists are published only in the Nashville Ledger; the page gives dates, no list. |
+| Shelby County TN delinquent tax sale list | No list on the Trustee's or Land Bank's sites; notices run in the Memphis Daily News. |
+| Greenville County SC Forfeited Land Commission list, Oconee SC sale list | Greenville's FLC list online is from 2020 (stale); Oconee's sale-list page links no file. |
+| Yellowstone County MT delinquent parcel list (Treasurer, Tax Sales) | The page says the list is posted "at the bottom of this web page" in the assignment season; not posted on 2026-12-02. Revisit in July. |
+| Larimer County CO tax lien sale list | larimer.gov answers a Cloudflare challenge (403): not fetched. |
+| Mississippi Secretary of State tax-forfeited inventory | Search needs an account, and sos.ms.gov answers a bot challenge (403): not usable. |
+| Seminole County FL delinquent real estate tax list | Published only as newspaper notices on a third-party notice site (seminolecountyfl.column.us, a JavaScript app); no file. |
+| Escambia County FL tax certificate sale list | Only the 2023 sale PDF is posted (stale). |
+| Miami-Dade Tax Collector delinquent tangible personal property notice | mdctaxcollector.gov answers a Cloudflare challenge (403): not fetched. |
+| Leon County FL Tax Collector certificate lists (open, county-held, redeemed) | **Robots:** the zipped spreadsheets (4,821 open certificates with owner, holder and face amount on 2026-11-02) are served under /Portals/, which leontaxcollector.net/robots.txt disallows. Not fetched. |
+| LienHub county-held certificate lists (Charlotte, Hillsborough and other FL counties) | lienhub.com answers a Cloudflare challenge (403), robots.txt included: not fetched. |
+| Sarasota County FL county-held tax certificates | **Built:** `fl.sarasota.county_held_certificates` (PDF, 232 certificates 2020-2026, $96.6K face), parcel-linked to `fl.statewide.parcels`, in the FL run. |
+| Palm Beach County FL county-held tax certificates | **Built:** `fl.palm_beach.county_held_certificates` (spreadsheet replaced with each update; 831 certificates on 2026-12-02), parcel-linked to `fl.statewide.parcels` (PIN without dashes), in the FL run. |
+| Geauga County OH delinquent land list (Auditor real estate site, CSV export) | **Built:** `oh.geauga.delinquent_taxes` (868 parcels, tax year 2025, $17.67M), in the OH-COUNTIES run, matched by owner name (no Geauga owner layer loaded). The same vendor site serves Logan and Guernsey (exports empty on 2026-12-02) and Lorain (already loaded from its GIS layer). Geauga also publishes a daily full-county extract (PublicRecordsExtract.zip, 366 MB of XML: owners, appraisal, transfers, payments); a reader for it would add Geauga owners and values. Logan, Guernsey and Lorain answer 404 for that extract. |
+| Lee, Pinellas, St. Lucie FL county-held certificate lists | Lee's list is on LienHub (Cloudflare); Pinellas's tax portal (pinellas.floridatax.us) is a per-account search with no list; St. Lucie's site links no certificate list. |
+| NYS DTF Top 100 delinquent taxpayers (individuals, businesses) | **Built:** `ny.dtf.top100_individuals` and `ny.dtf.top100_businesses` (the same pages, updated July 1, 2026; warrants filed from 2025-07-01 are skipped because `ny.dtf.tax_warrants` already holds them), in the NY run. The HTML reader repeats rowspan cells down and file sources read 'Sep 30, 2021' dates (`text_dates`). |
+| Pike County PA 2026 judicial sale | **Built:** `pa.pike.judicial_sale` (7 parcels; the owner as listed for the sale, with the roll's mailing address on unsold repository parcels), in the PA run. |
+| Allegheny County PA conservatorship filings (WPRDC) | **Built:** `pa.allegheny.conservatorship_filings` (582 Act 135 petitions; only petitioners are named, the owner comes from the parcel), in the PA-ALLEGHENY run. |
+| King County WA Real Property Tax Receivables (dkna-i698) | **Built:** `wa.king.rp_tax_receivables` (receivables still owed, per tax account; see its config for how the account is tied to a parcel and owner). |
+| Carbon County PA judicial sale layer | **Built:** `pa.carbon.judicial_sale` (the county's 'Judicial_Sale_Parcels' layer; its service description says 2019, see the config). |
+| Cincinnati Vacant & Foreclosed Property Registration (w3jp-dfxy) | Address and case status only: no owner name and no parcel id. Not loaded. |
+| Pierce County WA Tax Parcels (PCWA_OpenData) | **Built:** `wa.pierce.parcels` (340,482 parcels: values, site and mailing address, senior / disability exemption; no owner or taxpayer names, as Business_Name is the business on site, not the owner), in the WA run. |
+| Arkansas COSL post-sale results (cosl.org/Home/PostSaleResult) | Sold parcels with sale number, date, parcel and bidder, rendered without an HTML table, and no former owner: adds little to `ar.cosl.unsold_tax_parcels`. Not loaded. |
+| Bexar County TX Clerk foreclosure notices (ForeclosuresProd MapServer) | **Built:** `tx.bexar.mortgage_foreclosures` and `tx.bexar.tax_foreclosures` (notices of foreclosure sale by document number and address). |
+| Florida DOR NAL/SDF/NAP tax-roll files (floridarevenue.com PTO Data Portal) | **Built:** `fl.dor.nal`, `fl.dor.sdf` and `fl.dor.nap`, in the FL run. |
+| Hamilton County TN Assessor export (AssessorExportCSV.zip) | Redundant: `tn.hamilton.parcels` already loads owners and mailing addresses from the county GIS. |
+| Alameda County CA Parcels, Clark County WA Taxlots for Public Use | **Built:** `ca.alameda.parcels` and `wa.clark.taxlot_sales` (no owner names in either layer; values, mailing addresses, exemptions and sales). |
+| Cook County Assessor tax-exempt parcels (vgzx-68gb), commercial valuation (csik-bsws) | **Built:** `il.cook.tax_exempt_parcels`. The commercial valuation table has no owner names: not loaded. |
+| Buffalo NY 2026 Final Assessment Roll (data.buffalony.gov 4t8s-9yih) | Redundant: `ny.local_rolls.parcels` already carries every Erie County city and town roll, Buffalo included. |
+| NJ Treasury SR-1A sales files | Grantee names blank (Daniel's Law), as recorded in docs/sources/recorder-sources.md: cannot show a debtor's transfers. Not loaded. |
+| Dallas, Travis, Harris CAD bulk exports (dallascad.org DataProducts, traviscad.org largefiles, hcad.org pdata) | **Built:** `tx.dallas.cad_roll`, `tx.travis.cad_roll` and `tx.harris.cad_roll` (monthly rebuild). |
+| Denton CAD data downloads (dentoncad.com) | The site serves a "Public Portal" shell to plain HTTP (even /robots.txt), so terms and robots cannot be read. Owners already come from `tx.statewide.parcels`. Not loaded. |
+| Missouri DNR asbestos abatement project notifications (data.mo.gov 6kbj-tfd9) | Project notices naming the building owner and contractor; not a debt, licence or ownership record. Not loaded. |
+| Oregon SOS campaign finance penalty notices (data.oregon.gov fku5-vh2b) | Penalties owed by political committees, not people or property owners. Not loaded. |
+| Virginia DPOR regulant lists (dpor.virginia.gov/RegulantLists) | **Built:** `va.dpor.contractors`, `va.dpor.real_estate` and `va.dpor.common_interest` (26 files), and `va.dpor.regulants` (the other 144 current and active board files: appraisers, architects and engineers, cosmetology and more), refreshed every 5 business days. Inactive files left out (no status column). |
+| California DRE licensee list (secure.dre.ca.gov/datafile/CurrList.zip) | **Built:** `ca.dre.licensees` (salespersons, brokers, corporations and officers, updated daily); the licence CSV reader reads a zip member in byte windows of the uncompressed file. |
+| Missouri county clerk liquor licences (data.mo.gov hbmv-rqk9) | **Built:** `mo.atc.county_clerk_licenses`. |
+| Cincinnati business licences (data.cincinnati-oh.gov 7dk3-gngs) | `business_name` is empty on all 35,383 rows: names no licensee. Not loaded. |
+| Code enforcement: Chicago 22u3-xenr, NYC HPD wvxf-dwi5, KCMO vq3e-m9ge/ax3m-jhxx, Cincinnati cncm-znd6, Cambridge f8su-kv88, Montgomery MD k9nj-z35d/qdey-wt67 | **Built:** `il.chicago.building_violations`, `ny.nyc.hpd_violations`, `mo.kansas_city.npd_violations` and `mo.kansas_city.dangerous_buildings`, `oh.cincinnati.code_enforcement`. Cambridge and Montgomery MD: no owner names and no amounts owed; not loaded. |
 
 ### Sales under writs of execution (2026-12-01)
 
@@ -315,3 +355,19 @@ Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson
 | Humboldt IA | humboldtcounty.iowa.gov has no sheriff-sales page (the module path answers "not found"). |
 | Jefferson KY commissioner results 2011-2015, and the newest sale dates | 2011-2015 workbooks name no parties (2011-2013 are .xls); the latest sale dates are posted as RTF until merged into a quarterly workbook. Neither is read. |
 | Iowa County IA and Chickasaw IA | Iowa County's notice files are numbered only and its page has no caption; Chickasaw shows no case or parties: their sales load with no parties (property address only). |
+
+### Judgment amounts and recorder indexes (2026-12-05)
+
+- **Harris County District Clerk civil judgments** (`tx.harris.district.civil_judgments`,
+  25,647 judgments): no free file has an amount. The monthly extracts and the field-code list
+  carry case, parties, judgment date and disposition only. Amounts are in the judgment
+  documents, which need a registered District Clerk account (a login): owner decision.
+- **Citrus County civil** (`fl.citrus.civil`, 25,549 judgments): the bulk export's docket
+  text states an amount on very few cases. `judgment.principal` is now filled only where a
+  docket line says "JUDGMENT AMOUNT $..." and there is exactly one such amount (19 judgments
+  in the current export). The judgments themselves are recorded in Official Records, whose
+  terms forbid automated access; route: a Chapter 119 records request.
+- **Recorder indexes**: Harris County Clerk built (`tx.harris.clerk.rp`); Wayne MI and
+  Miami-Dade are behind Cloudflare challenges and Citrus OR terms forbid automation. Details,
+  phase-2 and paid options: `recorder-sources.md`, "Mortgage and release coverage, priority
+  counties".

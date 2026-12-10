@@ -23,3 +23,23 @@ wv.monongalia.assessor.parcelweb:
   # HTML search on a small county server: go slow.
   min_interval_s: 3.0
   rows_per_page: 20
+
+# USPTO daily bulk files through the Open Data Portal /ui/ file route (src/equity/adapters/
+# federal/uspto.py; owner approved the route 2026-12-09). One small zip per day per product,
+# fetched sequentially. backfill_days: days of files a first build plans (one partition each);
+# poll_days: days a refresh poll re-reads (append mode, rows already stored dropped). Older
+# history is in the multi-GB annual backfiles on the same products, not planned.
+us.uspto.trademark_owners:
+  min_interval_s: 5.0
+  backfill_days: 30
+  poll_days: 7
+
+us.uspto.patent_assignments:
+  min_interval_s: 5.0
+  backfill_days: 30
+  poll_days: 7
+
+us.uspto.trademark_assignments:
+  min_interval_s: 5.0
+  backfill_days: 30
+  poll_days: 7

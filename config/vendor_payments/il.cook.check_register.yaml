@@ -1,0 +1,27 @@
+# Cook County Comptroller, "Cook County Check Register" (datacatalog.cookcountyil.gov
+# 4h27-5s9x, ~446K checks, 2016-12 to date; updated monthly). One row per check: vendor
+# number and name, check date and amount, invoices paid. No address.
+# Names individuals as payees: likely (no payee-type column; 1,907 of 3,000 sampled distinct
+# vendor names are not classified as organizations, 2026-12-09).
+source_id: il.cook.check_register
+state: IL
+jurisdiction: "17031"
+portal: https://datacatalog.cookcountyil.gov
+dataset: 4h27-5s9x
+id_prefix: "COOK-CHK:"
+payee:
+  name: vendor_name
+  id: vendor_number
+amount: check_amount
+date: check_date
+partition: {by: month, field: check_date}
+keep: [check_number, invoices_paid]
+pii_fields: [vendor_name]
+terms:
+  url: https://datacatalog.cookcountyil.gov/d/4h27-5s9x
+  summary: >-
+    Cook County open data portal (Socrata), Office of the Comptroller; public, free, no
+    login; no license on the dataset (read 2026-12-09). robots.txt allows /resource/
+    (Crawl-delay 1).
+  checked_on: 2026-12-09
+  robots_checked_on: 2026-12-09

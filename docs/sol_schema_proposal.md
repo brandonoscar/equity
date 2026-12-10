@@ -154,7 +154,7 @@ the cited rules for FL, OH, LA, NY, NJ, IN, MI, GA, AL, TX, CA, NC, SC, PA and W
 (same D/R/C/E/X codes), lien and enforcement periods with the event each runs from, renewal,
 tolling, interest basis, old-mortgage expiry, tenancy by the entirety, homestead, HOA priority,
 mechanic's-lien deadlines, surplus claims and judgment assignment. Each rule has a statute quote,
-URL, confidence and `approved_by: null`; Trey approves rules there before any reach this layout.
+URL, confidence and `approved_by: null`; the buyer approves rules there before any reach this layout.
 
 ## Owner decisions
 

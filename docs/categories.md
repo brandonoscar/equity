@@ -6,30 +6,30 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
-| 1 | `money_judgments` Money judgments | yes | 32 | 11 | 3 | — |
-| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | parameter not set | 15 | 5 | 1 | — |
+| 1 | `money_judgments` Money judgments | yes | 33 | 11 | 3 | — |
+| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | parameter not set | 16 | 6 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 7 | 2 | 2 | — |
-| 4 | `tax_liens` Tax liens | yes | 166 | 43 | 3 | — |
+| 4 | `tax_liens` Tax liens | yes | 169 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 4 | 3 | 1 | — |
-| 7 | `unclaimed_property` Unclaimed property | yes | 13 | 10 | 1 | — |
-| 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 4 | 2 | 2 | — |
+| 7 | `unclaimed_property` Unclaimed property | yes | 14 | 10 | 1 | — |
+| 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | no source yet | 0 | 0 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 66 | 24 | 2 | — |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 67 | 24 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 59 | 20 | 3 | 1 |
-| 13 | `inherited_property` Inherited property | yes | 4 | 1 | 3 | 2 |
+| 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
 | 16 | `charged_off_business_loans` Charged-off business loans | yes | 3 | 1 | 2 | — |
-| 17 | `government_receivables` Government receivables | yes | 1 | 1 | 1 | — |
+| 17 | `government_receivables` Government receivables | yes | 18 | 15 | 2 | — |
 | 18 | `patents_trademarks` Patents and trademarks | no source yet | 0 | 0 | 1 | — |
 
 ## Gaps
 
 - `dormant_mortgages` (parameter not set): "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 - `mechanics_liens` (no source yet): No loaded source maps any record to MECHANICS_LIEN (NYC mechanic's liens are filed with the County Clerk, not ACRIS). md.mhic.guaranty_fund_awards is a contractor's debt to the Guaranty Fund, not a lien on a parcel.
-- `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments) but are not registered: the files must be saved by hand from data.uspto.gov first.
+- `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
 - `overpaid_property_taxes.assessed_above_town_ratio` (parameter not set: min_gap_points)
 
 ## 1. Money judgments (`money_judgments`)
@@ -39,7 +39,7 @@ A court (or administrative body with a judgment's effect) awarded money against 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `judgment_source` | source_records | ok | `fl.citrus.civil`, `fl.duval.sheriff_writ_sales`, `fl.hillsborough.civil.cases`, `fl.hillsborough.garnishment`, `fl.miami_dade.waste_judgments`, `fl.palm_beach.sheriff_writ_sales`, `ia.polk.sheriff_writs`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `la.nola.code_hearing_judgments`, `mi.detroit.blight_judgments` and 14 more | FL, IA, IL, LA, MI, NJ, NY, TX, US |
-| `judgment_lien_open` | doc_type | ok | `ct.sots.liens`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.miami_dade.waste_judgments`, `fl.putnam.or`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `la.nola.code_hearing_judgments`, `mi.detroit.blight_judgments`, `nj.dol.wage_watchlist`, `nj.dol.wall` and 4 more | CT, FL, IL, LA, MI, NJ, NY, TX, UT |
+| `judgment_lien_open` | doc_type | ok | `ct.sots.liens`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.miami_dade.waste_judgments`, `fl.putnam.or`, `il.chicago.doah_judgments`, `il.chicago.doe_judgments`, `il.chicago.vacant_building_judgments`, `la.nola.code_hearing_judgments`, `mi.detroit.blight_judgments`, `nj.dol.wage_watchlist`, `nj.dol.wall` and 5 more | CT, FL, IL, LA, MI, NJ, NY, TX, UT |
 | `judgment_entered` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `tx.harris.district.civil_judgments`, `tx.harris.jp.civil_judgments`, `us.epa.echo.judicial_cases`, `us.fjc.idb.civil_judgments`, `us.fjc.idb.direct.civil_judgments` | FL, TX, US |
 
 "Uncollected" is not proven by a listing: open_only drops recorded judgment liens with a matched release, and the gate's `released` block (satisfaction, vacatur) shows on --show.
@@ -50,7 +50,7 @@ A recorded mortgage or deed of trust with no recorded release, older than the ow
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `open_mortgage_older_than` | open_mortgage_age | parameter not set: min_years | `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or`, `il.cook.recorder_foreclosures_2011`, `il.cook.recorder_foreclosures_2012`, `il.cook.recorder_mortgages_2011`, `il.cook.recorder_mortgages_2012`, `il.cook.recorder_mortgages_2013_2015`, `il.cook.recorder_quitclaims_2011`, `il.cook.recorder_quitclaims_2012`, `il.cook.recorder_quitclaims_2013_2015`, `ny.nyc.acris.personal` and 3 more | FL, IL, NY, PA, UT |
+| `open_mortgage_older_than` | open_mortgage_age | parameter not set: min_years | `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or`, `il.cook.recorder_foreclosures_2011`, `il.cook.recorder_foreclosures_2012`, `il.cook.recorder_mortgages_2011`, `il.cook.recorder_mortgages_2012`, `il.cook.recorder_mortgages_2013_2015`, `il.cook.recorder_quitclaims_2011`, `il.cook.recorder_quitclaims_2012`, `il.cook.recorder_quitclaims_2013_2015`, `ny.nyc.acris.personal` and 4 more | FL, IL, NY, PA, TX, UT |
 
 "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 
@@ -71,8 +71,8 @@ Unpaid property or other taxes, as a lien certificate, a docketed warrant or a c
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 143 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
-| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate`, `ca.ftb.top500_personal` and 133 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TX, UT, VA, VT, WA, WI, WV |
+| `tax_debt_source` | source_records | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.dor.state_held_tax_land`, `al.shelby.tax_sale_parcels`, `ar.cosl.unsold_tax_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500` and 145 more | AK, AL, AR, AZ, CA, CO, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, PA, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV |
+| `tax_lien_recorded_open` | doc_type | ok | `ak.fairbanks_north_star.tax_foreclosures`, `al.shelby.tax_sale_parcels`, `az.cochise.tax_deed_auction`, `az.cochise.tax_liens`, `az.coconino.tax_liens`, `az.maricopa.delinquent_tax_parcels`, `az.maricopa.unsold_tax_liens`, `az.navajo.back_tax_auction`, `az.yavapai.tax_sale`, `ca.cdtfa.top500`, `ca.ftb.top500_corporate`, `ca.ftb.top500_personal` and 137 more | AK, AL, AZ, CA, CO, CT, DC, DE, FL, GA, IA, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MS, NC, NE, NJ, NM, NV, NY, OH, OK, OR, PA, SC, SD, TX, UT, VA, VT, WA, WI, WV |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 
 ## 5. Tax deeds (`tax_deeds`)
@@ -101,20 +101,22 @@ Accounts, refunds or checks a state or local holder reports as unclaimed by the 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `unclaimed_property_list` | source_records | ok | `ca.orange_county.unclaimed_property`, `ca.sco.unclaimed_property`, `ma.framingham.unclaimed_checks`, `mo.treasurer.unclaimed_owners`, `nc.raleigh.uncashed_checks`, `nj.treasury.unclaimed_owners`, `oh.commerce.unclaimed_funds_owners`, `ok.treasurer.unclaimed_insurance`, `ok.treasurer.unclaimed_property`, `ri.providence.unclaimed_property`, `tx.college_station.unclaimed_property`, `tx.comptroller.unclaimed_property` and 1 more | CA, MA, MO, NC, NJ, OH, OK, RI, TX, WI |
+| `unclaimed_property_list` | source_records | ok | `ca.orange_county.unclaimed_property`, `ca.sco.unclaimed_property`, `ma.framingham.unclaimed_checks`, `mo.treasurer.unclaimed_owners`, `nc.raleigh.uncashed_checks`, `nj.treasury.unclaimed_owners`, `oh.commerce.unclaimed_funds_owners`, `ok.treasurer.unclaimed_insurance`, `ok.treasurer.unclaimed_property`, `ri.providence.unclaimed_property`, `tx.austin.unclaimed_property`, `tx.college_station.unclaimed_property` and 2 more | CA, MA, MO, NC, NJ, OH, OK, RI, TX, WI |
 
-il.cook.me_unclaimed_persons is a Medical Examiner list of unclaimed remains (a death list, see inherited_property), not property.
+il.cook.me_unclaimed_persons is a Medical Examiner list of unclaimed remains (a death list, see inherited_property), not property. tx.austin.unclaimed_property prints names only (no address, amount or date): a same-name hit is a grade C lead, never proof.
 
 ## 8. Overpaid property taxes (`overpaid_property_taxes`)
 
-A parcel whose assessment was reduced on appeal, or whose assessment level is above the town's published ratio.
+A parcel whose assessment was reduced on appeal, that has an open tax certiorari petition or a tax refund issued, or whose assessment level is above the town's published ratio.
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `assessment_reduction_granted` | source_records | ok | `ny.nyc.tax_commission_actions` | NY |
+| `assessment_reduction_granted` | source_records | ok | `il.cook.assessor_appeals`, `il.cook.bor_appeal_decisions`, `ny.nyc.tax_commission_actions`, `oh.clermont.bor_appeals` | IL, NY, OH |
+| `tax_certiorari_petition_open` | source_records | ok | `ny.nyc.article7_petitions` | NY |
+| `property_tax_refund_issued` | source_records | ok | `ny.nyc.dof_property_tax_refunds` | NY |
 | `assessed_above_town_ratio` | assessment_ratio | parameter not set: min_gap_points | `ct.opm.equalized_grand_list`, `ny.orpts.equalization_rates`, `ny.orpts.residential_assessment_ratios` | CT, NY |
 
-Whether a refund is owed (and for which years) is a legal question the records do not answer.
+Every hit is a LEAD, NOT PROOF OF A REFUND OWED. A reduction on appeal (NYC Tax Commission, Cook Board of Review and Assessor, Clermont Board of Revision) usually means a refund or credit when the bill was already paid, but no source says whether one was issued or is still owed. An open Article 7 petition is a pending claim that may fail. A NYC DOF refund row is a refund already paid out (its amount): a sign the lot was overpaid, not money still owed. The Cook Assessor and Clermont appeal lists and the NYC refund list name the parcel but no owner (the hit has no name), and the Cook Board of Review appellant is not always the owner: the owner of record is the roll's, shown by --parcel. Whether a refund is owed (and for which years) is a legal question the records do not answer.
 
 ## 9. Mechanic's liens (`mechanics_liens`)
 
@@ -143,8 +145,8 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `ct.cama.sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or`, `il.cook.sales`, `il.ptax.transfers`, `in.st_joseph.transfer_history` and 15 more | AL, CO, CT, FL, IL, IN, MD, MI, MN, NY, OH, PA, TN, UT, VA, VT |
-| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or` and 53 more | AL, CO, CT, DC, FL, IL, IN, MD, MI, MN, NE, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, VA, VT, WA |
+| `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `ct.cama.sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or`, `il.cook.sales`, `il.ptax.transfers`, `in.st_joseph.transfer_history` and 16 more | AL, CO, CT, FL, IL, IN, MD, MI, MN, NY, OH, PA, TN, TX, UT, VA, VT |
+| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or` and 54 more | AL, CO, CT, DC, FL, IL, IN, MD, MI, MN, NE, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, VA, VT, WA |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 
@@ -169,8 +171,9 @@ Property whose owner of record, or a debtor, the records show as deceased or an 
 | `debtor_on_death_list` | death_flag | ok | `il.cook.me_burials`, `il.cook.me_heights_crematory`, `il.cook.me_indigent_cremations`, `il.cook.me_unclaimed_persons` | IL |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 | `owner_type_estate` | owner_type | ok | every parcel and owner roll | — |
+| `probate_estate_hearing` | source_records | ok | `vt.courts.probate_calendars` | VT |
 
-No probate court records are loaded (record_coverage class 'probate' has no source), so heirs cannot be named. The death lists' own rows (death_record, il.cook.me_*) are not in the search index; the matcher's death flags on debtors are. A same-name death record is a reason to check probate, not a finding.
+Probate records: only Vermont's probate court calendars (vt.courts.probate_calendars, estate hearings set in the next few weeks, snapshotted daily). Each estate case lists the decedent (case_party role 'debtor') and the petitioners, beneficiaries and relatives ('other'); fiduciaries ('trustee') and creditors are left out as creditor roles. No address is printed, so a decedent name is a lead to check (grade C at best), not proof. The death lists' own rows (death_record, il.cook.me_*) are not in the search index; the matcher's death flags on debtors are. A same-name death record is a reason to check probate, not a finding.
 
 ## 14. Mineral and royalty rights (`mineral_rights`)
 
@@ -205,13 +208,14 @@ A federally guaranteed business loan the lender charged off, or a federal loan s
 
 ## 17. Government receivables (`government_receivables`)
 
-Federal awards (contracts, grants, loans, direct payments) to the debtor, which may be owed or paid to it.
+Federal awards (contracts, grants, loans, direct payments) and state, county, city or public-authority payments and contracts to the debtor, which may be owed or paid to it.
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `federal_award_recipient` | source_records | ok | `us.usaspending.recipients` | US |
+| `government_payee` | source_records | ok | `ca.los_angeles.checkbook`, `ct.osc.open_expenditures`, `de.dof.checkbook`, `ga.fulton.vendor_payments`, `il.chicago.payments`, `il.cook.check_register`, `la.baton_rouge.open_checkbook`, `md.comptroller.payments`, `md.montgomery.county_spending`, `mo.oa.state_expenditures_2025`, `nj.treasury.agency_purchasing`, `ny.abo.procurement_local_authorities` and 5 more | CA, CT, DE, GA, IL, LA, MD, MO, NJ, NY, OH, OR, TX, VT |
 
-An award is not proof money is still owed. No state contract or vendor-payment source is loaded.
+An award or payment is not proof money is still owed: checkbooks show money paid (a payee a government keeps paying), and only the NY authority procurement reports publish a contract's outstanding balance. Payee lists come from config/vendor_payments (Socrata).
 
 ## 18. Patents and trademarks (`patents_trademarks`)
 
@@ -221,4 +225,4 @@ A trademark the debtor owns or a patent assigned to or by the debtor.
 |---|---|---|---|---|
 | `uspto_record` | source_records | no source yet | — | — |
 
-Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments) but are not registered: the files must be saved by hand from data.uspto.gov first.
+Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
