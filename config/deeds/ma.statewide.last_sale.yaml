@@ -1,0 +1,44 @@
+source_id: ma.statewide.last_sale
+state: MA
+# MassGIS Level 3 assessor parcels (the layer ma.statewide.parcels reads; 2,560,119 rows,
+# 2,183,537 with LS_PRICE > 0 on 2026-12-10): each assessor record's last sale as the town
+# assessor reports it to MassGIS: LS_DATE (yyyymmdd text), LS_PRICE (dollars), LS_BOOK /
+# LS_PAGE (the registry of deeds book and page). No seller or buyer is published. One DEED
+# instrument per record and sale date (a deed of several parcels is one instrument per
+# parcel: the layer does not say which records share a deed), no parties, the price as
+# consideration, linked to <county>-<TOWN_ID>-<PROP_ID>: the ma.statewide.parcels key, its
+# county read from TOWN_ID through that layer's own code_map (county_from). Only the sale,
+# parcel and town columns are read (owner, mailing address and values come from
+# ma.statewide.parcels). Vintages follow each town's FY submission.
+# TODO(Brandon): LS_PRICE is what each town's assessor records, including nominal amounts
+# (1, 100) for non-market transfers; loaded as printed (rules.yaml nominal_consideration_max
+# screens them out of sale values once set).
+api: arcgis
+layer_url: https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, TOWN_ID, PROP_ID, LS_DATE, LS_PRICE, LS_BOOK, LS_PAGE, FY]
+date_field: LS_DATE
+date_format: {LS_DATE: ymd}
+date_is_text: true
+# Object id windows: LS_DATE is text, so a date window pages by offset over an unindexed scan
+# (a month window took about 50 seconds a page at offset 5,000 on 2026-12-10, and a month's
+# 9,883 rows took 631 seconds); a 2,000-id window answered in about 2 seconds.
+partition: oid
+# Some towns print 99990101 for no date (seen in an id window on 2026-12-10): not a sale date.
+where: "LS_DATE < '99990101'"
+oid_window: 2000
+join_fields:
+  parcel_key: {fields: [TOWN_ID, PROP_ID], sep: "-"}
+uid: [parcel_key, LS_DATE]
+doc_type: DEED
+doc_type_raw: Massachusetts assessor last sale (MassGIS L3)
+consideration: LS_PRICE
+county_from: ma.statewide.parcels
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_key}   # = ma.statewide.parcels parcel_id [TOWN_ID, PROP_ID]
+terms:
+  url: https://www.mass.gov/info-details/massgis-data-property-tax-parcels
+  summary: "MassGIS (EOTSS) standardized assessor parcels on ArcGIS Online (the ma.statewide.parcels layer), free REST, no login, token or fee; no license text found; service licenseInfo: 'Assessor's parcel mapping is a representation of property boundaries, not an authoritative source.' No commercial-use, resale or mailing-list restriction found. services1.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

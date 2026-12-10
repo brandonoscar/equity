@@ -7,9 +7,9 @@ equity.adapters.liens) plus:
                   the row is read. When the date_field has a format the year windows are
                   queried on the raw value: ymd as numbers (field >= 20150101 AND field <
                   20160101, arcgis and socrata; quoted when date_is_text is true), mdy as
-                  text (field LIKE '%/2015 %' OR field LIKE '%/2015', socrata only;
+                  text (field LIKE '%/2015 %' OR field LIKE '%/2015', socrata or arcgis;
                   partition must be year). An mdy date in a source read whole (a file api,
-                  single_partition or partition none) needs no window and any api works
+                  single_partition, partition none or oid) needs no window and any api works
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
@@ -64,11 +64,11 @@ def load_deed_config(path: Path) -> LienConfig:
     if bad:
         raise LienConfigError(f"{path.name}: date_format must be one of {DATE_FORMATS}: {bad}")
     api, partition = cfg.get("api", "socrata"), cfg.get("partition", "year")
-    windowed = (api, partition) == ("socrata", "year")
+    windowed = api in ("socrata", "arcgis") and partition == "year"
     # A file, a single partition or partition none is read whole: no window on the raw date.
-    whole = api in FILE_APIS or bool(cfg.get("single_partition")) or partition == "none"
+    whole = api in FILE_APIS or bool(cfg.get("single_partition")) or partition in ("none", "oid")
     if formats.get(cfg["date_field"]) == "mdy" and not (windowed or whole):
-        raise LienConfigError(f"{path.name}: mdy date windows need api socrata, year")
+        raise LienConfigError(f"{path.name}: mdy date windows need api socrata or arcgis, year")
     for field, spec in (cfg.get("rewrite") or {}).items():
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")

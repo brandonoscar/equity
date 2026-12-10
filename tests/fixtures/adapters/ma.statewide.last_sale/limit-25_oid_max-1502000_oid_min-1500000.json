@@ -1,0 +1,256 @@
+{
+ "layer": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "FY": 2026,
+   "LS_BOOK": "16648",
+   "LS_DATE": "20031212",
+   "LS_PAGE": "0033",
+   "LS_PRICE": 295000,
+   "OBJECTID": 1500000,
+   "PROP_ID": "39_160_4",
+   "TOWN_ID": 56
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "03865",
+   "LS_DATE": "19861231",
+   "LS_PAGE": "0316",
+   "LS_PRICE": 159000,
+   "OBJECTID": 1500001,
+   "PROP_ID": "40_140_11",
+   "TOWN_ID": 56
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "7150",
+   "LS_DATE": "19940707",
+   "LS_PAGE": "0101",
+   "LS_PRICE": 0,
+   "OBJECTID": 1500002,
+   "PROP_ID": "39_155_7",
+   "TOWN_ID": 56
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "28346",
+   "LS_DATE": "20230330",
+   "LS_PAGE": "159",
+   "LS_PRICE": 100,
+   "OBJECTID": 1500003,
+   "PROP_ID": "003_334",
+   "TOWN_ID": 167
+  },
+  {
+   "FY": 2025,
+   "LS_BOOK": "14766",
+   "LS_DATE": "20050114",
+   "LS_PAGE": "0280",
+   "LS_PRICE": 297450,
+   "OBJECTID": 1500004,
+   "PROP_ID": "37_R_108",
+   "TOWN_ID": 329
+  },
+  {
+   "FY": 2025,
+   "LS_BOOK": "22260",
+   "LS_DATE": "20180711",
+   "LS_PAGE": "0363",
+   "LS_PRICE": 189000,
+   "OBJECTID": 1500005,
+   "PROP_ID": "71_37",
+   "TOWN_ID": 329
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "0646",
+   "LS_DATE": "20000106",
+   "LS_PAGE": "016",
+   "LS_PRICE": 0,
+   "OBJECTID": 1500006,
+   "PROP_ID": "67_667",
+   "TOWN_ID": 197
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "01667",
+   "LS_DATE": "20181022",
+   "LS_PAGE": "0196",
+   "LS_PRICE": 1650000,
+   "OBJECTID": 1500007,
+   "PROP_ID": "73_111",
+   "TOWN_ID": 197
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": null,
+   "LS_DATE": "20200603",
+   "LS_PAGE": null,
+   "LS_PRICE": 0,
+   "OBJECTID": 1500008,
+   "PROP_ID": "32A-134-001",
+   "TOWN_ID": 214
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "40835",
+   "LS_DATE": "20220401",
+   "LS_PAGE": "524",
+   "LS_PRICE": 728000,
+   "OBJECTID": 1500009,
+   "PROP_ID": "011.B-0001-0008.0",
+   "TOWN_ID": 262
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "4526",
+   "LS_DATE": "19940729",
+   "LS_PAGE": "0010",
+   "LS_PRICE": 162000,
+   "OBJECTID": 1500010,
+   "PROP_ID": "7_96",
+   "TOWN_ID": 276
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "11441",
+   "LS_DATE": "20130828",
+   "LS_PAGE": "0289",
+   "LS_PRICE": 332000,
+   "OBJECTID": 1500011,
+   "PROP_ID": "7_92",
+   "TOWN_ID": 276
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "22227",
+   "LS_DATE": "19920721",
+   "LS_PAGE": "0124",
+   "LS_PRICE": 220000,
+   "OBJECTID": 1500012,
+   "PROP_ID": "141-21",
+   "TOWN_ID": 49
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "6966",
+   "LS_DATE": "20210721",
+   "LS_PAGE": "181",
+   "LS_PRICE": 0,
+   "OBJECTID": 1500013,
+   "PROP_ID": "G100003011",
+   "TOWN_ID": 236
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "73380",
+   "LS_DATE": "20260330",
+   "LS_PAGE": "0368",
+   "LS_PRICE": 946000,
+   "OBJECTID": 1500014,
+   "PROP_ID": "05_036_00042",
+   "TOWN_ID": 348
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "68555",
+   "LS_DATE": "20161208",
+   "LS_PAGE": "0158",
+   "LS_PRICE": 1,
+   "OBJECTID": 1500015,
+   "PROP_ID": "142-49-4",
+   "TOWN_ID": 49
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "48972",
+   "LS_DATE": "20070209",
+   "LS_PAGE": "0118",
+   "LS_PRICE": 1,
+   "OBJECTID": 1500016,
+   "PROP_ID": "142-49-5",
+   "TOWN_ID": 49
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "25770",
+   "LS_DATE": "19831223",
+   "LS_PAGE": "0232",
+   "LS_PRICE": 66000,
+   "OBJECTID": 1500017,
+   "PROP_ID": "142-49-6",
+   "TOWN_ID": 49
+  },
+  {
+   "FY": 2027,
+   "LS_BOOK": "13897",
+   "LS_DATE": "19800207",
+   "LS_PAGE": "0381",
+   "LS_PRICE": 35000,
+   "OBJECTID": 1500018,
+   "PROP_ID": "142-49-3",
+   "TOWN_ID": 49
+  },
+  {
+   "FY": 2025,
+   "LS_BOOK": "36835",
+   "LS_DATE": "20220222",
+   "LS_PAGE": "20",
+   "LS_PRICE": 750000,
+   "OBJECTID": 1500019,
+   "PROP_ID": "045 0031 0000",
+   "TOWN_ID": 330
+  },
+  {
+   "FY": 2025,
+   "LS_BOOK": "30595",
+   "LS_DATE": "19990827",
+   "LS_PAGE": "0597",
+   "LS_PRICE": 0,
+   "OBJECTID": 1500020,
+   "PROP_ID": "39_49",
+   "TOWN_ID": 170
+  },
+  {
+   "FY": 2025,
+   "LS_BOOK": "51815",
+   "LS_DATE": "20081022",
+   "LS_PAGE": "0250",
+   "LS_PRICE": 269000,
+   "OBJECTID": 1500021,
+   "PROP_ID": "112-00-2186-000",
+   "TOWN_ID": 100
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "40134",
+   "LS_DATE": "20210730",
+   "LS_PAGE": "0186",
+   "LS_PRICE": 430000,
+   "OBJECTID": 1500022,
+   "PROP_ID": "109-44-106",
+   "TOWN_ID": 206
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "33632",
+   "LS_DATE": "20141028",
+   "LS_PAGE": "0510",
+   "LS_PRICE": 0,
+   "OBJECTID": 1500023,
+   "PROP_ID": "109-44-107",
+   "TOWN_ID": 206
+  },
+  {
+   "FY": 2026,
+   "LS_BOOK": "41405",
+   "LS_DATE": "20230119",
+   "LS_PAGE": "0272",
+   "LS_PRICE": null,
+   "OBJECTID": 1500024,
+   "PROP_ID": "109-44-108",
+   "TOWN_ID": 206
+  }
+ ],
+ "where": "(LS_DATE < '99990101') AND OBJECTID >= 1500000 AND OBJECTID < 1502000"
+}
