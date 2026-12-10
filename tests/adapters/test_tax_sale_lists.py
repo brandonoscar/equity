@@ -463,3 +463,15 @@ def test_fresno_excess_proceeds_fixture_splits_the_merged_amounts() -> None:
     assert "06019-418-161-06S" in lots  # a lettered APN
     sales = [r for t, r in out if t == "forced_sale"]
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
+
+
+def test_kitsap_surplus_fixture_keeps_open_balances_only() -> None:
+    out = _fixture_rows("wa.kitsap.excess_proceeds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert inst and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] > 0 for r in inst)  # paid-out rows (0.00) skipped
+    assert all(str(r["recorded_on"]) >= "2019-01-01" for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "53035-022302-1-061-2009" in lots
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "county")}
