@@ -415,3 +415,14 @@ def test_worcester_excess_proceeds_fixture_links_sdat_accounts() -> None:
     assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {
         ("tax_lien_certificate", "county")
     }
+
+
+def test_pasco_tax_deed_surplus_fixture_reads_the_last_tab() -> None:
+    out = _fixture_rows("fl.pasco.excess_funds")
+    inst = [r for t, r in out if t == "instrument"]
+    assert len(inst) == 15 and {r["doc_type"] for r in inst} == {"OTHER"}
+    assert all(r["principal_amount"] and r["principal_amount"] > 0 for r in inst)
+    lots = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert "12101-1625170100162000050" in lots  # '16-25-17-0100-16200-0050', dashes removed
+    sales = [r for t, r in out if t == "forced_sale"]
+    assert {(r["sale_type"], r["surplus_holder"]) for r in sales} == {("tax_deed", "clerk")}

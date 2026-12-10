@@ -9,7 +9,8 @@ Config keys:
   source_id, state, portal, dataset, where (optional base filter), order_by (default :id)
   api                 socrata (default), ckan (+ resource_id), arcgis (+ layer_url, no portal or
                       dataset) or xlsx (+ url: one workbook, read whole with python-calamine:
-                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order;
+                      .xlsx, .xls, .xlsb or .ods; sheet = 0-based index in tab order, or
+                      negative from the last tab (-1: the last);
                       header_row = 0-based row holding the column titles, default 0),
                       csv (+ url: one delimited text file; delimiter, default ',') or html
                       (+ url: one page; table = 0-based index of its <table>, default 0),
@@ -472,8 +473,11 @@ def xlsx_table(content: bytes, sheet: int = 0) -> list[list[str]]:
     """One worksheet (0-based, in the workbook's own tab order) as a list of rows of cell
     text, read with python-calamine: .xlsx, .xlsm, .xlsb, .xls and .ods. Date-formatted cells
     come out as ISO dates (excel_dates passes those through unchanged); rows that are empty
-    in every cell are dropped, as rows absent from the file always were."""
+    in every cell are dropped, as rows absent from the file always were. A negative sheet
+    counts from the last tab (-1: the last), for a workbook that adds a tab each month."""
     book = CalamineWorkbook.from_filelike(io.BytesIO(content))
+    if sheet < 0:
+        sheet += len(book.sheet_names)
     rows = book.get_sheet_by_index(sheet).to_python(skip_empty_area=False)
     table = [[_cell_text(v) for v in row] for row in rows]
     return [r for r in table if any(c != "" for c in r)]

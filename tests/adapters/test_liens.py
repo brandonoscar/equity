@@ -1649,3 +1649,11 @@ def test_us_short_date_reads_two_digit_years() -> None:
     assert us_short_date("02/30/21", today) is None
     assert us_short_date("2/2/2021", today) is None  # four digits: us_dates
     assert us_short_date(None, today) is None
+
+
+def test_xlsx_table_negative_sheet_counts_from_the_last_tab() -> None:
+    from equity.adapters.liens import xlsx_table
+
+    book = _xlsx([], sheets=[("OCT", [["first"]]), ("NOV", [["second"]]), ("DEC", [["third"]])])
+    assert xlsx_table(book, -1) == [["third"]]
+    assert xlsx_table(book, -3) == xlsx_table(book, 0) == [["first"]]
