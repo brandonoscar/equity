@@ -57,6 +57,7 @@ Facts (loaded from sources, with provenance and both clocks):
 | `instrument_fact` | published status facts with no column of their own (hearing status and result, penalty, amount paid, compliance status, charge), one typed value each, copied from a named source field |
 | `title_vesting` | how each owner held title over time (entireties, survivorship, in common, community, life estate, trust, company), shares only as stated |
 | `value_estimate` | every value from every source, as given, with basis (assessed, appraised, estimate, sale price) |
+| `building_footprint` | one building per row (V0036, `us.overture.buildings`): publisher id, county by centroid, datasets it comes from (some are publishers' machine-learning output), centroid, footprint area in m², height and floors where given, subtype and class as given. Not joined to parcels: no parcel geometry is loaded (docs/sources/building-footprints.md) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
 | `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
 

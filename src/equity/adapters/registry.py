@@ -51,6 +51,7 @@ from equity.adapters.federal.irs_eo import IRSExemptOrgs
 from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
 from equity.adapters.federal.ofac import OFACSDN, OFACConsolidated
+from equity.adapters.federal.overture_buildings import OvertureBuildings
 from equity.adapters.federal.sba_chargeoffs import SBAChargeOffs
 from equity.adapters.federal.sba_loans import SBA7a504Loans, SBAPPPLoans
 from equity.adapters.federal.sba_ppp import SBAPPPChargeOffs
@@ -240,6 +241,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FederalRegisterLoanSales,
     FhfaHpiZip5,
     FhfaHpiTract,
+    OvertureBuildings,
     SBAChargeOffs,
     SBAPPPChargeOffs,
     SBAPPPLoans,
