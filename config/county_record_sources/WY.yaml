@@ -1,0 +1,421 @@
+state: WY
+checked_on: '2026-12-11'
+note: 'Wyoming has 23 counties. Deeds, mortgages and other land instruments are recorded by each County Clerk (ex officio recorder); there is no statewide recorder index. Online indexes: 16 counties are on Tyler Technologies'' iDocMarket (4 with a Basic Search index - Carbon, Natrona, Sweetwater, Washakie; 12 subscription-only - Albany, Big Horn, Campbell, Converse, Crook, Goshen, Johnson, Laramie, Lincoln, Park, Platte, Sheridan); Fremont runs Tyler EagleWeb; Teton and Sublette run Terra GIS public record searches; Hot Springs and Uinta run a county recording search on property.<county>wy.gov; Weston (and Crook, besides iDocMarket) use Vaultside by subscription; Niobrara has no online index found. Several counties keep historical archives on ArcaSearch (Big Horn, Carbon - free index, Fremont, Johnson, Laramie and Park - subscription, Sheridan). No county recorder offers a bulk download. JUDGMENTS: a judgment becomes a lien on land when filed with the County Clerk (W.S. 1-17-301 in the county of entry; W.S. 1-17-304 in other counties once the transcript is filed with the clerk of district court and the county clerk; 1-17-305/306 for federal and circuit court judgments), so judgment liens sit in the same County Clerk land-records index as deeds; each county''s judgments entry is that index. COURTS: the Wyoming Judicial Branch (wyocourts.gov) offers no public online case search for district or circuit courts; a 2019 Legislative Service Office white paper says district courts do not provide remote access and only the Supreme Court has an online docket; records are at each Clerk of District Court (public terminal or a $10-per-name search request). Its Data Requests page gives only aggregate counts (last three months). FREE BULK (ownership, not deeds): the Wyoming Department of Revenue statewide parcel layer republished by the Office of State Lands and Investments (https://gis2.statelands.wyo.gov/arcgis/rest/services/oslisde/Parcels2025/MapServer/0; all 23 counties, owner, mailing address, actual and assessed value, tax year 2025) is anonymous ArcGIS REST and the repo ALREADY loads it (config/states/wy.yaml, source wy.statewide.parcels); it has no deed, sale or mortgage fields. County vendors were mapped from NETR Online county pages and iDocMarket''s site list on 2026-12-11. Sites that blocked or failed automated fetching on 2026-12-11: natronacounty-wy.gov (403), law.justia.com (403), kiosk.courts.state.wy.us (bot-verification page), gov.arcasearch.com (503), niobraracounty.org and washakiecounty.net (503), conversecounty.org (timeout).'
+statewide:
+  judgments:
+    name: Wyoming district and circuit courts - Clerk of District Court records search by request (no public online case search)
+    url: https://www.wyocourts.gov/district-courts/
+    access: request
+    note: 'Court case records (civil judgments as entered) are kept by each county''s elected Clerk of District Court (district court: civil over $50,000) and by the circuit courts (civil up to $50,000 and small claims). wyocourts.gov lists no public case search, and a 2019 Legislative Service Office white paper (https://wyoleg.gov/InterimCommittee/2019/02-2019070910-01Whitepaper-RemoteAccesstoCourtRecords.pdf, not opened, cited from a search summary) says district courts do not provide remote access to records. Teton County''s district court clerk (https://tetoncountywy.gov/1304/Case-Name-Searches) shows the usual path: free in-office search, or a $10 per name search request (Rule 2 of the district court fee rules), 5-7 business days, reporting case numbers and Record of Action sheets. kiosk.courts.state.wy.us served only a bot-verification page to automated fetching (not pursued), so whether it is a public portal is unknown. Recorded judgment liens on land are in each County Clerk''s land-records index (see counties). Federal judgments: U.S. District Court for Wyoming on PACER (paid).'
+counties:
+  '56001':
+    name: Albany County
+    deeds:
+      name: Albany County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=ALBWY1
+      access: paid
+      note: Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the Clerk as 'Website Only'; the clerk page NETR links (co.albany.wy.us) now redirects to albanycountywy.gov and returned 404 on 2026-12-11, so no county page describing online access was read. No free index or bulk download found.
+    mortgages:
+      name: Albany County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=ALBWY1
+      access: paid
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the Clerk as 'Website Only'; the clerk page NETR links (co.albany.wy.us) now redirects to albanycountywy.gov and returned 404 on 2026-12-11, so no county page describing online access was read. No free index or bulk download found.
+    judgments:
+      name: Albany County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=ALBWY1
+      access: paid
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the Clerk as 'Website Only'; the clerk page NETR links (co.albany.wy.us) now redirects to albanycountywy.gov and returned 404 on 2026-12-11, so no county page describing online access was read. No free index or bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56003':
+    name: Big Horn County
+    deeds:
+      name: Big Horn County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BIGWY1
+      access: paid
+      note: Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online links an ArcaSearch archive for the Clerk/Recorder (https://gov.arcasearch.com/uswybhe/splashPage.asp), which returned HTTP 503 to automated fetching on 2026-12-11, so its coverage and terms were not confirmed (other Wyoming counties describe their ArcaSearch archives as subscription, except Carbon's free index). No bulk download found.
+    mortgages:
+      name: Big Horn County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BIGWY1
+      access: paid
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online links an ArcaSearch archive for the Clerk/Recorder (https://gov.arcasearch.com/uswybhe/splashPage.asp), which returned HTTP 503 to automated fetching on 2026-12-11, so its coverage and terms were not confirmed (other Wyoming counties describe their ArcaSearch archives as subscription, except Carbon's free index). No bulk download found.
+    judgments:
+      name: Big Horn County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BIGWY1
+      access: paid
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online links an ArcaSearch archive for the Clerk/Recorder (https://gov.arcasearch.com/uswybhe/splashPage.asp), which returned HTTP 503 to automated fetching on 2026-12-11, so its coverage and terms were not confirmed (other Wyoming counties describe their ArcaSearch archives as subscription, except Carbon's free index). No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56005':
+    name: Campbell County
+    deeds:
+      name: Campbell County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CAMWY1
+      access: paid
+      note: 'Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Recording page (https://www.campbellcountywy.gov/818/Recording): grantor/grantee indexing began 2006-08-01; images and legal descriptions online from 2019-12-23; subscribers can view/print images; no research service. Price for this county not read (Laramie''s iDocMarket page shows $8/2 hours to $1,200/year). No bulk download found.'
+    mortgages:
+      name: Campbell County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CAMWY1
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Recording page (https://www.campbellcountywy.gov/818/Recording): grantor/grantee indexing began 2006-08-01; images and legal descriptions online from 2019-12-23; subscribers can view/print images; no research service. Price for this county not read (Laramie''s iDocMarket page shows $8/2 hours to $1,200/year). No bulk download found.'
+    judgments:
+      name: Campbell County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CAMWY1
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Recording page (https://www.campbellcountywy.gov/818/Recording): grantor/grantee indexing began 2006-08-01; images and legal descriptions online from 2019-12-23; subscribers can view/print images; no research service. Price for this county not read (Laramie''s iDocMarket page shows $8/2 hours to $1,200/year). No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56007':
+    name: Carbon County
+    deeds:
+      name: Carbon County Clerk - iDocMarket Basic Search and ArcaSearch free index
+      url: https://www.idocmarket.com/CARWY1/Document/Search
+      access: free_search
+      note: Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. The county Land Records page (https://www.carboncountywy.gov/943/Land-Records) says grantor/grantee and tract indexes are searchable at no cost on ArcaSearch (https://gov.arcasearch.com/uswycar; returned HTTP 503 to automated fetching on 2026-12-11) and images need an iDocMarket subscription or an office visit; iDocMarket search page says records from May 1992 are fully indexed with images and images back to 1873 are online (older ones by book/page only, type 'converted'); online about two days after recording. No bulk download found.
+    mortgages:
+      name: Carbon County Clerk - iDocMarket Basic Search and ArcaSearch free index
+      url: https://www.idocmarket.com/CARWY1/Document/Search
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. The county Land Records page (https://www.carboncountywy.gov/943/Land-Records) says grantor/grantee and tract indexes are searchable at no cost on ArcaSearch (https://gov.arcasearch.com/uswycar; returned HTTP 503 to automated fetching on 2026-12-11) and images need an iDocMarket subscription or an office visit; iDocMarket search page says records from May 1992 are fully indexed with images and images back to 1873 are online (older ones by book/page only, type 'converted'); online about two days after recording. No bulk download found.
+    judgments:
+      name: Carbon County Clerk - iDocMarket Basic Search and ArcaSearch free index - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/CARWY1/Document/Search
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. The county Land Records page (https://www.carboncountywy.gov/943/Land-Records) says grantor/grantee and tract indexes are searchable at no cost on ArcaSearch (https://gov.arcasearch.com/uswycar; returned HTTP 503 to automated fetching on 2026-12-11) and images need an iDocMarket subscription or an office visit; iDocMarket search page says records from May 1992 are fully indexed with images and images back to 1873 are online (older ones by book/page only, type 'converted'); online about two days after recording. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56009':
+    name: Converse County
+    deeds:
+      name: Converse County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CONWY1
+      access: paid
+      note: Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the Clerk as 'By Subscription Only' (county page https://www.conversecounty.org/372/iDoc-Market did not answer automated fetching on 2026-12-11). No free index or bulk download found.
+    mortgages:
+      name: Converse County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CONWY1
+      access: paid
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the Clerk as 'By Subscription Only' (county page https://www.conversecounty.org/372/iDoc-Market did not answer automated fetching on 2026-12-11). No free index or bulk download found.
+    judgments:
+      name: Converse County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CONWY1
+      access: paid
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the Clerk as 'By Subscription Only' (county page https://www.conversecounty.org/372/iDoc-Market did not answer automated fetching on 2026-12-11). No free index or bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56011':
+    name: Crook County
+    deeds:
+      name: Crook County Clerk - iDocMarket (Tyler Technologies) and Vaultside, subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CROWY1
+      access: paid
+      note: 'Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Recorded Documents page (https://www.crookcounty.wy.gov/elected_officials/clerk/recorded_documents.php) lists two subscription services and no free online search: iDocMarket (grantor/grantee and legal description 1995 to present; grantor/grantee only back to 1920) and Vaultside (https://www.vaultside.com/, book/page only); tract books on both. No bulk download found.'
+    mortgages:
+      name: Crook County Clerk - iDocMarket (Tyler Technologies) and Vaultside, subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CROWY1
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Recorded Documents page (https://www.crookcounty.wy.gov/elected_officials/clerk/recorded_documents.php) lists two subscription services and no free online search: iDocMarket (grantor/grantee and legal description 1995 to present; grantor/grantee only back to 1920) and Vaultside (https://www.vaultside.com/, book/page only); tract books on both. No bulk download found.'
+    judgments:
+      name: Crook County Clerk - iDocMarket (Tyler Technologies) and Vaultside, subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=CROWY1
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Recorded Documents page (https://www.crookcounty.wy.gov/elected_officials/clerk/recorded_documents.php) lists two subscription services and no free online search: iDocMarket (grantor/grantee and legal description 1995 to present; grantor/grantee only back to 1920) and Vaultside (https://www.vaultside.com/, book/page only); tract books on both. No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56013':
+    name: Fremont County
+    deeds:
+      name: Fremont County Clerk - EagleWeb (Tyler Technologies) document search
+      url: https://fremontcountywy-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: County Land Recording page (https://www.fremontcountywy.org/government/elected_officials/clerk/land_recording_information.php) points to this EagleWeb search for 1988-09-26 to current (site showed documents through 2026-12-02 on 2026-12-11) and to ArcaSearch (https://gov.arcasearch.com/uswyfre/) for 1884 to 1988; 'All records are NOT available online'. The EagleWeb home page requires accepting a disclaimer and shows a Login link; whether a guest can search without an account or fee was NOT confirmed (no search run, no login attempted) - free_search is provisional. ArcaSearch terms not checked. No bulk download found.
+    mortgages:
+      name: Fremont County Clerk - EagleWeb (Tyler Technologies) document search
+      url: https://fremontcountywy-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). County Land Recording page (https://www.fremontcountywy.org/government/elected_officials/clerk/land_recording_information.php) points to this EagleWeb search for 1988-09-26 to current (site showed documents through 2026-12-02 on 2026-12-11) and to ArcaSearch (https://gov.arcasearch.com/uswyfre/) for 1884 to 1988; 'All records are NOT available online'. The EagleWeb home page requires accepting a disclaimer and shows a Login link; whether a guest can search without an account or fee was NOT confirmed (no search run, no login attempted) - free_search is provisional. ArcaSearch terms not checked. No bulk download found.
+    judgments:
+      name: Fremont County Clerk - EagleWeb (Tyler Technologies) document search - filed judgments / transcripts of judgment
+      url: https://fremontcountywy-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). County Land Recording page (https://www.fremontcountywy.org/government/elected_officials/clerk/land_recording_information.php) points to this EagleWeb search for 1988-09-26 to current (site showed documents through 2026-12-02 on 2026-12-11) and to ArcaSearch (https://gov.arcasearch.com/uswyfre/) for 1884 to 1988; 'All records are NOT available online'. The EagleWeb home page requires accepting a disclaimer and shows a Login link; whether a guest can search without an account or fee was NOT confirmed (no search run, no login attempted) - free_search is provisional. ArcaSearch terms not checked. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56015':
+    name: Goshen County
+    deeds:
+      name: Goshen County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=GOSWY1
+      access: paid
+      note: Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the recorder as 'By Subscription Only'; the county land-records page NETR links (goshencounty.org/land-records/) returned 404 on 2026-12-11 (site moved to goshencountywy.gov, not read). No free index or bulk download found.
+    mortgages:
+      name: Goshen County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=GOSWY1
+      access: paid
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the recorder as 'By Subscription Only'; the county land-records page NETR links (goshencounty.org/land-records/) returned 404 on 2026-12-11 (site moved to goshencountywy.gov, not read). No free index or bulk download found.
+    judgments:
+      name: Goshen County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=GOSWY1
+      access: paid
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. NETR Online lists the recorder as 'By Subscription Only'; the county land-records page NETR links (goshencounty.org/land-records/) returned 404 on 2026-12-11 (site moved to goshencountywy.gov, not read). No free index or bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56017':
+    name: Hot Springs County
+    deeds:
+      name: Hot Springs County Clerk - online recording search
+      url: https://property.hotspringscountywy.gov/RecordingSearch.aspx
+      access: free_search
+      note: Public recording search form (reception number, book/page, grantor, grantee, consideration, instrument and filing date ranges, township/range/section, subdivision/block/lot, document code); no login prompt or search fee shown; 'unavailable nightly from 11:00 PM to 3:00 AM'. Vendor not named; coverage dates and image access not stated; no search was run. Not on iDocMarket's site list. No bulk download found.
+    mortgages:
+      name: Hot Springs County Clerk - online recording search
+      url: https://property.hotspringscountywy.gov/RecordingSearch.aspx
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Public recording search form (reception number, book/page, grantor, grantee, consideration, instrument and filing date ranges, township/range/section, subdivision/block/lot, document code); no login prompt or search fee shown; 'unavailable nightly from 11:00 PM to 3:00 AM'. Vendor not named; coverage dates and image access not stated; no search was run. Not on iDocMarket's site list. No bulk download found.
+    judgments:
+      name: Hot Springs County Clerk - online recording search - filed judgments / transcripts of judgment
+      url: https://property.hotspringscountywy.gov/RecordingSearch.aspx
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Public recording search form (reception number, book/page, grantor, grantee, consideration, instrument and filing date ranges, township/range/section, subdivision/block/lot, document code); no login prompt or search fee shown; 'unavailable nightly from 11:00 PM to 3:00 AM'. Vendor not named; coverage dates and image access not stated; no search was run. Not on iDocMarket's site list. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56019':
+    name: Johnson County
+    deeds:
+      name: Johnson County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=JOHWY1
+      access: paid
+      note: Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. The Clerk page (https://www.johnsoncowy.gov/departments/clerk) also links ArcaSearch (http://gov.arcasearch.com/uswyjhc/) for 'Tract Books, Grantor-Grantee Indexes' (terms and dates not stated; not opened). No bulk download found.
+    mortgages:
+      name: Johnson County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=JOHWY1
+      access: paid
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. The Clerk page (https://www.johnsoncowy.gov/departments/clerk) also links ArcaSearch (http://gov.arcasearch.com/uswyjhc/) for 'Tract Books, Grantor-Grantee Indexes' (terms and dates not stated; not opened). No bulk download found.
+    judgments:
+      name: Johnson County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=JOHWY1
+      access: paid
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. The Clerk page (https://www.johnsoncowy.gov/departments/clerk) also links ArcaSearch (http://gov.arcasearch.com/uswyjhc/) for 'Tract Books, Grantor-Grantee Indexes' (terms and dates not stated; not opened). No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56021':
+    name: Laramie County
+    deeds:
+      name: Laramie County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=LARWY1
+      access: paid
+      note: 'Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Real Estate/Recordings page (https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Clerk/Real-EstateRecordings): iDocMarket covers 1985-10-25 to present and ArcaSearch (https://gov.arcasearch.com/uswylre/splashPage.asp) 1868 to 1985-10-24, both subscription; free viewing on public computers at the office in Cheyenne. iDocMarket passes for this county: $8/2 hours, $25/day, $50/week, $150/month, $1,200/year. No bulk download found.'
+    mortgages:
+      name: Laramie County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=LARWY1
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Real Estate/Recordings page (https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Clerk/Real-EstateRecordings): iDocMarket covers 1985-10-25 to present and ArcaSearch (https://gov.arcasearch.com/uswylre/splashPage.asp) 1868 to 1985-10-24, both subscription; free viewing on public computers at the office in Cheyenne. iDocMarket passes for this county: $8/2 hours, $25/day, $50/week, $150/month, $1,200/year. No bulk download found.'
+    judgments:
+      name: Laramie County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=LARWY1
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Real Estate/Recordings page (https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Clerk/Real-EstateRecordings): iDocMarket covers 1985-10-25 to present and ArcaSearch (https://gov.arcasearch.com/uswylre/splashPage.asp) 1868 to 1985-10-24, both subscription; free viewing on public computers at the office in Cheyenne. iDocMarket passes for this county: $8/2 hours, $25/day, $50/week, $150/month, $1,200/year. No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56023':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=LINWY1
+      access: paid
+      note: 'Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk Public Records page (https://www.lincolncountywy.gov/government/clerk/public_records.php): iDocMarket needs an account, subscription and payment; a legacy Laserfiche WebLink (https://weblink.lcwy.org/weblink/Search.aspx) holds recorded documents before January 2015 (free status not stated, not opened); not all records scanned. No bulk download found.'
+    mortgages:
+      name: Lincoln County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=LINWY1
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk Public Records page (https://www.lincolncountywy.gov/government/clerk/public_records.php): iDocMarket needs an account, subscription and payment; a legacy Laserfiche WebLink (https://weblink.lcwy.org/weblink/Search.aspx) holds recorded documents before January 2015 (free status not stated, not opened); not all records scanned. No bulk download found.'
+    judgments:
+      name: Lincoln County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=LINWY1
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk Public Records page (https://www.lincolncountywy.gov/government/clerk/public_records.php): iDocMarket needs an account, subscription and payment; a legacy Laserfiche WebLink (https://weblink.lcwy.org/weblink/Search.aspx) holds recorded documents before January 2015 (free status not stated, not opened); not all records scanned. No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56025':
+    name: Natrona County
+    deeds:
+      name: Natrona County Clerk - iDocMarket Basic Search
+      url: https://www.idocmarket.com/NATWY1/Document/Search
+      access: free_search
+      note: 'Listed on iDocMarket''s site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity ''Sign In'' link. Subscription for images: $5/day, $100/month, $1,000/year. The county''s Search Records Online page (https://www.natronacounty-wy.gov/649/Search-Records-Online) returned HTTP 403 to automated fetching on 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Natrona County Clerk - iDocMarket Basic Search
+      url: https://www.idocmarket.com/NATWY1/Document/Search
+      access: free_search
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Listed on iDocMarket''s site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity ''Sign In'' link. Subscription for images: $5/day, $100/month, $1,000/year. The county''s Search Records Online page (https://www.natronacounty-wy.gov/649/Search-Records-Online) returned HTTP 403 to automated fetching on 2026-12-11. No bulk download found.'
+    judgments:
+      name: Natrona County Clerk - iDocMarket Basic Search - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/NATWY1/Document/Search
+      access: free_search
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Listed on iDocMarket''s site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity ''Sign In'' link. Subscription for images: $5/day, $100/month, $1,000/year. The county''s Search Records Online page (https://www.natronacounty-wy.gov/649/Search-Records-Online) returned HTTP 403 to automated fetching on 2026-12-11. No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56027':
+    name: Niobrara County
+    deeds:
+      name: Niobrara County Clerk
+      access: none_found
+      note: 'No online index of recorded documents found: not on iDocMarket''s site list (Niobrara appears only in its County Interest Survey), NETR Online lists the Clerk as ''Website Only'', and the clerk page (https://www.niobraracounty.org/_departments/_county_clerk/index.asp) returned HTTP 503 on 2026-12-11, so the county site was not read.'
+    mortgages:
+      name: Niobrara County Clerk
+      access: none_found
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). No online index of recorded documents found: not on iDocMarket''s site list (Niobrara appears only in its County Interest Survey), NETR Online lists the Clerk as ''Website Only'', and the clerk page (https://www.niobraracounty.org/_departments/_county_clerk/index.asp) returned HTTP 503 on 2026-12-11, so the county site was not read.'
+    judgments:
+      name: Niobrara County Clerk - filed judgments / transcripts of judgment
+      access: none_found
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). No online index of recorded documents found: not on iDocMarket''s site list (Niobrara appears only in its County Interest Survey), NETR Online lists the Clerk as ''Website Only'', and the clerk page (https://www.niobraracounty.org/_departments/_county_clerk/index.asp) returned HTTP 503 on 2026-12-11, so the county site was not read.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56029':
+    name: Park County
+    deeds:
+      name: Park County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PARWY1
+      access: paid
+      note: 'Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Online Services page (https://parkcounty-wy.gov/online-services/): iDocMarket covers Park County land recordings 1996 to present; ArcaSearch archive (https://gov.arcasearch.com/uswypre/splashPage.asp) covers 1911-1996 and requires registration and subscription. No bulk download found.'
+    mortgages:
+      name: Park County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PARWY1
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Online Services page (https://parkcounty-wy.gov/online-services/): iDocMarket covers Park County land recordings 1996 to present; ArcaSearch archive (https://gov.arcasearch.com/uswypre/splashPage.asp) covers 1911-1996 and requires registration and subscription. No bulk download found.'
+    judgments:
+      name: Park County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PARWY1
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. County Online Services page (https://parkcounty-wy.gov/online-services/): iDocMarket covers Park County land recordings 1996 to present; ArcaSearch archive (https://gov.arcasearch.com/uswypre/splashPage.asp) covers 1911-1996 and requires registration and subscription. No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56031':
+    name: Platte County
+    deeds:
+      name: Platte County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PLAWY1
+      access: paid
+      note: 'Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk page (https://www.plattecountywyoming.com/departments/Clerk): online records are subscription-based and cover 2002 onward (indexing began 2002); all records free to inspect in person in Wheatland. No bulk download found.'
+    mortgages:
+      name: Platte County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PLAWY1
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk page (https://www.plattecountywyoming.com/departments/Clerk): online records are subscription-based and cover 2002 onward (indexing began 2002); all records free to inspect in person in Wheatland. No bulk download found.'
+    judgments:
+      name: Platte County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PLAWY1
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket''s site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk page (https://www.plattecountywyoming.com/departments/Clerk): online records are subscription-based and cover 2002 onward (indexing began 2002); all records free to inspect in person in Wheatland. No bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56033':
+    name: Sheridan County
+    deeds:
+      name: Sheridan County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=SHEWY1
+      access: paid
+      note: Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk and Recorder page (https://www.sheridancountywy.gov/county_government/elected_offices/clerk_and_recorder/index.php) links iDocMarket (with free Document Alerts) and ArcaSearch (https://gov.arcasearch.com/uswyshe/splashPage.asp; terms not stated, not opened); the office does no research. No bulk download found.
+    mortgages:
+      name: Sheridan County Clerk - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=SHEWY1
+      access: paid
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk and Recorder page (https://www.sheridancountywy.gov/county_government/elected_offices/clerk_and_recorder/index.php) links iDocMarket (with free Document Alerts) and ArcaSearch (https://gov.arcasearch.com/uswyshe/splashPage.asp; terms not stated, not opened); the office does no research. No bulk download found.
+    judgments:
+      name: Sheridan County Clerk - iDocMarket (Tyler Technologies), subscription - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=SHEWY1
+      access: paid
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Per iDocMarket (Tyler Technologies) a subscription is needed to search, view and print unless the county offers Basic Search; this county had a Subscribe link and no Basic Search on iDocMarket's site list (https://www.idocmarket.com/Sites) on 2026-12-11. Clerk and Recorder page (https://www.sheridancountywy.gov/county_government/elected_offices/clerk_and_recorder/index.php) links iDocMarket (with free Document Alerts) and ArcaSearch (https://gov.arcasearch.com/uswyshe/splashPage.asp; terms not stated, not opened); the office does no research. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56035':
+    name: Sublette County
+    deeds:
+      name: Sublette County Clerk - Public Record Search (Terra GIS)
+      url: https://maps.terragis.net/sublette/clerk/query/
+      access: free_search
+      note: Linked as 'Land Records' from https://www.sublettecountywy.gov/. Public search by document number, book/page, PIDN, grantor/grantee, recorded date range, plat/lot/block/unit and township/range/section, with a filter to exclude or select mortgages, releases and assignments; no login or fee shown. The same site links abstract-book PDFs (through June 2019) and complete land record book PDFs; whether those books together amount to a full downloadable set was not checked (not opened), so not marked free_bulk. NETR's older Greenwood Map link (greenwoodmap.com/sublette/clerk/query/) returned 404. Not on iDocMarket's site list.
+    mortgages:
+      name: Sublette County Clerk - Public Record Search (Terra GIS)
+      url: https://maps.terragis.net/sublette/clerk/query/
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Linked as 'Land Records' from https://www.sublettecountywy.gov/. Public search by document number, book/page, PIDN, grantor/grantee, recorded date range, plat/lot/block/unit and township/range/section, with a filter to exclude or select mortgages, releases and assignments; no login or fee shown. The same site links abstract-book PDFs (through June 2019) and complete land record book PDFs; whether those books together amount to a full downloadable set was not checked (not opened), so not marked free_bulk. NETR's older Greenwood Map link (greenwoodmap.com/sublette/clerk/query/) returned 404. Not on iDocMarket's site list.
+    judgments:
+      name: Sublette County Clerk - Public Record Search (Terra GIS) - filed judgments / transcripts of judgment
+      url: https://maps.terragis.net/sublette/clerk/query/
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Linked as 'Land Records' from https://www.sublettecountywy.gov/. Public search by document number, book/page, PIDN, grantor/grantee, recorded date range, plat/lot/block/unit and township/range/section, with a filter to exclude or select mortgages, releases and assignments; no login or fee shown. The same site links abstract-book PDFs (through June 2019) and complete land record book PDFs; whether those books together amount to a full downloadable set was not checked (not opened), so not marked free_bulk. NETR's older Greenwood Map link (greenwoodmap.com/sublette/clerk/query/) returned 404. Not on iDocMarket's site list.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56037':
+    name: Sweetwater County
+    deeds:
+      name: Sweetwater County Clerk - iDocMarket Basic Search
+      url: https://www.idocmarket.com/SWEWY1/Document/Search
+      access: free_search
+      note: Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. The county Land Records page (https://www.sweetwatercountywy.gov/departments/county_clerk/land_records.php) links iDocMarket and Greenwood Map scanned plats; it states no price or date range. No bulk download found.
+    mortgages:
+      name: Sweetwater County Clerk - iDocMarket Basic Search
+      url: https://www.idocmarket.com/SWEWY1/Document/Search
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. The county Land Records page (https://www.sweetwatercountywy.gov/departments/county_clerk/land_records.php) links iDocMarket and Greenwood Map scanned plats; it states no price or date range. No bulk download found.
+    judgments:
+      name: Sweetwater County Clerk - iDocMarket Basic Search - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/SWEWY1/Document/Search
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. The county Land Records page (https://www.sweetwatercountywy.gov/departments/county_clerk/land_records.php) links iDocMarket and Greenwood Map scanned plats; it states no price or date range. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56039':
+    name: Teton County
+    deeds:
+      name: Teton County Clerk - scanned documents search (Terra GIS)
+      url: https://maps.terragis.net/tetonwy/landrec/query/
+      access: free_search
+      note: Linked from the Clerk's Public Records Search page (https://www.tetoncountywy.gov/302/Public-Records-Search). Public search of scanned recorded documents by document number (0102114 and up) or book/page, PIDN (from July 1996), grantor/grantee, recorded date range, plat/lot/block/unit, township/range/section; filters exclude mortgages/releases/assignments or select deed types; no login or fee shown; pre-December 1968 records in separate 'Old Documents' books. No search was run. Not on iDocMarket's site list. No bulk download found.
+    mortgages:
+      name: Teton County Clerk - scanned documents search (Terra GIS)
+      url: https://maps.terragis.net/tetonwy/landrec/query/
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Linked from the Clerk's Public Records Search page (https://www.tetoncountywy.gov/302/Public-Records-Search). Public search of scanned recorded documents by document number (0102114 and up) or book/page, PIDN (from July 1996), grantor/grantee, recorded date range, plat/lot/block/unit, township/range/section; filters exclude mortgages/releases/assignments or select deed types; no login or fee shown; pre-December 1968 records in separate 'Old Documents' books. No search was run. Not on iDocMarket's site list. No bulk download found.
+    judgments:
+      name: Teton County Clerk - scanned documents search (Terra GIS) - filed judgments / transcripts of judgment
+      url: https://maps.terragis.net/tetonwy/landrec/query/
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Linked from the Clerk's Public Records Search page (https://www.tetoncountywy.gov/302/Public-Records-Search). Public search of scanned recorded documents by document number (0102114 and up) or book/page, PIDN (from July 1996), grantor/grantee, recorded date range, plat/lot/block/unit, township/range/section; filters exclude mortgages/releases/assignments or select deed types; no login or fee shown; pre-December 1968 records in separate 'Old Documents' books. No search was run. Not on iDocMarket's site list. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56041':
+    name: Uinta County
+    deeds:
+      name: Uinta County Clerk - online recording search
+      url: https://property.uintacountywy.gov/RecordingSearch.aspx
+      access: free_search
+      note: Public recording search form (reception number, book/page, grantor, grantee, consideration, instrument and filing date ranges, township/range/section, subdivision/block/lot, document code); no login prompt or search fee shown; offline nightly 11 PM-3 AM. Same form as Hot Springs County's; vendor not named; coverage dates and image access not stated; no search was run. Not on iDocMarket's site list. No bulk download found.
+    mortgages:
+      name: Uinta County Clerk - online recording search
+      url: https://property.uintacountywy.gov/RecordingSearch.aspx
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Public recording search form (reception number, book/page, grantor, grantee, consideration, instrument and filing date ranges, township/range/section, subdivision/block/lot, document code); no login prompt or search fee shown; offline nightly 11 PM-3 AM. Same form as Hot Springs County's; vendor not named; coverage dates and image access not stated; no search was run. Not on iDocMarket's site list. No bulk download found.
+    judgments:
+      name: Uinta County Clerk - online recording search - filed judgments / transcripts of judgment
+      url: https://property.uintacountywy.gov/RecordingSearch.aspx
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Public recording search form (reception number, book/page, grantor, grantee, consideration, instrument and filing date ranges, township/range/section, subdivision/block/lot, document code); no login prompt or search fee shown; offline nightly 11 PM-3 AM. Same form as Hot Springs County's; vendor not named; coverage dates and image access not stated; no search was run. Not on iDocMarket's site list. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56043':
+    name: Washakie County
+    deeds:
+      name: Washakie County Clerk - iDocMarket Basic Search
+      url: https://www.idocmarket.com/WASWY1/Document/Search
+      access: free_search
+      note: Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. NETR Online lists the recorder as 'By Subscription Only' (that may refer to images); the county clerk page (https://www.washakiecounty.net/clerk) returned HTTP 503 on 2026-12-11. No bulk download found.
+    mortgages:
+      name: Washakie County Clerk - iDocMarket Basic Search
+      url: https://www.idocmarket.com/WASWY1/Document/Search
+      access: free_search
+      note: Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. NETR Online lists the recorder as 'By Subscription Only' (that may refer to images); the county clerk page (https://www.washakiecounty.net/clerk) returned HTTP 503 on 2026-12-11. No bulk download found.
+    judgments:
+      name: Washakie County Clerk - iDocMarket Basic Search - filed judgments / transcripts of judgment
+      url: https://www.idocmarket.com/WASWY1/Document/Search
+      access: free_search
+      note: Judgment liens are filed in the County Clerk's land records (same index as deeds). Listed on iDocMarket's site list with a Basic Search (index search; images need a subscription or a visit to the Clerk). Basic Search was not run, so free/no-login use of the index is taken from the site list, not from a completed search; the search page has a Tyler Identity 'Sign In' link. NETR Online lists the recorder as 'By Subscription Only' (that may refer to images); the county clerk page (https://www.washakiecounty.net/clerk) returned HTTP 503 on 2026-12-11. No bulk download found.
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
+  '56045':
+    name: Weston County
+    deeds:
+      name: Weston County Clerk - Vaultside land records, subscription
+      url: https://www.vaultside.com/
+      access: paid
+      note: 'Clerk page (https://www.westongov.com/county-clerk/): recorded documents online through Vaultside; customers subscribe to view, download and print images; account by phone with the vendor; prices not listed. Not on iDocMarket''s site list. NETR Online lists the Clerk as ''By Subscription Only''. No free index or bulk download found.'
+    mortgages:
+      name: Weston County Clerk - Vaultside land records, subscription
+      url: https://www.vaultside.com/
+      access: paid
+      note: 'Same County Clerk index as deeds (mortgages are recorded with the County Clerk). Clerk page (https://www.westongov.com/county-clerk/): recorded documents online through Vaultside; customers subscribe to view, download and print images; account by phone with the vendor; prices not listed. Not on iDocMarket''s site list. NETR Online lists the Clerk as ''By Subscription Only''. No free index or bulk download found.'
+    judgments:
+      name: Weston County Clerk - Vaultside land records, subscription - filed judgments / transcripts of judgment
+      url: https://www.vaultside.com/
+      access: paid
+      note: 'Judgment liens are filed in the County Clerk''s land records (same index as deeds). Clerk page (https://www.westongov.com/county-clerk/): recorded documents online through Vaultside; customers subscribe to view, download and print images; account by phone with the vendor; prices not listed. Not on iDocMarket''s site list. NETR Online lists the Clerk as ''By Subscription Only''. No free index or bulk download found.'
+    note: 'Wyoming judgment liens on land are filed with the County Clerk: under W.S. 1-17-301 lands in the county where judgment is entered are bound from the day the judgment is filed with the county clerk; under W.S. 1-17-304 a judgment becomes a lien in another county once its transcript is filed with that county''s clerk of district court and county clerk (W.S. 1-17-305/306 do the same for federal and circuit court judgments). Whether each county indexes these filings under a searchable judgment document type online was not checked.'
