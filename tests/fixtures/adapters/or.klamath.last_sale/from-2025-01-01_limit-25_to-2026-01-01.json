@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Taxlots/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 23,
+   "PROP_ID": 126269,
+   "SALEBK": "2025 3852                          ",
+   "SALE_DATE": 1747378800000,
+   "SALE_PRICE": 75000
+  },
+  {
+   "OBJECTID": 67,
+   "PROP_ID": 126054,
+   "SALEBK": "2025 5255                          ",
+   "SALE_DATE": 1750834800000,
+   "SALE_PRICE": 430000
+  },
+  {
+   "OBJECTID": 166,
+   "PROP_ID": 128221,
+   "SALEBK": "2025 9936                          ",
+   "SALE_DATE": 1762156800000,
+   "SALE_PRICE": 269000
+  },
+  {
+   "OBJECTID": 212,
+   "PROP_ID": 902255,
+   "SALEBK": "2025 4647                          ",
+   "SALE_DATE": 1749798000000,
+   "SALE_PRICE": 157500
+  },
+  {
+   "OBJECTID": 228,
+   "PROP_ID": 128463,
+   "SALEBK": "2025 8953                          ",
+   "SALE_DATE": 1759820400000,
+   "SALE_PRICE": 350000
+  },
+  {
+   "OBJECTID": 302,
+   "PROP_ID": 128917,
+   "SALEBK": "2025 8982                          ",
+   "SALE_DATE": 1759302000000,
+   "SALE_PRICE": 435000
+  },
+  {
+   "OBJECTID": 317,
+   "PROP_ID": 128766,
+   "SALEBK": "2025 8153                          ",
+   "SALE_DATE": 1757314800000,
+   "SALE_PRICE": 415000
+  },
+  {
+   "OBJECTID": 321,
+   "PROP_ID": 128720,
+   "SALEBK": "2025 5539                          ",
+   "SALE_DATE": 1751266800000,
+   "SALE_PRICE": 350000
+  },
+  {
+   "OBJECTID": 356,
+   "PROP_ID": 699042,
+   "SALEBK": "2025 365                           ",
+   "SALE_DATE": 1736409600000,
+   "SALE_PRICE": 155000
+  },
+  {
+   "OBJECTID": 372,
+   "PROP_ID": 699408,
+   "SALEBK": "2025 11539                         ",
+   "SALE_DATE": 1765785600000,
+   "SALE_PRICE": 430000
+  },
+  {
+   "OBJECTID": 417,
+   "PROP_ID": 699738,
+   "SALEBK": "2025 9090                          ",
+   "SALE_DATE": 1759734000000,
+   "SALE_PRICE": 618000
+  },
+  {
+   "OBJECTID": 502,
+   "PROP_ID": 130012,
+   "SALEBK": "2025 7176                          ",
+   "SALE_DATE": 1755154800000,
+   "SALE_PRICE": 325000
+  },
+  {
+   "OBJECTID": 546,
+   "PROP_ID": 126839,
+   "SALEBK": "2025 5516                          ",
+   "SALE_DATE": 1751353200000,
+   "SALE_PRICE": 900000
+  },
+  {
+   "OBJECTID": 659,
+   "PROP_ID": 130851,
+   "SALEBK": "2025 328                           ",
+   "SALE_DATE": 1736150400000,
+   "SALE_PRICE": 353000
+  },
+  {
+   "OBJECTID": 663,
+   "PROP_ID": 131093,
+   "SALEBK": "2025 9342                          ",
+   "SALE_DATE": 1760598000000,
+   "SALE_PRICE": 610000
+  },
+  {
+   "OBJECTID": 693,
+   "PROP_ID": 131388,
+   "SALEBK": "2025 525                           ",
+   "SALE_DATE": 1737532800000,
+   "SALE_PRICE": 600000
+  },
+  {
+   "OBJECTID": 711,
+   "PROP_ID": 131636,
+   "SALEBK": "2025 6263                          ",
+   "SALE_DATE": 1752649200000,
+   "SALE_PRICE": 350000
+  },
+  {
+   "OBJECTID": 712,
+   "PROP_ID": 131716,
+   "SALEBK": "2025 6263                          ",
+   "SALE_DATE": 1752649200000,
+   "SALE_PRICE": 350000
+  },
+  {
+   "OBJECTID": 713,
+   "PROP_ID": 131707,
+   "SALEBK": "2025 6263                          ",
+   "SALE_DATE": 1752649200000,
+   "SALE_PRICE": 350000
+  },
+  {
+   "OBJECTID": 760,
+   "PROP_ID": 132047,
+   "SALEBK": "2025 4242                          ",
+   "SALE_DATE": 1747983600000,
+   "SALE_PRICE": 85000
+  },
+  {
+   "OBJECTID": 775,
+   "PROP_ID": 132216,
+   "SALEBK": "2025 10527                         ",
+   "SALE_DATE": 1763971200000,
+   "SALE_PRICE": 170000
+  },
+  {
+   "OBJECTID": 778,
+   "PROP_ID": 132163,
+   "SALEBK": "2025 6361                          ",
+   "SALE_DATE": 1753081200000,
+   "SALE_PRICE": 345000
+  },
+  {
+   "OBJECTID": 787,
+   "PROP_ID": 132172,
+   "SALEBK": "2025 6598                          ",
+   "SALE_DATE": 1753340400000,
+   "SALE_PRICE": 319000
+  },
+  {
+   "OBJECTID": 807,
+   "PROP_ID": 132494,
+   "SALEBK": "2025 7174                          ",
+   "SALE_DATE": 1755068400000,
+   "SALE_PRICE": 375000
+  },
+  {
+   "OBJECTID": 814,
+   "PROP_ID": 132528,
+   "SALEBK": "2025 743                           ",
+   "SALE_DATE": 1737532800000,
+   "SALE_PRICE": 350000
+  }
+ ],
+ "where": "SALE_DATE >= DATE '2025-01-01' AND SALE_DATE < DATE '2026-01-01'"
+}

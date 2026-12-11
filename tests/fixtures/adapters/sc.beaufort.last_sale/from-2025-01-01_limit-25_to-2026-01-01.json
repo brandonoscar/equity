@@ -1,0 +1,256 @@
+{
+ "layer": "https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1",
+ "rows": [
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 012 000 0013 0011",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "3/3/2025",
+   "GisFile_SaleDate": "2/3/2025",
+   "GisFile_SalePrice": "30000",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270239
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 012 000 0013 D000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "10/6/2025",
+   "GisFile_SaleDate": "10/6/2025",
+   "GisFile_SalePrice": "1",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270243
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 012 000 0024 0001",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "3/21/2025",
+   "GisFile_SaleDate": "2/18/2025",
+   "GisFile_SalePrice": "100",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270250
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 012 000 0077 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "1/12/2026",
+   "GisFile_SaleDate": "10/27/2025",
+   "GisFile_SalePrice": "1",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270261
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 012 000 0091 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "7/3/2025",
+   "GisFile_SaleDate": "6/30/2025",
+   "GisFile_SalePrice": "1",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270271
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 012 000 022F 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "10/31/2025",
+   "GisFile_SaleDate": "10/13/2025",
+   "GisFile_SalePrice": "88253",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270314
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 013 000 0007 A002",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "8/7/2026",
+   "GisFile_SaleDate": "12/29/2025",
+   "GisFile_SalePrice": "1",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270321
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0028 0009",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "12/15/2025",
+   "GisFile_SaleDate": "12/11/2025",
+   "GisFile_SalePrice": "1",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270376
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0028 C003",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "10/3/2025",
+   "GisFile_SaleDate": "8/27/2025",
+   "GisFile_SalePrice": "174322",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270382
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0106 0001",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "10/22/2025",
+   "GisFile_SaleDate": "9/11/2025",
+   "GisFile_SalePrice": "120841",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270430
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0161 0002",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "8/28/2025",
+   "GisFile_SaleDate": "8/27/2025",
+   "GisFile_SalePrice": "105669",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270456
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0161 0003",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "5/6/2025",
+   "GisFile_SaleDate": "2/12/2025",
+   "GisFile_SalePrice": "108157",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270457
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0202 A000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "10/15/2025",
+   "GisFile_SaleDate": "10/14/2025",
+   "GisFile_SalePrice": "1",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270475
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0268 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "6/9/2025",
+   "GisFile_SaleDate": "2/27/2025",
+   "GisFile_SalePrice": "143982",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270504
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0280 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "6/26/2025",
+   "GisFile_SaleDate": "5/10/2025",
+   "GisFile_SalePrice": "115000",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270507
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 0281 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "6/26/2025",
+   "GisFile_SaleDate": "5/10/2025",
+   "GisFile_SalePrice": "115000",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270508
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 015 000 072F 0001",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "7/2/2025",
+   "GisFile_SaleDate": "4/24/2025",
+   "GisFile_SalePrice": "140481",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270595
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 000 0030 A002",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "3/21/2025",
+   "GisFile_SaleDate": "2/10/2025",
+   "GisFile_SalePrice": "103987",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270633
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 000 0099 A000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "2/18/2025",
+   "GisFile_SaleDate": "2/13/2025",
+   "GisFile_SalePrice": "158517",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270660
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 000 0205 0002",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "10/7/2025",
+   "GisFile_SaleDate": "7/9/2025",
+   "GisFile_SalePrice": "10",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270701
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 000 078A 0003",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "9/15/2025",
+   "GisFile_SaleDate": "7/24/2025",
+   "GisFile_SalePrice": "117083",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270763
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 000 118G 0001",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "5/22/2025",
+   "GisFile_SaleDate": "3/17/2025",
+   "GisFile_SalePrice": "94930",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270804
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 00A 0047 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "12/17/2025",
+   "GisFile_SaleDate": "12/9/2025",
+   "GisFile_SalePrice": "170000",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270816
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 00A 0065 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "1/13/2025",
+   "GisFile_SaleDate": "1/4/2025",
+   "GisFile_SalePrice": "107498",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270823
+  },
+  {
+   "GisFile_Book": " ",
+   "GisFile_PIN": "M100 016 00A 0105 0000",
+   "GisFile_Page": " ",
+   "GisFile_RecordDate": "11/7/2025",
+   "GisFile_SaleDate": "9/20/2025",
+   "GisFile_SalePrice": "55000",
+   "GisFile_SaleQualif": null,
+   "OBJECTID": 41270864
+  }
+ ],
+ "where": "(GisFile_SaleDate LIKE '%/2025 %' OR GisFile_SaleDate LIKE '%/2025')"
+}

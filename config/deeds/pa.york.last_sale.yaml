@@ -1,0 +1,33 @@
+source_id: pa.york.last_sale
+state: PA
+county_fips: "42133"
+# York County PA parcel layer (the layer pa.york.parcels reads; 176,509 rows, 173,180 with
+# SALEDT on 2026-12-10): each parcel's latest sale as the layer carries it. SALEDT is
+# DD-MON-YYYY text ('06-AUG-2025'), so the layer is read in object id windows. DEED_BK /
+# DEED_PG are the deed book and page; PREV_OWNER (the owner before the current one) is read as
+# the seller. TODO(Brandon): confirm PREV_OWNER is the grantor of the SALEDT deed (it can lag a
+# later transfer). PREV_PRICE (the sale before) is not read. One DEED instrument per parcel and
+# sale date, the price as consideration (0 or blank = none), linked to 42133-<PIDN>: the
+# pa.york.parcels key.
+api: arcgis
+layer_url: https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/FeatureServer/0
+where: "SALEDT > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, PIDN, SALEDT, PRICE, DEED_BK, DEED_PG, PREV_OWNER]
+date_field: SALEDT
+date_format: {SALEDT: dd-mon-yyyy}
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [PIDN, SALEDT]
+doc_type: DEED
+doc_type_raw: York County PA assessor last sale
+consideration: PRICE
+parties:
+  - {role: grantor, name: PREV_OWNER}
+parcel: {kind: pin, field: PIDN, county_fips: "42133"}   # = pa.york.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=803b4da39e7b457ab6e7a5eeb3410abb
+  summary: "York County Planning Commission (YCPC) OPEN_DATA FeatureServer, copyright 'York County Assessment, YCPC', listed in ArcGIS Online as item 'Parcels' (owner jsimora), no login, token or fee. licenseInfo (read 2026-11-24): 'Intended for illustration and demonstration purposes only' plus a no-warranty clause ('developed solely for internal use by York County Planning Commission and York County ... provided as is'); no resale, redistribution or mailing-list clause. arcweb1.ycpc.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

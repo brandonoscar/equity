@@ -1,0 +1,27 @@
+source_id: or.klamath.last_sale
+state: OR
+county_fips: "41035"
+# Klamath County OR parcel layer (the layer or.klamath.parcels reads; 61,233 rows, 51,369 with
+# SALE_DATE on 2026-12-10): each parcel's latest sale as the layer carries it. SALEBK is the
+# recording reference ('2015 002568', 'M88 2388'). No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 41035-<PROP_ID>: the or.klamath.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Taxlots/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PROP_ID, SALE_DATE, SALE_PRICE, SALEBK]
+date_field: SALE_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PROP_ID, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Klamath County OR assessor last sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PROP_ID, county_fips: "41035"}   # = or.klamath.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e3ea8ceb692f405caad95e28eed50688
+  summary: "Klamath County (OR) GIS ArcGIS Online item 'KC_Taxlots' (accessInformation 'Klamath County GIS'; 'Information is derived from Klamath County Assessor data joined with GIS polygons'); public hosted feature service, no login, token or fee. licenseInfo (read 2026-11-25): 'This layer is for reference only.'; no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

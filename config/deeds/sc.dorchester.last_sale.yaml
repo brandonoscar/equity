@@ -1,0 +1,30 @@
+source_id: sc.dorchester.last_sale
+state: SC
+county_fips: "45035"
+# Dorchester County SC parcel layer (the layer sc.dorchester.parcels reads; 80,335 rows, 76,399
+# with SALE_DATE on 2026-12-10): each parcel's latest sale as the layer carries it. DEED is the
+# deed book-page ('016925-149'), RECORDING_ the recording date; GRANTOR and GRANTEE name the
+# seller and buyer of that sale. One DEED instrument per parcel and sale date, the price as
+# consideration (0 or blank = none), linked to 45035-<FULL_PARCE>: the sc.dorchester.parcels
+# key.
+api: arcgis
+layer_url: https://services.arcgis.com/ehmkfEMN55hUsomR/arcgis/rest/services/Parcel_PUBLIC/FeatureServer/0
+order_by: [FID]
+select: [FID, FULL_PARCE, SALE_DATE, SALE_PRICE, DEED, RECORDING_, GRANTOR, GRANTEE]
+date_field: SALE_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [FULL_PARCE, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Dorchester County SC assessor last sale
+consideration: SALE_PRICE
+parties:
+  - {role: grantor, name: GRANTOR}
+  - {role: grantee, name: GRANTEE}
+parcel: {kind: pin, field: FULL_PARCE, county_fips: "45035"}   # = sc.dorchester.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=53bfd9b1c6014be6902020c62fb95e3d
+  summary: "Dorchester County (SC) GIS ArcGIS Online item 'Parcel_PUBLIC' (owner Dorchester_GIS; description: the Tax Assessor's notional parcel boundaries, 'updated quarterly'); public hosted feature service, no login, token or fee. accessInformation and licenseInfo are empty (read 2026-11-25); no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

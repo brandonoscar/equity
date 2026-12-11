@@ -1,0 +1,29 @@
+source_id: nv.washoe.last_sale
+state: NV
+county_fips: "32031"
+# Washoe County NV parcel layer (the layer nv.washoe.parcels reads; 194,495 rows, 194,316 with
+# SALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it. SALEDATE is
+# MM/DD/YYYY text (blank on parcels with no sale). BOOK / PAGE in this layer are the APN's map
+# book and page, not a deed, and are not read. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 32031-<PIN>: the nv.washoe.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/iCGWaR7ZHc5saRIl/arcgis/rest/services/Nightly_OpenData_Update/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SALEDATE, SALEPRICE]
+date_field: SALEDATE
+date_format: {SALEDATE: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIN, SALEDATE]
+doc_type: DEED
+doc_type_raw: Washoe County NV assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "32031"}   # = nv.washoe.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=dfbcbe16a5db48e98da40c3532678cf4
+  summary: "Public hosted feature service in the Washoe County ArcGIS Online organization (item owner washoe_creator; 'OpenData source data feature service updated via File Geodatabase overwrite ... Tuesday thru Saturday'), no login, token or fee. The item has no licenseInfo or access text (read 2026-11-23); no use restriction found. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-23
+  robots_checked_on: 2026-11-23
+  cost_model: free

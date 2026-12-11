@@ -1,0 +1,231 @@
+{
+ "layer": "https://services6.arcgis.com/mSEzdNclc2tW7uJE/arcgis/rest/services/Livingston_Parish_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "Book": "1286",
+   "DeedNumber": "898007",
+   "OBJECTID": 3,
+   "Page": "835",
+   "ParcelNumb": "0465849",
+   "SaleDate": "May 15 2017 12:00AM",
+   "SalesPrice": 165000
+  },
+  {
+   "Book": "1109",
+   "DeedNumber": "749141",
+   "OBJECTID": 4,
+   "Page": "52",
+   "ParcelNumb": "0271593",
+   "SaleDate": "Jul 29 2011 12:00AM",
+   "SalesPrice": 180000
+  },
+  {
+   "Book": "1470",
+   "DeedNumber": "1043263",
+   "OBJECTID": 6,
+   "Page": "819",
+   "ParcelNumb": "0347252",
+   "SaleDate": "Jul 27 2022 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1400",
+   "DeedNumber": "986914",
+   "OBJECTID": 7,
+   "Page": "456",
+   "ParcelNumb": "0615476",
+   "SaleDate": "Oct 19 2020 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1503",
+   "DeedNumber": "1069020",
+   "OBJECTID": 8,
+   "Page": "361",
+   "ParcelNumb": "0440784",
+   "SaleDate": "Aug  2 2023 12:00AM",
+   "SalesPrice": 1500
+  },
+  {
+   "Book": "1491",
+   "DeedNumber": "1060913",
+   "OBJECTID": 9,
+   "Page": "607",
+   "ParcelNumb": "0036343A",
+   "SaleDate": "Mar 24 2023 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1241",
+   "DeedNumber": "858975",
+   "OBJECTID": 10,
+   "Page": "897",
+   "ParcelNumb": "0304766",
+   "SaleDate": "Dec  8 2015 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1364",
+   "DeedNumber": "957124",
+   "OBJECTID": 11,
+   "Page": "626",
+   "ParcelNumb": "0131946",
+   "SaleDate": "Sep 17 2019 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1538",
+   "DeedNumber": "1094714",
+   "OBJECTID": 12,
+   "Page": "34",
+   "ParcelNumb": "0080044",
+   "SaleDate": "Oct  1 2024 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "272",
+   "DeedNumber": "144",
+   "OBJECTID": 13,
+   "Page": "144",
+   "ParcelNumb": "0067041",
+   "SaleDate": "Jan  8 1979 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1214",
+   "DeedNumber": "837233",
+   "OBJECTID": 15,
+   "Page": "951",
+   "ParcelNumb": "0637116",
+   "SaleDate": "Feb  6 2015 12:00AM",
+   "SalesPrice": 152000
+  },
+  {
+   "Book": "1263",
+   "DeedNumber": "876761",
+   "OBJECTID": 16,
+   "Page": "211",
+   "ParcelNumb": "0529685",
+   "SaleDate": "Sep  2 2016 12:00AM",
+   "SalesPrice": 243000
+  },
+  {
+   "Book": "1280",
+   "DeedNumber": "892744",
+   "OBJECTID": 19,
+   "Page": "212",
+   "ParcelNumb": "0526038",
+   "SaleDate": "Mar  8 2017 12:00AM",
+   "SalesPrice": 445000
+  },
+  {
+   "Book": "1516",
+   "DeedNumber": "1078737",
+   "OBJECTID": 21,
+   "Page": "248",
+   "ParcelNumb": "0297085C",
+   "SaleDate": "Jan 17 2024 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1084",
+   "DeedNumber": "728906",
+   "OBJECTID": 23,
+   "Page": "574",
+   "ParcelNumb": "0171801",
+   "SaleDate": "Sep 28 2010 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1501",
+   "DeedNumber": "1067253",
+   "OBJECTID": 24,
+   "Page": "61",
+   "ParcelNumb": "0142950",
+   "SaleDate": "Jul  6 2023 12:00AM",
+   "SalesPrice": 10000
+  },
+  {
+   "Book": "1419",
+   "DeedNumber": "1003698",
+   "OBJECTID": 25,
+   "Page": "700",
+   "ParcelNumb": "0630079AX",
+   "SaleDate": "Apr 26 2021 12:00AM",
+   "SalesPrice": 334000
+  },
+  {
+   "Book": "1379",
+   "DeedNumber": "969717",
+   "OBJECTID": 26,
+   "Page": "334",
+   "ParcelNumb": "0363127",
+   "SaleDate": "Mar 16 2020 12:00AM",
+   "SalesPrice": 126000
+  },
+  {
+   "Book": "1517",
+   "DeedNumber": "1079685",
+   "OBJECTID": 27,
+   "Page": "381",
+   "ParcelNumb": "0577353",
+   "SaleDate": "Feb  2 2024 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1495",
+   "DeedNumber": "1064090",
+   "OBJECTID": 28,
+   "Page": "836",
+   "ParcelNumb": "0042135",
+   "SaleDate": "May 17 2023 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "697",
+   "DeedNumber": "375178",
+   "OBJECTID": 30,
+   "Page": "89",
+   "ParcelNumb": "0306787",
+   "SaleDate": "Dec 20 1996 12:00AM",
+   "SalesPrice": 15000
+  },
+  {
+   "Book": "1488",
+   "DeedNumber": "1058577",
+   "OBJECTID": 31,
+   "Page": "516",
+   "ParcelNumb": "0020123",
+   "SaleDate": "Feb 14 2023 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1100",
+   "DeedNumber": "742446",
+   "OBJECTID": 32,
+   "Page": "253",
+   "ParcelNumb": "0159871",
+   "SaleDate": "Apr 26 2011 12:00AM",
+   "SalesPrice": 8375000
+  },
+  {
+   "Book": "81",
+   "DeedNumber": "1094556",
+   "OBJECTID": 33,
+   "Page": "407",
+   "ParcelNumb": "0171892",
+   "SaleDate": "Sep 30 2024 12:00AM",
+   "SalesPrice": 0
+  },
+  {
+   "Book": "1213",
+   "DeedNumber": "835651",
+   "OBJECTID": 34,
+   "Page": "59",
+   "ParcelNumb": "0203489",
+   "SaleDate": "Jan 12 2015 12:00AM",
+   "SalesPrice": 0
+  }
+ ],
+ "where": "(SaleDate > ' ') AND OBJECTID >= 0 AND OBJECTID < 2000"
+}

@@ -1,0 +1,29 @@
+source_id: va.chesapeake_city.last_sale
+state: VA
+county_fips: "51550"
+# City of Chesapeake VA parcel layer (the layer va.chesapeake_city.parcels reads; 92,870 rows,
+# 92,867 with TRANSFER on 2026-12-10): each parcel's latest sale as the layer carries it.
+# TRANSFER is the transfer date, DEEDBK / DEEDPG the deed book and page. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 51550-<MAP_PARCEL>: the
+# va.chesapeake_city.parcels key.
+api: arcgis
+layer_url: https://gis.cityofchesapeake.net/mapping/rest/services/Common_Layers/Parcels/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, MAP_PARCEL, TRANSFER, CONSIDERATION, DEEDBK, DEEDPG]
+date_field: TRANSFER
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [MAP_PARCEL, TRANSFER]
+doc_type: DEED
+doc_type_raw: City of Chesapeake VA assessor last sale
+consideration: CONSIDERATION
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: MAP_PARCEL, county_fips: "51550"}   # = va.chesapeake_city.parcels parcel_id
+use_restrictions: [attribution_required, no_redistribution, no_resale]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a09b19515cdd4ce4b07e0bc3406ff0b9
+  summary: "City of Chesapeake public MapServer 'Common_Layers/Parcels' on gis.cityofchesapeake.net (the layer behind the city's public Property Quicksearch app, cityofchesapeake.net/pqs), no login, token or fee; the service itself carries no licence text. The city's open-data item for the same parcels without owner fields ('Parcels', owner ptrimble@cityofchesapeake.net, 'Maintained by Real Estate', read 2026-11-24) is licensed Creative Commons Attribution-NonCommercial-NoDerivatives 4.0, applied here conservatively (recorded as attribution_required, no_resale and no_redistribution). gis.cityofchesapeake.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

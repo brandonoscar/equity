@@ -1,0 +1,28 @@
+source_id: in.vanderburgh.last_sale
+state: IN
+county_fips: "18163"
+# Vanderburgh County IN parcel layer (the layer in.vanderburgh.parcels reads; 79,407 rows,
+# 61,110 with LastSaleDate on 2026-12-10): each parcel's latest sale as the layer carries it.
+# No deed reference is published. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 18163-<StatePIN>: the in.vanderburgh.parcels key.
+api: arcgis
+layer_url: https://maps.evansvillegis.com/arcgis_server/rest/services/PROPERTY/PARCELS/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, StatePIN, LastSaleDate, LastSalePrice]
+date_field: LastSaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [StatePIN, LastSaleDate]
+doc_type: DEED
+doc_type_raw: Vanderburgh County IN assessor last sale
+consideration: LastSalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: StatePIN, county_fips: "18163"}   # = in.vanderburgh.parcels parcel_id
+use_restrictions: [no_commercial_name_address_lists]
+terms:
+  url: https://maps.evansvillegis.com/arcgis_server/rest/services/PROPERTY/PARCELS/MapServer
+  summary: "Evansville-Vanderburgh GIS public ArcGIS MapServer, copyright 'Vanderburgh County Assessors Office' ('GIS representation of current taxable property boundaries in Vanderburgh County IN'), no login, token or fee; no license text (read 2026-11-24). Indiana APRA IC 5-14-3-3(f) limits disclosing lists of names and addresses to commercial entities for commercial purposes (recorded as no_commercial_name_address_lists, as for config/states/in.yaml). maps.evansvillegis.com/robots.txt (read 2026-11-24): Crawl-delay 60; disallows /sites/, /admin/, /sessions/, /groups/, /people/, /workspace/ only, so /arcgis_server/ is allowed."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

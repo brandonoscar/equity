@@ -1,0 +1,231 @@
+{
+ "layer": "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DEED_BK": "2890",
+   "DEED_PG": "6945",
+   "OBJECTID": 1,
+   "PIDN": "0100101000100",
+   "PREV_OWNER": "TESTOWNER A1B68A LLC",
+   "PRICE": 1.0,
+   "SALEDT": "10-JUN-2026"
+  },
+  {
+   "DEED_BK": "1830",
+   "DEED_PG": "3825",
+   "OBJECTID": 2,
+   "PIDN": "0100101000200",
+   "PREV_OWNER": "TESTOWNER AC14C2",
+   "PRICE": 265000.0,
+   "SALEDT": "02-AUG-2006"
+  },
+  {
+   "DEED_BK": "2215",
+   "DEED_PG": "5903",
+   "OBJECTID": 3,
+   "PIDN": "0100101000300",
+   "PREV_OWNER": "TESTOWNER 39073E",
+   "PRICE": 260000.0,
+   "SALEDT": "06-FEB-2013"
+  },
+  {
+   "DEED_BK": "2669",
+   "DEED_PG": "7814",
+   "OBJECTID": 4,
+   "PIDN": "0100101000400",
+   "PREV_OWNER": "TESTOWNER 131FB1",
+   "PRICE": 100000.0,
+   "SALEDT": "03-AUG-2021"
+  },
+  {
+   "DEED_BK": "1691",
+   "DEED_PG": "2378",
+   "OBJECTID": 5,
+   "PIDN": "0100101000600",
+   "PREV_OWNER": "TESTOWNER AE2CB8",
+   "PRICE": 220000.0,
+   "SALEDT": "01-DEC-2004"
+  },
+  {
+   "DEED_BK": "52P",
+   "DEED_PG": "441",
+   "OBJECTID": 7,
+   "PIDN": "0100101000800",
+   "PREV_OWNER": null,
+   "PRICE": 17000.0,
+   "SALEDT": "10-APR-1962"
+  },
+  {
+   "DEED_BK": "52P",
+   "DEED_PG": "441",
+   "OBJECTID": 8,
+   "PIDN": "0100101000900",
+   "PREV_OWNER": null,
+   "PRICE": 17000.0,
+   "SALEDT": "10-APR-1962"
+  },
+  {
+   "DEED_BK": "2848",
+   "DEED_PG": "2515",
+   "OBJECTID": 9,
+   "PIDN": "0100101001000",
+   "PREV_OWNER": "TESTOWNER 66DDA7",
+   "PRICE": 250000.0,
+   "SALEDT": "03-OCT-2024"
+  },
+  {
+   "DEED_BK": "2782",
+   "DEED_PG": "2905",
+   "OBJECTID": 10,
+   "PIDN": "0100101001100",
+   "PREV_OWNER": "TESTOWNER 0B97C5",
+   "PRICE": 1675000.0,
+   "SALEDT": "01-JUN-2023"
+  },
+  {
+   "DEED_BK": "59D",
+   "DEED_PG": "1061",
+   "OBJECTID": 11,
+   "PIDN": "0100101001200",
+   "PREV_OWNER": null,
+   "PRICE": 17000.0,
+   "SALEDT": "07-APR-1966"
+  },
+  {
+   "DEED_BK": "52Q",
+   "DEED_PG": "35",
+   "OBJECTID": 12,
+   "PIDN": "0100101001300",
+   "PREV_OWNER": null,
+   "PRICE": 8000.0,
+   "SALEDT": "12-APR-1962"
+  },
+  {
+   "DEED_BK": "2863",
+   "DEED_PG": "2014",
+   "OBJECTID": 13,
+   "PIDN": "0100101001400",
+   "PREV_OWNER": "TESTOWNER 6FFBEE",
+   "PRICE": 292000.0,
+   "SALEDT": "23-JAN-2025"
+  },
+  {
+   "DEED_BK": "2879",
+   "DEED_PG": "4802",
+   "OBJECTID": 14,
+   "PIDN": "0100101001500",
+   "PREV_OWNER": "TESTOWNER 56EB18 LLC",
+   "PRICE": 250000.0,
+   "SALEDT": "22-AUG-2025"
+  },
+  {
+   "DEED_BK": "2881",
+   "DEED_PG": "8758",
+   "OBJECTID": 15,
+   "PIDN": "0100101001600",
+   "PREV_OWNER": "TESTOWNER 67171C LLC",
+   "PRICE": 315000.0,
+   "SALEDT": "06-JAN-2026"
+  },
+  {
+   "DEED_BK": "70H",
+   "DEED_PG": "1186",
+   "OBJECTID": 16,
+   "PIDN": "0100101001700",
+   "PREV_OWNER": null,
+   "PRICE": 1.0,
+   "SALEDT": "21-MAY-1976"
+  },
+  {
+   "DEED_BK": "2500",
+   "DEED_PG": "7602",
+   "OBJECTID": 17,
+   "PIDN": "0100101001800",
+   "PREV_OWNER": "TESTOWNER 353C8B",
+   "PRICE": 62500.0,
+   "SALEDT": "27-DEC-2018"
+  },
+  {
+   "DEED_BK": "2690",
+   "DEED_PG": "3844",
+   "OBJECTID": 18,
+   "PIDN": "0100101002000",
+   "PREV_OWNER": "TESTOWNER 3C0B0F LLC",
+   "PRICE": 1.0,
+   "SALEDT": "03-NOV-2021"
+  },
+  {
+   "DEED_BK": "2657",
+   "DEED_PG": "5022",
+   "OBJECTID": 19,
+   "PIDN": "0100101002100",
+   "PREV_OWNER": "TESTOWNER 535A01 LLC",
+   "PRICE": 440000.0,
+   "SALEDT": "10-JUN-2021"
+  },
+  {
+   "DEED_BK": "2657",
+   "DEED_PG": "4613",
+   "OBJECTID": 20,
+   "PIDN": "0100101002300",
+   "PREV_OWNER": "TESTOWNER 535A01 LLC",
+   "PRICE": 980000.0,
+   "SALEDT": "09-JUN-2021"
+  },
+  {
+   "DEED_BK": "2350",
+   "DEED_PG": "8392",
+   "OBJECTID": 22,
+   "PIDN": "0100101002600",
+   "PREV_OWNER": "TESTOWNER DF3514",
+   "PRICE": 1800000.0,
+   "SALEDT": "24-DEC-2015"
+  },
+  {
+   "DEED_BK": "2369",
+   "DEED_PG": "0076",
+   "OBJECTID": 23,
+   "PIDN": "0100101002700",
+   "PREV_OWNER": "TESTOWNER 48F6DE",
+   "PRICE": 20000.0,
+   "SALEDT": "19-MAY-2016"
+  },
+  {
+   "DEED_BK": "105A",
+   "DEED_PG": "0524",
+   "OBJECTID": 26,
+   "PIDN": "01001010029A0",
+   "PREV_OWNER": "TESTOWNER BBE729",
+   "PRICE": 80000.0,
+   "SALEDT": "29-DEC-1989"
+  },
+  {
+   "DEED_BK": "2387",
+   "DEED_PG": "4189",
+   "OBJECTID": 27,
+   "PIDN": "0100101003000",
+   "PREV_OWNER": "TESTOWNER CD9B29",
+   "PRICE": 1.0,
+   "SALEDT": "21-SEP-2016"
+  },
+  {
+   "DEED_BK": "2666",
+   "DEED_PG": "3687",
+   "OBJECTID": 28,
+   "PIDN": "0100101003100",
+   "PREV_OWNER": "TESTOWNER B9BEC5",
+   "PRICE": 68000.0,
+   "SALEDT": "19-JUL-2021"
+  },
+  {
+   "DEED_BK": "1368",
+   "DEED_PG": "3190",
+   "OBJECTID": 29,
+   "PIDN": "0100101003200",
+   "PREV_OWNER": "TESTOWNER 065FB9",
+   "PRICE": 40000.0,
+   "SALEDT": "22-JUN-1999"
+  }
+ ],
+ "where": "(SALEDT > ' ') AND OBJECTID >= 0 AND OBJECTID < 2000"
+}

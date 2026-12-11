@@ -1,0 +1,206 @@
+{
+ "layer": "https://gis.spotsylvania.va.us/arcgis/rest/services/GeoHub/GeoHub/FeatureServer/45",
+ "rows": [
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-51-8787",
+   "OBJECTID": 19,
+   "PAGE": null,
+   "SALEPRICE": "875000",
+   "TRANSFERDATE": "07/14/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-51-2745",
+   "OBJECTID": 27,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "10/02/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-83-7971",
+   "OBJECTID": 42,
+   "PAGE": null,
+   "SALEPRICE": "760000",
+   "TRANSFERDATE": "12/17/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-82-7484",
+   "OBJECTID": 45,
+   "PAGE": null,
+   "SALEPRICE": "1675000",
+   "TRANSFERDATE": "04/11/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-74-1257",
+   "OBJECTID": 54,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "03/17/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-63-4999",
+   "OBJECTID": 70,
+   "PAGE": null,
+   "SALEPRICE": "925000",
+   "TRANSFERDATE": "08/28/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-98-9032",
+   "OBJECTID": 95,
+   "PAGE": null,
+   "SALEPRICE": "925000",
+   "TRANSFERDATE": "07/30/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7281-90-9815",
+   "OBJECTID": 106,
+   "PAGE": null,
+   "SALEPRICE": "470000",
+   "TRANSFERDATE": "07/01/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7381-10-0780",
+   "OBJECTID": 109,
+   "PAGE": null,
+   "SALEPRICE": "1644800",
+   "TRANSFERDATE": "05/27/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7380-09-9006",
+   "OBJECTID": 115,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "08/13/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-10-7922",
+   "OBJECTID": 142,
+   "PAGE": null,
+   "SALEPRICE": "180000",
+   "TRANSFERDATE": "12/18/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7379-32-3985",
+   "OBJECTID": 243,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "01/16/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7379-20-8085",
+   "OBJECTID": 260,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "04/22/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7280-81-6101",
+   "OBJECTID": 264,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "01/02/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-55-3641",
+   "OBJECTID": 370,
+   "PAGE": null,
+   "SALEPRICE": "30000",
+   "TRANSFERDATE": "09/12/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-55-2677",
+   "OBJECTID": 380,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "06/25/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-55-2087",
+   "OBJECTID": 383,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "05/23/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-54-1724",
+   "OBJECTID": 499,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "11/12/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-54-2027",
+   "OBJECTID": 500,
+   "PAGE": null,
+   "SALEPRICE": "12100",
+   "TRANSFERDATE": "11/19/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-54-2533",
+   "OBJECTID": 502,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "08/28/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-54-4057",
+   "OBJECTID": 558,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "04/25/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-44-9047",
+   "OBJECTID": 613,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "02/25/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-44-8239",
+   "OBJECTID": 616,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "10/14/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-53-4298",
+   "OBJECTID": 744,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "07/01/2025"
+  },
+  {
+   "BOOKNUM": null,
+   "GPIN": "7279-54-4002",
+   "OBJECTID": 745,
+   "PAGE": null,
+   "SALEPRICE": "0",
+   "TRANSFERDATE": "07/01/2025"
+  }
+ ],
+ "where": "(TRANSFERDATE LIKE '%/2025 %' OR TRANSFERDATE LIKE '%/2025')"
+}

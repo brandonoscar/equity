@@ -1,0 +1,181 @@
+{
+ "layer": "https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+ "rows": [
+  {
+   "DB_PG": "202520874",
+   "OBJECTID": 8,
+   "PID": "518438",
+   "SALEDATE": 1759449600000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202503964",
+   "OBJECTID": 43,
+   "PID": "9002455",
+   "SALEDATE": 1740960000000,
+   "SALEPRICE": 180000
+  },
+  {
+   "DB_PG": "202515532",
+   "OBJECTID": 50,
+   "PID": "9006354",
+   "SALEDATE": 1753920000000,
+   "SALEPRICE": 0
+  },
+  {
+   "DB_PG": "202505516",
+   "OBJECTID": 79,
+   "PID": "9002139",
+   "SALEDATE": 1742860800000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202514256",
+   "OBJECTID": 84,
+   "PID": "38001229",
+   "SALEDATE": 1752624000000,
+   "SALEPRICE": 320000
+  },
+  {
+   "DB_PG": "202519822",
+   "OBJECTID": 97,
+   "PID": "9006333",
+   "SALEDATE": 1758499200000,
+   "SALEPRICE": 415000
+  },
+  {
+   "DB_PG": "202515503",
+   "OBJECTID": 137,
+   "PID": "9002126",
+   "SALEDATE": 1753920000000,
+   "SALEPRICE": 195000
+  },
+  {
+   "DB_PG": "202521443",
+   "OBJECTID": 148,
+   "PID": "9002452",
+   "SALEDATE": 1760313600000,
+   "SALEPRICE": 270000
+  },
+  {
+   "DB_PG": "202513735",
+   "OBJECTID": 161,
+   "PID": "503083",
+   "SALEDATE": 1752019200000,
+   "SALEPRICE": 490000
+  },
+  {
+   "DB_PG": "202527661",
+   "OBJECTID": 168,
+   "PID": "9002303",
+   "SALEDATE": 1767139200000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202512719",
+   "OBJECTID": 170,
+   "PID": "503636",
+   "SALEDATE": 1750896000000,
+   "SALEPRICE": 610000
+  },
+  {
+   "DB_PG": "202508255",
+   "OBJECTID": 184,
+   "PID": "9003079",
+   "SALEDATE": 1745971200000,
+   "SALEPRICE": 412000
+  },
+  {
+   "DB_PG": "202508433",
+   "OBJECTID": 200,
+   "PID": "505086",
+   "SALEDATE": 1746144000000,
+   "SALEPRICE": 275000
+  },
+  {
+   "DB_PG": "202527103",
+   "OBJECTID": 290,
+   "PID": "9003088",
+   "SALEDATE": 1766448000000,
+   "SALEPRICE": 445000
+  },
+  {
+   "DB_PG": "202517035",
+   "OBJECTID": 328,
+   "PID": "9002245",
+   "SALEDATE": 1755561600000,
+   "SALEPRICE": 245000
+  },
+  {
+   "DB_PG": "202506420",
+   "OBJECTID": 349,
+   "PID": "38000116",
+   "SALEDATE": 1743984000000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202507321",
+   "OBJECTID": 359,
+   "PID": "15000003",
+   "SALEDATE": 1744848000000,
+   "SALEPRICE": 805000
+  },
+  {
+   "DB_PG": "202503382",
+   "OBJECTID": 424,
+   "PID": "521802",
+   "SALEDATE": 1740096000000,
+   "SALEPRICE": 600000
+  },
+  {
+   "DB_PG": "202513195",
+   "OBJECTID": 427,
+   "PID": "9003092",
+   "SALEDATE": 1751328000000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202521070",
+   "OBJECTID": 452,
+   "PID": "9000672",
+   "SALEDATE": 1759795200000,
+   "SALEPRICE": 180000
+  },
+  {
+   "DB_PG": "202509323",
+   "OBJECTID": 477,
+   "PID": "9000071",
+   "SALEDATE": 1747094400000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202524215",
+   "OBJECTID": 511,
+   "PID": "9000680",
+   "SALEDATE": 1763424000000,
+   "SALEPRICE": 149900
+  },
+  {
+   "DB_PG": "202500374",
+   "OBJECTID": 512,
+   "PID": "9000052",
+   "SALEDATE": 1736208000000,
+   "SALEPRICE": 155000
+  },
+  {
+   "DB_PG": "202510236",
+   "OBJECTID": 573,
+   "PID": "519662",
+   "SALEDATE": 1748304000000,
+   "SALEPRICE": 1
+  },
+  {
+   "DB_PG": "202511883",
+   "OBJECTID": 627,
+   "PID": "9002111",
+   "SALEDATE": 1749772800000,
+   "SALEPRICE": 1
+  }
+ ],
+ "where": "SALEDATE >= DATE '2025-01-01' AND SALEDATE < DATE '2026-01-01'"
+}
