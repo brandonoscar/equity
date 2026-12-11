@@ -25,6 +25,7 @@ from equity.adapters.death_records import (
     CookUnclaimedPersons,
 )
 from equity.adapters.deeds import all_deed_adapters
+from equity.adapters.federal.census_acs import CensusAcs5
 from equity.adapters.federal.cms_lists import CMSOptOutAffidavits, CMSRevokedProviders
 from equity.adapters.federal.cms_nppes import CMSNPPES
 from equity.adapters.federal.cms_open_payments import CMSOpenPayments
@@ -44,9 +45,11 @@ from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
 from equity.adapters.federal.fmcsa import FMCSACarrierCensus
 from equity.adapters.federal.hhs_oig import HHSOIGExclusions
+from equity.adapters.federal.hud_fmr import HudFmr, HudSafmr
 from equity.adapters.federal.hud_reo import HudFhaReo
 from equity.adapters.federal.irs_990 import IRS990Officers
 from equity.adapters.federal.irs_eo import IRSExemptOrgs
+from equity.adapters.federal.lsc_evictions import LscEvictions
 from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
 from equity.adapters.federal.ofac import OFACSDN, OFACConsolidated
@@ -58,6 +61,7 @@ from equity.adapters.federal.sec_edgar import SECFormD, SECInsiders
 from equity.adapters.federal.sec_iapd import SECInvestmentAdvisers
 from equity.adapters.federal.sec_submissions import SECSubmissions
 from equity.adapters.federal.senate_lda import LDAClients, LDALobbyists, LDARegistrants
+from equity.adapters.federal.tiger_tracts import TigerTracts
 from equity.adapters.federal.usaspending import USASpendingRecipients
 from equity.adapters.fl.citrus_civil import CitrusCivil
 from equity.adapters.fl.dor_rolls import FL_DOR_ROLLS
@@ -222,6 +226,11 @@ _ALL: tuple[type[Adapter], ...] = (
     FhfaHpiTract,
     OvertureBuildings,
     FemaNfhl,
+    CensusAcs5,
+    HudFmr,
+    HudSafmr,
+    LscEvictions,
+    TigerTracts,
     SBAChargeOffs,
     SBAPPPChargeOffs,
     SBAPPPLoans,
