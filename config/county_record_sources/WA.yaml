@@ -1,0 +1,521 @@
+state: WA
+checked_on: '2026-12-11'
+note: "Washington has 39 counties. Deeds, deeds of trust and other instruments are recorded by each County Auditor (King County: the Recorder's Office); there is no statewide recording index. Most auditors run free vendor searches: Tyler EagleWeb (Benton, Clallam, Grant, Island, Jefferson, Kitsap, Lewis, Pacific, Spokane, Thurston, Walla Walla, Whitman), Tyler Self-Service (Garfield, Grays Harbor, Kittitas, Lincoln, Mason, Okanogan), Harris AcclaimWeb (Chelan, Douglas, Pend Oreille), Pioneer Landmark Web (King, Clark, Snohomish - Snohomish needs a free account since 2026-03-02), Helion Digital Research Room (San Juan, Skamania, Whatcom), Fidlar (Yakima: free AVA for deeds, paid Tapestry/Laredo otherwise), Harris Aumentum (Pierce) and county-built sites (Cowlitz, Skagit, Franklin). No online index was found for Asotin, Columbia, Ferry (request), Stevens (site blocked) or Wahkiakum (public terminal only). The Washington State Archives Digital Archives (https://digitalarchives.wa.gov/, free name/year search) holds 'Recorded Land Records' index titles transferred by 26 county auditors (record counts and years per county below); for Adams and Klickitat it is the only online index found. Judgments: a superior court judgment is a lien on real estate in the county where entered from entry (RCW 4.56.190) and in another county once an abstract is filed with that county's superior court clerk (RCW 4.56.200), so judgment liens are in superior court clerk records, not auditor indexes. 37 superior courts use the statewide Odyssey Portal (statewide judgments); King (KC Script, free login) and Pierce (LINX) have their own systems. The AOC's free 'Search Case Records' name index (https://dw.courts.wa.gov/) covers municipal, district, superior and appellate courts including King and Pierce, but shows no outcomes; JIS-Link is paid ($200 setup, per-transaction fee, $13 monthly minimum, dockets only). Free bulk: King County Assessor 'Real Property Sales' (EXTR_RPSale.csv, weekly zip, buyer and seller names, excise and recording numbers; RCW 42.56.070(9) commercial-use acknowledgment) - not loaded by this repo yet; this repo already loads assessor sales layers for Benton, Clark and Grant (config/deeds/). No free bulk recording index or court data found; King and Clark Landmark terms forbid mass downloading. Sources: NETR Online county pages (publicrecords.netronline.com/state/WA), county and vendor pages, Digital Archives title listings, Washington Courts pages, fetched 2026-12-11; 9 web searches used. Blocked or unreachable: ferrycountyauditor.com (403), stevenscountywa.gov (Cloudflare 403), wei.sos.wa.gov (523), skamaniacounty.gov (403), auditor.co.skamania.wa.us and selfservice.co.okanogan.wa.us (503), recording.franklin.co.franklin.wa.us:4444 and recording.masoncountywa.gov:8443 (connection refused), kingcounty.gov recorder page (503 to WebFetch)."
+statewide:
+  judgments:
+    name: "Washington Courts - Odyssey Portal (superior courts of 37 counties; not King or Pierce)"
+    url: "https://odysseyportal.courts.wa.gov/odyportal"
+    access: free_search
+    note: "Per the AOC Odyssey Portal FAQ (2025-09-30): web access to Superior Court records of 37 counties; 'No records from King and Pierce County Superior Courts or from any Courts of Limited Jurisdiction'; 'Anonymous access to case information. Documents are not available via anonymous access'; registration is not required to search. The User Guide adds a Judgment Search portlet ('Use Judgment Search to find a recorded judgment'; results include active and inactive, criminal and non-criminal judgments, filterable by date). Wildcard name search needs registration. Documents only for registered users approved by each County Clerk and only in counties using Odyssey Document Management; fees set and paid per county (e.g. Snohomish sells subscriptions by company size). Restricted/sealed cases excluded. Also free: AOC 'Search Case Records' (https://dw.courts.wa.gov/) name/case index of all Washington courts including King and Pierce superior courts, updated within 24 hours, with no outcomes. Paid: JIS-Link (https://www.courts.wa.gov/jislink/, $200 setup, per-transaction charge, $13 monthly minimum, dockets only, no participant addresses). No free bulk court data found."
+counties:
+  '53001':
+    name: Adams County
+    deeds:
+      name: "Washington State Digital Archives - Adams County Auditor, Recorded Land Records, 1988-2026"
+      url: "https://digitalarchives.wa.gov/Collections/TitleInfo/93"
+      access: free_search
+      note: "No online recording search found on the county site: the Auditor page (https://www.co.adams.wa.us/161/Auditor) says instruments are indexed and copies are handled on request for a small fee, and the NETR Online link (co.adams.wa.us/departments/auditor.php) returned 404 on 2026-12-11. The State Archives title holds indexes and some images of land records (deeds, deeds of trust and related) recorded 1988-2026, 89,823 records; free name/year search; transferred periodically, so recent filings may be missing. Not the official index; current records from the Auditor (Ritzville)."
+    mortgages:
+      name: "Washington State Digital Archives - Adams County Auditor, Recorded Land Records, 1988-2026"
+      url: "https://digitalarchives.wa.gov/Collections/TitleInfo/93"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). No online recording search found on the county site: the Auditor page (https://www.co.adams.wa.us/161/Auditor) says instruments are indexed and copies are handled on request for a small fee, and the NETR Online link (co.adams.wa.us/departments/auditor.php) returned 404 on 2026-12-11. The State Archives title holds indexes and some images of land records (deeds, deeds of trust and related) recorded 1988-2026, 89,823 records; free name/year search; transferred periodically, so recent filings may be missing. Not the official index; current records from the Auditor (Ritzville)."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53003':
+    name: Asotin County
+    deeds:
+      name: Asotin County Auditor - Recording (no online index found)
+      access: none_found
+      note: "The county Recording page (https://www.asotincountywa.gov/194/Recording) covers recording, fees and certified copies ($3.00) but links no online search; a web search found no county or vendor index, and the State Digital Archives lists no Asotin land-records title. A Property Recording Alert Service site (pras.asotincountywa.gov) exists (search-engine summary said 'check back soon'; not opened). Records by request or in person at the Auditor."
+    mortgages:
+      name: Asotin County Auditor - Recording (no online index found)
+      access: none_found
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). The county Recording page (https://www.asotincountywa.gov/194/Recording) covers recording, fees and certified copies ($3.00) but links no online search; a web search found no county or vendor index, and the State Digital Archives lists no Asotin land-records title. A Property Recording Alert Service site (pras.asotincountywa.gov) exists (search-engine summary said 'check back soon'; not opened). Records by request or in person at the Auditor."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53005':
+    name: Benton County
+    deeds:
+      name: Benton County Auditor - EagleWeb document search
+      url: "https://erecording.co.benton.wa.us/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search; landing page (loaded 2026-12-11) says it covers documents recorded since January 1, 1972 and 'The index is updated regularly and is a work in progress'. Public search after a disclaimer; image fees not confirmed. Washington State Archives Digital Archives also holds 'Benton County Auditor, Recorded Land Records, 1969-2026' (title 1877, 1,359,381 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1877): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information. This repo already loads wa.benton.sales_history (Assessor sales history from ArcGIS, sale dates to 2022-04-12, seller names only), a convenience copy, not the recording index."
+    mortgages:
+      name: Benton County Auditor - EagleWeb document search
+      url: "https://erecording.co.benton.wa.us/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search; landing page (loaded 2026-12-11) says it covers documents recorded since January 1, 1972 and 'The index is updated regularly and is a work in progress'. Public search after a disclaimer; image fees not confirmed. Washington State Archives Digital Archives also holds 'Benton County Auditor, Recorded Land Records, 1969-2026' (title 1877, 1,359,381 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1877): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information. This repo already loads wa.benton.sales_history (Assessor sales history from ArcGIS, sale dates to 2022-04-12, seller names only), a convenience copy, not the recording index."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53007':
+    name: Chelan County
+    deeds:
+      name: Chelan County Auditor - AcclaimWeb official records search
+      url: "https://acclaim.co.chelan.wa.us/acclaimweb"
+      access: free_search
+      note: "Harris AcclaimWeb; search by name, AFN, doc type, record date, legal/parcel, book/page after accepting a disclaimer; a login is shown for registered users/agents. Whether images need an account or fee was not confirmed. Washington State Archives Digital Archives also holds 'Chelan County Auditor, Recorded Land Records, 1888-2026' (title 35, 772,870 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/35): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Chelan County Auditor - AcclaimWeb official records search
+      url: "https://acclaim.co.chelan.wa.us/acclaimweb"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Harris AcclaimWeb; search by name, AFN, doc type, record date, legal/parcel, book/page after accepting a disclaimer; a login is shown for registered users/agents. Whether images need an account or fee was not confirmed. Washington State Archives Digital Archives also holds 'Chelan County Auditor, Recorded Land Records, 1888-2026' (title 35, 772,870 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/35): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53009':
+    name: Clallam County
+    deeds:
+      name: Clallam County Auditor - EagleWeb document search
+      url: "https://erecording.clallamcountywa.gov/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11); public after acknowledging a disclaimer; 'Downloaded images are not certified'. Coverage dates and image fees not stated on the landing page. Washington State Archives Digital Archives also holds 'Clallam County Auditor, Recorded Land Records, 1985-2024' (title 1069, 505,734 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1069): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Clallam County Auditor - EagleWeb document search
+      url: "https://erecording.clallamcountywa.gov/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11); public after acknowledging a disclaimer; 'Downloaded images are not certified'. Coverage dates and image fees not stated on the landing page. Washington State Archives Digital Archives also holds 'Clallam County Auditor, Recorded Land Records, 1985-2024' (title 1069, 505,734 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1069): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53011':
+    name: Clark County
+    deeds:
+      name: Clark County Auditor - Landmark Web official records search
+      url: "https://e-docs.clark.wa.gov/LandmarkWeb/"
+      access: free_search
+      note: "Pioneer Landmark Web, public with a terms-and-conditions disclaimer; the terms forbid 'Data Mining (mass downloading) of images and index information' and allow access to be terminated for excessive querying. Recording Notification service offered. Coverage dates/fees not stated on the landing page. Washington State Archives Digital Archives also holds 'Clark County Auditor, Recorded Land Records, 1998-2021' (title 1241, 2,674,808 records on 2026-12-11, index; images not stated; https://digitalarchives.wa.gov/Collections/TitleInfo/1241): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information. This repo already loads wa.clark.taxlot_sales (Clark GIS taxlots: latest sale date, price and excise number per taxlot, no party names), not the recording index."
+    mortgages:
+      name: Clark County Auditor - Landmark Web official records search
+      url: "https://e-docs.clark.wa.gov/LandmarkWeb/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Pioneer Landmark Web, public with a terms-and-conditions disclaimer; the terms forbid 'Data Mining (mass downloading) of images and index information' and allow access to be terminated for excessive querying. Recording Notification service offered. Coverage dates/fees not stated on the landing page. Washington State Archives Digital Archives also holds 'Clark County Auditor, Recorded Land Records, 1998-2021' (title 1241, 2,674,808 records on 2026-12-11, index; images not stated; https://digitalarchives.wa.gov/Collections/TitleInfo/1241): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information. This repo already loads wa.clark.taxlot_sales (Clark GIS taxlots: latest sale date, price and excise number per taxlot, no party names), not the recording index."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53013':
+    name: Columbia County
+    deeds:
+      name: Columbia County Auditor - Recording (no online index found)
+      access: none_found
+      note: "The Recording page (https://www.columbiaco.com/152/Recording) says the office has kept real estate records since 1864 and scans and indexes new recordings, and offers e-recording through CSC, but links no online search; the State Digital Archives lists no Columbia land-records title. Records by request or in person at the Auditor (Dayton)."
+    mortgages:
+      name: Columbia County Auditor - Recording (no online index found)
+      access: none_found
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). The Recording page (https://www.columbiaco.com/152/Recording) says the office has kept real estate records since 1864 and scans and indexes new recordings, and offers e-recording through CSC, but links no online search; the State Digital Archives lists no Columbia land-records title. Records by request or in person at the Auditor (Dayton)."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53015':
+    name: Cowlitz County
+    deeds:
+      name: "Cowlitz County Auditor - Auditor's Public Record Search (Laserfiche WebLink)"
+      url: "https://www.cowlitzinfo.net/WLAudPublic/welcome.aspx?dbid=0&repo=CCIMAGES"
+      access: free_search
+      note: "Linked from https://www.co.cowlitz.wa.us/1302/Search-Auditors-Records: 'The Auditor's Office provides access to most recorded documents online' and documents are also uploaded to the Washington State Digital Archives, where copies can be ordered by card ('not all of the Cowlitz County Auditor's records are available'). The WebLink search itself was not exercised. Recording Notification service offered. Washington State Archives Digital Archives also holds 'Cowlitz County Auditor, Recorded Land Records, 1986-2026' (title 1285, 755,553 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1285): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: "Cowlitz County Auditor - Auditor's Public Record Search (Laserfiche WebLink)"
+      url: "https://www.cowlitzinfo.net/WLAudPublic/welcome.aspx?dbid=0&repo=CCIMAGES"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Linked from https://www.co.cowlitz.wa.us/1302/Search-Auditors-Records: 'The Auditor's Office provides access to most recorded documents online' and documents are also uploaded to the Washington State Digital Archives, where copies can be ordered by card ('not all of the Cowlitz County Auditor's records are available'). The WebLink search itself was not exercised. Recording Notification service offered. Washington State Archives Digital Archives also holds 'Cowlitz County Auditor, Recorded Land Records, 1986-2026' (title 1285, 755,553 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1285): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53017':
+    name: Douglas County
+    deeds:
+      name: Douglas County Auditor - AcclaimWeb record search
+      url: "https://edocs.douglascountywa.gov/AcclaimWeb"
+      access: free_search
+      note: "Harris AcclaimWeb; search by name, AFN, doc type, record date, legal, parcel/APN, consideration, book/page, excise tax number after a disclaimer; login shown for registered users/agents. Image access/fees not confirmed. No Douglas land-records title in the State Digital Archives."
+    mortgages:
+      name: Douglas County Auditor - AcclaimWeb record search
+      url: "https://edocs.douglascountywa.gov/AcclaimWeb"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Harris AcclaimWeb; search by name, AFN, doc type, record date, legal, parcel/APN, consideration, book/page, excise tax number after a disclaimer; login shown for registered users/agents. Image access/fees not confirmed. No Douglas land-records title in the State Digital Archives."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53019':
+    name: Ferry County
+    deeds:
+      name: Ferry County Auditor - Recording (request only)
+      url: "http://www.ferrycounty.gov/departments/auditor/recording.php"
+      access: request
+      note: "Per the Recording page: 'All recorded documents in Ferry County are maintained by the Auditor's Recording Department'; requests by PDF form or email; searches $8.00 per hour (15 minutes constitutes 1 hour), copies $1.00 per page. No online recording index found; the State Digital Archives lists no Ferry land-records title (only marriage records). The NETR Online link (ferrycountyauditor.com) returned HTTP 403 on 2026-12-11."
+    mortgages:
+      name: Ferry County Auditor - Recording (request only)
+      url: "http://www.ferrycounty.gov/departments/auditor/recording.php"
+      access: request
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Per the Recording page: 'All recorded documents in Ferry County are maintained by the Auditor's Recording Department'; requests by PDF form or email; searches $8.00 per hour (15 minutes constitutes 1 hour), copies $1.00 per page. No online recording index found; the State Digital Archives lists no Ferry land-records title (only marriage records). The NETR Online link (ferrycountyauditor.com) returned HTTP 403 on 2026-12-11."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53021':
+    name: Franklin County
+    deeds:
+      name: Franklin County Auditor - Online Records Search
+      url: "https://recording.franklin.co.franklin.wa.us:4444/"
+      access: free_search
+      note: "Linked as 'Online Records Search' from https://www.franklincountywa.gov/370/Recording-Records-Search, which says documents recorded on or after January 1, 1973 are available for viewing online and posts scanned grantor/grantee index books from 1880. The search host (port 4444) refused connections from this environment on 2026-12-11, so vendor, login and fees were not confirmed; access value assumed from the county's description. Copies $1.00/page, certified $3.00 first page. Washington State Archives Digital Archives also holds 'Franklin County Auditor, Recorded Land Records, 1989-2026' (title 197, 547,028 records on 2026-12-11, indexes; images from 1999; https://digitalarchives.wa.gov/Collections/TitleInfo/197): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Franklin County Auditor - Online Records Search
+      url: "https://recording.franklin.co.franklin.wa.us:4444/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Linked as 'Online Records Search' from https://www.franklincountywa.gov/370/Recording-Records-Search, which says documents recorded on or after January 1, 1973 are available for viewing online and posts scanned grantor/grantee index books from 1880. The search host (port 4444) refused connections from this environment on 2026-12-11, so vendor, login and fees were not confirmed; access value assumed from the county's description. Copies $1.00/page, certified $3.00 first page. Washington State Archives Digital Archives also holds 'Franklin County Auditor, Recorded Land Records, 1989-2026' (title 197, 547,028 records on 2026-12-11, indexes; images from 1999; https://digitalarchives.wa.gov/Collections/TitleInfo/197): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53023':
+    name: Garfield County
+    deeds:
+      name: "Garfield County Auditor - Records Public Access Web (Tyler Self-Service)"
+      url: "https://garfieldcountywa-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. Coverage dates and image fees not stated on the landing page. No Garfield land-records title in the State Digital Archives."
+    mortgages:
+      name: "Garfield County Auditor - Records Public Access Web (Tyler Self-Service)"
+      url: "https://garfieldcountywa-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. Coverage dates and image fees not stated on the landing page. No Garfield land-records title in the State Digital Archives."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53025':
+    name: Grant County
+    deeds:
+      name: "Grant County Auditor - online document search (Tyler EagleWeb)"
+      url: "https://grantcountywa-recorder.tylerhost.net/grantrecorder/web/"
+      access: free_search
+      note: "Landing page (loaded 2026-12-11): 'This site will allow you to search on recorded documents, view indexed information and print images', with a 'Public Users' button (no account) and a registered-user login. Coverage dates and print fees not stated. No Grant land-records title in the State Digital Archives. This repo already loads wa.grant.parcel_sales (Assessor qualifying sales 2014-2025 with seller names), not the recording index."
+    mortgages:
+      name: "Grant County Auditor - online document search (Tyler EagleWeb)"
+      url: "https://grantcountywa-recorder.tylerhost.net/grantrecorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Landing page (loaded 2026-12-11): 'This site will allow you to search on recorded documents, view indexed information and print images', with a 'Public Users' button (no account) and a registered-user login. Coverage dates and print fees not stated. No Grant land-records title in the State Digital Archives. This repo already loads wa.grant.parcel_sales (Assessor qualifying sales 2014-2025 with seller names), not the recording index."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53027':
+    name: Grays Harbor County
+    deeds:
+      name: Grays Harbor County Auditor - Self-Service Web (Tyler)
+      url: "https://ghceagle2.co.grays-harbor.wa.us/web/user/disclaimer"
+      access: free_search
+      note: "Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. Coverage dates and image fees not stated on the landing page. Washington State Archives Digital Archives also holds 'Grays Harbor County Auditor, Recorded Land Records, 1981-Present' (title 281, 254,605 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/281): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Grays Harbor County Auditor - Self-Service Web (Tyler)
+      url: "https://ghceagle2.co.grays-harbor.wa.us/web/user/disclaimer"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. Coverage dates and image fees not stated on the landing page. Washington State Archives Digital Archives also holds 'Grays Harbor County Auditor, Recorded Land Records, 1981-Present' (title 281, 254,605 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/281): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53029':
+    name: Island County
+    deeds:
+      name: Island County Auditor - EagleWeb
+      url: "https://auditor.islandcountywa.gov/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search with a Fraud Guard name alert; public after acknowledging a disclaimer (loaded 2026-12-11). Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Island County Auditor, Recorded Land Records, 2001-2023' (title 2162, 491,862 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/2162): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Island County Auditor - EagleWeb
+      url: "https://auditor.islandcountywa.gov/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search with a Fraud Guard name alert; public after acknowledging a disclaimer (loaded 2026-12-11). Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Island County Auditor, Recorded Land Records, 2001-2023' (title 2162, 491,862 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/2162): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53031':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Auditor - EagleWeb document search
+      url: "https://er-web.co.jefferson.wa.us/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search documents recorded since August 3, 1981. You can also search for surveys, plats and some historical documents dated back to January 1, 1870.' Public after acknowledging a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Jefferson County Auditor, Recorded Land Records, 1981-2026' (title 15, 548,862 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/15): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Jefferson County Auditor - EagleWeb document search
+      url: "https://er-web.co.jefferson.wa.us/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search documents recorded since August 3, 1981. You can also search for surveys, plats and some historical documents dated back to January 1, 1870.' Public after acknowledging a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Jefferson County Auditor, Recorded Land Records, 1981-2026' (title 15, 548,862 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/15): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53033':
+    name: King County
+    deeds:
+      name: "King County Assessor - Assessments Data Download, 'Real Property Sales' (EXTR_RPSale.csv)"
+      url: "https://info.kingcounty.gov/assessor/DataDownload/default.aspx"
+      access: free_bulk
+      note: "FREE BULK. Zip file https://aqua.kingcounty.gov/extranet/assessor/Real%20Property%20Sales.zip (151,550,302 bytes, Last-Modified 2026-12-05; the Assessor refreshes its data tables weekly) holding EXTR_RPSale.csv with columns ExciseTaxNbr, Major, Minor (parcel), DocumentDate, SalePrice, RecordingNbr, Volume, Page, Plat fields, SellerName, BuyerName, PropertyType, PrincipalUse, SaleInstrument, SaleReason, PropertyClass, SaleWarning (header read 2026-12-11). It is the Assessor's record of real estate excise tax affidavits (transfers), not the recorded-instrument index: no deeds of trust, and deeds without an excise affidavit may be missing. No login or fee; the download page requires acknowledging RCW 42.56.070(9) (no use of lists of individuals for commercial purposes, including contacting the people named for profit-expecting activity). Not loaded by this repo yet (no EXTR_RPSale loader found). The recording index itself is the King County Recorder's free Landmark Web search (see mortgages): most documents recorded since August 1, 1991 online, parcel search from 1997; earlier records on microfilm at King County Archives."
+    mortgages:
+      name: "King County Recorder's Office - Landmark Web official records search"
+      url: "https://recordsearch.kingcounty.gov/LandmarkWeb"
+      access: free_search
+      note: "Deeds of trust and all other instruments are recorded with the King County Recorder (Dept. of Executive Services; King has a Recorder rather than an Auditor). Pioneer Landmark Web, public with a terms disclaimer that forbids 'Data Mining (mass downloading) of images and index information' and allows access to be terminated for excessive querying. Per the Recorder's records-search page (search-engine summary; kingcounty.gov returned HTTP 503 to WebFetch on 2026-12-11) it is a free database with most documents recorded on or after August 1, 1991; parcel-number search returns documents from 1997 on; earlier records on microfilm at King County Archives. Recording Activity Notification System (RANS) offers name alerts. No bulk index download found. The State Digital Archives has King County Recorder 'Recorded Agreements and Contracts' and 'Miscellaneous Recordings' titles but no land-records title."
+    judgments:
+      name: "King County Superior Court Clerk (DJA) - KC Script Portal case search"
+      url: "https://dja-prd-ecexap1.kingcounty.gov/?q=Home"
+      access: login
+      note: "King County Superior Court is not on the statewide Odyssey Portal. Its clerk's KC Script Portal offers 'Case Search' (case participants and docket list) and record orders; the portal states 'A login is required to access any of these services. Creating an account is free'. Records viewable for cases filed on or after November 1, 2004 (adult criminal, most civil, probate/guardianship, family law); pre-1979 cases by case-number microfiche index only. Copies $0.50/page non-certified, certified $5.00 first page + $1.00 each. King superior court cases are also in the free statewide name index at https://dw.courts.wa.gov/ (Washington Courts 'Search Case Records': names and case numbers only, 'outcomes are not available', judgments 'may not display correctly') and in paid JIS-Link."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53035':
+    name: Kitsap County
+    deeds:
+      name: "Kitsap County Auditor - recorded document search (Tyler EagleWeb, public login)"
+      url: "https://kcwaimg.kitsap.gov/recorder/web/login.jsp"
+      access: free_search
+      note: "Landing page (loaded 2026-12-11): 'INDEXED INFORMATION AND IMAGES ARE AVAILABLE TO THE PUBLIC BY USING THE PUBLIC LOGIN BUTTON' (no account needed); registered users log in separately; Fraud Notify alert offered. Coverage dates not stated. Washington State Archives Digital Archives also holds 'Kitsap County Auditor, Recorded Land Records, 1987-2007' (title 248, 1,244,515 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/248): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: "Kitsap County Auditor - recorded document search (Tyler EagleWeb, public login)"
+      url: "https://kcwaimg.kitsap.gov/recorder/web/login.jsp"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Landing page (loaded 2026-12-11): 'INDEXED INFORMATION AND IMAGES ARE AVAILABLE TO THE PUBLIC BY USING THE PUBLIC LOGIN BUTTON' (no account needed); registered users log in separately; Fraud Notify alert offered. Coverage dates not stated. Washington State Archives Digital Archives also holds 'Kitsap County Auditor, Recorded Land Records, 1987-2007' (title 248, 1,244,515 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/248): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53037':
+    name: Kittitas County
+    deeds:
+      name: Kittitas County Auditor - Self-Service Web (Tyler)
+      url: "https://aur.co.kittitas.wa.us/web/user/disclaimer"
+      access: free_search
+      note: "Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. Coverage dates and image fees not stated. The CountyRecords.com Kittitas database listed by NETR Online says it was discontinued after January 31, 2020. No Kittitas land-records title in the State Digital Archives."
+    mortgages:
+      name: Kittitas County Auditor - Self-Service Web (Tyler)
+      url: "https://aur.co.kittitas.wa.us/web/user/disclaimer"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. Coverage dates and image fees not stated. The CountyRecords.com Kittitas database listed by NETR Online says it was discontinued after January 31, 2020. No Kittitas land-records title in the State Digital Archives."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53039':
+    name: Klickitat County
+    deeds:
+      name: "Washington State Digital Archives - Klickitat County Auditor, Recorded Land Records, 1988-2026"
+      url: "https://digitalarchives.wa.gov/Collections/TitleInfo/48"
+      access: free_search
+      note: "The county Recording page (https://www.klickitatcounty.gov/1135/Recording) lists deeds, deeds of trust, judgements and liens among recorded types, but its only online database found (/886/Database-Search) covers surveys, plats, short plats and boundary line adjustments, not deeds. The State Archives title holds indexes and some images of land records recorded 1988-2026, 142,648 records; free name/year search; transferred periodically, so recent filings may be missing. Not the official index; current records from the Auditor (Goldendale)."
+    mortgages:
+      name: "Washington State Digital Archives - Klickitat County Auditor, Recorded Land Records, 1988-2026"
+      url: "https://digitalarchives.wa.gov/Collections/TitleInfo/48"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). The county Recording page (https://www.klickitatcounty.gov/1135/Recording) lists deeds, deeds of trust, judgements and liens among recorded types, but its only online database found (/886/Database-Search) covers surveys, plats, short plats and boundary line adjustments, not deeds. The State Archives title holds indexes and some images of land records recorded 1988-2026, 142,648 records; free name/year search; transferred periodically, so recent filings may be missing. Not the official index; current records from the Auditor (Goldendale)."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53041':
+    name: Lewis County
+    deeds:
+      name: Lewis County Auditor - EagleWeb (QuickDocs)
+      url: "https://quickdocs.lewiscountywa.gov/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search documents recorded July 4, 1848 through December 10, 2026'. Public after a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Lewis County Auditor, Recorded Land Records, 1965-2026' (title 1545, 301,730 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/1545): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Lewis County Auditor - EagleWeb (QuickDocs)
+      url: "https://quickdocs.lewiscountywa.gov/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search documents recorded July 4, 1848 through December 10, 2026'. Public after a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Lewis County Auditor, Recorded Land Records, 1965-2026' (title 1545, 301,730 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/1545): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53043':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Auditor - Self-Service Web (Tyler)
+      url: "https://lincolncountywa-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11 ('Images may be unavailable while system backups are in progress'). Coverage dates and image fees not stated. No Lincoln land-records title in the State Digital Archives."
+    mortgages:
+      name: Lincoln County Auditor - Self-Service Web (Tyler)
+      url: "https://lincolncountywa-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11 ('Images may be unavailable while system backups are in progress'). Coverage dates and image fees not stated. No Lincoln land-records title in the State Digital Archives."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53045':
+    name: Mason County
+    deeds:
+      name: "Mason County Auditor - recorded document search (Tyler Self-Service)"
+      url: "https://recording.masoncountywa.gov:8443/web"
+      access: free_search
+      note: "Linked from the Auditor's Recording page (https://www.masoncountywa.gov/departments/auditor/recording.php). The host (port 8443) refused connections from this environment on 2026-12-11, so login and fees were not confirmed; access value assumed from the public link. Washington State Archives Digital Archives also holds 'Mason County Auditor, Recorded Land Records, 1985-2026' (title 56, 627,266 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/56): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: "Mason County Auditor - recorded document search (Tyler Self-Service)"
+      url: "https://recording.masoncountywa.gov:8443/web"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Linked from the Auditor's Recording page (https://www.masoncountywa.gov/departments/auditor/recording.php). The host (port 8443) refused connections from this environment on 2026-12-11, so login and fees were not confirmed; access value assumed from the public link. Washington State Archives Digital Archives also holds 'Mason County Auditor, Recorded Land Records, 1985-2026' (title 56, 627,266 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/56): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53047':
+    name: Okanogan County
+    deeds:
+      name: Okanogan County Auditor - Self-Service Web (Tyler)
+      url: "https://okanogancountywa-web.tylerhost.net/Web/user/disclaimer"
+      access: free_search
+      note: "Linked from the Auditor page (https://www.okanogancounty.gov/318/Auditor); Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. The older host listed by NETR Online (selfservice.co.okanogan.wa.us) returned HTTP 503. Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Okanogan County Auditor, Recorded Land Records, 1993-2023' (title 1778, 285,294 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/1778): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Okanogan County Auditor - Self-Service Web (Tyler)
+      url: "https://okanogancountywa-web.tylerhost.net/Web/user/disclaimer"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Linked from the Auditor page (https://www.okanogancounty.gov/318/Auditor); Tyler Technologies Self-Service web (disclaimer page with 'I Accept', no login shown), loaded 2026-12-11. The older host listed by NETR Online (selfservice.co.okanogan.wa.us) returned HTTP 503. Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Okanogan County Auditor, Recorded Land Records, 1993-2023' (title 1778, 285,294 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/1778): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53049':
+    name: Pacific County
+    deeds:
+      name: Pacific County Auditor - EagleWeb document search
+      url: "https://pacificwa.countygovernmentrecords.com/pacificwa/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search for specific documents recorded since March 4, 1873 verified through December 8, 2026'. Public after a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Pacific County Auditor, Recorded Land Records, 1996-2026' (title 64, 189,495 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/64): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Pacific County Auditor - EagleWeb document search
+      url: "https://pacificwa.countygovernmentrecords.com/pacificwa/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search for specific documents recorded since March 4, 1873 verified through December 8, 2026'. Public after a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Pacific County Auditor, Recorded Land Records, 1996-2026' (title 64, 189,495 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/64): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53051':
+    name: Pend Oreille County
+    deeds:
+      name: Pend Oreille County Auditor - AcclaimWeb official records
+      url: "https://aptitudeweb.pendoreille.org/AcclaimWeb/"
+      access: free_search
+      note: "Harris AcclaimWeb; landing page (2026-12-11): 'Public access does not require a login. Please accept the disclaimer'. Search by name, book/page, doc type, auditor file number, legal, APN, record date. Image fees not stated. Washington State Archives Digital Archives also holds 'Pend Oreille County Auditor, Recorded Land Records, 1996-2026' (title 1861, 95,946 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1861): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Pend Oreille County Auditor - AcclaimWeb official records
+      url: "https://aptitudeweb.pendoreille.org/AcclaimWeb/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Harris AcclaimWeb; landing page (2026-12-11): 'Public access does not require a login. Please accept the disclaimer'. Search by name, book/page, doc type, auditor file number, legal, APN, record date. Image fees not stated. Washington State Archives Digital Archives also holds 'Pend Oreille County Auditor, Recorded Land Records, 1996-2026' (title 1861, 95,946 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1861): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53053':
+    name: Pierce County
+    deeds:
+      name: Pierce County Auditor - Recorded Documents (ARMS web access)
+      url: "https://armsweb.co.pierce.wa.us/"
+      access: free_search
+      note: "Harris Aumentum Recorder Public Access (loaded 2026-12-11) after accepting terms: 'All images available online are redacted'; parcel search warned to be incomplete ('Never assume that a document search by parcel will yield a complete list'). Certified copies in person or by mail. Coverage dates not stated. Washington State Archives Digital Archives also holds 'Pierce County Auditor, Recorded Land Records, 1984-2026' (title 27, 8,102,021 records on 2026-12-11, index; images not stated; https://digitalarchives.wa.gov/Collections/TitleInfo/27): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Pierce County Auditor - Recorded Documents (ARMS web access)
+      url: "https://armsweb.co.pierce.wa.us/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Harris Aumentum Recorder Public Access (loaded 2026-12-11) after accepting terms: 'All images available online are redacted'; parcel search warned to be incomplete ('Never assume that a document search by parcel will yield a complete list'). Certified copies in person or by mail. Coverage dates not stated. Washington State Archives Digital Archives also holds 'Pierce County Auditor, Recorded Land Records, 1984-2026' (title 27, 8,102,021 records on 2026-12-11, index; images not stated; https://digitalarchives.wa.gov/Collections/TitleInfo/27): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    judgments:
+      name: "Pierce County Superior Court Clerk - LINX (Legal Information Network eXchange)"
+      url: "https://linxonline.co.pierce.wa.us/linxweb/Main.cfm"
+      access: free_search
+      note: "Pierce County Superior Court is not on the statewide Odyssey Portal. LINX offers a Superior Court case search 'by title or cause number' with civil case views that include judgments; public documents filed 2002 or later can be viewed and printed free at the Clerk's Office, while remote document access is by subscription (attorneys). Whether the public case search works without a login was not confirmed (logins use two-step verification). Pierce superior court cases are also in the free statewide name index at https://dw.courts.wa.gov/ and in paid JIS-Link."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53055':
+    name: San Juan County
+    deeds:
+      name: San Juan County Auditor - Digital Research Room (Helion)
+      url: "https://apps.sanjuancountywa.gov/Auditor/DigitalResearchRoom/"
+      access: free_search
+      note: "Helion Software Digital Research Room (NETR Online's link www.sanjuanco.com/171/Recorded-Document-Search redirects here); disclaimer with 'I Agree', no login shown (2026-12-11). Coverage dates and image fees not stated. No San Juan land-records title in the State Digital Archives."
+    mortgages:
+      name: San Juan County Auditor - Digital Research Room (Helion)
+      url: "https://apps.sanjuancountywa.gov/Auditor/DigitalResearchRoom/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Helion Software Digital Research Room (NETR Online's link www.sanjuanco.com/171/Recorded-Document-Search redirects here); disclaimer with 'I Agree', no login shown (2026-12-11). Coverage dates and image fees not stated. No San Juan land-records title in the State Digital Archives."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53057':
+    name: Skagit County
+    deeds:
+      name: Skagit County Auditor - Recorded Document Search
+      url: "https://classic.skagitcountywa.gov/search/Recording/"
+      access: free_search
+      note: "County-hosted search (loaded 2026-12-11): 'Documents recorded from 1973 to present (Not all document types may be available online.)'; images are not certified copies; basic and advanced search, subject to the county's posted terms and conditions. No Skagit land-records title in the State Digital Archives."
+    mortgages:
+      name: Skagit County Auditor - Recorded Document Search
+      url: "https://classic.skagitcountywa.gov/search/Recording/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). County-hosted search (loaded 2026-12-11): 'Documents recorded from 1973 to present (Not all document types may be available online.)'; images are not certified copies; basic and advanced search, subject to the county's posted terms and conditions. No Skagit land-records title in the State Digital Archives."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53059':
+    name: Skamania County
+    deeds:
+      name: Skamania County Auditor - Digital Research Room (Helion)
+      url: "https://auditor.co.skamania.wa.us/DigitalResearchRoom"
+      access: free_search
+      note: "Listed by NETR Online; the host timed out to curl and returned HTTP 503 to WebFetch on 2026-12-11, and skamaniacounty.gov returned 403, so login, fees and coverage were NOT confirmed; access value assumed from the Helion public-search pattern used by other counties. Washington State Archives Digital Archives also holds 'Skamania County Auditor, Recorded Land Records, 2008-2013; 2016-Present' (title 1188, 14,665 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1188): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Skamania County Auditor - Digital Research Room (Helion)
+      url: "https://auditor.co.skamania.wa.us/DigitalResearchRoom"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Listed by NETR Online; the host timed out to curl and returned HTTP 503 to WebFetch on 2026-12-11, and skamaniacounty.gov returned 403, so login, fees and coverage were NOT confirmed; access value assumed from the Helion public-search pattern used by other counties. Washington State Archives Digital Archives also holds 'Skamania County Auditor, Recorded Land Records, 2008-2013; 2016-Present' (title 1188, 14,665 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/1188): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53061':
+    name: Snohomish County
+    deeds:
+      name: "Snohomish County Auditor (Recording) - Official Records Search (Landmark Web)"
+      url: "https://www.snoco.org/RecordedDocuments/"
+      access: login
+      note: "Per https://snohomishcountywa.gov/1983/Records-Search: 'Beginning March 2, 2026, a free account is required to access the recorded documents search system'; 'Most documents recorded since July 1976 are available online', older records on microfilm in person; unofficial copies downloadable for a fee, certified copies mailed. Landmark terms reserve termination for excessive querying. Recorded Document Notification System offered. No bulk download mentioned. Washington State Archives Digital Archives also holds 'Snohomish County Auditor, Recorded Land Records' (title 2883, 6,045,584 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/2883): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: "Snohomish County Auditor (Recording) - Official Records Search (Landmark Web)"
+      url: "https://www.snoco.org/RecordedDocuments/"
+      access: login
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Per https://snohomishcountywa.gov/1983/Records-Search: 'Beginning March 2, 2026, a free account is required to access the recorded documents search system'; 'Most documents recorded since July 1976 are available online', older records on microfilm in person; unofficial copies downloadable for a fee, certified copies mailed. Landmark terms reserve termination for excessive querying. Recorded Document Notification System offered. No bulk download mentioned. Washington State Archives Digital Archives also holds 'Snohomish County Auditor, Recorded Land Records' (title 2883, 6,045,584 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/2883): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53063':
+    name: Spokane County
+    deeds:
+      name: "Spokane County Auditor - Public Record Index (Tyler EagleWeb)"
+      url: "https://recording.spokanecounty.org/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'This portal accesses online information about documents recorded in the Spokane County Auditor's Office'; public after a disclaimer. Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Spokane County Auditor, Recorded Land Records, 1960-2026' (title 4, 4,415,729 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/4): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: "Spokane County Auditor - Public Record Index (Tyler EagleWeb)"
+      url: "https://recording.spokanecounty.org/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'This portal accesses online information about documents recorded in the Spokane County Auditor's Office'; public after a disclaimer. Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Spokane County Auditor, Recorded Land Records, 1960-2026' (title 4, 4,415,729 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/4): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53065':
+    name: Stevens County
+    deeds:
+      name: "Stevens County Auditor - Recording (online index not confirmed)"
+      access: none_found
+      note: "NETR Online lists the Auditor/Recorder page https://www.stevenscountywa.gov/pview.aspx?id=20913&catid=25, which returned a Cloudflare browser challenge (HTTP 403) to automated fetching on 2026-12-11; a web search found no county or vendor recording index, and the State Digital Archives lists no Stevens land-records title (only marriage records). Whether the county offers an online index is NOT confirmed; records by request at the Auditor (Colville)."
+    mortgages:
+      name: "Stevens County Auditor - Recording (online index not confirmed)"
+      access: none_found
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). NETR Online lists the Auditor/Recorder page https://www.stevenscountywa.gov/pview.aspx?id=20913&catid=25, which returned a Cloudflare browser challenge (HTTP 403) to automated fetching on 2026-12-11; a web search found no county or vendor recording index, and the State Digital Archives lists no Stevens land-records title (only marriage records). Whether the county offers an online index is NOT confirmed; records by request at the Auditor (Colville)."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53067':
+    name: Thurston County
+    deeds:
+      name: Thurston County Auditor - EagleWeb document search
+      url: "https://eagleweb.co.thurston.wa.us/thurstonrecorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11); public after a disclaimer; coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Thurston County Auditor, Recorded Land Records, 1979-2026' (title 316, 2,136,525 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/316): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Thurston County Auditor - EagleWeb document search
+      url: "https://eagleweb.co.thurston.wa.us/thurstonrecorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11); public after a disclaimer; coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Thurston County Auditor, Recorded Land Records, 1979-2026' (title 316, 2,136,525 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/316): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53069':
+    name: Wahkiakum County
+    deeds:
+      name: "Wahkiakum County Auditor - Auditor's Records (no online access)"
+      url: "https://www.co.wahkiakum.wa.us/589/Auditors-Records"
+      access: none_found
+      note: "The Auditor's Records page (2026-12-11): 'We do not currently offer online access to our records, but we do have a computer open for use by the public'; documents recorded before 1986 are at the Washington State Archives. NETR Online's link (wei.sos.wa.gov) returned HTTP 523. No Wahkiakum land-records title in the State Digital Archives. Records in person or by public records request."
+    mortgages:
+      name: "Wahkiakum County Auditor - Auditor's Records (no online access)"
+      url: "https://www.co.wahkiakum.wa.us/589/Auditors-Records"
+      access: none_found
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). The Auditor's Records page (2026-12-11): 'We do not currently offer online access to our records, but we do have a computer open for use by the public'; documents recorded before 1986 are at the Washington State Archives. NETR Online's link (wei.sos.wa.gov) returned HTTP 523. No Wahkiakum land-records title in the State Digital Archives. Records in person or by public records request."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53071':
+    name: Walla Walla County
+    deeds:
+      name: Walla Walla County Auditor - EagleWeb
+      url: "http://recorder.co.walla-walla.wa.us/recorder/web/"
+      access: free_search
+      note: "Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search documents recorded since January 1, 1951'; 'This index contains an index of all recorded documents that have been scanned electronically'. Public after a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Walla Walla County Auditor, Recorded Land Records, 1986-2026' (title 242, 438,884 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/242): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Walla Walla County Auditor - EagleWeb
+      url: "http://recorder.co.walla-walla.wa.us/recorder/web/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Tyler Technologies EagleWeb recorder search (loaded 2026-12-11): 'Search documents recorded since January 1, 1951'; 'This index contains an index of all recorded documents that have been scanned electronically'. Public after a disclaimer; image fees not stated. Washington State Archives Digital Archives also holds 'Walla Walla County Auditor, Recorded Land Records, 1986-2026' (title 242, 438,884 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/242): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53073':
+    name: Whatcom County
+    deeds:
+      name: Whatcom County Auditor - Digital Research Room (Helion)
+      url: "https://recording.whatcomcounty.us/"
+      access: free_search
+      note: "Helion Digital Research Room; disclaimer with 'I Agree', no login shown (2026-12-11); images not certified, copies through the Auditor's Office. Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Whatcom County Auditor, Recorded Land Records' (title 2249, 393,841 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/2249): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Whatcom County Auditor - Digital Research Room (Helion)
+      url: "https://recording.whatcomcounty.us/"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Helion Digital Research Room; disclaimer with 'I Agree', no login shown (2026-12-11); images not certified, copies through the Auditor's Office. Coverage dates and image fees not stated. Washington State Archives Digital Archives also holds 'Whatcom County Auditor, Recorded Land Records' (title 2249, 393,841 records on 2026-12-11, indexes and images; https://digitalarchives.wa.gov/Collections/TitleInfo/2249): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53075':
+    name: Whitman County
+    deeds:
+      name: "Whitman County Auditor - recorded document search (Tyler EagleWeb)"
+      url: "https://whitmanwa.countygovernmentrecords.com/whitmanrecorder/web/login.jsp"
+      access: free_search
+      note: "Landing page (2026-12-11): 'Searching is free for all public users. The cost to view a high quality image and/or print the recorded document image is: $1 per page'; buying images needs a free registered user (name and email); plats, surveys and certified copies only in the office. Washington State Archives Digital Archives also holds 'Whitman County Auditor, Recorded Land Records, 1987-2026' (title 2107, 234,996 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/2107): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: "Whitman County Auditor - recorded document search (Tyler EagleWeb)"
+      url: "https://whitmanwa.countygovernmentrecords.com/whitmanrecorder/web/login.jsp"
+      access: free_search
+      note: "Same County Auditor index as deeds (deeds of trust and mortgages are recorded with the County Auditor). Landing page (2026-12-11): 'Searching is free for all public users. The cost to view a high quality image and/or print the recorded document image is: $1 per page'; buying images needs a free registered user (name and email); plats, surveys and certified copies only in the office. Washington State Archives Digital Archives also holds 'Whitman County Auditor, Recorded Land Records, 1987-2026' (title 2107, 234,996 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/2107): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
+  '53077':
+    name: Yakima County
+    deeds:
+      name: "Yakima County Auditor - Fidlar AVA free search (deeds, easements, plats, surveys)"
+      url: "https://ava.fidlar.com/WAYakima/AvaWeb/#/search"
+      access: free_search
+      note: "Per https://www.yakimacounty.us/268/Researching-Documents: AVA 'is a search option for you to view them for free. Our indexes and images for a Deed or Easement go back to 1985.' Other recorded land records are reached through paid Fidlar Tapestry, paid Laredo subscription, Official Records Online copy orders, or in the office ($1.00/page). AVA not exercised. Washington State Archives Digital Archives also holds 'Yakima County Auditor, Recorded Land Records, 1993-2008' (title 22, 460,751 records on 2026-12-11, indexes and some images; https://digitalarchives.wa.gov/Collections/TitleInfo/22): free name/year search of the index; the Auditor transfers records periodically, so the current year may be incomplete; images withheld for documents displaying confidential information."
+    mortgages:
+      name: Yakima County Auditor - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com"
+      access: paid
+      note: "The county frames its free AVA search for deeds, easements, plats and surveys only; for other recorded land records (deeds of trust included) it offers Tapestry ('$8.95 per search and $1.00 per page printed'), Laredo Anywhere (subscription, minimum 6 months, signed agreement), online copy requests via Official Records Online (https://www.officialrecordsonline.com/OfficialRecordsOnline/Select/?state=WA&county=YAKIMA) or unlimited free searching in the office. Whether AVA's index actually excludes deeds of trust was not tested. The State Digital Archives Yakima land-records title (1993-2008, free index) includes deeds of trust for those years."
+    note: "Judgment liens: a superior court judgment is a lien on the debtor's real estate in this county from entry (RCW 4.56.190); a judgment from another county's superior court becomes a lien here only when an abstract is filed with this county's superior court clerk (RCW 4.56.200), so judgment liens are in the clerk's court records (see statewide judgments), not the Auditor's recording index."
