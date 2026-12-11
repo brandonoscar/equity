@@ -1,6 +1,6 @@
 state: KS
-checked_on: 2026-12-10
-note: 'Kansas has 105 counties. Deeds and mortgages are recorded with each county''s elected Register of Deeds; there is no statewide recording index (ksrods.com, the Kansas Register of Deeds Association site, is a directory of offices and fees, not a search). Many registers use vendor portals: Fidlar Tapestry (pay per search) and Laredo (subscription), CIC (Computer Information Concepts) eSearch/RAP (paid), Landmark Web (Douglas), iCounty (Linn); many small counties have no online search. All 31 judicial districts (all 105 counties, Sedgwick since August 2023 and Johnson, the last, since 2024-11-05) run on the centralized Kansas eCourt (Tyler Odyssey) case system with one statewide public case search. Under K.S.A. 60-2202 a district court judgment is a lien on the debtor''s real estate in the county where it is rendered, and in other counties once it is filed with the clerk of the district court there, so judgment liens are found in the court index, not the Register of Deeds (statute text not re-read in this session). No free_bulk source for deeds, mortgages or judgments was found. kscourts.gov and casesearch.kscourts.gov returned HTTP 403 to automated fetching on 2026-12-10. The web search budget ran out partway through the county list, so counties from McPherson onward (except those with entries) were not researched and carry only a name and a note.'
+checked_on: '2026-12-11'
+note: 'Kansas has 105 counties. Deeds and mortgages are recorded with each county''s elected Register of Deeds; there is no statewide recording index (ksrods.com, the Kansas Register of Deeds Association site, is a directory of offices and fees, not a search). Many registers use vendor portals: Fidlar Tapestry (pay per search) and Laredo (subscription), CIC (Computer Information Concepts) eSearch/RAP (paid), Landmark Web (Douglas), iCounty (Linn); many small counties have no online search. All 31 judicial districts (all 105 counties, Sedgwick since August 2023 and Johnson, the last, since 2024-11-05) run on the centralized Kansas eCourt (Tyler Odyssey) case system with one statewide public case search. Under K.S.A. 60-2202 a district court judgment is a lien on the debtor''s real estate in the county where it is rendered, and in other counties once it is filed with the clerk of the district court there, so judgment liens are found in the court index, not the Register of Deeds (statute text not re-read in this session). No free_bulk source for deeds, mortgages or judgments was found. kscourts.gov and casesearch.kscourts.gov returned HTTP 403 to automated fetching on 2026-12-10. Counties Allen through Lyon (and Ness, Sedgwick, Shawnee, Stafford, Wyandotte) were checked on 2026-12-10; the other 44 counties were filled on 2026-12-11 from NETR Online county pages (publicrecords.netronline.com, whose "Website Only" / "By Subscription Only" labels were used where the county page could not be read; such entries say so), the county pages that answered, and the iDocMarket county list (Riley and Saline are the only Kansas counties on iDocMarket, subscription only). Many county sites returned HTTP 403/404/503 to automated fetching on 2026-12-11. Morton County points to a kscountyrecords.com search (subscription, site blocked automated fetching).'
 statewide:
   judgments:
     name: Kansas Judicial Branch - CaseSearch (district court public case search, all 105 counties)
@@ -602,37 +602,120 @@ counties:
       note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20113':
     name: McPherson County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: McPherson County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.mcphersoncountyks.us/155/Register-of-Deeds, fetched 2026-12-11) lists no online search of recorded documents; it links only a subdivision plats page and genealogy resources. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: McPherson County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20115':
     name: Marion County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Marion County Register of Deeds
+      access: none_found
+      note: NETR Online's Marion County page (https://publicrecords.netronline.com/state/KS/county/marion, fetched 2026-12-11) labels the ROD site (https://www.marioncoks.net/register-deeds) "Website Only" (no online data). That URL returned HTTP 404 on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Marion County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20117':
     name: Marshall County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Marshall County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: NETR Online's Marshall County page (fetched 2026-12-11) lists the ROD website (https://ks283.cichosting.com/main/elected-officials/register-of-deeds, "Website Only") and a separate "Register of Deeds - Tapestry" entry labeled "By Subscription Only". The county site returned HTTP 503 to automated fetching on 2026-12-11, so Tapestry use and terms were not confirmed on the county's own page. Fidlar Tapestry is pay per search by credit card (Washington County $6.95, Leavenworth $8.95, Sedgwick $8.75 per search plus $1/page where stated) and Laredo is a subscription arranged with the office; no free online search.
+    mortgages:
+      name: Marshall County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20119':
     name: Meade County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Meade County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.meadeco.org/212/Register-of-Deeds, fetched 2026-12-11) lists no online search of recorded documents; records are open to public inspection in the office. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Meade County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20121':
     name: Miami County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Miami County Register of Deeds - Laredo / Tapestry (Fidlar)
+      url: https://www.miamicountyks.gov/229/Register-of-Deeds
+      access: paid
+      note: 'County ROD page (fetched 2026-12-11) says Fidlar Technology records Miami County land records and offers two ways to search: Laredo (monthly subscription, plans and agreement form on the page) and Tapestry (pay as you go, per search and copy fee); specific prices and the online date range are not stated (office holds ownership records from the 1850s). No free online search.'
+    mortgages:
+      name: Miami County Register of Deeds - Laredo / Tapestry (Fidlar)
+      url: https://www.miamicountyks.gov/229/Register-of-Deeds
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20123':
     name: Mitchell County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Mitchell County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.mitchellcountykansas.com/county-register-of-deeds.html, fetched 2026-12-11) lists no online search of recorded documents; it links only ksrods.com. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Mitchell County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20125':
     name: Montgomery County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Montgomery County Register of Deeds
+      access: none_found
+      note: NETR Online's Montgomery County page (https://publicrecords.netronline.com/state/KS/county/montgomery, fetched 2026-12-11) labels the ROD site (https://www.mgcountyks.org/register-of-deeds/) "Website Only" (no online data). The county pages returned HTTP 404 on 2026-12-11; a web search found the office (land records from 1870) but no online deed search. Not confirmed on the county's own page.
+    mortgages:
+      name: Montgomery County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20127':
     name: Morris County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Morris County Register of Deeds
+      access: none_found
+      note: NETR Online's Morris County page (https://publicrecords.netronline.com/state/KS/county/morris, fetched 2026-12-11) labels the ROD site (https://www.morriscountyks.org/register-deeds) "Website Only" (no online data). That URL returned HTTP 404 on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Morris County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20129':
     name: Morton County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Morton County Register of Deeds - kscountyrecords.com online search
+      url: https://kscountyrecords.com/
+      access: paid
+      note: County ROD page (https://mtcoks.com/216/Register-of-Deeds, fetched 2026-12-11) announces a new online search program at kscountyrecords.com with fees on that site's PRICING tab and a "Remote Access to Documents by Subscription" page in its menu; NETR Online labels it "By Subscription Only". kscountyrecords.com returned HTTP 403 to automated fetching on 2026-12-11, so the vendor, prices, date range and which other Kansas counties it serves were not confirmed.
+    mortgages:
+      name: Morton County Register of Deeds - kscountyrecords.com online search
+      url: https://kscountyrecords.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20131':
     name: Nemaha County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Nemaha County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.nmcoks.us/register-of-deeds, fetched 2026-12-11) lists no online search of recorded documents (its Parcel Search link goes to a CIC WebPortal login page, purpose not stated). NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Nemaha County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20133':
     name: Neosho County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Neosho County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.neoshocountyks.org/168/Register-of-Deeds, fetched 2026-12-11) lists no online search of recorded documents; records are open to public inspection in the office. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Neosho County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20135':
     name: Ness County
     deeds:
@@ -647,58 +730,199 @@ counties:
       note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20137':
     name: Norton County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Norton County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.nortoncountyks.gov/departments/registerofdeeds, fetched 2026-12-11) states "Our records are not available online"; records by request from the office. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Norton County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20139':
     name: Osage County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Osage County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.osageco.org/229/Register-of-Deeds, fetched 2026-12-11) lists no online search of recorded documents. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Osage County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20141':
     name: Osborne County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Osborne County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.osbornecounty.org/departments/register_of_deeds/index.html, fetched 2026-12-11) lists no online search of recorded documents (its CIC link is the appraiser search). NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Osborne County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20143':
     name: Ottawa County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Ottawa County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: NETR Online's Ottawa County page (fetched 2026-12-11) lists the ROD website (https://ks1497.cichosting.com/main/elected-officials/register-of-deeds, "Website Only") and a separate "Register of Deeds - Tapestry" entry labeled "By Subscription Only". The county site returned HTTP 503 to automated fetching on 2026-12-11, so Tapestry use and terms were not confirmed on the county's own page. Fidlar Tapestry is pay per search by credit card (Washington County $6.95, Leavenworth $8.95, Sedgwick $8.75 per search plus $1/page where stated) and Laredo is a subscription arranged with the office; no free online search.
+    mortgages:
+      name: Ottawa County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20145':
     name: Pawnee County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Pawnee County Register of Deeds
+      access: none_found
+      note: NETR Online's Pawnee County page (https://publicrecords.netronline.com/state/KS/county/pawnee, fetched 2026-12-11) labels the ROD site (http://www.pawneecountykansas.com/181/Register-of-Deeds) "Website Only" (no online data). The county page was not fetched (budget). Not confirmed on the county's own page.
+    mortgages:
+      name: Pawnee County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20147':
     name: Phillips County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Phillips County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.phillipscountyks.org/departments/RegisterofDeeds, fetched 2026-12-11) lists no online search of recorded documents; records are open to the public in the office. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Phillips County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20149':
     name: Pottawatomie County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Pottawatomie County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.pottcounty.org/Directory.aspx?DID=17, fetched 2026-12-11) lists no online search of recorded documents (the site-wide Parcel & Tax Search is the appraiser/treasurer tool). NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Pottawatomie County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20151':
     name: Pratt County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Pratt County Register of Deeds
+      access: none_found
+      note: NETR Online's Pratt County page (https://publicrecords.netronline.com/state/KS/county/pratt, fetched 2026-12-11) labels the ROD site (http://www.prattcounty.org/index.aspx?nid=119) "Website Only" (no online data). The county page returned HTTP 503 on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Pratt County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20153':
     name: Rawlins County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Rawlins County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: NETR Online's Rawlins County page (fetched 2026-12-11) lists a "Register of Deeds - Tapestry" entry labeled "By Subscription Only". The county ROD page (https://www.rawlinscounty.org/departments/register_of_deeds/index.php, fetched 2026-12-11) names no online search (it links ksrods.com, a Property Fraud Alert service and fee PDFs), so Tapestry use and terms were not confirmed by the county. Fidlar Tapestry is pay per search by credit card (Washington County $6.95, Leavenworth $8.95, Sedgwick $8.75 per search plus $1/page where stated) and Laredo is a subscription arranged with the office; no free online search.
+    mortgages:
+      name: Rawlins County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20155':
     name: Reno County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Reno County Register of Deeds - Deeds Remote Access / CIC Remote Access (unconfirmed)
+      url: https://renocountyks.gov/register-of-deeds-office
+      access: paid
+      note: Per the county ROD page as indexed by search (renocountyks.gov returned HTTP 403 to automated fetching on 2026-12-11), the office lists "Deeds Remote Access" and "CIC Remote Access" options; NETR Online labels the ROD "Go to Data Online". Terms and prices were not read; CIC (Computer Information Concepts) remote access is paid in every Kansas county where terms were confirmed (see Ness, Stafford). A January 2026 local report (cpo.soar.com) describes an ongoing multi-year digitization of historical records (1872-1990) and staff suggesting wider online subscription access later. Free access not found.
+    mortgages:
+      name: Reno County Register of Deeds - Deeds Remote Access / CIC Remote Access (unconfirmed)
+      url: https://renocountyks.gov/register-of-deeds-office
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20157':
     name: Republic County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Republic County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: NETR Online's Republic County page (fetched 2026-12-11) labels both the ROD website (http://republiccounty.org/main/information/register-of-deeds) and a "Register of Deeds - Tapestry" entry "By Subscription Only". The county page returned HTTP 503 to automated fetching on 2026-12-11, so terms were not confirmed on the county's own page. Fidlar Tapestry is pay per search by credit card (Washington County $6.95, Leavenworth $8.95, Sedgwick $8.75 per search plus $1/page where stated) and Laredo is a subscription arranged with the office; no free online search.
+    mortgages:
+      name: Republic County Register of Deeds - Tapestry (Fidlar) (per NETR, unconfirmed)
+      url: https://tapestry.fidlar.com/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20159':
     name: Rice County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Rice County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://ricecounty.us/departments/register_of_deeds/index.php, fetched 2026-12-11) lists no online search of recorded documents; a sidebar "Documents" link goes to ricecountyks.documents-on-demand.com, which returned HTTP 403 to automated fetching, so whether it holds recorded instruments is unknown. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Rice County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20161':
     name: Riley County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Riley County Register of Deeds - iDocMarket remote access (subscription)
+      url: https://www.idocmarket.com/Sites
+      access: paid
+      note: County ROD page (http://www.rileycountyks.gov/index.asp?nid=418, fetched 2026-12-11) describes remote online access to land records as a subscription-based service at www.idocmarket.com with access to all land records back to 1853, document and index images, printing, and images of more than 1400 platted subdivisions; prices not on the page. The iDocMarket county list (fetched 2026-12-11) shows Riley KS with only a Subscribe option (no free basic search); iDocMarket registration is free, access is by day pass or longer subscription and prints are charged per use.
+    mortgages:
+      name: Riley County Register of Deeds - iDocMarket remote access (subscription)
+      url: https://www.idocmarket.com/Sites
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20163':
     name: Rooks County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Rooks County Register of Deeds
+      access: none_found
+      note: NETR Online's Rooks County page (https://publicrecords.netronline.com/state/KS/county/rooks, fetched 2026-12-11) labels the ROD site (https://rookscounty.net/register_of_deeds/) "Website Only" (no online data). The county page returned HTTP 403 to automated fetching on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Rooks County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20165':
     name: Rush County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Rush County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://rushcountykansas.org/register-of-deeds/, fetched 2026-12-11) lists no online search of recorded documents (eRecording submission and an ORKA parcel map only). NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Rush County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20167':
     name: Russell County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Russell County Register of Deeds - online search (per NETR, vendor unknown)
+      url: https://www.russellcountykansas.com/215/Register-of-Deeds
+      access: paid
+      note: NETR Online's Russell County page (fetched 2026-12-11) labels the ROD site "By Subscription Only"; the county page returned HTTP 503 to automated fetching on 2026-12-11, so the vendor, price and date range were not confirmed.
+    mortgages:
+      name: Russell County Register of Deeds - online search (per NETR, vendor unknown)
+      url: https://www.russellcountykansas.com/215/Register-of-Deeds
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20169':
     name: Saline County
-    note: 'Not confirmed: the county real-estate page (https://salinecountyks.gov/real-estate) returned HTTP 403 to automated fetching on 2026-12-10; a third-party directory says land records are online from 1995 (access terms unknown). Search budget ran out before Saline was researched further.'
+    deeds:
+      name: Saline County Register of Deeds - iDocMarket remote access (subscription)
+      url: https://www.idocmarket.com/Sites
+      access: paid
+      note: Saline County pages (salinecountyks.gov/register-of-deeds and /real-estate) returned HTTP 403 to automated fetching on 2026-12-10 and 2026-12-11; per the county page as indexed by search, online document search is a paid subscription through www.idocmarket.com (short-term subscription available). The iDocMarket county list (fetched 2026-12-11) shows Saline KS with only a Subscribe option (no free basic search); iDocMarket registration is free, access is by day pass or longer subscription and prints are charged per use. NETR Online also labels the Saline ROD "By Subscription Only". A third-party directory says land records are online from 1995 (not confirmed).
+    mortgages:
+      name: Saline County Register of Deeds - iDocMarket remote access (subscription)
+      url: https://www.idocmarket.com/Sites
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
+    note: Saline County also runs a free Property Fraud Alert name-monitoring service (notifies of new recordings; not a search).
   '20171':
     name: Scott County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Scott County Register of Deeds
+      access: none_found
+      note: NETR Online's Scott County page (https://publicrecords.netronline.com/state/KS/county/scott, fetched 2026-12-11) labels the ROD site (https://scottcountyks.com/elected-offices/register-of-deeds.html) "Website Only" (no online data). The county page returned a bot-verification interstitial to automated fetching on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Scott County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20173':
     name: Sedgwick County
     deeds:
@@ -713,7 +937,14 @@ counties:
       note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20175':
     name: Seward County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Seward County Register of Deeds
+      access: none_found
+      note: NETR Online's Seward County page (https://publicrecords.netronline.com/state/KS/county/seward, fetched 2026-12-11) labels the ROD site (https://www.sewardcountyks.org/118/Register-of-Deeds) "Website Only" (no online data). The county page did not answer (timeout) on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Seward County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20177':
     name: Shawnee County
     deeds:
@@ -728,13 +959,34 @@ counties:
       note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20179':
     name: Sheridan County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Sheridan County Register of Deeds
+      access: none_found
+      note: NETR Online's Sheridan County page (https://publicrecords.netronline.com/state/KS/county/sheridan, fetched 2026-12-11) labels the ROD site (https://www.kansas.gov/sheridan/sheridan_027.htm) "Website Only" (no online data). The county page was not fetched (budget). Not confirmed on the county's own page.
+    mortgages:
+      name: Sheridan County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20181':
     name: Sherman County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Sherman County Register of Deeds
+      access: none_found
+      note: NETR Online's Sherman County page (https://publicrecords.netronline.com/state/KS/county/sherman, fetched 2026-12-11) labels the ROD site (https://www.shermancountyks.gov/register-of-deeds/) "Website Only" (no online data). The county page returned HTTP 403 to automated fetching on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Sherman County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20183':
     name: Smith County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Smith County Register of Deeds
+      access: none_found
+      note: NETR Online's Smith County page (https://publicrecords.netronline.com/state/KS/county/smith, fetched 2026-12-11) labels the ROD site (http://www.smithcoks.com/ElectedOfficials/RegisterofDeeds/tabid/4252/Default.aspx) "Website Only" (no online data). The county page was not fetched (budget). Not confirmed on the county's own page.
+    mortgages:
+      name: Smith County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20185':
     name: Stafford County
     deeds:
@@ -749,37 +1001,116 @@ counties:
       note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20187':
     name: Stanton County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Stanton County Register of Deeds
+      access: none_found
+      note: NETR Online's Stanton County page (https://publicrecords.netronline.com/state/KS/county/stanton, fetched 2026-12-11) labels the ROD site (https://www.stantoncountyks.com/register-deeds) "Website Only" (no online data). The county page returned HTTP 403 to automated fetching on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Stanton County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20189':
     name: Stevens County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Stevens County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://stevenscoks.org/departments/register_of_deeds.php, fetched 2026-12-11) lists no online search of recorded documents (ORKA public parcel search only). NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Stevens County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20191':
     name: Sumner County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Sumner County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://www.co.sumner.ks.us/elected_officials/register_of_deeds/index.php, fetched 2026-12-11) lists no online search of recorded documents (parcel and tax searches on publicaccessnow.com belong to the appraiser and treasurer). NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Sumner County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20193':
     name: Thomas County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Thomas County Register of Deeds
+      access: none_found
+      note: NETR Online's Thomas County page (https://publicrecords.netronline.com/state/KS/county/thomas, fetched 2026-12-11) labels the ROD site (https://thomascountyks.gov/index.php/features/register-of-deeds) "Website Only" (no online data). That URL returned HTTP 404 on 2026-12-11 (iDocMarket lists Thomas only as a candidate county in its interest survey, not as available). Not confirmed on the county's own page.
+    mortgages:
+      name: Thomas County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20195':
     name: Trego County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Trego County Register of Deeds
+      access: none_found
+      note: NETR Online's Trego County page (https://publicrecords.netronline.com/state/KS/county/trego, fetched 2026-12-11) labels the ROD site (https://www.tregocountyks.com/2235/Register-of-Deeds) "Website Only" (no online data). That URL now redirects to tregocountyks.gov, whose home page returned no readable content on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Trego County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20197':
     name: Wabaunsee County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Wabaunsee County Register of Deeds
+      access: none_found
+      note: NETR Online's Wabaunsee County page (https://publicrecords.netronline.com/state/KS/county/wabaunsee, fetched 2026-12-11) labels the ROD site (https://www.wbcounty.org/register-deeds) "Website Only" (no online data). That URL returned HTTP 404 on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Wabaunsee County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20199':
     name: Wallace County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Wallace County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (https://wallacecountyks.gov/181/Register-of-Deeds, fetched 2026-12-11) lists no online search of recorded documents; records open for inspection during business hours. NETR Online labels the ROD "Website Only" (no online data).
+    mortgages:
+      name: Wallace County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20201':
     name: Washington County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Washington County Register of Deeds - Tapestry (Fidlar)
+      url: https://washingtoncountyks.gov/county-departments/register-of-deeds/document-search/
+      access: paid
+      note: 'County document-search page (fetched 2026-12-11): Tapestry (https://tapestry.fidlar.com/Tapestry2/Search.aspx) index/image search $6.95 per search, images included, print copies $1.00/page, pay as you go by Visa/Mastercard; search by grantor/grantee, recording date range, legal description and document type. Online date range not stated. No free online search.'
+    mortgages:
+      name: Washington County Register of Deeds - Tapestry (Fidlar)
+      url: https://washingtoncountyks.gov/county-departments/register-of-deeds/document-search/
+      access: paid
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds. Same access terms.'
   '20203':
     name: Wichita County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Wichita County Register of Deeds
+      access: none_found
+      note: NETR Online's Wichita County page (https://publicrecords.netronline.com/state/KS/county/wichita, fetched 2026-12-11) labels the ROD site (https://www.wichitacounty.org/register-deeds) "Website Only" (no online data). That URL returned HTTP 404 on 2026-12-11. Not confirmed on the county's own page.
+    mortgages:
+      name: Wichita County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20205':
     name: Wilson County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Wilson County Register of Deeds
+      access: none_found
+      note: NETR Online's Wilson County page (fetched 2026-12-11) has no link for the ROD. A web search (2026-12-11) found the office in Fredonia (land records from 1866, e-recording via Simplifile) but no official online search of recorded documents; third-party "free deed search" sites are not county systems.
+    mortgages:
+      name: Wilson County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20207':
     name: Woodson County
-    note: 'Not researched: the session''s web search budget ran out before this county was reached on 2026-12-10, so no register of deeds source was checked. Deeds and mortgages are recorded with the county Register of Deeds; judgments are in the statewide court index.'
+    deeds:
+      name: Woodson County Register of Deeds
+      access: none_found
+      note: NETR Online's Woodson County page (fetched 2026-12-11) has no link for the ROD. A web search (2026-12-11) found the office in Yates Center (land records from 1858; no e-recording per deeds.com) but no official online search of recorded documents; woodsoncounty.net returned HTTP 503 on 2026-12-11.
+    mortgages:
+      name: Woodson County Register of Deeds
+      access: none_found
+      note: 'Same index as deeds: mortgages are recorded with the Register of Deeds.'
   '20209':
     name: Wyandotte County
     deeds:
