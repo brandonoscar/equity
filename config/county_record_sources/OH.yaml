@@ -1,0 +1,1422 @@
+state: OH
+checked_on: 2026-12-11
+note: "Ohio has 88 counties. Deeds and mortgages (with assignments and releases) are recorded with each elected County Recorder (ORC Chapter 317; in Cuyahoga and Summit the recorder function sits in the county Fiscal Office); there is no statewide recorder index. Recorders publish online through vendors, by count of recorder URLs found here: Kofile/GovOS CountyFusion (most counties), Fidlar AVA/Direct Search with Laredo/Tapestry upsell, DTS PAXWorld (an account is required), Cott Systems (guest search), GovOS PublicSearch (Franklin, Cuyahoga, Butler, Harrison), Tyler self-service (Erie, Summit), Harris AcclaimWeb (Hamilton, Putnam), Compiled Technologies (Crawford, Gallia, Meigs, Noble), USLandRecords (Madison), LandmarkWeb (Mercer) and a few county-built systems; recorder URLs come from the NETR Online county directory (publicrecords.netronline.com/state/OH, fetched 2026-12-11) and county pages. No free bulk download of a recorder index was found in any county. Civil money judgments: a judgment becomes a lien on the debtor's land in a county when a certificate of judgment is filed with that county's Clerk of the Court of Common Pleas, who dockets and indexes it under the names of creditors and debtors (ORC 2329.02), so judgment liens are in each Clerk of Courts' judgment lien docket, not with the recorder. Ohio has no statewide trial-court civil case search (the Supreme Court of Ohio's case search covers its own docket); each Clerk runs its own search, most on CourtView eServices (public, captcha), some on Henschen recordSearch pages, Benchmark (Warren), Tyler re:SearchOH (Lucas, account required) or county-built systems; clerk URLs come from the Ohio Clerk of Courts Association directory (occaohio.com) and each clerk's site. Hamilton County's Clerk has a dedicated certified-judgment (lien) search by debtor name. Free bulk: many county Auditors publish free property extracts. Auditors on the ISSG web platform publish 'PublicRecords' CAMA & tax extracts (XML/Excel, some SQLite), nightly in some counties; the Holmes County extract, opened on 2026-12-11, contains a Parcel Transfer table (date conveyed, consideration, instrument, deed volume/page, buyer and seller deeded names and buyer contact address) - auditor conveyance records, not the recorded deed and no mortgages. Download pages were seen for Belmont, Brown, Carroll, Clinton, Coshocton, Erie, Fayette, Geauga (transfer reports), Holmes, Huron, Logan, Lorain, Morgan, Ottawa, Shelby and Tuscarawas; Hamilton publishes transfer CSVs back to 1998; Franklin publishes monthly transfer spreadsheets; Adams (Schneider Beacon) a CAMA database zip. These are noted per county (the schema's deeds slot holds the recorder). The statewide OGRIP parcel layer (config/states/oh.yaml) withholds owner names and values and is not a deed source. Index coverage on the checked date (data/derived/county_records_index.json): only Cuyahoga has deeds in the search index (554,195 from oh.cuyahoga.last_transfer); no Ohio mortgages or judgments are indexed. Franklin, Cuyahoga, Stark and Clermont auditor sales/transfer sources are configured in config/deeds/ but were not counted in that cache. Sites that blocked automated fetching on 2026-12-11: *.oh.publicsearch.us (403), researchoh.tylerhost.net (403), ohiorecorders.com (403), clerk.franklincountyohio.gov (403), many county auditor sites (403), a CountyFusion login page (502), Montgomery County's mcohio.org (Cloudflare 403) and Lake's CourtView host (Cloudflare challenge); none were tried another way."
+counties:
+  '39001':
+    name: Adams County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://adams.dts-oh.com/PaxWorld/"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://adams.dts-oh.com/PaxWorld/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Adams County Clerk of Courts - Record Search"
+      url: "https://adamscountycourts.com/searchSelect.php"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+    note: "Auditor (Schneider Beacon) homepage links a free CAMA database download: https://beaconfiledata.blob.core.windows.net/adamscountyoh/downloads/CAMADatabase.zip (free_bulk; contents not opened, sales/transfer tables not confirmed)."
+  '39003':
+    name: Allen County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://recorderexternal.allencountyohio.com/paxworld/"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://recorderexternal.allencountyohio.com/paxworld/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Allen County Clerk of Courts - CourtView eServices"
+      url: "http://courtvweb.allencountyohio.com/eservices"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39005':
+    name: Ashland County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=AshlandOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=AshlandOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Ashland County Common Pleas - Court Dockets Online (CourtView eServices)"
+      url: "https://www.ashlandcountycpcourt.org/"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39007':
+    name: Ashtabula County
+    deeds:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/ohashtabula/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Cott Systems hosted recorder index; Cott Ohio pages checked on 2026-12-11 (Muskingum) open as 'Guest User' with name search over deeds, mortgages, liens, UCC and other index types and load a captcha; images/copies may be sold. No bulk export found."
+    mortgages:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/ohashtabula/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts site (https://ashtabulacountyclerk.us/home, per the Ohio Clerk of Courts Association directory) did not answer automated fetching; online case search not checked: search budget. Auditor links a county GIS open-data hub (https://gis-ashtabulacounty.opendata.arcgis.com/); no sales bulk file confirmed."
+  '39009':
+    name: Athens County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohathens.fidlar.com/OHAthens/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohathens.fidlar.com/OHAthens/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Athens County Common Pleas - CourtView eServices"
+      url: "https://eservices.athenscommonpleas.com/"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39011':
+    name: Auglaize County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=AuglaizeOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=AuglaizeOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Auglaize County Common Pleas - CourtView eServices"
+      url: "https://dockets.auglaizecounty.org/eservicesCRTV/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39013':
+    name: Belmont County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion10.kofiletech.us/countyweb/login.do?countyname=BelmontOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion10.kofiletech.us/countyweb/login.do?countyname=BelmontOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Belmont County Clerk of Courts - CourtView eServices"
+      url: "https://eservices.belmontcountycourts.com/eservices/home.page.4"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) has a free Property Data Downloads page (https://belmontcountyauditor.org/additional-links-property-data-downloads) and a Real Estate Sales Report; ISSG 'PublicRecords' extracts include a Parcel Transfer table (see the state note) - free_bulk, not opened for this county."
+  '39015':
+    name: Brown County
+    deeds:
+      name: "County Recorder - Courthouse Computer Systems land records"
+      url: "https://us6.courthousecomputersystems.com/BrownOh"
+      access: free_search
+      note: "Land records index, old index books and images behind an accept-the-disclaimer page; the page loads a captcha. Not searched. No bulk export found."
+    mortgages:
+      name: "County Recorder - Courthouse Computer Systems land records"
+      url: "https://us6.courthousecomputersystems.com/BrownOh"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Brown County Clerk of Courts - Record Search"
+      url: "https://www.clerkofcourtsbrowncountyohio.org/recordSearch.php?k=searchForm0801"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+    note: "Auditor site (ISSG platform) has a free Property Data Downloads page (https://realestate.browncountyauditor.org/property-data-downloads) and a Real Estate Sales report - free_bulk candidate, not opened."
+  '39017':
+    name: Butler County
+    deeds:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://butler.oh.publicsearch.us/"
+      access: free_search
+      note: "The Recorder's search page (https://recorder.bcohio.gov/search_records/index.php) also offers a legacy search for 1987-present, scanned pre-1987 grantor/grantee and geographical index books, and a CountyFusion link (countyfusion7, ButlerOH); the Recorder posts monthly recording activity reports. GovOS (formerly Kofile) PublicSearch recorded-document search; GovOS PublicSearch sites generally allow free name/document search and image viewing without an account, but *.oh.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11 (Franklin, Cuyahoga), so this was not confirmed. GovOS offers bulk land-records data under separate agreements (not free)."
+    mortgages:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://butler.oh.publicsearch.us/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Butler County Clerk of Courts - eServices case search"
+      url: "https://clerkservices.bcohio.gov/eservices/"
+      access: free_search
+      note: "The Clerk's 'Locating Court Records' page (https://clerkofcourts.bcohio.gov/legal_division/locating_court_records.php) links this electronic access and says case files from 2000 to present are online (older at the Butler County Records Center); fees/login not stated there. A web search summary also said the clerk keeps the judgment docket for judgment liens. butlercountyclerk.org returned HTTP 403 to automated fetching. Not searched; no bulk export found."
+  '39019':
+    name: Carroll County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=CarrollOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=CarrollOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) offers free downloads: Full Real Estate Data (CAMA & Tax, XML) https://www.carrollcountyauditor.us/data-downloads-full-real-estate-data-cama-tax-in-xml-format, condensed Excel data, a shapefile, quarterly valid sales spreadsheets and a Real Estate Sales report - free_bulk, not opened."
+  '39021':
+    name: Champaign County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=ChampaignOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=ChampaignOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Champaign County Clerk of Courts - Record Search"
+      url: "https://www.champaignclerk.com/recordSearch.php?k=searchForm0801"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39023':
+    name: Clark County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=ClarkOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=ClarkOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Clark County Clerk of Courts Legal Division - common pleas online docket"
+      url: "https://www.clarkcountyohio.gov/314/Legal-Division"
+      access: free_search
+      note: "Per a web search summary of the county's page: the common pleas online docket is current to the previous business day, updated nightly, and has no records before 1990. The docket's own URL was not confirmed (the county site returned nothing usable to automated fetching). No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39025':
+    name: Clermont County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=ClermontOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=ClermontOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Clermont County Clerk of Courts - Common Pleas Public Access (CourtView eServices)"
+      url: "https://eservices.clermontclerk.org/commonpleas"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor open data (Socrata, public domain): property sales dataset https://internal.opendata.clermontauditor.org/d/gnjq-xf8x - free_bulk, configured in this repo (config/deeds/oh.clermont.property_sales.yaml) but not counted in the index cache."
+  '39027':
+    name: Clinton County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohclinton.fidlar.com/OHClinton/AvaWeb/#!/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohclinton.fidlar.com/OHClinton/AvaWeb/#!/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Clinton County Clerk of Courts - Record Search"
+      url: "https://clintoncountycourts.org/recordSearch.php?k=searchForm1404"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+    note: "Auditor site (ISSG platform) has a free Property Data Download page (https://clintoncountyauditor.org/property-data-download), a Real Property Transfer Activity Update page and a Sales Report - free_bulk candidate, not opened."
+  '39029':
+    name: Columbiana County
+    deeds:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://recordhub.cottsystems.com/"
+      access: free_search
+      note: "The Recorder's site (https://www.columbianacountyrecorder.org/) links 'Search Index' to Cott Systems RecordHub; the RecordHub page was not opened, so guest vs. account access is not confirmed. Cott Systems hosted recorder index; Cott Ohio pages checked on 2026-12-11 (Muskingum) open as 'Guest User' with name search over deeds, mortgages, liens, UCC and other index types and load a captcha; images/copies may be sold. No bulk export found."
+    mortgages:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://recordhub.cottsystems.com/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Columbiana County Clerk of Courts - Case Access"
+      url: "https://www.ccclerk.org/case-access"
+      access: free_search
+      note: "Linked from the Clerk's site as 'Case Access'; not opened further or searched. No bulk export found."
+  '39031':
+    name: Coshocton County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=CoshoctonOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=CoshoctonOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Coshocton County Common Pleas - online case dockets and indices (CourtView eServices)"
+      url: "https://eservices.coshoctoncourt.com"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) has a free Property Data Downloads page (https://www.coshcoauditor.org/property-data-downloads) and a Real Estate Sales Report - free_bulk candidate, not opened."
+  '39033':
+    name: Crawford County
+    deeds:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "https://crawfordoh.compiled-technologies.com/"
+      access: free_search
+      note: "Compiled Technologies recorder search: the page opens directly to index and image search (name, dates, document groups) with export to PDF/Excel; a login exists only for its iNotify alert account. Loaded on 2026-12-11; no search run. No bulk export found."
+    mortgages:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "https://crawfordoh.compiled-technologies.com/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts site is https://coclerk.crawford-co.org/; no online case search link was found on it; not checked: search budget."
+  '39035':
+    name: Cuyahoga County
+    deeds:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://cuyahoga.oh.publicsearch.us/"
+      access: free_search
+      note: "GovOS (formerly Kofile) PublicSearch recorded-document search; GovOS PublicSearch sites generally allow free name/document search and image viewing without an account, but *.oh.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11 (Franklin, Cuyahoga), so this was not confirmed. GovOS offers bulk land-records data under separate agreements (not free)."
+    mortgages:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://cuyahoga.oh.publicsearch.us/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Cuyahoga County Clerk of Courts - Case Records Search System (Common Pleas)"
+      url: "https://cpdocket.cp.cuyahogacounty.gov/"
+      access: free_search
+      note: "Public docket search behind a Conditions of Use acknowledgment (no login or captcha mentioned). The conditions say it is not a source for bulk downloads: mining large amounts of data without the Clerk's prior approval is unauthorized and users who build their own query URLs may be permanently denied access. Certificates of judgment are docketed by the Clerk (ORC 2329.02); their case type in this system was not confirmed."
+    note: "Index coverage: the search index holds 554,195 deed instruments from oh.cuyahoga.last_transfer (1906-07-20 to 2026-11-23, Fiscal Office parcel last-transfer data). The repo also configures the county's sales layer (config/deeds/oh.cuyahoga.parcel_sales.yaml) and parcels (config/counties/39035.yaml) - free_bulk sources from the Fiscal Office."
+  '39037':
+    name: Darke County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep2laredo.fidlar.com/OHDarke/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep2laredo.fidlar.com/OHDarke/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Darke County Common Pleas - CourtView eServices (Records Search)"
+      url: "http://70.62.18.22/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39039':
+    name: Defiance County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohdefiance.fidlar.com/OHDefiance/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohdefiance.fidlar.com/OHDefiance/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39041':
+    name: Delaware County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://delaware.dts-central-oh.com/PaxWorld/"
+      access: login
+      note: "The Recorder's page (https://recorder.co.delaware.oh.us/records-search-page/) says real estate documents before 1990 are only at the Recorder's Office; search by name, book/page and instrument number; documents are tract-indexed. DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://delaware.dts-central-oh.com/PaxWorld/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Delaware County Common Pleas - Court Dockets"
+      url: "https://commonpleas.co.delaware.oh.us/court-dockets/"
+      access: free_search
+      note: "Court dockets page linked from the Clerk of Courts site; the clerk's CourtView eServices (https://court.co.delaware.oh.us/eservices/home.page) offers public registration for e-filing. Not searched; whether docket search needs registration not confirmed. No bulk export found."
+    note: "The repo already has this county's auditor parcel layer (config/counties/39041.yaml)."
+  '39043':
+    name: Erie County
+    deeds:
+      name: "County Recorder - Tyler Technologies self-service search"
+      url: "https://eriecountyoh-selfservice.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Tyler self-service portal behind a disclaimer page. Tyler recorder self-service search behind a disclaimer page; no account needed to reach it; not searched. No bulk export found."
+    mortgages:
+      name: "County Recorder - Tyler Technologies self-service search"
+      url: "https://eriecountyoh-selfservice.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Erie County Clerk of Courts - Public Information Case System (CourtView eServices)"
+      url: "https://clerkofcourts.eriecounty.oh.gov/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) offers free Real Property Downloads (https://auditor.eriecounty.oh.gov/real-property-downloads): Full Real Estate Data (CAMA & Tax, XML, PublicRecordsRequest.zip) and condensed Excel (GISExtract.zip); no fee or login stated - free_bulk, contents not opened."
+  '39045':
+    name: Fairfield County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHFairfield/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHFairfield/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Fairfield County Common Pleas - Records Search (CourtView eServices)"
+      url: "http://eservices.fairfieldcountycpcourt.org/"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked. The repo already has this county's auditor parcel layer (config/counties/39045.yaml)."
+  '39047':
+    name: Fayette County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=FayetteOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=FayetteOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform, https://www.fayettecountyauditor.org/) has a free Data Download page (https://www.fayettecountyauditor.org/data-download) and a Real Estate Sales report - free_bulk candidate, not opened."
+  '39049':
+    name: Franklin County
+    deeds:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://franklin.oh.publicsearch.us/"
+      access: free_search
+      note: "GovOS (formerly Kofile) PublicSearch recorded-document search; GovOS PublicSearch sites generally allow free name/document search and image viewing without an account, but *.oh.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11 (Franklin, Cuyahoga), so this was not confirmed. GovOS offers bulk land-records data under separate agreements (not free)."
+    mortgages:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://franklin.oh.publicsearch.us/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Franklin County Clerk of Courts - Case Information Online (CIO)"
+      url: "https://clerk.franklincountyohio.gov/"
+      access: free_search
+      note: "Per web search summaries of the county's pages, civil documents (including certificates of judgment / judgment liens filed with the Clerk) are searchable through the Clerk's external Case Information Online. clerk.franklincountyohio.gov returned HTTP 403 to automated fetching on 2026-12-11 and the county's CIO info page returned 404, so the search URL, login and captcha status were not confirmed. No bulk export found."
+    note: "Auditor publishes free monthly 'Outside User Files' (https://auditor.franklincountyohio.gov/Auditor/FTP), including Transfer010/Transfer020-277/Transfer410-610 spreadsheets - free_bulk; already configured in this repo (config/deeds/oh.franklin.transfers_*.yaml, plus parcels config/counties/39049.yaml), but the index cache counted no Franklin deeds on the checked date. The auditor homepage returned HTTP 403 to curl on 2026-12-11."
+  '39051':
+    name: Fulton County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion11.kofiletech.us/countyweb/login.do?countyname=FultonOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion11.kofiletech.us/countyweb/login.do?countyname=FultonOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Fulton County - Online Records Search (courts public access)"
+      url: "http://pa.fultoncountyoh.com/"
+      access: free_search
+      note: "Linked from the Clerk of Courts page as 'Online Records Search'; not searched. No bulk export found."
+  '39053':
+    name: Gallia County
+    deeds:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "https://recorder.galliacountyoh.gov/Default.aspx"
+      access: free_search
+      note: "Compiled Technologies recorder search: the page opens directly to index and image search (name, dates, document groups) with export to PDF/Excel; a login exists only for its iNotify alert account. Loaded on 2026-12-11; no search run. No bulk export found."
+    mortgages:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "https://recorder.galliacountyoh.gov/Default.aspx"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Gallia County Courts Online (CourtView eServices)"
+      url: "https://eaccess.gallianet.net/eservices"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39055':
+    name: Geauga County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHGeauga/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHGeauga/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Geauga County Common Pleas - Case Search (CourtView eServices)"
+      url: "https://web.geaugacourts.org/eservicesCP/home.page"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) posts free parcel transfer reports as Excel files: complete-year 2024 and 2025 transfer reports and monthly 2026 reports (e.g. https://realestate.geauga.oh.gov/api/Document/2025%20Complete%20Transfer%20Report.xlsx), plus a Property Sales report - free_bulk (auditor transfers, not recorded deeds), files not opened."
+  '39057':
+    name: Greene County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.kofiletech.us/countyweb/loginDisplay.action?countyname=GreeneOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.kofiletech.us/countyweb/loginDisplay.action?countyname=GreeneOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Greene County Clerk of Courts - eServices"
+      url: "https://courts.greenecountyohio.gov/eservices"
+      access: free_search
+      note: "From a web search summary only: Common Pleas civil and other case search by case number, case type, party name or attorney. greenecountyohio.gov returned HTTP 403 to automated fetching on 2026-12-11; the portal was not opened. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked. The repo already has this county's auditor parcel layer (config/counties/39057.yaml)."
+  '39059':
+    name: Guernsey County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=GuernseyOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=GuernseyOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Guernsey County Clerk of Courts - eServices (CourtView)"
+      url: "https://clerkofcourts.guernseycounty.org/eservices/"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39061':
+    name: Hamilton County
+    deeds:
+      name: "County Recorder - Harris AcclaimWeb official records search"
+      url: "https://acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive"
+      access: free_search
+      note: "Harris Recording Solutions AcclaimWeb; the entry page greets a 'Guest' and shows search options without logging in (images/fees not confirmed). AcclaimWeb public search; not searched. No bulk export found."
+    mortgages:
+      name: "County Recorder - Harris AcclaimWeb official records search"
+      url: "https://acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Hamilton County Clerk of Courts - Common Pleas Certified Judgments (liens) search"
+      url: "https://www.courtclerk.org/records-search/common-pleas-civil-certified-judgement-debtor-name-search/"
+      access: free_search
+      note: "Dedicated certificate-of-judgment (lien) search by debtor name, and by case number (format CJyy + number, e.g. 'CJ92000501'; judgments before 1991-01-01 use a book/page/sequence number): https://www.courtclerk.org/records-search/common-pleas-certified-judgements-liens/. General civil case search by name or case number is at https://www.courtclerk.org/records-search/. The site cites Sup.R. 45(C) (no duty to offer remote access to every case document). No fee or login stated for searching; no bulk export found."
+    note: "Auditor publishes free real property transfer files (CSV, comma-delimited) at https://hamiltoncountyauditor.org/hamilton/textonly/transfer_downloads.asp: current month, prior month, year-to-date and annual files back to 1998 (fields: parcel number, owner names, sale price, sale date, deed type code, conveyance number, values, address; only transfers with a sale price); no fee or login stated; the page's year labels looked stale (a '2022 Year to Date' label) - free_bulk, not loaded in this repo."
+  '39063':
+    name: Hancock County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=HancockOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=HancockOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Hancock County Clerk of Courts - Record Search"
+      url: "https://courtsvc.co.hancock.oh.us"
+      access: free_search
+      note: "Linked from the county site as 'Clerk of Courts Record Search'; not opened or searched. No bulk export found."
+  '39065':
+    name: Hardin County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=HardinOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=HardinOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Hardin County Clerk of Courts - Record Search"
+      url: "http://www.hardincourts.com/recordSearch.php?k=searchForm3301"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+  '39067':
+    name: Harrison County
+    deeds:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://harrison.oh.publicsearch.us/"
+      access: free_search
+      note: "The Recorder's page (https://www.harrisoncountyohio.gov/recorders-office) links three portals: GovOS PublicSearch (above), Kofile CountyFusion (countyfusion9, HarrisonOH) and USLandRecords; which one is current was not confirmed. GovOS (formerly Kofile) PublicSearch recorded-document search; GovOS PublicSearch sites generally allow free name/document search and image viewing without an account, but *.oh.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11 (Franklin, Cuyahoga), so this was not confirmed. GovOS offers bulk land-records data under separate agreements (not free)."
+    mortgages:
+      name: County Recorder - GovOS PublicSearch
+      url: "https://harrison.oh.publicsearch.us/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Harrison County Common Pleas - Court Record Search"
+      url: "http://137.83.109.6:8889/recordSearch.php"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+  '39069':
+    name: Henry County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=HenryOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=HenryOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39071':
+    name: Highland County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?town=&countyname=HighlandOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?town=&countyname=HighlandOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts site (https://www.highlandclerkofcourts.org/) did not answer automated fetching; online case search not checked: search budget. Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39073':
+    name: Hocking County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohhocking.fidlar.com/OHHocking/AvaWeb/"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohhocking.fidlar.com/OHHocking/AvaWeb/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Hocking County Common Pleas - case search"
+      url: "https://cpsearch.co.hocking.oh.us/"
+      access: free_search
+      note: "Linked from the Clerk of Courts page as 'Common Pleas'; not opened or searched. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39075':
+    name: Holmes County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohholmes.fidlar.com/OHHolmes/AvaWeb/"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohholmes.fidlar.com/OHHolmes/AvaWeb/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Holmes County Courts - Court Docket Search (CourtView eServices)"
+      url: "http://courts.co.holmes.oh.us/eservices"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) offers free Public Records Data downloads: https://www.holmescountyauditor.org/api/Document/PublicRecordsExcel.zip (about 497 MB, files dated 2026-12-10) and PublicRecordsXml.zip. Opened on 2026-12-11: workbooks include Parcel Transfer (conveyance number, date conveyed, consideration, instrument, deed volume/page, valid-sale flag, buyer deeded name and contact address, seller deeded name), Parcel Owner, Parcel Value, Parcel Tax, Parcel Delinquent List and a File Layout - free_bulk. The county also posts a Transfer History search (http://gis.co.holmes.oh.us/TransferHistory) and tax duplicates 1825-current. The repo already has this county's auditor parcel layer (config/counties/39075.yaml)."
+  '39077':
+    name: Huron County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://dts.huronrecorder.org/PAXWorld5/"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://dts.huronrecorder.org/PAXWorld5/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Huron County Clerk of Courts - Case Search"
+      url: "https://apps.huroncountyclerk.com/"
+      access: free_search
+      note: "Linked from the Clerk's site as 'Case Search'; not opened or searched. No bulk export found."
+    note: "Auditor homepage links a free 'Huron County Extract' on the ISSG host: https://huron-auditor-public.issg.io/api/Document/PublicRecords.zip - free_bulk, not opened (ISSG extracts include a Parcel Transfer table, see the state note)."
+  '39079':
+    name: Jackson County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohjackson.fidlar.com/OHJackson/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohjackson.fidlar.com/OHJackson/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Jackson County Clerk of Courts - online records (CourtView eServices)"
+      url: "https://eservices.jacksonohcountycourts.org/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39081':
+    name: Jefferson County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?town=&countyname=JeffersonOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?town=&countyname=JeffersonOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39083':
+    name: Knox County
+    deeds:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/OHKnoxLANExternal/HTML5Viewer/ImageViewer.aspx?OIB=true"
+      access: free_search
+      note: "The Recorder's page (https://www.co.knox.oh.us/288/Recorder) says 'All official records are free and accessible to the public' through its public image search (Cott Systems hosted viewer). Cott Systems hosted recorder index; Cott Ohio pages checked on 2026-12-11 (Muskingum) open as 'Guest User' with name search over deeds, mortgages, liens, UCC and other index types and load a captcha; images/copies may be sold. No bulk export found."
+    mortgages:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/OHKnoxLANExternal/HTML5Viewer/ImageViewer.aspx?OIB=true"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Knox County Clerk of Courts - Court Records Search (CourtView eServices)"
+      url: "https://www.clerkofcourts.co.knox.oh.us/eservices/home.page.3"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39085':
+    name: Lake County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep2laredo.fidlar.com/OHLake/AvaWeb/#/search"
+      access: free_search
+      note: "Lake also lists Fidlar Tapestry (pay per search). Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep2laredo.fidlar.com/OHLake/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Lake County Clerk of Courts - Court Record Search (CourtView eServices)"
+      url: "https://phoenix.lakecountyohio.gov/eservices/home.page.2"
+      access: free_search
+      note: "Linked from the Clerk's site. The host answered automated fetching with a Cloudflare JavaScript challenge (HTTP 403) on 2026-12-11; not tried further. CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "The repo already has this county's auditor parcel layer (config/counties/39085.yaml)."
+  '39087':
+    name: Lawrence County
+    deeds:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/OHLawrenceExternal/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems hosted recorder index; Cott Ohio pages checked on 2026-12-11 (Muskingum) open as 'Guest User' with name search over deeds, mortgages, liens, UCC and other index types and load a captcha; images/copies may be sold. No bulk export found."
+    mortgages:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/OHLawrenceExternal/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Lawrence County Clerk of Courts - eServices (CourtView)"
+      url: "https://www.lawrenceclerk.com/eservices/home.page.2"
+      access: free_search
+      note: "URL from the Ohio Clerk of Courts Association directory; the host did not answer automated fetching on 2026-12-11. CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39089':
+    name: Licking County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://apps.lickingcounty.gov/recorder/paxworld/"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://apps.lickingcounty.gov/recorder/paxworld/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Licking County Common Pleas - Case Records Search (Public Portal)"
+      url: "https://apps.lickingcounty.gov/TAGCPM.PA.PublicPortal"
+      access: login
+      note: "From a web search summary of the Clerk's site (https://lickingcounty.gov/depts/clerk/): the Clerk moved to a new case management system in June 2025 (Tyler Enterprise Justice per a 2023 Tyler press release) and its Common Pleas Case Records Search comes with registration instructions, so an account is assumed; some case types (civil protection orders, miscellaneous docket) are not viewable online. Portal not opened. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked. The repo already has this county's auditor parcel layer (config/counties/39089.yaml)."
+  '39091':
+    name: Logan County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion11.kofiletech.us/countyweb/loginDisplay.action?countyname=LoganOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion11.kofiletech.us/countyweb/loginDisplay.action?countyname=LoganOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts page (http://www.co.logan.oh.us/175/Clerk-of-Courts) did not answer automated fetching; online case search not checked: search budget. Auditor site (ISSG platform) offers free CAMA & Tax extracts (https://realestate.logancountyohio.gov/additional-links-cama-and-tax-files: PublicRecordsXML.zip, PublicRecordsExcel.zip, GISExtract.zip) and a Real Estate Sales report - free_bulk, not opened."
+  '39093':
+    name: Lorain County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://recorder.dts-oh-lorain.com/paxworld/"
+      access: login
+      note: "The Recorder's Property Search page (https://www.loraincountyrecorder.gov/property-search) tells users to log in or create an account on the search portal; it says a free (uncertified) deed copy can be had through Property Search. DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://recorder.dts-oh-lorain.com/paxworld/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Lorain County Clerk of Courts - Online Court Records (CourtView eServices)"
+      url: "https://coc.loraincountyohio.gov/eservices/home.page.2"
+      access: free_search
+      note: "Per the Clerk, online case dockets start October 1987. CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) offers free downloads: Full Real Estate Data in XML (http://loraincountyauditor.gov/api/Document/PublicRecordsXML.zip) and SQLite (https://loraincountyauditor.gov/api/Document/Public%20RecordsSqlite.zip), condensed Excel (GISExtract.zip), plus Real Estate Transfers and Sales Report pages - free_bulk, not opened. The repo already has this county's auditor parcel layer (config/counties/39093.yaml)."
+  '39095':
+    name: Lucas County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://lucas.dts-oh.com/PaxWorld5/"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://lucas.dts-oh.com/PaxWorld5/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Lucas County Clerk of Courts - re:SearchOH / Justice Case Access (Tyler)"
+      url: "https://lucascountyoh.gov/3707/Online-Dockets"
+      access: login
+      note: "The Clerk's Online Dockets page says General Division case information is on Tyler's re:SearchOH (multi-county Ohio portal) from 2026-01-06 and on the Lucas JCA site (more detail incl. financials), both requiring an account (same credentials); the older portal-ohlucas.tylertech.cloud docket is being phased out. Whether accounts are free was not stated. researchoh.tylerhost.net returned HTTP 403 to automated fetching. No bulk export found."
+    note: "The repo already has this county's auditor parcel layer (config/counties/39095.yaml). Lucas County Auditor AREIS/iCare property search: http://icare.co.lucas.oh.us/LucasCare/search/commonsearch.aspx?mode=address; repo has its parcel layer (config/counties/39095.yaml)."
+  '39097':
+    name: Madison County
+    deeds:
+      name: "County Recorder - USLandRecords (Avenu Insights)"
+      url: "https://www.uslandrecords.com/uslr/UslrApp/index.jsp"
+      access: free_search
+      note: "USLandRecords is a JavaScript app that did not render for automated fetching on 2026-12-11; it typically offers free index search with paid images, not confirmed here. No bulk export found."
+    mortgages:
+      name: "County Recorder - USLandRecords (Avenu Insights)"
+      url: "https://www.uslandrecords.com/uslr/UslrApp/index.jsp"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Madison County Clerk of Courts - Records Search page"
+      url: "https://www.co.madison.oh.us/departments/court_system/clerk_of_courts/records_search.php"
+      access: free_search
+      note: "Clerk's records search page; the underlying search system was not identified or searched. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39099':
+    name: Mahoning County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep5laredo.fidlar.com/OHMahoning/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep5laredo.fidlar.com/OHMahoning/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Mahoning County Clerk of Courts - General Case Search (CourtView eServices)"
+      url: "http://ecourts.mahoningcountyoh.gov/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked. The repo already has this county's auditor parcel layer (config/counties/39099.yaml)."
+  '39101':
+    name: Marion County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep3laredo.fidlar.com/OHMarion/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep3laredo.fidlar.com/OHMarion/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Marion County Clerk of Courts - E-Filing/Records Search (CourtView eServices)"
+      url: "https://courtrecords.co.marion.oh.us/eservices/home.page.9"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39103':
+    name: Medina County
+    deeds:
+      name: "Medina County Recorder - Land Records Search"
+      url: "http://recorder-search.medinacounty.gov/"
+      access: free_search
+      note: "Recorder's own Land Records Search (https://recorder.medinacounty.gov/search-options/), described as 'a working index' with documents generally available the next business day after recording; a disclaimer must be accepted first."
+    mortgages:
+      name: "Medina County Recorder - Land Records Search"
+      url: "http://recorder-search.medinacounty.gov/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts site (https://medinacountyclerk.org/) returned HTTP 403 to automated fetching; a web search found only third-party descriptions of an online docket search; not confirmed. Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39105':
+    name: Meigs County
+    deeds:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "https://meigsoh.compiled-technologies.com/Default.aspx"
+      access: free_search
+      note: "Compiled Technologies recorder search: the page opens directly to index and image search (name, dates, document groups) with export to PDF/Excel; a login exists only for its iNotify alert account. Loaded on 2026-12-11; no search run. No bulk export found."
+    mortgages:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "https://meigsoh.compiled-technologies.com/Default.aspx"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Meigs County Clerk of Courts - CourtView eServices"
+      url: "https://meigseaccess.com/eservices"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39107':
+    name: Mercer County
+    deeds:
+      name: County Recorder - LandmarkWeb
+      url: "https://www.mercercountyohio.org:8443/LandmarkWebLive"
+      access: free_search
+      note: "LandmarkWeb public search; the host (port 8443) did not answer automated fetching on 2026-12-11, so access is not confirmed. No bulk export found."
+    mortgages:
+      name: County Recorder - LandmarkWeb
+      url: "https://www.mercercountyohio.org:8443/LandmarkWebLive"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39109':
+    name: Miami County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep4laredo.fidlar.com/OHMiami/DirectSearch/#/search"
+      access: free_search
+      note: "The Recorder's page (https://www.miamicountyohio.gov/online-records-search/) describes free-of-charge access through Fidlar's basic search (an account is set up on Fidlar's site) with Laredo for advanced searching; records before 1980 by contacting the office; 1980-1999 index data to be checked against the digitized geographical index books, which are online; from January 2026 copies cost $2.00 per page (ORC 317.32). Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://rep4laredo.fidlar.com/OHMiami/DirectSearch/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Miami County Clerk of Courts - Case Search"
+      url: "https://www.miamicountyohio.gov/case-search/"
+      access: free_search
+      note: "Linked from the county's Clerk of Courts pages; not opened or searched. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39111':
+    name: Monroe County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=MonroeOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=MonroeOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Monroe County Clerk of Courts - Public Records Search (Henschen)"
+      url: "https://access.monroecountyohio.com/"
+      access: free_search
+      note: "New case public access search linked from the Clerk's page (Henschen e-filing). Not searched; no bulk export found."
+  '39113':
+    name: Montgomery County
+    judgments:
+      name: "Montgomery County Clerk of Courts - Public Records Online (PRO v3)"
+      url: "https://pro.mcohio.org/"
+      access: free_search
+      note: "PRO covers Common Pleas General Division civil and criminal, Domestic Relations, Court of Appeals and Municipal Court cases; the page shows a login form but lists fees only for services such as certified mail and copies; certificates of judgment are not listed as a separate searchable type. clerk.co.montgomery.oh.us returned HTTP 503 to automated fetching. Not searched; no bulk export found."
+    note: "Recorder search not checked: the NETR-listed portal (https://riss.mcrecorder.org/) did not answer automated fetching and the Recorder's county page (mcohio.org) returned a Cloudflare block (HTTP 403) on 2026-12-11."
+  '39115':
+    name: Morgan County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=MorganOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=MorganOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts page (https://www.morgancounty-oh.gov/clerkofcourts.html) returned HTTP 406 to automated fetching; online case search not checked: search budget. Auditor site (ISSG platform) has a free Property Data Downloads page (https://www.morgancountyauditor.org/property-data-downloads-property-data-downloads) and a Real Estate Transfers page - free_bulk candidate, not opened."
+  '39117':
+    name: Morrow County
+    deeds:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://recordroom.cottsystems.com/morrowoh/guest/search/records"
+      access: free_search
+      note: "Cott Systems hosted recorder index; Cott Ohio pages checked on 2026-12-11 (Muskingum) open as 'Guest User' with name search over deeds, mortgages, liens, UCC and other index types and load a captcha; images/copies may be sold. No bulk export found."
+    mortgages:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://recordroom.cottsystems.com/morrowoh/guest/search/records"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Morrow County Clerk of Courts - Case Inquiry (CourtView eServices)"
+      url: "https://clerkofcourts.morrowcountyohio.gov/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39119':
+    name: Muskingum County
+    deeds:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/ohmuskingum/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Cott Systems hosted recorder index; Cott Ohio pages checked on 2026-12-11 (Muskingum) open as 'Guest User' with name search over deeds, mortgages, liens, UCC and other index types and load a captcha; images/copies may be sold. No bulk export found."
+    mortgages:
+      name: "County Recorder - Cott Systems land records search"
+      url: "https://cotthosting.com/ohmuskingum/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Muskingum County Clerk of Courts - Online Search (CourtView eServices)"
+      url: "https://clerkofcourts.muskingumcounty.org/eservices"
+      access: free_search
+      note: "The Clerk says dockets (summaries) of Civil/Criminal Division cases are online. CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) has Real Estate Transfers and Sales Report pages; no data-download link was seen on its homepage."
+  '39121':
+    name: Noble County
+    deeds:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "http://70.62.18.10/"
+      access: free_search
+      note: "Compiled Technologies recorder search: the page opens directly to index and image search (name, dates, document groups) with export to PDF/Excel; a login exists only for its iNotify alert account. Loaded on 2026-12-11; no search run. No bulk export found."
+    mortgages:
+      name: "County Recorder - Compiled Technologies index and image search"
+      url: "http://70.62.18.10/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39123':
+    name: Ottawa County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.kofiletech.us/countyweb/loginDisplay.action?countyname=OttawaOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.kofiletech.us/countyweb/loginDisplay.action?countyname=OttawaOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Ottawa County Common Pleas - Record Search"
+      url: "http://commonpleas.co.ottawa.oh.us/"
+      access: free_search
+      note: "Linked from the court's site; not opened or searched. No bulk export found."
+    note: "Auditor site (ISSG platform) offers free downloads (https://auditor.co.ottawa.oh.us/additional-links-property-data-downloads): Full Real Estate Data (CAMA & Tax, XML, PublicRecordsExtract.zip) and condensed Excel, described as updated each night; historical files by email request - free_bulk, not opened."
+  '39125':
+    name: Paulding County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHPaulding/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHPaulding/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Paulding County Clerk of Courts - Records Search (CourtView eServices)"
+      url: "https://eservices.pauldingcommonpleas.com"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39127':
+    name: Perry County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://oh3laredo.fidlar.com/OHPerry/AvaWeb/#!/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://oh3laredo.fidlar.com/OHPerry/AvaWeb/#!/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Common Pleas site (http://www.pccommonpleas.com) returned HTTP 403 to automated fetching; online case search not identified."
+  '39129':
+    name: Pickaway County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?town=&countyname=PickawayOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?town=&countyname=PickawayOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Pickaway County Common Pleas - Case Inquiry Search (CourtView eServices)"
+      url: "https://eservices.pickawaycountycourts.com/eservices/home.page"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked. The repo already has this county's auditor parcel layer (config/counties/39129.yaml)."
+  '39131':
+    name: Pike County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.govos.com/countyweb/loginDisplay.action?countyname=PikeOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.govos.com/countyweb/loginDisplay.action?countyname=PikeOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: Pike County Courts - Record Search
+      url: "https://www.pikecountycourt.org/recordSearch.php?k=searchForm6610"
+      access: free_search
+      note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
+  '39133':
+    name: Portage County
+    note: "Recorder page (http://www.co.portage.oh.us/recorder.htm) returned HTTP 403 to automated fetching; recorder search not identified. County sites (co.portage.oh.us, portagecounty-oh.gov) returned HTTP 403 to automated fetching; a web search shows a Clerk of Courts 'Search Court Records' page on portagecounty-oh.gov, not opened."
+  '39135':
+    name: Preble County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?town=&countyname=PrebleOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?town=&countyname=PrebleOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Preble County Clerk of Courts - public access (CourtView eServices)"
+      url: "https://pa.preblecountyohio.net/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor (Schneider Beacon) links a GIS Downloads page and sales search; no CAMA/sales bulk file confirmed."
+  '39137':
+    name: Putnam County
+    deeds:
+      name: "County Recorder - Harris AcclaimWeb official records search"
+      url: "https://acclaim.putnamcountyrecorder.com/acclaimweb"
+      access: free_search
+      note: "Harris AcclaimWeb official records search (name, book/page, instrument, document type, record date, legal, parcel ID, consideration); a Login link exists but searching did not appear to need it (JavaScript app, no search run). AcclaimWeb public search; not searched. No bulk export found."
+    mortgages:
+      name: "County Recorder - Harris AcclaimWeb official records search"
+      url: "https://acclaim.putnamcountyrecorder.com/acclaimweb"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Putnam County Common Pleas - CourtView eServices"
+      url: "https://common.putnamcountycourtsohio.com/eservices"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39139':
+    name: Richland County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=RichlandOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=RichlandOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts page not reached; third-party directories (not confirmed) describe a QuickLink/CourtView civil search; not checked: search budget."
+  '39141':
+    name: Ross County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=RossOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=RossOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39143':
+    name: Sandusky County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.kofiletech.us/countyweb/loginDisplay.action?countyname=SanduskyOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion14.kofiletech.us/countyweb/loginDisplay.action?countyname=SanduskyOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Sandusky County Clerk of Courts - docket search"
+      url: "https://sanduskycountyoh.gov/Clerk/docket.php"
+      access: free_search
+      note: "Per a web search summary, the Clerk's docket search covers certificates of judgment among other record types (record search at https://sanduskycountyoh.gov/Clerk/21_record_search/search3.php). Not opened (the Clerk's index page returned 404 to automated fetching). No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39145':
+    name: Scioto County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohscioto.fidlar.com/OHScioto/AvaWeb/#!/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohscioto.fidlar.com/OHScioto/AvaWeb/#!/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Common Pleas site (http://www.sciotocountycpcourt.org) returned HTTP 403 to automated fetching; online case search not identified."
+  '39147':
+    name: Seneca County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=SenecaOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=SenecaOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) has Real Estate Property Transfer and Sales Report pages; no data-download link was seen on its homepage."
+  '39149':
+    name: Shelby County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=ShelbyOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=ShelbyOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) has a free Property Data Downloads page (https://realestate.shelbycountyauditors.com/property-data-downloads) and a Real Estate Sales Report - free_bulk candidate, not opened."
+  '39151':
+    name: Stark County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?countyname=StarkOH"
+      access: free_search
+      note: "County Recorder page (https://www.starkcountyohio.gov/government/offices/recorder/index.php) links Kofile CountyFusion (countyfusion12, StarkOH). Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?countyname=StarkOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Stark County - Online Case Docket Search (Stark CJIS)"
+      url: "https://www.starkcjis.org/"
+      access: free_search
+      note: "Linked from the Stark County Clerk of Courts page as 'Online Case Docket Search'; not opened or searched. No bulk export found."
+    note: "Auditor's public sales MapServer (https://scgisa.starkcountyohio.gov/arcgis/rest/services/Auditor/StarkCountySales/MapServer/0) - free_bulk, configured in this repo (config/deeds/oh.stark.property_sales.yaml) but not counted in the index cache."
+  '39153':
+    name: Summit County
+    deeds:
+      name: "County Recorder - Tyler Technologies self-service search"
+      url: "https://summitcountyoh-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Summit County Fiscal Office Recording Division, Tyler self-service portal behind a disclaimer; the page loads a captcha and says personal information is being redacted from images viewed online. Tyler recorder self-service search behind a disclaimer page; no account needed to reach it; not searched. No bulk export found."
+    mortgages:
+      name: "County Recorder - Tyler Technologies self-service search"
+      url: "https://summitcountyoh-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Summit County Clerk of Courts - Public Records Search"
+      url: "https://clerk.summitoh.net/RecordsSearch/Disclaimer.asp?toPage=SelectDivision.asp"
+      access: free_search
+      note: "Disclaimer page, then division selection; no fee, login or captcha mentioned. The disclaimer says commercial use or sale of the materials is prohibited without written consent and that use is monitored. The Clerk also has a 'Releasing Liens' page (https://clerkweb.summitoh.net/releasing-liens). Not searched; no bulk export found."
+    note: "The repo already has this county's auditor parcel layer (config/counties/39153.yaml)."
+  '39155':
+    name: Trumbull County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://records.co.trumbull.oh.us/PAXWorld/Default"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://records.co.trumbull.oh.us/PAXWorld/Default"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Trumbull County Common Pleas - Record Search (CourtView eServices)"
+      url: "https://courts.co.trumbull.oh.us/eservices/home.page.2"
+      access: free_search
+      note: "Welcome page loaded on 2026-12-11: CourtView with a hold-harmless notice and a captcha; no account needed to reach it. CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39157':
+    name: Tuscarawas County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion10.kofiletech.us/countyweb/login.do?countyname=TuscarawasOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion10.kofiletech.us/countyweb/login.do?countyname=TuscarawasOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Tuscarawas County Courts - Docket Search (CourtView eServices)"
+      url: "https://eservices.tuscarawasohcourts.com/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) has a free Property Data Downloads page (https://auditor.co.tuscarawas.oh.us/property-data-downloads) and a Real Estate Sales report - free_bulk candidate, not opened. The repo has this county's parcel layer (config/counties/39157.yaml)."
+  '39159':
+    name: Union County
+    deeds:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://www2.co.union.oh.us/PaxWorld5/"
+      access: login
+      note: "DTS PAXWorld sign-in page: username/password with 'Create Account' (the user agreement is accepted by creating an account); several Ohio PAXWorld pages say 'This site downloads purchased images'. Seen on 2026-12-11 for Adams, Allen, Licking, Lucas and Trumbull; account terms and any free tier not checked further. No bulk export found."
+    mortgages:
+      name: "County Recorder - DTS PAXWorld public access (Document Technology Systems)"
+      url: "https://www2.co.union.oh.us/PaxWorld5/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "The Clerk of Courts records page (https://www.unioncountyohio.gov/Clerk-of-Courts-Records) lists docket types (appearance, trial, civil appearance dockets) but no online case search was identified; not checked: search budget. The repo already has this county's auditor parcel layer (config/counties/39159.yaml)."
+  '39161':
+    name: Van Wert County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=VanWertOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=VanWertOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39163':
+    name: Vinton County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohvinton.fidlar.com/OHVinton/AvaWeb/"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohvinton.fidlar.com/OHVinton/AvaWeb/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Vinton County Common Pleas - Search Court Records (CourtView eServices)"
+      url: "https://eservices.vintoncountycpcourt.org/"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+  '39165':
+    name: Warren County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohwarren.fidlar.com/OHWarren/AvaWeb/"
+      access: free_search
+      note: "Warren also lists Fidlar Tapestry (pay per search); the Recorder's site is https://recorder.warrencountyohio.gov/. Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohwarren.fidlar.com/OHWarren/AvaWeb/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Warren County Clerk of Courts - Common Pleas Court Cases (Benchmark)"
+      url: "http://clerkofcourt.co.warren.oh.us/BenchmarkCP"
+      access: free_search
+      note: "Benchmark public case search linked from the county site; not searched. No bulk export found."
+  '39167':
+    name: Washington County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=WashingtonOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=WashingtonOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Washington County Clerk of Courts - Public Records Search (CourtView eServices)"
+      url: "http://cveaccess.washingtongov.org/eservices/home.page.2"
+      access: free_search
+      note: "The Clerk's page also links scanned old court records on Google Drive. CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+  '39169':
+    name: Wayne County
+    deeds:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=WayneOH"
+      access: free_search
+      note: "Kofile (now GovOS) CountyFusion recorder index and images; CountyFusion sites usually offer a public guest login (no account) for index search, with image printing/download often by subscription or fee, but this was not confirmed for Ohio: a CountyFusion login page returned HTTP 502 to automated fetching on 2026-12-11 and no search was run. URL from the NETR Online county directory. No bulk export found."
+    mortgages:
+      name: "County Recorder - Kofile/GovOS CountyFusion"
+      url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=WayneOH"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    judgments:
+      name: "Wayne County Clerk of Courts - Search for a Case"
+      url: "https://courtsweb.waynecourts.org/publicaccess/Home.aspx/Search"
+      access: free_search
+      note: "Linked from the Clerk's site; not opened or searched. No bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked. The repo already has this county's auditor parcel layer (config/counties/39169.yaml)."
+  '39171':
+    name: Williams County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohwilliams.fidlar.com/OHWilliams/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ohwilliams.fidlar.com/OHWilliams/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+  '39173':
+    name: Wood County
+    judgments:
+      name: "Wood County Clerk of Court - Dockets Online (CourtView eServices)"
+      url: "https://pub.clerkofcourt.co.wood.oh.us/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number), usually reached after a disclaimer; CourtView pages checked on 2026-12-11 load a captcha. Certificates of judgment filed under ORC 2329.02 are normally docketed by the clerk as their own case type (e.g. 'JL'/'CJ' numbers) and searchable by party name where the clerk puts them online; not confirmed per county. Not searched; no bulk export found."
+    note: "Recorder page (http://www.co.wood.oh.us/recorder/) returned HTTP 503 to automated fetching; recorder search not identified (not checked: search budget)."
+  '39175':
+    name: Wyandot County
+    deeds:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHWyandot/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar Technologies AVA (or Direct Search) index search, a JavaScript app; Ohio county pages describe it as free index searching, with full access and images through Fidlar Laredo (subscription) or Tapestry (pay per search). Not searched on 2026-12-11. No bulk export found."
+    mortgages:
+      name: "County Recorder - Fidlar AVA / Direct Search"
+      url: "https://ava.fidlar.com/OHWyandot/AvaWeb/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
