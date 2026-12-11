@@ -1,0 +1,885 @@
+state: WI
+checked_on: 2026-12-11
+note: "Wisconsin has 72 counties. Deeds, mortgages, satisfactions and other real estate instruments are recorded with each county's elected Register of Deeds; there is no statewide recorder index. The Wisconsin Register of Deeds Association's ROD profiles (https://wrdaonline.org/find-your-rod/<county>-county, all 72 read 2026-12-11) give each county's 'Real Estate Documents Online' link, which is the vendor assignment used below: Fidlar Tapestry/Laredo (44 counties; pay-per-search or monthly subscription), TriMin LandShark (22 counties; free user account, index search generally no charge, images $2/$1 per page), RecordEASE (Oneida, Shawano, Waupaca; accounts/escrow or credit card), a landweb.dll system (Kewaunee, Manitowoc) and Waukesha's own Public Access search (free, but no online owner-name search). NO free online name index of recorded documents was confirmed in any county without an account, and no county offers a free bulk download of its recorder index. Civil money judgments: a judgment docketed by the Clerk of Circuit Court is a lien on real property in that county for 10 years (Wis. Stat. 806.15), so judgment liens are in the circuit court Judgment and Lien Docket, not the Register of Deeds index; WCCA (statewide entry) shows the docketed civil judgments of all 72 counties free, one search at a time, with paid bulk via a $12,500/year REST subscription. Free bulk worth loading: the DOR historical RETR (real estate transfer return) downloads - a proxy for deed transfers, not the recorded deed, and not confirmed current since the 2026 move to My Tax Account - and the Statewide Parcel Map V12 (owner names, free statewide zip; drafted in config/states/wi.yaml but not installed). Per-county fee details were confirmed only where a county page is quoted; other counties carry the vendor's general terms. Sites that blocked automated fetching on 2026-12-11 (HTTP 403): county.milwaukee.gov, marathoncounty.gov, racinecounty.gov, lacrossecounty.org, fdlco.wi.gov, woodcountywi.gov (one page), wausharawi.municipalone.com, co.winnebago.wi.us; rod.co.manitowoc.wi.us returned 503 and rod.kewauneeco.org 500. tap.revenue.wi.gov (DOR My Tax Account) and wcca.wicourts.gov are JavaScript apps that returned only a page shell. 7 web searches were used; all 72 counties were checked against WRDA and NETR directory pages."
+statewide:
+  deeds:
+    name: "Wisconsin Department of Revenue - Real Estate Transfer Return (RETR): public property sales search and historical RETR data downloads"
+    url: "https://www.revenue.wi.gov/Pages/RETr/Home.aspx"
+    access: free_bulk
+    note: "NOT the recorded deed: an electronic RETR is filed with the Register of Deeds when a deed conveying real estate is recorded (exempt transfers still file in most cases), capturing grantor/grantee, parcel, price and date; mortgages and judgments are not in it. The county Register of Deeds (county entries) is the source of record. DOR's RETR page (read 2026-12-11) links 'Search Wisconsin property data' (https://tap.revenue.wi.gov/RETRSearch) and 'Download historical RETR data' (https://tap.revenue.wi.gov/RETRHistoric), both in My Tax Account (MTA), where RETR moved on 2026-01-12. The older DOR data page (search snippet of revenue.wi.gov/Pages/ERETR/data-home.aspx, which now redirects to RETRHistoric) offered monthly historical files, large and zipped, posted mid-month with what counties had submitted, for the last five years (older data from the county Register of Deeds). A 2026-02-24 DOR notice says 2026 RETR data can only be accessed through the MTA Public Search portal and that the portal omits grantor/grantee email and phone. Marked free_bulk on the strength of DOR's public 'Download historical RETR data' link and the earlier monthly files; NOT confirmed on 2026-12-11: the MTA pages are a JavaScript/cookie app that returned only a shell to automated fetching, so whether the current download still covers every return, whether it includes grantor/grantee names, its format, and whether 2026 returns are downloadable at all could not be checked. The old field layout PDF (RETRmlist.pdf) returned HTTP 404. Contact: RETR@wisconsin.gov. Related free bulk (not deeds): the Wisconsin Statewide Parcel Map V12 (DOA/State Cartographer's Office, https://www.sco.wisc.edu/parcels/data/), 'provided free of charge', statewide file geodatabase zip (https://web.s3.wisc.edu/parcels/v12_parcels/V12.0.0_Wisconsin_Parcels_2026_10.3_Compressed.zip), per-county shapefiles and an ArcGIS FeatureServer; carries owner names (OWNERNME1/2), postal address and assessed values (tax roll 2025 for most records; V13 planned 2027-06-30). The repo has it drafted as config/states/wi.yaml (wi.statewide.parcels) but NOT installed, because services3.arcgis.com answers robots.txt with HTTP 403; the statewide zip on web.s3.wisc.edu is an alternative route not yet tried."
+  judgments:
+    name: "Wisconsin Circuit Court Access (WCCA) - statewide circuit court case and civil judgment search"
+    url: "https://wcca.wicourts.gov/"
+    access: free_search
+    note: "Free public site for the circuit courts of all 72 counties (one CCAP case management system), no login; searches by case, party name and civil judgment (debtor/creditor), plus reports including docketed civil judgments by docket date and by judgment date. Case detail and judgment detail calls carry an hCaptcha (seen in the site's JavaScript on 2026-12-11), and the site is a JavaScript app, so its terms page could not be read by automated fetching; no search was run. Under Wis. Stat. 806.15 a docketed judgment is a lien on the debtor's real property in the county where docketed (and in other counties where it is docketed by transcript) for 10 years from entry; the official Judgment and Lien Docket (Wis. Stat. 806.10) is kept by each county's Clerk of Circuit Court - WCCA states it is not the official docket but reflects what clerks enter for it. Satisfactions appear on WCCA after filing (a Dunn County sheet says within 24 hours). Bulk: the WCCA REST interface is a paid data subscription - CCAP's Data Subscription Agreement (https://www.wicourts.gov/courts/resources/docs/RESTagreementpaid.pdf, Rev. 08/2022, read 2026-12-11) charges a non-refundable $12,500 for 12 months, subscriber builds its own download application, CCAP may limit access to 5 p.m.-7 a.m. weekdays, no sharing or transfer of access, data is a snapshot and 'is not the Judgment and Lien Docket under Wis. Stat. 806.10'; contact WCCAREST@wicourts.gov. Separate agreements exist for state and non-state government agencies. Judgments entered before a county's CCAP start date are only online if back-loaded."
+counties:
+  "55001":
+    name: Adams County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=adams&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/adams-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. NETR also lists the county land records site https://www.adamscountylandrecords.com/ (tax/property listing)."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=adams&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55003":
+    name: Ashland County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.ashlandcountywi.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/ashland-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. NETR lists an older host https://landshark.co.ashland.wi.us/LandShark/login."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.ashlandcountywi.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55005":
+    name: Barron County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=barron&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/barron-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=barron&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55007":
+    name: Bayfield County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.bayfieldcounty.wi.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/bayfield-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. NETR still lists Tapestry for Bayfield; WRDA (current) links LandShark, and searchsystems.net describes LandShark as the county's online purchase service for documents."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.bayfieldcounty.wi.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55009":
+    name: Brown County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/brown-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County page (https://www.browncountywi.gov/services/search-real-estate-documents/): Laredo for daily-use real estate firms (agreement 2023-2027), Tapestry for occasional users; 'Fees are assessed' (amounts not listed); images and grantor/grantee index 1962-02-01 to present online; searching at the office's public terminal is free (print fees apply)."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55011":
+    name: Buffalo County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=buffalo&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/buffalo-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County online document search page: https://www.buffalocountywi.gov/departments/register-of-deeds/online-document-search/ (not read)."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=buffalo&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+    note: "Buffalo and Pepin counties share one circuit court (Buffalo-Pepin); judgments for both are in WCCA (statewide entry)."
+  "55013":
+    name: Burnett County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=burnett&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/burnett-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=burnett&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55015":
+    name: Calumet County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/calumet-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55017":
+    name: Chippewa County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=chippewa&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/chippewa-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=chippewa&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55019":
+    name: Clark County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/clark-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55021":
+    name: Columbia County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/columbia-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55023":
+    name: Crawford County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/crawford-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55025":
+    name: Dane County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/dane-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County page (https://rod.danecounty.gov/real-estate/online-record-search): Tapestry EON for occasional users, Laredo Anywhere for daily-use firms ('Fees are assessed', amounts not listed); index online from January 1975 (back-indexing ongoing); most images available by document number."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55027":
+    name: Dodge County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.dodge.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/dodge-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.dodge.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55029":
+    name: Door County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/door-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County page (https://co.door.wi.gov/718/Online-Real-Estate-Search): Tapestry $8.75 per search (up to 200 listings), $1.00 per printed page, Visa/MasterCard; Laredo monthly subscription (pricing addendum not read); all recorded documents 1800s to present, grantor/grantee index from 1981 only."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55031":
+    name: Douglas County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://rdlandshark.douglascountywi.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/douglas-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://rdlandshark.douglascountywi.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55033":
+    name: Dunn County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/dunn-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55035":
+    name: Eau Claire County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/eau-claire-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55037":
+    name: Florence County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://www.florencecountywi.com/departments/register-of-deeds/landshark/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/florence-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. County LandShark page (read 2026-12-11): occasional users create an account ('New User'); 'The search and tract information is available at no cost' (stated for daily users); images $2 first page / $1 each additional, $5.00 convenience fee per login session for occasional users ($50 card pre-authorization, not charged); daily users sign an agreement and fund an escrow (minimum $25); electronic tract index and images from 1941."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://www.florencecountywi.com/departments/register-of-deeds/landshark/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+    note: "Florence and Forest counties share one circuit court (Florence-Forest); judgments for both are in WCCA (statewide entry)."
+  "55039":
+    name: Fond du Lac County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landinfo.fdlco.wi.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/fond-du-lac-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. County site www.fdlco.wi.gov returned HTTP 403 to automated fetching on 2026-12-11."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landinfo.fdlco.wi.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55041":
+    name: Forest County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=forest&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/forest-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=forest&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+    note: "Florence and Forest counties share one circuit court (Florence-Forest); judgments for both are in WCCA (statewide entry)."
+  "55043":
+    name: Grant County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=grant&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/grant-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=grant&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55045":
+    name: Green County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=green&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/green-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=green&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55047":
+    name: Green Lake County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/green-lake-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. A county Laredo/Tapestry cost sheet (https://www.greenlakecountywi.gov/wp-content/uploads/2018/07/laredo-tapestry-cost-sheet2.pdf, dated 2018 by its path, not read) lists Laredo tiers from $195/month (1,000 minutes) to $400/month unlimited, per a search snippet."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55049":
+    name: Iowa County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.iowacounty.org/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/iowa-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.iowacounty.org/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55051":
+    name: Iron County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://records.ironcountywi.org/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/iron-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://records.ironcountywi.org/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55053":
+    name: Jackson County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=jackson&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/jackson-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=jackson&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55055":
+    name: Jefferson County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=jefferson&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/jefferson-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. Per a search snippet of the county's product page: Tapestry searches $6.95 each; Laredo tiered by minutes from $75/month to $500/month unlimited (page returned HTTP 404 when fetched)."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=jefferson&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55057":
+    name: Juneau County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.juneau.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/juneau-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.juneau.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55059":
+    name: Kenosha County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://realestate.kenoshacountywi.gov/LandShark/"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/kenosha-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. The only terms found are the LandShark subscription agreement (https://realestate.kenoshacountywi.gov/LandShark/kenosha_TOU_v2.pdf, per searchsystems.net and a search snippet; not read directly): $800 per month for up to 10,000 images. Whether an occasional pay-per-image option exists was not confirmed."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://realestate.kenoshacountywi.gov/LandShark/"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55061":
+    name: Kewaunee County
+    deeds:
+      name: County Register of Deeds online land records (landweb.dll)
+      url: "https://rod.kewauneeco.org/landweb/landweb.dll/$/"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/kewaunee-county) links 'Real Estate Documents Online' to this URL. County real-estate page (https://www.kewauneeco.org/departments/register-of-deeds/real-estate/, read 2026-12-11): 'REAL ESTATE SEARCH & COPIES' at rod.kewauneeco.org; escrow-account customers log in as members, credit card purchases by logging in as a guest; index from 1979-06-18. Fee amounts not stated. The county also links scanned historical Abstract and Grantor/Grantee index searches on a consultant host (https://kewauneeco.ags.ruekert-mielke.com/GrantorGranteeSearch.aspx). rod.kewauneeco.org returned HTTP 500 to automated fetching, so whether index search is free was not confirmed."
+    mortgages:
+      name: County Register of Deeds online land records (landweb.dll)
+      url: "https://rod.kewauneeco.org/landweb/landweb.dll/$/"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55063":
+    name: La Crosse County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=la%20crosse&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/la-crosse-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County options page (https://lacrossecounty.org/registerofdeeds/search-land-records-online-options) returned HTTP 403 to automated fetching on 2026-12-11."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=la%20crosse&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55065":
+    name: Lafayette County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=lafayette&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/lafayette-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=lafayette&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55067":
+    name: Langlade County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.langlade.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/langlade-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.langlade.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55069":
+    name: Lincoln County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/lincoln-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55071":
+    name: Manitowoc County
+    deeds:
+      name: County Register of Deeds online land records (landweb.dll)
+      url: "https://rod.co.manitowoc.wi.us/landweb.dll/$/"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/manitowoc-county) links 'Real Estate Documents Online' to this URL. The county's 'Register of Deeds Land Records' link redirects to rod.co.manitowoc.wi.us, which returned HTTP 503 to automated fetching on 2026-12-11; access terms and fees NOT confirmed (marked paid on the pattern of the same landweb.dll product in Kewaunee, where copies are bought by credit card or escrow)."
+    mortgages:
+      name: County Register of Deeds online land records (landweb.dll)
+      url: "https://rod.co.manitowoc.wi.us/landweb.dll/$/"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55073":
+    name: Marathon County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://rod.co.marathon.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/marathon-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. Per a search snippet of the county land records page (https://marathoncounty.gov/services/property-land-information/land-records, HTTP 403 to automated fetching): the real estate records index is searchable online free of charge and document images are viewed/printed for a fee through LandShark."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://rod.co.marathon.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55075":
+    name: Marinette County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.marinettecounty.com/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/marinette-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.marinettecounty.com/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55077":
+    name: Marquette County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/marquette-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55078":
+    name: Menominee County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.menominee.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/menominee-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. Menominee County shares a circuit court with Shawano County (Shawano-Menominee circuit); WCCA lists its cases."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.menominee.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+    note: "Shawano and Menominee counties share one circuit court (Shawano-Menominee); judgments for both are in WCCA (statewide entry)."
+  "55079":
+    name: Milwaukee County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/milwaukee-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. Per search snippets of the county Real Estate Records page (https://county.milwaukee.gov/EN/Register-of-Deeds/Real-Estate-Records; HTTP 403 to automated fetching on 2026-12-11): Laredo subscription $800 per month (Milwaukee County records only); card payments by phone carry an extra $2.50 or 3% fee. The repo already loads Milwaukee city delinquent-tax and foreclosure-sale lists (wi.milwaukee.*), not recorded documents."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55081":
+    name: Monroe County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=monroe&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/monroe-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=monroe&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55083":
+    name: Oconto County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.oconto.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/oconto-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.oconto.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55085":
+    name: Oneida County
+    deeds:
+      name: County Register of Deeds via RecordEASE Web
+      url: "https://propertyrecords.oneidacountywi.gov/WEB/login.aspx?ReturnUrl=/WEB"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/oneida-county) links 'Real Estate Documents Online' to this URL. RecordEASE Web needs an account: the county's Web Account Information sheet (https://www.oneidacountywi.gov/wp-content/uploads/Web-Account-Access-Info-Sheet.pdf, read 2026-12-11) requires a signed WCI Web Agreement and a minimum $25 deposit. Pre-1997 manual tract index on oneida.ncwrpc.info; scanned Grantor/Grantee index files at https://www.oneidacountywi.gov/grantorgrantee/ (historical index books, not a data file)."
+    mortgages:
+      name: County Register of Deeds via RecordEASE Web
+      url: "https://propertyrecords.oneidacountywi.gov/WEB/login.aspx?ReturnUrl=/WEB"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55087":
+    name: Outagamie County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.outagamie.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/outagamie-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. County LandShark page (https://www.outagamie.gov/County-Services/Register-of-Deeds/Real-Estate-Information/LandShark): log in or set up an account; funds are added to the account, convenience fee for card payments; amounts not stated."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.outagamie.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55089":
+    name: Ozaukee County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=ozaukee&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/ozaukee-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County research page: https://www.co.ozaukee.wi.us/233/Research-Real-Estate-Records (not read)."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=ozaukee&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55091":
+    name: Pepin County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=pepin&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/pepin-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. Pepin shares a circuit court with Buffalo County (Buffalo-Pepin circuit). NETR's Pepin 'Register of Deeds' link (https://host.gcssoftware.com/pepin/search.aspx) is a GCS tax/property search, not the recorder index."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=pepin&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+    note: "Buffalo and Pepin counties share one circuit court (Buffalo-Pepin); judgments for both are in WCCA (statewide entry)."
+  "55093":
+    name: Pierce County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/pierce-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55095":
+    name: Polk County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=polk&state=WI"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/polk-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=polk&state=WI"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55097":
+    name: Portage County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/portage-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55099":
+    name: Price County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/price-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55101":
+    name: Racine County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.racinecounty.gov/LandShark/#/"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/racine-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. County 'About Occasional LandShark' sheet (https://landshark.racinecounty.com/LandShark/Occasional_User.pdf, read 2026-12-11): tract (legal description) and document-index searching at no charge, but a $5 fee to search by grantor/grantee name; images $2 first page / $1 each additional by credit card after creating an account; $5 card convenience fee; images and tract index 1989 to present; no agreement for occasional use. Daily users: $1,000/year subscription plus escrow, or $650/month with unlimited printing (per a search snippet). Marked paid because name search is charged."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.racinecounty.gov/LandShark/#/"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55103":
+    name: Richland County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/richland-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. searchsystems.net lists rod.co.richland.wi.us as selling recorded images by credit card; that host now redirects to the county website, and WRDA links Tapestry."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55105":
+    name: Rock County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=rock&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/rock-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=rock&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55107":
+    name: Rusk County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/rusk-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55109":
+    name: St. Croix County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=st.%20croix&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/st-croix-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County page (https://www.sccwi.gov/389/Online-Access-to-Real-Estate-Records, read 2026-12-11): Tapestry EON pay-as-you-go by credit card; Laredo monthly subscription, minimum three-month contract, access agreement and escrow; amounts not stated; no free index mentioned."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=st.%20croix&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55111":
+    name: Sauk County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.sauk.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/sauk-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. County page: index digital via LandShark after 1986; scanned index books mid-1800s to late 1986."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.sauk.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55113":
+    name: Sawyer County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/sawyer-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55115":
+    name: Shawano County
+    deeds:
+      name: County Register of Deeds via RecordEASE Web
+      url: "https://recordease.co.shawano.wi.us/WEB/main.aspx"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/shawano-county) links 'Real Estate Documents Online' to this URL. RecordEASE Web Access login page (read 2026-12-11): username/password required, new credit-card customers create an account, daily users need an escrow account; $5.00 card convenience fee per login session (only if documents are downloaded), copies $2.00 first page / $1.00 each additional (Wis. Stat. 59.43(2)); no guest/free search mentioned. Shawano shares a circuit court with Menominee County."
+    mortgages:
+      name: County Register of Deeds via RecordEASE Web
+      url: "https://recordease.co.shawano.wi.us/WEB/main.aspx"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+    note: "Shawano and Menominee counties share one circuit court (Shawano-Menominee); judgments for both are in WCCA (statewide entry)."
+  "55117":
+    name: Sheboygan County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=sheboygan&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/sheboygan-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=sheboygan&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55119":
+    name: Taylor County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.taylor.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/taylor-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. Scanned handwritten tract index books 1875-2005 are free to view (https://landshark.co.taylor.wi.us/Tract_Indexes.pdf, per searchsystems.net)."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.co.taylor.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55121":
+    name: Trempealeau County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=trempealeau&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/trempealeau-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=trempealeau&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55123":
+    name: Vernon County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/vernon-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55125":
+    name: Vilas County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.vilascountywi.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/vilas-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.vilascountywi.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55127":
+    name: Walworth County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://rodapps.co.walworth.wi.us/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/walworth-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. County page (https://www.co.walworth.wi.us/243/Real-Estate-Records, read 2026-12-11): computerized index available in the office or via LandShark; computerized grantor/grantee index from January 1966, tract index added July 2004; statutory copy fees apply; free/fee status of the index search not stated."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://rodapps.co.walworth.wi.us/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55129":
+    name: Washburn County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=washburn&state=wi"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/washburn-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/eonlink?county=washburn&state=wi"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55131":
+    name: Washington County
+    deeds:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.washcowisco.gov/LandShark/#/"
+      access: login
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/washington-county) links 'Real Estate Documents Online' to this URL. TriMin LandShark (Wisconsin pattern from Florence, Racine, Washington and Outagamie pages): a LandShark user account is needed ('New User' registration for occasional users, agreement plus escrow for daily users); index/tract searching is generally at no charge, images cost the statutory $2 first page / $1 each additional page by credit card plus a convenience fee (about $5 per session). This county's own fee terms were not confirmed unless stated; the LandShark app is a JavaScript single-page app and was not searched. Per searchsystems.net (https://www.searchsystems.net/us/wi/recorded-documents, read 2026-12-11): name search is free; viewing/printing $2 first page, $1 each additional, $3 convenience fee."
+    mortgages:
+      name: County Register of Deeds via TriMin LandShark
+      url: "https://landshark.washcowisco.gov/LandShark/#/"
+      access: login
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55133":
+    name: Waukesha County
+    deeds:
+      name: "Waukesha County Register of Deeds Public Access Document Search"
+      url: "https://landrecordspublicaccess.waukeshacounty.gov/"
+      access: free_search
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/waukesha-county) links 'Real Estate Documents Online' to this URL. County Public Access Document Search (pages https://www.waukeshacounty.gov/register-of-deeds/online-search-tools/ and its user guide, read 2026-12-11): enter by acknowledging a disclaimer (no login mentioned); search by legal description, tax key, document number, book/page, date or document type; 'the ability to search for properties by owner name will not be provided' online (name search only on office terminals); documents fully indexed from 1994-01-01, unindexed images back to the early 1800s; online tract/subdivision/condo indexes 1848-1994; images purchased online (price not stated); no certified copies online."
+    mortgages:
+      name: "Waukesha County Register of Deeds Public Access Document Search"
+      url: "https://landrecordspublicaccess.waukeshacounty.gov/"
+      access: free_search
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55135":
+    name: Waupaca County
+    deeds:
+      name: County Register of Deeds via RecordEASE Web
+      url: "https://propertyrecords.waupacacounty-wi.gov/WEB/login.aspx?ReturnUrl=/web"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/waupaca-county) links 'Real Estate Documents Online' to this URL. County ROD page (read 2026-12-11): RecordEASE 24/7; buy images by credit card, escrow account or subscription (amounts not stated); computerized tract index from 1995, grantor/grantee from 1963, images back to the 1800s. Free: historical grantor/grantee index volumes 1851-1977 and corporate index 1855-c.2000 to browse or download at https://public4.co.waupaca.wi.us/Grantor-Grantee/ (scanned volumes, not a data file). searchsystems.net says access requires a subscription."
+    mortgages:
+      name: County Register of Deeds via RecordEASE Web
+      url: "https://propertyrecords.waupacacounty-wi.gov/WEB/login.aspx?ReturnUrl=/web"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55137":
+    name: Waushara County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/waushara-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. WRDA links the county page https://wausharawi.municipalone.com/14823/online-access-real-estate-records (HTTP 403 to automated fetching); NETR lists Tapestry for the county. Vendor taken from NETR, not confirmed on the county page."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55139":
+    name: Winnebago County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/winnebago-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County page: https://www.co.winnebago.wi.us/register-deeds/access-real-estate-records-winnebago-county-wisconsin (HTTP 403 to automated fetching); a search snippet says index and images of real estate documents and certified survey maps from 1984 are generally available."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
+  "55141":
+    name: Wood County
+    deeds:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "WRDA ROD profile (https://wrdaonline.org/find-your-rod/wood-county) links 'Real Estate Documents Online' to this URL. Fidlar Technologies remote access: Tapestry (EON) is pay-per-search by credit card for occasional users (Door County lists $8.75 per search returning up to 200 listings and $1.00 per printed page; Jefferson County $6.95 per search per a search snippet), Laredo is a monthly subscription under an agreement with the Register of Deeds (Milwaukee $800/month; Jefferson $75-$500/month by minutes, per search snippets). No free online index found unless stated. County page (https://www.woodcountywi.gov/departments/rod/LandRecords.aspx, read 2026-12-11): Tapestry is pay-in-advance; Laredo needs a written agreement; Laredo grantor/grantee/tract index with images from 1999-08-01, grantor/grantee index c.1935-1999 with deed images, deed images 1856-1978; fees not listed."
+    mortgages:
+      name: County Register of Deeds via Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same Register of Deeds index as deeds (mortgages and satisfactions are recorded with the Register of Deeds)."
