@@ -4,7 +4,8 @@
 # registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
 # one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
 # day at one request a second), so a rebuild would fetch every day again; later days are added
-# by re-planning it by hand.
+# by re-planning it by hand. oh.hamilton.recorder_index too (a form search and one or two grid
+# pages a day, about 4 seconds).
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)

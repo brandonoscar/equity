@@ -86,6 +86,7 @@ from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
@@ -205,6 +206,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoCivilFilings,
     PutnamOfficialRecords,
     UtahRecorderIndex,
+    HamiltonRecorderIndex,
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,

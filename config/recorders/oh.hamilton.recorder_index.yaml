@@ -1,0 +1,378 @@
+# Hamilton County (OH) Recorder, Acclaim "Record Date" search
+# (acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive/Search/SearchTypeRecordDate). Read by
+# src/equity/adapters/oh/hamilton_recorder_index.py. Notes: reports/Nationwide recorder and
+# judgment sweep.md and research_notes/Nationwide recorder and judgment sweep/midwest.md,
+# "Hamilton County Recorder (Acclaim)".
+#
+# Harris Recording Solutions Acclaim, launched 2025-07-21; "Welcome, Guest", no login. The page
+# says "Select a recording date to see all documents recorded on that date. Only one day may
+# be viewed at a time." One recording day is:
+#   GET  Search/SearchTypeRecordDate   the form (read once per adapter: CAPTCHA switch, the
+#                                      "Released through date")
+#   POST Search/SearchTypeRecordDate   Date=MM/DD/YYYY, IsRegisteredLand=false (a form
+#                                      postback; the session cookie holds the search)
+#   POST Search/GetSearchResults       Kendo grid JSON, sort=InstrumentNumber-asc, up to 500
+#                                      rows a page: {"Data": [...], "Total": N}
+# Grid row: InstrumentNumber (2026-0096446), RecordDate (2026/12/01), BookPage (15802/1),
+# DocTypeDescription, DirectName (Party 1), IndirectName (Party 2, often blank), ParcelNumber
+# ("Auditor #", 591-0025-0068-00), DocLegalDescription (a link whose text is the legal
+# description, or an "8th Series" book/page in Series8Data), U (Unverified), Comments2
+# (Status). One row per index entry, with only its first Party 1 and first Party 2 name (a
+# few documents have two entries; see below). No amounts, no addresses, no reference to the
+# document a release or assignment acts on.
+#
+# reCAPTCHA v3 is loaded on the page, but the search button's captcha branch is rendered
+# switched off for this search type ("if (false === true) { grecaptcha.execute(); }", read
+# 2026-12-10). The adapter reads that switch on the form and on every result page and stops
+# (raises CaptchaRequired) the moment it is on or a page asks for a CAPTCHA: it never
+# attempts one.
+#
+# Volume and history (live, 2026-12-10): 363 rows on 2026-12-01, 511 on 2026-06-01, 464 on
+# 2026-12-09, 904 on 2005-06-01, 969 on 1996-06-03 (research note). Every calendar day is one
+# partition (about 3 requests a day at one a second; a weekend day answers 0 rows).
+#
+# Parcel numbers: the Auditor's Book-Page-Parcel number, BBB-PPPP-NNNN-SS. In 2026 only deeds
+# carry one (77 of 105 on 2026-06-01, 101 of 134 on 2026-12-09); mortgages, releases and liens
+# carry none, so they are not tied to parcels. 2005 rows carry them on most documents (425 of
+# the first 500 rows of 2005-06-01), 1996 rows on none. BBB-PPPP-NNNN-00 is the CAGIS PARCELID
+# 0BBBPPPPNNNN of oh.hamilton.delinquent_taxes and oh.cincinnati.* (parcel_uid
+# 39061-0BBBPPPPNNNN; 591-0025-0068-00 = PARCELID 059100250068, checked on the CAGIS layer
+# 2026-12-10). Other shapes (another suffix such as -90, "(& 396 CONS.)", 590-193-53) load no
+# parcel and a data_issue.
+#
+# Party direction (read on 2026-12-01, 2026-06-01 and 2026-12-09 rows): Party 1 is the owner or
+# debtor side, Party 2 the other party. Mortgages: borrower, lender. Releases and partial
+# releases of mortgages ALSO list the borrower as Party 1 and the lender as Party 2 (63 of 81
+# releases on 2026-12-01 were a person to a company). Assignments: assignor (e.g. MERS),
+# assignee. Federal tax liens: the taxpayer (Party 2 blank). Bureau of Workers' Compensation
+# and Ohio Bureau of Employment liens: the employer, then the agency. Mechanics liens: the
+# owner, then the contractor. Deeds: grantor, grantee.
+#
+# Keys below are the grid's DocTypeDescription, whitespace collapsed and upper-cased: the
+# Acclaim doc type list (Search/SearchTypeDocType, 242 types read 2026-12-10) gives each as
+# "DESCRIPTION (CODE)", and the grid shows only the description (DEED (DE) and DEED (NI DEED)
+# both read "DEED"). Registered-land documents add " (RL)" to the description ("DEED (RL)",
+# "SATISFACTIONS ON SEPARATE INSTRUMENT (RL) (RL)", seen on 2005-06-01): a description is
+# looked up as it is, then without that suffix, so "DIVORCE DECREE (RL)" is excluded too.
+# Lien releases use debtor / creditor roles, never borrower / lender, so they cannot close a
+# mortgage in equity.py's borrower-name release rule.
+#
+# A grid row is one index entry. A few documents have two entries under one instrument
+# number, each with its own TransactionItemId (2005-06-01: 3 of 904 rows; 1996-06-03: 2 of
+# 969): the registered-land entry beside the unregistered one, a second Party 1, or an entry
+# whose Party 1 reads VOID. They are one document: one instrument with every entry's parties
+# and parcels (VOID is not a party). Old plats have no instrument number (book/page only,
+# "392/91"): they are keyed by Acclaim's TransactionItemId (instrument_uid
+# oh.hamilton.recorder_index:item-<id>). Instrument numbers before about 2007 have a
+# two-digit year (05-0086920). The Status column (Comments2) reads "C" on some 2005
+# registered-land rows; what it means was not read, so it is kept in the stored row only.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - Child-support liens and their releases are not loaded (exclude_types): child support is
+#    a restricted privacy kind (debt_kinds.yaml restricted_kinds), and a restriction applies to
+#    a whole source. Load them as a separate restricted source instead?
+#  - Death certificates, divorce decrees, military and veteran discharges and graves, living
+#    wills, health-care powers of attorney and personal name changes are not loaded at all
+#    (data minimization, as ut.utah.recorder_index does).
+#  - BUREAU OF WORKMENS COMPENSATION (unpaid premiums, ORC 4123.76) and OHIO BUREAU OF
+#    EMPLOYMENT (unpaid unemployment contributions, ORC 4141.23) are STATUTORY_LIEN; the
+#    second could be TAX_LIEN_STATE. PERSONAL PROPERTY TAX LIEN is TAX_LIEN_STATE. BROKER LIEN
+#    (ORC 1311.85) and NOTICE OF LIEN are STATUTORY_LIEN.
+#  - RELEASE is read as a release of a mortgage (borrower, lender). A release of a mechanics
+#    lien or another lien recorded under plain RELEASE would be mislabeled the same way.
+#  - SUPPLEMENTAL MORTGAGE, RE-RECORDED MORTGAGE and MODIFICATION OF MORTGAGE are MODIFICATION,
+#    so they are not counted as a second open mortgage; RE-RECORDED DEED, SUPPLEMENTAL DEED,
+#    SUNDRIES DEED and TRANSFER ON DEATH DEED are OTHER (grantor, grantee), not transfers.
+#  - JUDGMENT is COURT_ORDER, not JUDGMENT_LIEN: Ohio certificates of judgment are filed with
+#    the clerk of courts (ORC 2329.02), and what this type holds was not read. BOND LIEN,
+#    FINANCIAL RESPONSIBILITY BOND LIEN and VENDOR'S LIEN are OTHER.
+#  - PENDING SUIT is LIS_PENDENS with no party direction (none was seen on the sample days).
+#  - Plain FINANCING STATEMENTs (pre-2001 non-fixture filings) are OTHER; only the "REAL ESTATE
+#    ON FINANCING STATEMENT" types are FIXTURE_FILING.
+#  - Status "C" on registered-land rows (cancelled memorial?) is not read as a release.
+
+# First recording day to load. Acclaim answers back to at least 1996 (the Recorder says its
+# indexes run from 1789). The adapter refuses to plan while this is null; chosen days can
+# always be built with params day=YYYY-MM-DD.
+# TODO(Brandon): answer the robots question: the Acclaim host has no robots.txt (404, re-read
+#   2026-12-10), but the Recorder's main site recordersoffice.hamilton-co.org/robots.txt
+#   disallows /hcro-pdi/, the county's OLD search (Public Document Inquiry) on a different
+#   host. Does that disallow signal an intent that carries over to the new Acclaim host?
+# Settled (owner rulings 2026-12-11, relayed by the build coordinator): the search is a form
+#   POST of one date and then a grid POST, not a plain GET or a download; search-form
+#   postbacks with no login and no CAPTCHA are allowed (tx.harris.clerk.rp was the precedent).
+#   Every new recorder source loads 10 years.
+# Cost: about 3 requests a day at one a second (4 on days over 500 rows), so a year is about
+# 20 minutes and the 10 years about 3.5 hours.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 1.0
+# A day is planned only once it is this many days old: the form shows a "Released through
+# date" (12/09/2026 on 2026-12-10) and a built day is never re-read. fetch() refuses a day
+# after the released-through date.
+index_lag_days: 7
+page_size: 500
+# The Auditor number shapes that name one CAGIS parcel: book, page (a letter can stand in a
+# page: 039-0A06-0132-00 = PARCELID 00390A060132), parcel, suffix 00; dashed or not.
+parcel_pattern: "^(\\d{3})-?([0-9A-Z]{4})-?(\\d{4})-?00$"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - CHILD SUPPORT LIEN
+  - NO CHARGE CHILD SUPPORT LIEN
+  - RELEASE CHILD SUPPORT LIEN
+  - NO CHARGE RELEASE CHILD SUPPORT LIEN
+  - NO CHARGE PARTIAL RELEASE OF CHILD SUPPORT LIEN
+  - DEATH CERTIFICATE * REG/UNREG * DISPLAY ONLY
+  - DIVORCE DECREE
+  - MILITARY DISCHARGE
+  - VETERAN DISCHARGE
+  - VETERAN GRAVE
+  - LIVING WILL
+  - DURABLE POWER OF ATTORNEY FOR HEALTH CARE
+  - CHANGE OF NAME * REG/UNREG * DISPLAY ONLY
+# description: {doc_type, party1: role, party2: role}
+types:
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "NO CHARGE DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "QUIT CLAIM DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "QUIT CLAIM DEED - MEMORIAL": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED WITH EASEMENTS": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED WITH RESTRICTIONS * REG/UNREG * DISPLAY ONLY": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED WITH UNREGISTERED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "RE-RECORDED DEED": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "SUPPLEMENTAL DEED * REG/UNREG * DISPLAY ONLY": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "SUNDRIES DEED": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "NO CHARGE SUNDRIES DEED": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "TRANSFER ON DEATH DEED * REG/UNREG * DISPLAY ONLY": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
+  "NO CHARGE LAND CONTRACT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
+  # mortgages, their releases, assignments and changes
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "NO CHARGE MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MODIFICATION OF MORTGAGE *REG/UNREG* DISPLAY ONLY": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "SUPPLEMENTAL MORTGAGE": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "RE-RECORDED MORTGAGE": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "SUNDRIES MORTGAGE": {doc_type: OTHER, party1: borrower, party2: lender}
+  "NO CHARGE SUNDRIES MORTGAGE": {doc_type: OTHER, party1: borrower, party2: lender}
+  "FUTURE ADVANCES (RL)": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT OF RENTS": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT OF RENTS & LEASE *REG/UNREG* DISPLAY": {doc_type: OTHER, party1: borrower, party2: lender}
+  "RELEASE": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "NO CHARGE RELEASE": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "RELEASES * REG/UNREG * DISPLAY ONLY": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "CANCELLATION OF MORTGAGE *REG/UNREG* DISPLAY ONLY": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "SATISFACTIONS ON SEPARATE INSTRUMENT (RL)": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "PARTIAL RELEASE OF MORTGAGE": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "NO CHARGE PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "PARTIAL RELEASES * REG/UNREG * DISPLAY ONLY": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "PARTIAL RELEASE REG & UNREG": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "NO CHARGE ASSIGNMENT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "ASSIGNMENT OF MORTGAGE * REG/UNREG * DISPLAY ONLY": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "SUBORDINATION OF MORTGAGE": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "WAIVER OF PRIORITY": {doc_type: SUBORDINATION, party1: other, party2: other}
+  # federal tax liens (Party 2 is usually blank)
+  "FEDERAL TAX LIEN": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}
+  "RELEASE OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "WITHDRAWAL OF FEDERAL TAX LIEN": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE FEDERAL TAX LIEN": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  # state and county liens
+  "BUREAU OF WORKMENS COMPENSATION": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "RELEASE OF BUREAU OF WORKMENS COMPENSATION": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF BUREAU OF WORKMENS COMPENSATION": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "OHIO BUREAU OF EMPLOYMENT": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "RELEASE OF OHIO BUREAU OF EMPLOYMENT SERVICES": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF OBE": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF BUREAU OF EMPLOYMENT SERVICES": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "PERSONAL PROPERTY TAX LIEN": {doc_type: TAX_LIEN_STATE, party1: debtor, party2: creditor}
+  "RELEASE OF PERSONAL PROPERTY TAX LIEN": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "RELEASE OF PER.PROP.TAX LIEN--NO CHARGE": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF PER. PROP. TAX NO CHARGE": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  # mechanics and other liens
+  "MECHANICS LIEN": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "MECH LIEN": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "NO CHARGE MECHANICAL LIEN (RL)": {doc_type: MECHANICS_LIEN, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF A MECHANICS LIEN": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "BROKER LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "RELEASE BROKER LIEN": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "NOTICE OF LIEN": {doc_type: STATUTORY_LIEN, party1: debtor, party2: creditor}
+  "FOR DISPLAY ONLY * CONDOMINIUM LIEN": {doc_type: HOA_LIEN, party1: debtor, party2: creditor}
+  "BOND LIEN": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "RELEASE OF BOND LIEN": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "FINANCIAL RESPONSIBILITY BOND LIEN": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "VENDOR'S LIEN": {doc_type: OTHER, party1: debtor, party2: creditor}
+  # suits and court records
+  "PENDING SUIT": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "NO CHARGE PENDING SUIT": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "FINAL DISPOSITION OF SUIT *REG/UNREG* DISPLAY ONLY": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "JUDGMENT": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "DECREE DETERMINING HEIRS": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "CONTEST OF WILL": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "FINAL SETTLEMENT": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "DECREE TO REGISTER LAND": {doc_type: COURT_ORDER, party1: other, party2: other}
+  # financing statements
+  "REAL ESTATE ON FINANCING STATEMENT": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "NO CHARGE REAL ESTATE ON FINANCING STATEMENT": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "REAL ESTATE ON FINANCING STATEMENT NON-STANDARD": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "FINANCING STATEMENT - WITH REALESTATE NON-STANDARD": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "FINANCING STATEMENT (RL)": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "FINANCING STATEMENT NON-STAND * NO LONGER RECORDED": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "NO CHARGE FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "CONTINUATION OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "NO CHARGE CONTINUATION OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "AMENDMENT OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "NO CHARGE AMENDMENT OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "RELEASE OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "NO CHARGE RELEASE OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "PARTIAL RELEASE OF FINANCING STATEMENT NON-STAND": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "REG LAND PARTIAL RELEASE OF FINANCING STATEMENT": {doc_type: OTHER, party1: debtor, party2: creditor}
+  # other documents with a known kind
+  "NOTICE OF COMMENCEMENT": {doc_type: OTHER, party1: owner, party2: other}
+  "NOTICE OF COMMENCEMENT - NO CHARGE": {doc_type: OTHER, party1: owner, party2: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "NO CHARGE AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT FOR LOST CERTIFICATE": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "NO CHARGE AFFIDAVIT FOR LOST CERTIFICATE": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT OF BENEFICIARY": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT OF PAYMENT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "NO CHARGE POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "NO CHARGE LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "ASSIGNMENT OF LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "LESSEE DUPLICATE": {doc_type: LEASE, party1: other, party2: other}
+# Types read as OTHER (parties role other) without a data_issue: plats, easements, zoning,
+# corporate and partnership filings, registered-land certificates, the non-indexed image
+# series and the office's own bookkeeping types. Any type in neither list loads as OTHER with
+# an unknown_doc_code data_issue.
+other_types:
+  - MISCELLANEOUS
+  - NO CHARGE MISCELLANEOUS
+  - PLAT
+  - PLAT NO CHARGE
+  - REVISED PLATS
+  - TOWNSHIP PLAT BOOK
+  - EASEMENT * REG/UNREG * DISPLAY ONLY
+  - NO CHARGE EASEMENT
+  - ENTRY EASEMENT
+  - AGREEMENT * REG/UNREG * DISPLAY ONLY
+  - NO CHARGE AGREEMENT
+  - AMENDMENT * REG/UNREG * DISPLAY ONLY
+  - AMENDMENT TO CONDOMINIUM
+  - DECLARATION * REG/UNREG * DISPLAY ONLY
+  - DECLARATION BY LAWS
+  - BY-LAWS
+  - COVENANTS * REG/UNREG * DISPLAY ONLY
+  - RESTRICTIONS * REG/UNREG * DISPLAY ONLY
+  - CONDITIONS
+  - DEDICATION
+  - VACATION
+  - ANNEXATION
+  - ZONING RESOLUTION
+  - AMENDED ZONING RESOLUTION
+  - ORDINANCE * REG/UNREG * DISPLAY ONLY
+  - RESOLUTION
+  - REGULATION
+  - APPROPRIATION
+  - ASSESSMENT
+  - TOWNSHIP ROAD
+  - WATER MAIN EXTENSION
+  - MAINTENANCE REQUIREMENT
+  - OHIO CONSERVACY DISTRICT
+  - NOTICE OF TAX EXEMPT STATUS
+  - SUMMARY OF NO FURTHER ACTION LETTER
+  - ARTICLES OF CORPORATION
+  - CANCELLATION CORP - SEC OF STATE
+  - CERTIFICATE OF MERGER SECRETARY OF STATE
+  - CERTIFICATE OF REINSTATEMENT OF CORPORATION
+  - CHANGE OF NAME FOR CORPORATIONS
+  - MERGERS
+  - GENERAL PARTNERSHIP
+  - LIMITED PARTNERSHIP
+  - PARTNERSHIP
+  - CHURCH & ORG
+  - CEMETERY
+  - OPTION
+  - RIGHTS
+  - RESERVATION
+  - LIFE ESTATE
+  - REVERSION IN FEE
+  - GROUND RENT
+  - GRANT
+  - OCCUPANCY
+  - NOTICE OF DOWER
+  - NOTICE OF PARTICIPATION
+  - NOTICE OF PERSONAL PROPERTY TRANSFER
+  - NOTICE OF FURNISHING
+  - NOTICE TO COMMENCE SUIT
+  - DISCLAIMER
+  - PETITION
+  - PROOF OF SERVICE
+  - WAIVER OF CONSENT
+  - CHANGE OF ADDRESS
+  - CHARGE
+  - REVOCATION OF POWER OF ATTORNEY
+  - MASTER MORTGAGE FORM
+  - CONSENT OF MORTGAGEE
+  - TAX LIEN SALE
+  - LIEN ON PUBLIC FUNDS
+  - RELEASE OF LIEN ON PUBLIC FUNDS
+  - UCC FORM 5
+  - ASSIGNMENT OF FINANCING STATEMENT
+  - NO CHARGE ASSIGNMENT OF FINANCING STATEMENT
+  - SEARCH UCC-11 ON FINANCING STATEMENT
+  - SEARCH UCC-11 ON FINANCING STATEMENT NON-STANDARD
+  - PAID SEARCHES ON FINANCING STATEMENT *
+  - ADVERSE CLAIM * REG/UNREG * DISPLAY ONLY
+  - NO CHARGE ADVERSE CLAIM
+  - APPLICATION TO REG. LAND *UNREG/REG* DISPLAY ONLY
+  - CANCEL CERTIFICATE
+  - CANCELLATION OF MEMORIAL * REG/UNREG * DISPLAY ONL
+  - CERTIFICATE OF TITLE - REGISTERED LAND
+  - CERTIFIED REGISTERED LAND CERTIFICATE
+  - FINAL CANCEL CERTIFICATE (DE-REGISTER LAND)
+  - STAY OF REGISTRATION
+  - PARTIAL CANCELLATION FOR CUTUP
+  - NO CHARGE REG LAND * REG/UNREG * DISPLAY ONLY
+  - RL
+  - RL CERT
+  - RL DOCS BEFORE 1988
+  - 1ST SERIES INDEX
+  - 2ND SERIES INDEX
+  - 3RD SERIES INDEX
+  - 4TH SERIES INDEX
+  - 5TH SERIES INDEX
+  - 6TH SERIES INDEX
+  - 7TH SERIES INDEX
+  - 8TH SERIES INDEX
+  - NON INDEXED
+  - ADDITIONAL RECORDING FEE
+  - COPIER CHARGE
+  - BLANK
+  - DUPLICATE
+  - MLS
+  - REDU
+  - SUMT
+  - UNKNOWN
+  - UPDATE
+  - DO NOT USE (INVALID)
+  - DO NOT USE * CHANGED TO MISC
+  - DO NOT USE CHANGED TO AGRE (REG LAND ONLY)
+  - DO NOT USE CHANGED TO AMEN
+  - DO NOT USE CHANGED TO CM (REG LAND ONLY)
+  - DO NOT USE CHANGED TO NCDE
+  - DO NOT USE CHANGED TO PLNC
+  - DO NOT USE CHANGED TO PRFS
+  - DO NOT USE FOR DISPLAY ONLY
+terms:
+  url: https://acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive/Search/SearchTypeRecordDate
+  summary: "Hamilton County Recorder's Acclaim (Harris Recording Solutions, launched 2025-07-21) Record Date search: 'Welcome, Guest', no login, account, fee or click-through. The page loads reCAPTCHA v3 but renders its captcha branch off for this search type ('if (false === true) { grecaptcha.execute(); }'); the adapter stops if it is ever on and never attempts a CAPTCHA. acclaim-web.hamiltoncountyohio.gov/robots.txt: HTTP 404, no robots file (re-read 2026-12-10). The Recorder's main site recordersoffice.hamilton-co.org/robots.txt: 'User-agent: * / Disallow: /hcro-pdi/' (the old Public Document Inquiry search, on that host only). No terms page on the Acclaim host (its home page carries only 'Copyright 1999 - 2026. Harris Recording Solutions. All Rights Reserved.'); the main site's footer: 'DISCLAIMER: The Hamilton County Recorder's Office presents the information on this web site as a service to the public ... assumes no liability for damages incurred directly or indirectly as a result of errors, omissions or discrepancies'; no automation, bulk or commercial-use clause found. The search is a form postback (one date, then a JSON grid), fetched at most one request a second."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"
+  owner_questions:
+    - "Does the robots.txt disallow of the old /hcro-pdi/ search path on recordersoffice.hamilton-co.org signal an intent that carries over to the new Acclaim host (which has no robots.txt)?"
