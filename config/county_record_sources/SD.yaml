@@ -1,0 +1,758 @@
+state: SD
+checked_on: '2026-12-11'
+note: 'South Dakota has 66 counties, each with an elected Register of Deeds who records deeds, mortgages, satisfactions and other liens; there is no statewide recorder index (the Dept. of Revenue''s real estate transfer database is internal to registers and the Property Tax Division). Online recorder access is nearly absent: of the 66 counties only Brown County was found with an online recorded-document index (ClerkTrack Web, free index search from 2011, paid image access); NETR Online''s SD county pages (https://publicrecords.netronline.com/state/SD) list every other Register of Deeds as ''Website Only'' or with no website. Many counties link the statewide Land Notification alert service (https://southdakota.landnotification.com/LandNotification/), which only emails signed-up owners when a document is recorded in their name - it is not a search. Money judgments: the clerk of circuit court dockets civil money judgments (SDCL 15-16-6) and a docketed judgment is a lien on the debtor''s real
+  property in that county (SDCL 15-16-7); since 2006 (SDCL 16-2-29.6) the Unified Judicial System keeps one statewide electronic judgment docket that replaced the clerks'' docket cards, so the statewide judgment source below covers every county. No free bulk source found for deeds, mortgages or judgments; the only bulk route is the UJS judgment subscription ($250/month or $2,500/year, includes bulk download) or the $3,000 historical XML extract.'
+statewide:
+  judgments:
+    name: South Dakota Unified Judicial System - Electronic Civil Money Judgment System (Civil Money Judgment Query), statewide
+    url: https://ujsjudgmentquery.sd.gov/login.aspx
+    access: paid
+    note: 'Per the UJS public information sheet (https://ujsjudgmentquery.sd.gov/Content/PublicInformation.pdf, read 2026-12-11): the statewide electronic judgment docket under SDCL 16-2-29.6 (since 2006-03-31) holds every civil money judgment docketed in South Dakota state courts with all fields SDCL 15-16-6 requires the clerk to docket (amounts do not include accrued interest); all active judgments plus inactive judgments from 2004-04-19, updated in real time. Free registration, then pay as you go by card: $4.00 per name or date-range search (charged even with no hits) plus $1.00 to open each judgment docket; search statewide or limit to one county. Subscriber accounts get unlimited searching and bulk downloading: $250 per 31 days or $2,500 per year (paid in advance). A historical extract (active judgments back 20 years, inactive from 2004-04-19) costs $3,000, delivered as XML. Automated/robotic retrieval is prohibited and resale or redistribution of the data is a Class 2 misdemeanor per
+      the sheet. Separately, South Dakota eCourts (https://ecourts.sd.gov/, free registration required - access value login) shows docket entries (parties, events, judgments entered, outcomes) for public cases statewide, no documents online (documents at courthouse public terminals, or bought at $0.10/page, $3 max per document); the UJS record-search page gives civil coverage from 2003. The UJS also runs mail/email statewide civil name searches (civil data from January 2006) at $20 per name (form https://ujs.sd.gov/media/xlllty3e/statewide-records-search_05_2026.pdf). PARS (https://ujspars.sd.gov/) is criminal and protection orders only ($20/search). The live search pages were not run (no account created).'
+counties:
+  '46003':
+    name: Aurora County
+    deeds:
+      name: Aurora County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Aurora County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46005':
+    name: Beadle County
+    deeds:
+      name: Beadle County Register of Deeds
+      url: https://www.beadlesd.org/165/Register-of-Deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Beadle County Register of Deeds
+      url: https://www.beadlesd.org/165/Register-of-Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46007':
+    name: Bennett County
+    deeds:
+      name: Bennett County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Bennett County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46009':
+    name: Bon Homme County
+    deeds:
+      name: Bon Homme County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Bon Homme County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46011':
+    name: Brookings County
+    deeds:
+      name: Brookings County Register of Deeds
+      url: http://www.brookingscountysd.gov/Index.aspx?NID=228
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Brookings County Register of Deeds
+      url: http://www.brookingscountysd.gov/Index.aspx?NID=228
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46013':
+    name: Brown County
+    deeds:
+      name: Brown County Register of Deeds - ClerkTrack Web 'Documents Online'
+      url: https://filedirector.browncounty.sd.gov/CTWeb/login.aspx
+      access: free_search
+      note: 'County-hosted ClerkTrack Web portal (vendor ClerkTrack, resold by Active Data Systems of Sioux Falls per a vendor announcement). The county''s access document (https://filedirector.browncounty.sd.gov/CTWeb/docs/access_agreement_bc.pdf, read 2026-12-11) says records are online from 2011-01-01 to current and ''Anyone can search for documents on the website'' as a public user; a paid user account is required to view, print or save a document image: $10 per 24 hours, $50 per 30 days or $300 per year plus tax, plus $1.00 per page viewed/printed. The terms license data for internal use only and bar resale, service-bureau use and compiling. Pre-2011 records only in the office. No bulk download. The public search itself was not run (login page loaded with a public-user option).'
+    mortgages:
+      name: Brown County Register of Deeds - ClerkTrack Web 'Documents Online'
+      url: https://filedirector.browncounty.sd.gov/CTWeb/login.aspx
+      access: free_search
+      note: Same ClerkTrack Web index as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46015':
+    name: Brule County
+    deeds:
+      name: Brule County Register of Deeds
+      url: https://www.brulecounty.org/register-of-deeds-1
+      access: none_found
+      note: No public online index found. The Register of Deeds URL listed by NETR Online now serves an unrelated online-casino page (the domain appears to have lapsed), so the county's current website was not found; url kept only to identify the dead link.
+    mortgages:
+      name: Brule County Register of Deeds
+      url: https://www.brulecounty.org/register-of-deeds-1
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46017':
+    name: Buffalo County
+    deeds:
+      name: Buffalo County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Buffalo County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46019':
+    name: Butte County
+    deeds:
+      name: Butte County Register of Deeds
+      url: https://www.buttesd.org/register-of-deeds
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only', no online data). The office page listed by NETR did not respond (timeout or empty reply) on 2026-12-11, so it was not read.
+    mortgages:
+      name: Butte County Register of Deeds
+      url: https://www.buttesd.org/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46021':
+    name: Campbell County
+    deeds:
+      name: Campbell County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Campbell County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46023':
+    name: Charles Mix County
+    deeds:
+      name: Charles Mix County Register of Deeds
+      url: http://charlesmix.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Charles Mix County Register of Deeds
+      url: http://charlesmix.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46025':
+    name: Clark County
+    deeds:
+      name: Clark County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Clark County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46027':
+    name: Clay County
+    deeds:
+      name: Clay County Register of Deeds
+      url: http://www.claycountysd.org/
+      access: none_found
+      note: 'No public online index found: NETR Online lists only the county home page (''Website Only'', no online data); the Register of Deeds page itself was not read.'
+    mortgages:
+      name: Clay County Register of Deeds
+      url: http://www.claycountysd.org/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46029':
+    name: Codington County
+    deeds:
+      name: Codington County Register of Deeds
+      url: https://codington.sdcounty.gov/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Codington County Register of Deeds
+      url: https://codington.sdcounty.gov/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46031':
+    name: Corson County
+    deeds:
+      name: Corson County Register of Deeds
+      url: https://corsoncountysd.gov/?p=35
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way. A search result snippet from the county site says its records are not online and asks people to call (page itself not read).
+    mortgages:
+      name: Corson County Register of Deeds
+      url: https://corsoncountysd.gov/?p=35
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46033':
+    name: Custer County
+    deeds:
+      name: Custer County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Custer County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46035':
+    name: Davison County
+    deeds:
+      name: Davison County Register of Deeds
+      url: http://www.davisoncounty.org/departments/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. Links the statewide Land Notification alert service and a District III GIS web viewer (https://gis.districtiii.org/DAVISON/, parcel map, not recorded documents).'
+    mortgages:
+      name: Davison County Register of Deeds
+      url: http://www.davisoncounty.org/departments/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46037':
+    name: Day County
+    deeds:
+      name: Day County Register of Deeds
+      url: http://day.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Day County Register of Deeds
+      url: http://day.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46039':
+    name: Deuel County
+    deeds:
+      name: Deuel County Register of Deeds
+      url: https://www.deuelcountysd.com/register-of-deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Deuel County Register of Deeds
+      url: https://www.deuelcountysd.com/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46041':
+    name: Dewey County
+    deeds:
+      name: Dewey County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Dewey County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46043':
+    name: Douglas County
+    deeds:
+      name: Douglas County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Douglas County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46045':
+    name: Edmunds County
+    deeds:
+      name: Edmunds County Register of Deeds
+      url: http://edmunds.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way. Third-party directories disagree on whether a free search exists; none was found on an official site.
+    mortgages:
+      name: Edmunds County Register of Deeds
+      url: http://edmunds.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46047':
+    name: Fall River County
+    deeds:
+      name: Fall River County Register of Deeds
+      url: http://fallriver.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Fall River County Register of Deeds
+      url: http://fallriver.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46049':
+    name: Faulk County
+    deeds:
+      name: Faulk County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Faulk County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46051':
+    name: Grant County
+    deeds:
+      name: Grant County Register of Deeds
+      url: https://grantcounty.sd.gov/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Grant County Register of Deeds
+      url: https://grantcounty.sd.gov/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46053':
+    name: Gregory County
+    deeds:
+      name: Gregory County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Gregory County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46055':
+    name: Haakon County
+    deeds:
+      name: Haakon County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Haakon County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46057':
+    name: Hamlin County
+    deeds:
+      name: Hamlin County Register of Deeds
+      url: https://hamlinco.us/register-of-deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Hamlin County Register of Deeds
+      url: https://hamlinco.us/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46059':
+    name: Hand County
+    deeds:
+      name: Hand County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Hand County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46061':
+    name: Hanson County
+    deeds:
+      name: Hanson County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Hanson County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46063':
+    name: Harding County
+    deeds:
+      name: Harding County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Harding County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46065':
+    name: Hughes County
+    deeds:
+      name: Hughes County Register of Deeds
+      url: http://hughescounty.org/departments/registerofdeeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only', no online data). The office page listed by NETR did not respond (timeout or empty reply) on 2026-12-11, so it was not read.
+    mortgages:
+      name: Hughes County Register of Deeds
+      url: http://hughescounty.org/departments/registerofdeeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46067':
+    name: Hutchinson County
+    deeds:
+      name: Hutchinson County Register of Deeds
+      url: https://hutchinsoncountysd.org/departments/register_of_deeds.php
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Hutchinson County Register of Deeds
+      url: https://hutchinsoncountysd.org/departments/register_of_deeds.php
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46069':
+    name: Hyde County
+    deeds:
+      name: Hyde County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Hyde County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46071':
+    name: Jackson County
+    deeds:
+      name: Jackson County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Jackson County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46073':
+    name: Jerauld County
+    deeds:
+      name: Jerauld County Register of Deeds
+      url: https://jerauldcountysd.com/register-of-deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Jerauld County Register of Deeds
+      url: https://jerauldcountysd.com/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46075':
+    name: Jones County
+    deeds:
+      name: Jones County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Jones County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46077':
+    name: Kingsbury County
+    deeds:
+      name: Kingsbury County Register of Deeds
+      url: https://kingsbury.sdcounty.gov/?p=715
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Kingsbury County Register of Deeds
+      url: https://kingsbury.sdcounty.gov/?p=715
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46079':
+    name: Lake County
+    deeds:
+      name: Lake County Register of Deeds
+      url: http://www.lake.sd.gov/custom/register-of-deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. The page names Simplifile for e-recording only.'
+    mortgages:
+      name: Lake County Register of Deeds
+      url: http://www.lake.sd.gov/custom/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46081':
+    name: Lawrence County
+    deeds:
+      name: Lawrence County Register of Deeds
+      url: https://www.lawrence.sd.us/171/Register-of-Deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. The county FAQ says research is done in the office with the grantor/grantee index and numerical tract index books and the office computer, or through an outside research company; it links the statewide Land Notification alert service.'
+    mortgages:
+      name: Lawrence County Register of Deeds
+      url: https://www.lawrence.sd.us/171/Register-of-Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46083':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Register of Deeds
+      url: https://lincolncountysd.gov/190/Register-of-Deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. The page lists e-recording agents only.'
+    mortgages:
+      name: Lincoln County Register of Deeds
+      url: https://lincolncountysd.gov/190/Register-of-Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46085':
+    name: Lyman County
+    deeds:
+      name: Lyman County Register of Deeds
+      url: http://lymancounty.org/director-of-equalization/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Lyman County Register of Deeds
+      url: http://lymancounty.org/director-of-equalization/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46087':
+    name: McCook County
+    deeds:
+      name: McCook County Register of Deeds
+      url: http://mccookcountysd.com/departments/ROD.php
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only', no online data). The office page listed by NETR did not respond (timeout or empty reply) on 2026-12-11, so it was not read.
+    mortgages:
+      name: McCook County Register of Deeds
+      url: http://mccookcountysd.com/departments/ROD.php
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46089':
+    name: McPherson County
+    deeds:
+      name: McPherson County Register of Deeds
+      url: http://mcpherson.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: McPherson County Register of Deeds
+      url: http://mcpherson.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46091':
+    name: Marshall County
+    deeds:
+      name: Marshall County Register of Deeds
+      url: http://marshall.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Marshall County Register of Deeds
+      url: http://marshall.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46093':
+    name: Meade County
+    deeds:
+      name: Meade County Register of Deeds
+      url: http://www.meadecounty.org/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Meade County Register of Deeds
+      url: http://www.meadecounty.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46095':
+    name: Mellette County
+    deeds:
+      name: Mellette County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Mellette County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46097':
+    name: Miner County
+    deeds:
+      name: Miner County Register of Deeds
+      url: http://www.minercountysd.org/departments/registerofdeeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Miner County Register of Deeds
+      url: http://www.minercountysd.org/departments/registerofdeeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46099':
+    name: Minnehaha County
+    deeds:
+      name: Minnehaha County Register of Deeds
+      url: https://www.minnehahacounty.gov/dept/rd/rd.php
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. The page covers recording, fees and vital records only. NETR Online lists a third-party paid ''Document Images'' product (NETR datastore) for this county; that is a reseller, not the county''s own system, and its coverage was not checked.'
+    mortgages:
+      name: Minnehaha County Register of Deeds
+      url: https://www.minnehahacounty.gov/dept/rd/rd.php
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46101':
+    name: Moody County
+    deeds:
+      name: Moody County Register of Deeds
+      url: http://www.moodycounty.net/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Moody County Register of Deeds
+      url: http://www.moodycounty.net/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46102':
+    name: Oglala Lakota County
+    deeds:
+      name: Oglala Lakota County Register of Deeds
+      url: https://oglalalakota.sdcounties.org/?p=465
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Oglala Lakota County Register of Deeds
+      url: https://oglalalakota.sdcounties.org/?p=465
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+    note: 'Formerly Shannon County (renamed 2015; FIPS changed from 46113; NETR Online still lists it as Shannon). The SD Dept. of Health register-of-deeds directory (https://doh.sd.gov/licensing-and-records/find-a-register-of-deeds-office, read 2026-12-11) gives the Oglala Lakota County Register of Deeds at the Fall River County courthouse address in Hot Springs with a Fall River County email, i.e. records are kept by the Fall River office; see Fall River (46047). Judgments: statewide UJS judgment docket.'
+  '46103':
+    name: Pennington County
+    deeds:
+      name: Pennington County Register of Deeds
+      url: https://www.pennco.org/services/register_of_deeds/index.php
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. The page says the office keeps ''computerized, filmed and scanned records of deeds, mortgages and other instruments'' but links no public search; it links the statewide Land Notification alert service.'
+    mortgages:
+      name: Pennington County Register of Deeds
+      url: https://www.pennco.org/services/register_of_deeds/index.php
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46105':
+    name: Perkins County
+    deeds:
+      name: Perkins County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Perkins County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46107':
+    name: Potter County
+    deeds:
+      name: Potter County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Potter County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46109':
+    name: Roberts County
+    deeds:
+      name: Roberts County Register of Deeds
+      url: https://roberts.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Roberts County Register of Deeds
+      url: https://roberts.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46111':
+    name: Sanborn County
+    deeds:
+      name: Sanborn County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Sanborn County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46115':
+    name: Spink County
+    deeds:
+      name: Spink County Register of Deeds
+      url: https://spinkcounty-sd.org/registerdeeds.html
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Spink County Register of Deeds
+      url: https://spinkcounty-sd.org/registerdeeds.html
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46117':
+    name: Stanley County
+    deeds:
+      name: Stanley County Register of Deeds
+      url: https://stanleycountysd.gov/departments/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Stanley County Register of Deeds
+      url: https://stanleycountysd.gov/departments/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46119':
+    name: Sully County
+    deeds:
+      name: Sully County Register of Deeds
+      url: https://sully.sdcounty.gov/offices/registerofdeeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Sully County Register of Deeds
+      url: https://sully.sdcounty.gov/offices/registerofdeeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46121':
+    name: Todd County
+    deeds:
+      name: Todd County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Todd County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+    note: 'The SD Dept. of Health register-of-deeds directory (https://doh.sd.gov/licensing-and-records/find-a-register-of-deeds-office, read 2026-12-11) gives the Todd County Register of Deeds at the same Winner address and phone as the Tripp County Register of Deeds, i.e. records are kept by the Tripp office; see Tripp (46123). Judgments: statewide UJS judgment docket.'
+  '46123':
+    name: Tripp County
+    deeds:
+      name: Tripp County Register of Deeds
+      access: none_found
+      note: No public online index of recorded deeds or mortgages found. NETR Online's county page (https://publicrecords.netronline.com/state/SD) lists the Register of Deeds with no website and no online data; the county's own website was not located or checked (search budget). Records are searched in person at the Register of Deeds office (grantor/grantee and tract indexes).
+    mortgages:
+      name: Tripp County Register of Deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46125':
+    name: Turner County
+    deeds:
+      name: Turner County Register of Deeds
+      url: http://turner.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. The page lists CSC and Simplifile for e-recording only.'
+    mortgages:
+      name: Turner County Register of Deeds
+      url: http://turner.sdcounties.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46127':
+    name: Union County
+    deeds:
+      name: Union County Register of Deeds
+      url: http://unioncountysd.org/register-of-deeds/
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Union County Register of Deeds
+      url: http://unioncountysd.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46129':
+    name: Walworth County
+    deeds:
+      name: Walworth County Register of Deeds
+      url: https://walworthco.org/register-of-deeds/
+      access: none_found
+      note: No public online index found in NETR Online (listed as 'Website Only' or no online data). The county website (sdcounties.org-hosted) returned a Cloudflare bot challenge to automated fetching on 2026-12-11, so the office page was not read and was not tried another way.
+    mortgages:
+      name: Walworth County Register of Deeds
+      url: https://walworthco.org/register-of-deeds/
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46135':
+    name: Yankton County
+    deeds:
+      name: Yankton County Register of Deeds
+      url: http://www.co.yankton.sd.us/custom/register-of-deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office. NETR Online lists a third-party paid ''Document Images'' product (NETR datastore) for this county; that is a reseller, not the county''s own system, and its coverage was not checked.'
+    mortgages:
+      name: Yankton County Register of Deeds
+      url: http://www.co.yankton.sd.us/custom/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
+  '46137':
+    name: Ziebach County
+    deeds:
+      name: Ziebach County Register of Deeds
+      url: https://ziebachcounty.org/register-of-deeds
+      access: none_found
+      note: 'No public online index of recorded deeds or mortgages found: the Register of Deeds page (read 2026-12-11) links no record search, and NETR Online lists it as ''Website Only'' (no online data). Searches are done in the office.'
+    mortgages:
+      name: Ziebach County Register of Deeds
+      url: https://ziebachcounty.org/register-of-deeds
+      access: none_found
+      note: Same office as deeds (mortgages are recorded with the Register of Deeds); see the deeds note.
