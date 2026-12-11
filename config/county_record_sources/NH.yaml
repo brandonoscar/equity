@@ -1,0 +1,140 @@
+state: NH
+checked_on: 2026-12-11
+note: "New Hampshire records deeds, mortgages, discharges, real estate attachments and judgment liens with one county Registry of Deeds in each of its 10 counties. https://www.nhdeeds.org/ hosts most registries' pages (Belknap, Carroll, Cheshire, Coos, Grafton, Hillsborough, Strafford, Sullivan, Rockingham); it is a set of per-county sites, not a combined index. Per NETR Online's county pages and nhdeeds.org search snippets (2026-12-11), the registries' free public index search is Fidlar AVA (index free, images printed for a per-page fee by credit card; Rockingham's AVA is at https://ava.fidlar.com/NHRockingham/AvaWeb/), with Fidlar Tapestry (https://tapestry.fidlar.com, pay per search, credit card) as the paid alternative for nine registries; Merrimack runs its own Landmark Web search. No free bulk download of any registry index, and no statewide deed or judgment dataset, was found; commercial resellers (e.g. First American DataTree) sell NH recorded data. A money judgment reaches land in three ways, all recorded in the county registry where the land lies: prejudgment attachment of real estate by delivering a certified copy of the writ and return to the register of deeds (RSA 511:3); since 2017-01-01 a post-judgment real estate lien created by recording a certified copy of the judgment with an affidavit, lasting as long as suit may be brought on the judgment under RSA 508:5 (RSA 524:13, 2016 ch. 80); and levy of execution, where the execution and return are recorded at length in the registry (RSA 529:24, 529:13, 529:29). So judgment liens are in the same registry indexes as deeds (see counties). nhdeeds.org pages returned an empty body to automated fetching on 2026-12-11 (content seen only in search snippets and NETR's link list); courts.nh.gov returned HTTP 403, co.grafton.nh.us a bot-verification page, merrimackcountydeedsnh.com HTTP 503 and ava.fidlar.com only a JavaScript loading shell; carrollcountynhdeeds.gov redirected to an unrelated mail host and was not followed. Access terms below therefore come from county pages, search snippets and third-party directories, not from the search applications themselves."
+statewide:
+  judgments:
+    name: "New Hampshire Judicial Branch - LUCIE (Look Up Case Information Electronically) public case search"
+    url: "https://www.courts.nh.gov/resources/electronic-services"
+    access: login
+    note: "Launched August 2026 (local news report dated 2026-08-26), replacing the former Case Access Portal (nhecourt.us), retired because its vendor discontinued the service. A free LUCIE account is required for public searches (registration for non-attorneys via courts.nh.gov); no fee mentioned. Covers only electronically filed, non-confidential cases: Superior Court civil and criminal (non-domestic-violence) and Circuit Court civil, small claims, name change and estate cases. Shows case status, hearings, parties, charges and dispositions; documents are not online (non-confidential documents viewable at courthouse public-access kiosks). Paper-era cases filed before e-filing are not covered as far as found. No bulk export found. The exact LUCIE application URL was not found (the Judicial Branch site returned HTTP 403 to automated fetching on 2026-12-11), so the URL is the Branch's Electronic Services page. Judgment liens on land are recorded in the county registries of deeds (RSA 524:13; see counties)."
+counties:
+  "33001":
+    name: Belknap County
+    deeds:
+      name: "Belknap County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/belknap-search-county/"
+      access: free_search
+      note: "Link from NETR Online. Per search snippets of the county and nhdeeds.org pages: recorded documents back to 1765 can be viewed on the NH Deeds website; AVA index search is free; printed copies $2.00 per page by credit card; a subscription option exists (nhdeeds.org/belknap-subscribe). Paid alternative: Fidlar Tapestry. Not confirmed from the search site itself (nhdeeds.org returned an empty body to automated fetching)."
+    mortgages:
+      name: "Belknap County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/belknap-search-county/"
+      access: free_search
+      note: "Same registry index as deeds (mortgages, discharges)."
+    note: "Attachments (RSA 511:3), recorded judgments (RSA 524:13) and execution levies (RSA 529:24) are recorded in this registry."
+  "33003":
+    name: Carroll County
+    deeds:
+      name: "Carroll County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA index, Tapestry images)"
+      url: "https://www.nhdeeds.org/carroll-searching-records/"
+      access: free_search
+      note: "Link from NETR Online. Per search snippets: AVA search gives index data free; for image viewing and printing users are redirected to Fidlar Tapestry (pay as you go, verified credit card). So the index is free, images are paid. The registry also has its own domain carrollcountynhdeeds.gov, which redirected to an unrelated mail host on 2026-12-11 and was not followed. Years online not confirmed."
+    mortgages:
+      name: "Carroll County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA index, Tapestry images)"
+      url: "https://www.nhdeeds.org/carroll-searching-records/"
+      access: free_search
+      note: "Same registry index as deeds; images paid through Tapestry."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33005":
+    name: Cheshire County
+    deeds:
+      name: "Cheshire County Registry of Deeds - AVA search via nhdeeds.org"
+      url: "https://www.nhdeeds.org/cheshire-search-county/"
+      access: free_search
+      note: "County page (https://co.cheshire.nh.us/departments/registry-of-deeds/) links this page: accept a disclaimer, then 'click here for AVA Search'; search by party name or book and page; printing from AVA by credit card (amount not stated). Free searching not stated outright on the county page; taken from AVA's model in other NH registries. Years online not confirmed. Paid alternative: Fidlar Tapestry."
+    mortgages:
+      name: "Cheshire County Registry of Deeds - AVA search via nhdeeds.org"
+      url: "https://www.nhdeeds.org/cheshire-search-county/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33007":
+    name: Coos County
+    deeds:
+      name: "Coos County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/coos-disclaimer/"
+      access: free_search
+      note: "Link from NETR Online. Per a search snippet of nhdeeds.org/coos-search: AVA search allows access to index data for free; image printing is paid. Paid alternative: Fidlar Tapestry. Years online not confirmed."
+    mortgages:
+      name: "Coos County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/coos-disclaimer/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33009":
+    name: Grafton County
+    deeds:
+      name: "Grafton County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA; Tapestry; account)"
+      url: "https://www.nhdeeds.org/grafton-disclaimer/"
+      access: free_search
+      note: "Per search snippets of nhdeeds.org Grafton pages: indexes online from 1960 to current (earlier only at the office); AVA public search with credit-card copies at $1.05 per page ($20 card hold); optional online account $120 per year with $1 per page printing; the county says the old Tapestry is retiring in favour of Tapestry EON, which still allows non-member credit-card searching. A 2013 news report described the registry putting online document viewing behind a paywall; whether images are now free to view online was not confirmed (a third-party directory says images view free, copies paid). co.grafton.nh.us returned a bot-verification page to automated fetching on 2026-12-11."
+    mortgages:
+      name: "Grafton County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/grafton-disclaimer/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33011":
+    name: Hillsborough County
+    deeds:
+      name: "Hillsborough County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/hillsborough-county-disclaimer/"
+      access: free_search
+      note: "Link from NETR Online. Per third-party sources: AVA search is free, with a charge to print copies; online index reaches back to about 1952 (secondary source, not confirmed). Paid alternative: Fidlar Tapestry. nhdeeds.org returned an empty body to automated fetching, so terms not confirmed from the site."
+    mortgages:
+      name: "Hillsborough County Registry of Deeds - online search via nhdeeds.org (Fidlar AVA)"
+      url: "https://www.nhdeeds.org/hillsborough-county-disclaimer/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33013":
+    name: Merrimack County
+    deeds:
+      name: "Merrimack County Registry of Deeds - Landmark Web official records search"
+      url: "https://merrimackcountydeedsnh.com/landmarkweb/"
+      access: free_search
+      note: "Linked from the county FAQ (https://merrimackcounty.net/departments/register_of_deeds/faq.php), which mentions a small fee for copies. A third-party directory says the search lets the public view recorded documents without a subscription as of 2026-01-01, with an account needed only to order and pay for copies; not confirmed from the site, which returned HTTP 503 to automated fetching on 2026-12-11. Vendor inferred from the 'landmarkweb' path. Years online not confirmed. Not on nhdeeds.org or Tapestry per NETR."
+    mortgages:
+      name: "Merrimack County Registry of Deeds - Landmark Web official records search"
+      url: "https://merrimackcountydeedsnh.com/landmarkweb/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33015":
+    name: Rockingham County
+    deeds:
+      name: "Rockingham County Registry of Deeds - Fidlar AVA search"
+      url: "https://ava.fidlar.com/NHRockingham/AvaWeb/"
+      access: free_search
+      note: "Link from NETR Online ('Data Online'). AVA index search, images printed for a fee (AVA model in other NH registries); the site returned only a JavaScript loading shell to automated fetching, so free/no-login status and years online were not confirmed. Paid alternative: Fidlar Tapestry (https://www.nhdeeds.org/rockingham-county-tapestry/ describes name or book-page search)."
+    mortgages:
+      name: "Rockingham County Registry of Deeds - Fidlar AVA search"
+      url: "https://ava.fidlar.com/NHRockingham/AvaWeb/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33017":
+    name: Strafford County
+    deeds:
+      name: "Strafford County Registry of Deeds - online search via nhdeeds.org"
+      url: "https://www.nhdeeds.org/strafford-county-disclaimer/"
+      access: free_search
+      note: "Link from NETR Online ('Data Online'); a third-party directory lists it as a free search with free image viewing and paid copies. Vendor (presumably Fidlar AVA like the other nhdeeds.org registries), years online and fees not confirmed: nhdeeds.org returned an empty body to automated fetching. Paid alternative: Fidlar Tapestry."
+    mortgages:
+      name: "Strafford County Registry of Deeds - online search via nhdeeds.org"
+      url: "https://www.nhdeeds.org/strafford-county-disclaimer/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
+  "33019":
+    name: Sullivan County
+    deeds:
+      name: "Sullivan County Registry of Deeds - online search via nhdeeds.org"
+      url: "https://www.nhdeeds.org/sullivan-disclaimer/"
+      access: free_search
+      note: "Link from NETR Online ('Data Online'). Free access, vendor (presumably Fidlar AVA), years online and fees not confirmed: nhdeeds.org returned an empty body to automated fetching and no other source described this registry's search. Paid alternative: Fidlar Tapestry."
+    mortgages:
+      name: "Sullivan County Registry of Deeds - online search via nhdeeds.org"
+      url: "https://www.nhdeeds.org/sullivan-disclaimer/"
+      access: free_search
+      note: "Same registry index as deeds."
+    note: "Attachments, recorded judgments (RSA 524:13) and execution levies are recorded in this registry."
