@@ -1,0 +1,299 @@
+state: NV
+checked_on: '2026-12-11'
+note: 'Each of Nevada''s 16 counties and Carson City has an elected County Recorder that records deeds, deeds of trust and judgments; a judgment becomes a lien on real property in a county only when a certified abstract/transcript of it is recorded with that county''s recorder (NRS 17.150), so recorded judgment liens are in the recorder indexes, which are listed as the judgment source for every county. There is no statewide recorder index and no statewide trial-court case search: the Supreme Court/Court of Appeals public portal covers appellate cases only; Clark (Eighth JD) and Washoe (Second JD) district courts have their own portals (Washoe''s was down on the checked date), Las Vegas Justice Court has an anonymous case search, and no online case search was found for the rural district courts (Carson City''s is planned). nvcourts.gov returned HTTP 403 to automated fetching, so its pages were not read. County recorder URLs come from NETR Online''s Nevada county pages and were then opened
+  where reachable; several rural recorder sites refused or blocked automated fetching (noted per county). No free_bulk source for recorded instruments was found in any county; Clark County Assessor sales (free ArcGIS table, already loaded as nv.clark.property_sales) is the only free bulk deed-derived data. Repo already loads NV parcels for Clark, Washoe and Lyon and several Clark/Las Vegas/Henderson/Washoe lien-type lists (config/counties/32003|32019|32031.yaml, config/deeds, config/liens).'
+counties:
+  '32001':
+    name: Churchill County
+    deeds:
+      name: Churchill County Recorder - LandmarkWeb official records search
+      url: https://landmark.churchillcounty.org/landmarkweb
+      access: free_search
+      note: LandmarkWeb public search (accept-disclaimer page, no login shown) by name, document, book/page, parcel ID, record date range, document number and legal description. Years covered and whether images are free or fee-based not stated on the page; a 'Log On' link exists but searching did not appear to require it. No bulk download found.
+    mortgages:
+      name: Churchill County Recorder - LandmarkWeb official records search
+      url: https://landmark.churchillcounty.org/landmarkweb
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Churchill County Recorder - LandmarkWeb official records search
+      url: https://landmark.churchillcounty.org/landmarkweb
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32003':
+    name: Clark County
+    deeds:
+      name: Clark County Recorder - AcclaimWeb official records search
+      url: https://recorderecomm.clarkcountynv.gov/AcclaimWeb/
+      access: free_search
+      note: 'AcclaimWeb name search loads for a ''Guest'' with no login or captcha; search by name, parcel number, instrument number, document type, book/page, record date, total value and legal description. The Recorder''s ''our services'' page says ''a brief summary of recorded documents is available to search'' and ''Original records are NOT available to view on our website'' (copies are purchased), so the online source is an index, not images. Records date to 1909; online index start year not stated. Bulk: a 2020 Recorder fee schedule (files.clarkcountynv.gov/Recorder/FeeSchedule_2020.pdf, cited under NRS 239.052; seen only in a search snippet, the PDF returned HTTP 503 to fetching) lists paid daily/monthly FTP subscriptions for Official Records index and images - paid, current terms not confirmed. Free bulk deed data: the Clark County Assessor sales table published by the City of Las Vegas Office of GIS (ArcGIS ''AOSales_New'', countywide, grantor/grantee, price and recorder book/instrument
+        reference, no login) is a free_bulk derivative of recorded conveyances and is already loaded as nv.clark.property_sales; it is assessor data, not the recorder''s own index, and carries no mortgages or judgments.'
+    mortgages:
+      name: Clark County Recorder - AcclaimWeb official records search
+      url: https://recorderecomm.clarkcountynv.gov/AcclaimWeb/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder). Index only online; no free bulk source for deeds of trust found.
+    judgments:
+      name: Clark County Recorder - AcclaimWeb official records search
+      url: https://recorderecomm.clarkcountynv.gov/AcclaimWeb/
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. Court cases: the Eighth Judicial District Court portal (https://www.clarkcountycourts.us/portal, Tyler Odyssey, District Court records from 1990, sealed cases excluded) offers case status and filings; whether public search needs an account and what filings cost was not confirmed from the page (it links a ''how do I purchase court filings online'' guide). The court says it is taking over public access through ''a single portal with access to all case types''. Las Vegas Justice Court (civil/small claims under its limit) has an anonymous case search at https://lvjcpa.clarkcountynv.gov/Anonymous/default.aspx; coverage of civil cases not confirmed. No free bulk court judgment data found.'
+    note: 'Repo already loads for Clark: parcels (nv.clark.parcels, Las Vegas Valley only), Assessor sales as DEED instruments (nv.clark.property_sales), Treasurer delinquent taxes (nv.clark.delinquent_taxes_fy2026), and City of Las Vegas / Henderson lien-type lists (code enforcement, foreclosure notices 2020, abandoned property, short-term rentals, building permits).'
+  '32005':
+    name: Douglas County
+    deeds:
+      name: Douglas County Recorder - online recording search (Helion)
+      url: https://recorder-search.douglasnv.us/Recording
+      access: free_search
+      note: Public search site (Helion Software) behind an 'I Agree' disclaimer stating it 'is provided as a public service' and that 'Images from this website have not been certified', i.e. images are shown online as unofficial copies. The page rendered only a loading shell to automated fetching, so search fields, years covered and any image fees were not confirmed. No bulk download found.
+    mortgages:
+      name: Douglas County Recorder - online recording search (Helion)
+      url: https://recorder-search.douglasnv.us/Recording
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Douglas County Recorder - online recording search (Helion)
+      url: https://recorder-search.douglasnv.us/Recording
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32007':
+    name: Elko County
+    deeds:
+      name: Elko County Recorder - LandmarkWeb official records search
+      url: https://records.elkocountynv.net/Landmark
+      access: free_search
+      note: LandmarkWeb public search (accept-disclaimer page, no login shown) by name, document, book/page, consideration/tax stamp, parcel ID, record date range, document number, legal description, plus an alpha index. Years covered and whether images are free not stated. No bulk download found.
+    mortgages:
+      name: Elko County Recorder - LandmarkWeb official records search
+      url: https://records.elkocountynv.net/Landmark
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Elko County Recorder - LandmarkWeb official records search
+      url: https://records.elkocountynv.net/Landmark
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32009':
+    name: Esmeralda County
+    deeds:
+      name: Esmeralda County Recorder - Digital Research Room
+      url: http://recorder.accessesmeralda.com/DigitalResearchRoom/Disclaimer?returnUrl=%2FDigitalResearchRoom
+      access: free_search
+      note: Online Digital Research Room listed by NETR Online for the Esmeralda Auditor/Recorder. The site returned HTTP 503 to automated fetching on 2026-12-11, so free/no-login status, years and image access are NOT confirmed; access value assumed from the public disclaimer-style URL (the non-'Public' Digital Research Room variant, which White Pine labels as its open index search).
+    mortgages:
+      name: Esmeralda County Recorder - Digital Research Room
+      url: http://recorder.accessesmeralda.com/DigitalResearchRoom/Disclaimer?returnUrl=%2FDigitalResearchRoom
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Esmeralda County Recorder - Digital Research Room
+      url: http://recorder.accessesmeralda.com/DigitalResearchRoom/Disclaimer?returnUrl=%2FDigitalResearchRoom
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32011':
+    name: Eureka County
+    deeds:
+      name: Eureka County Recorder - Digital Research Room
+      url: https://recording.eurekacountynv.gov/DigitalResearchRoomPublic/
+      access: login
+      note: 'Listed by NETR Online. The site returned HTTP 403 to automated fetching on 2026-12-11 and was not tried another way. Access NOT confirmed: recorded as login because White Pine County, which runs the same Digital Research Room software, labels its ''DigitalResearchRoomPublic'' path ''Password Protected Record Index Search''. No bulk download found.'
+    mortgages:
+      name: Eureka County Recorder - Digital Research Room
+      url: https://recording.eurekacountynv.gov/DigitalResearchRoomPublic/
+      access: login
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Eureka County Recorder - Digital Research Room
+      url: https://recording.eurekacountynv.gov/DigitalResearchRoomPublic/
+      access: login
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32013':
+    name: Humboldt County
+    deeds:
+      name: Humboldt County Recorder - online index and images
+      url: https://www.humboldtcountynv.gov/197/Recorders-Office
+      access: free_search
+      note: The Recorder's page says indexes and images from 1996-01-01 are online, with 'hit-or-miss' coverage back to 1963, at recorder.humboldtcountynv.gov:8443; online images are unofficial copies marked 'COPY', official copies $1 per page. The search host refused the connection to automated fetching on 2026-12-11, so whether it needs an account or fee is NOT confirmed. No bulk download found.
+    mortgages:
+      name: Humboldt County Recorder - online index and images
+      url: https://www.humboldtcountynv.gov/197/Recorders-Office
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Humboldt County Recorder - online index and images
+      url: https://www.humboldtcountynv.gov/197/Recorders-Office
+      access: free_search
+      note: Same recorder index as deeds; the Recorder's page says it records and indexes judgments (judgment liens under NRS 17.150). No online case search found for this county's district court (no statewide trial-court case search exists); case records are by request to the county clerk.
+  '32015':
+    name: Lander County
+    deeds:
+      name: Lander County Recorder - Tyler Self-Service records search
+      url: https://selfservice.landercountynv.org/web/user/disclaimer
+      access: free_search
+      note: Tyler Technologies self-service search reached by clicking 'I Accept' on a disclaimer ('provided as a service to our customers'); no login or account fields shown. Years covered and image fees not stated. No bulk download found.
+    mortgages:
+      name: Lander County Recorder - Tyler Self-Service records search
+      url: https://selfservice.landercountynv.org/web/user/disclaimer
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Lander County Recorder - Tyler Self-Service records search
+      url: https://selfservice.landercountynv.org/web/user/disclaimer
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32017':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Recorder - Digital Research Room
+      url: https://recording.lincolncountynv.org:8443/DigitalResearchRoom/
+      access: free_search
+      note: Listed by NETR Online. The host refused the connection to automated fetching on 2026-12-11, so free/no-login status, years and images are NOT confirmed; access assumed from the non-'Public' Digital Research Room path (see Eureka/White Pine). No bulk download found.
+    mortgages:
+      name: Lincoln County Recorder - Digital Research Room
+      url: https://recording.lincolncountynv.org:8443/DigitalResearchRoom/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Lincoln County Recorder - Digital Research Room
+      url: https://recording.lincolncountynv.org:8443/DigitalResearchRoom/
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32019':
+    name: Lyon County
+    deeds:
+      name: Lyon County Recorder - Tyler Self-Service records search
+      url: https://records.lyon-county.org/web/user/disclaimer
+      access: free_search
+      note: Tyler Technologies self-service search reached by clicking 'I Accept' on a disclaimer; no login or account fields shown. Years covered and image fees not stated. No bulk download found.
+    mortgages:
+      name: Lyon County Recorder - Tyler Self-Service records search
+      url: https://records.lyon-county.org/web/user/disclaimer
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Lyon County Recorder - Tyler Self-Service records search
+      url: https://records.lyon-county.org/web/user/disclaimer
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+    note: Repo already loads Lyon County Assessor parcels (nv.lyon.parcels, county GIS MapServer).
+  '32021':
+    name: Mineral County
+    deeds:
+      name: Mineral County Recorder - Tyler Self-Service records search
+      url: https://records.mineralcountynv.us/web/user/disclaimer
+      access: free_search
+      note: Tyler Technologies self-service search reached by clicking 'I Accept' on a disclaimer; no login or account fields shown. Years covered and image fees not stated. No bulk download found.
+    mortgages:
+      name: Mineral County Recorder - Tyler Self-Service records search
+      url: https://records.mineralcountynv.us/web/user/disclaimer
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Mineral County Recorder - Tyler Self-Service records search
+      url: https://records.mineralcountynv.us/web/user/disclaimer
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32023':
+    name: Nye County
+    deeds:
+      name: Nye County Recorder - Tyler Self-Service records search
+      url: https://nyecountynv-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Listed by NETR Online. The site returned HTTP 403 to automated fetching on 2026-12-11 and was not tried another way; access NOT confirmed, assumed free_search because it is the same Tyler Self-Service disclaimer-page platform that Lyon, Lander and Mineral run without login.
+    mortgages:
+      name: Nye County Recorder - Tyler Self-Service records search
+      url: https://nyecountynv-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Nye County Recorder - Tyler Self-Service records search
+      url: https://nyecountynv-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32027':
+    name: Pershing County
+    deeds:
+      name: Pershing County Recorder - Tyler Self-Service records search
+      url: https://selfservice.pershingcountynv.gov/web/user/disclaimer
+      access: free_search
+      note: Listed by NETR Online. The site returned HTTP 503 to automated fetching on 2026-12-11; access NOT confirmed, assumed free_search because it is the same Tyler Self-Service disclaimer-page platform that Lyon, Lander and Mineral run without login.
+    mortgages:
+      name: Pershing County Recorder - Tyler Self-Service records search
+      url: https://selfservice.pershingcountynv.gov/web/user/disclaimer
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Pershing County Recorder - Tyler Self-Service records search
+      url: https://selfservice.pershingcountynv.gov/web/user/disclaimer
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32029':
+    name: Storey County
+    deeds:
+      name: Storey County Recorder - Tyler Self-Service records search
+      url: https://storeycountynv-web.tylerhost.net/web/
+      access: free_search
+      note: Listed by NETR Online. The site returned HTTP 403 to automated fetching on 2026-12-11 and was not tried another way; access NOT confirmed, assumed free_search because it is the same Tyler Self-Service platform that Lyon, Lander and Mineral run without login.
+    mortgages:
+      name: Storey County Recorder - Tyler Self-Service records search
+      url: https://storeycountynv-web.tylerhost.net/web/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Storey County Recorder - Tyler Self-Service records search
+      url: https://storeycountynv-web.tylerhost.net/web/
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32031':
+    name: Washoe County
+    deeds:
+      name: Washoe County Recorder - ICRIS self-service document search
+      url: https://icris.washoecounty.us/ssrecorder/user/disclaimer
+      access: login
+      note: Tyler self-service 'Document Search and Copies' (https://icris.washoecounty.us/ssrecorder/). The terms page says 'To view Official Records images, creating a free account is required' and 'Users must create an account to access digital records'; whether the index alone can be searched without an account was not confirmed. The terms prohibit automated tools, bots and scraping and require approval for bulk downloads; bulk/commercial use carries separate fees set by the Recorder (paid, terms not published on the page). No free bulk source found.
+    mortgages:
+      name: Washoe County Recorder - ICRIS self-service document search
+      url: https://icris.washoecounty.us/ssrecorder/user/disclaimer
+      access: login
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder). Same free-account requirement.
+    judgments:
+      name: Washoe County Recorder - ICRIS self-service document search
+      url: https://icris.washoecounty.us/ssrecorder/user/disclaimer
+      access: login
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. Court cases: the Second Judicial District Court''s Case & Calendar Inquiry (https://caseinfo.washoecourts.com/) is the court''s public case search, but the court''s home page said on 2026-12-11 that the portal ''remains down, with no current estimate on restoration'', and the portal returned HTTP 503; login/fee status not confirmed.'
+    note: Repo already loads Washoe Assessor parcels (nv.washoe.parcels, nightly open-data feature service) and the Treasurer's excess-proceeds list (nv.washoe.excess_proceeds).
+  '32033':
+    name: White Pine County
+    deeds:
+      name: White Pine County Recorder - Digital Research Room record index search
+      url: https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom
+      access: free_search
+      note: The Recorder's page (https://www.whitepinecounty.net/298/Recorder) links a 'Record Index Search' (this URL) and a separate 'Password Protected Record Index Search' (DigitalResearchRoomPublic); it does not state fees or years. The search host refused the connection to automated fetching on 2026-12-11, so free access is NOT confirmed. No bulk download found.
+    mortgages:
+      name: White Pine County Recorder - Digital Research Room record index search
+      url: https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: White Pine County Recorder - Digital Research Room record index search
+      url: https://recorder.whitepinecountynv.gov:444/DigitalResearchRoom
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. No online case search found for this county''s district court (no statewide trial-court case search exists); case records are by request to the county clerk.'
+  '32510':
+    name: Carson City
+    deeds:
+      name: Carson City Recorder - LandmarkWeb official records search
+      url: https://landmark.carsoncity.gov/LandmarkWeb/
+      access: free_search
+      note: LandmarkWeb public search (accept-disclaimer page, no login shown) by name, document, book/page, record date range, document number and legal description; 'Documents recorded before 1962 will not be available for online searching'. Whether images are free not stated. No bulk download found.
+    mortgages:
+      name: Carson City Recorder - LandmarkWeb official records search
+      url: https://landmark.carsoncity.gov/LandmarkWeb/
+      access: free_search
+      note: Same recorder index as deeds (deeds of trust are recorded with the county recorder).
+    judgments:
+      name: Carson City Recorder - LandmarkWeb official records search
+      url: https://landmark.carsoncity.gov/LandmarkWeb/
+      access: free_search
+      note: 'Same recorder index as deeds: a judgment is a lien on land only once an abstract/transcript is recorded with the county recorder (NRS 17.150), so judgment liens are searched here. Court cases: the First Judicial District Court has no online case search yet; a July 2026 local news report says a free public case portal is funded but its launch is delayed (expected within about 18 months). The Carson City clerk/court page returned HTTP 403 to automated fetching.'
+    note: Consolidated municipality (independent city), FIPS 32510.
