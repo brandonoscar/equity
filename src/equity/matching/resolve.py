@@ -2146,10 +2146,13 @@ STATES: dict[str, dict[str, Any]] = {
     "NE-COUNTIES": {"debtors": ["ne.dor.delinquent_real_property", "ne.dor.delinquent_taxpayers"],
                     "courts": FEDERAL_COURTS, "parcel_on_lien": True,
                     "owners": ["ne.cass.parcels", "ne.douglas.parcels", "ne.hall.parcels",
-                               "ne.lancaster.parcels", "ne.sarpy.parcels"]},
+                               "ne.lancaster.parcels", "ne.sarpy.parcels"],
+                    # Statewide last sales (prices, no names), keyed as these county rolls are.
+                    "deeds": ["ne.statewide.last_sale"]},
     "NE-DOUGLAS": {"debtors": ["ne.douglas.tax_liens", "ne.dor.delinquent_taxpayers"],
                    "owners": ["ne.douglas.parcels", "ne.sarpy.parcels"],
-                   "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+                   "parcel_on_lien": True, "courts": FEDERAL_COURTS,
+                   "deeds": ["ne.statewide.last_sale"]},
     # Colorado: federal tax and statutory (hospital, other) liens from the SOS UCC system;
     # UCC financing statements name debtors too but are not debts owed on a judgment or lien.
     # Lake County's tax lien sale list names the owner and the parcel. Douglas County
@@ -2162,7 +2165,7 @@ STATES: dict[str, dict[str, Any]] = {
            "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
-                     "co.douglas.property_sales"]},
+                     "co.douglas.property_sales", "co.statewide.last_sale"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
     # parties are interested parties, not debtors, so each parcel's owner stands in for the
@@ -2322,9 +2325,10 @@ STATES: dict[str, dict[str, Any]] = {
                       "mn.carver.parcels", "mn.goodhue.parcels", "mn.kandiyohi.parcels",
                       "mn.rice.parcels", "mn.scott.parcels", "mn.stearns.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
-           "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales"]},
+           "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
+                     "mn.statewide.last_sale"]},
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
-           "courts": FEDERAL_COURTS},
+           "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only).
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
@@ -2563,7 +2567,9 @@ STATES: dict[str, dict[str, Any]] = {
                        "nj.morris.sheriff_sales", "nj.passaic.sheriff_sales",
                        "nj.salem.sheriff_sales", "nj.union.sheriff_sales",
                    "nj.dol.wage_watchlist", "nj.dol.wall", "nj.north_bergen.tax_sale"],
-           "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS},
+           "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS,
+           # Every recorded deed's SR1A (price, transfer fee, lots; names published blank).
+           "deeds": ["nj.treasury.sr1a"]},
     "NJ-MONMOUTH": {"debtors": ["nj.dol.wage_watchlist", "nj.dol.wall"], "courts": FEDERAL_COURTS,
                     "owners": ["nj.monmouth.parcels"]},
     # Prince George's County MD owners (the county's property file; MD's statewide layer has no
@@ -2582,7 +2588,7 @@ STATES: dict[str, dict[str, Any]] = {
     "AZ-MARICOPA": {"debtors": ["az.maricopa.delinquent_tax_parcels",
                     "az.maricopa.unsold_tax_liens"],
                     "owners": ["az.maricopa.parcels"], "parcel_on_lien": True,
-                    "courts": FEDERAL_COURTS},
+                    "courts": FEDERAL_COURTS, "deeds": ["az.maricopa.last_sale"]},
     # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses. Grant
     # and Morgan County sheriff sale lists name the judgment defendants and the judgment.
     "IN": {"debtors": ["in.delaware.tax_sale", "in.delaware.tax_sale_results",

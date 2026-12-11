@@ -51,6 +51,7 @@ import re
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from functools import cache
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -505,25 +506,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
 
     # -- partitioning -------------------------------------------------------------------
     def county_of(self, attrs: Mapping[str, Any], layer: int = 0) -> County:
-        spec = self.config.county_spec(layer)
-        st = self.config.state
-        if "constant" in spec:
-            return county_by_fips(st, str(spec["constant"]))
-        raw = attrs.get(str(spec["field"]))
-        text = _text(raw)
-        if text is None:
-            raise KeyError("county field is empty")
-        fmt = spec["format"]
-        if fmt in ("fips3", "fips5", "int"):
-            return county_by_fips(st, text.split(".")[0])
-        if fmt == "name":
-            return county_by_name(st, text)
-        if fmt == "code_map":
-            code_map = {str(k): str(v) for k, v in spec["code_map"].items()}
-            if text not in code_map:
-                raise KeyError(f"county code {text!r} not in code_map")
-            return county_by_fips(st, code_map[text])
-        raise StateConfigError(f"unknown county format {fmt!r}")
+        return county_from_spec(self.config.state, self.config.county_spec(layer), attrs)
 
     def where(self, request: FetchRequest) -> str:
         """Partition clause, ANDed with the config's fixed filter when there is one."""
@@ -921,6 +904,38 @@ def adapter_for(cfg: StateConfig) -> type[StateParcelAdapter]:
             "__module__": __name__,
         },
     )
+
+
+def county_from_spec(state: str, spec: Mapping[str, Any], attrs: Mapping[str, Any]) -> County:
+    """The county a row of a parcel layer is in, read the way the layer's config `county`
+    spec says (constant, fips3 / fips5 / int, name or code_map). KeyError when the field is
+    empty or its code is not mapped."""
+    if "constant" in spec:
+        return county_by_fips(state, str(spec["constant"]))
+    text = _text(attrs.get(str(spec["field"])))
+    if text is None:
+        raise KeyError("county field is empty")
+    fmt = spec["format"]
+    if fmt in ("fips3", "fips5", "int"):
+        return county_by_fips(state, text.split(".")[0])
+    if fmt == "name":
+        return county_by_name(state, text)
+    if fmt == "code_map":
+        code_map = {str(k): str(v) for k, v in spec["code_map"].items()}
+        if text not in code_map:
+            raise KeyError(f"county code {text!r} not in code_map")
+        return county_by_fips(state, code_map[text])
+    raise StateConfigError(f"unknown county format {fmt!r}")
+
+
+@cache
+def parcel_config(source_id: str) -> StateConfig:
+    """The parcel layer config (config/states or config/counties) whose source_id this is."""
+    for path in config_paths():
+        cfg = load_config(path)
+        if cfg.source_id == source_id:
+            return cfg
+    raise StateConfigError(f"no parcel layer config has source_id {source_id!r}")
 
 
 def config_paths(*dirs: Path) -> list[Path]:

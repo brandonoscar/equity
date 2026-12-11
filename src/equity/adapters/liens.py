@@ -129,7 +129,12 @@ Config keys:
                       in the page or document text (html, pdf) is put in `field` on every row
   select              optional field list: fetch only these (keeps free text out)
   date_field          the lien date (docketed / filed); rows without it are skipped
-  partition           year (default) or month windows on date_field, from first_year
+  partition           year (default) or month windows on date_field, from first_year; or,
+                      arcgis only, oid: windows of oid_window (default 2000) object ids
+                      (the first order_by field) from the layer's lowest to its highest id,
+                      for a layer whose date field is unindexed text, where a date window
+                      pages by offset over a full scan (MassGIS took about 50 seconds a
+                      page at offset 5,000 on 2026-12-10; an id window about 2)
   uid                 field (or list of fields joined with '-') unique within the dataset
   doc_type            instrument doc_type (JUDGMENT_LIEN, TAX_LIEN_STATE, ...), or
                       {field, map: {VALUE: DOC_TYPE}, default} to map a row's value
@@ -179,6 +184,11 @@ Config keys:
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
+  county_from         optional source_id of a parcel layer config (config/states or
+                      config/counties): the row's county is read from the same field, the
+                      same way (fips3, code_map, ...), as that layer reads it, so a list cut
+                      from the layer (its last-sale columns) keys lots exactly as the layer
+                      does; the field must be in `select`
   skip_names          name values that are separators, not parties (e.g. AND/OR)
   extra_pii           more fields pseudonymized in recorded fixtures (e.g. an apartment address)
   link_from           file apis: {page, pattern}: the file's address changes with each issue
@@ -237,7 +247,12 @@ from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, p
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.sale_listings import PARSERS, json_rows
 from equity.adapters.socrata import SocrataQuery, fetch_all
-from equity.adapters.state_parcels import norm_parcel_id, normalized_address
+from equity.adapters.state_parcels import (
+    county_from_spec,
+    norm_parcel_id,
+    normalized_address,
+    parcel_config,
+)
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
@@ -320,8 +335,10 @@ def load_lien_config(path: Path) -> LienConfig:
     missing = [k for k in need if k not in data]
     if missing:
         raise LienConfigError(f"{path.name}: missing {missing}")
-    if data.get("partition", "year") not in ("year", "month", "none"):
-        raise LienConfigError(f"{path.name}: partition must be year or month")
+    if data.get("partition", "year") not in ("year", "month", "none", "oid"):
+        raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
+    if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
+        raise LienConfigError(f"{path.name}: partition oid needs api arcgis and layer_url")
     kind = (data.get("parcel") or {}).get("kind")
     if kind not in (None, "nyc_bbl", "nyc_bbl10", "pin"):
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
@@ -925,6 +942,9 @@ class LienAdapter(Adapter):
         if self.api in FILE_APIS or self.config.get("single_partition"):
             yield {"file": "all"}  # one file or dataset, replaced in full each update
             return
+        if self.api == "arcgis" and self.config.get("partition") == "oid":
+            yield from self.oid_windows()
+            return
         first = int(self.config.get("first_year", 1990))
         last = datetime.now(UTC).year
         for y in range(first, last + 1):
@@ -935,6 +955,24 @@ class LienAdapter(Adapter):
             else:
                 yield {"from": f"{y}-01-01", "to": f"{y + 1}-01-01"}
 
+    def oid_windows(self) -> Iterator[dict[str, str]]:
+        """Half-open object id windows covering the layer (partition: oid)."""
+        oid = str((self.config.get("order_by") or ["OBJECTID"])[0])
+        stats = json.dumps([
+            {"statisticType": "min", "onStatisticField": oid, "outStatisticFieldName": "lo"},
+            {"statisticType": "max", "onStatisticField": oid, "outStatisticFieldName": "hi"},
+        ])  # fmt: skip
+        body = get_json(self.client, str(self.config["layer_url"]) + "/query",
+                        {"where": self.config.get("where") or "1=1", "outStatistics": stats,
+                         "f": "json"})  # fmt: skip
+        feats = body.get("features") or [{}]
+        attrs = {str(k).lower(): v for k, v in (feats[0].get("attributes") or {}).items()}
+        if attrs.get("lo") is None or attrs.get("hi") is None:
+            raise LienConfigError(f"{self.source_id}: no object id range: {body}")
+        step = int(self.config.get("oid_window", 2000))
+        for start in range(int(attrs["lo"]), int(attrs["hi"]) + 1, step):
+            yield {"oid_min": str(start), "oid_max": str(start + step)}
+
     @property
     def ckan(self) -> bool:
         return self.api == "ckan"
@@ -942,7 +980,11 @@ class LienAdapter(Adapter):
     def where(self, params: Mapping[str, str]) -> str:
         clauses = [f"({self.config['where']})"] if self.config.get("where") else []
         f = self.config["date_field"]
-        if "from" in params and self.api == "arcgis":
+        if "oid_min" in params and self.api == "arcgis":
+            oid = str((self.config.get("order_by") or ["OBJECTID"])[0])
+            first, end = int(params["oid_min"]), int(params["oid_max"])
+            clauses.append(f"{oid} >= {first} AND {oid} < {end}")
+        elif "from" in params and self.api == "arcgis":
             lo, hi = (
                 (f"'{params['from']}'", f"'{params['to']}'")
                 if self.config.get("date_is_text")
@@ -1426,6 +1468,13 @@ class LienAdapter(Adapter):
             hit = BOROUGHS.get(str(row.get(spec["field"]) or "")[:1])
             if hit:
                 return hit[0]
+        layer = self.config.get("county_from")
+        if layer:
+            cfg = parcel_config(str(layer))
+            try:
+                return county_from_spec(cfg.state, cfg.county_spec(0), row).fips5
+            except KeyError:
+                pass  # no county field or an unmapped code: no county, so no lot
         field = self.config.get("county_name_field")
         if field:
             name = str(row.get(field) or "").strip()

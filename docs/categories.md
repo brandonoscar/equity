@@ -16,7 +16,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 8 | `overpaid_property_taxes` Overpaid property taxes | yes | 9 | 4 | 4 | — |
 | 9 | `mechanics_liens` Mechanic's liens | no source yet | 0 | 0 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
-| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 67 | 24 | 2 | — |
+| 11 | `fraudulent_transfers` Fraudulent transfers | yes | 73 | 27 | 2 | — |
 | 12 | `abandoned_property` Abandoned or vacant property | yes | 59 | 20 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
@@ -145,8 +145,8 @@ A deed out of the debtor's name recorded after a debt against the debtor (a reas
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `ct.cama.sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or`, `il.cook.sales`, `il.ptax.transfers`, `in.st_joseph.transfer_history` and 16 more | AL, CO, CT, FL, IL, IN, MD, MI, MN, NY, OH, PA, TN, TX, UT, VA, VT |
-| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or` and 54 more | AL, CO, CT, DC, FL, IL, IN, MD, MI, MN, NE, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, VA, VT, WA |
+| `matcher_transfer_after_debt` | transfer_flag | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `az.maricopa.last_sale`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.statewide.last_sale`, `ct.cama.sales`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.putnam.or`, `il.cook.sales` and 22 more | AL, AZ, CO, CT, FL, IL, IN, MA, MD, MI, MN, NE, NJ, NY, OH, PA, TN, TX, UT, VA, VT |
+| `lead_deeds_after_debt` | lead_column | ok | `al.houston.last_deed`, `al.lauderdale.last_deed`, `al.madison.last_deed`, `az.maricopa.last_sale`, `co.adams.property_sales`, `co.denver.property_sales`, `co.douglas.property_sales`, `co.statewide.last_sale`, `co.weld.property_sales`, `ct.cama.sales`, `dc.otr.property_sales`, `fl.hernando.or` and 59 more | AL, AZ, CO, CT, DC, FL, IL, IN, MA, MD, MI, MN, NE, NV, NY, OH, OK, OR, PA, SC, TN, TX, UT, VA, VT, WA |
 
 The objective transfer facts (deed_days_after_judgment, grantee_shares_mailing_address, grantor_holds_grantee_registry_role, grantee_company_age_days) are in derived_fact.parquet, not the search index; per debtor, `uv run python -m equity.forensic --badges <ref>` lists them with the deed badges.
 
