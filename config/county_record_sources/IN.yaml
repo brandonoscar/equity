@@ -1,0 +1,1091 @@
+state: IN
+checked_on: 2026-12-10
+note: "Indiana has 92 counties. Deeds and mortgages are recorded with each elected county recorder; there is no statewide recorder index. Recorders publish online through private vendors: Doxpop (account needed; limited no-cost use, subscriptions for volume and images) and Fidlar Technologies (Tapestry pay-per-search by credit card, Laredo monthly subscription), plus a few others (Lake: Onyx-run lcrecorder.com; Orange: DataPitStop). A free index-only Fidlar Direct Search is offered in a few counties (Allen, Porter, Wabash; Marion unconfirmed). Civil money judgments are entered by the circuit court clerk; under IC 34-55-9-2 a final money judgment is a lien on the debtor's real estate in the county where it is entered and indexed in the judgment docket (another county needs a certified copy filed with that county's clerk; lien lasts 10 years per secondary sources), so judgment liens are in the court system, not the recorder index. All 92 counties' trial courts use the state's Odyssey case management system (reported complete in 2021 by The Indiana Lawyer), searchable free on MyCase. Free bulk worth loading: the DLGF sales disclosure form (SDF) files on STATS Indiana (every reported sale, with buyer/seller names, parcel numbers, price and conveyance date) - a proxy for deed transfers, not the recorded deed. Court bulk data exists only by approved application and per-case fee. Per-county vendor assignments come mostly from county recorder pages and deeds.com's recorder directory (third party, links checked November 2026); WebSearch budget ran out mid-research, so several small counties are none_found or unconfirmed as noted. Searches were not run on any vendor portal; no account was created."
+statewide:
+  deeds:
+    name: "Indiana DLGF sales disclosure form (SDF) data - STATS Indiana annual downloads"
+    url: "https://www.stats.indiana.edu/topic/sdf.asp"
+    access: free_bulk
+    note: "Not the recorded deed: the Form 46021 sales disclosure that must be filed with the county auditor for any conveyance of real property for valuable consideration (IC 6-1.1-5.5), compiled by the Dept. of Local Government Finance. Free ZIP downloads, no login: https://www.stats.indiana.edu/sdfdata/SDF_2026.zip (cumulative current year, updated weekly on Fridays; the 2026 file was 32 MB, last modified 2026-12-04, 121,500 sales) and SDF_2021.zip-SDF_2025.zip (current layout: tab-delimited, UTF-16, files SALEDISC, SALEPARCEL, SALECONTAC, SDISCADDAR, SDISCADDCI plus a metadata xlsx); SDF_View_CSV_2008.zip-SDF_View_CSV_2020.zip (legacy pipe-delimited, 2008 from July). Fields seen in the 2026 file: county, parcel number, property and mailing addresses, legal description, conveyance date, sale price, flags for quitclaim, sheriff sale, short sale, land contract, partial interest, buyer loan/mortgage loan/seller financing, homestead, assessed values, and contacts by type (buyer, seller, preparer) with names and addresses (phone numbers restricted by IC 6-1.1-5.5-3(d)). No recorder instrument number or book/page. Coverage varies by county and month (counties upload to DLGF; the 2026 file held 87 distinct county-name spellings). Transfers without consideration (gifts, many quitclaims) are not required to file. DLGF also runs a free one-at-a-time search of post-2008-07-01 disclosures at https://gatewaysdf.ifionline.org/Search.aspx. The source of record for deeds is each county recorder (county entries below)."
+  judgments:
+    name: "Indiana Judicial Branch - MyCase public case search (Odyssey, all 92 counties)"
+    url: "https://public.courts.in.gov/mycase"
+    access: free_search
+    note: "mycase.in.gov: free public search of non-confidential cases from courts on the state's Odyssey case management system, which covers the circuit and superior courts of all 92 counties (rollout reported complete in 2021); some city/town courts may not be on Odyssey. No login for public search (attorney/party accounts see more); case summaries, parties, chronological case summary and judgments, with many civil orders viewable as documents; older converted cases may lack documents. The courts' help page (https://www.in.gov/courts/help/mycase/) says a CAPTCHA may appear after searches, more often with frequent searching, to prevent data mining, and that MyCase is not the official record. Judgment liens arise from entry in the clerk's judgment docket (IC 34-55-9-2), which in Odyssey counties is kept in the same system. Bulk: the Office of Judicial Administration releases bulk Odyssey data only on an approved application and signed user agreement (Admin. Rule 9(F)), at $0.01 per closed case and $0.10 per open/new case by file drop (https://www.in.gov/courts/iocs/statistics/bulk-data/), and prohibits further bulk redistribution - not free bulk. Doxpop also sells court and judgment searches for some counties (paid, county list not confirmed)."
+counties:
+  "18001":
+    name: Adams County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Index searchable online from 1990 by name, document number, plat, lot and section-township-range, not by parcel or address (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page linked from deeds.com: https://www.co.adams.in.us/185/Recorders-Office. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18003":
+    name: Allen County
+    deeds:
+      name: "Allen County Recorder - Free Data Search (Fidlar Direct Search, data only)"
+      url: "https://inallen.fidlar.com/INAllen/DirectSearch/#/search"
+      access: free_search
+      note: "The recorder's page (https://www.allencountyrecorder.us/searching-and-printing-documents) offers Laredo (monthly subscription), Tapestry ($8.75-$8.95 per search, $1/printed page), a Recorder Portal, and a Free Data Search 'for data only, no images' where names must be entered exactly as on the document. Data and documents online from 1970-01-01, some earlier records; new documents usually online within 24 hours. The Direct Search app loaded on 2026-12-10 (its code includes reCAPTCHA v3 and a card-payment dialog); no search was run."
+    mortgages:
+      name: "Allen County Recorder - Free Data Search (Fidlar Direct Search, data only)"
+      url: "https://inallen.fidlar.com/INAllen/DirectSearch/#/search"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18005":
+    name: Bartholomew County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Indexed back to January 1963; Doxpop plans range from no-cost access for individual citizens to full-featured paid plans (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://bartholomew.in.gov/recorder.html. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18007":
+    name: Benton County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Deeds and easements indexed and scanned from April 1977; online access requires creating an account (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder). Mortgages indexed and scanned from 1992 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026)."
+  "18009":
+    name: Blackford County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Not confirmed: the county recorder page (https://www.blackfordcounty.com/213/Recorder) mentions no online search; Doxpop's web app bundle lists a Blackford 'manual index' (historical index books), and a third-party directory lists a paid-subscription recorded-document search. Coverage not confirmed. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18011":
+    name: Boone County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "County Records Lookup page (https://boonecounty.in.gov/Offices/Recorder/Records-Lookup) says the county partnered with Doxpop; online index back to January 1988 for deeds. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder). Online index back to January 1989 for documents other than deeds (county Records Lookup page)."
+  "18013":
+    name: Brown County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com; the county recorder page (https://www.browncounty-in.gov/172/Recorder) shows no search details in its static HTML. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18015":
+    name: Carroll County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Over 72,500 back-loaded documents available through Doxpop (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18017":
+    name: Cass County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Laredo images from 1982-01-01; Tapestry pay-per-search by credit card, no user agreement (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.in.gov/counties/cass/departments/recorders-office/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18019":
+    name: Clark County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Tapestry link per deeds.com; county page: https://co.clark.in.us/index.php/clark-county-indiana-government/clark-county-indiana-recorder-s-office. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18021":
+    name: Clay County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county recorder page (https://www.in.gov/counties/clay/county-offices/county-recorder/) mentions no online search. A Fidlar host for the county (inclay.fidlar.com) exists but answered 403/404; Tapestry may cover the county but this was not confirmed."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18023":
+    name: Clinton County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Not confirmed: the county recorder page (https://clintonco.com/recorder/) mentions no online search; Doxpop's web app bundle lists a Clinton 'manual index' (historical index books). Coverage not confirmed. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18025":
+    name: Crawford County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county site (https://www.in.gov/counties/crawford/offices/recorder) mentions no online recorder search (only a clerk document-request portal)."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18027":
+    name: Daviess County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Online viewing of deed records from April 1957 and all deed index books; residents get six free searches a month, businesses pay a usage subscription (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.daviess.org/1245/Recorders-Office. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder). Mortgage and miscellaneous records online from January 1991 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026)."
+  "18029":
+    name: Dearborn County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Recorded documents from 2000 forward searchable online; back-indexing of prior deeds under way (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18031":
+    name: Decatur County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Online index covers documents filed from January 1994 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://decaturcounty.in.gov/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18033":
+    name: DeKalb County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "County page (https://www.co.dekalb.in.us/department/index.php?structureid=30) lists Tapestry (data and documents, charged per search) and Laredo (account, set up with the recorder). A Fidlar Direct Search page also loads at https://indekalb.fidlar.com/INDeKalb/DirectSearch/ but the county does not link it; whether it is free was not confirmed. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18035":
+    name: Delaware County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "County page (https://delawarecounty.in.gov/access-recorders-documents-online/): Tapestry $6.95 per index/image search, printed pages $1.50 first and $1.25 each additional; Laredo monthly subscription ($50-$250 a month per deeds.com). Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18037":
+    name: Dubois County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Laredo by the minute from $30 a month; Tapestry $8.95 per search plus $1 per printed page; searches free at the office terminals (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop's app also lists a Dubois historical 'manual index'. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18039":
+    name: Elkhart County
+    deeds:
+      name: "Elkhart County Recorder (vendor not confirmed)"
+      url: "https://elkhartcounty.com/en/all-departments/recorder/"
+      access: none_found
+      note: "No online search of the county recorder found. elkhartcounty.com returned HTTP 403 to automated fetching on 2026-12-10 (not retried another way), and deeds.com lists no online search. A Fidlar host for the county (inelkhart.fidlar.com) exists but answered 403/404, so Tapestry/Laredo is likely but not confirmed."
+    mortgages:
+      name: "Elkhart County Recorder (vendor not confirmed)"
+      url: "https://elkhartcounty.com/en/all-departments/recorder/"
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18041":
+    name: Fayette County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Index and scanned images online from January 1994; free Doxpop Property Watch alerts for residents (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://co.fayette.in.us/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18043":
+    name: Floyd County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "County page (https://www.in.gov/counties/floyd/department/recorder/online-records-search/): Tapestry $8.95 per search plus $1 per printed page; Laredo plans from $30 a month. Indexed images of all deeds from 1783 (land grants) to present. A Fidlar Direct Search page also loads at https://infloyd.fidlar.com/INFloyd/DirectSearch/ but the county page does not link it; whether it is free was not confirmed. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18045":
+    name: Fountain County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com; county recorder page URL from deeds.com returned 404 on 2026-12-10. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18047":
+    name: Franklin County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Deeds indexed back to 1940, easements/miscellaneous to 1980 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder). Mortgages indexed back to 1990 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026)."
+  "18049":
+    name: Fulton County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "deeds.com links Fidlar's landrecords.net (Tapestry/Laredo); no county recorder page found to confirm. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18051":
+    name: Gibson County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Tapestry $8.75 per search by credit card, or a Laredo subscription through the recorder (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://gibsoncounty-in.gov/recorder/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18053":
+    name: Grant County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Tapestry per search by credit card (viewing included, printing extra); Laredo account packages (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.in.gov/counties/grant/county-offices/recorder/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18055":
+    name: Greene County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Data and documents from January 1993 online via Laredo and Tapestry; deeds.com says a free service offers basic data, but no free search link was found on the county page (https://www.co.greene.in.us/department/index.php?structureid=14). Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18057":
+    name: Hamilton County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "County page (https://www.hamiltoncounty.in.gov/534/Search-Recorded-Documents): Laredo Anywhere monthly subscription ($1 per printed page) and Tapestry ($8.75 per search, $1 per printed page, no user agreement); historical deed indexes 1870-1963 online; new documents usually online within 24 hours. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18059":
+    name: Hancock County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "County page (https://www.hancockin.gov/269/Recorder): Doxpop requires an account but allows a certain number of free document searches. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18061":
+    name: Harrison County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Tapestry or Laredo with charges; fee list posted by the county (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.in.gov/counties/harrison/departments/recorders-office/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18063":
+    name: Hendricks County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "County recorder page (https://www.co.hendricks.in.us/department/index.php?structureid=20) links doxpop.com. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18065":
+    name: Henry County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Laredo subscriptions through the recorder; Tapestry for occasional access; free Property Fraud Alert (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://henrycounty.in.gov/191/Recorders-Office. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18067":
+    name: Howard County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "County page (https://www.in.gov/counties/howard/departments/recorder/online-records-search/): Tapestry EON $8.75 per search plus $1 per page; Laredo $60-$300 a month by minutes with escrow; images and index from 1961-01-01, deed images and index from 1923. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18069":
+    name: Huntington County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Tapestry (pay-as-you-go) and Laredo (monthly) per deeds.com; the county recorder pages it links returned 404 on 2026-12-10. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18071":
+    name: Jackson County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "deeds.com links Fidlar's landrecords.net; office does not search for customers (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.jacksoncounty.in.gov/government/departments_i-z/recorder/index.php. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18073":
+    name: Jasper County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Laredo account subscription: search by name, date, document type/number, parcel number (from 2000) and legal description, back to 1963 with images; deeds back-indexed to 1884 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder). Mortgages back-indexed to 1963 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026)."
+  "18075":
+    name: Jay County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "http://www.doxpop.com/prod/recorder"
+      access: login
+      note: "Doxpop recorder link per deeds.com. County page: https://www.in.gov/counties/jay/departments/recorders-office/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "http://www.doxpop.com/prod/recorder"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18077":
+    name: Jefferson County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Deeds, mortgages, releases and miscellaneous records searchable online back to 1993; low-volume searching and viewing at no cost, high-volume and downloadable images fee-based (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://jeffersoncounty.in.gov/262/Recorders-Office. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18079":
+    name: Jennings County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Back-indexed 30 years on deeds, mortgages and releases (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18081":
+    name: Johnson County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "County page (https://johnsoncounty.in.gov/department/index.php?structureid=45) links Tapestry; Laredo plans $60-$300 a month plus $1 per printed image under a license agreement with escrow (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18083":
+    name: Knox County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county recorder page (https://knoxcounty.in.gov/county-departments/recorder) mentions no online search (it lists an in-office name search fee of $7 and a free Property Fraud Alert)."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18085":
+    name: Kosciusko County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com; the county page links Property Watch and Equity Protect fraud alerts. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18087":
+    name: LaGrange County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Deed records back to 1832; Tapestry pay-as-you-go and Laredo Anywhere monthly (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18089":
+    name: Lake County
+    deeds:
+      name: "Lake County Recorder online records (Onyx Electronics)"
+      url: "https://www.lcrecorder.com/"
+      access: login
+      note: "The county recorder page (https://lakecountyin.gov/departments/recorder) links 'Search Public Records' at lcrecorder.com, a site run with Onyx Electronics that asks users to log in or register before searching; documents are purchased online ($1 per page plus a $3 admin fee per order per deeds.com). Whether registration is free and what the index covers were not confirmed (no account created)."
+    mortgages:
+      name: "Lake County Recorder online records (Onyx Electronics)"
+      url: "https://www.lcrecorder.com/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18091":
+    name: LaPorte County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Laredo subscription and Tapestry public access (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://laporteco.in.gov/departments-online/county-recorder/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18093":
+    name: Lawrence County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Records from 1994-12-01 searchable on Doxpop; name search only (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://lawrencecounty.in.gov/198/Recorder. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18095":
+    name: Madison County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "County page (https://www.madisoncounty.in.gov/search-print): Laredo subscription under a user agreement and Tapestry 24-hour search; deed images 1823 to present, full index 1900 to present; public terminals in the office. A search result snippet mentioned a free data-only search, but no free link was found on the page on 2026-12-10. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18097":
+    name: Marion County
+    deeds:
+      name: "Marion County Recorder - Fidlar Direct Search (index)"
+      url: "https://inmarion.fidlar.com/INMarion/DirectSearch/"
+      access: free_search
+      note: "Not confirmed. indy.gov recorder pages are JavaScript-rendered and could not be read on 2026-12-10, and deeds.com has no entry. A Fidlar Direct Search app for Marion County loads at this URL with no login; in Allen, Porter and Wabash counties the same product is described by the county as a free index-only search (no images). Whether Marion's is free, its date coverage, and whether Marion also uses Tapestry/Laredo were not confirmed."
+    mortgages:
+      name: "Marion County Recorder - Fidlar Direct Search (index)"
+      url: "https://inmarion.fidlar.com/INMarion/DirectSearch/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18099":
+    name: Marshall County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Digitized with indexing complete back to 1960; public computers in the office (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.co.marshall.in.us/department/index.php?structureid=23. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18101":
+    name: Martin County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "County page (https://www.in.gov/counties/martin/government/recorder/) says online documents can be viewed on Doxpop. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18103":
+    name: Miami County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "County Land Records page (https://www.miamicountyin.gov/468/Land-Records): Tapestry $8.75 per search; Laredo under a Fidlar end-user agreement; deed database indexed back to 1888. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18105":
+    name: Monroe County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod"
+      access: login
+      note: "Documents older than January 1991 can be requested from the office and are usually online the next morning (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18107":
+    name: Montgomery County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com; older deeds (1800s) viewable in person. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18109":
+    name: Morgan County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com (view/print for a fee); public computers in the office. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18111":
+    name: Newton County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18113":
+    name: Noble County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Laredo (monthly) and Tapestry (occasional) per deeds.com. County page: https://www.in.gov/counties/noble/recorder/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18115":
+    name: Ohio County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com. County page: https://ohiocountyin.gov/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18117":
+    name: Orange County
+    deeds:
+      name: "Orange County Recorder via DataPitStop"
+      url: "https://recorder-orange.datapitstop.us/"
+      access: login
+      note: "The county recorder site (http://recorder.orangecounty59.us) redirects to recorder-orange.datapitstop.us, a DataPitStop portal with a login page; fees, account terms and date coverage were not confirmed (no account created). A Fidlar host for the county (inorange.fidlar.com) also exists but was not confirmed as in use."
+    mortgages:
+      name: "Orange County Recorder via DataPitStop"
+      url: "https://recorder-orange.datapitstop.us/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18119":
+    name: Owen County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Tapestry pay-per-search and Laredo subscription from $70 a month; certified copies not online; more than 3 documents or names needs a public records request form (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18121":
+    name: Parke County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Not confirmed: the county recorder page (https://www.in.gov/counties/parke/recorder/) mentions no online search; Doxpop's web app bundle lists a Parke 'manual index' (historical index books). Coverage not confirmed. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18123":
+    name: Perry County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Tapestry per search plus $1 per printed page; Laredo $60-$280 a month (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://perrycounty.in.gov/recorders-office/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18125":
+    name: Pike County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county recorder pages (https://www.pikecounty.in.gov/department/index.php?structureid=16) mention no online search. A Fidlar host for the county (inpike.fidlar.com) exists but answered 403/404; not confirmed as in use."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18127":
+    name: Porter County
+    deeds:
+      name: "Porter County Recorder - Direct Search (Fidlar, index only)"
+      url: "https://inporter.fidlar.com/INPorter/DirectSearch/"
+      access: free_search
+      note: "County Record Searches page (https://www.portercountyin.gov/1897/Record-Searches): Direct Search is 'a free service for people who are searching for basic recording information'; at least one field required; data is 7 days delayed from recording (https://www.portercountyin.gov/1898/Direct-Search). Images through Tapestry (charge per search) or Laredo (account). No search was run."
+    mortgages:
+      name: "Porter County Recorder - Direct Search (Fidlar, index only)"
+      url: "https://inporter.fidlar.com/INPorter/DirectSearch/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18129":
+    name: Posey County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Laredo monthly; Tapestry $5.95 per search; $1 per printed page (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.poseycountyin.gov/county-offices/recorders-office/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/Default.aspx"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18131":
+    name: Pulaski County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com. County page: https://pulaskionline.org/department/recorders-office/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18133":
+    name: Putnam County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county recorder page (https://co.putnam.in.us/recorders-office) mentions no online search; deeds.com lists none."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18135":
+    name: Randolph County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Documents from mid-1993 searchable on Doxpop, images previewable from mid-2003 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.in.gov/counties/randolph/departments/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18137":
+    name: Ripley County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county recorder page (https://ripleycounty.in.gov/recorder/) mentions no online search; copies by request at $1 per page."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18139":
+    name: Rush County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com. County page: https://rushcounty.in.gov/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18141":
+    name: St. Joseph County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "deeds.com describes a free limited-data search plus Laredo and Tapestry, but its free-search link (https://instjoseph.fidlar.com/INStJoseph/DirectSearch/) returned 404 on 2026-12-10, and the county site (https://www.sjcindiana.gov/229/Recorder) returned HTTP 403 to automated fetching (not retried another way). Paid Tapestry access taken from deeds.com, not confirmed on the county site. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18143":
+    name: Scott County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Recorded documents from 1982-03-15 online; basic information free, detailed information and images fee-based; historical indexing uploaded weekly (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18145":
+    name: Shelby County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com; county copy-request info notes the Doxpop fee is collected through its website. County page: https://www.in.gov/counties/shelby/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18147":
+    name: Spencer County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Tapestry about $8.95 per index/image search plus $1 per printed page; Laredo from $50 a month (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County Tapestry page: https://www.in.gov/counties/spencer/departments/county-recorder/tapestry. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18149":
+    name: Starke County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "County page (https://starke.in.gov/annex-1/recorder/) links Laredo and Tapestry; documents scanned back to 1850, deeds indexed back to 1967, miscellaneous to 1961. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder). Mortgages back-indexed to 1997 (county page)."
+  "18151":
+    name: Steuben County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com. County page: https://www.co.steuben.in.us/departments/recorder/index.php. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18153":
+    name: Sullivan County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com; free Property Watch. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18155":
+    name: Switzerland County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Doxpop link per deeds.com. County page: https://www.in.gov/counties/switzerland/departments-f-z/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18157":
+    name: Tippecanoe County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Laredo (monthly, signed user agreement) and Tapestry $8.95 per search (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.tippecanoe.in.gov/343/Recorder. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18159":
+    name: Tipton County
+    deeds:
+      access: none_found
+      note: "No online search of the county recorder found. The county recorder page (https://www.tiptongov.com/county/department/index.php?structureid=40) mentions no online search (it returned 403 to WebFetch but loaded by plain HTTP); deeds.com lists none."
+    mortgages:
+      access: none_found
+      note: "Same recorder as deeds; no online search found."
+  "18161":
+    name: Union County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Remote access to records from 1998 through Doxpop (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.in.gov/counties/union/departments/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18163":
+    name: Vanderburgh County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Free search on terminals in the Civic Center office; Tapestry per search by credit card; Laredo monthly with escrow; bulk users charged per page and per indexed document under county ordinance chapter 2.86 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Bulk terms not confirmed. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18165":
+    name: Vermillion County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "http://www.doxpop.com/prod/recorder/"
+      access: login
+      note: "Doxpop recorder link per deeds.com. County page: https://www.vermilliongov.us/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "http://www.doxpop.com/prod/recorder/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18167":
+    name: Vigo County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "County recorder page (https://www.vigocounty.in.gov/department/index.php?structureid=10) says the office partnered with Doxpop to provide document images and index information online; free Property Watch. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18169":
+    name: Wabash County
+    deeds:
+      name: "Wabash County Recorder - Records Search Only (Fidlar Direct Search)"
+      url: "https://inwabash.fidlar.com/INWabash/DirectSearch/#/"
+      access: free_search
+      note: "County page (https://www.in.gov/counties/wabash/departments/recorder/): Tapestry and Laredo are paid searches with images; 'RECORDS SEARCH ONLY' is free, names must be entered exactly as on the document, and it shows only that a document was filed, its recording date and document number. No search was run."
+    mortgages:
+      name: "Wabash County Recorder - Records Search Only (Fidlar Direct Search)"
+      url: "https://inwabash.fidlar.com/INWabash/DirectSearch/#/"
+      access: free_search
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18171":
+    name: Warren County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Tapestry link per deeds.com; county page: https://www.warrencounty.in.gov/government/offices/recorder.php. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18173":
+    name: Warrick County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Laredo account set up by calling the office; Tapestry link per deeds.com. County page: https://www.warrickcounty.gov/recorder. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18175":
+    name: Washington County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Paid Tapestry (per search) and Laredo (account) per deeds.com. County page: https://washingtoncounty.in.gov/government/land_and_property/washington_county_recorder.php. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18177":
+    name: Wayne County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/in/recorder/"
+      access: login
+      note: "Documents scanned since 2000; recorded instruments date back to 1811 (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/in/recorder/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18179":
+    name: Wells County
+    deeds:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Free low-volume Doxpop search plan, paid higher-volume subscriptions for commercial users (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://wellscounty.org/recorder/. Doxpop (private vendor) recorder index and images; a Doxpop account is required. County pages describe a no-cost low-volume plan for individuals (e.g. a few free searches a month) and fee-based subscriptions for high-volume searching and image downloads, so free use is limited. doxpop.com is a JavaScript app and was not searched on 2026-12-10."
+    mortgages:
+      name: "Doxpop recorder search"
+      url: "https://www.doxpop.com/prod/"
+      access: login
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18181":
+    name: White County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "Index from November 1834; Laredo subscription and Tapestry per search by credit card (per deeds.com's recorder summary, a third-party directory that says it checked county publications in Sept 2026). County page: https://www.in.gov/counties/white/departments/recorders-office/. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
+  "18183":
+    name: Whitley County
+    deeds:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "deeds.com links Fidlar's landrecords.com (Tapestry/Laredo). County page: https://www.whitleycounty.in.gov/department/index.php?structureid=8. Fidlar Technologies remote access: Tapestry is pay-per-search by credit card (about $5.95-$8.95 a search plus about $1 per printed page, no account), Laredo is a monthly subscription under a user agreement with the recorder. No free public index found unless stated."
+    mortgages:
+      name: "County recorder via Fidlar Tapestry / Laredo"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the county recorder)."
