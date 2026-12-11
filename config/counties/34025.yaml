@@ -6,6 +6,7 @@ state: NJ
 # county layer carries them (1 row has 'REDACT' in Owner_Name; 791 rows have no owner).
 layer_url: https://services1.arcgis.com/PsDtSYIjNsyfjwcX/arcgis/rest/services/Monmouth_County_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "025"}

@@ -22,6 +22,11 @@ class ArcGISQuery:
     order_by: Sequence[str]
     page_size: int
     return_geometry: bool = False
+    # Polygon layers on ArcGIS Online / Server 10.x+ FeatureServers: one centroid point per
+    # feature ("centroid": {x, y}), without the polygon (returnGeometry stays false).
+    return_centroid: bool = False
+    # Decimal places of returned coordinates (in outSR degrees); None = the server's own.
+    geometry_precision: int | None = None
     # Some servers reject resultOffset/resultRecordCount/orderByFields. Then each query must
     # be a window small enough to come back whole (e.g. an object-id range <= maxRecordCount).
     paginate: bool = True
@@ -34,6 +39,10 @@ class ArcGISQuery:
             "outSR": "4326",
             "f": "json",
         }
+        if self.return_centroid:
+            p["returnCentroid"] = "true"
+        if self.geometry_precision is not None and (self.return_geometry or self.return_centroid):
+            p["geometryPrecision"] = str(self.geometry_precision)
         if self.paginate:
             p["orderByFields"] = ",".join(self.order_by)
             p["resultOffset"] = str(offset)

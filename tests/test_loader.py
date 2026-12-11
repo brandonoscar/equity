@@ -128,6 +128,7 @@ def test_typed_columns_convert(empty_db) -> None:  # type: ignore[no-untyped-def
     geometry = {
         "parcel_uid": "99001-01-01-0009", "geom_wkb": "0101000000000000000000f03f000000000000f03f",
         "srid": 4326, "xmin": 1, "ymin": 1, "xmax": 1, "ymax": 1, "acres": "0.5",
+        "lon": 1.0, "lat": 1.0, "location_method": "ring_centroid",
         "valid_from": "2025-01-01", **_prov(),
     }  # fmt: skip
     load_rows(empty_db, "parcel_geometry", [geometry], T1)

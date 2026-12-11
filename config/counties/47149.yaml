@@ -5,6 +5,7 @@ state: TN
 # PropertyID, since GISLINK and ParcelID repeat across accounts on one map parcel.
 layer_url: https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000
 min_interval_s: 1.0
 county: {constant: "149"}

@@ -7,6 +7,7 @@ state: MN
 # The layer does not support paging (supportsPagination false): FID windows of <= 1,000 ids.
 layer_url: https://gis.kcmn.us/arcgis/rest/services/Kandiyohi/PublicMailingKandi/FeatureServer/0
 order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 paginate: false
 min_interval_s: 1.0

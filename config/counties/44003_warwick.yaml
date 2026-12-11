@@ -10,6 +10,7 @@ state: RI
 # service line inventory), not an exemption, and is not mapped.
 layer_url: https://services.arcgis.com/FULpfKXdE8WhHh1Y/arcgis/rest/services/AxisGISDataSync/FeatureServer/20
 order_by: OBJECTID1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "003"}

@@ -6,6 +6,7 @@ state: OH
 # zoning, certified values with their tax year. Ohio's statewide layer has no owner names.
 layer_url: https://gis.cuyahogacounty.gov/server/rest/services/CCFO/Parcel_Fabric_Taxparcels/FeatureServer/0
 order_by: ObjectID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 5000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "035"}

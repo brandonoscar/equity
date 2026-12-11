@@ -5,6 +5,7 @@ state: AL
 # owner, owner mailing address, deed book/page.
 layer_url: https://al25portal.kcsgis.com/al25server/rest/services/Mapping/Cullman_Parcels/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000+; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "043"}

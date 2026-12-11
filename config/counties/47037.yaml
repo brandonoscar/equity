@@ -5,6 +5,7 @@ state: TN
 # map-parcel id; the few repeats are multipart polygons (lowest OBJECTID kept).
 layer_url: https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000
 min_interval_s: 1.0
 county: {constant: "037"}

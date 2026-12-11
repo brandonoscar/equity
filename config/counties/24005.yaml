@@ -7,6 +7,7 @@ state: MD
 # TAXPIN is the 10-digit SDAT account number (statewide ACCTID = '04' + district + TAXPIN).
 layer_url: https://bcgisdata.baltimorecountymd.gov/arcgis/rest/services/Property/Property/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 filter: "OWNER_NA1 IS NOT NULL"

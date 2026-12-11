@@ -13,7 +13,14 @@
    "ownerzip": "750892002",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 9B06DA",
-   "sitestreetname": "TESTOWNER 8FEBEF"
+   "sitestreetname": "TESTOWNER 8FEBEF",
+   "the_geom": {
+    "coordinates": [
+     -96.518653815266,
+     32.922203500902
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602535R0000",
@@ -28,7 +35,14 @@
    "ownerzip": "750892093",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 4957FF",
-   "sitestreetname": "TESTOWNER 033E28"
+   "sitestreetname": "TESTOWNER 033E28",
+   "the_geom": {
+    "coordinates": [
+     -96.534178926443,
+     32.922452413272
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "44014060070210000",
@@ -43,7 +57,14 @@
    "ownerzip": "750893938",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 92E1BF",
-   "sitestreetname": "TESTOWNER AD69FB"
+   "sitestreetname": "TESTOWNER AD69FB",
+   "the_geom": {
+    "coordinates": [
+     -96.523699446112,
+     32.922255233185
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164300G0040000",
@@ -58,7 +79,14 @@
    "ownerzip": "750898838",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER D235E4",
-   "sitestreetname": "TESTOWNER A9D1F8"
+   "sitestreetname": "TESTOWNER A9D1F8",
+   "the_geom": {
+    "coordinates": [
+     -96.521474148429,
+     32.922171110567
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164300G0080000",
@@ -72,7 +100,14 @@
    "ownerzip": "750898810",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 752DB6",
-   "sitestreetname": "TESTOWNER 9BBDE8"
+   "sitestreetname": "TESTOWNER 9BBDE8",
+   "the_geom": {
+    "coordinates": [
+     -96.520822726674,
+     32.92219548772
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164400G0170000",
@@ -86,7 +121,14 @@
    "ownerzip": "750898893",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER A44F2A",
-   "sitestreetname": "TESTOWNER BBFA72"
+   "sitestreetname": "TESTOWNER BBFA72",
+   "the_geom": {
+    "coordinates": [
+     -96.519546807114,
+     32.922114409527
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164400G0180000",
@@ -100,7 +142,14 @@
    "ownerzip": "750898894",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER DAA706",
-   "sitestreetname": "TESTOWNER BBFA72"
+   "sitestreetname": "TESTOWNER BBFA72",
+   "the_geom": {
+    "coordinates": [
+     -96.519210185252,
+     32.922104113554
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164300G0100000",
@@ -114,7 +163,14 @@
    "ownerzip": "750898811",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER C15185",
-   "sitestreetname": "TESTOWNER 9BBDE8"
+   "sitestreetname": "TESTOWNER 9BBDE8",
+   "the_geom": {
+    "coordinates": [
+     -96.520226288614,
+     32.922173592697
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602517R0000",
@@ -128,7 +184,14 @@
    "ownerzip": "750894002",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 28E9A9",
-   "sitestreetname": "TESTOWNER 507D5D"
+   "sitestreetname": "TESTOWNER 507D5D",
+   "the_geom": {
+    "coordinates": [
+     -96.531894747671,
+     32.922428311765
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164300G0090000",
@@ -143,7 +206,14 @@
    "ownerzip": "750898810",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER A7ED59",
-   "sitestreetname": "TESTOWNER 9BBDE8"
+   "sitestreetname": "TESTOWNER 9BBDE8",
+   "the_geom": {
+    "coordinates": [
+     -96.520555163725,
+     32.922116546849
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440164400H0090000",
@@ -158,7 +228,14 @@
    "ownerzip": "750892003",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER A92E63",
-   "sitestreetname": "TESTOWNER 8FEBEF"
+   "sitestreetname": "TESTOWNER 8FEBEF",
+   "the_geom": {
+    "coordinates": [
+     -96.51813359828,
+     32.922144333426
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602530R0000",
@@ -173,7 +250,14 @@
    "ownerzip": "750893800",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 4A0BF8",
-   "sitestreetname": "TESTOWNER 6F5885"
+   "sitestreetname": "TESTOWNER 6F5885",
+   "the_geom": {
+    "coordinates": [
+     -96.53385064127,
+     32.922394925731
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "44014060070010000",
@@ -188,7 +272,14 @@
    "ownerzip": "750898833",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 752DB6",
-   "sitestreetname": "TESTOWNER 998844"
+   "sitestreetname": "TESTOWNER 998844",
+   "the_geom": {
+    "coordinates": [
+     -96.523022860151,
+     32.922242445086
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602004R0000",
@@ -202,7 +293,14 @@
    "ownerzip": "750893814",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER E5DAD4",
-   "sitestreetname": "TESTOWNER 81A57D"
+   "sitestreetname": "TESTOWNER 81A57D",
+   "the_geom": {
+    "coordinates": [
+     -96.531253885485,
+     32.922261163675
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "44014060210180000",
@@ -217,7 +315,14 @@
    "ownerzip": "750892095",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER E5DAD4",
-   "sitestreetname": "TESTOWNER 0B3CB6"
+   "sitestreetname": "TESTOWNER 0B3CB6",
+   "the_geom": {
+    "coordinates": [
+     -96.529400303086,
+     32.922227911628
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440143500A0380000",
@@ -231,7 +336,14 @@
    "ownerzip": "750894554",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER D6BE48",
-   "sitestreetname": "TESTOWNER F18F29"
+   "sitestreetname": "TESTOWNER F18F29",
+   "the_geom": {
+    "coordinates": [
+     -96.549005800257,
+     32.922394361543
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440143500A0370000",
@@ -245,7 +357,14 @@
    "ownerzip": "852614090",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER C00935",
-   "sitestreetname": "TESTOWNER F18F29"
+   "sitestreetname": "TESTOWNER F18F29",
+   "the_geom": {
+    "coordinates": [
+     -96.549274179568,
+     32.922431478654
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602539R0000",
@@ -259,7 +378,14 @@
    "ownerzip": "750892092",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 97A265",
-   "sitestreetname": "TESTOWNER 033E28"
+   "sitestreetname": "TESTOWNER 033E28",
+   "the_geom": {
+    "coordinates": [
+     -96.534832751902,
+     32.922261574788
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602125R0000",
@@ -273,7 +399,14 @@
    "ownerzip": "750893921",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 61D05D",
-   "sitestreetname": "TESTOWNER 0B9051"
+   "sitestreetname": "TESTOWNER 0B9051",
+   "the_geom": {
+    "coordinates": [
+     -96.529763253681,
+     32.922219106097
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440143500A0360000",
@@ -287,7 +420,14 @@
    "ownerzip": "750894554",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER C52E51",
-   "sitestreetname": "TESTOWNER F18F29"
+   "sitestreetname": "TESTOWNER F18F29",
+   "the_geom": {
+    "coordinates": [
+     -96.549526180818,
+     32.922453044219
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440143500A0350000",
@@ -302,7 +442,14 @@
    "ownerzip": "750894554",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER B215B9",
-   "sitestreetname": "TESTOWNER F18F29"
+   "sitestreetname": "TESTOWNER F18F29",
+   "the_geom": {
+    "coordinates": [
+     -96.549756125185,
+     32.922436272586
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602104R0000",
@@ -316,7 +463,14 @@
    "ownerzip": "750893813",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 61D05D",
-   "sitestreetname": "TESTOWNER 81A57D"
+   "sitestreetname": "TESTOWNER 81A57D",
+   "the_geom": {
+    "coordinates": [
+     -96.530719818981,
+     32.922230005388
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440143500A0340000",
@@ -330,7 +484,14 @@
    "ownerzip": "750894554",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 6E378C",
-   "sitestreetname": "TESTOWNER F18F29"
+   "sitestreetname": "TESTOWNER F18F29",
+   "the_geom": {
+    "coordinates": [
+     -96.549963960448,
+     32.922430748114
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440140602131R0000",
@@ -344,7 +505,14 @@
    "ownerzip": "750893921",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER E5DAD4",
-   "sitestreetname": "TESTOWNER 0B9051"
+   "sitestreetname": "TESTOWNER 0B9051",
+   "the_geom": {
+    "coordinates": [
+     -96.530325691801,
+     32.922220695465
+    ],
+    "type": "Point"
+   }
   },
   {
    "accountid": "440143500A0330000",
@@ -358,7 +526,14 @@
    "ownerzip": "750894554",
    "propclass": "SINGLE FAMILY RESIDENCES",
    "siteaddrnum": "TESTOWNER 6219D2",
-   "sitestreetname": "TESTOWNER F18F29"
+   "sitestreetname": "TESTOWNER F18F29",
+   "the_geom": {
+    "coordinates": [
+     -96.550172914823,
+     32.922439291491
+    ],
+    "type": "Point"
+   }
   }
  ],
  "layer": "https://www.dallasopendata.com/resource/jk5c-7csb.json",

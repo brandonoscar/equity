@@ -78,6 +78,7 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `judgment_detail.court_level` | the court's level from its name: `small_claims`, `justice`, `municipal`, `county`, `district`, `circuit`, `superior`, `federal_district`, `federal_bankruptcy`, `administrative`, `other` |
 | `claim_holder.holder_type` | as the record shows the holder: `original_creditor` (the plaintiff), `bankruptcy_trustee`, `receiver`, `estate`, `trust`, `government`, `bank` (a registry or FDIC record says so), `individual` / `business` (party kind); `debt_buyer` and `law_firm` only from a published registry or license list; otherwise `unknown` |
 | `forced_sale.status`, `surplus_status`, `surplus_claim.result` | as the sale record or court order states them |
+| `parcel_geometry.location_method` | where the parcel's point (`lon`, `lat`, WGS84, 7 decimals) came from: `server_centroid` = the point the source's ArcGIS layer returns for `returnCentroid`; `ring_centroid` = the area-weighted centroid of the parcel's polygon rings, computed by the adapter (holes subtract; for a concave or multi-part parcel it can lie off the parcel); `source_point` = a point the source publishes (a point layer, a point column, or latitude/longitude columns), whatever the publisher made it mark. `geom_wkb` holds the polygon only where a config keeps it (docs/sources/parcel-geometry.md) |
 
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.

@@ -5,6 +5,7 @@ state: MI
 # homestead (PRE) percent. A 2024 snapshot, not a live roll.
 layer_url: https://services3.arcgis.com/ySzhFSJfYeginRjx/arcgis/rest/services/Ingham_County_Parcels_2024_view/FeatureServer/0
 order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "065"}

@@ -7,6 +7,7 @@ state: IL
 # characteristics. Multipart rows share a PIN: the lowest OBJECTID wins.
 layer_url: https://services.arcgis.com/iPiPjILCMYxPZWTc/arcgis/rest/services/Tax_Parcels/FeatureServer/5
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "143"}

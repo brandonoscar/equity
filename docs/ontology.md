@@ -23,6 +23,7 @@ namespaced by FIPS code and court id, and every source is an adapter.
 | party —role→ business | `business_role` | member, manager, officer, registered agent |
 | party —owns (dated)→ parcel | `ownership_period` | chain of title with valid_from/valid_to |
 | party —listed owner→ parcel | `owner_snapshot` | snapshot source, first-observed date |
+| parcel —located at→ point | `parcel_geometry` | WGS84 lon/lat per source, `location_method`, polygon WKB where kept |
 | party —role→ instrument | `instrument_party` | grantor, grantee, borrower, lender, creditor, debtor… |
 | instrument —encumbers→ parcel | `instrument_parcel` | with linkage method + evidence |
 | instrument —releases/assigns/modifies→ instrument | `instrument_ref` | a release points at exactly one instrument |

@@ -5,6 +5,7 @@ state: IA
 # mailing address, property address, full and assessed values with tax year, deed book/page.
 layer_url: https://apps.storycounty.com/arcgis/rest/services/parcels/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 100000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "169"}

@@ -2,6 +2,7 @@ source_id: il.lake.parcels
 state: IL
 layer_url: https://services3.arcgis.com/HESxeTbDliKKvec2/arcgis/rest/services/OpenData_ParcelPolygons/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "097"}
