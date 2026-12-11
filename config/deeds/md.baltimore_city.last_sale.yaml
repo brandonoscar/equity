@@ -1,0 +1,31 @@
+source_id: md.baltimore_city.last_sale
+state: MD
+county_fips: "24510"
+# Baltimore City MD parcel layer (the layer md.baltimore_city.parcels reads; 237,515 rows,
+# 237,515 with SALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it.
+# SALEDATE is MMDDYYYY text ('05222023'), so the layer is read in object id windows. DEEDBOOK /
+# DEEDPAGE the land records book (with its series letters) and page. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 24510-<BLOCKLOT>: the md.baltimore_city.parcels
+# key.
+api: arcgis
+layer_url: https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/RealProperty_OB/FeatureServer/0
+where: "SALEDATE > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, BLOCKLOT, SALEDATE, SALEPRIC, DEEDBOOK, DEEDPAGE]
+date_field: SALEDATE
+date_format: {SALEDATE: mmddyyyy}
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [BLOCKLOT, SALEDATE]
+doc_type: DEED
+doc_type_raw: Baltimore City MD assessor last sale
+consideration: SALEPRIC
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: BLOCKLOT, county_fips: "24510"}   # = md.baltimore_city.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=23047e9712f04e95abaa983320579e8e
+  summary: "Baltimore City 'Real Property Information' (item licenseInfo: Creative Commons Attribution 3.0 Unported; accessInformation: City of Baltimore; credit Baltimore City). 237,456 rows on 2026-11-23, updated weekly."
+  checked_on: 2026-11-23
+  robots_checked_on: 2026-11-23
+  cost_model: free

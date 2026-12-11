@@ -1,0 +1,206 @@
+{
+ "layer": "https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/RealProperty_OB/FeatureServer/0",
+ "rows": [
+  {
+   "BLOCKLOT": "0001 001",
+   "DEEDBOOK": "MB 25915",
+   "DEEDPAGE": "0340",
+   "OBJECTID": 1,
+   "SALEDATE": "05222023",
+   "SALEPRIC": 250000
+  },
+  {
+   "BLOCKLOT": "0001 002",
+   "DEEDBOOK": "MB 25915",
+   "DEEDPAGE": "0340",
+   "OBJECTID": 2,
+   "SALEDATE": "05222023",
+   "SALEPRIC": 250000
+  },
+  {
+   "BLOCKLOT": "0001 003",
+   "DEEDBOOK": "RHB03281",
+   "DEEDPAGE": "0600",
+   "OBJECTID": 3,
+   "SALEDATE": "10171975",
+   "SALEPRIC": 0
+  },
+  {
+   "BLOCKLOT": "0001 004",
+   "DEEDBOOK": "FMC16697",
+   "DEEDPAGE": "0295",
+   "OBJECTID": 4,
+   "SALEDATE": "11132014",
+   "SALEPRIC": 0
+  },
+  {
+   "BLOCKLOT": "0001 005",
+   "DEEDBOOK": "MB 23210",
+   "DEEDPAGE": "0334",
+   "OBJECTID": 5,
+   "SALEDATE": "06042021",
+   "SALEPRIC": 70000
+  },
+  {
+   "BLOCKLOT": "0001 006",
+   "DEEDBOOK": "MB 23745",
+   "DEEDPAGE": "0389",
+   "OBJECTID": 6,
+   "SALEDATE": "10182021",
+   "SALEPRIC": 62000
+  },
+  {
+   "BLOCKLOT": "0001 007",
+   "DEEDBOOK": "FMC07896",
+   "DEEDPAGE": "0659",
+   "OBJECTID": 7,
+   "SALEDATE": "06072006",
+   "SALEPRIC": 2120
+  },
+  {
+   "BLOCKLOT": "0001 008",
+   "DEEDBOOK": "XAC26756",
+   "DEEDPAGE": "0338",
+   "OBJECTID": 8,
+   "SALEDATE": "04012024",
+   "SALEPRIC": 24000
+  },
+  {
+   "BLOCKLOT": "0001 009",
+   "DEEDBOOK": "MB 25682",
+   "DEEDPAGE": "0404",
+   "OBJECTID": 9,
+   "SALEDATE": "03152023",
+   "SALEPRIC": 0
+  },
+  {
+   "BLOCKLOT": "0001 010",
+   "DEEDBOOK": "MB 24852",
+   "DEEDPAGE": "0251",
+   "OBJECTID": 10,
+   "SALEDATE": "07212022",
+   "SALEPRIC": 60000
+  },
+  {
+   "BLOCKLOT": "0001 011",
+   "DEEDBOOK": "FMC09189",
+   "DEEDPAGE": "0210",
+   "OBJECTID": 11,
+   "SALEDATE": "03212007",
+   "SALEPRIC": 63000
+  },
+  {
+   "BLOCKLOT": "0001 012",
+   "DEEDBOOK": "XAC27735",
+   "DEEDPAGE": "0331",
+   "OBJECTID": 12,
+   "SALEDATE": "03102025",
+   "SALEPRIC": 155000
+  },
+  {
+   "BLOCKLOT": "0001 013",
+   "DEEDBOOK": "XAC28790",
+   "DEEDPAGE": "0152",
+   "OBJECTID": 13,
+   "SALEDATE": "02192026",
+   "SALEPRIC": 50000
+  },
+  {
+   "BLOCKLOT": "0001 014",
+   "DEEDBOOK": "RHB03215",
+   "DEEDPAGE": "0035",
+   "OBJECTID": 14,
+   "SALEDATE": "03181975",
+   "SALEPRIC": 0
+  },
+  {
+   "BLOCKLOT": "0001 015",
+   "DEEDBOOK": "XAC26560",
+   "DEEDPAGE": "0386",
+   "OBJECTID": 15,
+   "SALEDATE": "01172024",
+   "SALEPRIC": 29700
+  },
+  {
+   "BLOCKLOT": "0001 016",
+   "DEEDBOOK": "MUL00000",
+   "DEEDPAGE": "0000",
+   "OBJECTID": 16,
+   "SALEDATE": "05121987",
+   "SALEPRIC": 0
+  },
+  {
+   "BLOCKLOT": "0001 019",
+   "DEEDBOOK": "MB 25917",
+   "DEEDPAGE": "0429",
+   "OBJECTID": 17,
+   "SALEDATE": "05222023",
+   "SALEPRIC": 50000
+  },
+  {
+   "BLOCKLOT": "0001 020",
+   "DEEDBOOK": "FMC08012",
+   "DEEDPAGE": "0165",
+   "OBJECTID": 18,
+   "SALEDATE": "06292006",
+   "SALEPRIC": 65000
+  },
+  {
+   "BLOCKLOT": "0001 021",
+   "DEEDBOOK": "XAC27196",
+   "DEEDPAGE": "0313",
+   "OBJECTID": 19,
+   "SALEDATE": "09112024",
+   "SALEPRIC": 52500
+  },
+  {
+   "BLOCKLOT": "0001 022",
+   "DEEDBOOK": "FMC01743",
+   "DEEDPAGE": "0287",
+   "OBJECTID": 20,
+   "SALEDATE": "09202001",
+   "SALEPRIC": 60000
+  },
+  {
+   "BLOCKLOT": "0001 023",
+   "DEEDBOOK": "MB 21194",
+   "DEEDPAGE": "0218",
+   "OBJECTID": 21,
+   "SALEDATE": "06212019",
+   "SALEPRIC": 67500
+  },
+  {
+   "BLOCKLOT": "0001 024",
+   "DEEDBOOK": "RHB03199",
+   "DEEDPAGE": "0663",
+   "OBJECTID": 22,
+   "SALEDATE": "01161975",
+   "SALEPRIC": 0
+  },
+  {
+   "BLOCKLOT": "0001 025",
+   "DEEDBOOK": "XAC29408",
+   "DEEDPAGE": "0027",
+   "OBJECTID": 23,
+   "SALEDATE": "09022026",
+   "SALEPRIC": 43500
+  },
+  {
+   "BLOCKLOT": "0001 026",
+   "DEEDBOOK": "FMC10639",
+   "DEEDPAGE": "0252",
+   "OBJECTID": 24,
+   "SALEDATE": "04242008",
+   "SALEPRIC": 33000
+  },
+  {
+   "BLOCKLOT": "0001 027",
+   "DEEDBOOK": "XAC27423",
+   "DEEDPAGE": "0012",
+   "OBJECTID": 25,
+   "SALEDATE": "11262024",
+   "SALEPRIC": 180000
+  }
+ ],
+ "where": "(SALEDATE > ' ') AND OBJECTID >= 0 AND OBJECTID < 2000"
+}

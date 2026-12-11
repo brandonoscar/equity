@@ -16,6 +16,7 @@ from equity.adapters.deeds import (
     deed_adapter_for,
     load_deed_config,
     mdy_date,
+    text_date,
     ymd_date,
 )
 from equity.adapters.liens import LienConfigError
@@ -57,11 +58,35 @@ def test_date_formats() -> None:
     assert mdy_date("2012-07-02") is None and mdy_date(None) is None
 
 
+def test_read_whole_text_dates() -> None:
+    """Baltimore City's MMDDYYYY, York County PA's DD-MON-YYYY and Livingston Parish's SQL
+    Server text; impossible dates and other forms are no date."""
+    assert text_date("05222023", "mmddyyyy") == "2023-05-22"
+    assert text_date("00000000", "mmddyyyy") is None and text_date("2023-05-22", "mmddyyyy") is None
+    assert text_date("22-DEC-1999", "dd-mon-yyyy") == text_date("22-Dec-1999", "dd-mon-yyyy")
+    assert text_date("6-AUG-2025", "dd-mon-yyyy") == "2025-08-06"
+    assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
+    assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
+    assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
+    assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
+
+
+def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={"rec": "mmddyyyy"}, partition="oid", rewrite={},
+        parcel={"kind": "pin", "field": "span", "county_fips": "24510"})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "05222023", "span": "0001 001", "price": 250000},
+            {"doc": "D2", "rec": "", "span": "0001 002", "price": 1}]  # fmt: skip
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]  # D2 has no date
+    assert inst["recorded_on"] == date(2023, 5, 22)
+
+
 @pytest.mark.parametrize(
     ("over", "message"),
     [
         ({"date_format": {"rec": "dmy"}}, "date_format"),
         ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
+        ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
     ],
 )

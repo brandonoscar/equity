@@ -1,0 +1,181 @@
+{
+ "layer": "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/1",
+ "rows": [
+  {
+   "acctnbr": "236088",
+   "deedtype": " ",
+   "objectid": 8485356,
+   "saledate": "03-31-2022",
+   "saleprice": "6000000"
+  },
+  {
+   "acctnbr": "235463",
+   "deedtype": " ",
+   "objectid": 8485357,
+   "saledate": "09-25-2020",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "235481",
+   "deedtype": " ",
+   "objectid": 8485359,
+   "saledate": "03-06-2001",
+   "saleprice": "1100000"
+  },
+  {
+   "acctnbr": "236060",
+   "deedtype": " ",
+   "objectid": 8485360,
+   "saledate": "04-02-2024",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "236836",
+   "deedtype": " ",
+   "objectid": 8485361,
+   "saledate": "11-22-2006",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "522916",
+   "deedtype": " ",
+   "objectid": 8485362,
+   "saledate": "09-06-2006",
+   "saleprice": "335000"
+  },
+  {
+   "acctnbr": "515353",
+   "deedtype": " ",
+   "objectid": 8485363,
+   "saledate": "10-26-2026",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "235445",
+   "deedtype": " ",
+   "objectid": 8485364,
+   "saledate": "03-31-2017",
+   "saleprice": "177000"
+  },
+  {
+   "acctnbr": "236266",
+   "deedtype": " ",
+   "objectid": 8485365,
+   "saledate": "05-01-2020",
+   "saleprice": "6500000"
+  },
+  {
+   "acctnbr": "236845",
+   "deedtype": " ",
+   "objectid": 8485366,
+   "saledate": "12-10-2009",
+   "saleprice": "53950"
+  },
+  {
+   "acctnbr": "522919",
+   "deedtype": " ",
+   "objectid": 8485367,
+   "saledate": "12-20-2004",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "237283",
+   "deedtype": " ",
+   "objectid": 8485368,
+   "saledate": "05-29-2019",
+   "saleprice": "260000"
+  },
+  {
+   "acctnbr": "522913",
+   "deedtype": " ",
+   "objectid": 8485369,
+   "saledate": "05-14-2003",
+   "saleprice": "69000"
+  },
+  {
+   "acctnbr": "236621",
+   "deedtype": " ",
+   "objectid": 8485370,
+   "saledate": "01-02-2004",
+   "saleprice": "70650"
+  },
+  {
+   "acctnbr": "237274",
+   "deedtype": " ",
+   "objectid": 8485371,
+   "saledate": "07-13-2001",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "236587",
+   "deedtype": " ",
+   "objectid": 8485372,
+   "saledate": "07-15-2021",
+   "saleprice": "650000"
+  },
+  {
+   "acctnbr": "235436",
+   "deedtype": " ",
+   "objectid": 8485373,
+   "saledate": "02-28-2018",
+   "saleprice": "340000"
+  },
+  {
+   "acctnbr": "237050",
+   "deedtype": " ",
+   "objectid": 8485374,
+   "saledate": "05-16-2008",
+   "saleprice": "410000"
+  },
+  {
+   "acctnbr": "236818",
+   "deedtype": " ",
+   "objectid": 8485375,
+   "saledate": "11-27-2023",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "235427",
+   "deedtype": " ",
+   "objectid": 8485376,
+   "saledate": "03-05-2009",
+   "saleprice": "0"
+  },
+  {
+   "acctnbr": "236863",
+   "deedtype": " ",
+   "objectid": 8485377,
+   "saledate": "05-20-2019",
+   "saleprice": "494900"
+  },
+  {
+   "acctnbr": "236541",
+   "deedtype": " ",
+   "objectid": 8485378,
+   "saledate": "06-28-2002",
+   "saleprice": "610000"
+  },
+  {
+   "acctnbr": "237238",
+   "deedtype": " ",
+   "objectid": 8485379,
+   "saledate": "05-01-2003",
+   "saleprice": "429000"
+  },
+  {
+   "acctnbr": "236006",
+   "deedtype": " ",
+   "objectid": 8485380,
+   "saledate": "10-22-1993",
+   "saleprice": "75000"
+  },
+  {
+   "acctnbr": "236015",
+   "deedtype": " ",
+   "objectid": 8485381,
+   "saledate": "05-01-1997",
+   "saleprice": "0"
+  }
+ ],
+ "where": "(saledate > ' ') AND objectid >= 8484000 AND objectid < 8486000"
+}

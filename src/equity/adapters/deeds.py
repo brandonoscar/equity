@@ -2,14 +2,20 @@
 config/liens source: one YAML per source in config/deeds/, with every config/liens key (see
 equity.adapters.liens) plus:
 
-  date_format     {field: ymd | mdy}: ymd is a yyyymmdd number or text (20150121), mdy a
-                  'M/D/YYYY[ h:mm:ss AM]' text; the field is rewritten to an ISO date before
-                  the row is read. When the date_field has a format the year windows are
-                  queried on the raw value: ymd as numbers (field >= 20150101 AND field <
-                  20160101, arcgis and socrata; quoted when date_is_text is true), mdy as
-                  text (field LIKE '%/2015 %' OR field LIKE '%/2015', socrata or arcgis;
-                  partition must be year). An mdy date in a source read whole (a file api,
-                  single_partition, partition none or oid) needs no window and any api works
+  date_format     {field: ymd | mdy | mmddyyyy | dd-mon-yyyy | mon d yyyy}: ymd is a
+                  yyyymmdd number or text (20150121), mdy a 'M/D/YYYY[ h:mm:ss AM]' text;
+                  the field is rewritten to an ISO date before the row is read. When the
+                  date_field has a format the year windows are queried on the raw value:
+                  ymd as numbers (field >= 20150101 AND field < 20160101, arcgis and
+                  socrata; quoted when date_is_text is true), mdy as text (field LIKE
+                  '%/2015 %' OR field LIKE '%/2015', socrata or arcgis; partition must be
+                  year). An mdy date in a source read whole (a file api,
+                  single_partition, partition none or oid) needs no window and any api works.
+                  Three more text forms have no year window, so a source using one on its
+                  date_field must be read whole (partition oid or none, a file api):
+                    mmddyyyy     '05222023', eight digits (Baltimore City's SALEDATE)
+                    dd-mon-yyyy  '22-DEC-1999' (York County PA's SALEDT)
+                    mon d yyyy   'May 15 2017 12:00AM' (SQL Server's default date text)
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
@@ -22,6 +28,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -36,8 +43,14 @@ from equity.adapters.liens import us_date as _us_date
 from equity.config import CONFIG_DIR
 
 DEEDS_DIR = CONFIG_DIR / "deeds"
-DATE_FORMATS = ("ymd", "mdy")
+DATE_FORMATS = ("ymd", "mdy", "mmddyyyy", "dd-mon-yyyy", "mon d yyyy")
+WHOLE_ONLY_FORMATS = ("mmddyyyy", "dd-mon-yyyy", "mon d yyyy")  # no year window is written
 YMD = re.compile(r"^\s*(\d{4})(\d{2})(\d{2})(?:\.0+)?\s*$")
+MMDDYYYY = re.compile(r"^\s*(\d{2})(\d{2})(\d{4})\s*$")
+DD_MON_YYYY = re.compile(r"^\s*(\d{1,2})-([A-Za-z]{3})-(\d{4})\s*$")
+MON_D_YYYY = re.compile(r"^\s*([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})(?:\s+\S+)?\s*$")
+MONTHS = {m: i + 1 for i, m in enumerate(("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL",
+                                          "AUG", "SEP", "OCT", "NOV", "DEC"))}  # fmt: skip
 
 
 def ymd_date(value: Any) -> str | None:
@@ -57,6 +70,29 @@ def mdy_date(value: Any) -> str | None:
     return _us_date(str(value).strip().split(" ")[0])
 
 
+def _iso(year: str, month: int, day: str) -> str | None:
+    try:
+        return date(int(year), month, int(day)).isoformat()
+    except ValueError:
+        return None
+
+
+def text_date(value: Any, fmt: str) -> str | None:
+    """A read-whole format's text as an ISO date: '05222023' (mmddyyyy), '22-DEC-1999'
+    (dd-mon-yyyy), 'May 15 2017 12:00AM' (mon d yyyy); anything else (blank, '00000000',
+    another form) -> None."""
+    text = "" if value is None or isinstance(value, bool) else str(value)
+    if fmt == "mmddyyyy":
+        m = MMDDYYYY.match(text)
+        return _iso(m.group(3), int(m.group(1)), m.group(2)) if m else None
+    m = (DD_MON_YYYY if fmt == "dd-mon-yyyy" else MON_D_YYYY).match(text)
+    if not m:
+        return None
+    day, mon = (m.group(1), m.group(2)) if fmt == "dd-mon-yyyy" else (m.group(2), m.group(1))
+    month = MONTHS.get(mon.upper())
+    return _iso(m.group(3), month, day) if month else None
+
+
 def load_deed_config(path: Path) -> LienConfig:
     cfg = load_lien_config(path)
     formats = cfg.get("date_format") or {}
@@ -69,6 +105,12 @@ def load_deed_config(path: Path) -> LienConfig:
     whole = api in FILE_APIS or bool(cfg.get("single_partition")) or partition in ("none", "oid")
     if formats.get(cfg["date_field"]) == "mdy" and not (windowed or whole):
         raise LienConfigError(f"{path.name}: mdy date windows need api socrata or arcgis, year")
+    if formats.get(cfg["date_field"]) in WHOLE_ONLY_FORMATS and not whole:
+        fmt = formats[cfg["date_field"]]
+        raise LienConfigError(
+            f"{path.name}: date_format {fmt} has no year window: read the source whole "
+            "(partition oid or none)"
+        )
     for field, spec in (cfg.get("rewrite") or {}).items():
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
@@ -98,7 +140,9 @@ class DeedAdapter(LienAdapter):
     def _derive(self, row: Mapping[str, Any]) -> Mapping[str, Any]:
         out = dict(row)
         for field, fmt in (self.config.get("date_format") or {}).items():
-            out[field] = ymd_date(row.get(field)) if fmt == "ymd" else mdy_date(row.get(field))
+            value = row.get(field)
+            out[field] = (ymd_date(value) if fmt == "ymd" else mdy_date(value) if fmt == "mdy"
+                          else text_date(value, fmt))  # fmt: skip
         for field, spec in (self.config.get("rewrite") or {}).items():
             value = row.get(field)
             if value is not None:

@@ -1,0 +1,29 @@
+source_id: or.yamhill.last_sale
+state: OR
+county_fips: "41071"
+# Yamhill County OR parcel layer (the layer or.yamhill.parcels reads; 51,333 rows, 42,399 with
+# saledate on 2026-12-10): each parcel's latest sale as the layer carries it. saledate is
+# MM-DD-YYYY text (blank on the rest), so the layer is read in object id windows; saleprice is
+# text. No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration (0 or blank = none), linked to 41071-<acctnbr>: the
+# or.yamhill.parcels key.
+api: arcgis
+layer_url: https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/AT_Taxlots/FeatureServer/1
+where: "saledate > ' '"
+order_by: [objectid]
+select: [objectid, acctnbr, saledate, saleprice, deedtype]
+date_field: saledate
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [acctnbr, saledate]
+doc_type: DEED
+doc_type_raw: {field: deedtype}
+consideration: saleprice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: acctnbr, county_fips: "41071"}   # = or.yamhill.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2d7b3aa4cc654b89b92821a9c10d03aa
+  summary: "Yamhill County (OR) ArcGIS Online item 'AT Taxlots' (snippet 'Yamhill County A&T Taxlots (with ownership)'; owner hansberryb, the county org that publishes YC Basemap and taxing districts); public hosted feature service, no login, token or fee. accessInformation and licenseInfo are empty (read 2026-11-25); no resale, redistribution or mailing-list clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

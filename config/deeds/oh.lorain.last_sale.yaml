@@ -1,0 +1,29 @@
+source_id: oh.lorain.last_sale
+state: OH
+county_fips: "39093"
+# Lorain County OH parcel layer (the layer oh.lorain.parcels reads; 202,027 rows, 152,607 with
+# LASTSALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it. INSTRUMENTNUM
+# is the Recorder's instrument number where filled; LASTSALEVALID (Y/N) is kept as
+# doc_type_raw. A parcel drawn as several polygons repeats its row (one instrument per uid). No
+# seller or buyer is published. One DEED instrument per parcel and sale date, no parties, the
+# price as consideration (0 or blank = none), linked to 39093-<PARCELID>: the oh.lorain.parcels
+# key.
+api: arcgis
+layer_url: https://services1.arcgis.com/vGBb7WYV10mOJRNM/arcgis/rest/services/OwnershipParcels_2025_Public_View/FeatureServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, LASTSALEDATE, LASTSALEPRICE, INSTRUMENTNUM, LASTSALEVALID]
+date_field: LASTSALEDATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCELID, LASTSALEDATE]
+doc_type: DEED
+doc_type_raw: {field: LASTSALEVALID}
+consideration: LASTSALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "39093"}   # = oh.lorain.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2903fecced364960b281792397294ab6
+  summary: "Lorain County Auditor GIS ArcGIS org (urlKey LorainGIS, item owner dadelsberg) item 'OwnershipParcels 2025 Public View' (snippet: 'Abated parcels within Lorain County Ohio for 2025 for public view'), public hosted feature view, no login, token or fee; data last edited 2026-01-21. The item has no licenseInfo or description (read 2026-11-24); no use restriction found. The view is named for 2025 and may be replaced by a later year's view. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

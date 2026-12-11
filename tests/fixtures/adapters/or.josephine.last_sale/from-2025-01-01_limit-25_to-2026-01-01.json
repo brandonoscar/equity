@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/qwqIu50nUr6wRrbz/arcgis/rest/services/JoCo_Taxlot/FeatureServer/0",
+ "rows": [
+  {
+   "ACCOUNT": "R300982",
+   "DEED_TYPE": "WD",
+   "FID": 208,
+   "SALE_DATE": 1736467200000,
+   "SALE_PRICE": 30000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301150",
+   "DEED_TYPE": "WD",
+   "FID": 386,
+   "SALE_DATE": 1737072000000,
+   "SALE_PRICE": 160000,
+   "SALE_TYPE": "LR"
+  },
+  {
+   "ACCOUNT": "R300093",
+   "DEED_TYPE": "WD",
+   "FID": 493,
+   "SALE_DATE": 1737417600000,
+   "SALE_PRICE": 179900,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301586",
+   "DEED_TYPE": "WD",
+   "FID": 904,
+   "SALE_DATE": 1738195200000,
+   "SALE_PRICE": 500000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R300433",
+   "DEED_TYPE": "WD",
+   "FID": 914,
+   "SALE_DATE": 1736726400000,
+   "SALE_PRICE": 378000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301235",
+   "DEED_TYPE": "WD",
+   "FID": 999,
+   "SALE_DATE": 1738281600000,
+   "SALE_PRICE": 14000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301270",
+   "DEED_TYPE": "WD",
+   "FID": 1090,
+   "SALE_DATE": 1737417600000,
+   "SALE_PRICE": 175000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301314",
+   "DEED_TYPE": "WD",
+   "FID": 1226,
+   "SALE_DATE": 1738713600000,
+   "SALE_PRICE": 140000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301734",
+   "DEED_TYPE": "WD",
+   "FID": 1478,
+   "SALE_DATE": 1739491200000,
+   "SALE_PRICE": 339000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301735",
+   "DEED_TYPE": "WD",
+   "FID": 1481,
+   "SALE_DATE": 1739491200000,
+   "SALE_PRICE": 339000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R301469",
+   "DEED_TYPE": "WD",
+   "FID": 1703,
+   "SALE_DATE": 1740355200000,
+   "SALE_PRICE": 325000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R341667",
+   "DEED_TYPE": "WD",
+   "FID": 1964,
+   "SALE_DATE": 1739318400000,
+   "SALE_PRICE": 199000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R302698",
+   "DEED_TYPE": "WD",
+   "FID": 2073,
+   "SALE_DATE": 1740528000000,
+   "SALE_PRICE": 489000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R303111",
+   "DEED_TYPE": "WD",
+   "FID": 2935,
+   "SALE_DATE": 1738281600000,
+   "SALE_PRICE": 400000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R302397",
+   "DEED_TYPE": "WD",
+   "FID": 3193,
+   "SALE_DATE": 1737590400000,
+   "SALE_PRICE": 580000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R303294",
+   "DEED_TYPE": "WD",
+   "FID": 3552,
+   "SALE_DATE": 1738713600000,
+   "SALE_PRICE": 595400,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R302209",
+   "DEED_TYPE": "WD",
+   "FID": 3881,
+   "SALE_DATE": 1739404800000,
+   "SALE_PRICE": 560000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R302609",
+   "DEED_TYPE": "WD",
+   "FID": 3918,
+   "SALE_DATE": 1740441600000,
+   "SALE_PRICE": 568000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R345055",
+   "DEED_TYPE": "WD",
+   "FID": 4195,
+   "SALE_DATE": 1737676800000,
+   "SALE_PRICE": 1815000,
+   "SALE_TYPE": "NAA"
+  },
+  {
+   "ACCOUNT": "R303973",
+   "DEED_TYPE": "WD",
+   "FID": 5143,
+   "SALE_DATE": 1739491200000,
+   "SALE_PRICE": 527000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R304219",
+   "DEED_TYPE": "WD",
+   "FID": 5183,
+   "SALE_DATE": 1740096000000,
+   "SALE_PRICE": 440000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R304220",
+   "DEED_TYPE": "WD",
+   "FID": 5191,
+   "SALE_DATE": 1740096000000,
+   "SALE_PRICE": 440000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R304340",
+   "DEED_TYPE": "WD",
+   "FID": 5734,
+   "SALE_DATE": 1737504000000,
+   "SALE_PRICE": 455000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R305052",
+   "DEED_TYPE": "AFF",
+   "FID": 6059,
+   "SALE_DATE": 1738713600000,
+   "SALE_PRICE": 100000,
+   "SALE_TYPE": "UC"
+  },
+  {
+   "ACCOUNT": "R306375",
+   "DEED_TYPE": "WD",
+   "FID": 7399,
+   "SALE_DATE": 1739923200000,
+   "SALE_PRICE": 679000,
+   "SALE_TYPE": "UC"
+  }
+ ],
+ "where": "SALE_DATE >= DATE '2025-01-01' AND SALE_DATE < DATE '2026-01-01'"
+}

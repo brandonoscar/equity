@@ -1,0 +1,206 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/FranklinCounty/MapServer/0",
+ "rows": [
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20Q-058.-000000",
+   "OBJECTID": 114,
+   "SALE_DATE": 1764028800000,
+   "SLH_DEED_B": "25-023551",
+   "SLH_PRICE": 3000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "01-0A33.-035.-000000",
+   "OBJECTID": 124,
+   "SALE_DATE": 1764028800000,
+   "SLH_DEED_B": "25-023622",
+   "SLH_PRICE": 212500
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-079.-000000",
+   "OBJECTID": 137,
+   "SALE_DATE": 1752537600000,
+   "SLH_DEED_B": "25-014246",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20Q-033.-000000",
+   "OBJECTID": 142,
+   "SALE_DATE": 1760400000000,
+   "SLH_DEED_B": "25-020958",
+   "SLH_PRICE": 200000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20.-054.-000000",
+   "OBJECTID": 192,
+   "SALE_DATE": 1739145600000,
+   "SLH_DEED_B": "25-002709",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-371.-000000",
+   "OBJECTID": 206,
+   "SALE_DATE": 1752624000000,
+   "SLH_DEED_B": "25-014319",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "17-0J30.-122.-000000",
+   "OBJECTID": 212,
+   "SALE_DATE": 1764806400000,
+   "SLH_DEED_B": "25-024134",
+   "SLH_PRICE": 2
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-325.-000000",
+   "OBJECTID": 243,
+   "SALE_DATE": 1756425600000,
+   "SLH_DEED_B": "25-017954",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-049B-000000",
+   "OBJECTID": 245,
+   "SALE_DATE": 1762387200000,
+   "SLH_DEED_B": "25-022458",
+   "SLH_PRICE": 500000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-335.-000000",
+   "OBJECTID": 249,
+   "SALE_DATE": 1736985600000,
+   "SLH_DEED_B": "25-001042",
+   "SLH_PRICE": 327500
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-338.-000000",
+   "OBJECTID": 251,
+   "SALE_DATE": 1744329600000,
+   "SLH_DEED_B": "25-007205",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20K-032.-000000",
+   "OBJECTID": 288,
+   "SALE_DATE": 1761091200000,
+   "SLH_DEED_B": "25-021521",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-331.-000000",
+   "OBJECTID": 293,
+   "SALE_DATE": 1756425600000,
+   "SLH_DEED_B": "25-017772",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20Q-060.-000000",
+   "OBJECTID": 303,
+   "SALE_DATE": 1745452800000,
+   "SLH_DEED_B": "25-008260",
+   "SLH_PRICE": 309900
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q19.-188.-000000",
+   "OBJECTID": 373,
+   "SALE_DATE": 1758240000000,
+   "SLH_DEED_B": "25-019223",
+   "SLH_PRICE": 262000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "01-0A32Q-038.-000000",
+   "OBJECTID": 402,
+   "SALE_DATE": 1744761600000,
+   "SLH_DEED_B": "25-007684",
+   "SLH_PRICE": 226000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20.-104A-000000",
+   "OBJECTID": 436,
+   "SALE_DATE": 1752624000000,
+   "SLH_DEED_B": "25-014315",
+   "SLH_PRICE": 275000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20L-062.-000000",
+   "OBJECTID": 456,
+   "SALE_DATE": 1747267200000,
+   "SLH_DEED_B": "25-009735",
+   "SLH_PRICE": 35000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "01-0A32L-066.-000000",
+   "OBJECTID": 457,
+   "SALE_DATE": 1760659200000,
+   "SLH_DEED_B": "25-021200",
+   "SLH_PRICE": 250000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "01-0A31.-070A-000000",
+   "OBJECTID": 462,
+   "SALE_DATE": 1756166400000,
+   "SLH_DEED_B": "25-017400",
+   "SLH_PRICE": 525300
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20.-146.-000000",
+   "OBJECTID": 482,
+   "SALE_DATE": 1756771200000,
+   "SLH_DEED_B": "25-0178872",
+   "SLH_PRICE": 203898
+  },
+  {
+   "Conveyance": " ",
+   "Name": "01-0A32M-041.-000000",
+   "OBJECTID": 485,
+   "SALE_DATE": 1763078400000,
+   "SLH_DEED_B": "25-022902",
+   "SLH_PRICE": 325000
+  },
+  {
+   "Conveyance": " ",
+   "Name": "23-0Q20L-103.-000000",
+   "OBJECTID": 500,
+   "SALE_DATE": 1738627200000,
+   "SLH_DEED_B": "25-002262",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "01-0A32L-058.-000000",
+   "OBJECTID": 504,
+   "SALE_DATE": 1755648000000,
+   "SLH_DEED_B": "25-017026",
+   "SLH_PRICE": 0
+  },
+  {
+   "Conveyance": " ",
+   "Name": "17-0J27.-024.-000000",
+   "OBJECTID": 523,
+   "SALE_DATE": 1753920000000,
+   "SLH_DEED_B": "25-015467",
+   "SLH_PRICE": 63800
+  }
+ ],
+ "where": "SALE_DATE >= DATE '2025-01-01' AND SALE_DATE < DATE '2026-01-01'"
+}

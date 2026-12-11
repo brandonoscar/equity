@@ -2094,6 +2094,8 @@ STATES: dict[str, dict[str, Any]] = {
                      "owners": ["pa.allegheny.parcels", "pa.allegheny.assessments"],
                      "registries": ["pa.dos.business"], "parcel_on_lien": True,
                      "courts": FEDERAL_COURTS,
+                     # OPA sale transactions since 2012 (prices, no names), keyed by PARID.
+                     "deeds": ["pa.allegheny.property_sales"],
                      "record_owners": ["pa.pittsburgh.pli_permits",
                                        "pa.pittsburgh.condemned_properties"]},
     "CT": {"debtors": ["ct.sots.liens"], "owners": ["ct.statewide.parcels"], "street_town": True,
@@ -2147,8 +2149,10 @@ STATES: dict[str, dict[str, Any]] = {
                     "courts": FEDERAL_COURTS, "parcel_on_lien": True,
                     "owners": ["ne.cass.parcels", "ne.douglas.parcels", "ne.hall.parcels",
                                "ne.lancaster.parcels", "ne.sarpy.parcels"],
-                    # Statewide last sales (prices, no names), keyed as these county rolls are.
-                    "deeds": ["ne.statewide.last_sale"]},
+                    # Statewide last sales (prices, no names), keyed as these county rolls are;
+                    # Lancaster's qualified sales 2013-2018.
+                    "deeds": ["ne.statewide.last_sale",
+                              "ne.lancaster.property_sales_2013_2018"]},
     "NE-DOUGLAS": {"debtors": ["ne.douglas.tax_liens", "ne.dor.delinquent_taxpayers"],
                    "owners": ["ne.douglas.parcels", "ne.sarpy.parcels"],
                    "parcel_on_lien": True, "courts": FEDERAL_COURTS,
@@ -2165,7 +2169,8 @@ STATES: dict[str, dict[str, Any]] = {
            "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
-                     "co.douglas.property_sales", "co.statewide.last_sale"]},
+                     "co.douglas.property_sales", "co.statewide.last_sale",
+                     "co.weld.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
     # parties are interested parties, not debtors, so each parcel's owner stands in for the
@@ -2208,7 +2213,9 @@ STATES: dict[str, dict[str, Any]] = {
                       "fl.duval.sheriff_writ_sales", "fl.palm_beach.sheriff_writ_sales",
                       *FEDERAL_COURTS],
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
-           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or"],
+           # DOR's sale data file: every sale of the roll year in all 67 counties (prices,
+           # no names), keyed <FIPS5>-<PARCEL_ID> as the NAL roll is.
+           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
@@ -2262,7 +2269,8 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["oh.clermont.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                       "oh.statewide.parcels"],
            "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
-           "parcel_on_lien": True, "courts": FEDERAL_COURTS},
+           "parcel_on_lien": True, "courts": FEDERAL_COURTS,
+           "deeds": ["oh.clermont.property_sales"]},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",
                                  "wi.milwaukee.foreclosure_sales"],
@@ -2325,8 +2333,12 @@ STATES: dict[str, dict[str, Any]] = {
                       "mn.carver.parcels", "mn.goodhue.parcels", "mn.kandiyohi.parcels",
                       "mn.rice.parcels", "mn.scott.parcels", "mn.stearns.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
+           # Minneapolis eCRV sales (2002-2017, 2021-2025), keyed as mn.metro.parcels COUNTY_PIN.
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
-                     "mn.statewide.last_sale"]},
+                     "mn.statewide.last_sale", "mn.minneapolis.property_sales",
+                     "mn.minneapolis.property_sales_2002_2016",
+                     "mn.minneapolis.property_sales_2014_2015",
+                     "mn.minneapolis.property_sales_2017"]},
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
@@ -2335,6 +2347,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "nv.clark.delinquent_taxes_fy2026"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
+                    # Clark County assessor sales since 1950 (grantor, grantee, price) by APN.
+                    "deeds": ["nv.clark.property_sales"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list
     # yet: federal court judgments, the national debt lists (SBA 7(a)/504 and PPP charge-offs)
@@ -2457,7 +2471,8 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "registries": ["or.sos.business"],
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",
                       "or.multnomah.parcels", "or.josephine.parcels", "or.yamhill.parcels",
-                      "or.klamath.parcels", "or.umatilla.parcels"]},
+                      "or.klamath.parcels", "or.umatilla.parcels"],
+           "deeds": ["or.jackson.latest_sales"]},
     "SC": {"debtors": ["sc.horry.delinquent_tax_sale", "sc.york.tax_sale",
                        "sc.beaufort.delinquent_taxes"],
            "courts": FEDERAL_COURTS,
@@ -2466,7 +2481,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.horry.parcels", "sc.lancaster.parcels", "sc.lexington.parcels",
                       "sc.spartanburg.parcels", "sc.york.parcels", "sc.beaufort.parcels",
                       "sc.berkeley.parcels", "sc.dorchester.parcels", "sc.pickens.parcels",
-                      "sc.sumter.parcels"]},
+                      "sc.sumter.parcels"],
+           "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
@@ -2492,7 +2508,10 @@ STATES: dict[str, dict[str, Any]] = {
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
-                      "wa.kitsap.parcels", "wa.pierce.parcels"]},
+                      "wa.kitsap.parcels", "wa.pierce.parcels"],
+           # Grant County qualifying sales by excise affidavit. wa.benton.sales_history and
+           # wa.clark.taxlot_sales are not read: no run has a Benton or Clark owner layer.
+           "deeds": ["wa.grant.parcel_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
@@ -2508,7 +2527,9 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.suffolk_city.parcels", "va.virginia_beach_city.parcels",
                                "va.williamsburg_city.parcels", "va.york.parcels",
                                "va.roanoke_county.parcels"],
-                    "deeds": ["va.norfolk.property_transfers"],
+                    # va.fairfax.real_estate_sales is not read: no Fairfax owner layer here.
+                    "deeds": ["va.norfolk.property_transfers", "va.virginia_beach.property_sales",
+                              "va.lynchburg.last_sale"],
                     "record_owners": ["va.lynchburg.building_permits",
                                       "va.lynchburg.code_violations"]},
     # Ohio's statewide Name field is a placeholder: county layers carry the owner names.
@@ -2529,7 +2550,10 @@ STATES: dict[str, dict[str, Any]] = {
                                "oh.pickaway.parcels", "oh.stark.parcels", "oh.summit.parcels",
                                "oh.tuscarawas.parcels", "oh.wayne.parcels", "oh.delaware.parcels",
                                "oh.union.parcels"],
-                    "deeds": ["oh.cuyahoga.last_transfer"],
+                    "deeds": ["oh.cuyahoga.last_transfer", "oh.cuyahoga.parcel_sales",
+                              "oh.clermont.property_sales", "oh.franklin.transfers_010",
+                              "oh.franklin.transfers_020_277", "oh.franklin.transfers_410_610",
+                              "oh.stark.property_sales"],
                     "record_owners": ["oh.franklin.rental_contacts"]},
     "TX-COUNTIES": {"debtors": ["tx.guadalupe.constable_sales", "tx.tabc.credit_law_delinquent"],
                     "courts": FEDERAL_COURTS,
@@ -2542,7 +2566,10 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["md.anne_arundel.parcels", "md.baltimore_county.parcels",
                                "md.charles.parcels", "md.montgomery.parcels", "md.st_marys.parcels",
                                "md.washington.parcels", "md.wicomico.parcels"],
-                   "parcel_on_lien": True},
+                   "parcel_on_lien": True,
+                   # SDAT's three latest transfers per account: keyed 24<county>-<acctid>, which
+                   # is the Charles, St. Mary's, Washington and Wicomico layers' key.
+                   "deeds": ["md.sdat.transfers_1", "md.sdat.transfers_2", "md.sdat.transfers_3"]},
     # NJ wage-theft lists name employers; Monmouth's parcel layer names owners (SR-1A is blank).
     # Hawaii: statewide parcels plus Honolulu's owner tables; no state debt list is loaded,
     # so the national debts and federal courts are what it links.
@@ -2604,8 +2631,46 @@ STATES: dict[str, dict[str, Any]] = {
     # DC: prior-year real property tax owed by the lot's owner (OTR extract, keyed by SSL).
     "DC": {"debtors": ["dc.otr.delinquent_taxes"], "owners": ["dc.statewide.parcels"],
            "parcel_on_lien": True, "registries": ["dc.dlcp.business"], "courts": FEDERAL_COURTS,
+           # OTR's CAMA sale history per lot (prices, no names), keyed by SSL.
+           "deeds": ["dc.otr.property_sales"],
            "record_owners": ["dc.dob.building_permits", "dc.otr.vacant_blighted"]},
 }  # fmt: skip
+
+# The last-sale columns of county parcel layers a run already reads as owners (config/deeds
+# <state>.<county>.last_sale: price, date and deed reference, keyed exactly as the parcel
+# layer keys its parcels), read as that run's deeds. docs/sources/sale-prices.md lists them.
+COUNTY_LAST_SALES: dict[str, list[str]] = {
+    "AL": ["al.morgan.last_sale"],
+    "GA": ["ga.bibb.last_sale", "ga.clayton.last_sale"],
+    "IA": ["ia.scott.last_sale", "ia.woodbury.last_sale"],
+    "IN": ["in.vanderburgh.last_sale"],
+    "KY": ["ky.boone.last_sale"],
+    "LA-COUNTIES": ["la.livingston.last_sale", "la.tangipahoa.last_sale"],
+    "MD-BALTIMORE": ["md.baltimore_city.last_sale"],
+    "MD-COUNTIES": ["md.montgomery.last_sale"],
+    "MI-COUNTIES": ["mi.grand_traverse.last_sale"],
+    "MI-DETROIT": ["mi.wayne.last_sale"],
+    "NV-WASHOE": ["nv.washoe.last_sale"],
+    "OH": ["oh.mahoning.last_sale"],
+    "OH-COUNTIES": ["oh.fairfield.last_sale", "oh.greene.last_sale", "oh.holmes.last_sale",
+                    "oh.lorain.last_sale", "oh.mahoning.last_sale", "oh.tuscarawas.last_sale"],
+    "OK": ["ok.tulsa.last_sale"],
+    "OR": ["or.josephine.last_sale", "or.klamath.last_sale", "or.multnomah.last_sale",
+           "or.yamhill.last_sale"],
+    "PA": ["pa.berks.last_sale", "pa.chester.last_sale", "pa.cumberland.last_sale",
+           "pa.franklin.last_sale", "pa.montgomery.last_sale", "pa.york.last_sale"],
+    "RI": ["ri.portsmouth.last_sale"],
+    "SC": ["sc.beaufort.last_sale", "sc.berkeley.last_sale", "sc.dorchester.last_sale",
+           "sc.georgetown.last_sale", "sc.greenville.last_sale", "sc.lexington.last_sale"],
+    "TN": ["tn.davidson.last_sale", "tn.hamilton.last_sale", "tn.washington.last_sale"],
+    "VA-COUNTIES": ["va.albemarle.last_sale", "va.chesapeake_city.last_sale",
+                    "va.chesterfield.last_sale", "va.fauquier.last_sale",
+                    "va.henrico.last_sale", "va.roanoke_county.last_sale",
+                    "va.spotsylvania.last_sale"],
+    "WA": ["wa.thurston.last_sale"],
+}  # fmt: skip
+for _run, _sales in COUNTY_LAST_SALES.items():
+    STATES[_run]["deeds"] = [*(STATES[_run].get("deeds") or []), *_sales]
 
 
 # Every lake table a state's match reads (for pulling just these onto a fresh machine).

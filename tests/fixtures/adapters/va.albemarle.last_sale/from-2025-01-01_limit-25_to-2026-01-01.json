@@ -1,0 +1,156 @@
+{
+ "layer": "https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer/0",
+ "rows": [
+  {
+   "lastsaledate": 1755561600000,
+   "lastsaleprice": 0,
+   "parcelid": "015000000024B0",
+   "u_id": 9
+  },
+  {
+   "lastsaledate": 1762300800000,
+   "lastsaleprice": 150000,
+   "parcelid": "01700000000100",
+   "u_id": 157
+  },
+  {
+   "lastsaledate": 1747094400000,
+   "lastsaleprice": 211700,
+   "parcelid": "017000000002A0",
+   "u_id": 162
+  },
+  {
+   "lastsaledate": 1748995200000,
+   "lastsaleprice": 312500,
+   "parcelid": "017000000002E0",
+   "u_id": 170
+  },
+  {
+   "lastsaledate": 1756166400000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000007A0",
+   "u_id": 177
+  },
+  {
+   "lastsaledate": 1747785600000,
+   "lastsaleprice": 725000,
+   "parcelid": "017000000018E0",
+   "u_id": 207
+  },
+  {
+   "lastsaledate": 1765497600000,
+   "lastsaleprice": 4150000,
+   "parcelid": "01700000002100",
+   "u_id": 219
+  },
+  {
+   "lastsaledate": 1762732800000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000021F0",
+   "u_id": 225
+  },
+  {
+   "lastsaledate": 1743033600000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000021H0",
+   "u_id": 228
+  },
+  {
+   "lastsaledate": 1743033600000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000021H1",
+   "u_id": 229
+  },
+  {
+   "lastsaledate": 1743033600000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000021H2",
+   "u_id": 230
+  },
+  {
+   "lastsaledate": 1760486400000,
+   "lastsaleprice": 3820000,
+   "parcelid": "017000000025B0",
+   "u_id": 246
+  },
+  {
+   "lastsaledate": 1760486400000,
+   "lastsaleprice": 3820000,
+   "parcelid": "017000000025B2",
+   "u_id": 248
+  },
+  {
+   "lastsaledate": 1760486400000,
+   "lastsaleprice": 3820000,
+   "parcelid": "017000000025C2",
+   "u_id": 251
+  },
+  {
+   "lastsaledate": 1751932800000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000035C0",
+   "u_id": 279
+  },
+  {
+   "lastsaledate": 1766448000000,
+   "lastsaleprice": 0,
+   "parcelid": "017000000035E0",
+   "u_id": 289
+  },
+  {
+   "lastsaledate": 1752451200000,
+   "lastsaleprice": 775000,
+   "parcelid": "017000000035G8",
+   "u_id": 300
+  },
+  {
+   "lastsaledate": 1760054400000,
+   "lastsaleprice": 190200,
+   "parcelid": "01700000006500",
+   "u_id": 330
+  },
+  {
+   "lastsaledate": 1738281600000,
+   "lastsaleprice": 0,
+   "parcelid": "01700000010100",
+   "u_id": 342
+  },
+  {
+   "lastsaledate": 1737072000000,
+   "lastsaleprice": 0,
+   "parcelid": "01700000011000",
+   "u_id": 356
+  },
+  {
+   "lastsaledate": 1763337600000,
+   "lastsaleprice": 290000,
+   "parcelid": "018000000006C0",
+   "u_id": 382
+  },
+  {
+   "lastsaledate": 1764892800000,
+   "lastsaleprice": 48000,
+   "parcelid": "021000000016C0",
+   "u_id": 407
+  },
+  {
+   "lastsaledate": 1744675200000,
+   "lastsaleprice": 0,
+   "parcelid": "021000000016D0",
+   "u_id": 409
+  },
+  {
+   "lastsaledate": 1743465600000,
+   "lastsaleprice": 530000,
+   "parcelid": "02600000002000",
+   "u_id": 428
+  },
+  {
+   "lastsaledate": 1740441600000,
+   "lastsaleprice": 0,
+   "parcelid": "019000000013D2",
+   "u_id": 437
+  }
+ ],
+ "where": "lastsaledate >= DATE '2025-01-01' AND lastsaledate < DATE '2026-01-01'"
+}
