@@ -2,6 +2,7 @@ source_id: wy.statewide.parcels
 state: WY
 layer_url: https://gis2.statelands.wyo.gov/arcgis/rest/services/oslisde/Parcels2025/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

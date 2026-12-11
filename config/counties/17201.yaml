@@ -6,6 +6,7 @@ state: IL
 # but 14): owner name, owner mailing address, property location.
 layer_url: https://rockgis.rockfordil.gov/arcgissvr/rest/services/Rockford_Parcel_Viewer/MapServer/4
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "201"}

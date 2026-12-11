@@ -6,6 +6,7 @@ state: KS
 # CITY/STATE/ZIP, all KS), land use and delinquency/vacancy flags. No mailing address or values.
 layer_url: https://gisweb.wycokck.org/arcgis/rest/services/UGMAPS/UGMAPS_4_V03_Owner_Names/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "209"}

@@ -1,0 +1,1014 @@
+{
+ "day": "2026-12-01",
+ "partial": true,
+ "rows": [
+  {
+   "docid": "31900444",
+   "found_by": [
+    "16",
+    "816",
+    "155"
+   ],
+   "grantees": [
+    "TESTOWNER 7E10B3"
+   ],
+   "grantors": [
+    "TESTOWNER 61F619"
+   ],
+   "number": "2026000328816",
+   "recorded": "12/1/2026",
+   "types": [
+    "ABSTRACT JDMT NO-FEE"
+   ]
+  },
+  {
+   "docid": "31900516",
+   "found_by": [
+    "16",
+    "816",
+    "155"
+   ],
+   "grantees": [
+    "TESTOWNER 7B2006 LLC",
+    "TESTOWNER 5D5009 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 8C00F1 LLC"
+   ],
+   "number": "2026000328876",
+   "recorded": "12/1/2026",
+   "types": [
+    "ABSTRACT JUDGMT"
+   ]
+  },
+  {
+   "docid": "31900607",
+   "found_by": [
+    "16",
+    "816",
+    "155"
+   ],
+   "grantees": [
+    "TESTOWNER B28B1B"
+   ],
+   "grantors": [
+    "TESTOWNER 840B46",
+    "TESTOWNER C5A7D7",
+    "TESTOWNER 4AEA7C"
+   ],
+   "number": "2026000328979",
+   "recorded": "12/1/2026",
+   "types": [
+    "ABSTRACT JUDGMT"
+   ]
+  },
+  {
+   "docid": "31899986",
+   "found_by": [
+    "16",
+    "816",
+    "155"
+   ],
+   "grantees": [
+    "TESTOWNER 72209C"
+   ],
+   "grantors": [
+    "TESTOWNER 221BD6"
+   ],
+   "number": "2026000328358",
+   "recorded": "12/1/2026",
+   "types": [
+    "NT SUPPORT JDGT"
+   ]
+  },
+  {
+   "docid": "31899987",
+   "found_by": [
+    "16",
+    "816",
+    "155"
+   ],
+   "grantees": [
+    "TESTOWNER 34459E"
+   ],
+   "grantors": [
+    "TESTOWNER 378688"
+   ],
+   "number": "2026000328359",
+   "recorded": "12/1/2026",
+   "types": [
+    "NT SUPPORT JDGT"
+   ]
+  },
+  {
+   "docid": "31900006",
+   "found_by": [
+    "221",
+    "21"
+   ],
+   "grantees": [
+    "TESTOWNER 1A448B"
+   ],
+   "grantors": [
+    "TESTOWNER 1DEAFA"
+   ],
+   "number": "2026000328378",
+   "recorded": "12/1/2026",
+   "types": [
+    "NOTICE ST LIEN"
+   ]
+  },
+  {
+   "docid": "31900011",
+   "found_by": [
+    "221",
+    "21"
+   ],
+   "grantees": [
+    "TESTOWNER 1A448B"
+   ],
+   "grantors": [
+    "TESTOWNER 8035AF"
+   ],
+   "number": "2026000328383",
+   "recorded": "12/1/2026",
+   "types": [
+    "NOTICE ST LIEN"
+   ]
+  },
+  {
+   "docid": "31899809",
+   "found_by": [
+    "13"
+   ],
+   "grantees": [
+    "TESTOWNER 5FED62"
+   ],
+   "grantors": [
+    "TESTOWNER 7600E4",
+    "TESTOWNER 26DCDC"
+   ],
+   "number": "2026000328179",
+   "recorded": "12/1/2026",
+   "types": [
+    "MECHANICS LIEN"
+   ]
+  },
+  {
+   "docid": "31900577",
+   "found_by": [
+    "13"
+   ],
+   "grantees": [
+    "TESTOWNER 30DF6B"
+   ],
+   "grantors": [
+    "TESTOWNER 698235",
+    "TESTOWNER 4BCB25"
+   ],
+   "number": "2026000328948",
+   "recorded": "12/1/2026",
+   "types": [
+    "MECHANICS LIEN"
+   ]
+  },
+  {
+   "docid": "31900264",
+   "found_by": [
+    "10"
+   ],
+   "grantees": [
+    "TESTOWNER 84ECDB LLC"
+   ],
+   "grantors": [
+    "TESTOWNER A1C740 LLC"
+   ],
+   "number": "2026000328709",
+   "recorded": "12/1/2026",
+   "types": [
+    "QUITCLAIM"
+   ]
+  },
+  {
+   "docid": "31899745",
+   "found_by": [
+    "10"
+   ],
+   "grantees": [
+    "TESTOWNER E043FC",
+    "TESTOWNER DCAB4C"
+   ],
+   "grantors": [
+    "TESTOWNER F3B14D LLC"
+   ],
+   "number": "2026000328128",
+   "recorded": "12/1/2026",
+   "types": [
+    "RELEASE"
+   ]
+  },
+  {
+   "docid": "31899810",
+   "found_by": [
+    "10"
+   ],
+   "grantees": [
+    "TESTOWNER 4C7E59 INC"
+   ],
+   "grantors": [
+    "TESTOWNER 466B23"
+   ],
+   "number": "2026000328180",
+   "recorded": "12/1/2026",
+   "types": [
+    "RELEASE"
+   ]
+  },
+  {
+   "docid": "31900118",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [
+    "TESTOWNER 7A6F07 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER E1F6CB LLC"
+   ],
+   "number": "2026000328491",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASSIGNMENT LSE"
+   ]
+  },
+  {
+   "docid": "31900651",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [
+    "TESTOWNER 0B838F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 129D50 LLC"
+   ],
+   "number": "2026000329041",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASSIGNMENT LSE"
+   ]
+  },
+  {
+   "docid": "31899710",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [
+    "TESTOWNER FF28CF"
+   ],
+   "grantors": [
+    "TESTOWNER 181ABE LLC"
+   ],
+   "number": "2026000328094",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASSIGNMENT RNT"
+   ]
+  },
+  {
+   "docid": "31899713",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [
+    "TESTOWNER 3B68C4"
+   ],
+   "grantors": [
+    "TESTOWNER 2AAFD4"
+   ],
+   "number": "2026000328097",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASSIGNMENT RNT"
+   ]
+  },
+  {
+   "docid": "31899807",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER AED2E2 LLC",
+    "TESTOWNER DD71A1",
+    "TESTOWNER 7951C6"
+   ],
+   "number": "2026000328178",
+   "recorded": "12/1/2026",
+   "types": [
+    "REQUEST NOTICE"
+   ]
+  },
+  {
+   "docid": "31899822",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER AED2E2 LLC",
+    "TESTOWNER 9D4E9B",
+    "TESTOWNER B51644"
+   ],
+   "number": "2026000328192",
+   "recorded": "12/1/2026",
+   "types": [
+    "REQUEST NOTICE"
+   ]
+  },
+  {
+   "docid": "31899702",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [
+    "TESTOWNER 290462"
+   ],
+   "grantors": [
+    "TESTOWNER 731C73",
+    "TESTOWNER 989BFF"
+   ],
+   "number": "2026000328086",
+   "recorded": "12/1/2026",
+   "types": [
+    "TRUST DEED"
+   ]
+  },
+  {
+   "docid": "31899704",
+   "found_by": [
+    "1",
+    "8"
+   ],
+   "grantees": [
+    "TESTOWNER A906AA"
+   ],
+   "grantors": [
+    "TESTOWNER 4EE62C",
+    "TESTOWNER 34628A"
+   ],
+   "number": "2026000328088",
+   "recorded": "12/1/2026",
+   "types": [
+    "TRUST DEED"
+   ]
+  },
+  {
+   "docid": "31899981",
+   "found_by": [
+    "30"
+   ],
+   "grantees": [
+    "TESTOWNER 836379"
+   ],
+   "grantors": [
+    "TESTOWNER 255048",
+    "TESTOWNER 0DF2BE"
+   ],
+   "number": "2026000328352",
+   "recorded": "12/1/2026",
+   "types": [
+    "MORTGAGE"
+   ]
+  },
+  {
+   "docid": "31900575",
+   "found_by": [
+    "30"
+   ],
+   "grantees": [
+    "TESTOWNER 7F6070 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 544E68",
+    "TESTOWNER E8FC08"
+   ],
+   "number": "2026000328944",
+   "recorded": "12/1/2026",
+   "types": [
+    "MORTGAGE"
+   ]
+  },
+  {
+   "docid": "31900775",
+   "found_by": [
+    "40",
+    "150"
+   ],
+   "grantees": [
+    "TESTOWNER 9AB146 LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 8AE76D LLC",
+    "TESTOWNER 4005FA LLC"
+   ],
+   "number": "2026000329157",
+   "recorded": "12/1/2026",
+   "types": [
+    "AMD TRUST DEED"
+   ]
+  },
+  {
+   "docid": "31900692",
+   "found_by": [
+    "40",
+    "150"
+   ],
+   "grantees": [
+    "TESTOWNER 58EADB"
+   ],
+   "grantors": [
+    "TESTOWNER 066918"
+   ],
+   "number": "2026000329063",
+   "recorded": "12/1/2026",
+   "types": [
+    "MODIF TRUST DD"
+   ]
+  },
+  {
+   "docid": "31900695",
+   "found_by": [
+    "40",
+    "150"
+   ],
+   "grantees": [
+    "TESTOWNER 794F87 INC",
+    "TESTOWNER 0917CD CORP"
+   ],
+   "grantors": [
+    "TESTOWNER 32D0BD",
+    "TESTOWNER 201CA2"
+   ],
+   "number": "2026000329066",
+   "recorded": "12/1/2026",
+   "types": [
+    "MODIF TRUST DD"
+   ]
+  },
+  {
+   "docid": "31899813",
+   "found_by": [
+    "3"
+   ],
+   "grantees": [
+    "TESTOWNER C4D080",
+    "TESTOWNER D41C74"
+   ],
+   "grantors": [],
+   "number": "2026000328183",
+   "recorded": "12/1/2026",
+   "types": [
+    "RECONVEYANCE"
+   ]
+  },
+  {
+   "docid": "31899815",
+   "found_by": [
+    "3"
+   ],
+   "grantees": [
+    "TESTOWNER A7BF40",
+    "TESTOWNER CF50E4"
+   ],
+   "grantors": [],
+   "number": "2026000328185",
+   "recorded": "12/1/2026",
+   "types": [
+    "RECONVEYANCE"
+   ]
+  },
+  {
+   "docid": "31899736",
+   "found_by": [
+    "135",
+    "635",
+    "108",
+    "330"
+   ],
+   "grantees": [
+    "TESTOWNER AAEB37"
+   ],
+   "grantors": [
+    "TESTOWNER 7F3619 LLC"
+   ],
+   "number": "2026000328119",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASGT TRUST DEED"
+   ]
+  },
+  {
+   "docid": "31899771",
+   "found_by": [
+    "135",
+    "635",
+    "108",
+    "330"
+   ],
+   "grantees": [
+    "TESTOWNER 74C650"
+   ],
+   "grantors": [
+    "TESTOWNER 0DCC6C LLC"
+   ],
+   "number": "2026000328142",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASGT TRUST DEED"
+   ]
+  },
+  {
+   "docid": "31900576",
+   "found_by": [
+    "135",
+    "635",
+    "108",
+    "330"
+   ],
+   "grantees": [
+    "TESTOWNER 39C411"
+   ],
+   "grantors": [
+    "TESTOWNER 7F6070 LLC"
+   ],
+   "number": "2026000328945",
+   "recorded": "12/1/2026",
+   "types": [
+    "ASSIGNMENT MTG"
+   ]
+  },
+  {
+   "docid": "31899740",
+   "found_by": [
+    "5",
+    "15",
+    "7",
+    "652",
+    "37"
+   ],
+   "grantees": [
+    "TESTOWNER D9C769"
+   ],
+   "grantors": [
+    "TESTOWNER A4C5A4"
+   ],
+   "number": "2026000328124",
+   "recorded": "12/1/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "31899945",
+   "found_by": [
+    "5",
+    "15",
+    "7",
+    "652",
+    "37"
+   ],
+   "grantees": [
+    "TESTOWNER 5E8D1B",
+    "TESTOWNER 298D49"
+   ],
+   "grantors": [
+    "TESTOWNER 38CE8B",
+    "TESTOWNER 943895"
+   ],
+   "number": "2026000328316",
+   "recorded": "12/1/2026",
+   "types": [
+    "DEED"
+   ]
+  },
+  {
+   "docid": "31899703",
+   "found_by": [
+    "5",
+    "15",
+    "7",
+    "652",
+    "37"
+   ],
+   "grantees": [
+    "TESTOWNER 4EE62C",
+    "TESTOWNER 34628A"
+   ],
+   "grantors": [
+    "TESTOWNER 5816F1"
+   ],
+   "number": "2026000328087",
+   "recorded": "12/1/2026",
+   "types": [
+    "GRANT DEED"
+   ]
+  },
+  {
+   "docid": "31899705",
+   "found_by": [
+    "5",
+    "15",
+    "7",
+    "652",
+    "37"
+   ],
+   "grantees": [
+    "TESTOWNER F07AD3"
+   ],
+   "grantors": [
+    "TESTOWNER 210C9A",
+    "TESTOWNER D6A789"
+   ],
+   "number": "2026000328089",
+   "recorded": "12/1/2026",
+   "types": [
+    "GRANT DEED"
+   ]
+  },
+  {
+   "docid": "31899811",
+   "found_by": [
+    "84",
+    "584"
+   ],
+   "grantees": [
+    "TESTOWNER 0718B3"
+   ],
+   "grantors": [
+    "TESTOWNER B1D203 LLC",
+    "TESTOWNER D7E881",
+    "TESTOWNER 48A53D",
+    "TESTOWNER BED97E CO",
+    "TESTOWNER C54B9E INC"
+   ],
+   "number": "2026000328181",
+   "recorded": "12/1/2026",
+   "types": [
+    "LIS PENDENS"
+   ]
+  },
+  {
+   "docid": "31900710",
+   "found_by": [
+    "35",
+    "908",
+    "A14",
+    "516",
+    "43",
+    "44",
+    "183",
+    "184",
+    "504",
+    "748",
+    "384",
+    "19",
+    "210"
+   ],
+   "grantees": [
+    "TESTOWNER FAE188"
+   ],
+   "grantors": [
+    "TESTOWNER 6831C8"
+   ],
+   "number": "2026000329083",
+   "recorded": "12/1/2026",
+   "types": [
+    "JUDGMENT"
+   ]
+  },
+  {
+   "docid": "31899733",
+   "found_by": [
+    "35",
+    "908",
+    "A14",
+    "516",
+    "43",
+    "44",
+    "183",
+    "184",
+    "504",
+    "748",
+    "384",
+    "19",
+    "210"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER D408D9",
+    "TESTOWNER FE0A68"
+   ],
+   "number": "2026000328116",
+   "recorded": "12/1/2026",
+   "types": [
+    "NOTICE DEFAULT"
+   ]
+  },
+  {
+   "docid": "31900694",
+   "found_by": [
+    "35",
+    "908",
+    "A14",
+    "516",
+    "43",
+    "44",
+    "183",
+    "184",
+    "504",
+    "748",
+    "384",
+    "19",
+    "210"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 4DEBA5"
+   ],
+   "number": "2026000329065",
+   "recorded": "12/1/2026",
+   "types": [
+    "NOTICE DEFAULT"
+   ]
+  },
+  {
+   "docid": "31900010",
+   "found_by": [
+    "35",
+    "908",
+    "A14",
+    "516",
+    "43",
+    "44",
+    "183",
+    "184",
+    "504",
+    "748",
+    "384",
+    "19",
+    "210"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER 6396B7",
+    "TESTOWNER 7CA9AA",
+    "TESTOWNER 2BC55F"
+   ],
+   "number": "2026000328382",
+   "recorded": "12/1/2026",
+   "types": [
+    "NT TRUSTEE SALE"
+   ]
+  },
+  {
+   "docid": "31900703",
+   "found_by": [
+    "35",
+    "908",
+    "A14",
+    "516",
+    "43",
+    "44",
+    "183",
+    "184",
+    "504",
+    "748",
+    "384",
+    "19",
+    "210"
+   ],
+   "grantees": [],
+   "grantors": [
+    "TESTOWNER A8FD02",
+    "TESTOWNER AB2521",
+    "TESTOWNER 0D2D1E"
+   ],
+   "number": "2026000329074",
+   "recorded": "12/1/2026",
+   "types": [
+    "NT TRUSTEE SALE"
+   ]
+  }
+ ],
+ "searches": [
+  {
+   "codes": [
+    "16",
+    "816",
+    "155"
+   ],
+   "pages": 1,
+   "rows": 26,
+   "status": "ok",
+   "total": 26
+  },
+  {
+   "codes": [
+    "922",
+    "22"
+   ],
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "221",
+    "21"
+   ],
+   "pages": 1,
+   "rows": 100,
+   "status": "ok",
+   "total": 271
+  },
+  {
+   "codes": [
+    "4",
+    "554"
+   ],
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "13"
+   ],
+   "pages": 1,
+   "rows": 4,
+   "status": "ok",
+   "total": 4
+  },
+  {
+   "codes": [
+    "776",
+    "576"
+   ],
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "11",
+    "916"
+   ],
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "10"
+   ],
+   "pages": 1,
+   "rows": 84,
+   "status": "ok",
+   "total": 84
+  },
+  {
+   "codes": [
+    "67"
+   ],
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "1",
+    "8"
+   ],
+   "pages": 1,
+   "rows": 100,
+   "status": "ok",
+   "total": 166
+  },
+  {
+   "codes": [
+    "30"
+   ],
+   "pages": 1,
+   "rows": 2,
+   "status": "ok",
+   "total": 2
+  },
+  {
+   "codes": [
+    "40",
+    "150"
+   ],
+   "pages": 1,
+   "rows": 3,
+   "status": "ok",
+   "total": 3
+  },
+  {
+   "codes": [
+    "3"
+   ],
+   "pages": 1,
+   "rows": 100,
+   "status": "ok",
+   "total": 183
+  },
+  {
+   "codes": [
+    "17"
+   ],
+   "pages": 0,
+   "rows": 0,
+   "status": "ok",
+   "total": 0
+  },
+  {
+   "codes": [
+    "135",
+    "635",
+    "108",
+    "330"
+   ],
+   "pages": 1,
+   "rows": 14,
+   "status": "ok",
+   "total": 14
+  },
+  {
+   "codes": [
+    "71"
+   ],
+   "pages": 1,
+   "rows": 100,
+   "status": "ok",
+   "total": 139
+  },
+  {
+   "codes": [
+    "5",
+    "15",
+    "7",
+    "652",
+    "37"
+   ],
+   "pages": 1,
+   "rows": 100,
+   "status": "ok",
+   "total": 256
+  },
+  {
+   "codes": [
+    "84",
+    "584"
+   ],
+   "pages": 1,
+   "rows": 1,
+   "status": "ok",
+   "total": 1
+  },
+  {
+   "codes": [
+    "35",
+    "908",
+    "A14",
+    "516",
+    "43",
+    "44",
+    "183",
+    "184",
+    "504",
+    "748",
+    "384",
+    "19",
+    "210"
+   ],
+   "pages": 1,
+   "rows": 16,
+   "status": "ok",
+   "total": 16
+  }
+ ]
+}

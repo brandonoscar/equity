@@ -6,6 +6,7 @@ state: MN
 # dash-separated county_pin ('22-07-1-26-011') where this layer uses dots ('01.01.1.00.001').
 layer_url: https://asr-arcgis01.ricecountymn.gov/arcgis/rest/services/Maps/TaxParcels/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "131"}

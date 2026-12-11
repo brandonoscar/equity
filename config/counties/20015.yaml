@@ -8,6 +8,7 @@ state: KS
 # supportsOrderBy false); it answers returnIdsOnly, so FID windows of page_size ids are read whole.
 layer_url: https://ww1.bucoks.com/bucogis1/rest/services/BuCoKsGIS_ParcelData_NC/MapServer/0
 order_by: FID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 40000
 paginate: false
 min_interval_s: 1.0

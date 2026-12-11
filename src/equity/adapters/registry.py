@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from equity.adapters.acclaim import all_acclaim_adapters
+from equity.adapters.ak.courts_civil_filed import AlaskaGeneralCivilFiled
 from equity.adapters.al_dor_transcripts import AlabamaStateHeldTaxLand
 from equity.adapters.ar.cosl_unsold import ArkansasUnsoldTaxParcels
 from equity.adapters.assessment_ratios import (
@@ -38,6 +40,7 @@ from equity.adapters.federal.fcc_uls import FCC_ULS_ADAPTERS
 from equity.adapters.federal.fda import FDADrugEstablishments
 from equity.adapters.federal.fdic import FDICInstitutions, FDICLocations
 from equity.adapters.federal.federal_register import FederalRegisterLoanSales, FederalRegisterRealty
+from equity.adapters.federal.fema_nfhl import FemaNfhl
 from equity.adapters.federal.fhfa_hpi import FhfaHpiTract, FhfaHpiZip5
 from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
@@ -77,20 +80,28 @@ from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
+from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.ky.fayette_index import FayetteRecorderIndex
+from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
+from equity.adapters.landmarkweb import landmarkweb_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
+from equity.adapters.newvision_browserview import browserview_adapters
+from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
 from equity.adapters.nj_sr1a import NewJerseySR1A
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
+from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
 from equity.adapters.state_parcels import all_state_adapters
@@ -127,6 +138,7 @@ from equity.adapters.tx.tarrant_taxroll import (
 )
 from equity.adapters.tx_harris_jp import HarrisJPJudgments
 from equity.adapters.tx_travis_delinquent import TravisTaxDelinquent
+from equity.adapters.tyler_selfservice import all_tyler_selfservice_adapters
 from equity.adapters.ut.utah_recorder_index import UtahRecorderIndex
 from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
@@ -206,8 +218,19 @@ _ALL: tuple[type[Adapter], ...] = (
     CitrusCivil,
     HernandoOfficialRecords,
     HernandoCivilFilings,
+    AlaskaGeneralCivilFiled,
     PutnamOfficialRecords,
     UtahRecorderIndex,
+    FayetteDailyNotebook,
+    FayetteRecorderIndex,
+    UnionRecorderIndex,
+    *all_tyler_selfservice_adapters(),  # Texas county clerk indexes on Tyler Self-Service
+    *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
+    # Vendor-platform recorder indexes: one config per county in config/recorders/
+    *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
+    *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
+    # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
+    *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
@@ -220,6 +243,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FhfaHpiZip5,
     FhfaHpiTract,
     OvertureBuildings,
+    FemaNfhl,
     SBAChargeOffs,
     SBAPPPChargeOffs,
     SBAPPPLoans,
@@ -256,6 +280,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisJPCivilJudgments,
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
+    HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

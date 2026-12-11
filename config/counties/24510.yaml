@@ -5,6 +5,7 @@ state: MD
 # carries no SDAT account id, so it does not key to md.statewide.parcels.
 layer_url: https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/RealProperty_OB/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000
 min_interval_s: 1.0
 county: {constant: "510"}

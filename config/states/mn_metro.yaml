@@ -7,6 +7,7 @@ state: MN
 # Hennepin 447,049/447,162; Ramsey 167,800/172,243; Scott 61,872/61,872; Washington 119,435/119,454.
 layer_url: https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels_Aggregate/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county_window: 20000     # each county in 20k-id windows (Hennepin is 447k rows)

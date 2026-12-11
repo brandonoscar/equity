@@ -2,6 +2,7 @@ source_id: ca.sanbernardino.parcels
 state: CA
 layer_url: https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Parcels_for_San_Bernardino_County/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "071"}

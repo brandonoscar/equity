@@ -4,7 +4,11 @@
 # registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
 # one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
 # day at one request a second), so a rebuild would fetch every day again; later days are added
-# by re-planning it by hand.
+# by re-planning it by hand. ky.fayette.recorder_index (one search POST per recording day) is
+# the same, and so is oh.hamilton.recorder_index (a form search and one or two grid pages a day,
+# about 4 seconds) with the other AcclaimWeb counties on the same platform adapter (sc.horry,
+# ms.desoto, fl.santa_rosa, fl.duval .recorder_index: about 10 seconds a day at one request
+# every 2 seconds).
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)
@@ -24,10 +28,23 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 24
     mode: append
+  # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
+  # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
+  # part, rows already stored dropped): no day is lost.
+  - match: [ak.courts.general_civil_filed]
+    every_hours: 24
+    mode: append
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
   - match: [ia.polk.sheriff_writs]
+    every_hours: 24
+    mode: append
+  # Fayette County (KY) Clerk Daily Notebook: the page lists only the current day's instruments,
+  # so it is polled daily in append mode (each poll a new part, rows already stored dropped).
+  # Poll after the clerk's afternoon update ("Last update: 02:56:30 PM" on 2026-12-10, unchanged
+  # at 7 pm ET). Past days are loaded by ky.fayette.recorder_index (the land-records search).
+  - match: [ky.fayette.recorder_daily_notebook]
     every_hours: 24
     mode: append
   # Sheriff and constable sales under a writ (court judgments being enforced): open notices
@@ -48,6 +65,12 @@ rules:
   # Sheriff sale lists that show upcoming sales only (a sale drops off once held): polled
   # weekly in append mode so each judgment stays in the lake after its sale.
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
+    every_hours: 168
+    mode: append
+  # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
+  # the last poll_days days (config/sources.yaml); a rebuild would download every week since
+  # July 2015 again.
+  - match: [in.hamilton.judgment_dockets]
     every_hours: 168
     mode: append
   # Erie County in rem lists and Wayne County forfeited-property lists: each page links the
@@ -100,6 +123,9 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
+    # Oregon State Sheriffs' Association notices: held until the owner rules on the site's
+    # terms (config/liens/or.ossa.sheriff_sales.yaml, terms_approved), so never scheduled.
+    exclude: [or.ossa.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument

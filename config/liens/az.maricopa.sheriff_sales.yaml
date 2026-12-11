@@ -1,0 +1,36 @@
+source_id: az.maricopa.sheriff_sales
+state: AZ
+county_fips: "04013"
+# Maricopa County, AZ Sheriff's Office 'Foreclosure Sales Listing' on CivilView
+# (salesweb.civilview.com, countyId=47): each property set for sheriff's sale under a court
+# judgment (judicial foreclosure or execution), with the sheriff number, sale date, plaintiff
+# (lender, lienholder, judgment creditor), defendants and the property address. Same page
+# layout as co.larimer.sheriff_sales (countyId=48), so the same table and fields.
+# One EXECUTION instrument per sheriff number, dated by the scheduled sale date. The page lists
+# open sales only (sold and cancelled ones drop off), so it is refreshed whole and snapshotted
+# daily (config/refresh.yaml, "*.sheriff_sales"). On 2026-12-10 it listed no sales ('No search
+# results found'), so the committed fixture is synthetic (TESTOWNER rows in the Larimer
+# layout, labelled as such in the file): re-record it once sales are listed. The matcher finds
+# the property by address (AZ-MARICOPA run). Debt kind: foreclosure.
+api: html
+url: https://salesweb.civilview.com/Sales/SalesSearch?countyId=47
+table: 1   # the second table on the page; the first is the page banner
+us_dates: [sales_date]
+address_split: {field: address, prefix: prop_, form: slash}   # 'NO STREET CITY ST ZIP'
+date_field: sales_date
+uid: sheriff
+doc_type: EXECUTION
+doc_type_raw: Sheriff's sale (foreclosure listing)
+parties:
+  - role: debtor
+    name: defendant
+    address: {line1: prop_line1, city: prop_city, state_const: AZ, zip: prop_zip}
+  - role: creditor
+    name: plaintiff
+extra_pii: [address]
+terms:
+  url: https://salesweb.civilview.com/Sales/SalesSearch?countyId=47
+  summary: "Maricopa County, AZ Sheriff's Office 'Foreclosure Sales Listing' on CivilView (salesweb.civilview.com), public, no login, token, CAPTCHA or fee; the page says it 'is provided as a public service by the Maricopa County Sheriffs Office and is only intended to be general summary information to the public' and that the office 'does not warrant the accuracy, completeness, or timeliness of this information'. No license or reuse terms stated; internal use only, not redistributed. salesweb.civilview.com/robots.txt answers HTTP 404 (RFC 9309: no rules). Only the default open-sales page (GET) is read; the sold/cancelled search is a form POST and is not used."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

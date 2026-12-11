@@ -1,0 +1,89 @@
+# Indian River County (FL) Clerk of the Circuit Court, LandmarkWeb Official Records search
+# (ori.indian-river.org, LandmarkWeb 1.5.151.0). Read by src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-11: the 2026-12-01 record-date search returned 240 documents (up to
+# 2000 offered). The page's reCAPTCHA v3 switch is off (ReCaptchaSiteKeyV3Active = '').
+#
+# The grid's Doc Type column holds the description ("MORTGAGE NO INTANGIBLE"). Only
+# descriptions seen on 2026-12-01 and in a 2026-10-01..12-01 search for the lien, release and
+# tax-deed types are mapped (with roles), plus a few whose name says what they are (roles
+# other); any other loads as OTHER with the description in doc_type_raw (and an
+# unknown_doc_code data_issue). The grid has no DocLinks column, so releases do not name what
+# they release.
+#
+# Directions, read from the rows: deeds direct = grantor; mortgages direct = borrower, reverse
+# = lender; judgments and certified copies of judgments direct = creditor, reverse = debtor
+# (the legal column holds the case number); liens direct = lienor (LIEN (DOR): the Department
+# of Revenue), reverse = debtor; satisfactions, releases and partial releases direct = the
+# releasing creditor; financing statements direct = debtor, reverse = secured party.
+# TERMINATION here is a notice of commencement's termination (owner, contractor), not a UCC
+# termination.
+#
+# The legal column carries the property appraiser's parcel id ("30380000001017000001.0", the
+# PARCEL_ID of the FL DOR roll for county 41) before any free text on many documents.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT and CERTIFIED COPY JUDGEMENT are JUDGMENT_LIEN. In Florida a recorded certified
+#    copy of a judgment is a lien on the debtor's real property in the county (Fla. Stat.
+#    55.10) only if it meets that statute's requirements (e.g. the creditor's address). We do
+#    not check that here.
+#  - LIEN is STATUTORY_LIEN; it also covers construction (mechanic's) liens, which the index
+#    does not tell apart. LIEN (DOR) is TAX_LIEN_STATE.
+#  - exclude: family-law, juvenile, guardianship, sealed and expunged records and vital
+#    records are not loaded at all (data minimization).
+source_id: fl.indian_river.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-11 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "12061"
+base_url: https://ori.indian-river.org
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+# Only the roll's exact shape; the few 19- and 21-digit variants seen stay in the legal text.
+parcel_pattern: "^\\d{20}\\.\\d$"
+exclude: [DEATH CERTIFICATE, DEATH CERT. W/ AFFIDAVIT, DEATH CERTIFICATE W/ AFFIDAVIT,
+          MARRIAGE LICENSE W/COURSE, MARRIAGE LICENSE W/O COURSE, MARRIAGE RECORD,
+          MARRIAGE RECORD1, OLD MARRIAGE RECORD, MILITARY DISCHARGE, JUDGMENT (FAMILY),
+          JUDGMENT (JUVENILE), COURT PAPERS (FAMILY), SATISFACTION (FAMILY),
+          LIS PENDENS (FAMILY & PROBATE), PROBATE (GUARDIANSHIP), EXPUNGEMENT, SEALED]
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE NO INTANGIBLE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE TAX EXEMPT: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  CERTIFIED COPY JUDGEMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  LIEN (DOR): {doc_type: TAX_LIEN_STATE, direct: creditor, reverse: debtor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor}
+  FINANCING STATEMENT/UCC: {doc_type: FIXTURE_FILING, direct: debtor, reverse: creditor}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  MODIFICATION: {doc_type: MODIFICATION, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  EASEMENT: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF COMMENCEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE CONTEST OF LIEN: {doc_type: OTHER, direct: other, reverse: other}
+  ASSIGNMENT WITH DOCSTAMPS: {doc_type: OTHER, direct: other, reverse: other}
+  # The clerk's certificate after a foreclosure or tax-deed sale, and tax-deed notices.
+  CERTIFICATE OF TITLE: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF APPLICATION FOR TAX DEED: {doc_type: OTHER, direct: other, reverse: other}
+  RELEASE OF NOTICE OF APPLICATION FOR TAX DEED: {doc_type: OTHER, direct: other,
+                                                  reverse: other}
+  PROBATE (ESTATE OF): {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  CERTIFICATE: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://ori.indian-river.org/
+  summary: "Indian River County Clerk LandmarkWeb Official Records search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'INDIAN RIVER County makes no warranty or guarantee concerning the accuracy or reliability of the content at this site or at other sites to which we link. Assessing accuracy and reliability of information is the responsibility of the user. ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Nothing forbids automated access, data mining or bulk download. Access to public records is governed by Fla. Stat. ch. 119. ori.indian-river.org/robots.txt: 404 (no rules), re-read 2026-12-11. One request every 3 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

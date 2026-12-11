@@ -22,6 +22,13 @@ JUDGMENT_EVENTS: tuple[str, ...] = (
 )  # fmt: skip
 
 
+# parcel_geometry.location_method (V0037); docs/definitions.md defines each.
+LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source_point")
+
+# flood_zone_point (V0038); docs/definitions.md defines each.
+FLOOD_SUBJECT_KINDS: tuple[str, ...] = ("parcel", "building")
+FLOOD_POINT_METHODS: tuple[str, ...] = (*LOCATION_METHODS, "building_centroid")
+
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
 VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
@@ -401,4 +408,11 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "compliance_status",
         "charge_description",
     ),
+    # V0037: where a parcel's point came from (adapters/parcel_location.py).
+    ("parcel_geometry", "location_method"): LOCATION_METHODS,
+    # V0038: the subject and point of a flood zone assignment (equity.flood_zones).
+    ("flood_zone_point", "subject_kind"): FLOOD_SUBJECT_KINDS,
+    ("flood_zone_point", "point_method"): FLOOD_POINT_METHODS,
+    ("flood_hazard_area", "coord_datum"): ("NAD83", "WGS84"),
+    ("flood_map_panel", "coord_datum"): ("NAD83", "WGS84"),
 }

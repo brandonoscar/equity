@@ -4,6 +4,7 @@ state: PA
 # as republished on PASDA ('Mercer County Tax Parcels 202603'). No value fields.
 layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/MercerCounty/MapServer/0
 order_by: OBJECTID       # the OID field (alias FID)
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "085"}

@@ -1,0 +1,59 @@
+source_id: nv.clark.sheriff_sales
+state: NV
+county_fips: "32003"   # Clark County (Las Vegas)
+# Clark County, NV Sheriff Civil Section 'Sheriff's Sales' pages (clarkcountynv.gov), one page
+# per calendar year from 2013: every court-ordered sale the Civil Section conducts (writs of
+# execution, judicial foreclosure decrees) with the sale date, case number, the property (a
+# street address, or 'CHOSE IN ACTION', raw land, vehicles, stock), the plaintiff's law firm
+# and the status or result ('CANCELLED', 'CONTINUED', 'SCHEDULED 9:00 AM', '$424,428.25 -
+# PLTF/CREDITOR'S ATTY': the winning bid and buyer). NO NAMES: the property is found by its
+# APN ('APN: 125-18-000-123' on the 2025 pages on; without dashes it is nv.clark.parcels
+# PARCEL, which covers the Las Vegas Valley only) or, before that, by its address (CITED
+# PROPERTY: the one parcel whose situs has the same street line and ZIP; 2013-2021 addresses
+# carry no ZIP and abbreviate the city, 'LV, NV', and are kept as printed).
+# One EXECUTION instrument per case and property (sale_key: case number and APN, or a digest
+# of the property text when there is no APN), dated by its first listed sale date: a sale
+# continued to a later date is listed again under the same key. The winning bid is the
+# consideration. All the year pages are one partition, read in full each refresh (the
+# "*.sheriff_sales" listing rule); a new year's page must be added to `urls` when the county
+# publishes it. Debt kind: foreclosure (NV-COUNTIES run, parcel_on_lien).
+api: listing
+parser: clark_sales
+url: https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2026-sales
+sites:
+  clark:
+    county: Clark
+    urls:   # newest first (the health check reads the first page with a sale)
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2027-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2026-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2025-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2024-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2023-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2022-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2021-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2020-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2019-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2018-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2017-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2016-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2015-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2014-sales
+      - https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2013-sales
+address_split: {field: address, prefix: prop_, form: comma}   # 'street, CITY, NV 89149'
+date_field: sale_date
+uid: sale_key
+doc_type: EXECUTION
+doc_type_raw: Clark County Sheriff's sale (writ of execution or court decree)
+consideration: price
+parties:
+  - role: other                 # the property for sale; no party is named on the page
+    const: CITED PROPERTY
+    address: {line1: prop_line1, city: prop_city, state_const: NV, zip: prop_zip}
+parcel: {kind: pin, field: apn, county_fips: "32003", strip: "-"}
+extra_pii: [address, property, firm, buyer, sale_key]
+terms:
+  url: https://www.clarkcountynv.gov/government/departments/sheriff_civil/sheriff_s_sales/2026-sales
+  summary: "Clark County, NV Sheriff Civil Section sale pages on the county website (clarkcountynv.gov), public, no login, token, CAPTCHA or fee. The page notes that the Sheriff's Civil Division 'is a neutral third party' whose role 'is only limited to carrying out the court-ordered process'; the site footer reads '(c) Copyright 2026 Clark County, Nevada' and links no terms of use, license or disclaimer page (read 2026-12-10). Factual sale data only, internal use, not redistributed. www.clarkcountynv.gov/robots.txt (read 2026-12-10): 'User-agent: * Allow: /' plus a sitemap, which lists the yearly pages 2013-sales to 2027-sales."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

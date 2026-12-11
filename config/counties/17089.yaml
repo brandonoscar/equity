@@ -6,6 +6,7 @@ state: IL
 # taxpayer name, mailing address, site address, use code.
 layer_url: https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "089"}

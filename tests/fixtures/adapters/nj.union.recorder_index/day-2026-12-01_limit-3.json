@@ -1,0 +1,439 @@
+{
+ "day": "2026-12-01",
+ "searches": [
+  {
+   "dt": "1",
+   "label": "Deed",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "6640/46",
+     "doc": "Deed",
+     "dt": "1",
+     "instrument": "59696",
+     "name": "TESTOWNER 09E839",
+     "party_type": "Grantor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 9F0D18",
+     "reverse_type": "Grantee"
+    },
+    {
+     "book_page": "6640/57",
+     "doc": "Deed",
+     "dt": "1",
+     "instrument": "59697",
+     "name": "TESTOWNER 9F0D18",
+     "party_type": "Grantor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 32C84F",
+     "reverse_type": "Grantee"
+    },
+    {
+     "book_page": "6640/68",
+     "doc": "Deed",
+     "dt": "1",
+     "instrument": "59698",
+     "name": "TESTOWNER 163949",
+     "party_type": "Grantor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER DB8E93",
+     "reverse_type": "Grantee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "2",
+   "label": "Mortgage",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "15887/1",
+     "doc": "Mortgage",
+     "dt": "2",
+     "instrument": "99580",
+     "name": "TESTOWNER 5DC01D",
+     "party_type": "Mortgagor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER CF5099",
+     "reverse_type": "Mortgagee"
+    },
+    {
+     "book_page": "15887/2697",
+     "doc": "Mortgage",
+     "dt": "2",
+     "instrument": "99759",
+     "name": "TESTOWNER 10E5C7",
+     "party_type": "Mortgagor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER E43528 NA",
+     "reverse_type": "Mortgagee"
+    },
+    {
+     "book_page": "15887/2713",
+     "doc": "Mortgage",
+     "dt": "2",
+     "instrument": "99760",
+     "name": "TESTOWNER 1061E0",
+     "party_type": "Mortgagor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 879DDB INC",
+     "reverse_type": "Mortgagee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "3",
+   "label": "Mortgage Cancellation",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "4",
+   "label": "Assignment",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "1515/2225",
+     "doc": "Assignment",
+     "dt": "4",
+     "instrument": "17524",
+     "name": "TESTOWNER 3112AE LLC",
+     "party_type": "Assignor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 49BD25",
+     "reverse_type": "Assignee"
+    },
+    {
+     "book_page": "1515/2228",
+     "doc": "Assignment",
+     "dt": "4",
+     "instrument": "17525",
+     "name": "TESTOWNER 91E7F0",
+     "party_type": "Assignor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 140310 INC",
+     "reverse_type": "Assignee"
+    },
+    {
+     "book_page": "1515/2231",
+     "doc": "Assignment",
+     "dt": "4",
+     "instrument": "17526",
+     "name": "TESTOWNER 794F87 INC",
+     "party_type": "Assignor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 9AAB36 LLC",
+     "reverse_type": "Assignee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "5",
+   "label": "Release",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "6",
+   "label": "Discharge",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "1117/2131",
+     "doc": "Discharge",
+     "dt": "6",
+     "instrument": "77919",
+     "name": "TESTOWNER 43E313",
+     "party_type": "Dischargor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 7F439D",
+     "reverse_type": "Dischargee"
+    },
+    {
+     "book_page": "1117/14",
+     "doc": "Discharge",
+     "dt": "6",
+     "instrument": "77920",
+     "name": "TESTOWNER 0EBB33",
+     "party_type": "Dischargor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER D39758",
+     "reverse_type": "Dischargee"
+    },
+    {
+     "book_page": "1117/2134",
+     "doc": "Discharge",
+     "dt": "6",
+     "instrument": "77921",
+     "name": "TESTOWNER 662DBD",
+     "party_type": "Dischargor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 8E2DDD",
+     "reverse_type": "Dischargee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "7",
+   "label": "Lis Pendens",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "49/766",
+     "doc": "Lis Pendens Discharge",
+     "dt": "27",
+     "instrument": "2930",
+     "name": "TESTOWNER C62C91 LLC",
+     "party_type": "Complainant",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER B5A532",
+     "reverse_type": "Defendant"
+    },
+    {
+     "book_page": "49/768",
+     "doc": "Lis Pendens Discharge",
+     "dt": "27",
+     "instrument": "2931",
+     "name": "TESTOWNER F3A39E LLC",
+     "party_type": "Complainant",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 5973ED",
+     "reverse_type": "Defendant"
+    },
+    {
+     "book_page": "49/770",
+     "doc": "Lis Pendens Discharge",
+     "dt": "27",
+     "instrument": "2932",
+     "name": "TESTOWNER D6BC80",
+     "party_type": "Complainant",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 7DE545 LLC",
+     "reverse_type": "Defendant"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "10",
+   "label": "Federal Tax Lien",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "11",
+   "label": "UCC",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "10022",
+     "doc": "UCC Initial",
+     "dt": "40",
+     "instrument": "10022",
+     "name": "TESTOWNER C23045 CO",
+     "party_type": "Debtor",
+     "recorded": "12/01/2026",
+     "reverse_name": "",
+     "reverse_type": ""
+    },
+    {
+     "book_page": "10023",
+     "doc": "UCC Initial",
+     "dt": "40",
+     "instrument": "10023",
+     "name": "TESTOWNER B6D120 INC",
+     "party_type": "Debtor",
+     "recorded": "12/01/2026",
+     "reverse_name": "",
+     "reverse_type": ""
+    },
+    {
+     "book_page": "10024",
+     "doc": "UCC Initial",
+     "dt": "40",
+     "instrument": "10024",
+     "name": "TESTOWNER E08E80",
+     "party_type": "Debtor",
+     "recorded": "12/01/2026",
+     "reverse_name": "",
+     "reverse_type": ""
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "15",
+   "label": "Notice of Settlement",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "65244",
+     "doc": "Notice of Settlement",
+     "dt": "15",
+     "instrument": "65244",
+     "name": "TESTOWNER 85B631",
+     "party_type": "Seller/ Mortgagor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 87FD06",
+     "reverse_type": "Purchaser/ Mortgagee"
+    },
+    {
+     "book_page": "65245",
+     "doc": "Notice of Settlement",
+     "dt": "15",
+     "instrument": "65245",
+     "name": "TESTOWNER 35496E LLC",
+     "party_type": "Seller/ Mortgagor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER E8925D",
+     "reverse_type": "Purchaser/ Mortgagee"
+    },
+    {
+     "book_page": "65246",
+     "doc": "Notice of Settlement",
+     "dt": "15",
+     "instrument": "65246",
+     "name": "TESTOWNER A95F47",
+     "party_type": "Seller/ Mortgagor",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER C4EC33 LLC",
+     "reverse_type": "Purchaser/ Mortgagee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "17",
+   "label": "Foreclosure",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "92/712",
+     "doc": "Foreclosure",
+     "dt": "17",
+     "instrument": "2963",
+     "name": "TESTOWNER 6BCC76 LLC",
+     "party_type": "Defendant",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 731C45",
+     "reverse_type": "Complainant"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "30",
+   "label": "Fed Tax Release",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "31",
+   "label": "Notice of Unpaid Bal",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "32",
+   "label": "Construction Lien",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "20/816",
+     "doc": "Construction Lien",
+     "dt": "32",
+     "instrument": "457",
+     "name": "TESTOWNER 6F179E INC",
+     "party_type": "Owner",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER F00275 INC",
+     "reverse_type": "Claimant"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "33",
+   "label": "Const Lien Amend",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "34",
+   "label": "Const Lien Bond Rel",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "35",
+   "label": "Const Lien Discharge",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "6/596",
+     "doc": "Construction Lien Dischar",
+     "dt": "35",
+     "instrument": "358",
+     "name": "TESTOWNER AB6E84 LLC",
+     "party_type": "Owner",
+     "recorded": "12/01/2026",
+     "reverse_name": "TESTOWNER 3040AF",
+     "reverse_type": "Claimant"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "36",
+   "label": "Const Lien Partial Rel",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "50",
+   "label": "NUB Discharge",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "59",
+   "label": "NUB Amendment",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  }
+ ]
+}
