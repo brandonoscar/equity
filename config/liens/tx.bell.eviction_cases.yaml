@@ -1,0 +1,29 @@
+source_id: tx.bell.eviction_cases
+state: TX
+county_fips: "48027"
+# Bell County (TX) "Evictions_Prod_Data" (ArcGIS Online item 1071ecdebfb04589b396a7fe9a41c42d,
+# 'Eviction Statistics for Bell County Texas'; 10,726 cases on 2026-12-11, filed 2019-01-03
+# to 2021-10-18, not updated since): justice court eviction cases with the case number, the
+# justice of the peace precinct (1-4), the filing date and the premises address ('1100 SHADY
+# LANE APT. 413, BELTON'). No party names or outcomes. One OTHER instrument per case (debt
+# kind eviction, in no match run); the premises go in legal_desc_raw and an address row.
+api: arcgis
+layer_url: https://services3.arcgis.com/jjDKBbyoUNyhuTYf/arcgis/rest/services/Evictions_Prod_Data/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, Case_Number, Node_Id, Precinct, Date, Address_Full]
+date_field: Date
+partition: year
+first_year: 2019
+uid: Case_Number
+doc_type: OTHER
+doc_type_raw: Bell County justice court eviction case
+address_split: {field: Address_Full, prefix: prem_, form: street_city}
+property_address: {line1: prem_line1, city: prem_city, state_const: TX}
+extra_pii: [Address_Full]   # the premises: pseudonymized in fixtures
+parties: []
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1071ecdebfb04589b396a7fe9a41c42d
+  summary: "Bell County Texas public ArcGIS Online hosted layer, free, no login, token or fee. No licenseInfo or use restriction on the item (read 2026-12-11). services3.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

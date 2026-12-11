@@ -50,6 +50,12 @@ rules:
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
     every_hours: 168
     mode: append
+  # Phoenix eviction filings: the layer holds the courts' latest filing report and is
+  # replaced as it rolls forward, so it is polled weekly in append mode (rows already stored
+  # dropped) and no filing is lost.
+  - match: [az.phoenix.eviction_filings]
+    every_hours: 168
+    mode: append
   # Erie County in rem lists and Wayne County forfeited-property lists: each page links the
   # current proceeding's or year's list and drops or archives older ones, so they are polled
   # weekly in append mode (one file per proceeding or year, rows already stored dropped).
@@ -218,6 +224,7 @@ rules:
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
             "*_fines", "*lot_abatement", "*unpaid_bills", "*noncompliance", "*wage_watchlist",
             "*.wall", "*administrative_orders", "*hpd_litigation", "*evictions",
+            "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]

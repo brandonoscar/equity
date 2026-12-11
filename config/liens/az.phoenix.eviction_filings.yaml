@@ -1,0 +1,48 @@
+source_id: az.phoenix.eviction_filings
+state: AZ
+county_fips: "04013"
+# City of Phoenix Human Services Department "Eviction Filings" (maps.phoenix.gov
+# Public/Eviction_Filings_HSD MapServer layer 0; 5,492 filings on 2026-12-11, filed
+# 2026-01-02 to 2026-02-27): Maricopa County Justice Courts eviction (special detainer)
+# filings within Phoenix city limits, from the courts' filing report, with the case number,
+# justice court, filing date, subcategory (Rent - Resident, ...), immediate (Y/N), case
+# status and its date, claim amount, monetary judgment, judgment for (Plaintiff /
+# Defendant), writ date, appearance and representation flags, the plaintiff (the landlord or
+# its company) with its address, and the premises (the defendant's address). The layer is
+# replaced as the courts' report rolls forward, so each poll is kept (append_polls).
+#
+# Tenant privacy: the layer also publishes the defendants' names, email and phone. They are
+# not fetched (select): only the case facts, the plaintiff and the premises address are kept.
+# One OTHER instrument per case (debt kind eviction, in no match run); the plaintiff is the
+# creditor; the premises go in legal_desc_raw and an address row (property_address). The
+# monetary judgment is the amount (0.00 before judgment is stored as no amount); case status
+# and judgment-for are instrument facts (hearing_status, hearing_result).
+api: arcgis
+layer_url: https://maps.phoenix.gov/pub/rest/services/Public/Eviction_Filings_HSD/MapServer/0
+single_partition: true
+append_polls: true
+order_by: [OBJECTID]
+select: [OBJECTID, File_Date, Case_Number, SubCategory, Immediate_, Court, Case_Status,
+         Case_Status_Date, Claim_Amount, Monetary_Judgment, Judgment_For, Bench_Trial_,
+         Writ_Date, Defendant1_Address, Def1_Zip, Def_FTA_, Def_Legal_Rep_, Plaintiff_Name,
+         Plaintiff_Address, Plaintiff_Zip, Plt_FTA_, Plt_Legal_Rep_]
+date_field: File_Date
+uid: Case_Number
+doc_type: OTHER
+doc_type_raw: {field: SubCategory}
+amount: Monetary_Judgment
+zero_amount_is_blank: true
+facts: {hearing_status: Case_Status, hearing_result: Judgment_For}
+address_split: {field: Defendant1_Address, prefix: prem_, form: street_city_state}
+property_address: {line1: prem_line1, city: prem_city, state: prem_state, zip: Def1_Zip}
+extra_pii: [Defendant1_Address]   # the premises: a household address, pseudonymized in fixtures
+parties:
+  - role: creditor
+    name: Plaintiff_Name
+    address: {line1: Plaintiff_Address, zip: Plaintiff_Zip}
+terms:
+  url: https://maps.phoenix.gov/pub/rest/services/Public/Eviction_Filings_HSD/MapServer/0
+  summary: "City of Phoenix public ArcGIS Server map service (Human Services Department and ITS; ArcGIS Online item 7ed45bbe437d40029d7fc78b2122d602), free, no login, token or fee. licenseInfo (read 2026-12-11): the data is subject to the City of Phoenix data Terms of Use (as-is; use means acceptance); no resale or redistribution prohibition found. maps.phoenix.gov/robots.txt answers 404 (no rules). The countywide Maricopa County Justice Courts bulk file is a paid subscription ($33/month with a dissemination agreement), not used."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
