@@ -1,0 +1,1270 @@
+state: OK
+checked_on: '2026-12-11'
+note: 'Oklahoma has 77 counties. Deeds and mortgages are recorded with each County Clerk. OKCountyRecords.com (run by the vendor KellPro under agreements with individual clerks) is a free index search for 66 counties per its indexed home page and recordinglaw.com, with per-page image fees; NETR Online''s county pages link 66 counties to it, while Oklahoma, Tulsa, Cleveland, Canadian, Rogers, Wagoner, Creek, Payne, Garfield and Caddo link to the clerk''s own system and Woods has no link (third-party directories place Woods on OKCountyRecords.com). okcountyrecords.com returned HTTP 403 to automated fetching on 2026-12-11, so its county list was taken from NETR Online, not the site. A money judgment becomes a lien on real estate in a county when a Statement of Judgment is filed with that county clerk (12 O.S. 706, statute not re-read in this session), so judgment liens sit in the same county clerk land-records index as deeds and mortgages. District court dockets: OSCN (oscn.net, state-run, free) lists all 77 counties in its docket search but links to ODCR (odcr.com, KellPro, subscription) for ''Non-OSCN Counties''; Open Justice Oklahoma names 13 counties with full structured OSCN dockets (Adair, Canadian, Cleveland, Comanche, Ellis, Garfield, Logan, Oklahoma, Payne, Pushmataha, Roger Mills, Rogers, Tulsa); the other 64 are marked with ODCR (paid) as of the last confirmed reporting, current split not confirmed. No free_bulk source was found for deeds, mortgages or judgments. OKCountyRecords.com has a documented REST API (okcountyrecords.com/api/v1: counties, search by county, images) seen only through search-engine indexing; whether it needs a key, account or fee was not confirmed - worth checking by hand as a possible bulk route. Sites that blocked automated fetching on 2026-12-11: okcountyrecords.com, odcr.com, tulsacounty.org (incl. acclaim.tulsacounty.org), rogerscountyok-web.tylerhost.net; wcerecording.com refused connection; searchsystems.net state page returned 410. 12 of 15 web searches used; every county was reached through NETR Online, so no county is ''not checked: search budget''.'
+statewide:
+  judgments:
+    name: OSCN - Oklahoma State Courts Network docket search (district courts, all 77 counties listed)
+    url: https://www.oscn.net/dockets/
+    access: free_search
+    note: State-run free docket search by case number, party name (optional birth-date range), case type, filed/closed dates and citation; county dropdown lists all 77 district courts plus Creek (Bristow) and appellate courts; recordinglaw.com reports basic docket searches are free with no login. The page links 'Search Non-OSCN Counties' to ODCR (www1.odcr.com), so not every county's full docket is on OSCN; county entries below give ODCR for the 64 counties outside the 13 full OSCN counties. OSCN robots.txt (fetched 2026-12-11) disallows all crawlers except /rss/ and /recaptcha/ - no bulk download or API found, and automated harvesting is not permitted by it. Judgment liens on land are statements of judgment in the county clerk index (county entries). Federal judgments (PACER) not covered.
+counties:
+  '40001':
+    name: Adair County
+    deeds:
+      name: Adair County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/adair
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Adair County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/adair
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40003':
+    name: Alfalfa County
+    deeds:
+      name: Alfalfa County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/alfalfa
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Alfalfa County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/alfalfa
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40005':
+    name: Atoka County
+    deeds:
+      name: Atoka County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/atoka
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Atoka County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/atoka
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40007':
+    name: Beaver County
+    deeds:
+      name: Beaver County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/beaver
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Beaver County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/beaver
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40009':
+    name: Beckham County
+    deeds:
+      name: Beckham County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/beckham
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Beckham County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/beckham
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40011':
+    name: Blaine County
+    deeds:
+      name: Blaine County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/blaine
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Blaine County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/blaine
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40013':
+    name: Bryan County
+    deeds:
+      name: Bryan County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/bryan
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Bryan County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/bryan
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40015':
+    name: Caddo County
+    deeds:
+      name: Caddo County Clerk - US Land Records (uslandrecords.com/oklr)
+      url: https://www.uslandrecords.com/oklr/
+      access: free_search
+      note: NETR Online links Caddo's clerk records to uslandrecords.com/oklr (Caddo is the only county in its dropdown, fetched 2026-12-11); whether Caddo is also on OKCountyRecords.com was not confirmed. The page states no fees or login; free search and image fees not confirmed.
+    mortgages:
+      name: Caddo County Clerk - US Land Records (uslandrecords.com/oklr)
+      url: https://www.uslandrecords.com/oklr/
+      access: free_search
+      note: Same index as deeds. Same access terms (unconfirmed).
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40017':
+    name: Canadian County
+    deeds:
+      name: Canadian County Clerk - index search (search.cogov.net/okcana)
+      url: http://search.cogov.net/okcana/
+      access: free_search
+      note: Not on OKCountyRecords.com (NETR Online links this site). The index search help page (fetched 2026-12-11) describes searching recorded instruments by name, instrument type, or lot/block/subdivision and shows a Login link; it does not say whether search is free, whether login is required, or whether images are online. Access terms not confirmed.
+    mortgages:
+      name: Canadian County Clerk - index search (search.cogov.net/okcana)
+      url: http://search.cogov.net/okcana/
+      access: free_search
+      note: Same index as deeds (the help page mentions mortgages as an instrument type). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry). The county's Record Search page (canadiancounty.org/1041/Record-Search, fetched 2026-12-11) points court case searches to OSCN, says most cases before 1994 are not on OSCN, and that documents marked 'Document Available' can be viewed there.
+  '40019':
+    name: Carter County
+    deeds:
+      name: Carter County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/carter
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Carter County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/carter
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40021':
+    name: Cherokee County
+    deeds:
+      name: Cherokee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/cherokee
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Cherokee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/cherokee
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40023':
+    name: Choctaw County
+    deeds:
+      name: Choctaw County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/choctaw
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Choctaw County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/choctaw
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40025':
+    name: Cimarron County
+    deeds:
+      name: Cimarron County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/cimarron
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Cimarron County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/cimarron
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40027':
+    name: Cleveland County
+    deeds:
+      name: Cleveland County Clerk - Self-Service records search (Tyler Technologies)
+      url: https://clerk.clevelandcountyok.com/web/
+      access: free_search
+      note: Not on OKCountyRecords.com (NETR Online links this site). The Tyler self-service page loaded on 2026-12-11 with an 'I Accept' disclaimer and no login or fee stated; it says copies of recorded documents may be obtained only from the clerk's office. Whether index search and images are free was not confirmed beyond the absence of a login on the entry page.
+    mortgages:
+      name: Cleveland County Clerk - Self-Service records search (Tyler Technologies)
+      url: https://clerk.clevelandcountyok.com/web/
+      access: free_search
+      note: Same index as deeds. Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40029':
+    name: Coal County
+    deeds:
+      name: Coal County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/coal
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Coal County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/coal
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40031':
+    name: Comanche County
+    deeds:
+      name: Comanche County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/comanche
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Comanche County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/comanche
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40033':
+    name: Cotton County
+    deeds:
+      name: Cotton County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/cotton
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Cotton County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/cotton
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40035':
+    name: Craig County
+    deeds:
+      name: Craig County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/craig
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Craig County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/craig
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40037':
+    name: Creek County
+    deeds:
+      name: Creek County Clerk - Land Record Website (creekcountyland.com)
+      url: https://creekcountyland.com/
+      access: paid
+      note: Not on OKCountyRecords.com. NETR Online labels this link 'By Subscription Only'; the site (fetched 2026-12-11) shows a login form with Register link. Subscription price not found.
+    mortgages:
+      name: Creek County Clerk - Land Record Website (creekcountyland.com)
+      url: https://creekcountyland.com/
+      access: paid
+      note: Same index as deeds. Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+    note: OSCN lists a separate 'Creek (Bristow) District Court' in addition to Creek County.
+  '40039':
+    name: Custer County
+    deeds:
+      name: Custer County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/custer
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Custer County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/custer
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40041':
+    name: Delaware County
+    deeds:
+      name: Delaware County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/delaware
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Delaware County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/delaware
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40043':
+    name: Dewey County
+    deeds:
+      name: Dewey County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/dewey
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Dewey County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/dewey
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40045':
+    name: Ellis County
+    deeds:
+      name: Ellis County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/ellis
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Ellis County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/ellis
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40047':
+    name: Garfield County
+    deeds:
+      name: Garfield County Clerk - public records site (gcclerk.org)
+      url: http://www.gcclerk.org/public/
+      access: free_search
+      note: Not on OKCountyRecords.com (NETR Online and third-party directories link gcclerk.org/public as the clerk's recorded-documents site). The page fetched on 2026-12-11 showed only a welcome heading; search features, login and fees were NOT confirmed, so free_search is unverified.
+    mortgages:
+      name: Garfield County Clerk - public records site (gcclerk.org)
+      url: http://www.gcclerk.org/public/
+      access: free_search
+      note: Same index as deeds. Same access terms (unconfirmed).
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40049':
+    name: Garvin County
+    deeds:
+      name: Garvin County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/garvin
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Garvin County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/garvin
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40051':
+    name: Grady County
+    deeds:
+      name: Grady County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/grady
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Grady County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/grady
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40053':
+    name: Grant County
+    deeds:
+      name: Grant County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/grant
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Grant County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/grant
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40055':
+    name: Greer County
+    deeds:
+      name: Greer County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/greer
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Greer County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/greer
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40057':
+    name: Harmon County
+    deeds:
+      name: Harmon County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/harmon
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Harmon County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/harmon
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40059':
+    name: Harper County
+    deeds:
+      name: Harper County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/harper
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Harper County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/harper
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40061':
+    name: Haskell County
+    deeds:
+      name: Haskell County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/haskell
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Haskell County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/haskell
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40063':
+    name: Hughes County
+    deeds:
+      name: Hughes County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/hughes
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Hughes County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/hughes
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40065':
+    name: Jackson County
+    deeds:
+      name: Jackson County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/jackson
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Jackson County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/jackson
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40067':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/jefferson
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Jefferson County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/jefferson
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40069':
+    name: Johnston County
+    deeds:
+      name: Johnston County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/johnston
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Johnston County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/johnston
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40071':
+    name: Kay County
+    deeds:
+      name: Kay County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/kay
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Kay County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/kay
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40073':
+    name: Kingfisher County
+    deeds:
+      name: Kingfisher County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/kingfisher
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Kingfisher County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/kingfisher
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40075':
+    name: Kiowa County
+    deeds:
+      name: Kiowa County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/kiowa
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Kiowa County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/kiowa
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40077':
+    name: Latimer County
+    deeds:
+      name: Latimer County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/latimer
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Latimer County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/latimer
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40079':
+    name: Le Flore County
+    deeds:
+      name: Le Flore County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/leflore
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Le Flore County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/leflore
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40081':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/lincoln
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Lincoln County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/lincoln
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40083':
+    name: Logan County
+    deeds:
+      name: Logan County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/logan
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Logan County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/logan
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40085':
+    name: Love County
+    deeds:
+      name: Love County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/love
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Love County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/love
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40087':
+    name: McClain County
+    deeds:
+      name: McClain County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mcclain
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: McClain County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mcclain
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40089':
+    name: McCurtain County
+    deeds:
+      name: McCurtain County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mccurtain
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: McCurtain County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mccurtain
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+    note: The McCurtain County court clerk's record-search page (fetched 2026-12-11) directs self-service court searches from 1998 to present to odcr.com.
+  '40091':
+    name: McIntosh County
+    deeds:
+      name: McIntosh County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mcintosh
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: McIntosh County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mcintosh
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40093':
+    name: Major County
+    deeds:
+      name: Major County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/major
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Major County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/major
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40095':
+    name: Marshall County
+    deeds:
+      name: Marshall County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/marshall
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Marshall County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/marshall
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40097':
+    name: Mayes County
+    deeds:
+      name: Mayes County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mayes
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Mayes County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/mayes
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40099':
+    name: Murray County
+    deeds:
+      name: Murray County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/murray
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Murray County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/murray
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40101':
+    name: Muskogee County
+    deeds:
+      name: Muskogee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/muskogee
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Muskogee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/muskogee
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+    note: The Frontier (2020-07-09) reported Muskogee County court records historically held on ODCR.
+  '40103':
+    name: Noble County
+    deeds:
+      name: Noble County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/noble
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Noble County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/noble
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40105':
+    name: Nowata County
+    deeds:
+      name: Nowata County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/nowata
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Nowata County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/nowata
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40107':
+    name: Okfuskee County
+    deeds:
+      name: Okfuskee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/okfuskee
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Okfuskee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/okfuskee
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40109':
+    name: Oklahoma County
+    deeds:
+      name: Oklahoma County Clerk - Records Public Access (getrecords.oklahomacounty.org) / OKCC.ONLINE
+      url: https://getrecords.oklahomacounty.org/web/
+      access: free_search
+      note: 'Not on OKCountyRecords.com. The county clerk''s page (oklahomacounty.org/Offices/County-Clerk, fetched 2026-12-11) says the office provides online access to real estate and UCC filings and provides no-fee images of ''unofficial'' land records redacted of social security numbers; official unredacted electronic images cost $0.25/image ($0.15/image beyond 3,500 images); certain document types are not on the public server. getrecords.oklahomacounty.org loads with an ''I Accept'' disclaimer and no login mentioned. okcc.online (index search by name, address, document type, book/page, instrument; has a register/login form and cart) said on 2026-12-11 that document images are currently unavailable there and points to getrecords. No bulk land-record download found (the clerk sells a UCC database: $500 initial history, $50 weekly updates, under 12A O.S. 1-9-523; UCC only).'
+    mortgages:
+      name: Oklahoma County Clerk - Records Public Access (getrecords.oklahomacounty.org) / OKCC.ONLINE
+      url: https://getrecords.oklahomacounty.org/web/
+      access: free_search
+      note: Same index as deeds. Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40111':
+    name: Okmulgee County
+    deeds:
+      name: Okmulgee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/okmulgee
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Okmulgee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/okmulgee
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40113':
+    name: Osage County
+    deeds:
+      name: Osage County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/osage
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Osage County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/osage
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40115':
+    name: Ottawa County
+    deeds:
+      name: Ottawa County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/ottawa
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Ottawa County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/ottawa
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40117':
+    name: Pawnee County
+    deeds:
+      name: Pawnee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pawnee
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Pawnee County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pawnee
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40119':
+    name: Payne County
+    deeds:
+      name: Payne County Clerk - Land Records Search
+      url: https://www.countyclerk.paynecounty.org/deeds
+      access: paid
+      note: Not on OKCountyRecords.com. NETR Online labels this link 'By Subscription Only'; the clerk's deeds page (fetched 2026-12-11) links its Land Records Search to a Login.aspx page. Subscription price not found.
+    mortgages:
+      name: Payne County Clerk - Land Records Search
+      url: https://www.countyclerk.paynecounty.org/deeds
+      access: paid
+      note: Same index as deeds. Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40121':
+    name: Pittsburg County
+    deeds:
+      name: Pittsburg County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pittsburg
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Pittsburg County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pittsburg
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40123':
+    name: Pontotoc County
+    deeds:
+      name: Pontotoc County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pontotoc
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Pontotoc County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pontotoc
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40125':
+    name: Pottawatomie County
+    deeds:
+      name: Pottawatomie County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pottawatomie
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Pottawatomie County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pottawatomie
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40127':
+    name: Pushmataha County
+    deeds:
+      name: Pushmataha County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pushmataha
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Pushmataha County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/pushmataha
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40129':
+    name: Roger Mills County
+    deeds:
+      name: Roger Mills County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/roger+mills
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Roger Mills County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/roger+mills
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40131':
+    name: Rogers County
+    deeds:
+      name: Rogers County Clerk - Self-Service records search (Tyler Technologies, tylerhost.net)
+      url: https://rogerscountyok-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Not on OKCountyRecords.com (NETR Online links this site). The site returned HTTP 403 to automated fetching on 2026-12-11; free/no-login status assumed from the public disclaimer entry URL, not confirmed.
+    mortgages:
+      name: Rogers County Clerk - Self-Service records search (Tyler Technologies, tylerhost.net)
+      url: https://rogerscountyok-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Same index as deeds. Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40133':
+    name: Seminole County
+    deeds:
+      name: Seminole County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/seminole
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Seminole County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/seminole
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40135':
+    name: Sequoyah County
+    deeds:
+      name: Sequoyah County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/sequoyah
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Sequoyah County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/sequoyah
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40137':
+    name: Stephens County
+    deeds:
+      name: Stephens County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/stephens
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Stephens County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/stephens
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40139':
+    name: Texas County
+    deeds:
+      name: Texas County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/texas
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Texas County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/texas
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40141':
+    name: Tillman County
+    deeds:
+      name: Tillman County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/tillman
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Tillman County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/tillman
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40143':
+    name: Tulsa County
+    deeds:
+      name: Tulsa County Clerk - land records (AcclaimWeb)
+      url: https://acclaim.tulsacounty.org/AcclaimWeb
+      access: paid
+      note: Not on OKCountyRecords.com. NETR Online links the clerk's online records to acclaim.tulsacounty.org/AcclaimWeb; the Tulsa City-County Library's guide says the clerk's land-record databases other than the assessor/treasurer ones are 'subscription only through the Tulsa County Clerk's Office' (clerk page countyclerk.tulsacounty.org/Home/Land); third-party guides say registration is required. Subscription price not found. acclaim.tulsacounty.org and tulsacounty.org returned HTTP 403 to automated fetching on 2026-12-11, so terms were not confirmed on the clerk's site; whether any free index search exists was not confirmed.
+    mortgages:
+      name: Tulsa County Clerk - land records (AcclaimWeb)
+      url: https://acclaim.tulsacounty.org/AcclaimWeb
+      access: paid
+      note: Same index as deeds. Same access terms.
+    note: One of the 13 counties Open Justice Oklahoma lists as having full, consistently structured district court dockets on OSCN (statewide entry).
+  '40145':
+    name: Wagoner County
+    deeds:
+      name: Wagoner County Clerk - Self-Service records search (wcerecording.com)
+      url: https://wcerecording.com:8443/web/user/disclaimer
+      access: free_search
+      note: Not on OKCountyRecords.com (NETR Online links this site). Connection was refused on 2026-12-11 (port 8443), so nothing about access or fees was confirmed; free/no-login status assumed from the public disclaimer entry URL.
+    mortgages:
+      name: Wagoner County Clerk - Self-Service records search (wcerecording.com)
+      url: https://wcerecording.com:8443/web/user/disclaimer
+      access: free_search
+      note: Same index as deeds. Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40147':
+    name: Washington County
+    deeds:
+      name: Washington County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/washington
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Washington County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/washington
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40149':
+    name: Washita County
+    deeds:
+      name: Washita County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/washita
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Washita County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/washita
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40151':
+    name: Woods County
+    deeds:
+      name: Woods County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/woods
+      access: free_search
+      note: NETR Online shows no online link for the Woods County clerk; third-party directories (searchsystems.net, others, via search on 2026-12-11) say OKCountyRecords.com covers Woods County. Inclusion not confirmed on okcountyrecords.com (HTTP 403 to automated fetching). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Woods County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/woods
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.
+  '40153':
+    name: Woodward County
+    deeds:
+      name: Woodward County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/woodward
+      access: free_search
+      note: Listed as this county clerk's online records link on NETR Online's county page (fetched 2026-12-11). OKCountyRecords.com (KellPro, under agreement with participating county clerks) is described by its own indexed home page and by recordinglaw.com as a free search of land records (deeds, mortgages, liens and other instruments indexed by the clerk); printing or downloading a document image costs a per-page fee remitted to the county ($1.00/page per the site's API documentation as indexed by search; reprints of paid images free). The site returned HTTP 403 to automated fetching on 2026-12-11, so this county's index start date, image start date and upload status were not confirmed on the site itself (its /site-list page holds them).
+    mortgages:
+      name: Woodward County Clerk - OKCountyRecords.com (KellPro)
+      url: https://okcountyrecords.com/search/woodward
+      access: free_search
+      note: Same OKCountyRecords.com index as deeds (mortgages are recorded with the county clerk). Same access terms.
+    judgments:
+      name: ODCR - On Demand Court Records (KellPro)
+      url: https://www.odcr.com/
+      access: paid
+      note: This county is not one of the 13 counties whose full district court dockets Open Justice Oklahoma lists as structured on OSCN; historically (2009 Supreme Court order; The Frontier, 2020-07-09) such KellPro counties' dockets were online through ODCR, which The Frontier reported as limited to Oklahoma Bar Association members at $50/month or $600/year. OSCN's docket search lists this county in its dropdown and links to ODCR as 'Search Non-OSCN Counties'; whether this county's full civil docket is now on OSCN was not confirmed (OSCN robots.txt disallows automated access, so no test search was run). odcr.com returned HTTP 403 to automated fetching on 2026-12-11, so current ODCR terms were not confirmed. Judgment liens (statements of judgment, 12 O.S. 706) are in the county clerk's land-records index above.

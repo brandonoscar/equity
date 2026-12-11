@@ -1,0 +1,1074 @@
+state: NY
+checked_on: '2026-12-11'
+note: 'Outside New York City, each of the 57 County Clerks records deeds, mortgages and satisfactions and keeps the judgment docket: a money judgment docketed with the County Clerk is a lien on the debtor''s real property in that county for 10 years (CPLR 5018, 5203), so the county clerk index is the source of record for all three kinds. In the four NYC boroughs other than Staten Island, deeds and mortgages are recorded with the NYC City Register (Department of Finance, ACRIS; FREE BULK on NYC Open Data and already loaded by this repo, config/recorders/ny.nyc.acris.yaml) while judgments are docketed with each borough''s County Clerk; Richmond (Staten Island) records deeds and mortgages with its County Clerk. County clerks put their indexes online through vendors; per the NETR Online directory (publicrecords.netronline.com/state/NY, read 2026-12-11): SearchIQS 37 counties, Cott Systems cotthosting/RecordHub 6, Kofile CountyFusion 2, Tyler 2, nylandrecords.com 2, own or other systems in Erie, Nassau (Avenu i2f), Suffolk, Westchester, Dutchess, Tioga and Richmond; Orange''s vendor not confirmed; Yates has no online index listed. Access values for counties not individually confirmed are taken from NETR''s labels (''Go to Data Online'' = free_search, ''By Subscription Only'' = paid); NETR''s subscription label proved wrong for three SearchIQS counties checked (guest index search is free, images paid). No county clerk bulk download of recorded instruments or judgment dockets was found. Blocked to automated fetching on 2026-12-11: searchiqs.com (HTTP 403), nycourts.gov and iapps.courts.state.ny.us (WebCivil, NYSCEF, County Clerk apps; HTTP 403), landrec.nycourts.gov (403), clerk.suffolkcountyny.gov (403), orangecountyny.gov (403), yatescountyny.gov (403), orleanscountyny-web.tylerhost.net (403); details for those come from county pages and search snippets. Related free bulk already configured in this repo: NYS DTF tax warrants (data.ny.gov v7ua-z23v, config/liens/ny.dtf.tax_warrants.yaml; a filed warrant has the effect of a docketed judgment) and the NYC parcel roll.'
+statewide:
+  deeds:
+    name: NYS Tax & Finance ORPTS - Sales Web (RP-5217 real property transfer reports, via Municipal Data Portal)
+    url: https://www.tax.ny.gov/pit/property/munidataportal.htm
+    access: free_search
+    note: 'Ten years of property sales and transfers from Form RP-5217 for all of New York State except New York City (NYC transfers are in ACRIS); updated weekly as counties transmit, new sales can take weeks. Search by buyer or seller name, street address, deed book/page or tax map id (max 3,000 results, export to Excel/text); a separate download option takes whole blocks of years (current year plus prior three, or the six years before) with no search filter, which would make it a FREE BULK candidate, but whether Sales Web needs a Municipal Data Portal login and which fields (party names) the download carries were not confirmed (pad.tax.ny.gov returned an empty page to automated fetching; the salesweb.htm help page returned 404). Excludes cemetery plots, co-ops, rights-of-way, easements and mineral rights. A transfer report, not the recorded deed: no mortgages; the deed itself is with the County Clerk. No RP-5217 sales dataset was found on data.ny.gov (catalog search 2026-12-11).'
+  judgments:
+    name: NYS Unified Court System - WebCivil Supreme (Supreme Court civil case search, all 62 counties)
+    url: https://iapps.courts.state.ny.us/webcivil/FCASMain
+    access: free_search
+    note: Searches Supreme Court civil cases in any, several or all counties by party name or index number; shows case information (appearances, motions), not documents. Whether it shows entry of a money judgment was not confirmed. Documents in e-filed cases (including signed judgments) are viewable free via NYSCEF 'Search as Guest' without an account (https://iapps.courts.state.ny.us/nyscef/CaseSearch). Lower civil courts (NYC Civil Court, City and District Courts) are in WebCivil Local. The judgment lien itself arises only on docketing with the County Clerk (county entries). iapps.courts.state.ny.us and nycourts.gov returned HTTP 403 to automated fetching on 2026-12-11, so terms of use and any captcha were not confirmed; details come from search snippets (Fordham and Cornell research guides, nycourts.gov). No bulk court data download was found.
+counties:
+  '36001':
+    name: Albany County
+    deeds:
+      name: Albany County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyalb/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Albany County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyalb/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Albany County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyalb/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36003':
+    name: Allegany County
+    deeds:
+      name: Allegany County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyall/
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Allegany County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyall/
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Allegany County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyall/
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36005':
+    name: Bronx County
+    deeds:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'FREE BULK (Socrata CSV/JSON/API, no login). NYC Department of Finance ACRIS Real Property datasets on NYC Open Data: Master (bnx9-e6tj, document id, CRFN, borough, doc type, doc date, amount, recorded date, about 17.16 million rows), Parties (636b-3b5g, grantor/grantee or mortgagor/mortgagee names and addresses, about 46.8 million rows) and Legals (8h5j-fqxa, borough/block/lot and street address, about 22.9 million rows); monthly, automated, rows last updated 2026-12-09. Covers deeds, mortgages, assignments, satisfactions, UCC and federal liens recorded with the City Register; online ACRIS search covers 1966 to present. This repo already loads ACRIS (config/recorders/ny.nyc.acris.yaml).'
+    mortgages:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'Same ACRIS datasets as deeds: mortgages, assignments and satisfactions are recorded with the NYC City Register (ACRIS doc class ''MORTGAGES & INSTRUMENTS''). Free one-at-a-time search also at https://a836-acris.nyc.gov/CP/.'
+    judgments:
+      name: Bronx County Clerk - judgment docket (UCS County Clerk records search)
+      url: https://www.nycourts.gov/courts/12th-judicial-district/bronx-county-clerks-office/bronx-county-clerks-office-dockets-department
+      access: free_search
+      note: 'Per nycourts.gov snippets: judgments, mechanic''s liens, NYS tax warrants and federal tax liens can be searched in person or online; the online records search runs on the court system''s iapps.courts.state.ny.us ''webccos'' County Clerk application (exact search URL and fees not confirmed; site returned HTTP 403). Money judgment docketing fee $25.'
+    note: Deeds and mortgages are recorded with the NYC City Register (Department of Finance, ACRIS), not the County Clerk; money judgments are docketed with the County Clerk of the borough (the clerk of the Supreme Court). ACRIS 'JUDG' documents are title judgments, not money judgments. nycourts.gov and iapps.courts.state.ny.us returned HTTP 403 to automated fetching on 2026-12-11; county clerk judgment details come from search-result snippets of nycourts.gov pages.
+  '36007':
+    name: Broome County
+    deeds:
+      name: Broome County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nybro/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Broome County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nybro/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Broome County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nybro/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36009':
+    name: Cattaraugus County
+    deeds:
+      name: Cattaraugus County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYCattaraugusExternal/User/Login.aspx
+      access: free_search
+      note: Cott Systems cotthosting portal; NETR lists the link without a subscription label. Cott portals in Onondaga, Rockland and Tioga offer a free 'Sign in as Guest' index view with paid image access; not confirmed for this county.
+    mortgages:
+      name: Cattaraugus County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYCattaraugusExternal/User/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Cattaraugus County Clerk - judgment docket (Cott Systems cotthosting index)
+      url: https://cotthosting.com/NYCattaraugusExternal/User/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; the Cott index here was not opened.
+  '36011':
+    name: Cayuga County
+    deeds:
+      name: Cayuga County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCAY/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Cayuga County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCAY/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Cayuga County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYCAY/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36013':
+    name: Chautauqua County
+    deeds:
+      name: Chautauqua County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCHA/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only. A county PDF about its SearchIQS site lists land records 1961-present and court filings from 1997 (seen as a search snippet). searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Chautauqua County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCHA/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Chautauqua County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYCHA/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36015':
+    name: Chemung County
+    deeds:
+      name: Chemung County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/nychm/
+      access: free_search
+      note: 'County Online Records Search page (https://www.chemungcountyny.gov/259/Online-Records-Search, loaded 2026-12-11): free ''Search as Guest'' shows the index but not images; image accounts $15/day, $100/month in-state, $200/month out-of-state, plus $0.65/image. Deeds online from 1967-07-31, mortgages from 1970-02; no sealed records, divorces or guardianships. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free ''Search as Guest'' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels ''By Subscription Only''), so NETR''s label is not reliable for SearchIQS counties.'
+    mortgages:
+      name: Chemung County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/nychm/
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Chemung County Clerk - judgment docket (SearchIQS)
+      url: https://searchiqs.com/nychm/
+      access: free_search
+      note: County page lists Judgments online from 1992, Lis Pendens from 1998, federal tax liens (all) and consolidated liens from 2000-07, in the same SearchIQS index (guest index free, images paid).
+  '36017':
+    name: Chenango County
+    deeds:
+      name: Chenango County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/nychenango/User/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only'. Cott Systems cotthosting portal; a third-party listing also marks Chenango images as paid subscription. Guest index availability not confirmed.
+    mortgages:
+      name: Chenango County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/nychenango/User/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Chenango County Clerk - judgment docket (Cott Systems cotthosting index)
+      url: https://cotthosting.com/nychenango/User/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; the Cott index here was not opened.
+  '36019':
+    name: Clinton County
+    deeds:
+      name: Clinton County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYClintonExternal/User/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only'. Cott Systems cotthosting portal; guest index availability not confirmed.
+    mortgages:
+      name: Clinton County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYClintonExternal/User/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Clinton County Clerk - judgment docket (Cott Systems cotthosting index)
+      url: https://cotthosting.com/NYClintonExternal/User/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; the Cott index here was not opened.
+  '36021':
+    name: Columbia County
+    deeds:
+      name: Columbia County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCOL/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Columbia County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCOL/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Columbia County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYCOL/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36023':
+    name: Cortland County
+    deeds:
+      name: Cortland County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCOR/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Cortland County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYCOR/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Cortland County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYCOR/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36025':
+    name: Delaware County
+    deeds:
+      name: Delaware County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYDEL/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Delaware County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYDEL/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Delaware County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYDEL/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36027':
+    name: Dutchess County
+    deeds:
+      name: Dutchess County Clerk - Document Search (land and court records)
+      url: https://www.dutchessny.gov/Departments/County-Clerk/document-search.htm
+      access: free_search
+      note: 'County page (loaded 2026-12-11): images may be viewed online free of charge after accepting a disclaimer; unwatermarked download/print $0.50/page; optional prepaid ''searcher'' account. Deeds 1989-present online plus historical images 1907-1988; mortgages 1989-present plus 1981-1988 images. Vendor not named on the page.'
+    mortgages:
+      name: Dutchess County Clerk - Document Search (land and court records)
+      url: https://www.dutchessny.gov/Departments/County-Clerk/document-search.htm
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Dutchess County Clerk - judgment docket (Document Search (land and court records))
+      url: https://www.dutchessny.gov/Departments/County-Clerk/document-search.htm
+      access: free_search
+      note: 'Same Dutchess County Clerk document search: Judgments 1987-present, LP (lis pendens/foreclosure) 1986-present, federal tax liens and consolidated liens 1987-present, Clerk''s Minutes (civil court cases) 1987-present; free to view.'
+  '36029':
+    name: Erie County
+    deeds:
+      name: Erie County Clerk - Public Search Site (ecclerk.erie.gov)
+      url: https://ecclerk.erie.gov/recordsng_web/
+      access: free_search
+      note: 'Erie County Clerk''s own system. Basic and Advanced index search are public (marked ''No Images Available''); only Registered Users (escrow account) can view images, and a clerk page said new Registered User requests were on hold (date of notice not confirmed). Electronic index: deeds and mortgages 1986-01-01 to present; online images: deeds from 1960, mortgages from 1980 (1960/1980-1985 by liber/page via the Graves Index), per https://www4.erie.gov/clerk/records-kept-county-clerk.'
+    mortgages:
+      name: Erie County Clerk - Public Search Site (ecclerk.erie.gov)
+      url: https://ecclerk.erie.gov/recordsng_web/
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Erie County Clerk - judgment docket (Public Search Site (ecclerk.erie.gov))
+      url: https://ecclerk.erie.gov/recordsng_web/
+      access: free_search
+      note: 'Same public search: judgments and liens (mechanic''s liens, lis pendens) indexed 1991-07-15 to present, images from 1994-02-01. Index free; images for Registered Users only.'
+  '36031':
+    name: Essex County
+    deeds:
+      name: Essex County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYESS/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Essex County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYESS/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Essex County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYESS/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36033':
+    name: Franklin County
+    deeds:
+      name: Franklin County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYFRA/login.aspx
+      access: paid
+      note: County 'County On-Line Document Availability' page (loaded 2026-12-11) says subscription and print fees apply and mentions no guest access. Real property 1808-present (pre-1959 grantor/grantee and deed books in an Indexbooks tab); mortgages 1808-1965-09 in Indexbooks and 1965-10-01 to present in Public Search; discharges of mortgage from 1954-02. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Franklin County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYFRA/login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Franklin County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYFRA/login.aspx
+      access: paid
+      note: County page lists Civil Judgments online 1991-04-01 to present, Lis Pendens from 1866-10, federal tax liens from 1996, mechanic's liens from 2000, in the same SearchIQS system (subscription).
+  '36035':
+    name: Fulton County
+    deeds:
+      name: Fulton County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/
+      access: paid
+      note: 'County Clerk page (https://www.fultoncountyny.gov/county-clerks-office, loaded 2026-12-11) lists only paid accounts: one-day $15 plus $5/document, thirty-day $75 plus $0.65/image; no free index mentioned. Deeds, mortgages, discharges, mechanic''s liens, tax liens, foreclosures listed; county code on searchiqs.com not shown on the page. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free ''Search as Guest'' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels ''By Subscription Only''), so NETR''s label is not reliable for SearchIQS counties.'
+    mortgages:
+      name: Fulton County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Fulton County Clerk - judgment docket (SearchIQS)
+      url: https://searchiqs.com/
+      access: paid
+      note: County page has a 'Judgements' fee section but does not list judgments among online document types; whether the judgment docket is online was not confirmed.
+  '36037':
+    name: Genesee County
+    deeds:
+      name: Genesee County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nygen/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only. County Clerk page (https://www.geneseeny.gov/departments/countyclerk/index.php) links 'Search Genesee County Online Records' to this SearchIQS site but states no fees or coverage. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Genesee County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nygen/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Genesee County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nygen/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36039':
+    name: Greene County
+    deeds:
+      name: Greene County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nygre/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Greene County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nygre/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Greene County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nygre/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36041':
+    name: Hamilton County
+    deeds:
+      name: Hamilton County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYHAM/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Hamilton County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYHAM/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Hamilton County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYHAM/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36043':
+    name: Herkimer County
+    deeds:
+      name: Herkimer County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYHER/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Herkimer County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYHER/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Herkimer County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYHER/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36045':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyjef/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Jefferson County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyjef/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Jefferson County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyjef/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36047':
+    name: Kings County
+    deeds:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'FREE BULK (Socrata CSV/JSON/API, no login). NYC Department of Finance ACRIS Real Property datasets on NYC Open Data: Master (bnx9-e6tj, document id, CRFN, borough, doc type, doc date, amount, recorded date, about 17.16 million rows), Parties (636b-3b5g, grantor/grantee or mortgagor/mortgagee names and addresses, about 46.8 million rows) and Legals (8h5j-fqxa, borough/block/lot and street address, about 22.9 million rows); monthly, automated, rows last updated 2026-12-09. Covers deeds, mortgages, assignments, satisfactions, UCC and federal liens recorded with the City Register; online ACRIS search covers 1966 to present. This repo already loads ACRIS (config/recorders/ny.nyc.acris.yaml).'
+    mortgages:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'Same ACRIS datasets as deeds: mortgages, assignments and satisfactions are recorded with the NYC City Register (ACRIS doc class ''MORTGAGES & INSTRUMENTS''). Free one-at-a-time search also at https://a836-acris.nyc.gov/CP/.'
+    judgments:
+      name: Kings County Clerk - money judgment search (in person)
+      url: https://www.nycourts.gov/courts/2nd-judicial-district/kings-county-clerks-office/entering-judgments
+      access: request
+      note: Per a nycourts.gov snippet, money judgment searches are conducted at the clerk's window (360 Adams Street, Room 189); no online Kings County judgment docket search was found. Page returned HTTP 403 to automated fetching.
+    note: Deeds and mortgages are recorded with the NYC City Register (Department of Finance, ACRIS), not the County Clerk; money judgments are docketed with the County Clerk of the borough (the clerk of the Supreme Court). ACRIS 'JUDG' documents are title judgments, not money judgments. nycourts.gov and iapps.courts.state.ny.us returned HTTP 403 to automated fetching on 2026-12-11; county clerk judgment details come from search-result snippets of nycourts.gov pages.
+  '36049':
+    name: Lewis County
+    deeds:
+      name: Lewis County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYLEW/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Lewis County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYLEW/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Lewis County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYLEW/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36051':
+    name: Livingston County
+    deeds:
+      name: Livingston County Clerk - Kofile CountyFusion
+      url: https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=Livingston
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only'. The CountyFusion login page returned no readable content to automated fetching on 2026-12-11, so guest access and coverage were not confirmed.
+    mortgages:
+      name: Livingston County Clerk - Kofile CountyFusion
+      url: https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=Livingston
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Livingston County Clerk - judgment docket (Kofile CountyFusion)
+      url: https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=Livingston
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36053':
+    name: Madison County
+    deeds:
+      name: Madison County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYMAD/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Madison County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYMAD/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Madison County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYMAD/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36055':
+    name: Monroe County
+    deeds:
+      name: Monroe County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/nymonr/
+      access: free_search
+      note: Monroe County Clerk moved its SearchIQS system to a subscription model on 2026-04-01; per the county's subscription page and March 2026 release (seen as search snippets; monroecounty.gov timed out to automated fetching), guests can still search and view document indexing free, while document images need a paid subscription (prices in the 2026 budget, not seen). Most land records and judgments from the early 1970s are online. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Monroe County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/nymonr/
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Monroe County Clerk - judgment docket (SearchIQS)
+      url: https://searchiqs.com/nymonr/
+      access: free_search
+      note: The Monroe County Clerk is registrar of judgments and liens; per the county, judgments from the early 1970s are in the same SearchIQS system (guest index free, images by subscription).
+  '36057':
+    name: Montgomery County
+    deeds:
+      name: Montgomery County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYMONT/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Montgomery County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYMONT/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Montgomery County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYMONT/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36059':
+    name: Nassau County
+    deeds:
+      name: Nassau County Clerk - Avenu Insights i2f (uslandrecords.com)
+      url: https://i2f.uslandrecords.com/NY/Nassau/D/Default.aspx
+      access: free_search
+      note: 'Loaded 2026-12-11: ''Searching is provided as a free service''; image downloads $0.65/page (pay-per-access by credit card or a free-registration subscriber account, no subscription fee); printing search results $1.50/page. Deeds/Mortgages name search certified 1992-03-30 through 2026-12-06; images 1994-02-22 to present, earlier added periodically. NETR also lists nylandrecords.com for Nassau.'
+    mortgages:
+      name: Nassau County Clerk - Avenu Insights i2f (uslandrecords.com)
+      url: https://i2f.uslandrecords.com/NY/Nassau/D/Default.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Nassau County Clerk - judgment docket (Avenu Insights i2f (uslandrecords.com))
+      url: https://i2f.uslandrecords.com/NY/Nassau/D/Default.aspx
+      access: free_search
+      note: Same i2f site has a Judgments tab (and Civil/Criminal, UCC, Misc); year range for judgments not stated. Searching free, images $0.65/page.
+  '36061':
+    name: New York County
+    deeds:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'FREE BULK (Socrata CSV/JSON/API, no login). NYC Department of Finance ACRIS Real Property datasets on NYC Open Data: Master (bnx9-e6tj, document id, CRFN, borough, doc type, doc date, amount, recorded date, about 17.16 million rows), Parties (636b-3b5g, grantor/grantee or mortgagor/mortgagee names and addresses, about 46.8 million rows) and Legals (8h5j-fqxa, borough/block/lot and street address, about 22.9 million rows); monthly, automated, rows last updated 2026-12-09. Covers deeds, mortgages, assignments, satisfactions, UCC and federal liens recorded with the City Register; online ACRIS search covers 1966 to present. This repo already loads ACRIS (config/recorders/ny.nyc.acris.yaml).'
+    mortgages:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'Same ACRIS datasets as deeds: mortgages, assignments and satisfactions are recorded with the NYC City Register (ACRIS doc class ''MORTGAGES & INSTRUMENTS''). Free one-at-a-time search also at https://a836-acris.nyc.gov/CP/.'
+    judgments:
+      name: New York County Clerk - Judgment Docket and Lien Section online docket search
+      url: https://www.nycourts.gov/courts/1st-judicial-district/new-york-county-clerks-office/judgment-docket-and-lien-section
+      access: free_search
+      note: 'Per nycourts.gov snippets: the Judgment and Lien Docket can be searched online by name or by block and lot (JDLS/County Filings records search); it shows judgments entered, liens on property and lis pendens; satisfactions verifiable there. Certified searches $5 per two years searched. Federal tax liens are filed with the City Register (ACRIS). Free/no-login status of the online search not confirmed (page returned HTTP 403).'
+    note: Deeds and mortgages are recorded with the NYC City Register (Department of Finance, ACRIS), not the County Clerk; money judgments are docketed with the County Clerk of the borough (the clerk of the Supreme Court). ACRIS 'JUDG' documents are title judgments, not money judgments. nycourts.gov and iapps.courts.state.ny.us returned HTTP 403 to automated fetching on 2026-12-11; county clerk judgment details come from search-result snippets of nycourts.gov pages.
+  '36063':
+    name: Niagara County
+    deeds:
+      name: Niagara County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nynia/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Niagara County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nynia/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Niagara County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nynia/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36065':
+    name: Oneida County
+    deeds:
+      name: Oneida County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyone/Login.aspx
+      access: free_search
+      note: 'County judgment-search page (https://oneidacountyny.gov/departments/county-clerk/judgment-search/, loaded 2026-12-11): choose New York, Oneida, then ''Search Records as a Guest'' (free); printing/downloading $0.65/page. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free ''Search as Guest'' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels ''By Subscription Only''), so NETR''s label is not reliable for SearchIQS counties.'
+    mortgages:
+      name: Oneida County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyone/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Oneida County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyone/Login.aspx
+      access: free_search
+      note: 'County page: judgments are searched in the same SearchIQS site as a guest by choosing JUDGMENTS in the Document Group list (free index; copies $0.65/page). Years not stated.'
+  '36067':
+    name: Onondaga County
+    deeds:
+      name: Onondaga County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYOnondagaExternal/User/Login.aspx
+      access: free_search
+      note: 'Portal login page (loaded 2026-12-11): ''Viewing of indices is free for all users'' via ''Sign in as Guest''; images need a paid account ($5/48 hours, $100/30 days, $500/180 days) plus $0.65/page print. Coverage dates on a separate ''Certified Dates'' page (not read).'
+    mortgages:
+      name: Onondaga County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYOnondagaExternal/User/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Onondaga County Clerk - judgment docket (Cott Systems cotthosting index)
+      url: https://cotthosting.com/NYOnondagaExternal/User/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; the Cott index here was not opened.
+  '36069':
+    name: Ontario County
+    deeds:
+      name: Ontario County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/NYONT/
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Ontario County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/NYONT/
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Ontario County Clerk - judgment docket (SearchIQS)
+      url: https://searchiqs.com/NYONT/
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36071':
+    name: Orange County
+    deeds:
+      name: Orange County Clerk - Online Records (vendor not confirmed)
+      url: https://www.orangecountyny.gov/234/Online-Records
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only'. NETR links the county's Online Records page; orangecountyny.gov returned HTTP 403 to automated fetching on 2026-12-11, so the vendor, any free guest index and fees were not confirmed.
+    mortgages:
+      name: Orange County Clerk - Online Records (vendor not confirmed)
+      url: https://www.orangecountyny.gov/234/Online-Records
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Orange County Clerk - judgment docket (Online Records (vendor not confirmed))
+      url: https://www.orangecountyny.gov/234/Online-Records
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36073':
+    name: Orleans County
+    deeds:
+      name: Orleans County Clerk - Tyler Technologies Eagle Web
+      url: https://orleanscountyny-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online'. The Tyler-hosted portal returned HTTP 403 to automated fetching on 2026-12-11; fees and coverage not confirmed.
+    mortgages:
+      name: Orleans County Clerk - Tyler Technologies Eagle Web
+      url: https://orleanscountyny-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Orleans County Clerk - judgment docket (Tyler Technologies Eagle Web)
+      url: https://orleanscountyny-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36075':
+    name: Oswego County
+    deeds:
+      name: Oswego County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYOSW/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Oswego County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYOSW/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Oswego County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYOSW/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36077':
+    name: Otsego County
+    deeds:
+      name: Otsego County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYOTS/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Otsego County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYOTS/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Otsego County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYOTS/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36079':
+    name: Putnam County
+    deeds:
+      name: Putnam County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyput/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Putnam County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyput/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Putnam County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyput/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36081':
+    name: Queens County
+    deeds:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'FREE BULK (Socrata CSV/JSON/API, no login). NYC Department of Finance ACRIS Real Property datasets on NYC Open Data: Master (bnx9-e6tj, document id, CRFN, borough, doc type, doc date, amount, recorded date, about 17.16 million rows), Parties (636b-3b5g, grantor/grantee or mortgagor/mortgagee names and addresses, about 46.8 million rows) and Legals (8h5j-fqxa, borough/block/lot and street address, about 22.9 million rows); monthly, automated, rows last updated 2026-12-09. Covers deeds, mortgages, assignments, satisfactions, UCC and federal liens recorded with the City Register; online ACRIS search covers 1966 to present. This repo already loads ACRIS (config/recorders/ny.nyc.acris.yaml).'
+    mortgages:
+      name: NYC Department of Finance - ACRIS Real Property Master/Parties/Legals (NYC Open Data)
+      url: https://data.cityofnewyork.us/d/bnx9-e6tj
+      access: free_bulk
+      note: 'Same ACRIS datasets as deeds: mortgages, assignments and satisfactions are recorded with the NYC City Register (ACRIS doc class ''MORTGAGES & INSTRUMENTS''). Free one-at-a-time search also at https://a836-acris.nyc.gov/CP/.'
+    judgments:
+      name: Queens County Clerk - Document & Business Search / Judgment and Block Index Search
+      url: https://iapps.courts.state.ny.us/qcco
+      access: free_search
+      note: 'Per nycourts.gov snippets, the Queens County Clerk offers a Judgment and Block Index Search and a Document & Business Search at iapps.courts.state.ny.us/qcco (used to verify a judgment was entered). Not fetched: iapps.courts.state.ny.us returned HTTP 403 on 2026-12-11, so coverage, years and no-login status are not confirmed.'
+    note: Deeds and mortgages are recorded with the NYC City Register (Department of Finance, ACRIS), not the County Clerk; money judgments are docketed with the County Clerk of the borough (the clerk of the Supreme Court). ACRIS 'JUDG' documents are title judgments, not money judgments. nycourts.gov and iapps.courts.state.ny.us returned HTTP 403 to automated fetching on 2026-12-11; county clerk judgment details come from search-result snippets of nycourts.gov pages.
+  '36083':
+    name: Rensselaer County
+    deeds:
+      name: Rensselaer County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyren/
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Rensselaer County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyren/
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Rensselaer County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyren/
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36085':
+    name: Richmond County
+    deeds:
+      name: Richmond County Clerk - Land Documents Search
+      url: https://www.richmondcountyclerk.com/Search/SearchIndex
+      access: free_search
+      note: Staten Island deeds are recorded with the Richmond County Clerk, not the City Register; nyc.gov's ACRIS page lists only Manhattan, Queens, Bronx and Brooklyn as searchable (Staten Island transfers are filed through ACRIS for tax forms but also require a paper filing with the County Clerk; the ACRIS bulk data holds few borough-5 documents). The search page (loaded 2026-12-11) searches by document number, party/company name, date range, block and lot, or book and page; the page does not state fees or a login. Third-party directories disagree on whether registration or a fee is required and say images go back to about 1945. A court-hosted mirror, landrec.nycourts.gov, returned HTTP 403.
+    mortgages:
+      name: Richmond County Clerk - Land Documents Search
+      url: https://www.richmondcountyclerk.com/Search/SearchIndex
+      access: free_search
+      note: Mortgages and satisfactions are recorded with the Richmond County Clerk in the same land records index (satisfaction of mortgage is a listed search type per a landrec.nycourts.gov snippet).
+    judgments:
+      name: Richmond County Clerk - judgment docket
+      url: https://www.richmondcountyclerk.com/
+      access: none_found
+      note: The County Clerk dockets money judgments for Staten Island; no online judgment docket search was confirmed (the clerk's home page mentions court records but no judgment search; one third-party directory lists judgments online with a $25 search fee, unverified).
+    note: Not part of the ACRIS recorder for deeds and mortgages (see deeds note).
+  '36087':
+    name: Rockland County
+    deeds:
+      name: Rockland County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYRocklandExternal/User/Login.aspx
+      access: free_search
+      note: 'Portal login page (loaded 2026-12-11): ''Viewing of documents is free for all users'' via ''Sign in as Guest''; printing needs a registered prepaid account ($0.50/page, 3% card fee). Land records and court records both mentioned; coverage on a ''Certified Dates'' page (not read).'
+    mortgages:
+      name: Rockland County Clerk - Cott Systems cotthosting index
+      url: https://cotthosting.com/NYRocklandExternal/User/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Rockland County Clerk - judgment docket (Cott Systems cotthosting index)
+      url: https://cotthosting.com/NYRocklandExternal/User/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; the Cott index here was not opened.
+  '36089':
+    name: St. Lawrence County
+    deeds:
+      name: St. Lawrence County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSTL/
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: St. Lawrence County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSTL/
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: St. Lawrence County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYSTL/
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36091':
+    name: Saratoga County
+    deeds:
+      name: Saratoga County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSAR/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Saratoga County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSAR/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Saratoga County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYSAR/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36093':
+    name: Schenectady County
+    deeds:
+      name: Schenectady County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSCH/
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only. County Clerk page (https://www.schenectadycountyny.gov/county-clerk) links 'Online & Land Records' to this SearchIQS site; fees and years not stated there. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Schenectady County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSCH/
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Schenectady County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYSCH/
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36095':
+    name: Schoharie County
+    deeds:
+      name: Schoharie County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyscho/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Schoharie County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nyscho/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Schoharie County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nyscho/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36097':
+    name: Schuyler County
+    deeds:
+      name: Schuyler County Clerk - Cott Systems RecordHub
+      url: https://recordhub.cottsystems.com/SchuylerNY/Portal/SearchSites/Home?OrganizationId=263
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only'. The RecordHub page (loaded 2026-12-11) shows Sign up/Login and 'View Pricing Plans' but states no guest access, fees or coverage.
+    mortgages:
+      name: Schuyler County Clerk - Cott Systems RecordHub
+      url: https://recordhub.cottsystems.com/SchuylerNY/Portal/SearchSites/Home?OrganizationId=263
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Schuyler County Clerk - judgment docket (Cott Systems RecordHub)
+      url: https://recordhub.cottsystems.com/SchuylerNY/Portal/SearchSites/Home?OrganizationId=263
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36099':
+    name: Seneca County
+    deeds:
+      name: Seneca County Clerk - nylandrecords.com
+      url: https://www.nylandrecords.com/nylr/NylrApp/index.jsp
+      access: free_search
+      note: nylandrecords.com lists three counties (Nassau, Seneca, Wyoming); the landing page (loaded 2026-12-11) mentions deeds, mortgages, liens and maps but not fees or login. NETR labels Seneca 'Website Only'. Access value not confirmed.
+    mortgages:
+      name: Seneca County Clerk - nylandrecords.com
+      url: https://www.nylandrecords.com/nylr/NylrApp/index.jsp
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Seneca County Clerk - judgment docket (nylandrecords.com)
+      url: https://www.nylandrecords.com/nylr/NylrApp/index.jsp
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36101':
+    name: Steuben County
+    deeds:
+      name: Steuben County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSTE/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Steuben County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYSTE/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Steuben County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYSTE/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36103':
+    name: Suffolk County
+    deeds:
+      name: Suffolk County Clerk - County Clerk Kiosk (online records)
+      url: https://clerk.suffolkcountyny.gov/kiosk/SearchPages/MainSearch.aspx
+      access: free_search
+      note: 'Per Suffolk County Clerk instruction PDFs seen as search snippets: ''Search Records (LOGIN is not required)''; viewing documents needs a paid subscription plus a per-image fee (about $0.65). Online land records 1987 to present; office holds land records from 1660. The kiosk returned HTTP 403 to automated fetching on 2026-12-11.'
+    mortgages:
+      name: Suffolk County Clerk - County Clerk Kiosk (online records)
+      url: https://clerk.suffolkcountyny.gov/kiosk/SearchPages/MainSearch.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Suffolk County Clerk - judgment docket (County Clerk Kiosk (online records))
+      url: https://clerk.suffolkcountyny.gov/kiosk/SearchPages/MainSearch.aspx
+      access: free_search
+      note: 'Same kiosk: subscriptions cover deeds, mortgages, judgments, lis pendens, liens and court actions; an older county fee ordinance lists a separate ''Judgment, liens, miscellaneous'' subscription tier (figures possibly dated). Index search free, images paid; a ''Search for Satisfaction of Judgments'' instruction PDF exists on the kiosk.'
+  '36105':
+    name: Sullivan County
+    deeds:
+      name: Sullivan County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/nysul
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only. Per a county land records page seen as a search snippet, land records run from April 1970 to current on SearchIQS. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Sullivan County Clerk - SearchIQS land records index
+      url: https://searchiqs.com/nysul
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Sullivan County Clerk - judgment docket (SearchIQS)
+      url: https://searchiqs.com/nysul
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36107':
+    name: Tioga County
+    deeds:
+      name: Tioga County Clerk - County Clerk eSearch (Cott-style portal)
+      url: https://clerk.tiogacountyny.gov/Esearch/User/Login.aspx
+      access: free_search
+      note: 'Login page (loaded 2026-12-11): ''Guest users may view the indices only (no images)''; images need a subscription ($5/day, $100/30 days, $500/6 months) plus $0.65/page. Divorce records not public. Coverage on a ''Certified Dates'' page (not read).'
+    mortgages:
+      name: Tioga County Clerk - County Clerk eSearch (Cott-style portal)
+      url: https://clerk.tiogacountyny.gov/Esearch/User/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Tioga County Clerk - judgment docket (County Clerk eSearch (Cott-style portal))
+      url: https://clerk.tiogacountyny.gov/Esearch/User/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36109':
+    name: Tompkins County
+    deeds:
+      name: Tompkins County Clerk - Kofile CountyFusion
+      url: https://countyfusion3.kofiletech.us/countyweb/login.do?countyname=Tompkins
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online'. The CountyFusion page returned HTTP 502 to automated fetching on 2026-12-11; guest access, fees and coverage not confirmed.
+    mortgages:
+      name: Tompkins County Clerk - Kofile CountyFusion
+      url: https://countyfusion3.kofiletech.us/countyweb/login.do?countyname=Tompkins
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Tompkins County Clerk - judgment docket (Kofile CountyFusion)
+      url: https://countyfusion3.kofiletech.us/countyweb/login.do?countyname=Tompkins
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36111':
+    name: Ulster County
+    deeds:
+      name: Ulster County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYULS/Login.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Ulster County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYULS/Login.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Ulster County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYULS/Login.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36113':
+    name: Warren County
+    deeds:
+      name: Warren County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nywar/LogIn.aspx
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Warren County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/nywar/LogIn.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Warren County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/nywar/LogIn.aspx
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36115':
+    name: Washington County
+    deeds:
+      name: Washington County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYWAS/Login.aspx
+      access: paid
+      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+    mortgages:
+      name: Washington County Clerk - SearchIQS land records index
+      url: https://www.searchiqs.com/NYWAS/Login.aspx
+      access: paid
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Washington County Clerk - judgment docket (SearchIQS)
+      url: https://www.searchiqs.com/NYWAS/Login.aspx
+      access: paid
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county; SearchIQS indexes in other NY counties carry a JUDGMENTS document group.
+  '36117':
+    name: Wayne County
+    deeds:
+      name: Wayne County Clerk - Tyler Technologies Eagle Web
+      url: https://waynecountyclerk.co.wayne.ny.us/web/user/disclaimer
+      access: free_search
+      note: Tyler Technologies portal (footer version 2026.3.11), loaded 2026-12-11 to a disclaimer with 'I Accept'; no login or fee is stated on that page, but search behind the disclaimer was not opened. NETR label 'Go to Data Online'.
+    mortgages:
+      name: Wayne County Clerk - Tyler Technologies Eagle Web
+      url: https://waynecountyclerk.co.wayne.ny.us/web/user/disclaimer
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Wayne County Clerk - judgment docket (Tyler Technologies Eagle Web)
+      url: https://waynecountyclerk.co.wayne.ny.us/web/user/disclaimer
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36119':
+    name: Westchester County
+    deeds:
+      name: Westchester County Clerk - Westchester Records Online (WRO)
+      url: https://wro.westchesterclerk.com/landsearch.aspx
+      access: free_search
+      note: County Clerk land records page (https://www.westchesterclerkny.gov/land-records/search-land-records, loaded 2026-12-11) calls WRO 'Our free online index search'; deeds back to 1680 and mortgages to 1950 held by the office (online years not stated); images on free public terminals in the White Plains office, copies by mail $5/item plus copy fee. The WRO search page itself looped redirects to automated fetching.
+    mortgages:
+      name: Westchester County Clerk - Westchester Records Online (WRO)
+      url: https://wro.westchesterclerk.com/landsearch.aspx
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Westchester County Clerk - judgment docket (Westchester Records Online (WRO))
+      url: https://wro.westchesterclerk.com/landsearch.aspx
+      access: free_search
+      note: 'County ''Judgment and Liens'' page (https://www.westchesterclerkny.gov/judgment-and-liens, loaded 2026-12-11): judgments and liens can be searched in the White Plains office or on WRO (https://wro.westchesterclerk.com); a $750/year subscription gives registered users weekly reports ($30 per printed weekly report). Whether the WRO general index search is free for judgments not stated on that page.'
+  '36121':
+    name: Wyoming County
+    deeds:
+      name: Wyoming County Clerk - nylandrecords.com
+      url: https://www.nylandrecords.com/nylr/NylrApp/index.jsp
+      access: free_search
+      note: Access value from the NETR Online directory label 'Go to Data Online'. nylandrecords.com lists Nassau, Seneca and Wyoming; the landing page (loaded 2026-12-11) mentions deeds, mortgages, liens and maps but not fees or login.
+    mortgages:
+      name: Wyoming County Clerk - nylandrecords.com
+      url: https://www.nylandrecords.com/nylr/NylrApp/index.jsp
+      access: free_search
+      note: Mortgages, assignments and satisfactions are recorded and indexed by the County Clerk in the same system as deeds.
+    judgments:
+      name: Wyoming County Clerk - judgment docket (nylandrecords.com)
+      url: https://www.nylandrecords.com/nylr/NylrApp/index.jsp
+      access: free_search
+      note: The County Clerk dockets money judgments (CPLR 5018; a docketed judgment is a lien on the debtor's real property in the county, CPLR 5203). Whether the judgment docket is in this online index was not confirmed for this county;
+  '36123':
+    name: Yates County
+    deeds:
+      name: Yates County Clerk
+      url: https://www.yatescountyny.gov/160/County-Clerk
+      access: none_found
+      note: NETR Online lists only the County Clerk's web page ('Website Only'), no online records search; the county site returned HTTP 403 to automated fetching on 2026-12-11. No online land records index found.
+    mortgages:
+      name: Yates County Clerk
+      url: https://www.yatescountyny.gov/160/County-Clerk
+      access: none_found
+      note: Same as deeds; no online mortgage index found.
+    judgments:
+      name: Yates County Clerk
+      url: https://www.yatescountyny.gov/160/County-Clerk
+      access: none_found
+      note: The County Clerk dockets judgments (CPLR 5018); no online judgment docket found.
