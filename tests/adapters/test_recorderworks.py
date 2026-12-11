@@ -1,0 +1,403 @@
+"""RecorderWorks recorder index (ca.san_mateo / ca.orange): ASP.NET Ajax search. Offline."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from collections.abc import Mapping
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs
+
+import duckdb
+import pytest
+import yaml
+
+from equity.adapters.base import Fetched, FetchRequest
+from equity.adapters.recorder_platform import ChallengeError
+from equity.adapters.recorderworks import (
+    AjaxClient,
+    RecorderWorks,
+    load_config,
+    parse_results,
+    recorderworks_adapters,
+)
+from equity.adapters.registry import by_source_id
+from equity.adapters.rows import canonical_json, fetch_id
+from equity.config import CONFIG_DIR
+from equity.quality.gates import provenance_violations
+from equity.schema.clock import fixed_clock
+from equity.schema.enums import DOC_TYPES
+from equity.schema.ids import sha256_hex
+from equity.schema.load import load_rows
+
+SM = "ca.san_mateo.recorder_index"
+OC = "ca.orange.recorder_index"
+AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
+FIX = Path(__file__).parents[1] / "fixtures" / "adapters"
+LANDING = "<html><body><div id='searchByDocType'>Document Type</div></body></html>"
+
+
+def _row(
+    docid: int,
+    number: str,
+    doc_type: str,
+    grantors: list[str],
+    grantees: list[str],
+    recorded: str = "12/1/2026",
+) -> str:
+    p = "".join
+    return (
+        '<tr id="row0" class="searchResultRow"><td id="CheckBoxTD"><input type="checkbox" '
+        f'class="docnumCheckBoxes" value="{docid}" /></td><td><table><tr>'
+        '<td onclick="detailsContainer.showDetails(event, &#39;&amp;IsNewSearch=True&amp;'
+        f'resultsCount=9&amp;docIdIndex=0&amp;docid={docid}&amp;ImgIsOBDocImage=False&#39;);">'
+        f'<span id="EntityTitleDocNum_docNumber" class="enableHighlight">{number}</span>'
+        '<input name="EntityTitleDocNum$docId" type="hidden" id="EntityTitleDocNum_docId" '
+        f'class="EntityTitleDocId" value="{docid}" /></td></tr></table></td>'
+        '<td id="docTypeGrtGrtee" colspan="4"><div class=\'docTypeGrtGrteeContainer\'>'
+        "<div class='GrtContainer' style='padding-left: 25px;'>"
+        + p(f"<p class='enableHighlight' >{g}</p>" for g in grantors)
+        + "</div><div class='GrteeContainer' style='padding-left: 25px;'>"
+        + p(f"<p class='enableHighlight'>{g}</p>" for g in grantees)
+        + f"</div><div class='DocTypeContainer'><p class='enableHighlight'>{doc_type}    </p>"
+        f'</div></div></td><td id="recDate" class="enableHighlight">{recorded}</td>'
+        '<td id="numOfPages">3</td></tr>'
+    )
+
+
+def _answer(total: int, rows: list[str]) -> str:
+    return (
+        'EndMessage:<div id="CtrlWidget"><td class="resultCaption"><span '
+        f'id="SearchResultsTitle1_resultCount" style="font-weight: bold;">{total}</span>  '
+        "Result(s)<span></span></td>" + "".join(rows) + "</div>"
+    )
+
+
+EMPTY = "ResultCount0:EndMessage:" + _answer(0, [])[len("EndMessage:") :]
+TOO_LARGE = (
+    "System may timeout due to the large range of documents. Please narrow down the "
+    "search criteria and try again.ServerMessage"
+)
+
+# San Mateo codes -> the rows a search of that code returns on 2026-12-01.
+ROWS = {
+    "AJ": [
+        _row(
+            1,
+            "2026-000101",
+            "ABSTRACT OF JUDGEMENT (WITHOUT PROOF OF",
+            ["DOE JANE"],
+            ["TEST FINANCE LLC"],
+        )
+    ],
+    "SX": [
+        _row(2, "2026-000102", "NOTICE OF STATE TAX LIEN", ["ROE RICHARD"], ["TEST TAX AGENCY"])
+    ],
+    "JR": [
+        _row(3, "2026-000103", "RELEASE FROM JUDGEMENT LIEN", ["TEST FINANCE LLC"], ["DOE JANE"])
+    ],
+    "DT": [
+        _row(4, "2026-000104", "DEED OF TRUST", ["DOE JANE", "DOE JOHN"], ["TEST BANK NA"]),
+        _row(5, "2026-000105", "AGREEMENT", ["TEST HOLDINGS LLC"], ["TEST BANK NA"]),
+    ],
+    "RE": [_row(6, "2026-000106", "RECONVEYANCE", ["ENTRY NOT REQUIRED"], ["DOE JANE"])],
+    "DE": [_row(7, "2026-000107", "DEED", ["ROE RICHARD"], ["DOE JANE"])],
+    "ND": [_row(8, "2026-000108", "REQUEST NOTICE", ["DOE JOHN"], ["TEST BANK NA"])],
+}
+
+
+class FakeSite:
+    """A RecorderWorks site: landing page, options post, searches with paging."""
+
+    def __init__(self, landing: str = LANDING, per_page: int = 100, too_large: int = 99) -> None:
+        self.landing = landing
+        self.per_page = per_page
+        self.too_large = too_large  # a search of more codes than this is refused
+        self.posts: list[dict[str, str]] = []
+        self.headers: list[Mapping[str, str]] = []
+
+    def get(self, url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        if url.endswith("/robots.txt"):
+            return 404, b"", "text/html"
+        return 200, self.landing.encode(), "text/html"
+
+    def post(
+        self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+    ) -> tuple[int, bytes, str]:
+        f = {k: v[0] for k, v in parse_qs(body.decode(), keep_blank_values=True).items()}
+        self.posts.append(f)
+        self.headers.append(headers)
+        if f.get("setOptions") == "true":
+            return 200, b"", "text/html"
+        codes = [c for c in f["DocumentTypes"].split(",") if c]
+        if len(codes) > self.too_large:
+            return 200, TOO_LARGE.encode(), "text/html"
+        rows = [r for c in codes for r in ROWS.get(c, [])]
+        if not rows:
+            return 200, EMPTY.encode(), "text/html"
+        page = int(f.get("PageNum", "1"))
+        chunk = rows[(page - 1) * self.per_page : page * self.per_page]
+        return 200, _answer(len(rows), chunk).encode(), "text/html"
+
+
+def _adapter(
+    site: FakeSite | None = None, sid: str = SM, **cfg: Any
+) -> tuple[RecorderWorks, FakeSite]:
+    site = site or FakeSite()
+    client = AjaxClient(
+        min_interval_s=0,
+        retries=0,
+        transport=site.get,
+        post_transport=site.post,
+        sleep=lambda _s: None,
+        now=lambda: AT,
+    )
+    cls = by_source_id(sid)
+    a = cls(client=client)  # type: ignore[call-arg]
+    assert isinstance(a, RecorderWorks)
+    if cfg:
+        a.config = dataclasses.replace(a.config, **cfg)  # type: ignore[misc]
+    return a, site
+
+
+def _norm(
+    body: Mapping[str, Any], sid: str = SM, at: datetime = AT
+) -> list[tuple[str, dict[str, Any]]]:
+    f = Fetched(sid, "https://x.test/x", at, 200, canonical_json(body), "application/json")
+    return [(r.table, dict(r.row)) for r in by_source_id(sid)().normalize(f)]
+
+
+def _of(out: list[tuple[str, dict[str, Any]]], table: str) -> list[dict[str, Any]]:
+    return [r for t, r in out if t == table]
+
+
+@pytest.mark.parametrize(("sid", "fips"), [(SM, "06081"), (OC, "06059")])
+def test_configs_and_registration(sid: str, fips: str) -> None:
+    assert {c.source_id for c in recorderworks_adapters()} == {SM, OC}
+    cls = by_source_id(sid)
+    assert issubclass(cls, RecorderWorks)
+    cfg = cls.config  # type: ignore[attr-defined]
+    assert cfg.county_fips == fips
+    assert cfg.first_day == date(2016, 12, 11)  # owner decision 2026-12-11: 10 years
+    assert cfg.min_interval_s >= 2 and cfg.rows_per_page == 100
+    for code, spec in cfg.codes.items():
+        assert spec.doc_type in DOC_TYPES, code
+        assert spec.ref is None and spec.name, code  # the index cites nothing
+    # Each search group maps alike, so a row showing an unlisted type takes the group's
+    # mapping; only a group of neutral-role codes may mix doc types.
+    for group in cfg.search_groups:
+        maps = {cfg.codes[c].mapping for c in group}
+        assert len(maps) == 1 or all(m[1:] == ("other", "other") for m in maps), group
+    terms = cfg.terms
+    assert terms["owner_decision"].startswith("2026-12-11")
+    assert {"url", "summary", "checked_on", "robots_checked_on", "cost_model"} <= set(terms)
+
+
+def test_config_is_checked() -> None:
+    raw = yaml.safe_load((CONFIG_DIR / "recorders" / f"{SM}.yaml").read_text())
+    dup = {
+        **raw,
+        "codes": {**raw["codes"], "AW": {**raw["codes"]["AW"], "name": raw["codes"]["AJ"]["name"]}},
+    }
+    with pytest.raises(ValueError, match="own type name"):
+        load_config(dup)
+    unsearched = {**raw, "search_groups": raw["search_groups"][1:]}
+    with pytest.raises(ValueError, match="unsearched"):
+        load_config(unsearched)
+
+
+def test_partitions_need_the_owner_first_day() -> None:
+    a, _ = _adapter(first_day=None)
+    with pytest.raises(RuntimeError, match="first_day is not set"):
+        list(a.partitions())
+    a, _ = _adapter(first_day=date(2026, 12, 1))
+    assert [p["day"] for p in a.partitions()] == [
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+    ]
+
+
+def test_parse_results() -> None:
+    total, rows = parse_results(_answer(9, ROWS["DT"]))
+    assert total == 9
+    assert rows[0] == {
+        "docid": "4",
+        "number": "2026-000104",
+        "recorded": "12/1/2026",
+        "types": ["DEED OF TRUST"],
+        "grantors": ["DOE JANE", "DOE JOHN"],
+        "grantees": ["TEST BANK NA"],
+    }
+    assert parse_results(EMPTY) == (0, [])
+
+
+def test_captcha_on_the_landing_page_raises_before_any_search() -> None:
+    for page in (
+        '<div class="g-recaptcha" data-sitekey="k"></div>',
+        '<script src="https://hcaptcha.com/1/api.js"></script>',
+        "<input name='CaptchaCode' />",
+    ):
+        a, site = _adapter(FakeSite(landing=page))
+        with pytest.raises(ChallengeError):
+            a.fetch(FetchRequest({"day": "2026-12-01"}))
+        assert site.posts == []
+
+
+def test_captcha_in_a_search_answer_raises() -> None:
+    class Walled(FakeSite):
+        def post(
+            self, url: str, headers: Mapping[str, str], body: bytes, timeout: float
+        ) -> tuple[int, bytes, str]:
+            status, page, ctype = super().post(url, headers, body, timeout)
+            if b"setOptions" in body:
+                return status, page, ctype
+            return 200, b"<div class='captcha'>Please verify</div>", "text/html"
+
+    a, _ = _adapter(Walled())
+    with pytest.raises(ChallengeError, match="captcha"):
+        a.fetch(FetchRequest({"day": "2026-12-01"}))
+
+
+def test_fetch_sets_page_size_searches_each_group_and_pages() -> None:
+    a, site = _adapter(FakeSite(per_page=1), rows_per_page=1)
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert site.posts[0]["setOptions"] == "true" and site.posts[0]["ItemPeerPage"] == "1"
+    assert site.headers[1]["X-Requested-With"] == "XMLHttpRequest"
+    first = site.posts[1]
+    assert first["FromDate"] == first["ToDate"] == "12/01/2026"
+    assert first["SearchMode"] == "3" and first["IsNewSearch"] == "true"
+    assert first["DocumentTypes"] == "AJ,AW,JS,"
+    assert first["DocumentNames"].startswith("ABSTRACT OF JUDGEMENT (WITHOUT PROOF OF,")
+    assert any(p.get("PageNum") == "2" and p["DocumentTypes"] == "DT," for p in site.posts)
+    assert [r["number"] for r in body["rows"]] == [
+        f"2026-00010{i}" for i in (1, 2, 3, 4, 5, 6, 7, 8)
+    ]
+    dt = next(s for s in body["searches"] if s["codes"] == ["DT"])
+    assert dt == {"codes": ["DT"], "status": "ok", "total": 2, "rows": 2, "pages": 2}
+    assert body["rows"][3]["found_by"] == ["DT"]
+
+
+def test_too_large_search_is_split_code_by_code() -> None:
+    a, site = _adapter(FakeSite(too_large=1), search_groups=(("AJ", "SX"), ("MLL",)))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert [s["status"] for s in body["searches"]] == ["split", "ok", "ok", "ok"]
+    assert [r["number"] for r in body["rows"]] == ["2026-000101", "2026-000102"]
+    searched = [p["DocumentTypes"] for p in site.posts if "DocumentTypes" in p]
+    assert searched == ["AJ,SX,", "AJ,", "SX,", "MLL,"]
+    a, _ = _adapter(FakeSite(too_large=0), search_groups=(("AJ",),))
+    body = json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content)
+    assert body["searches"] == [{"codes": ["AJ"], "status": "too_large"}]
+    assert [i["issue_code"] for i in _of(_norm(body), "data_issue")] == ["search_too_large"]
+
+
+def test_normalize_roles_and_types() -> None:
+    a, _ = _adapter()
+    out = _norm(json.loads(a.fetch(FetchRequest({"day": "2026-12-01"})).content))
+    inst = {r["instrument_uid"].split(":")[1]: r for r in _of(out, "instrument")}
+    assert inst["2026-000101"]["doc_type"] == "ABSTRACT_OF_JUDGMENT"
+    assert inst["2026-000101"]["recorded_on"] == date(2026, 12, 1)
+    assert inst["2026-000101"]["recorded_seq"] == 2026000101
+    assert inst["2026-000102"]["doc_type"] == "TAX_LIEN_STATE"
+    assert inst["2026-000103"]["doc_type"] == "RELEASE"
+    # "AGREEMENT" is not mapped, but the DT search found it: a deed of trust.
+    assert inst["2026-000105"]["doc_type"] == "DEED_OF_TRUST"
+    assert inst["2026-000105"]["doc_type_raw"] == "AGREEMENT"
+    # an unlisted type from the mixed neutral group stays OTHER
+    assert inst["2026-000108"]["doc_type"] == "OTHER"
+    assert all(i["principal_amount"] is None and i["book"] is None for i in inst.values())
+    parties = {p["party_id"]: p["raw_name"] for p in _of(out, "party")}
+    roles = {
+        (r["instrument_uid"].split(":")[1], parties[r["party_id"]], r["role"])
+        for r in _of(out, "instrument_party")
+    }
+    assert {
+        ("2026-000101", "DOE JANE", "debtor"),
+        ("2026-000101", "TEST FINANCE LLC", "creditor"),
+        ("2026-000102", "ROE RICHARD", "debtor"),
+        ("2026-000103", "DOE JANE", "debtor"),
+        ("2026-000103", "TEST FINANCE LLC", "creditor"),
+        ("2026-000104", "DOE JOHN", "borrower"),
+        ("2026-000104", "TEST BANK NA", "lender"),
+        ("2026-000106", "DOE JANE", "borrower"),
+        ("2026-000107", "DOE JANE", "grantee"),
+        ("2026-000105", "TEST HOLDINGS LLC", "borrower"),
+    } <= roles
+    assert "ENTRY NOT REQUIRED" not in parties.values()
+    assert _of(out, "instrument_ref") == []
+    issues = sorted((i["issue_code"], i["detail"]["number"]) for i in _of(out, "data_issue"))
+    assert issues == [("doc_type_from_search", "2026-000105"), ("unknown_doc_code", "2026-000108")]
+
+
+def test_normalize_issues_and_duplicates() -> None:
+    row = {
+        "docid": "1",
+        "number": "2026-000001",
+        "recorded": "12/1/2026",
+        "types": ["DEED"],
+        "grantors": ["A B"],
+        "grantees": ["C D"],
+        "found_by": ["DE"],
+    }
+    body = {
+        "day": "2026-12-01",
+        "partial": False,
+        "rows": [row, row, {**row, "number": "", "docid": "2"}],
+        "searches": [{"codes": ["DE"], "status": "ok", "total": 5, "rows": 3, "pages": 1}],
+    }
+    out = _norm(body)
+    assert len(_of(out, "instrument")) == 1
+    codes = sorted(i["issue_code"] for i in _of(out, "data_issue"))
+    assert codes == ["missing_doc_type_or_recorded_date", "search_rows_missing"]
+    later = _norm(body, at=datetime(2026, 11, 30, tzinfo=UTC))
+    assert _of(later, "instrument") == []
+
+
+@pytest.mark.parametrize("sid", [SM, OC])
+def test_fixture_is_pseudonymized_and_loads(sid: str, empty_db: duckdb.DuckDBPyConnection) -> None:
+    clock = fixed_clock(datetime(2026, 12, 11, 13, tzinfo=UTC))
+    paths = sorted((FIX / sid).glob("*.json"))
+    assert paths
+    cls = by_source_id(sid)
+    load_rows(empty_db, "source", [dict(cls().source_row())], clock)
+    for path in paths:
+        data = json.loads(path.read_text())
+        for r in data["rows"]:
+            for name in r["grantors"] + r["grantees"]:
+                assert name.startswith("TESTOWNER") or name == "ENTRY NOT REQUIRED", name
+        content = path.read_bytes()
+        fetched = Fetched(sid, path.as_uri(), AT, 200, content, "application/json")
+        load_rows(
+            empty_db,
+            "fetch_log",
+            [
+                {
+                    "fetch_id": fetch_id(fetched),
+                    "source_id": sid,
+                    "adapter": cls.__name__,
+                    "adapter_version": cls.adapter_version,
+                    "request": fetched.request,
+                    "retrieved_at": AT,
+                    "http_status": 200,
+                    "content_sha256": sha256_hex(content),
+                    "raw_path": str(path),
+                    "bytes": len(content),
+                }
+            ],
+            clock,
+        )
+        by_table: dict[str, list[dict[str, Any]]] = {}
+        for item in cls().normalize(fetched):
+            by_table.setdefault(item.table, []).append(dict(item.row))
+        for table, rows in by_table.items():
+            load_rows(empty_db, table, rows, clock)
+    n = empty_db.execute("SELECT count(*), count(DISTINCT doc_type) FROM instrument").fetchone()
+    assert n is not None and n[0] > 20 and n[1] > 5
+    debtors = empty_db.execute(
+        "SELECT count(*) FROM instrument_party WHERE role = 'debtor'"
+    ).fetchone()
+    assert debtors is not None and debtors[0] > 0
+    assert provenance_violations(empty_db) == []

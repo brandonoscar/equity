@@ -76,6 +76,9 @@ sources:
   fl.putnam.or: recorded_judgment_or_lien
   ut.utah.recorder_index: recorded_judgment_or_lien
   tx.harris.clerk.rp: recorded_judgment_or_lien
+  ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
+  ca.san_mateo.recorder_index: recorded_judgment_or_lien
+  ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien
   # administrative hearings and orders
   ny.nyc.oath.judgments: administrative_judgment
