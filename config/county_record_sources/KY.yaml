@@ -1,6 +1,6 @@
 state: KY
-checked_on: 2026-12-10
-note: "Kentucky land records are kept by the elected county clerk in each of the 120 counties: deeds, mortgages, releases, liens and lis pendens. A money judgment becomes a lien on the debtor's real estate in a county only when a notice of judgment lien is filed with that county clerk (KRS 426.720), so recorded judgment liens are in each county clerk's index, the same source as the county's deeds. KRS 65.032 (2022, amended 2023) requires every clerk to keep a portal readily accessible to the public with remote online access to recorded instruments: deeds and mortgages filed on or after 1994-06-30 (deadline 2024-06-30) and 1966-06-30 to 1994-06-30 (deadline 2026-06-30); judgment liens, lis pendens and recoupment/unemployment liens filed on or after 2009-06-30; federal/state tax and civil penalty liens from 2014-06-30. Any access fee may not exceed the actual cost of providing the portal, so many portals charge. Vendors: eCCLIX (Software Management, LLC) serves 84 counties (paid subscription; many clerks also give a free non-commercial account limited to 5 searches/day in the own county); Courthouse Computer Systems serves at least Kenton, Boyd, Christian, Cumberland, Knott, Nelson and Pulaski (paid plans); TitleSearcher.com (Business Information Systems) serves Henderson, Hopkins and Jackson (paid); American Land Records/Kentucky Land Records (DRMS) serves Webster (free), Metcalfe (paid) and Magoffin; Fayette (fayettedeeds.com, BIS) is free; Jefferson is free with an account; Hardin's own site is free per its guide. No free bulk download of recorded documents was found for any Kentucky county or statewide. Court cases: one unified Court of Justice (circuit and district courts in every county). Web search ran out mid-research on 2026-12-10: 18 of the 20 none_found counties were never resolved to a clerk portal (likely clerk sites blocked automated fetching or were not located); none_found there means not found, not proven absent."
+checked_on: 2026-12-11
+note: "Kentucky land records are kept by the elected county clerk in each of the 120 counties: deeds, mortgages, releases, liens and lis pendens. A money judgment becomes a lien on the debtor's real estate in a county only when a notice of judgment lien is filed with that county clerk (KRS 426.720), so recorded judgment liens are in each county clerk's index, the same source as the county's deeds. KRS 65.032 (2022, amended 2023) requires every clerk to keep a portal readily accessible to the public with remote online access to recorded instruments: deeds and mortgages filed on or after 1994-06-30 (deadline 2024-06-30) and 1966-06-30 to 1994-06-30 (deadline 2026-06-30); judgment liens, lis pendens and recoupment/unemployment liens filed on or after 2009-06-30; federal/state tax and civil penalty liens from 2014-06-30. Any access fee may not exceed the actual cost of providing the portal, so many portals charge. Vendors: eCCLIX (Software Management, LLC) serves 84 counties (paid subscription; many clerks also give a free non-commercial account limited to 5 searches/day in the own county); Courthouse Computer Systems serves at least Kenton, Boyd, Christian, Cumberland, Knott, Nelson and Pulaski (paid plans); TitleSearcher.com (Business Information Systems) serves Henderson, Hopkins and Jackson (paid); American Land Records/Kentucky Land Records (DRMS) serves Webster (free), Taylor (free), Metcalfe (paid), Magoffin, and per directories Adair, Bath, Calloway, Clay, Clinton, Pendleton and Wolfe (subscription or day pass); Fayette (fayettedeeds.com, BIS) is free; Jefferson is free with an account; Hardin's own site is free per its guide. No free bulk download of recorded documents was found for any Kentucky county or statewide. Court cases: one unified Court of Justice (circuit and district courts in every county). Web search ran out mid-research on 2026-12-10 with 18 counties unresolved; a gap-fill pass on 2026-12-11 (NETR Online county pages, clerk websites, one directory listing) placed Adair, Bath, Calloway, Clay, Clinton, Pendleton and Wolfe on Kentucky Land Records (kycountyrecords.com, DRMS/American Land Records; subscription or day pass) and found Taylor free (taylorrecords.kylandrecords.com, bulk downloads by request form only). Many remaining clerk sites are DRMS-built (<county>coclerkky.gov / <county>.clerkinfo.net) and blocked automated fetching; 10 counties stay none_found with 'not checked: search budget' (not found, not proven absent)."
 statewide:
   judgments:
     name: "Kentucky Court of Justice - CourtNet 2.0 (via KYeCourts login), statewide circuit and district court case records"
@@ -11,13 +11,15 @@ counties:
   "21001":
     name: Adair County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (adaircoclerkky.gov answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Adair County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "NETR Online's Adair County page (checked 2026-12-11) links the clerk's records to kycountyrecords.com, marked 'By Subscription Only'. An online records directory (SearchSystems, Kentucky Recorded Documents, seen via web search 2026-12-11; the page itself returned HTTP 410 to automated fetching) lists Kentucky Land Records as a pay site giving 'subscription or day pass access to recorded documents and tax records' in Adair, Bath, Bourbon, Calloway, Carter, Clay, Clinton, Lewis, Magoffin, Pendleton, Pike, Powell, Russell and Webster. The clerk's website is built by Data Records Management Services (DRMS), the company behind American Land Records/Kentucky Land Records (adair.clerkinfo.net; it shows American Land Records banners but no search link). Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Adair County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21003":
     name: Allen County
     deeds:
@@ -47,11 +49,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists, and the clerk's website was not located (no response at ballardcountyclerk.ky.gov or similar names; web-search budget ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "Clerk website could not be read on 2026-12-10/11 (blocked or no answer to automated fetching) and was not tried another way. Ballard is not on the SearchSystems Kentucky Land Records county list. Online land-records portal and its access terms not confirmed: not checked: search budget. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21009":
     name: Barren County
     deeds:
@@ -67,13 +69,15 @@ counties:
   "21011":
     name: Bath County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (bathcoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Bath County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "An online records directory (SearchSystems, Kentucky Recorded Documents, seen via web search 2026-12-11; the page itself returned HTTP 410 to automated fetching) lists Kentucky Land Records as a pay site giving 'subscription or day pass access to recorded documents and tax records' in Adair, Bath, Bourbon, Calloway, Carter, Clay, Clinton, Lewis, Magoffin, Pendleton, Pike, Powell, Russell and Webster. The clerk's own website answered HTTP 403 to automated fetching on 2026-12-10 and was not read another way. Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Bath County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21013":
     name: Bell County
     deeds:
@@ -209,13 +213,15 @@ counties:
   "21035":
     name: Calloway County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (callowaycoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Calloway County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "An online records directory (SearchSystems, Kentucky Recorded Documents, seen via web search 2026-12-11; the page itself returned HTTP 410 to automated fetching) lists Kentucky Land Records as a pay site giving 'subscription or day pass access to recorded documents and tax records' in Adair, Bath, Bourbon, Calloway, Carter, Clay, Clinton, Lewis, Magoffin, Pendleton, Pike, Powell, Russell and Webster. The clerk's own website answered HTTP 403 to automated fetching on 2026-12-10 and was not read another way. Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Calloway County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21037":
     name: Campbell County
     deeds:
@@ -303,23 +309,27 @@ counties:
   "21051":
     name: Clay County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (claycoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Clay County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "An online records directory (SearchSystems, Kentucky Recorded Documents, seen via web search 2026-12-11; the page itself returned HTTP 410 to automated fetching) lists Kentucky Land Records as a pay site giving 'subscription or day pass access to recorded documents and tax records' in Adair, Bath, Bourbon, Calloway, Carter, Clay, Clinton, Lewis, Magoffin, Pendleton, Pike, Powell, Russell and Webster. The clerk's own website answered HTTP 403 to automated fetching on 2026-12-10 and was not read another way. Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Clay County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21053":
     name: Clinton County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (clintoncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Clinton County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "An online records directory (SearchSystems, Kentucky Recorded Documents, seen via web search 2026-12-11; the page itself returned HTTP 410 to automated fetching) lists Kentucky Land Records as a pay site giving 'subscription or day pass access to recorded documents and tax records' in Adair, Bath, Bourbon, Calloway, Carter, Clay, Clinton, Lewis, Magoffin, Pendleton, Pike, Powell, Russell and Webster. The clerk's DRMS-built website (clinton.clerkinfo.net redirects to clintoncoclerkky.gov, which answered HTTP 403 to automated fetching on 2026-12-10) was not read. Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Clinton County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21055":
     name: Crittenden County
     deeds:
@@ -419,11 +429,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (floydcoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "The clerk's website is DRMS-built (floyd.clerkinfo.net redirects to floydcoclerkky.gov, which answered HTTP 403 to automated fetching on 2026-12-10, so it was not read). NETR Online lists no clerk online records. Third-party directories point to floydcoclerkky.gov/deeds/ for land records; unverified. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21073":
     name: Franklin County
     deeds:
@@ -441,11 +451,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (fultoncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "Clerk website could not be read on 2026-12-10/11 (blocked or no answer to automated fetching) and was not tried another way. Fulton is not on the SearchSystems Kentucky Land Records county list. Online land-records portal and its access terms not confirmed: not checked: search budget. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21077":
     name: Gallatin County
     deeds:
@@ -775,11 +785,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (lesliecoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "NETR Online lists the clerk's website as lesliecountyclerk.ky.gov ('Website Only'); its home page and records page (lesliecountyclerk.ky.gov/rec/Pages/default.aspx) returned HTTP 503 to automated fetching on 2026-12-11. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21133":
     name: Letcher County
     deeds:
@@ -809,11 +819,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (lincolncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "The county government's clerk page (lincolnky.com) points to the clerk's website lincoln.clerkinfo.net (lincolncoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10, and the clerk site was not read another way). NETR Online lists it as 'Website Only'. Likely on the DRMS/American Land Records platform but unconfirmed. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21139":
     name: Livingston County
     deeds:
@@ -915,21 +925,21 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (marioncoclerkky.gov answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "NETR Online lists the clerk's website as marioncoclerkky.gov ('Go to Data Online'); that site answered HTTP 406 to automated fetching on 2026-12-10 and was not read. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21157":
     name: Marshall County
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (marshallcoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "NETR Online lists the clerk under marshallcountyky.gov ('Website Only'); that page returned HTTP 404 on 2026-12-11 and the county site's clerk pages had no land-records search. marshall.clerkinfo.net redirects to marshallcoclerkky.gov (DRMS-built), which answered HTTP 403 to automated fetching on 2026-12-10. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21159":
     name: Martin County
     deeds:
@@ -1031,11 +1041,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (morgancoclerkky.gov answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "NETR Online lists the clerk's website as morganwp.clerkinfo.net ('Website Only'), which redirects to morgancoclerkky.gov (DRMS-built), which answered HTTP 403 to automated fetching on 2026-12-10, so it was not read. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21177":
     name: Muhlenberg County
     deeds:
@@ -1123,13 +1133,15 @@ counties:
   "21191":
     name: Pendleton County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists, and the clerk's website was not located (no response at pendletoncountyclerk.ky.gov or similar names; web-search budget ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Pendleton County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "An online records directory (SearchSystems, Kentucky Recorded Documents, seen via web search 2026-12-11; the page itself returned HTTP 410 to automated fetching) lists Kentucky Land Records as a pay site giving 'subscription or day pass access to recorded documents and tax records' in Adair, Bath, Bourbon, Calloway, Carter, Clay, Clinton, Lewis, Magoffin, Pendleton, Pike, Powell, Russell and Webster. The clerk's website is built by Data Records Management Services (DRMS), the company behind American Land Records/Kentucky Land Records (pendleton.clerkinfo.net); its home page links 'Register for ALR' (https://www.americanlandrecords.com/register) and American Land Records (countyId 1089) for delinquent taxes; its recording and fee pages give no online-search terms. Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Pendleton County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21193":
     name: Perry County
     deeds:
@@ -1193,11 +1205,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (rockcastlecountyclerk.com answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "NETR Online lists the clerk's land-records page as rockcastlecountyclerk.com/wp/land-records/ ('Website Only'); that site answered HTTP 406 to automated fetching on 2026-12-10 and was not retried. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21205":
     name: Rowan County
     deeds:
@@ -1273,13 +1285,15 @@ counties:
   "21217":
     name: Taylor County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists, and the clerk's website was not located (no response at taylorcountyclerk.ky.gov or similar names; web-search budget ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (DRMS) - Taylor County land records (American Land Records search)"
+      url: "https://taylorrecords.kylandrecords.com/"
+      access: free_search
+      note: "Taylor County Land Records and Tax Records page (checked 2026-12-11) says the data 'is being provided to you at no cost by the Taylor County Clerk's office'; after clicking 'I AGREE' (no username/password shown) the Land Records button opens https://www.americanlandrecords.com/land-record?countyId=1102. Terms forbid systematic downloading of data or images. A 'Taylor Bulk Downloads Request' form (https://taylorrecords.kylandrecords.com/bulk-request/) accepts bulk requests: request-only, no published terms, content, format or price. Search not run (script-driven page), so index start dates and no-login status are not confirmed. Clerk website listed by NETR (tcclerk.com) did not resolve from this session."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (DRMS) - Taylor County land records (American Land Records search)"
+      url: "https://taylorrecords.kylandrecords.com/"
+      access: free_search
+      note: "Same index as deeds (mortgages are recorded with the county clerk); same terms and caveats, bulk by request only."
   "21219":
     name: Todd County
     deeds:
@@ -1357,11 +1371,11 @@ counties:
     deeds:
       name: "County clerk land records"
       access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (waynecountyclerk.com answered HTTP 403 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      note: "The clerk's page on the county site (waynecounty.ky.gov/eo/Pages/coclerk.aspx, read 2026-12-11) gives office contact details only: no land-records search link, empty documents library. NETR Online lists it as 'Website Only'; a web search found no online deed index for the county. The earlier-noted waynecountyclerk.com (HTTP 403) is not confirmed as the clerk's site. Online land-records portal and its access terms not confirmed: not checked: search budget (gap-fill pass 2026-12-11 also ran out). KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists."
     mortgages:
       name: "County clerk land records"
       access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      note: "Same index as deeds (mortgages are recorded with the county clerk); not checked: search budget."
   "21233":
     name: Webster County
     deeds:
@@ -1389,13 +1403,15 @@ counties:
   "21237":
     name: Wolfe County
     deeds:
-      name: "County clerk land records"
-      access: none_found
-      note: "Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists. The likely clerk website (wolfecoclerkky.gov answered HTTP 406 to automated fetching on 2026-12-10; not confirmed as the official site) could not be read, and the web-search budget ran out before the clerk's portal could be identified. KRS 65.032 required every clerk to run a public portal by 2024-06-30, so an online index very likely exists; access terms unknown."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Wolfe County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "NETR Online's Wolfe County page (checked 2026-12-11) links the clerk's records to kycountyrecords.com/Home/Counties, marked 'By Subscription Only' (Wolfe is not on the older SearchSystems Kentucky Land Records county list). The clerk's website is built by Data Records Management Services (DRMS), the company behind American Land Records/Kentucky Land Records (wolfe.clerkinfo.net; American Land Records countyId 1112 for delinquent taxes; no land-records search link on the home page). Prices, index start dates and whether a free tier exists were not confirmed (kycountyrecords.com redirects to the script-driven americanlandrecords.com, whose county pages did not render to automated fetching; Webster County, on the same platform, is free, so terms differ by county). No bulk download found. Not on the eCCLIX, TitleSearcher or (checked) Courthouse Computer Systems county lists."
     mortgages:
-      name: "County clerk land records"
-      access: none_found
-      note: "Same index as deeds (mortgages are recorded with the county clerk)."
+      name: "Kentucky Land Records (KLR) / American Land Records (DRMS) - Wolfe County"
+      url: "https://www.kycountyrecords.com/"
+      access: paid
+      note: "Same index as deeds (mortgages are recorded with the county clerk); access as for deeds."
   "21239":
     name: Woodford County
     deeds:
