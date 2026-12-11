@@ -1,0 +1,582 @@
+state: SC
+checked_on: 2026-12-11
+note: "South Carolina has 46 counties. Deeds, mortgages and their satisfactions are recorded by each county's Register of Deeds (called Register of Mesne Conveyance, RMC, in some counties; in many smaller counties the elected Clerk of Court is also the Register of Deeds), so the mortgages entries point to the same county land-records search as deeds. Civil money judgments are entered and indexed by the county Clerk of Court (Court of Common Pleas judgment index/rolls); a judgment is a lien on the debtor's real property in the county where it is entered (S.C. Code 15-35-810, ten years), and a transcript can be filed in other counties, so judgment liens are found through the clerk/court index, not the deed index (some county land-records sites, e.g. Lancaster, also carry a JUDGMENTS or LIS PENDENS book type). County land-records URLs come from NETR Online's South Carolina county pages (publicrecords.netronline.com/state/SC, loaded 2026-12-11) and were loaded one by one where noted; many county and vendor hosts returned 403/502/503 or redirect loops to automated fetching and were not tried another way. Main deed-search vendors seen: <county>deeds.com style i3 Verticals name search (Abbeville, Barnwell, Berkeley, Colleton, Florence, Georgetown, Lancaster, Laurens, York), the multi-county SC Land Records portal by Avenu Insights (sclandrecords.com: Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg), Neumo publicsearch.us (Beaufort, Greenville, Oconee), Harris AcclaimWeb (Clarendon, Horry, Pickens), Kofile/GovOS CountyFusion (Allendale, Lexington, Sumter), Cott Systems (Marlboro, Saluda, Union, likely Darlington), Courthouse Computer Systems (Jasper). Subscription or account only: Richland (paid subscription), Calhoun (TitleSearcher, paid), Orangeburg (registered subscribers), Oconee (free account), Anderson (registration). TitleSearcher (titlesearcher.com, paid) also sells access for Aiken, Berkeley, Calhoun, Dorchester, Lancaster, Laurens and Spartanburg (per a third-party directory, not confirmed). No free bulk deed, mortgage or judgment source was found for any county or statewide. No free official statewide parcel file was found either (statewide parcels are sold by Regrid and ReportAll; SC Revenue and Fiscal Affairs publishes only boundary files)."
+statewide:
+  judgments:
+    name: "SC Judicial Branch - trial court Public Index (per-county case records search, Court of Common Pleas)"
+    url: "https://www.sccourts.org/case-records-search/"
+    access: free_search
+    note: "The Judicial Branch home page links 'Public Index' / 'Court Records - Trial Court' to /case-records-search/, which routes to a separate Public Index for each county on publicindex.sccourts.org (one county at a time, not one combined database; third-party guides describe it as covering circuit court Common Pleas and General Sessions with name search; judgment entries appear in Common Pleas case dispositions). The home page also links an Electronic Daybook (https://publicindex.sccourts.org/daybook). sccourts.org/case-records-search returned HTTP 406 and publicindex.sccourts.org (county pages and daybook) returned HTTP 400 to automated fetching on 2026-12-11, so coverage, the judgment-index search, terms of use, captcha and fee status were not confirmed from the site itself (free/no-login per third-party descriptions); not tried another way. Per a third-party note, home addresses stopped displaying on the public index from 2026-01-01. Charleston and Greenville run their own county-hosted Public Index (see those counties); third-party listings place Richland and Horry on publicindex.sccourts.org (not confirmed). Family court is a separate portal (https://portal.fccms.sccourts.org); appellate cases are on C-Track. No bulk download of judgments found."
+counties:
+  "45001":
+    name: Abbeville County
+    deeds:
+      name: "Abbeville County Register of Deeds - online name search (search.abbevilledeeds.com)"
+      url: "https://search.abbevilledeeds.com/"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Site text: 'provided as a public service for access to Abbeville County Property records'; 'The records include index and document information'; no login or fee shown on the entry page, but free status not stated. No bulk export found."
+    mortgages:
+      name: "Abbeville County Register of Deeds - online name search (search.abbevilledeeds.com)"
+      url: "https://search.abbevilledeeds.com/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45003":
+    name: Aiken County
+    deeds:
+      name: "Aiken County Register of Deeds - online document search (county website)"
+      url: "https://www.aikencountysc.gov/437/ROD-Documents"
+      access: free_search
+      note: "Linked from NETR Online; the county site (aikencountysc.gov) returned HTTP 403 to automated fetching on 2026-12-11, so the search page, its login/fee status and coverage were not confirmed; not tried another way. County FAQ (per search-result snippet) says the office began indexing and imaging in 2005 and that deeds and other real estate documents are scanned and viewable. TitleSearcher (paid) also covers Aiken per a third-party directory."
+    mortgages:
+      name: "Aiken County Register of Deeds - online document search (county website)"
+      url: "https://www.aikencountysc.gov/437/ROD-Documents"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45005":
+    name: Allendale County
+    deeds:
+      name: "Allendale County Register of Deeds - CountyFusion (Kofile/GovOS)"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=Allendale"
+      access: free_search
+      note: "CountyFusion land-records search linked from NETR Online. The host returned HTTP 502 to automated fetching on 2026-12-11 (Kofile hosts are moving to countyfusion*.govos.com), so whether a guest login without an account is offered was not confirmed. No bulk export found."
+    mortgages:
+      name: "Allendale County Register of Deeds - CountyFusion (Kofile/GovOS)"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=Allendale"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45007":
+    name: Anderson County
+    deeds:
+      name: "Anderson County Public Access (ACPASS) - Real Property / Register of Deeds"
+      url: "https://acpass.andersoncountysc.org/index.htm"
+      access: login
+      note: "Entry page is a terms-of-use acceptance ('nothing contained within this web site is an official record of the County'); the Real Property and Courts sections (real_prop.htm, courts.htm) showed only a login form with 'Register Here', so an account is needed; whether registration costs money was not shown."
+    mortgages:
+      name: "Anderson County Public Access (ACPASS) - Real Property / Register of Deeds"
+      url: "https://acpass.andersoncountysc.org/index.htm"
+      access: login
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "ACPASS also has an 'Anderson County Courts' section behind the same login (not checked further)."
+  "45009":
+    name: Bamberg County
+    deeds:
+      name: "Bamberg County Recorder - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Bamberg County Recorder - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45011":
+    name: Barnwell County
+    deeds:
+      name: "Barnwell County Register of Deeds - online name search (barnwelldeeds.com)"
+      url: "https://barnwelldeeds.com/"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Site text: 'provided as a public service for access to Barnwell County Property records'; index and document information; free status not stated. NETR lists it under Barnwell Clerk of Court (the clerk is also Register of Deeds). No bulk export found."
+    mortgages:
+      name: "Barnwell County Register of Deeds - online name search (barnwelldeeds.com)"
+      url: "https://barnwelldeeds.com/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45013":
+    name: Beaufort County
+    deeds:
+      name: "Beaufort County Register of Deeds - online records search (Neumo publicsearch)"
+      url: "https://beaufort.sc.publicsearch.us/"
+      access: free_search
+      note: "Per the county ROD page (beaufortcountysc.gov/register-of-deeds), the office moved to Neumo's publicsearch.us with converted data from 2026-02-23; legacy New Vision search (https://rod.beaufortcountysc.gov/searchng) holds data through 2026-02-19; older indexes, deed books and plats are linked from a disclaimer page. The county page does not say searching is free or needs an account (registration is mentioned only for the property fraud alert); copies $0.50/page, certified $10. The search site itself was not loaded. No bulk download found."
+    mortgages:
+      name: "Beaufort County Register of Deeds - online records search (Neumo publicsearch)"
+      url: "https://beaufort.sc.publicsearch.us/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45015":
+    name: Berkeley County
+    deeds:
+      name: "Berkeley County Register of Deeds - online name search (search.berkeleydeeds.com)"
+      url: "http://search.berkeleydeeds.com/NameSearch.php?Accept=Accept"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Loaded 2026-12-11: grantor/grantee, book-page and property-description search with no login shown; 'Instruments Verified Through' the previous day; older deeds/plats before 2015-09-14 under 'Old Real Property'/'Old Plats' book types; categories include DEED, MORTGAGE, MECHANICS LIEN, FEDERAL LIEN, UCC. Fees for images not stated. TitleSearcher (paid) also covers Berkeley per a third-party directory. No bulk export found."
+    mortgages:
+      name: "Berkeley County Register of Deeds - online name search (search.berkeleydeeds.com)"
+      url: "http://search.berkeleydeeds.com/NameSearch.php?Accept=Accept"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45017":
+    name: Calhoun County
+    deeds:
+      name: "Calhoun County Clerk of Court / Register of Deeds - TitleSearcher (paid)"
+      url: "https://www.titlesearcher.com/index.php"
+      access: paid
+      note: "Per the county Clerk of Court page (calhouncounty.sc.gov/clerk-court): the Clerk of Court is also the Register of Deeds and property records are available through TitleSearcher, 'a paid service that requires a subscription for access'. No free online search found; copies $0.50/page at the office."
+    mortgages:
+      name: "Calhoun County Clerk of Court / Register of Deeds - TitleSearcher (paid)"
+      url: "https://www.titlesearcher.com/index.php"
+      access: paid
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "The Clerk of Court page describes no online court-records search; the statewide Public Index applies."
+  "45019":
+    name: Charleston County
+    deeds:
+      name: Charleston County Register of Deeds - Document Search
+      url: "https://www.charlestoncounty.gov/departments/rod/rodsearch.php"
+      access: free_search
+      note: "Per the ROD page (charlestoncounty.gov/departments/rod): deed/mortgage index and tracer data from 1978, deed/mortgage images from 10/1994, lien data from 1987 and UCC/state/federal lien images from 1999, current to the previous day; Archival Room search for older books; a Day Book search (https://roddaybook.charlestoncounty.gov/) lists recordings by day; free Property Recording Alert. The page does not state fees or login for the search, and the search page itself was not loaded. No bulk download found (the Day Book is the closest to a daily feed, not confirmed)."
+    mortgages:
+      name: Charleston County Register of Deeds - Document Search
+      url: "https://www.charlestoncounty.gov/departments/rod/rodsearch.php"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    judgments:
+      name: "Charleston County Public Index (Ninth Judicial Circuit, county-hosted)"
+      url: "https://jcmsweb.charlestoncounty.gov/publicindex/"
+      access: free_search
+      note: "Charleston runs its own trial-court Public Index instead of publicindex.sccourts.org. The host returned a redirect loop to automated fetching on 2026-12-11, so judgment search and fees were not confirmed; per a search-result snippet its disclaimer gives no warranty and prohibits access by a site data scraper or similar software. Charleston also has a Clerk of Court Day Book (https://cocdaybook.charlestoncounty.org/CoCdaybook.aspx, per a third-party directory, not loaded). No bulk download found."
+  "45021":
+    name: Cherokee County
+    deeds:
+      name: "Cherokee County Register of Deeds / Clerk of Court - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Cherokee County Register of Deeds / Clerk of Court - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45023":
+    name: Chester County
+    deeds:
+      name: "Chester County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Chester County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45025":
+    name: Chesterfield County
+    deeds:
+      name: "Chesterfield County Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Chesterfield County Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45027":
+    name: Clarendon County
+    deeds:
+      name: Clarendon County Register of Deeds - AcclaimWeb
+      url: "https://acclaimprod.clarendoncountygov.org/AcclaimWeb"
+      access: free_search
+      note: "AcclaimWeb (Harris) official-records search linked from NETR Online; returned HTTP 403 to automated fetching on 2026-12-11, so guest access and fees were not confirmed (the Horry and Pickens AcclaimWeb sites open as guest). No bulk export found."
+    mortgages:
+      name: Clarendon County Register of Deeds - AcclaimWeb
+      url: "https://acclaimprod.clarendoncountygov.org/AcclaimWeb"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45029":
+    name: Colleton County
+    deeds:
+      name: "Colleton County Register of Deeds - online name search (search.colletondeeds.com)"
+      url: "https://search.colletondeeds.com/NameSearch.php?Accept=Accept"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Loaded 2026-12-11: no login fields; book types DEEDS, MORTGAGE, PCPLATS, RECORD BOOK, TAX LIENS (no judgments book type); 'Instruments Verified Through' the previous day; earliest date not stated; fees not stated. No bulk export found."
+    mortgages:
+      name: "Colleton County Register of Deeds - online name search (search.colletondeeds.com)"
+      url: "https://search.colletondeeds.com/NameSearch.php?Accept=Accept"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45031":
+    name: Darlington County
+    deeds:
+      name: "Darlington County Clerk of Court - Land Records (Cott-style search on rod.darcosc.com)"
+      url: "http://rod.darcosc.com/external/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "URL from a third-party guide (the county Register of Deeds is part of the Clerk of Court office). The host returned HTTP 503 and the county clerk page returned 404 to automated fetching on 2026-12-11, so the site, guest access and fees were not confirmed. NETR lists only the clerk's web page."
+    mortgages:
+      name: "Darlington County Clerk of Court - Land Records (Cott-style search on rod.darcosc.com)"
+      url: "http://rod.darcosc.com/external/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45033":
+    name: Dillon County
+    deeds:
+      name: "Dillon County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found. NETR Online instead lists Dillon Clerk of Court as 'subscription only' at https://dillonsc.avenuinsights.com/Home/index.html (Avenu GRIDS 'Official Land Records' page with a Search link; it shows no fee or login terms), so Dillon's online index may need an Avenu account."
+    mortgages:
+      name: "Dillon County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45035":
+    name: Dorchester County
+    deeds:
+      name: "Dorchester County Register of Deeds - property deed search (county website)"
+      url: "https://www.dorchestercountysc.gov/government/register-of-deeds/property-deed-search"
+      access: free_search
+      note: "Linked from NETR Online; the county site returned HTTP 403 to automated fetching on 2026-12-11, so the search, its vendor, login/fee status and coverage were not confirmed; not tried another way. TitleSearcher (paid) also covers Dorchester per a third-party directory."
+    mortgages:
+      name: "Dorchester County Register of Deeds - property deed search (county website)"
+      url: "https://www.dorchestercountysc.gov/government/register-of-deeds/property-deed-search"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45037":
+    name: Edgefield County
+    deeds:
+      name: "Edgefield County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Edgefield County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45039":
+    name: Fairfield County
+    deeds:
+      name: "Fairfield County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Fairfield County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45041":
+    name: Florence County
+    deeds:
+      name: "Florence County Register of Deeds - online name search (search.florencedeeds.com)"
+      url: "https://search.florencedeeds.com/"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Site text: 'provided as a public service for access to Florence County Property records'; index and document information; free status and coverage not stated. No bulk export found."
+    mortgages:
+      name: "Florence County Register of Deeds - online name search (search.florencedeeds.com)"
+      url: "https://search.florencedeeds.com/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45043":
+    name: Georgetown County
+    deeds:
+      name: "Georgetown County Register of Deeds - online name search (www.georgetowndeeds.com)"
+      url: "https://www.georgetowndeeds.com/"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Site text: public service for access to Georgetown County Property records, index and document information; free status and coverage not stated. No bulk export found."
+    mortgages:
+      name: "Georgetown County Register of Deeds - online name search (www.georgetowndeeds.com)"
+      url: "https://www.georgetowndeeds.com/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "A third-party directory lists Georgetown circuit court archival civil records at https://www.georgetowncountysc.org/common_pleas/ (not loaded)."
+  "45045":
+    name: Greenville County
+    deeds:
+      name: "Greenville County Register of Deeds - Cloud Search (Neumo publicsearch)"
+      url: "https://greenville.sc.publicsearch.us/"
+      access: free_search
+      note: "Per the ROD Search Records page (greenvillecounty.org/ROD/SearchRecords.aspx): new cloud search at greenville.sc.publicsearch.us, old search on the county site, a viewer for post-1985 records and plats (https://viewer.greenvillecounty.org/), pre-1985 directory listings and pre-1800 deed books at the library. Grantor/grantee and mortgagor/mortgagee indexes 1787 to present; images: deeds from 1787, mortgages from 1919, liens from 1955, satisfactions from 1973. The page lists no search fee; certified copies via clerkecertify.com. The cloud search host returned HTTP 403 to automated fetching, so its account/fee status was not confirmed. No bulk download found."
+    mortgages:
+      name: "Greenville County Register of Deeds - Cloud Search (Neumo publicsearch)"
+      url: "https://greenville.sc.publicsearch.us/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    judgments:
+      name: "Greenville County Public Index (Thirteenth Judicial Circuit, county-hosted)"
+      url: "https://www2.greenvillecounty.org/scjd/publicindex/"
+      access: free_search
+      note: "Linked as 'Court Records Search' from the Greenville Clerk of Court judgments page (greenvillecounty.org/ClerkOfCourt/Judgements.aspx), which says a filed judgment's history stays on the record unless expunged and that executions may be filed 10 days after a judgment. The index page rendered empty (script-driven) to automated fetching on 2026-12-11, so judgment search, terms and fees were not confirmed."
+  "45047":
+    name: Greenwood County
+    deeds:
+      name: "Greenwood County Clerk of Court / Register of Deeds - Document Search"
+      url: "https://www.greenwoodsc.gov/docsearchrod/"
+      access: free_search
+      note: "Linked from NETR Online as Greenwood Clerk of Court (Recorder) data online; the page rendered only the title 'Document Search' to automated fetching on 2026-12-11 (script-driven), so login/fee status and coverage were not confirmed."
+    mortgages:
+      name: "Greenwood County Clerk of Court / Register of Deeds - Document Search"
+      url: "https://www.greenwoodsc.gov/docsearchrod/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45049":
+    name: Hampton County
+    deeds:
+      name: "Hampton County Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Hampton County Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45051":
+    name: Horry County
+    deeds:
+      name: Horry County Register of Deeds - AcclaimWeb official records
+      url: "https://acclaimweb.horrycounty.org/acclaimweb"
+      access: free_search
+      note: "Loaded 2026-12-11: opens as 'Welcome Guest' with optional login; search by name, document type, book/page, legal description, consideration and record date; documents are shown redacted and 'Removal of redaction bars is granted upon purchase for 24 hours'. Coverage dates and fees not stated. No bulk export found."
+    mortgages:
+      name: Horry County Register of Deeds - AcclaimWeb official records
+      url: "https://acclaimweb.horrycounty.org/acclaimweb"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "Third-party listings place Horry's (15th Circuit) court index on publicindex.sccourts.org; not confirmed."
+  "45053":
+    name: Jasper County
+    deeds:
+      name: "Jasper County Register of Deeds - land records (Courthouse Computer Systems)"
+      url: "https://us6.courthousecomputersystems.com/jasperSC"
+      access: free_search
+      note: "Loaded 2026-12-11: a CAPTCHA gate ('Please complete the CAPTCHA to enter this site') precedes the search; no login prompt shown; fees, document types and coverage not stated. Not passed."
+    mortgages:
+      name: "Jasper County Register of Deeds - land records (Courthouse Computer Systems)"
+      url: "https://us6.courthousecomputersystems.com/jasperSC"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45055":
+    name: Kershaw County
+    deeds:
+      name: "Kershaw County Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Kershaw County Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45057":
+    name: Lancaster County
+    deeds:
+      name: "Lancaster County Register of Deeds - online name search (lancasterscdeeds.com)"
+      url: "https://lancasterscdeeds.com/NameSearch.php?Accept=Accept"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Loaded 2026-12-11: no login fields; book types include Deed, Mortgage, Plat, Lis Pendens, Judgments, Tax Liens, Liens, Mechanics Liens, Index Books; 'Instruments Verified Through' the previous day; fees not stated. TitleSearcher (paid) also covers Lancaster per a third-party directory. No bulk export found."
+    mortgages:
+      name: "Lancaster County Register of Deeds - online name search (lancasterscdeeds.com)"
+      url: "https://lancasterscdeeds.com/NameSearch.php?Accept=Accept"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "The Lancaster land-records search includes JUDGMENTS and LIS PENDENS book types, so recorded judgments can be name-searched there as well as on the court Public Index (what the JUDGMENTS book type covers was not confirmed)."
+  "45059":
+    name: Laurens County
+    deeds:
+      name: "Laurens County Register of Deeds - online name search (search.laurensdeeds.com)"
+      url: "https://search.laurensdeeds.com/"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Site text: public service for access to Laurens County Property records, index and document information; free status and coverage not stated. TitleSearcher (paid) also covers Laurens per a third-party directory. No bulk export found."
+    mortgages:
+      name: "Laurens County Register of Deeds - online name search (search.laurensdeeds.com)"
+      url: "https://search.laurensdeeds.com/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45061":
+    name: Lee County
+    deeds:
+      name: "Lee County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found. NETR lists only the Lee Clerk of Court web page."
+    mortgages:
+      name: "Lee County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45063":
+    name: Lexington County
+    deeds:
+      name: "Lexington County Register of Deeds - CountyFusion (Kofile/GovOS)"
+      url: "https://countyfusion14.govos.com/countyweb/login.do?countyname=LexingtonSC"
+      access: free_search
+      note: "NETR Online's link (countyfusion10.kofiletech.us) redirects here; the host returned HTTP 502 to automated fetching on 2026-12-11, so guest access and fees were not confirmed. The county publishes ROD online search instructions (lex-co.sc.gov). No bulk export found."
+    mortgages:
+      name: "Lexington County Register of Deeds - CountyFusion (Kofile/GovOS)"
+      url: "https://countyfusion14.govos.com/countyweb/login.do?countyname=LexingtonSC"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "A third-party directory lists Lexington judgments and master-in-equity searches (not confirmed)."
+  "45065":
+    name: McCormick County
+    note: "Clerk of Court records deeds, plats, mortgages, liens and judgments (mccormickcountysc.org clerk page); no online land-records search was linked from the county page or NETR Online on 2026-12-11."
+    deeds:
+      name: McCormick County Clerk of Court / Register of Deeds
+      access: none_found
+      url: "https://www.mccormickcountysc.org/departments/clerk_of_court.php"
+      note: No online deed index found; records at the clerk's office.
+    mortgages:
+      name: McCormick County Clerk of Court / Register of Deeds
+      access: none_found
+      url: "https://www.mccormickcountysc.org/departments/clerk_of_court.php"
+      note: No online mortgage index found; same office as deeds.
+  "45067":
+    name: Marion County
+    note: "The Clerk of Court page (marionsc.org) describes Register of Deeds recording and copy requests ($8 per document) but links no online land-records search; NETR lists only the clerk web page. Its 'Records Search' link goes to sccourts.org."
+    deeds:
+      name: Marion County Clerk of Court / Register of Deeds
+      access: none_found
+      url: "https://www.marionsc.org/government/clerk_of_court/index.php"
+      note: No online deed index found on 2026-12-11; copies by request.
+    mortgages:
+      name: Marion County Clerk of Court / Register of Deeds
+      access: none_found
+      url: "https://www.marionsc.org/government/clerk_of_court/index.php"
+      note: No online mortgage index found; same office as deeds.
+  "45069":
+    name: Marlboro County
+    deeds:
+      name: "Marlboro County Clerk of Court / Register of Deeds - land records (Cott Systems)"
+      url: "https://cotthosting.com/scmarlboro/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Cott Systems search linked from NETR Online; returned a redirect loop to automated fetching on 2026-12-11 (Cott sites usually offer 'Sign in as Guest'), so guest access and fees were not confirmed."
+    mortgages:
+      name: "Marlboro County Clerk of Court / Register of Deeds - land records (Cott Systems)"
+      url: "https://cotthosting.com/scmarlboro/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45071":
+    name: Newberry County
+    deeds:
+      name: "Newberry County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Newberry County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45073":
+    name: Oconee County
+    deeds:
+      name: "Oconee County Register of Deeds - Search Deeds Online (publicsearch)"
+      url: "https://oconee.sc.publicsearch.us/"
+      access: login
+      note: "Per the ROD page (oconeesc.com/register-of-deeds-home): users 'will need to sign up for a free account before accessing any records'. Deed indexes from 1957, mortgage indexes from 1992, images from 2002-01-01. The page says judgments are filed with the Clerk of Court and are not on this site. Free property fraud alert (Neumo). No bulk download found."
+    mortgages:
+      name: "Oconee County Register of Deeds - Search Deeds Online (publicsearch)"
+      url: "https://oconee.sc.publicsearch.us/"
+      access: login
+      note: "Mortgage index from 1992 on the same site (free account required); see the deeds note."
+  "45075":
+    name: Orangeburg County
+    deeds:
+      name: Orangeburg County Register of Deeds - Remote Access Site
+      url: "http://www.orangeburgscrod.org/"
+      access: login
+      note: "Loaded 2026-12-11: 'Access to records on this site is available by subscription only' and 'Access is granted free of charge to all registered subscribers'; PDF images; coverage not stated."
+    mortgages:
+      name: Orangeburg County Register of Deeds - Remote Access Site
+      url: "http://www.orangeburgscrod.org/"
+      access: login
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45077":
+    name: Pickens County
+    deeds:
+      name: "Pickens County Register of Deeds - AcclaimWeb official records"
+      url: "https://www.pickensscrod.us/AcclaimWeb"
+      access: free_search
+      note: "Loaded 2026-12-11: search by name, document type, book/page, description, consideration, TMS # and record date with a public-service disclaimer; no login prompt shown; fees and coverage not stated."
+    mortgages:
+      name: "Pickens County Register of Deeds - AcclaimWeb official records"
+      url: "https://www.pickensscrod.us/AcclaimWeb"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "A third-party directory lists a Pickens judgments search alongside the circuit index (not confirmed)."
+  "45079":
+    name: Richland County
+    deeds:
+      name: "Richland County Register of Deeds - Subscription Data Services"
+      url: "https://www.richlandcountysc.gov/Property-Business/Mapping-and-Records/Register-of-Deeds/Subscription-Data-Services"
+      access: paid
+      note: "Online ROD records (deeds, mortgages, satisfactions, liens, plats, easements) are offered only through a paid subscription (daily, weekly, monthly or annual; price depends on location and duration; login at https://www7.richlandcountysc.gov/SMS_External/Login.aspx). No free online search found. NETR also marks Richland ROD 'by subscription only'."
+    mortgages:
+      name: "Richland County Register of Deeds - Subscription Data Services"
+      url: "https://www.richlandcountysc.gov/Property-Business/Mapping-and-Records/Register-of-Deeds/Subscription-Data-Services"
+      access: paid
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+    note: "The Clerk of Court page lists a Public Court Records Search; third-party listings place it on publicindex.sccourts.org/Richland (not confirmed)."
+  "45081":
+    name: Saluda County
+    deeds:
+      name: "Saluda County Clerk of Court / Register of Deeds - Cott RecordRoom"
+      url: "https://recordroom.cottsystems.com/saludasc/guest/search/records"
+      access: login
+      note: "NETR's guest-search URL returned 'Access denied - Your subscription has expired' on 2026-12-11, so the guest search is not open; access appears to need an account/subscription (fee not stated)."
+    mortgages:
+      name: "Saluda County Clerk of Court / Register of Deeds - Cott RecordRoom"
+      url: "https://recordroom.cottsystems.com/saludasc/guest/search/records"
+      access: login
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45083":
+    name: Spartanburg County
+    deeds:
+      name: Spartanburg County Register of Deeds (county website)
+      url: "https://www.spartanburgcounty.gov/160/Register-of-Deeds"
+      access: free_search
+      note: "The county site returned HTTP 403 to automated fetching on 2026-12-11, so the online search, its vendor, login/fee status and coverage were not confirmed; a third-party guide says the index search is free with fees for copies. TitleSearcher (paid) also covers Spartanburg per a third-party directory."
+    mortgages:
+      name: Spartanburg County Register of Deeds (county website)
+      url: "https://www.spartanburgcounty.gov/160/Register-of-Deeds"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45085":
+    name: Sumter County
+    deeds:
+      name: "Sumter County Register of Deeds - CountyFusion (Kofile/GovOS)"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=SumterSC"
+      access: free_search
+      note: "CountyFusion land-records search linked from NETR Online; returned HTTP 502 to automated fetching on 2026-12-11, so guest access and fees were not confirmed."
+    mortgages:
+      name: "Sumter County Register of Deeds - CountyFusion (Kofile/GovOS)"
+      url: "https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=SumterSC"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45087":
+    name: Union County
+    deeds:
+      name: Union County Register of Deeds - Cott RecordRoom (guest)
+      url: "https://recordroom.cottsystems.com/unionsc/guest/Search/records"
+      access: free_search
+      note: "Loaded 2026-12-11 as guest with no login: simple/expanded search with document, index and property type filters plus a historical manual-index-book search; last document recorded the previous day; fees for images not stated."
+    mortgages:
+      name: Union County Register of Deeds - Cott RecordRoom (guest)
+      url: "https://recordroom.cottsystems.com/unionsc/guest/Search/records"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45089":
+    name: Williamsburg County
+    deeds:
+      name: "Williamsburg County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "SC Land Records portal (sclandrecords.com, copyright Avenu Insights, support link to the former Xerox/ACS land-records help desk): one 'Real Property Official Records Search' front page where the user picks a county; on 2026-12-11 it listed 12 counties (Bamberg, Cherokee, Chester, Chesterfield, Dillon, Edgefield, Fairfield, Hampton, Kershaw, Lee, Newberry, Williamsburg). The front page mentions no fee or login, says images are viewable and printable from public access terminals at the county office, and the inner search pages returned HTTP 404 to automated fetching, so whether the online index (and images) is free without an account was not confirmed. Third-party guides describe it as a free grantor/grantee deed and mortgage index. No bulk export found."
+    mortgages:
+      name: "Williamsburg County Clerk of Court / Register of Deeds - SC Land Records portal (Avenu Insights)"
+      url: "https://www.sclandrecords.com/sclr/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
+  "45091":
+    name: York County
+    deeds:
+      name: "York County Register of Deeds - online name search (search.yorkdeeds.com)"
+      url: "http://search.yorkdeeds.com/"
+      access: free_search
+      note: "Name/book-page/property-description search of the recorded-instrument index on a <county>deeds.com style host (i3 Verticals footer on the Berkeley, Colleton and Lancaster sites). Site text: public service for access to York County Property records, index and document information; free status and coverage not stated. No bulk export found."
+    mortgages:
+      name: "York County Register of Deeds - online name search (search.yorkdeeds.com)"
+      url: "http://search.yorkdeeds.com/"
+      access: free_search
+      note: "Mortgages and their satisfactions are recorded in the same office and index as deeds; see the deeds note for access caveats."
