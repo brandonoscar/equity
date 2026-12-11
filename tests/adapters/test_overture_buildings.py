@@ -26,7 +26,7 @@ FIX = (
     / "fixtures"
     / "adapters"
     / "us.overture.buildings"
-    / "county-39163_limit-8.parquet"
+    / "county-39163_limit-8.json"
 )
 
 Ring = list[tuple[float, float]]
@@ -111,7 +111,7 @@ def test_source_datasets() -> None:
 
 def _fixture() -> Fetched:
     return Fetched(OvertureBuildings.source_id, FIX.as_uri(), datetime(2026, 12, 10, tzinfo=UTC),
-                   200, FIX.read_bytes(), "application/vnd.apache.parquet")  # fmt: skip
+                   200, FIX.read_bytes(), "application/json")  # fmt: skip
 
 
 def test_normalize_recorded_county_extract() -> None:

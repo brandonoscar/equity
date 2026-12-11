@@ -359,8 +359,31 @@ class OvertureBuildings(Adapter):
                             shape=COLUMNS, rows=rows)  # fmt: skip
 
 
+def wkb_from_polygons(polys: Sequence[Sequence[Sequence[Sequence[float]]]]) -> bytes:
+    """Little-endian 2D WKB: a Polygon for one polygon, a MultiPolygon for several."""
+
+    def polygon(rings: Sequence[Sequence[Sequence[float]]]) -> bytes:
+        out = struct.pack("<BII", 1, 3, len(rings))
+        for ring in rings:
+            out += struct.pack("<I", len(ring))
+            out += b"".join(struct.pack("<dd", float(x), float(y)) for x, y in ring)
+        return out
+
+    if len(polys) == 1:
+        return polygon(polys[0])
+    return struct.pack("<BII", 1, 6, len(polys)) + b"".join(polygon(p) for p in polys)
+
+
 def read_extract(content: bytes) -> list[dict[str, Any]]:
-    """The extract's rows, ordered by building id."""
+    """The extract's rows, ordered by building id. The fetched extract is Parquet; a recorded
+    test fixture is the same rows as JSON ({"rows": [...]}, the geometry as `polygons`: lists
+    of rings of [lon, lat] points), because the repository keeps no binary data files
+    (ci/check_repo_hygiene.py); the polygons are written back to WKB here."""
+    if not content.startswith(b"PAR1"):
+        rows = [dict(r) for r in json.loads(content)["rows"]]
+        for r in rows:
+            r["wkb"] = wkb_from_polygons(r.pop("polygons"))
+        return sorted(rows, key=lambda r: str(r["id"]))
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "extract.parquet"
         path.write_bytes(content)

@@ -1,0 +1,340 @@
+{
+ "rows": [
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 3.229368209838867,
+   "id": "00102185-b35e-4e9b-b2de-69cf5bbcb631",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.5118642,
+       39.1825622
+      ],
+      [
+       -82.5119911,
+       39.1823967
+      ],
+      [
+       -82.5118976,
+       39.1823536
+      ],
+      [
+       -82.5117707,
+       39.1825191
+      ],
+      [
+       -82.5118642,
+       39.1825622
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w1466617543@1\",\"update_time\":\"2026-01-12T23:01:14.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-11-01T00:00:00.000Z\"},{\"property\":\"/properties/height\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9233999848365784,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 4
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 2.9923830032348633,
+   "id": "001c55aa-58e3-41bd-9016-80453cf51759",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.4744057,
+       39.2415099
+      ],
+      [
+       -82.4744304,
+       39.2414186
+      ],
+      [
+       -82.474094,
+       39.241364
+      ],
+      [
+       -82.4741379,
+       39.2412019
+      ],
+      [
+       -82.474013,
+       39.2411816
+      ],
+      [
+       -82.4739444,
+       39.241435
+      ],
+      [
+       -82.4744057,
+       39.2415099
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w1485852788@1\",\"update_time\":\"2026-03-05T22:47:33.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-11-01T00:00:00.000Z\"},{\"property\":\"/properties/height\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9765999913215637,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 4
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 4.326905727386475,
+   "id": "00229442-607a-4f76-a172-90aabdb1b6ba",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.366892,
+       39.3797728
+      ],
+      [
+       -82.366756,
+       39.3797278
+      ],
+      [
+       -82.3667133,
+       39.3798048
+      ],
+      [
+       -82.3668492,
+       39.3798499
+      ],
+      [
+       -82.366892,
+       39.3797728
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9731000065803528,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 4
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 2.925419569015503,
+   "id": "002d33c8-e2ad-45f1-bfc4-679e6c505c68",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.4843777,
+       39.2475359
+      ],
+      [
+       -82.4843907,
+       39.2473585
+      ],
+      [
+       -82.4842674,
+       39.247353
+      ],
+      [
+       -82.4842543,
+       39.2475304
+      ],
+      [
+       -82.4843777,
+       39.2475359
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w1212402701@1\",\"update_time\":\"2023-10-01T23:57:55.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-11-01T00:00:00.000Z\"},{\"property\":\"/properties/height\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9991000294685364,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 2
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 3.7049872875213623,
+   "id": "002e9346-9433-4c6f-b84d-b7f5f5bf7c8f",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.3614347,
+       39.2419525
+      ],
+      [
+       -82.3612676,
+       39.2419311
+      ],
+      [
+       -82.3612512,
+       39.2420079
+      ],
+      [
+       -82.3614183,
+       39.2420293
+      ],
+      [
+       -82.3614347,
+       39.2419525
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9919999837875366,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 4
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 4.317658424377441,
+   "id": "00302e56-6f57-44c1-8030-bb06d39735bf",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.7193309,
+       39.2523513
+      ],
+      [
+       -82.7193625,
+       39.25243
+      ],
+      [
+       -82.7194971,
+       39.2523976
+      ],
+      [
+       -82.7194655,
+       39.2523189
+      ],
+      [
+       -82.7193309,
+       39.2523513
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9965999722480774,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 4
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": null,
+   "id": "0034f780-9308-423b-8336-2d9d2e64b19a",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.3981274,
+       39.3844661
+      ],
+      [
+       -82.3981328,
+       39.3843753
+      ],
+      [
+       -82.398011,
+       39.384371
+      ],
+      [
+       -82.3980056,
+       39.3844618
+      ],
+      [
+       -82.3981274,
+       39.3844661
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"OpenStreetMap\",\"license\":\"ODbL-1.0\",\"record_id\":\"w1469322217@1\",\"update_time\":\"2026-01-21T23:26:14.000Z\",\"confidence\":null,\"between\":null,\"provider\":\"osm\",\"resource\":\"planet\",\"version\":\"2026-11-01T00:00:00.000Z\"}]",
+   "subtype": null,
+   "version": 1
+  },
+  {
+   "class": null,
+   "county_fips": "39163",
+   "height": 2.1640522480010986,
+   "id": "00378278-6d4c-4928-ab6e-e80c386239ef",
+   "is_underground": false,
+   "num_floors": null,
+   "num_floors_underground": null,
+   "polygons": [
+    [
+     [
+      [
+       -82.6970518,
+       39.2152684
+      ],
+      [
+       -82.6970957,
+       39.2152642
+      ],
+      [
+       -82.6970823,
+       39.2151791
+      ],
+      [
+       -82.697041,
+       39.215183
+      ],
+      [
+       -82.6970349,
+       39.2151441
+      ],
+      [
+       -82.6969212,
+       39.2151549
+      ],
+      [
+       -82.6969516,
+       39.2153473
+      ],
+      [
+       -82.6970626,
+       39.2153369
+      ],
+      [
+       -82.6970518,
+       39.2152684
+      ]
+     ]
+    ]
+   ],
+   "release": "2026-11-18.0",
+   "sources": "[{\"property\":\"\",\"dataset\":\"Microsoft ML Buildings\",\"license\":\"ODbL-1.0\",\"record_id\":null,\"update_time\":null,\"confidence\":0.9485999941825867,\"between\":null,\"provider\":\"microsoft\",\"resource\":\"ml_buildings\",\"version\":\"2026-08-11\"}]",
+   "subtype": null,
+   "version": 4
+  }
+ ]
+}
