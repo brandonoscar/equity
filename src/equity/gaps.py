@@ -38,7 +38,14 @@ LOCAL_ZONING = Path(__file__).resolve().parents[2] / "config" / "zoning" / "loca
 INSTRUMENT_SOURCES = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.or",
                       "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
                       "il.cook.recorder_", "ut.utah.recorder_index",
-                      "md.sdat.", "in.dlgf.sales_disclosures", "tx.harris.clerk.rp")  # fmt: skip
+                      "md.sdat.", "in.dlgf.sales_disclosures", "tx.harris.clerk.rp",
+                      # Texas county clerk indexes on Tyler Self-Service
+                      "tx.aransas.recorder_index", "tx.burnet.recorder_index",
+                      "tx.calhoun.recorder_index", "tx.carson.recorder_index",
+                      "tx.colorado.recorder_index", "tx.dallam.recorder_index",
+                      "tx.delta.recorder_index", "tx.donley.recorder_index",
+                      "tx.mclennan.recorder_index", "tx.somervell.recorder_index",
+                      "tx.taylor.recorder_index", "tx.williamson.recorder_index")  # fmt: skip
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (
