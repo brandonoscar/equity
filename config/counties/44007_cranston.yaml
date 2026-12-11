@@ -10,6 +10,7 @@ state: RI
 # codes. The city's tax assessor page links its GIS tax map and posts the 2026 roll as PDF.
 layer_url: https://arcgisserver.cranstonri.org/arcgis/rest/services/Parcels/FeatureServer/54
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 8000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "007"}

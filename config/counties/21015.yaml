@@ -4,6 +4,7 @@ state: KY
 # SITEADD1/SITEPOST/SITEZIP = situs (not mapped). CNTYFIPS = 21015 on every row checked.
 layer_url: https://services1.arcgis.com/kleO5B3qko1eLO4Z/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "015"}

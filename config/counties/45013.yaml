@@ -6,6 +6,7 @@ state: SC
 # book/page, property class.
 layer_url: https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 10000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "013"}

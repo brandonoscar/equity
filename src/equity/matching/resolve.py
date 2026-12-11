@@ -2342,9 +2342,11 @@ STATES: dict[str, dict[str, Any]] = {
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sale"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
-    # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only).
+    # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only). Clark
+    # sheriff's sales name no one: owed by the owner of the APN (or address) they cite.
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
-                    "nv.clark.delinquent_taxes_fy2026"], "courts": FEDERAL_COURTS,
+                    "nv.clark.delinquent_taxes_fy2026", "nv.clark.sheriff_sales"],
+                    "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
                     # Clark County assessor sales since 1950 (grantor, grantee, price) by APN.
@@ -2611,9 +2613,10 @@ STATES: dict[str, dict[str, Any]] = {
                        "de.revenue.top_delinquent_business"],
            "owners": ["de.kent.parcels", "de.newcastle.parcels", "de.sussex.parcels"],
            "courts": FEDERAL_COURTS},
-    # Maricopa: tax liens the annual sale did not sell (State-held), owed by the APN's owner.
+    # Maricopa: tax liens the annual sale did not sell (State-held), owed by the APN's owner;
+    # sheriff's sales (CivilView) name the judgment defendants and the property address.
     "AZ-MARICOPA": {"debtors": ["az.maricopa.delinquent_tax_parcels",
-                    "az.maricopa.unsold_tax_liens"],
+                    "az.maricopa.unsold_tax_liens", "az.maricopa.sheriff_sales"],
                     "owners": ["az.maricopa.parcels"], "parcel_on_lien": True,
                     "courts": FEDERAL_COURTS, "deeds": ["az.maricopa.last_sale"]},
     # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses. Grant

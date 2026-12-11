@@ -4,6 +4,7 @@ state: WA
 # address, taxpayer, situs and land value. WA's statewide layer has no owner names.
 layer_url: https://gismo.spokanecounty.org/arcgis/rest/services/SCOUT/LayersMenu/MapServer/15
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "063"}

@@ -4,6 +4,7 @@ layers:
   - https://gis.mississippi.edu/server/rest/services/Cadastral/MS_Parcels_August_2024/MapServer/1
   - https://gis.mississippi.edu/server/rest/services/Cadastral/MS_Parcels_August_2024/MapServer/2
 order_by: FID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000
 paginate: false
 min_interval_s: 1.0

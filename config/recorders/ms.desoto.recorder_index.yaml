@@ -1,0 +1,576 @@
+# DeSoto County (MS) Chancery Clerk, AcclaimWeb land records index
+# (landrecords.desotocountyms.gov/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim). Notes: reports/Nationwide recorder and judgment sweep.md and
+# research_notes/Nationwide recorder and judgment sweep/southeast.md and vendor_platforms.md.
+#
+# Harris Recording Solutions AcclaimWeb, Telerik grid generation (2012). A guest accepts the
+# disclaimer (an optional login exists and is never used). The Record Date search answers
+# HTTP 401 to a guest (read 2026-12-11), so a day is a Document Type search over every type
+# ("All") with a one-day record-date range, which the form offers to guests:
+#   POST search/Disclaimer                  Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeDocType            the form (CAPTCHA check, "Released through date")
+#   POST search/SearchTypeDocType?Length=6   DocTypes=all, RecordDateFrom = RecordDateTo =
+#                                            M/D/YYYY, ShowAllNames=true (the session holds
+#                                            the search)
+#   POST Search/GridResults?Length=6         Telerik JSON {"data": [...], "total": N}, ordered
+#                                            by TransactionItemId, up to 500 rows a page (the
+#                                            X-Requested-With form field is required)
+# Grid row: TransactionItemId, RecordDate ('/Date(ms)/', converted to Central time), BookType
+# (one letter: W deeds, T deeds of trust, L lien and lis pendens notices, C construction
+# liens, F federal tax liens, P personal property, ...), BookPage ('5663 / 131621'), DocType
+# (a CODE such as WAR, T/D, REL, NOT; 402 codes read 2026-12-11), DirectName and IndirectName
+# (every name of the side, joined by '<br>' because ShowAllNames is on),
+# DocLegalDescription. There is NO instrument number, no parcel column and no amount: a
+# document is keyed by book type, book and page (ms.desoto.recorder_index:T-5663-131621).
+#
+# Volume (live, 2026-12-11): 126 documents on 2026-12-01, 178 on 2026-11-02, 110 on
+# 2026-11-16, 95 on 2026-10-01; released through 12/09/2026. Every calendar day is one
+# partition (about 4 requests a day at one every 2 s).
+#
+# Codes are looked up as 'CODE (BOOK)' first, then as the bare code (book_type_keys): one
+# code means different things in different books. NOT in the F book is a federal tax lien
+# notice (the F book's codes are the IRS lien forms: NOT, REL, WDL, CDS discharge, CER
+# certificate, RVR revocation of release); NOT in the C book a construction lien (the C book
+# also holds bonds, transfers of lien and notices of dispute); NOT in the L book an
+# association lien notice (12 of 13 on the four sample days) or a lis pendens (1 of 13: a
+# bank and its law firm against owners).
+#
+# Party direction (read on the four sample days): Direct is the grantor on deeds, the
+# borrower on deeds of trust (T/D) and modifications, the lender on releases of deeds of trust
+# (REL and PRL in the T book), the assignor on assignments, the lien claimant on L and C book
+# notices and releases, the taxpayer on F book notices and releases (no Indirect name), the
+# county on TXRL (tax release) and the State on FTL (a forfeited tax land patent: a
+# conveyance). The Indirect side of a deed of trust lists the lender, MERS and the trustee;
+# all load as lender.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - The Record Date search is closed to guests (HTTP 401); the Document Type search over all
+#    types with a one-day range is used instead. Does "All" cover every type the Record Date
+#    search would show? (Not checkable as a guest.)
+#  - JDG, JUD, CTJ, DJU, JDF, ADJ, AJD, CCD and the other judgment and court codes are
+#    COURT_ORDER, not JUDGMENT_LIEN: Mississippi judgment liens arise when the judgment is
+#    enrolled by the circuit clerk (Miss. Code 11-7-189), not from a chancery land record.
+#  - NOT (F) is TAX_LIEN_FEDERAL (debtor, creditor), read from the F book's code set; NOT (C)
+#    is MECHANICS_LIEN (creditor, debtor; one seen). NOT (L) is OTHER with creditor, debtor
+#    roles: the code mixes association lien notices and lis pendens. NOT (B) is OTHER: what
+#    the B book holds was not read (taxpayer-only notices, bankruptcy releases).
+#  - TXRL (a county tax release on redemption) is RELEASE (creditor, debtor); ATL (attorney
+#    lien) is STATUTORY_LIEN (creditor, debtor; none seen).
+#  - CSL (child support lien) is not loaded at all (restricted privacy kind); nor are death
+#    certificates (ACD), marriage licenses (M/L), the veterans book (V: discharges, active
+#    duty, courts martial, awards), naturalization and citizenship papers (NAT, CNA, COC) or
+#    AOD (agreed order of dissolution: a marriage or a company, not told apart).
+#  - Trustee names on the Indirect side of a deed of trust load as lender.
+#  - No amounts (the grid has no consideration) and no parcel ids (the legal description
+#    names subdivision lots and section/township/range only).
+
+platform: acclaim
+source_id: ms.desoto.recorder_index
+county_fips: "28033"
+base_url: https://landrecords.desotocountyms.gov/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeDocType
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeDocType?Length=6
+  fields: {DocTypes: all, DocTypesDisplay-input: All, DocTypesDisplay: "", DateRangeList: " ",
+           RecordDateFrom: "{m}/{d}/{yyyy}", RecordDateTo: "{m}/{d}/{yyyy}",
+           ShowAllNames: "true", ShowAllLegals: "false", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults?Length=6
+  fields: {page: "{page}", size: "{size}", orderBy: TransactionItemId-asc, groupBy: "",
+           filter: "", X-Requested-With: XMLHttpRequest}
+  data: data
+  total: total
+# stored row key: the grid's field
+columns:
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocType
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  item_id: TransactionItemId
+timezone: America/Chicago
+name_separator: "<br>"
+doc_key: book_page
+recorded_seq_pattern: null
+type_suffixes: []
+book_type_keys: true
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday with the common codes (126 documents).
+health: {day: 2026-12-01, min_total: 50}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 2.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/09/2026" on 2026-12-11); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - CSL
+  - ACD
+  - M/L
+  - NAT
+  - CNA
+  - COC
+  - ATD
+  - CTM
+  - MAW
+  - AOD
+  - DIS (V)
+  - CER (V)
+  - MEM (V)
+  - NOT (V)
+# code or 'CODE (BOOK)': {doc_type, party1: role, party2: role}
+types:
+  # conveyances
+  "WAR": {doc_type: DEED, party1: grantor, party2: grantee}
+  "COR": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SWT": {doc_type: DEED, party1: grantor, party2: grantee}
+  "QCL": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "COV": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DOC": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DOS": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DGT": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DIT": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DOD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DOE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "PRT": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DIV": {doc_type: DEED, party1: grantor, party2: grantee}
+  "AWT": {doc_type: DEED, party1: grantor, party2: grantee}
+  "AQC": {doc_type: DEED, party1: grantor, party2: grantee}
+  "WOR": {doc_type: DEED, party1: grantor, party2: grantee}
+  "ADM": {doc_type: DEED, party1: grantor, party2: grantee}
+  "ADX": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CAD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "COE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "ERX": {doc_type: DEED, party1: grantor, party2: grantee}
+  "EXD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "FID": {doc_type: DEED, party1: grantor, party2: grantee}
+  "GUA": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CRD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CLD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "COM": {doc_type: DEED, party1: grantor, party2: grantee}
+  "MAS": {doc_type: DEED, party1: grantor, party2: grantee}
+  "REC": {doc_type: DEED, party1: grantor, party2: grantee}
+  "SHC": {doc_type: DEED, party1: grantor, party2: grantee}
+  "STD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TRD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "BTD": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DLF": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TAX": {doc_type: DEED, party1: grantor, party2: grantee}
+  "FTL": {doc_type: DEED, party1: grantor, party2: grantee}
+  # conveyances read as OTHER, not transfers of the whole fee (corrections, life estates,
+  # transfer-on-death, timber, minerals, boundary lines)
+  "TOD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "LED": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "DLE": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CLE": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "GIF": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "GRT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "TBE": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CSP": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CWT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "DCR": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CQC": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CQD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CDG": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CTD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CST": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CAS": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "CVD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "BLD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "WTD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "TIM": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "MIN": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "SGD": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "WIP": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "RED": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "USP": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "LPT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "DLP": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "BOT": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
+  # deeds of trust, their releases, assignments and changes (the T book)
+  "T/D": {doc_type: DEED_OF_TRUST, party1: borrower, party2: lender}
+  "MOD (T)": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "MAG (T)": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "RAD": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "REN (T)": {doc_type: EXTENSION, party1: borrower, party2: lender}
+  "EXT (T)": {doc_type: EXTENSION, party1: borrower, party2: lender}
+  "RIS": {doc_type: OTHER, party1: borrower, party2: lender}
+  "MTR": {doc_type: OTHER, party1: borrower, party2: lender}
+  "MBI": {doc_type: OTHER, party1: borrower, party2: lender}
+  "MAF": {doc_type: AFFIDAVIT, party1: borrower, party2: lender}
+  "ARL": {doc_type: OTHER, party1: borrower, party2: lender}
+  "REL (T)": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "MGR (T)": {doc_type: RELEASE, party1: lender, party2: borrower}
+  "PRL (T)": {doc_type: PARTIAL_RELEASE, party1: lender, party2: borrower}
+  "MGP (T)": {doc_type: PARTIAL_RELEASE, party1: lender, party2: borrower}
+  "ASN (T)": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "SOT": {doc_type: SUBSTITUTE_TRUSTEE, party1: other, party2: other}
+  "SUC": {doc_type: SUBSTITUTE_TRUSTEE, party1: other, party2: other}
+  "SAG (T)": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "AGS (T)": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "WOP (T)": {doc_type: SUBORDINATION, party1: other, party2: other}
+  # federal tax liens (the F book; the IRS is not named)
+  "NOT (F)": {doc_type: TAX_LIEN_FEDERAL, party1: debtor, party2: creditor}
+  "REL (F)": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "WDL (F)": {doc_type: RELEASE, party1: debtor, party2: creditor}
+  "PRL (F)": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "CDS (F)": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "DPI": {doc_type: PARTIAL_RELEASE, party1: debtor, party2: creditor}
+  "RVR (F)": {doc_type: OTHER, party1: debtor, party2: creditor}
+  "RVL (F)": {doc_type: OTHER, party1: debtor, party2: creditor}
+  # construction liens (the C book) and lien / lis pendens notices (the L book)
+  "NOT (C)": {doc_type: MECHANICS_LIEN, party1: creditor, party2: debtor}
+  "REL (C)": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PRL (C)": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "MGR (C)": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "TOL": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "NOT (L)": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "REL (L)": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PRL (L)": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "MGR (L)": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  # other liens and releases
+  "ATL": {doc_type: STATUTORY_LIEN, party1: creditor, party2: debtor}
+  "LRL": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "TXRL": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "REL (P)": {doc_type: OTHER, party1: creditor, party2: debtor}
+  # fixture filings (the T book; other financing statements are filed with the Secretary of
+  # State)
+  "UCC": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  # judgments and court records (see TODO: judgment liens are enrolled in circuit court)
+  "JDG": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "JUD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ADJ": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "AJD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "CTJ": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "DJU": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "JDF": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "JOG": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "CCD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "OSJ": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "PSJ": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "FOJ": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "CAB": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ORD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "OAD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "COD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "DEC": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "ESD": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "OOC": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "OTC": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "OTV": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "BKO": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "QAC": {doc_type: COURT_ORDER, party1: other, party2: other}
+  # other documents with a known kind
+  "NOC": {doc_type: OTHER, party1: owner, party2: other}
+  "P/A": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "AFF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFD": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AOF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AMS": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFS": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "HAF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "NAF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "EST": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AAA": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AAF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AAN": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AON": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "ATR": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "ARD": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "SCF": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "PSA": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AER": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "LAA": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "VHS": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "LEA": {doc_type: LEASE, party1: other, party2: other}
+  "MOL": {doc_type: LEASE, party1: other, party2: other}
+  "MOS": {doc_type: LEASE, party1: other, party2: other}
+  "ALA": {doc_type: LEASE, party1: other, party2: other}
+  "LAC": {doc_type: LEASE, party1: other, party2: other}
+  "LAE": {doc_type: LEASE, party1: other, party2: other}
+  "LEP": {doc_type: LEASE, party1: other, party2: other}
+  "LSP": {doc_type: LEASE, party1: other, party2: other}
+  "SLA": {doc_type: LEASE, party1: other, party2: other}
+  "AOL": {doc_type: LEASE, party1: other, party2: other}
+  "TEC": {doc_type: LEASE, party1: other, party2: other}
+# Codes (any book) read as OTHER (parties role other) without a data_issue. A code in neither
+# list, in no 'CODE (BOOK)' key, loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - NOT
+  - REL
+  - PRL
+  - MGR
+  - MGP
+  - MOD
+  - MAG
+  - REN
+  - EXT
+  - ASN
+  - SAG
+  - AGS
+  - WOP
+  - WDL
+  - CDS
+  - RVR
+  - RVL
+  - RVC
+  - REV
+  - FN
+  - NFI
+  - SZP
+  - JLA
+  - SAJ
+  - PRJ
+  - HCB
+  - HCR
+  - HSD
+  - CCC
+  - RRL
+  - NOD
+  - EDO
+  - BAT
+  - BON
+  - LOC
+  - COS
+  - ABS
+  - UAM
+  - UCA
+  - UCO
+  - UCP
+  - UCR
+  - UCT
+  - NI
+  - NONINDEXED
+  - IA
+  - WIL
+  - AAG
+  - DSL
+  - AAC
+  - APT
+  - MTS
+  - GOO
+  - ISI
+  - QDC
+  - POC
+  - PET
+  - JOP
+  - APN
+  - APP
+  - CER
+  - MEM
+  - DIS
+  - BKR
+  - NRL
+  - NRE
+  - NIF
+  - NNC
+  - NOE
+  - NOR
+  - NST
+  - NTP
+  - STN
+  - TNR
+  - RSD
+  - RSN
+  - DCL
+  - DOI
+  - TDI
+  - DTI
+  - ACC
+  - ACK
+  - ACO
+  - ADD
+  - AGE
+  - AMD
+  - AOA
+  - AOB
+  - AOC
+  - AOM
+  - AOO
+  - AOP
+  - AOR
+  - ARM
+  - ART
+  - BYL
+  - CPT
+  - MER
+  - LPI
+  - MOP
+  - TRA
+  - TRU
+  - TTR
+  - TRS
+  - TIN
+  - ICT
+  - COT
+  - MOT
+  - LVT
+  - RMT
+  - NFA
+  - PAG
+  - PAA
+  - PAM
+  - PAS
+  - PME
+  - PRE
+  - RPA
+  - P/S
+  - AUT
+  - CNT
+  - COL
+  - CTE
+  - MOC
+  - DAG
+  - DEF
+  - CDA
+  - NPA
+  - IAL
+  - CSA
+  - LAG
+  - NTE
+  - SOC
+  - SOL
+  - RAS
+  - RVA
+  - COA
+  - DOA
+  - ERR
+  - RDT
+  - ROB
+  - ROA
+  - REA
+  - SPI
+  - SUP
+  - MSU
+  - MOM
+  - MOA
+  - APS
+  - CON
+  - OPN
+  - OPT
+  - POP
+  - FRL
+  - ROR
+  - ROP
+  - RRD
+  - RRO
+  - RRR
+  - TBC
+  - BOS
+  - IEA
+  - ADW
+  - EAS
+  - EAG
+  - IEE
+  - GRA
+  - DEA
+  - DRE
+  - SEE
+  - UTE
+  - WLE
+  - TLE
+  - TCE
+  - TES
+  - ROW
+  - CRO
+  - ARO
+  - AUS
+  - AEA
+  - PEA
+  - PRR
+  - REP
+  - ROE
+  - E/R
+  - RES
+  - CRC
+  - CVT
+  - DRS
+  - RDR
+  - LRA
+  - LRS
+  - RAG
+  - ARU
+  - WRA
+  - WRC
+  - TOC
+  - TOR
+  - ROC
+  - RFD
+  - DCA
+  - DLR
+  - DIN
+  - DOP
+  - DOT
+  - DDF
+  - DWA
+  - ENC
+  - MAI
+  - MIC
+  - RAA
+  - RCP
+  - SIA
+  - SVA
+  - USA
+  - WAG
+  - CEC
+  - CUS
+  - VAR
+  - DEN
+  - ORN
+  - RST
+  - REG
+  - PER
+  - LIC
+  - EQN
+  - PLT
+  - MAP
+  - SUR
+  - VAC
+  - VOL
+  - JOI
+  - SAS
+  - SDC
+  - SLS
+  - BLA
+  - ACA
+  - ACG
+  - AVA
+  - TCA
+  - WAM
+  - WTA
+  - STA
+  - STI
+  - WAV
+  - LET
+  - JOR
+  - REQ
+  - RAT
+  - RVS
+  - DON
+  - GST
+  - ROO
+  - AAL
+  - ASA
+  - HOM
+  - MRA
+  - RID
+  - TER
+terms:
+  url: https://landrecords.desotocountyms.gov/AcclaimWeb/
+  summary: "DeSoto County Chancery Clerk AcclaimWeb land records (Harris Recording Solutions): guest search after a disclaimer click-through; an optional login exists and is never used. Disclaimer, read in full 2026-12-11: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' No automation, robot, scraping, data-mining or bulk clause; no reCAPTCHA, Cloudflare or other challenge on the pages. landrecords.desotocountyms.gov/robots.txt: HTTP 404, no robots file (re-read 2026-12-11). The Record Date search answers HTTP 401 to a guest and is not used; the Document Type search (all types, one-day range) is a guest form postback, fetched at most one request every 2 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

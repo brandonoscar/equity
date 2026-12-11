@@ -1,0 +1,271 @@
+# Horry County (SC) Register of Deeds, AcclaimWeb official-records index
+# (acclaimweb.horrycounty.org/AcclaimWeb/). Read by the AcclaimWeb platform adapter
+# src/equity/adapters/acclaim.py (one generated class per config/recorders/*.yaml with
+# platform: acclaim). Notes: reports/Nationwide recorder and judgment sweep.md and
+# research_notes/Nationwide recorder and judgment sweep/southeast.md and vendor_platforms.md.
+#
+# Harris Recording Solutions AcclaimWeb, Kendo grid generation (2023). A guest accepts the
+# disclaimer ("Accept Disclaimer"; an optional agent login is never used) and searches by
+# Record Date. One recording day is:
+#   POST search/Disclaimer                   Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate          the form (CAPTCHA check, "Released through date")
+#   POST search/SearchTypeRecordDate?Length=6 RecordDate=M/D/YYYY (the session holds the search)
+#   POST Search/GridResults                   Kendo JSON {"Data": [...], "Total": N}, sorted by
+#                                             TransactionItemId, up to 500 rows a page
+# Grid row: TransactionItemId, RecordDate (2026/12/01), BookType (D deeds, MTG mortgages, LN
+# liens, P plats), BookPage (4950/1234), DocTypeDescription, DirectName, IndirectName,
+# ParcelNumber (the 11-digit PIN, often blank), Comments (legal description), Consideration
+# (a number; 0 when none), U (unverified). There is NO instrument number: a document is keyed
+# by book type, book and page (instrument_uid sc.horry.recorder_index:D-4950-1234). One row per
+# document on the sample day (696 rows, 696 book/pages).
+#
+# Volume (live, 2026-12-11): 696 rows on 2026-12-01 (2 grid pages), released through
+# 12/09/2026. Every calendar day is one partition (about 4 requests a day at one every 2 s).
+#
+# Party direction (read on the 2026-12-01 rows): Direct is the grantor on deeds, the borrower
+# on mortgages, modifications and MORTGAGE SATISFACTION, the assignor on assignments, the
+# debtor on UCC1 fixture filings; on CONDO LIEN (and its satisfaction) the association, then
+# the owner; on MECHANICS LIEN SATISFACTION the contractor, then the owner; on TAX LIENS -
+# FEDERAL CHARGE the creditor (a Justice Department lien on the sample day), then the debtor.
+#
+# Consideration holds the deed price, the mortgage amount and the federal lien amount (seen on
+# 2026-12-01): price on DEED, principal_amount on amount_doc_types.
+#
+# Parcel numbers: ParcelNumber is the PIN that sc.horry.parcels keys parcels by (its PINtext,
+# config/counties/45051.yaml), so parcel_uid is 45051-<PIN>. Blank or all-zero numbers name no
+# parcel; other shapes ("1" on 9 timeshare rows) load no parcel and a data_issue.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CHILD SUPPORT LIEN (and its satisfaction) and the MENTAL HEALTH LIEN types are not loaded
+#    at all (exclude_types): child support is a restricted privacy kind and the mental-health
+#    liens are medical records. CERTIFICATE OF DEATH (9 rows on the sample day) is not loaded
+#    either (data minimization, as oh.hamilton and ut.utah do).
+#  - TAX LIENS - FEDERAL and FEDERAL CHARGE are TAX_LIEN_FEDERAL with creditor, debtor; the one
+#    seen was a Justice Department lien (a federal judgment lien filed in the lien book), not
+#    an IRS lien. TAX LIENS - STATE is TAX_LIEN_STATE. The direction of the satisfactions,
+#    withdrawals and partial releases was not seen (read as the lien's).
+#  - CONDO LIEN is HOA_LIEN; MISC - LIEN is OTHER (what it holds was not read).
+#  - MECHANICS LIEN is MECHANICS_LIEN with creditor, debtor (read from its satisfaction; no lien
+#    itself was on the sample day).
+#  - RELEASE - MORTGAGE BOOK and the BLANKET PARTIAL RELEASEs of the mortgage book are
+#    PARTIAL_RELEASE (borrower, lender, as seen); RELEASE - DEED BOOK and SATISFACTION - DEED
+#    BOOK are OTHER (their direction was reversed on the sample day).
+#  - amount_doc_types: only MORTGAGE and TAX_LIEN_FEDERAL amounts were seen; the other lien
+#    types are listed on the assumption that their Consideration is the amount claimed.
+#  - JUDGMENTS are not recorded here: South Carolina judgments are entered by the Clerk of Court
+#    (S.C. Code 15-35-810), not the Register of Deeds.
+
+platform: acclaim
+source_id: sc.horry.recorder_index
+county_fips: "45051"
+base_url: https://acclaimweb.horrycounty.org/AcclaimWeb/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults
+  fields: {sort: TransactionItemId-asc, page: "{page}", pageSize: "{size}", group: "",
+           filter: ""}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  legal: Comments
+  unverified: U
+  consideration: Consideration
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: book_page
+recorded_seq_pattern: null
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: [DEED]
+amount_doc_types: [MORTGAGE, TAX_LIEN_FEDERAL, TAX_LIEN_STATE, MECHANICS_LIEN, HOA_LIEN]
+# Sample day used by health(): a weekday with every common type (696 documents).
+health: {day: 2026-12-01, min_total: 100}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 2.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/09/2026" on 2026-12-11); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+parcel:
+  pattern: "^(\\d{11})$"
+  template: "{}"
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - CHILD SUPPORT LIEN
+  - CHILD SUPPORT LIEN SATISFACTION
+  - MENTAL HEALTH LIEN
+  - MENTAL HEALTH AMENDMENT
+  - MENTAL HEALTH LIEN SATISFACTION
+  - CERTIFICATE OF DEATH
+# description: {doc_type, party1: role, party2: role}
+types:
+  # conveyances
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED (TIMESHARE)": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED BOOK - NO CHARGE": {doc_type: DEED, party1: grantor, party2: grantee}
+  "HCG DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "COURT ORDER DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CONTRACT OF SALE": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "OPTION": {doc_type: OTHER, party1: grantor, party2: grantee}
+  # mortgages, their releases, assignments and changes
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE BOOK - NO CHARGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE BOND": {doc_type: OTHER, party1: borrower, party2: lender}
+  "MORTGAGE MODIFICATION": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "AGREEMENT MORTGAGE BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
+  "MISC MORTGAGE BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
+  "MORTGAGE SATISFACTION": {doc_type: RELEASE, party1: borrower, party2: lender}
+  "RELEASE - MORTGAGE BOOK": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "BLANKET PARTIAL RELEASE- MORTGAGE BOOK": {doc_type: PARTIAL_RELEASE, party1: borrower, party2: lender}
+  "MORTGAGE SATISFACTION RESCISSION": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT MTG": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "TRANSFER OF MORTGAGE": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "BLANKET ASSIGNMENT - MORTGAGE BOOK": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  "SUBORDINATION AGREEMENT - MORTGAGE BOOK": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "SUBORDINATION AGREEMENT - DEED BOOK": {doc_type: SUBORDINATION, party1: other, party2: other}
+  "ASSIGNMENT OF LEASE, RENTS AND PROFITS - MORTGAGE BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT OF LEASE, RENTS AND PROFITS - DEED BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT OF LEASE, RENTS AND PROFITS SATISFACTION - MORTGAGE BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
+  # federal and state liens (the lien book)
+  "TAX LIENS - FEDERAL": {doc_type: TAX_LIEN_FEDERAL, party1: creditor, party2: debtor}
+  "TAX LIENS - FEDERAL CHARGE": {doc_type: TAX_LIEN_FEDERAL, party1: creditor, party2: debtor}
+  "FEDERAL TAX SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "FEDERAL TAX WITHDRAWAL": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "FEDERAL TAX PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "TAX LIENS - STATE": {doc_type: TAX_LIEN_STATE, party1: creditor, party2: debtor}
+  "STATE TAX WITHDRAWAL": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "STATE TAX PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "TAX SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "TAX LIEN AMENDMENT": {doc_type: OTHER, party1: creditor, party2: debtor}
+  # mechanics and association liens
+  "MECHANICS LIEN": {doc_type: MECHANICS_LIEN, party1: creditor, party2: debtor}
+  "MECHANICS LIEN AMENDMENT": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "MECHANICS LIEN SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "MECHANICS LIEN - PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "MECHANICS LIEN SURETY BOND": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "MECHANICS & CONDO LIEN SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "CONDO LIEN": {doc_type: HOA_LIEN, party1: creditor, party2: debtor}
+  "CONDO LIEN - AMENDMENT": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "CONDO LIEN SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "CONDO LIEN - PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "MISC - LIEN": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "MISC - LIEN SATISFACTION": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "LIEN SATISFACTION RESCISSION": {doc_type: OTHER, party1: creditor, party2: debtor}
+  # suits
+  "LIS PENDENS DEED": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "LIS PENDENS MTG": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "LIS PENDENS DEED RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "LIS PENDENS DEED SATISFACTION": {doc_type: RELEASE, party1: other, party2: other}
+  "LIS PENDENS MTG RELEASE": {doc_type: RELEASE, party1: other, party2: other}
+  "LIS PENDENS MTG SATISFACTION": {doc_type: RELEASE, party1: other, party2: other}
+  "BANKRUPTCY": {doc_type: COURT_ORDER, party1: other, party2: other}
+  "NOTICE OF BANKRUPTCY DISCHARGE": {doc_type: COURT_ORDER, party1: other, party2: other}
+  # fixture filings (county UCC filings are fixture filings; others go to the Secretary of
+  # State)
+  "UCC1": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "UCC1: 1-2 PAGES, 1-2 DEBTORS": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "UCC1: 2+ PAGES, 1-2 DEBTORS": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  "UCC1: (2PAGES+, 1-2 DEBTORS)": {doc_type: FIXTURE_FILING, party1: debtor, party2: creditor}
+  # other documents with a known kind
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "AFFIDAVIT - LIEN BOOK": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "MANUFACTURED HOME LIEN AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "MANUFACTURED HOME SATISFACTION AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "MANUFACTURED HOME SEVERANCE AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+  "LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "LEASE AGREEMENT": {doc_type: LEASE, party1: other, party2: other}
+  "SUBLEASE": {doc_type: LEASE, party1: other, party2: other}
+  "ASSIGNMENT OF LEASE": {doc_type: LEASE, party1: other, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - AGREEMENT (AMENDED FEE)
+  - AGREEMENT DEED BOOK
+  - AMENDMENT DEED BOOK
+  - AMED OF PARTNERSHIP
+  - ARBITRATION
+  - ARTICLES OF ASSOCIATION
+  - ARTICLES OF INCORPORATION
+  - ASSIGNMENT DEED
+  - BILL OF SALE
+  - BLANKET ASSIGNMENT - DEED BOOK
+  - BLANKET PARTIAL RELEASE - DEED BOOK
+  - CONDEMNATION
+  - CONDO PLAT
+  - CONTRACTORS NOTICE OF PROJECT
+  - DISSOLUTION OF PARTNERSHIP
+  - EASEMENT
+  - FIREWORKS
+  - HCG EASEMENT
+  - HCG PLAT - OTHER THAN LEGAL SIZE
+  - HCG PROBATE FIDUCIARY LETTER
+  - HCG PROBATE FIDUCIARY LETTER REVOCATION
+  - HCG RESTRICTIONS
+  - MANUFACTURED HOME TITLE RETIREMENT
+  - MASTER DEED
+  - MECHANICS LIEN - SEP. AFF. OF SERVICE
+  - MEMORANDUM OF TRUST
+  - MERGER
+  - METER CONSERVATION NOTICE
+  - MISC - DEEDS NO PAGES
+  - MISC - DEEDS WITH PAGES
+  - MISC - MORTGAGE NO PAGES
+  - MISC - MORTGAGE WITH PAGES
+  - NON-INDEXED
+  - NOTICE OF FORECLOSURE
+  - NOTICE OF PLEDGE OF REAL ESTATE
+  - NOTICE OF TERMINATION
+  - ORDINANCE
+  - PARTNERSHIP AGREEMENT
+  - PLAT - LEGAL SIZE
+  - PLAT - OTHER THAN LEGAL SIZE
+  - PLAT BOOK - NO CHARGE
+  - POWER OF ATTORNEY REVOCATION
+  - PROBATE FIDUCIARY LETTER (CHARGE)
+  - PROBATE FIDUCIARY LETTER REVOCATION (CHARGE)
+  - RELEASE - DEED BOOK
+  - RESTRICTIONS
+  - REVOCATION OF RELEASE
+  - SATISFACTION - DEED BOOK
+  - SATISFACTION OF METER CONSERVATION
+  - SUBORDINATION AGREEMENT - PLAT BOOK
+  - TRUST AGREEMENT
+  - TRUST AGREEMENT REVOCATION
+  - UCC ASSIGNMENT
+  - UCC CONTINUATION
+  - UCC RELEASE
+  - UCC TERMINATION
+  - UCC3
+  - "UCC3: (2PAGES+, 1-2 DEBTORS)"
+  - "UCC3: 1-2 PAGES, 1-2 DEBTORS"
+  - "UCC3: 2+ PAGES, 1-2 DEBTORS"
+  - "UCC3: ASSIGNMENT"
+  - "UCC3: ASSIGNMENT (2PAGES+, 1-2 DEBTORS)"
+  - "UCC3: TERMINATION LIEN BK"
+  - "UCC3: TERMINATION MTG BK"
+  - "UCC3: TERMINATION MTG BK 2+ PAGES"
+  - WAIVER
+terms:
+  url: https://acclaimweb.horrycounty.org/AcclaimWeb/
+  summary: "Horry County Register of Deeds AcclaimWeb (Harris Recording Solutions): guest search after a disclaimer click-through ('Accept Disclaimer'); an optional agent/user login exists and is never used. Disclaimer, read in full 2026-12-11: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Its 'Important Message' is about purchased redaction removal and account updates. No automation, robot, scraping, data-mining or bulk clause; no reCAPTCHA, Cloudflare or other challenge on the pages. acclaimweb.horrycounty.org/robots.txt: HTTP 404, no robots file (re-read 2026-12-11; www.horrycounty.org/robots.txt redirects to www.horrycountysc.gov/robots.txt, also 404). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 2 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

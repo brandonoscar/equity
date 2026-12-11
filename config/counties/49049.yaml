@@ -6,6 +6,7 @@ state: UT
 # owners; UGRC's Utah County copy has owner names on only 87k rows.
 layer_url: https://maps.utahcounty.gov/arcgis/rest/services/Parcels/Parcel_TaxParcels_Simple_wgs84/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 100000; kept small to be polite
 min_interval_s: 1.0
 county: {constant: "049"}

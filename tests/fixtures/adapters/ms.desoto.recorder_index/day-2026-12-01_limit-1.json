@@ -1,0 +1,159 @@
+{
+ "day": "2026-12-01",
+ "excluded": 0,
+ "missing": 0,
+ "released_through": "2026-12-09",
+ "rows": [
+  {
+   "book_page": "1026 / 23048",
+   "book_type": "W",
+   "doc_type": "WAR",
+   "item_id": 2025270,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER ED57F5 LLC",
+   "party2": "TESTOWNER 99EA62<br>TESTOWNER 4D02A0",
+   "recorded": "2026/12/01 08:09:07"
+  },
+  {
+   "book_page": "5663 / 131643",
+   "book_type": "T",
+   "doc_type": "T/D",
+   "item_id": 2025271,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 99EA62<br>TESTOWNER 4D02A0",
+   "party2": "TESTOWNER 716F8B LLC<br>TESTOWNER 794F87 INC<br>TESTOWNER C7CF59",
+   "recorded": "2026/12/01 08:09:08"
+  },
+  {
+   "book_page": "5663 / 131629",
+   "book_type": "T",
+   "doc_type": "MOD",
+   "item_id": 2025282,
+   "legal": "",
+   "party1": "TESTOWNER 5B94E9<br>TESTOWNER 77D6EA",
+   "party2": "TESTOWNER 19E485 CORP<br>TESTOWNER C7CF59<br>TESTOWNER 794F87 INC<br>TESTOWNER D889AA",
+   "recorded": "2026/12/01 08:06:38"
+  },
+  {
+   "book_page": "5663 / 131642",
+   "book_type": "T",
+   "doc_type": "REL",
+   "item_id": 2025284,
+   "legal": "",
+   "party1": "TESTOWNER 15F2A0<br>TESTOWNER C7CF59<br>TESTOWNER 794F87 INC",
+   "party2": "TESTOWNER 5FBD55<br>TESTOWNER ACE0FF",
+   "recorded": "2026/12/01 08:08:37"
+  },
+  {
+   "book_page": "5663 / 131737",
+   "book_type": "T",
+   "doc_type": "PRL",
+   "item_id": 2025301,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 15F2A0",
+   "party2": "TESTOWNER A80417 INC",
+   "recorded": "2026/12/01 09:50:47"
+  },
+  {
+   "book_page": "1026 / 23058",
+   "book_type": "W",
+   "doc_type": "EAS",
+   "item_id": 2025306,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 5A0540<br>TESTOWNER 6E225C INC",
+   "party2": "TESTOWNER 6E225C INC<br>TESTOWNER 5A0540",
+   "recorded": "2026/12/01 10:40:52"
+  },
+  {
+   "book_page": "1026 / 23075",
+   "book_type": "W",
+   "doc_type": "TXRL",
+   "item_id": 2025321,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER E8E773",
+   "party2": "TESTOWNER DEB019",
+   "recorded": "2026/12/01 11:19:19"
+  },
+  {
+   "book_page": "1026 / 23097",
+   "book_type": "W",
+   "doc_type": "QCL",
+   "item_id": 2025373,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER C96180",
+   "party2": "TESTOWNER 5F7AA8<br>TESTOWNER 34740F<br>TESTOWNER D2364A",
+   "recorded": "2026/12/01 11:31:23"
+  },
+  {
+   "book_page": "269 / 8732",
+   "book_type": "P",
+   "doc_type": "ARL",
+   "item_id": 2025375,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER 702DC4 LLC",
+   "party2": "TESTOWNER CEA0DC",
+   "recorded": "2026/12/01 11:35:20"
+  },
+  {
+   "book_page": "1026 / 23101",
+   "book_type": "W",
+   "doc_type": "FTL",
+   "item_id": 2025380,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER EA1652",
+   "party2": "TESTOWNER 301104",
+   "recorded": "2026/12/01 11:50:38"
+  },
+  {
+   "book_page": "1026 / 23099",
+   "book_type": "W",
+   "doc_type": "TOD",
+   "item_id": 2025382,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER B63EA2",
+   "party2": "TESTOWNER 8D75AE<br>TESTOWNER B63EA2",
+   "recorded": "2026/12/01 11:50:16"
+  },
+  {
+   "book_page": "269 / 8740",
+   "book_type": "P",
+   "doc_type": "P/A",
+   "item_id": 2025395,
+   "legal": "",
+   "party1": "TESTOWNER 3880A0",
+   "party2": "TESTOWNER 0E50AA<br>TESTOWNER D15E61",
+   "recorded": "2026/12/01 12:10:18"
+  },
+  {
+   "book_page": "34 / 1626",
+   "book_type": "L",
+   "doc_type": "NOT",
+   "item_id": 2025399,
+   "legal": "LOT 1 TEST SUBDIVISION",
+   "party1": "TESTOWNER E07F5C<br>TESTOWNER 15D017 INC<br>TESTOWNER EBDDFE",
+   "party2": "TESTOWNER B85329",
+   "recorded": "2026/12/01 12:30:43"
+  },
+  {
+   "book_page": "5663 / 131951",
+   "book_type": "T",
+   "doc_type": "ASN",
+   "item_id": 2025423,
+   "legal": "",
+   "party1": "TESTOWNER 794F87 INC<br>TESTOWNER C7CF59<br>TESTOWNER 8060BF CORP<br>TESTOWNER C7F4C6 LLC",
+   "party2": "TESTOWNER 68B7F4<br>TESTOWNER DCDBC9<br>TESTOWNER FD738F",
+   "recorded": "2026/12/01 13:39:48"
+  },
+  {
+   "book_page": "1026 / 23115",
+   "book_type": "W",
+   "doc_type": "REV",
+   "item_id": 2025426,
+   "legal": "",
+   "party1": "TESTOWNER 2268A8",
+   "party2": "TESTOWNER 68BAC2",
+   "recorded": "2026/12/01 14:24:06"
+  }
+ ],
+ "total": 126
+}

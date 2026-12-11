@@ -5,6 +5,7 @@ state: MI
 # mailing address, situs, assessed/capped/SEV values, homestead.
 layer_url: https://services2.arcgis.com/PrYwGqAi1wKjoFb1/arcgis/rest/services/Parcels2025County/FeatureServer/0
 order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "049"}

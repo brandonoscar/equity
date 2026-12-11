@@ -11,6 +11,8 @@ min_interval_s: 1.0
 county: {constant: "063"}
 fields:
   parcel_id: ParcelNumb  # assessment number, '0054841'
+  lat: SV_LAT  # decimal degrees: the parcel point the source publishes
+  lon: SV_LON
   owner1: Owner_Name
   mail_line1: Owner_Addr
   mail_city_state_zip: Owner_City   # 'DENHAM SPRINGS, LA 70726'

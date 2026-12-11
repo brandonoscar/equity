@@ -178,8 +178,9 @@ Config keys:
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
-                               (optional text: keep only what comes before it in each name,
-                               e.g. ',' for 'DOE LLC, 1 MAIN ST, CANTON OH;'),
+                               (optional text, or a list of them: keep only what comes
+                               before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
+                               CANTON OH;'),
                                address: {line1: field|[fields], city | city_const, state |
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
@@ -222,6 +223,10 @@ Config keys:
                       default one (it still names this project; robots.txt is still obeyed)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
                       checked_on), use_restrictions}
+  terms_approved      optional: present and not true (null, with a TODO(Brandon) question
+                      in the terms) while the owner has not ruled on a site's terms: the
+                      adapter refuses to plan (partitions raise) and health reports it held
+                      without a request; fetch and normalize work as usual (fixtures, tests)
   use_restrictions    optional tags (internal_use_only, no_redistribution, ...), top level or
                       under terms, written into the source row's terms summary as
                       RESTRICTED[...], as parcel configs do
@@ -971,7 +976,15 @@ class LienAdapter(Adapter):
             return f"{self.config['carto']}?table={self.config['table']}"
         return f"{self.config['portal']}/resource/{self.config['dataset']}.json"
 
+    @property
+    def held(self) -> bool:
+        """True while the config waits on the owner's ruling on the site's terms."""
+        return self.config.get("terms_approved", True) is not True  # absent: no question
+
     def partitions(self) -> Iterator[dict[str, str]]:
+        if self.held:
+            raise LienConfigError(f"{self.source_id}: terms_approved is not set (owner "
+                                  "decision pending: see the TODO in its terms)")  # fmt: skip
         if self.api == "arcgis" and self.config.get("layer_urls"):
             for i in range(len(self.config["layer_urls"])):
                 yield {"layer": str(i)}  # one partition per layer, the whole layer
@@ -1759,8 +1772,9 @@ class LienAdapter(Adapter):
                 names = [n.strip() for n in re.split(splitter, raw)] if raw and seps else [raw]
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
-                if p.get("cut_at"):  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
-                    names = [n.split(str(p["cut_at"]), 1)[0].strip() if n else n for n in names]
+                cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
+                for cut in cuts if isinstance(cuts, list) else [cuts]:
+                    names = [n.split(str(cut), 1)[0].strip() if n else n for n in names]
                 a = p.get("address") or {}
                 zipc = _text(row.get(a["zip"])) if a.get("zip") else None
                 zip5 = zipc[:5] if zipc and re.fullmatch(r"[0-9]{5}", zipc[:5]) else None
@@ -1801,6 +1815,8 @@ class LienAdapter(Adapter):
         """Up or not, with the field names (shape) and, where the API counts, the row count:
         equity.health_history compares both with the previous day."""
         now = datetime.now(UTC)
+        if self.held:  # not read until the owner rules on the site's terms
+            return HealthReport(self.source_id, False, now, "held: terms_approved not set")
         if self.api == "arcgis":  # the row count over every layer, filtered like the fetch
             # (one layer per year: an old year's layer can empty out once its bills are paid)
             layers = [str(u) for u in self.config.get("layer_urls") or [self.config["layer_url"]]]

@@ -23,6 +23,8 @@ namespaced by FIPS code and court id, and every source is an adapter.
 | party —role→ business | `business_role` | member, manager, officer, registered agent |
 | party —owns (dated)→ parcel | `ownership_period` | chain of title with valid_from/valid_to |
 | party —listed owner→ parcel | `owner_snapshot` | snapshot source, first-observed date |
+| parcel —located at→ point | `parcel_geometry` | WGS84 lon/lat per source, `location_method`, polygon WKB where kept |
+| point —lies in→ flood hazard area | `flood_zone_point` | derived: FEMA zone, subtype, SFHA flag, BFE and FIRM panel of the NFHL polygon containing a parcel point or building centroid (rule `flood_zone.point_in_polygon`) |
 | party —role→ instrument | `instrument_party` | grantor, grantee, borrower, lender, creditor, debtor… |
 | instrument —encumbers→ parcel | `instrument_parcel` | with linkage method + evidence |
 | instrument —releases/assigns/modifies→ instrument | `instrument_ref` | a release points at exactly one instrument |
@@ -57,6 +59,8 @@ Facts (loaded from sources, with provenance and both clocks):
 | `instrument_fact` | published status facts with no column of their own (hearing status and result, penalty, amount paid, compliance status, charge), one typed value each, copied from a named source field |
 | `title_vesting` | how each owner held title over time (entireties, survivorship, in common, community, life estate, trust, company), shares only as stated |
 | `value_estimate` | every value from every source, as given, with basis (assessed, appraised, estimate, sale price) |
+| `building_footprint` | one building per row (V0036, `us.overture.buildings`): publisher id, county by centroid, datasets it comes from (some are publishers' machine-learning output), centroid, footprint area in m², height and floors where given, subtype and class as given. Not joined to parcels: no parcel geometry is loaded (docs/sources/building-footprints.md) |
+| `flood_hazard_area`, `flood_map_panel` | FEMA National Flood Hazard Layer polygons (V0038, `us.fema.nfhl`): flood zone, subtype, SFHA flag, base flood elevation as FEMA gives them, and the FIRM panels with their effective dates (docs/sources/flood-zones.md) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
 | `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
 
@@ -66,6 +70,7 @@ Derived (rows of a rule run, each citing its evidence):
 | `lien_status` | released, open, expired not released, or unknown, with reason, matching release, release problem, record class (claim, lien ahead, signal, pointer), restricted |
 | `judgment_clock` | judgment life, lien life per county, execution: deadline and status (current, approaching, looks expired: check tolling) |
 | `derived_fact` | numbers, dates, yes/no values and short text defined in `docs/definitions.md` (V0026 replaced `flag`), each with its rule, version and citations; screens are saved searches (`config/searches/`) |
+| `flood_zone_point` | the NFHL flood hazard area (and FIRM panel) containing each parcel point or building centroid, by plain point-in-polygon, citing both rows (V0038, `equity.flood_zones`) |
 | `match_decision` | append-only match log: confirmed, likely, possible, rejected, by rule or person, with reason |
 
 Record class and restricted kinds per debt kind live in `config/debt_kinds.yaml` (`classes`, `restricted_kinds`).

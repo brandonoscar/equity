@@ -6,6 +6,7 @@ state: AL
 # address, property address.
 layer_url: https://web5.kcsgis.com/kcsgis/rest/services/Baldwin/Permitting_FS/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 150000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "003"}
