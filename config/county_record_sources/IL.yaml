@@ -1,0 +1,1746 @@
+state: IL
+checked_on: 2026-12-10
+note: "Illinois has 102 counties. Deeds, mortgages, releases and memoranda of judgment are recorded with each county's recorder of deeds (in most counties the county clerk and recorder; in Cook the County Clerk's Recordings division since the Recorder's office merged into the Clerk in December 2020). A circuit court money judgment becomes a lien on the debtor's real estate in a county only from the time a memorandum of judgment is recorded with that county's recorder (735 ILCS 5/12-101), so judgment liens sit in the recorder index; the judgments themselves are in each county's circuit clerk case system. FREE BULK: the Illinois Department of Revenue PTAX-203 real estate transfer declarations (data.illinois.gov it54-y4c6, Public Domain) cover recorded deeds in all 102 counties: 2,983,567 declarations recorded 2014-01-02 to 2026-12-04 on 2026-12-10, with seller, buyer, PIN, consideration, deed type and an outstanding-mortgage field; loaded by this repo as il.ptax.transfers (statewide.deeds below). Cook County adds the assessor parcel-sales file and 2011-2015 recorder extracts (county entry). No statewide or bulk source of recorded mortgages or judgments was found. Most downstate recorders use Fidlar: Tapestry EON (pay per search, $8.75-$8.95 posted) and Laredo (subscription) are paid; 22 counties also expose a free index-only Fidlar Direct Search/AVA (URL checked to answer on 2026-12-10). Others use COTT (RecordHub/ILPortal, account) or CIC eSearch (subscription). Court cases: Judici (judici.com) lists 83 participating Illinois circuit courts with free case search pages behind a captcha and no bulk data; the larger counties run their own systems (Clericus Magnus, Tyler Odyssey, Journal Technologies). re:SearchIL is the statewide court repository but needs registration and public access to circuit court records is still being phased in. Downstate recorder access types are partly taken from the NETR Online county listing (publicrecords.netronline.com) where the county site was not fetched; each such entry says so. Web search budget ran out during research, so some counties rest on one listing. Sites that returned 403 or failed to automated fetching on 2026-12-10: cookcountyclerkil.gov, lake.il.publicsearch.us, lakecountyil.gov, mchenrycountyil.gov, kendallcountyil.gov, champaigncountyclerkil.gov / champaigncountyil.gov, kanecountyrecorder.net (empty 202), vercounty.org (TLS), Tyler portals (portal-ilpeoria, portal-illee, iltazewell), recorder.mcleancountyil.gov (503). The Illinois Department of Revenue also keeps a statewide state tax lien registry (state tax liens, not civil judgments)."
+statewide:
+  deeds:
+    name: "Illinois Department of Revenue - PTAX-203, 203-A and 203-B real estate transfer declarations (data.illinois.gov)"
+    url: "https://data.illinois.gov/resource/it54-y4c6.json"
+    access: free_bulk
+    note: "FREE BULK, Socrata API, Public Domain, rows updated 2026-12-06. Every MyDec transfer declaration filed with a recorded deed, all 102 counties: 2,983,567 rows recorded 2014-01-02 to 2026-12-04 (Cook 1,465,537; smallest county Pulaski 1,012). Fields include document number, date recorded, county, primary PIN, property address, instrument date and type, full consideration, outstanding mortgage (line 15), related-party, court-ordered and in-lieu-of-foreclosure flags, seller and buyer names; extra buyers and sellers in dwt7-rycp and rzbz-mw8b. A declaration of the deed, not the recorded deed itself; exempt transfers that need no full declaration may be missing. Loaded by this repo as il.ptax.transfers."
+  judgments:
+    name: "re:SearchIL - statewide court records repository (Tyler)"
+    url: "https://researchil.tylerhost.net/CourtRecordsSearch/Home#/home"
+    access: login
+    note: "Consolidated case information and documents filed through eFileIL from circuit and reviewing courts; access is by registration under the Illinois Supreme Court Remote Access Policy (rev. 2022-06-01). Reviewing-court records filed from 2025-04-01 opened to all user groups on 2025-05-01; the Court says it will shift to statewide public access in the 102 county courts, but general-public access to circuit court records was not confirmed on 2026-12-10. The policy defines bulk distribution as a request for all or a significant subset of the data; no bulk download found. Not used for county entries."
+counties:
+  "17001":
+    name: Adams County
+    deeds:
+      name: Adams County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep4laredo.fidlar.com/ILAdams/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Adams County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep4laredo.fidlar.com/ILAdams/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Adams County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17003":
+    name: Alexander County
+    deeds:
+      name: Alexander County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Alexander County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Alexander County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17005":
+    name: Bond County
+    deeds:
+      name: Bond County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Bond County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Bond County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17007":
+    name: Boone County
+    deeds:
+      name: Boone County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilboone.fidlar.com/ILBoone/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Boone County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilboone.fidlar.com/ILBoone/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Boone County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17009":
+    name: Brown County
+    deeds:
+      name: Brown County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Brown County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Brown County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17011":
+    name: Bureau County
+    deeds:
+      name: Bureau County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Bureau County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Bureau County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17013":
+    name: Calhoun County
+    deeds:
+      name: Calhoun County Recorder
+      access: none_found
+      note: "No online recorder search found (NETR Online lists no online link on 2026-12-10; no Fidlar Direct Search endpoint)."
+    mortgages:
+      name: Calhoun County Recorder
+      access: none_found
+      note: "Same as deeds: no online recorder search found."
+    judgments:
+      name: Calhoun County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17015":
+    name: Carroll County
+    deeds:
+      name: Carroll County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilcarroll.fidlar.com/ILCarroll/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Carroll County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilcarroll.fidlar.com/ILCarroll/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Carroll County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17017":
+    name: Cass County
+    deeds:
+      name: Cass County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Cass County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Cass County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17019":
+    name: Champaign County
+    deeds:
+      name: Champaign County Clerk & Recorder - Search Records
+      url: "https://champaigncountyclerkil.gov/recorder-deeds/search-records"
+      access: free_search
+      note: "Listed by NETR Online as 'Go to Data Online' (NETR also lists Tapestry). The page returned HTTP 403 to automated fetching on 2026-12-10, so vendor, fees and coverage are not confirmed."
+    mortgages:
+      name: Champaign County Clerk & Recorder - Search Records
+      url: "https://champaigncountyclerkil.gov/recorder-deeds/search-records"
+      access: free_search
+      note: Same recorder index as deeds.
+    judgments:
+      name: "Champaign County Circuit Clerk - public court case search (Clericus Magnus)"
+      url: "https://www.clericusmagnus.com:8443/profoundui/start?pgm=EDOCS/WDI040CL&p1=%20CH&l1=3"
+      access: free_search
+      note: "Linked from champaigncircuitclerk.org as 'View Public Court Case Information'. Search not run; terms and coverage not confirmed."
+  "17021":
+    name: Christian County
+    deeds:
+      name: Christian County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Christian County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Christian County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17023":
+    name: Clark County
+    deeds:
+      name: Clark County Recorder - COTT ILPortal
+      url: "https://cotthosting.com/ILPortal/User/Login.aspx"
+      access: login
+      note: "Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10 (link is a COTT ILPortal login page); whether an account is free or paid is not confirmed."
+    mortgages:
+      name: Clark County Recorder - COTT ILPortal
+      url: "https://cotthosting.com/ILPortal/User/Login.aspx"
+      access: login
+      note: Same recorder index as deeds.
+    judgments:
+      name: Clark County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17025":
+    name: Clay County
+    deeds:
+      name: Clay County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County site posts a Laredo Connect agreement (search snippet)."
+    mortgages:
+      name: Clay County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Clay County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17027":
+    name: Clinton County
+    deeds:
+      name: Clinton County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Clinton County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Clinton County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17029":
+    name: Coles County
+    deeds:
+      name: Coles County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County site describes Laredo as a subscription service (search snippet, colesco.illinois.gov/coclerk/records/)."
+    mortgages:
+      name: Coles County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Coles County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17031":
+    name: Cook County
+    deeds:
+      name: "Cook County open data portal - Assessor Parcel Sales and Recorder of Deeds extracts"
+      url: "https://datacatalog.cookcountyil.gov/resource/wvhk-k5uv.json"
+      access: free_bulk
+      note: "FREE BULK. Assessor 'Parcel Sales' (Socrata wvhk-k5uv): 2,716,366 sales 1971-09-15 to 2026-10-30 (rows updated 2026-12-01) with PIN, sale date and price, recorder document number, deed type, seller and buyer; loaded by this repo as il.cook.sales. Also the Recorder of Deeds quit claim deed extracts (dskn-nj3p 2011, 687c-wufc 2012-01-01 to 2012-11-29, 4f2q-h3b7 2013-01-02 to 2015-03-27; Public Domain; no party names), loaded as il.cook.recorder_quitclaims_*. The statewide PTAX file also covers Cook (1,465,537 declarations since 2014). The source of record is the Cook County Clerk's Recordings division (Recorder merged into the Clerk in December 2020); its recordings search page (https://www.cookcountyclerkil.gov/service/search-recordings) returned HTTP 403 to automated fetching on 2026-12-10, so its access terms are not confirmed."
+    mortgages:
+      name: "Cook County open data portal - Recorder of Deeds mortgage extracts 2011-2015"
+      url: "https://datacatalog.cookcountyil.gov/resource/4f2q-h3b7.json"
+      access: free_bulk
+      note: "FREE BULK (historic only). Recorder of Deeds mortgage extracts on datacatalog.cookcountyil.gov: 33fu-uwca (2011, 161,864 rows), myuk-usmm (2012-01-01 to 2012-11-29), 4f2q-h3b7 (2013-01-02 to 2015-03-27, mortgages and foreclosure lis pendens with quit claims); one row per document per PIN with amount, no party names; not updated since 2015-04-07. Loaded by this repo as il.cook.recorder_mortgages_* and il.cook.recorder_foreclosures_*. Mortgages after March 2015 are only in the Clerk's recordings search (403 to automated fetching, terms not confirmed)."
+    judgments:
+      name: "Clerk of the Circuit Court of Cook County - CCC Portal case lookup"
+      url: "https://cccportal.cookcountyclerkofcourt.org/CCCPortal"
+      access: free_search
+      note: "Linked from cookcountyclerkofcourt.org as 'Case Lookup: public online case information for general status of historic and active court cases'; a search was not run, so login/captcha and coverage are not confirmed. Related FREE BULK (administrative, not circuit court): City of Chicago Department of Administrative Hearings findings on data.cityofchicago.org, loaded by this repo as il.chicago.doah_judgments (enforceable like circuit court judgments, 65 ILCS 5/1-2.1-8; whether recorded as liens not confirmed)."
+    note: "Recorder of Deeds merged into the Cook County Clerk (Recordings division) in December 2020. Assessor parcel sales and the 2011-2015 recorder extracts are free bulk on datacatalog.cookcountyil.gov; there is no current bulk feed of recorded mortgages or memoranda of judgment."
+  "17033":
+    name: Crawford County
+    deeds:
+      name: Crawford County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep3laredo.fidlar.com/ILCrawford/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Crawford County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep3laredo.fidlar.com/ILCrawford/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Crawford County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17035":
+    name: Cumberland County
+    deeds:
+      name: Cumberland County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Cumberland County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Cumberland County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17037":
+    name: DeKalb County
+    deeds:
+      name: DeKalb County Recorder - Land Records Search
+      url: "https://lrs.dekalbrecorder.com/"
+      access: free_search
+      note: "Landing page titled 'Land Records Search' loaded on 2026-12-10 (content rendered by script); free/no-login status and coverage not confirmed."
+    mortgages:
+      name: DeKalb County Recorder - Land Records Search
+      url: "https://lrs.dekalbrecorder.com/"
+      access: free_search
+      note: Same recorder index as deeds.
+    judgments:
+      name: DeKalb County Circuit Clerk
+      url: "https://dekalbcounty.org/departments/circuit-clerk/online-records/"
+      access: none_found
+      note: "Not on Judici's list. The clerk has an 'Online Records' page, but its content is rendered by script and no search link or terms could be read. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17039":
+    name: De Witt County
+    deeds:
+      name: De Witt County Recorder - Fidlar Direct Search (index only)
+      url: "https://ildewitt.fidlar.com/ILDeWitt/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: De Witt County Recorder - Fidlar Direct Search (index only)
+      url: "https://ildewitt.fidlar.com/ILDeWitt/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: De Witt County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17041":
+    name: Douglas County
+    deeds:
+      name: Douglas County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Douglas County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Douglas County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17043":
+    name: DuPage County
+    deeds:
+      name: DuPage County Recorder - Online Documents
+      url: "https://recorder.dupageco.org/"
+      access: free_search
+      note: "Recorder's site 'as an extension to our Public Access Terminals': indexed documents and digital images from March 16, 1961; by name from 1961, by PIN from 1984-1985, by address from 1995; plats from the 1800s (dupagecounty.gov/elected_officials/recorder/search_records_online.php). No fee or login mentioned on the landing pages; a search was not run. NETR also lists Tapestry."
+    mortgages:
+      name: DuPage County Recorder - Online Documents
+      url: "https://recorder.dupageco.org/"
+      access: free_search
+      note: Same recorder index as deeds.
+    judgments:
+      name: DuPage County Circuit Clerk - Pay Online and Case Lookup
+      url: "https://epay.dupagecircuitclerk.gov/Clerk/"
+      access: free_search
+      note: "Linked from dupagecounty.gov and named 'Pay Online and Case Lookup' on dupagecircuitclerk.gov; not opened, so fees, login and coverage are not confirmed."
+  "17045":
+    name: Edgar County
+    deeds:
+      name: Edgar County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Edgar County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Edgar County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17047":
+    name: Edwards County
+    deeds:
+      name: Edwards County Recorder
+      access: none_found
+      note: "No online recorder search found (NETR Online lists no online link on 2026-12-10; no Fidlar Direct Search endpoint)."
+    mortgages:
+      name: Edwards County Recorder
+      access: none_found
+      note: "Same as deeds: no online recorder search found."
+    judgments:
+      name: Edwards County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17049":
+    name: Effingham County
+    deeds:
+      name: Effingham County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Search snippets report Tapestry at $8.75 per search for Effingham (not fetched)."
+    mortgages:
+      name: Effingham County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Effingham County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17051":
+    name: Fayette County
+    deeds:
+      name: Fayette County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. NETR also lists a CIC eSearch (esearch.cichosting.com) subscription link; CIC's own page listed only Wabash among Illinois counties on 2026-12-10."
+    mortgages:
+      name: Fayette County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Fayette County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17053":
+    name: Ford County
+    deeds:
+      name: Ford County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Ford County joined Fidlar on 2024-10-01 (county notice fordcounty.illinois.gov/?p=2353 via search snippet): Laredo and Tapestry; NETR still lists a CIC eSearch link that CIC's own page no longer lists for Ford."
+    mortgages:
+      name: Ford County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Ford County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+    note: "Recorder moved to Fidlar (Laredo, Tapestry, e-recording) on 2024-10-01 per county notice (search snippet)."
+  "17055":
+    name: Franklin County
+    deeds:
+      name: Franklin County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Franklin County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Franklin County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17057":
+    name: Fulton County
+    deeds:
+      name: Fulton County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Fulton County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Fulton County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17059":
+    name: Gallatin County
+    deeds:
+      name: Gallatin County Recorder - COTT RecordHub
+      url: "https://recordhub.cottsystems.com/GallatinIL/Portal/SearchSites/Index?OrganizationId=260"
+      access: login
+      note: "COTT RecordHub page shows Sign up / Login and subscriptions; Saline and Monroe counties describe RecordHub as a free account with pay-to-print, not confirmed for this county. Coverage not confirmed."
+    mortgages:
+      name: Gallatin County Recorder - COTT RecordHub
+      url: "https://recordhub.cottsystems.com/GallatinIL/Portal/SearchSites/Index?OrganizationId=260"
+      access: login
+      note: Same recorder index as deeds.
+    judgments:
+      name: Gallatin County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17061":
+    name: Greene County
+    deeds:
+      name: Greene County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Greene County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Greene County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17063":
+    name: Grundy County
+    deeds:
+      name: Grundy County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Grundy County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Grundy County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17065":
+    name: Hamilton County
+    deeds:
+      name: Hamilton County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Hamilton County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Hamilton County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17067":
+    name: Hancock County
+    deeds:
+      name: Hancock County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Hancock County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Hancock County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17069":
+    name: Hardin County
+    deeds:
+      name: Hardin County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Hardin County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Hardin County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17071":
+    name: Henderson County
+    deeds:
+      name: Henderson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Henderson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Henderson County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17073":
+    name: Henry County
+    deeds:
+      name: Henry County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County page (henrycty.com/329/Recorded-Document-Search) confirms Laredo (subscription, index back to about 1986 with images) and Tapestry EON (paid per search, images included, print extra)."
+    mortgages:
+      name: Henry County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Henry County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17075":
+    name: Iroquois County
+    deeds:
+      name: Iroquois County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Iroquois County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Iroquois County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17077":
+    name: Jackson County
+    deeds:
+      name: Jackson County Recorder - Fidlar Direct Search (index only)
+      url: "https://iljackson.fidlar.com/ILJackson/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Jackson County Recorder - Fidlar Direct Search (index only)
+      url: "https://iljackson.fidlar.com/ILJackson/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Jackson County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17079":
+    name: Jasper County
+    deeds:
+      name: Jasper County Recorder - COTT ILPortal
+      url: "https://cotthosting.com/ILPortal/User/Login.aspx"
+      access: login
+      note: "Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10 (link is a COTT ILPortal login page); whether an account is free or paid is not confirmed."
+    mortgages:
+      name: Jasper County Recorder - COTT ILPortal
+      url: "https://cotthosting.com/ILPortal/User/Login.aspx"
+      access: login
+      note: Same recorder index as deeds.
+    judgments:
+      name: Jasper County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17081":
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Jefferson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Jefferson County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17083":
+    name: Jersey County
+    deeds:
+      name: Jersey County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Jersey County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Jersey County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17085":
+    name: Jo Daviess County
+    deeds:
+      name: Jo Daviess County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County land records page (jodaviesscountyil.gov) offers Laredo subscriptions (search snippet)."
+    mortgages:
+      name: Jo Daviess County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Jo Daviess County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17087":
+    name: Johnson County
+    deeds:
+      name: Johnson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Johnson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Johnson County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17089":
+    name: Kane County
+    deeds:
+      name: Kane County Recorder - online records
+      url: "http://www.kanecountyrecorder.net/"
+      access: free_search
+      note: "Listed by NETR Online as 'Go to Data Online'. The site answered HTTP 202 with an empty body to automated fetching on 2026-12-10 (likely a bot check), so the search product, fees and coverage are not confirmed."
+    mortgages:
+      name: Kane County Recorder - online records
+      url: "http://www.kanecountyrecorder.net/"
+      access: free_search
+      note: Same recorder index as deeds.
+    judgments:
+      name: Kane County Circuit Clerk
+      url: "https://cic.countyofkane.org/"
+      access: none_found
+      note: "The clerk's site (cic.countyofkane.org) posts notices about an online portal, but no public case search link or terms were found on the fetched page. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17091":
+    name: Kankakee County
+    deeds:
+      name: Kankakee County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilkankakee.fidlar.com/ILKankakee/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). County page (k3countyrecorder.com/online-access) confirms Direct Search is data only, no images, always about 10 days behind; Tapestry $8.95 per search plus $1.00 per printed page; Laredo subscription $100-$320 per month."
+    mortgages:
+      name: Kankakee County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilkankakee.fidlar.com/ILKankakee/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Kankakee County Circuit Clerk
+      url: "https://www.k3county.net/129/21st-Judicial-Circuit-Court"
+      access: none_found
+      note: "Not on Judici's list; no online case search link found on k3county.net pages fetched. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17093":
+    name: Kendall County
+    deeds:
+      name: Kendall County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilkendall.fidlar.com/ILKendall/AvaWeb/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). The county website returned HTTP 403 to automated fetching; Tapestry also listed (per NETR)."
+    mortgages:
+      name: Kendall County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilkendall.fidlar.com/ILKendall/AvaWeb/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Kendall County Circuit Clerk
+      url: "https://www.kendallcountyil.gov/offices/circuit-clerk"
+      access: none_found
+      note: "The county site returned HTTP 403 to automated fetching on 2026-12-10; no online case search could be confirmed. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17095":
+    name: Knox County
+    deeds:
+      name: Knox County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep4laredo.fidlar.com/ILKnox/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Knox County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep4laredo.fidlar.com/ILKnox/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Knox County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17097":
+    name: Lake County
+    deeds:
+      name: "Lake County Recorder - Online Public Records (publicsearch.us)"
+      url: "https://lake.il.publicsearch.us/"
+      access: free_search
+      note: "Listed by NETR Online as the Lake County recorder's online records. The site returned HTTP 403 to automated fetching on 2026-12-10, so free/no-login status and date coverage are not confirmed."
+    mortgages:
+      name: "Lake County Recorder - Online Public Records (publicsearch.us)"
+      url: "https://lake.il.publicsearch.us/"
+      access: free_search
+      note: Same recorder index as deeds.
+    judgments:
+      name: "Lake County Circuit Clerk - eCourt Online Portal (Journal Technologies)"
+      url: "https://prod-portal-ecourt-lakecounty-il.journaltech.com/public-portal/"
+      access: free_search
+      note: "Clerk's page (lakecountycircuitclerk.org/161/Online-Portal) describes case access, document download and payments, and registration for attorney or public user accounts; whether a name search works without an account was not confirmed (portal is script-rendered)."
+  "17099":
+    name: LaSalle County
+    deeds:
+      name: LaSalle County Recorder - Fidlar Direct Search (index only)
+      url: "https://illasalle.fidlar.com/ILLaSalle/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). County page (lasallecountyil.gov/511/Records-Online) confirms DirectSearch gives only very basic information, while Laredo (subscription) and Tapestry (per search) show images."
+    mortgages:
+      name: LaSalle County Recorder - Fidlar Direct Search (index only)
+      url: "https://illasalle.fidlar.com/ILLaSalle/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: LaSalle County Circuit Clerk
+      url: "https://www.lasallecountyil.gov/"
+      access: none_found
+      note: "Not on Judici's list; the circuit clerk's site was not located on the county site. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17101":
+    name: Lawrence County
+    deeds:
+      name: Lawrence County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Lawrence County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Lawrence County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17103":
+    name: Lee County
+    deeds:
+      name: Lee County Recorder - Fidlar Direct Search (index only)
+      url: "https://illee.fidlar.com/ILLee/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Lee County Recorder - Fidlar Direct Search (index only)
+      url: "https://illee.fidlar.com/ILLee/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Lee County Circuit Clerk - Tyler Odyssey portal
+      url: "https://portal-illee.tylertech.cloud/Portal/"
+      access: free_search
+      note: "The portal exists (HTTP 403 to automated fetching on 2026-12-10, terms not confirmed). Lee County's home page still links 'Court Records' to a FullCourt web page at http://162.220.157.131/fullcourtweb/start.do (not opened)."
+  "17105":
+    name: Livingston County
+    deeds:
+      name: Livingston County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Livingston County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Livingston County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17107":
+    name: Logan County
+    deeds:
+      name: Logan County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County page (logancountyil.gov) confirms data and images from December 1, 1984 online via Tapestry (charge per search) and Laredo (account); free terminals in the office."
+    mortgages:
+      name: Logan County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Logan County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17109":
+    name: McDonough County
+    deeds:
+      name: McDonough County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. NETR also lists a CIC eSearch (esearch.cichosting.com) subscription link; CIC's own page listed only Wabash among Illinois counties on 2026-12-10."
+    mortgages:
+      name: McDonough County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: McDonough County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17111":
+    name: McHenry County
+    deeds:
+      name: McHenry County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep4laredo.fidlar.com/ILMcHenry/AvaWeb/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). The county website returned HTTP 403 to automated fetching, so terms are not confirmed there; a third-party listing describes this AVA search as covering documents recorded from 1839 to present (not confirmed)."
+    mortgages:
+      name: McHenry County Recorder - Fidlar Direct Search (index only)
+      url: "https://rep4laredo.fidlar.com/ILMcHenry/AvaWeb/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: McHenry County Circuit Clerk
+      url: "https://www.mchenrycountyil.gov/county-government/departments-a-i/circuit-clerk"
+      access: none_found
+      note: "The county site returned HTTP 403 to automated fetching on 2026-12-10; no online case search could be confirmed. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17113":
+    name: McLean County
+    deeds:
+      name: McLean County Recorder - remote access
+      url: "http://recorder.mcleancountyil.gov/External/User/Login.aspx"
+      access: paid
+      note: "NETR Online lists this login page as 'By Subscription Only'; it returned HTTP 503 on 2026-12-10, so fees are not confirmed."
+    mortgages:
+      name: McLean County Recorder - remote access
+      url: "http://recorder.mcleancountyil.gov/External/User/Login.aspx"
+      access: paid
+      note: Same recorder index as deeds.
+    judgments:
+      name: McLean County Circuit Clerk
+      url: "https://www.mcleancountyil.gov/Directory.aspx?did=9"
+      access: none_found
+      note: "Not on Judici's list; no Tyler portal found by URL pattern; no online case search link found on the county pages fetched. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17115":
+    name: Macon County
+    deeds:
+      name: Macon County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilmacon.fidlar.com/ILMacon/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). County page (maconcounty.illinois.gov/departments/recorder/) confirms Direct Search is a free data search, no images; grantor-grantee name index June 1985 to date includes real estate transactions and judgments, state and federal tax liens from January 1980; Tapestry (fee per search) and Laredo (subscription) for images."
+    mortgages:
+      name: Macon County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilmacon.fidlar.com/ILMacon/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Macon County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17117":
+    name: Macoupin County
+    deeds:
+      name: Macoupin County Recorder - self service
+      url: "https://selfservice.macoupincountyil.gov/web/user/disclaimer"
+      access: paid
+      note: "Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10 ('By Subscription Only'); fees not confirmed."
+    mortgages:
+      name: Macoupin County Recorder - self service
+      url: "https://selfservice.macoupincountyil.gov/web/user/disclaimer"
+      access: paid
+      note: Same recorder index as deeds.
+    judgments:
+      name: Macoupin County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17119":
+    name: Madison County
+    deeds:
+      name: Madison County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County page (madisoncountyil.gov/departments/recorder/laredo_access.php) confirms: Laredo by monthly agreement billed on hourly usage plus per-page print fee; index from June 1, 1985; Tapestry pay-per-use for casual users; Fidlar Monarch sells bulk copies of documents (e.g. all deeds in a month) for a fee."
+    mortgages:
+      name: Madison County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: "Madison County Circuit Clerk - Records Search (Clericus Magnus)"
+      url: "https://www.clericusmagnus.com:8443/profoundui/start?pgm=EDOCS/WDI040CL&p1=%20MA&l1=3"
+      access: free_search
+      note: "Linked from madisoncountyil.gov/departments/circuit_clerk/court_records_search.php; case docket subscriptions are offered separately. Search not run; terms and coverage not confirmed."
+  "17121":
+    name: Marion County
+    deeds:
+      name: Marion County Recorder - CIC eSearch
+      url: "https://esearch.cichosting.com/"
+      access: paid
+      note: "Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10 ('By Subscription Only'). CIC's own page listed only Wabash among Illinois counties on 2026-12-10, so Marion's current vendor is not confirmed."
+    mortgages:
+      name: Marion County Recorder - CIC eSearch
+      url: "https://esearch.cichosting.com/"
+      access: paid
+      note: Same recorder index as deeds.
+    judgments:
+      name: Marion County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17123":
+    name: Marshall County
+    deeds:
+      name: Marshall County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Marshall County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Marshall County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17125":
+    name: Mason County
+    deeds:
+      name: Mason County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Mason County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Mason County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17127":
+    name: Massac County
+    deeds:
+      name: Massac County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. NETR also lists a COTT ILPortal link (cotthosting.com/ILPortal, a login page)."
+    mortgages:
+      name: Massac County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Massac County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+    note: "NETR lists both a COTT ILPortal link and Tapestry for the recorder."
+  "17129":
+    name: Menard County
+    deeds:
+      name: Menard County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Menard County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Menard County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17131":
+    name: Mercer County
+    deeds:
+      name: Mercer County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Mercer County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Mercer County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17133":
+    name: Monroe County
+    deeds:
+      name: Monroe County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County page (mococlerk.com/land-records.html) says records 1984 to present are on Tapestry (mortgages back to 1995, releases to 2002, deeds to 1984) and 1952-1984 deed images on COTT RecordHub (https://recordhub.cottsystems.com, free account, $1.50 per printed page, no subscription)."
+    mortgages:
+      name: Monroe County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Monroe County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+    note: "Recorder splits online records between Tapestry (1984 on) and COTT RecordHub (1952-1984)."
+  "17135":
+    name: Montgomery County
+    deeds:
+      name: "Montgomery County Recorder - Fidlar Direct Search (index only)"
+      url: "https://rep5laredo.fidlar.com/ILMontgomery/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: "Montgomery County Recorder - Fidlar Direct Search (index only)"
+      url: "https://rep5laredo.fidlar.com/ILMontgomery/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Montgomery County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17137":
+    name: Morgan County
+    deeds:
+      name: Morgan County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. NETR also lists a CIC eSearch (esearch.cichosting.com) subscription link; CIC's own page listed only Wabash among Illinois counties on 2026-12-10."
+    mortgages:
+      name: Morgan County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Morgan County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17139":
+    name: Moultrie County
+    deeds:
+      name: Moultrie County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Moultrie County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Moultrie County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17141":
+    name: Ogle County
+    deeds:
+      name: Ogle County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilogle.fidlar.com/ILOgle/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: Ogle County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilogle.fidlar.com/ILOgle/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Ogle County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17143":
+    name: Peoria County
+    deeds:
+      name: Peoria County Recorder
+      url: "https://www.peoriacounty.gov/"
+      access: none_found
+      note: "NETR Online links https://recorder.peoriacounty.gov/recorder/web/splash.jsp, which returned HTTP 404 on 2026-12-10; the current online search (if any) was not located. No Fidlar Direct Search endpoint found."
+    mortgages:
+      name: Peoria County Recorder
+      url: "https://www.peoriacounty.gov/"
+      access: none_found
+      note: Same recorder index as deeds.
+    judgments:
+      name: "Peoria County Circuit Clerk - Online Court Records (Tyler Odyssey portal)"
+      url: "https://portal-ilpeoria.tylertech.cloud/Portal/"
+      access: free_search
+      note: "Linked from 10thcircuitcourtil.org as 'Online Court Records'. The portal returned HTTP 403 to automated fetching on 2026-12-10, so login and coverage are not confirmed."
+  "17145":
+    name: Perry County
+    deeds:
+      name: Perry County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Perry County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Perry County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17147":
+    name: Piatt County
+    deeds:
+      name: Piatt County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Piatt County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Piatt County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17149":
+    name: Pike County
+    deeds:
+      name: Pike County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Pike County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Pike County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17151":
+    name: Pope County
+    deeds:
+      name: Pope County Recorder
+      access: none_found
+      note: "No online recorder search found (NETR Online lists no online link on 2026-12-10; no Fidlar Direct Search endpoint)."
+    mortgages:
+      name: Pope County Recorder
+      access: none_found
+      note: "Same as deeds: no online recorder search found."
+    judgments:
+      name: Pope County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17153":
+    name: Pulaski County
+    deeds:
+      name: Pulaski County Recorder
+      access: none_found
+      note: "No online recorder search found (NETR Online lists no online link on 2026-12-10; no Fidlar Direct Search endpoint)."
+    mortgages:
+      name: Pulaski County Recorder
+      access: none_found
+      note: "Same as deeds: no online recorder search found."
+    judgments:
+      name: Pulaski County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17155":
+    name: Putnam County
+    deeds:
+      name: Putnam County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Putnam County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Putnam County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17157":
+    name: Randolph County
+    deeds:
+      name: Randolph County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilrandolph.fidlar.com/ILRandolph/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Search snippets report Tapestry at $8.75 per search for Randolph (not fetched)."
+    mortgages:
+      name: Randolph County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilrandolph.fidlar.com/ILRandolph/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Randolph County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17159":
+    name: Richland County
+    deeds:
+      name: Richland County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Richland County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Richland County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17161":
+    name: Rock Island County
+    deeds:
+      name: Rock Island County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Rock Island County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Rock Island County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17163":
+    name: St. Clair County
+    deeds:
+      name: "St. Clair County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilstclair.fidlar.com/ILStClair/AvaWeb/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). County page (co.st-clair.il.us/departments/recorder-of-deeds/remote-access) confirms the AVA search is free, data only (party name, recorded date range, parcel number, document number, document type), no images; Tapestry Eon $8.75 per search; Laredo Anywhere $75-$400 per month by minutes."
+    mortgages:
+      name: "St. Clair County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilstclair.fidlar.com/ILStClair/AvaWeb/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: "St. Clair County Circuit Clerk - Court Record Search (Clericus Magnus)"
+      url: "https://www.clericusmagnus.com:8443/profoundui/start?pgm=EDOCS/WDI040CL&p1=%20ST&l1=3"
+      access: free_search
+      note: "Linked from co.st-clair.il.us/departments/circuit-clerk; electronic access to court files is a separate Clericus Magnus subscription. Search not run; terms not confirmed."
+  "17165":
+    name: Saline County
+    deeds:
+      name: Saline County Recorder - COTT RecordHub
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Saline County's own page describes COTT land documents record search as 'Free subscription - Pay to print only'. Coverage not confirmed."
+    mortgages:
+      name: Saline County Recorder - COTT RecordHub
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: Same recorder index as deeds.
+    judgments:
+      name: Saline County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+    note: Recorder uses COTT RecordHub rather than Fidlar.
+  "17167":
+    name: Sangamon County
+    deeds:
+      name: Sangamon County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilsangamon.fidlar.com/ILSangamon/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). The county's Tapestry page (sangamonil.gov/departments/m-r/recorder/land-records-search/tapestry) is reported by search snippets at $8.75 per search (not fetched)."
+    mortgages:
+      name: Sangamon County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilsangamon.fidlar.com/ILSangamon/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: "Sangamon County Circuit Clerk - Records Search (Clericus Magnus)"
+      url: "https://www.clericusmagnus.com:8443/profoundui/start?pgm=EDOCS/WDI040CL&p1=%20SA&l1=3"
+      access: free_search
+      note: "Clerk's Records Lookup page (sangamoncountycircuitclerk.org/records/records-lookup/) says 'Registration is NOT required to access the Circuit Clerk's Records'; search by name, case number or filing date. Coverage not confirmed."
+  "17169":
+    name: Schuyler County
+    deeds:
+      name: Schuyler County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Schuyler County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Schuyler County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17171":
+    name: Scott County
+    deeds:
+      name: Scott County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Scott County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Scott County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17173":
+    name: Shelby County
+    deeds:
+      name: Shelby County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Shelby County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Shelby County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17175":
+    name: Stark County
+    deeds:
+      name: Stark County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Stark County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Stark County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17177":
+    name: Stephenson County
+    deeds:
+      name: Stephenson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Stephenson County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Stephenson County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17179":
+    name: Tazewell County
+    deeds:
+      name: Tazewell County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. County clerk/recorder page (tazewell-il.gov/countyclerkrecorder/) links a Fidlar Apex web portal (https://iltazewell.fidlar.com/ILTazewellVS/Apex.WebPortal) whose terms were not checked."
+    mortgages:
+      name: Tazewell County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Tazewell County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here. Tazewell's county clerk page also links a Tyler Odyssey portal (https://iltazewell.tylertech.cloud/Portal/), which returned HTTP 403 to automated fetching."
+  "17181":
+    name: Union County
+    deeds:
+      name: Union County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Union County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Union County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17183":
+    name: Vermilion County
+    deeds:
+      name: "Vermilion County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilvermilion.fidlar.com/ILVermilion/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). vercounty.org failed TLS to automated fetching; the county's Tapestry price is reported by search snippets as $8.95 per search (not confirmed on the page)."
+    mortgages:
+      name: "Vermilion County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilvermilion.fidlar.com/ILVermilion/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Vermilion County Circuit Clerk
+      url: "https://www.vercounty.org/"
+      access: none_found
+      note: "Not on Judici's list; vercounty.org failed TLS to automated fetching on 2026-12-10, so no case search could be confirmed. re:SearchIL (statewide) needs registration and its general-public tier is limited."
+  "17185":
+    name: Wabash County
+    deeds:
+      name: Wabash County Recorder - CIC eSearch
+      url: "https://esearch.cichosting.com/"
+      access: paid
+      note: "Computer Information Concepts eSearch lists Wabash County, IL among its subscriber counties on 2026-12-10 (subscription; logins are tracked)."
+    mortgages:
+      name: Wabash County Recorder - CIC eSearch
+      url: "https://esearch.cichosting.com/"
+      access: paid
+      note: Same recorder index as deeds.
+    judgments:
+      name: Wabash County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17187":
+    name: Warren County
+    deeds:
+      name: Warren County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Warren County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Warren County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17189":
+    name: Washington County
+    deeds:
+      name: Washington County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Washington County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Washington County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17191":
+    name: Wayne County
+    deeds:
+      name: Wayne County Recorder - COTT RecordHub
+      url: "https://recordhub.cottsystems.com/WayneIL/Portal/SearchSites/Home?OrganizationId=229"
+      access: login
+      note: "COTT RecordHub page shows Sign up / Login and subscriptions; Saline and Monroe counties describe RecordHub as a free account with pay-to-print, not confirmed for this county. Coverage not confirmed."
+    mortgages:
+      name: Wayne County Recorder - COTT RecordHub
+      url: "https://recordhub.cottsystems.com/WayneIL/Portal/SearchSites/Home?OrganizationId=229"
+      access: login
+      note: Same recorder index as deeds.
+    judgments:
+      name: Wayne County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17193":
+    name: White County
+    deeds:
+      name: White County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Search snippets report Tapestry at $8.75 per search for White (not fetched)."
+    mortgages:
+      name: White County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: White County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17195":
+    name: Whiteside County
+    deeds:
+      name: "Whiteside County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilwhiteside.fidlar.com/ILWhiteside/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). Free/index-only terms taken from other Illinois counties' descriptions of the same Fidlar product, not from this county's own page."
+    mortgages:
+      name: "Whiteside County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilwhiteside.fidlar.com/ILWhiteside/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Whiteside County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17197":
+    name: Will County
+    deeds:
+      name: Will County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilwill.fidlar.com/ILWill/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). County page (willcountyrecorder.com/Ways-to-Search) links the Direct Search and says documents online are typically from 1965 to current; images through Tapestry EON or Laredo (subscription). Both /DirectSearch/ and /AvaWeb/ paths answered."
+    mortgages:
+      name: Will County Recorder - Fidlar Direct Search (index only)
+      url: "https://ilwill.fidlar.com/ILWill/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Will County Circuit Clerk - public access (12th Circuit)
+      url: "https://ipublic.il12th.org"
+      access: free_search
+      note: "Linked from circuitclerkofwillcounty.com; not opened, so login, fees and coverage are not confirmed."
+  "17199":
+    name: Williamson County
+    deeds:
+      name: Williamson County Clerk & Recorder
+      url: "https://www.williamsoncountyil.gov/departments/county-clerk-and-recorder/"
+      access: paid
+      note: "Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10 ('By Subscription Only', no vendor named); not confirmed."
+    mortgages:
+      name: Williamson County Clerk & Recorder
+      url: "https://www.williamsoncountyil.gov/departments/county-clerk-and-recorder/"
+      access: paid
+      note: Same recorder index as deeds.
+    judgments:
+      name: Williamson County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
+  "17201":
+    name: Winnebago County
+    deeds:
+      name: "Winnebago County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilwinnebago.fidlar.com/ILWinnebago/DirectSearch/"
+      access: free_search
+      note: "Fidlar Direct Search (formerly AVA): free index-only search by party name, recorded date range, parcel, document number or type; no document images. The endpoint answered HTTP 200 on 2026-12-10 (a search was not run). Images only through Fidlar Tapestry (per-search fee) or Laredo (subscription). County page (wincoil.gov/departments/recorders-office/records-search) confirms Direct Search is free, limited searching, no images; Tapestry $8.75 per search plus $1.00 per printed page; Laredo for commercial users."
+    mortgages:
+      name: "Winnebago County Recorder - Fidlar Direct Search (index only)"
+      url: "https://ilwinnebago.fidlar.com/ILWinnebago/DirectSearch/"
+      access: free_search
+      note: "Same Direct Search index as deeds (mortgages, releases and memoranda of judgment are recorded with the same recorder)."
+    judgments:
+      name: Winnebago County Circuit Clerk - online case information
+      url: "https://fce.wincoil.gov"
+      access: free_search
+      note: "Clerk's 'Access Court Records' page (circuitclerk.wincoil.gov/access-court-records/) describes searching by case number, party or citation and viewing case and party detail pages; login and coverage not confirmed."
+  "17203":
+    name: Woodford County
+    deeds:
+      name: Woodford County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: "Fidlar Tapestry EON: pay per search (Illinois county pages post $8.75-$8.95 per index/image search plus about $1.00 per printed page), or Laredo subscription; no free Fidlar Direct Search endpoint found for this county on 2026-12-10. Recorder access per the NETR Online county listing (publicrecords.netronline.com), not confirmed on the county's own site on 2026-12-10."
+    mortgages:
+      name: Woodford County Recorder - Fidlar Tapestry / Laredo
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login"
+      access: paid
+      note: Same recorder index as deeds (Tapestry / Laredo, paid).
+    judgments:
+      name: Woodford County Circuit Clerk - Judici case search
+      url: "https://www.judici.com/courts/index.jsp"
+      access: free_search
+      note: "County is on Judici's participating-court list (83 Illinois courts on 2026-12-10). Judici's FAQ calls case search and case detail pages free; documents need a paid Courtlook subscription; multi-court search is a paid service; 'bulk distribution of large quantities of data is not available'. The per-court search page shows a captcha ('verify your humanity'), so no search was run; date coverage varies by county and was not confirmed. Recorded memoranda of judgment (the lien on real estate) are in the recorder index, not here."
