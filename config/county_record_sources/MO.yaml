@@ -1,6 +1,6 @@
 state: MO
-checked_on: 2026-12-10
-note: "Missouri has 114 counties plus the independent City of St. Louis (115 recording jurisdictions), each with an elected Recorder of Deeds (in some small counties the circuit clerk is ex officio recorder) who records deeds, deeds of trust (the usual mortgage instrument), releases and liens; there is no statewide land-records index. Most counties sell online access through a vendor: 67 counties run an iCounty iRecord portal (<county>mo.icounty.com; 60 give a free account with index search and charge for images, 7 require a paid subscription to search), 23 have a Fidlar county host (15 confirmed on Tapestry pay-per-search / Laredo subscription, St. Louis City with a free Fidlar Direct Search, 7 not confirmed), a few use Software Finesse SFFlexSuite or Tyler iDoc Market (paid), and Jackson County runs its own free Aumentum search. Vendor membership was found by checking each county's iCounty and Fidlar host names on 2026-12-10 plus county recorder pages; counties with no portal found and an unreachable county site are noted per county. No free bulk download of recorded documents was found for any county (Greene County sells a 'Subscribers' Download' of raw data; price unknown). Civil judgments: all circuit courts are on Missouri Case.net (statewide below). Under RSMo 511.350 a circuit-court judgment is a lien on the debtor's real estate in the county where the court sits (associate-division judgments only once filed with the circuit clerk; small-claims and municipal judgments are not liens); under RSMo 511.440 it becomes a lien in another county when a transcript is filed with that county's circuit clerk. Judgment liens are therefore in the circuit clerks' records (Case.net), not the recorders' indexes."
+checked_on: 2026-12-11
+note: "Missouri has 114 counties plus the independent City of St. Louis (115 recording jurisdictions), each with an elected Recorder of Deeds (in some small counties the circuit clerk is ex officio recorder) who records deeds, deeds of trust (the usual mortgage instrument), releases and liens; there is no statewide land-records index. Most counties sell online access through a vendor: 67 counties run an iCounty iRecord portal (<county>mo.icounty.com; 60 give a free account with index search and charge for images, 7 require a paid subscription to search), 23 have a Fidlar county host (15 confirmed on Tapestry pay-per-search / Laredo subscription, St. Louis City with a free Fidlar Direct Search, 7 not confirmed), about fifteen use Software Finesse SFFlexSuite or Tyler iDoc Market (paid; gap fill 2026-12-11 confirmed SFFlexSuite for Atchison, Gentry, Harrison, Mercer, Oregon, Reynolds, Ripley, Shelby, Sullivan and Wayne and iDoc Market for Ralls from the recorders' own pages, and found St. Louis County listed as subscription-only by NETR Online), and Jackson County runs its own free Aumentum search. Vendor membership was found by checking each county's iCounty and Fidlar host names on 2026-12-10 plus county recorder pages; counties with no portal found and an unreachable county site are noted per county. No free bulk download of recorded documents was found for any county (several SFFlexSuite counties sell a paid 'batch document download' subscription by application) (Greene County sells a 'Subscribers' Download' of raw data; price unknown). Civil judgments: all circuit courts are on Missouri Case.net (statewide below). Under RSMo 511.350 a circuit-court judgment is a lien on the debtor's real estate in the county where the court sits (associate-division judgments only once filed with the circuit clerk; small-claims and municipal judgments are not liens); under RSMo 511.440 it becomes a lien in another county when a transcript is filed with that county's circuit clerk. Judgment liens are therefore in the circuit clerks' records (Case.net), not the recorders' indexes."
 statewide:
   judgments:
     name: "Missouri Case.net (Missouri Judiciary, all circuit courts)"
@@ -25,7 +25,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29005":
     name: Atchison County
-    note: "County recorder site (atchisoncountyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Atchison County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://atchisoncountyrecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card passes: 1 hour $25.00 or 15 minutes $7.00, each plus a $1.50 fee; subscriptions by application to the Recorder. Real estate document images online from 1993 to present. (The site answers over http only; https returned HTTP 503 on 2026-12-10.) No free search or free bulk download found."
+    mortgages:
+      name: "Atchison County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29007":
     name: Audrain County
     deeds:
@@ -88,7 +98,15 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29017":
     name: Bollinger County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Bollinger County Recorder of Deeds"
+      access: none_found
+      note: "No online index of recorded deeds or deeds of trust found (2026-12-11): NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/bollinger) lists the Recorder with no website or online data; the Missouri Recorders' Association county directory (https://www.morecorders.com/county-information) lists the Recorder (Marble Hill) with an e-mail address but no website; no iCounty, Fidlar, iDoc Market or SFFlexSuite county page found; a web search found only third-party directories that say no online recorder search is verified. Searches are done at the Recorder's office."
+    mortgages:
+      name: "Bollinger County Recorder of Deeds"
+      access: none_found
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; no other online recorder source found on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29019":
     name: Boone County
     deeds:
@@ -414,7 +432,17 @@ counties:
     note: "A Fidlar county host exists (https://mogasconade.fidlar.com/MOGasconade/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county page fetched returned no content. Land-records access not confirmed, so no kind entry."
   "29075":
     name: Gentry County
-    note: "County recorder site (gentrycountyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Gentry County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://gentrycountyrecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card passes: 1 hour $25.00 or 15 minutes $7.00, each plus a $1.50 fee; subscriptions by application to the Recorder. Real estate and marriage index data from 2005, tax liens from 2014; real estate images from 2005; current to the last business day. (The site answers over http only; https returned HTTP 503 on 2026-12-10.) No free search or free bulk download found."
+    mortgages:
+      name: "Gentry County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29077":
     name: Greene County
     deeds:
@@ -433,7 +461,17 @@ counties:
     note: "County recorder page listed by the Missouri Recorders' Association returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
   "29081":
     name: Harrison County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Harrison County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Circuit Clerk (ex officio Recorder of Deeds)'s 'Online Record Search' page (http://harrisoncorecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card passes give access to indexes and images ('Harrison County Public' group): 15 minutes $10.00, 1 hour $30.00, 3 hours $70.00, each plus a $1.50 fee; subscriptions by application to the Recorder. Real estate, tax lien and marriage index data from 2016-06-01, real estate images from 2016-06-01; current to the last business day. No free search or free bulk download found."
+    mortgages:
+      name: "Harrison County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29083":
     name: Henry County
     deeds:
@@ -686,7 +724,17 @@ counties:
     note: "A Fidlar county host exists (https://momarion.fidlar.com/MOMarion/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned HTTP 503. Land-records access not confirmed, so no kind entry."
   "29129":
     name: Mercer County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Mercer County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://mercercorecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card passes: 15 minutes $10.00, 1 hour $30.00, 3 hours $70.00, each plus a $1.50 fee; subscriptions by application to the Recorder. Real estate, tax lien and marriage index data from 2016-06-01, real estate images from 2016-06-01; current to the last business day. No free search or free bulk download found."
+    mortgages:
+      name: "Mercer County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29131":
     name: Miller County
     deeds:
@@ -780,7 +828,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29149":
     name: Oregon County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Oregon County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://ocmorecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card time passes (unlimited search, view and print for the pass period): 1 hour $25.00, 15 minutes $7.00, plus a fee; per-page passes ($1.00/page, $0.75/page at 250 pages; unlimited search and viewing for 30 days); a subscription for batch document download, unlimited search and printing by application to the Recorder (price not published). Real estate document images digitized back to 1845 but not all indexed; digitized index books online; indexing by name, book and page in progress (back to Book 165 as of 2026-07-01 per the page). NETR Online also lists the Oregon County Recorder as SFFlexSuite 'By Subscription Only'. No free search or free bulk download found."
+    mortgages:
+      name: "Oregon County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29151":
     name: Osage County
     deeds:
@@ -906,7 +964,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29173":
     name: Ralls County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Ralls County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "The county's Circuit Clerk/Recorder of Deeds page (https://rallscountymo.gov/circuit-clerk/, read 2026-12-11) says records of the Recorder of Deeds office are available to search and/or purchase copies online through iDoc Market (Tyler Technologies; users register free, then buy a county Day Pass or subscription for unlimited searches and pay per print). The iDoc Market home page fetched 2026-12-11 listed only Caldwell, Carter and Holt among Missouri counties, so Ralls' current listing and its coverage dates were not confirmed there. No free search or bulk download found."
+    mortgages:
+      name: "Ralls County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "The Circuit Clerk is ex officio Recorder of Deeds. The county site https://www.rallscountymo.net (listed by the Missouri Association of Counties) returned HTTP 403 to automated fetching on 2026-12-11; the rallscountymo.gov page was read instead. No iCounty or Fidlar county portal found by URL check on 2026-12-10. Judgments: circuit court on Case.net (statewide)."
   "29175":
     name: Randolph County
     deeds:
@@ -933,10 +1001,30 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29179":
     name: Reynolds County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Reynolds County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://reynoldscountyrecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card time passes: 3 hours $70.00, 1 hour $30.00, 15 minutes $7.00, plus a fee; per-page passes ($1.00/page, $0.75/page at 250 pages; unlimited search and viewing for 30 days); a subscription for batch document download, unlimited search and printing by application to the Recorder (price not published). Real estate documents and tax liens online (indexed) from January 1996; images digitized back to 1872 but not all indexed; digitized index books online. Software Finesse's own site lists the Reynolds County, MO Recorder of Deeds as a client, and NETR Online lists the Recorder as 'By Subscription Only'. No free search or free bulk download found."
+    mortgages:
+      name: "Reynolds County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29181":
     name: Ripley County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Ripley County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://rcmorecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card passes: 15 minutes $15.00, 30 minutes $20.00, 1 hour $40.00, 3 hours $70.00 (each plus a $2.00 fee), 8 hours $120.00 (plus $3.06); subscriptions by application to the Recorder. Real estate, tax lien and marriage index data and real estate images from 2008-01-01; earlier documents being added by book and page; the index to deed books 1969-2008 (book/page, grantor/grantee, brief legal description) is online as images. No free search or free bulk download found."
+    mortgages:
+      name: "Ripley County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29183":
     name: St. Charles County
     deeds:
@@ -988,7 +1076,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29189":
     name: St. Louis County
-    note: "St. Louis County Recorder of Deeds (Clayton). The county site stlouiscountymo.gov returned HTTP 403 to automated fetching on 2026-12-10 and was not tried another way; online search access not confirmed (not checked further: search budget). Judgments: 21st Judicial Circuit, on Case.net (statewide)."
+    deeds:
+      name: "St. Louis County Recorder of Deeds - deed search (subscription) / Fidlar Tapestry"
+      url: "https://stlouiscountymo.gov/st-louis-county-departments/revenue/recorder-of-deeds/deed-search/"
+      access: paid
+      note: "Not read directly: stlouiscountymo.gov returned HTTP 403 to automated fetching (2026-12-10) and was not tried another way. NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/st_louis_county, read 2026-12-11) lists the St. Louis County Recorder's 'deed search' page and 'Recorder - Tapestry' (https://tapestry.fidlar.com, Fidlar pay-per-search) both as 'By Subscription Only'; a Fidlar county host name (mostlouisco.fidlar.com) answers with an IIS 403 page. Access type, price, coverage dates and whether any free index exists are therefore NOT confirmed from the county; two web searches found no county page text. No bulk download found."
+    mortgages:
+      name: "St. Louis County Recorder of Deeds - deed search (subscription) / Fidlar Tapestry"
+      url: "https://stlouiscountymo.gov/st-louis-county-departments/revenue/recorder-of-deeds/deed-search/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "St. Louis County Recorder of Deeds (Clayton), part of the county Department of Revenue; separate from the independent City of St. Louis (29510). Judgments: 21st Judicial Circuit, on Case.net (statewide)."
   "29195":
     name: Saline County
     deeds:
@@ -1052,7 +1150,17 @@ counties:
     note: "County web page is titled Circuit Clerk-Recorder (one office); it returned HTTP 403 to automated fetching on 2026-12-10."
   "29205":
     name: Shelby County
-    note: "County recorder site (shelbyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Shelby County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://shelbyrecorder.com/, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Land records index 1992 to present through the county's 'Shelby County Public' SFFlexSuite group; the page does not state pass prices (the portal sells credit-card passes or subscriptions per county). The page also links a 'Historical Land Records Search (Pre 1992)' at https://search.shelby.mo.gov.mediciland.com (land and marriage index 1835-2001; access terms not read). Software Finesse's own site lists Shelby County, MO as a client. (The site answers over http; https returned HTTP 503 on 2026-12-10.) No free search or free bulk download found."
+    mortgages:
+      name: "Shelby County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29207":
     name: Stoddard County
     deeds:
@@ -1079,7 +1187,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29211":
     name: Sullivan County
-    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+    deeds:
+      name: "Sullivan County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://sullcountymo.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card time passes (unlimited search, view and print for the pass period): 1 hour $25.00, 15 minutes $7.00, plus a fee; monthly subscription $100 (signed contract and prepayment); a subscription for batch document download, unlimited search and printing by application to the Recorder (price not published). Real estate, tax lien and marriage index data from 2000-01-01; current to the last business day. No free search or free bulk download found."
+    mortgages:
+      name: "Sullivan County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29213":
     name: Taney County
     note: "A Fidlar county host exists (https://motaney.fidlar.com/MOTaney/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching; a third-party directory lists Taney as a pay-site county. Land-records access not confirmed, so no kind entry."
@@ -1133,7 +1251,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29223":
     name: Wayne County
-    note: "County recorder site (waynecountyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Wayne County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The county Recorder of Deeds's 'Online Record Search' page (http://waynecountyrecorder.com/OnLineRecords.aspx, read 2026-12-11; the recorder pages are hosted on the same server as other Software Finesse county pages) sends users to SFFlexSuite Web. Credit-card passes: 1 hour $30.00 (plus $1.50) or 3 hours $70.00 (plus $1.75); subscriptions by application to the Recorder. Real estate document images online from 1915 (Book 50): 1915-1982 by book and page, 1983 to present by instrument number or grantor/grantee. (The site answers over http only; https returned HTTP 503 on 2026-12-10.) No free search or free bulk download found."
+    mortgages:
+      name: "Wayne County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29225":
     name: Webster County
     deeds:
