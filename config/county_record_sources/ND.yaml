@@ -1,0 +1,650 @@
+state: ND
+checked_on: 2026-12-11
+note: "North Dakota has 53 counties, each with a County Recorder (in many small counties combined with the Clerk of District Court) who records deeds, mortgages, satisfactions and other liens; there is no statewide recorder index. Online access is through NDRIN (North Dakota Recorders Information Network, https://www.ndrin.com/), a paid subscription that the NDRIN FAQ says covers 50 counties; McKenzie, Mountrail and Williams have stopped publishing to NDRIN (NDRIN sign-up page) and sell access through their own vendors (iDocMarket for Mountrail and Williams, McKenzie County Virtual Vault). Grand Forks and Dickey also offer an index on iDocMarket. Money judgments are not recorder documents in North Dakota: under N.D.C.C. 28-20-13 the clerk of district court dockets a money judgment in the judgment docket, and the docketed judgment is a lien on the debtor's non-homestead real property in every county where it is docketed (transcripts may be docketed in other counties) for 10 years (docketed before 2021-08-01) or 20 years (after 2021-08-01); N.D.C.C. 28-20-11 requires a certified copy to be recorded with the recorder only for judgments affecting title to or possession of real property. One unified district court system covers all 53 counties, so the statewide court search below is the judgment source for every county. No free bulk source found for deeds, mortgages or judgments; the only bulk options are the courts' paid bulk subscription and Cass County's open directory of historical index-book scans."
+statewide:
+  judgments:
+    name: "North Dakota Courts Records Inquiry (NDCRI) - Judgments Search and Civil case search (all district courts, statewide)"
+    url: "https://publicsearch.ndcourts.gov/"
+    access: free_search
+    note: "NDCRI is 'made available to the general public, free of charge' (NDCRI FAQ, https://www.ndcourts.gov/public-access/help/faq, read 2026-12-11), no registration found. It has a Judgments Search that 'searches all civil judgments by individual or business name' and a Civil, Family & Probate search by case number, date filed, party or attorney; choosing 'State of North Dakota' searches every district (and participating municipal) court at once. Content is limited to case search results, registers of action, civil judgments and calendars for publicly accessible cases (no document images mentioned); records are not official or certified; data current through the previous business day. Coverage starts when each county joined the case system, from Dec 1990 (Burleigh) to May 2003 (Logan), per https://www.ndcourts.gov/public-access/courts-on-odyssey; older closed cases appear only if reopened. Whether judgment results show amounts, docket dates or satisfactions was not confirmed: publicsearch.ndcourts.gov returned a redirect loop to automated fetching on 2026-12-11, so the search page and its terms were not read directly. PAID BULK: the court sells a weekly bulk extract (zipped CSV, one civil and one criminal file, every public case back to the early 1990s, by web or SFTP at https://bulkdata.ndcourts.gov/) for $4,200 per calendar year under a Bulk Data Access Agreement (form dated 2026-09-14) that bans bulk resale and commercial solicitation of individuals, requires $1M/$2M liability insurance and certification (FCRA, GLBA) for birthdate/address/SSN fields, and requires removing sealed data within 48 hours of each update (info sheet https://www.ndcourts.gov/Media/Default/court-administration/information-technology/bulk-data/Bulk%20Data%20-%20Information.pdf). The judgment docket under N.D.C.C. 28-20-13 is kept by each county's clerk of district court; this search is the online view of it."
+counties:
+  "38001":
+    name: Adams County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Adams County Recorder"
+      url: "https://www.ndrin.com/counties/adams/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). No county information sheet on the NDRIN county page; coverage dates not stated."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Adams County Recorder"
+      url: "https://www.ndrin.com/counties/adams/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38003":
+    name: Barnes County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Barnes County Recorder"
+      url: "https://www.ndrin.com/counties/barnes/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet says images go back to a date it leaves blank; coverage dates not stated."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Barnes County Recorder"
+      url: "https://www.ndrin.com/counties/barnes/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38005":
+    name: Benson County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Benson County Recorder"
+      url: "https://www.ndrin.com/counties/benson/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: digitized images on NDRIN back to 2000; plats being scanned."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Benson County Recorder"
+      url: "https://www.ndrin.com/counties/benson/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38007":
+    name: Billings County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Billings County Recorder"
+      url: "https://www.ndrin.com/counties/billings/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: all documents imaged and exported to NDRIN; documents indexed from 1940 on; unindexed images need book/page (to about Oct 2004) or document number. Indexes before 1940 by the county's Index Request Form (https://www.billingscountynd.gov/262/Quick-Links)."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Billings County Recorder"
+      url: "https://www.ndrin.com/counties/billings/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38009":
+    name: Bottineau County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Bottineau County Recorder"
+      url: "https://www.ndrin.com/counties/bottineau/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data from June 1997 and images from May 2004 to present."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Bottineau County Recorder"
+      url: "https://www.ndrin.com/counties/bottineau/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38011":
+    name: Bowman County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Bowman County Recorder"
+      url: "https://www.ndrin.com/counties/bowman/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information PDF on the NDRIN page had no extractable text; coverage dates not confirmed."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Bowman County Recorder"
+      url: "https://www.ndrin.com/counties/bowman/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38013":
+    name: Burke County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Burke County Recorder"
+      url: "https://www.ndrin.com/counties/burke/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2026): deed records 1985 to present, miscellaneous 1985 to present, plats 2006 to present; older documents being added."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Burke County Recorder"
+      url: "https://www.ndrin.com/counties/burke/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). Mortgages on NDRIN from 2004 to present only (county information sheet)."
+  "38015":
+    name: Burleigh County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Burleigh County Recorder"
+      url: "https://www.ndrin.com/counties/burleigh/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (Feb 2026): all images digitized and on NDRIN from the beginning; indexed and validated from August 1978; earlier images by book/page or document number."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Burleigh County Recorder"
+      url: "https://www.ndrin.com/counties/burleigh/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38017":
+    name: Cass County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Cass County Recorder"
+      url: "https://www.ndrin.com/counties/cass/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (Jan 2026): images from Dakota Territory to Nov 1984 searchable by document number, book/page or grantor/grantee as converted deed/mortgage/misc; Nov 1984-Dec 1985 being indexed; fully indexed Jan 1986 to present, validated within 48 business hours. The county's iDocMarket site is marked internal use only and points to NDRIN."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Cass County Recorder"
+      url: "https://www.ndrin.com/counties/cass/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "FREE BULK (historical indexes only): https://hindex.casscountynd.gov/ is an open directory listing, no login, of TIF page scans of the historical index books (deed, mortgage and miscellaneous grantor/grantee, section-township-range and subdivision-lot-block indexes, reception books, homestead record, plats), e.g. Deed Index - Grantor 1882-91. Images of index pages, not text or the recorded documents; years covered per book not checked. The county's information sheet points to it for finding book/page or document numbers before Nov 1984."
+  "38019":
+    name: Cavalier County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Cavalier County Recorder"
+      url: "https://www.ndrin.com/counties/cavalier/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (Oct 2024): data and images on NDRIN back through 1932; documents indexed before December 1999 not verified."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Cavalier County Recorder"
+      url: "https://www.ndrin.com/counties/cavalier/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38021":
+    name: Dickey County
+    deeds:
+      name: "Dickey County Recorder - iDocMarket Basic Search (index), images by subscription"
+      url: "https://idocmarket.com/DICND2/Document/Search"
+      access: "free_search"
+      note: "iDocMarket's county list shows a 'Basic Search' button for Dickey; the search page (validated through 2026-12-09) loaded without sign-in on 2026-12-11, but no search was run, so whether results show without an account is not confirmed. Search page notes: all images available; legal-description indexing for Sept 1987-Dec 1988 has conversion errors; before Sept 1987 reliable only by document number and book/page; historical indexes not yet online. Images by iDocMarket subscription ($5 day pass, $15 monthly, $1.00 per print) or NDRIN ($30 per 30 days or $7 day pass, $1 per printed page; https://www.ndrin.com/counties/dickey/). NDRIN county information sheet: all real estate images, plats and surveys on NDRIN; blind index books scanned in 2024 available on request."
+    mortgages:
+      name: "Dickey County Recorder - iDocMarket Basic Search (index), images by subscription"
+      url: "https://idocmarket.com/DICND2/Document/Search"
+      access: "free_search"
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38023":
+    name: Divide County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Divide County Recorder"
+      url: "https://www.ndrin.com/counties/divide/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: records on NDRIN from 2008-01-01 to present, some 2007 documents."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Divide County Recorder"
+      url: "https://www.ndrin.com/counties/divide/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38025":
+    name: Dunn County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Dunn County Recorder"
+      url: "https://www.ndrin.com/counties/dunn/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data and images back to 1998-03-12."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Dunn County Recorder"
+      url: "https://www.ndrin.com/counties/dunn/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38027":
+    name: Eddy County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Eddy County Recorder"
+      url: "https://www.ndrin.com/counties/eddy/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (July 2025): imaging since 2003-09-23, back-scanned to February 1982."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Eddy County Recorder"
+      url: "https://www.ndrin.com/counties/eddy/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38029":
+    name: Emmons County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Emmons County Recorder"
+      url: "https://www.ndrin.com/counties/emmons/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: imaging of real estate records since 2007-02-01."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Emmons County Recorder"
+      url: "https://www.ndrin.com/counties/emmons/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38031":
+    name: Foster County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Foster County Recorder"
+      url: "https://www.ndrin.com/counties/foster/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). No county documents on the NDRIN county page; coverage dates not stated."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Foster County Recorder"
+      url: "https://www.ndrin.com/counties/foster/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38033":
+    name: Golden Valley County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Golden Valley County Recorder"
+      url: "https://www.ndrin.com/counties/goldenvalley/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet gives no coverage dates."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Golden Valley County Recorder"
+      url: "https://www.ndrin.com/counties/goldenvalley/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38035":
+    name: Grand Forks County
+    deeds:
+      name: "Grand Forks County - County Recorded Document Search (grantor/grantee and tract index data)"
+      url: "https://gfcounty.nd.gov/our-county/property-taxes/gis-property-document-searches/county-recorded-document-search-grantor-grantee-data"
+      access: "free_search"
+      note: "From search-result snippets only (the county site returned HTTP 403 to automated fetching on 2026-12-11, so not read directly): a county-hosted grantor/grantee index search back to 1995-09-20 and a tract index search covering Tract Index Books 2002-01-01 to 2017-09-13 (historical index updates discontinued January 2024); the county directs users to iDocMarket and NDRIN to view or buy images, $1.00 per page copies. Free/no-login status not confirmed. Images: iDocMarket (https://idocmarket.com/Subscription/Subscribe?county=GRAND3, read 2026-12-11: $5 day pass, $125 monthly with 1,000 views and 1,200 prints included, $1,400 yearly; $0.50 per view, $1.00 per print; historical indexes imaged Oct 2009, document numbers from 1980-01-02, all images available) or NDRIN ($30 per 30 days or $7 day pass; NDRIN information sheet May 2026: documents back through 2002 from doc 589904, legal description search from January 2004)."
+    mortgages:
+      name: "Grand Forks County - County Recorded Document Search (grantor/grantee and tract index data)"
+      url: "https://gfcounty.nd.gov/our-county/property-taxes/gis-property-document-searches/county-recorded-document-search-grantor-grantee-data"
+      access: "free_search"
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38037":
+    name: Grant County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Grant County Recorder"
+      url: "https://www.ndrin.com/counties/grant/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: all documents on NDRIN from 2007-09-12 (document 13177) to present, uploaded weekly; older documents being back-scanned."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Grant County Recorder"
+      url: "https://www.ndrin.com/counties/grant/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38039":
+    name: Griggs County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Griggs County Recorder"
+      url: "https://www.ndrin.com/counties/griggs/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: imaging since November 2003; data back to 1993-01-01 with sporadic images."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Griggs County Recorder"
+      url: "https://www.ndrin.com/counties/griggs/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38041":
+    name: Hettinger County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Hettinger County Recorder"
+      url: "https://www.ndrin.com/counties/hettinger/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: deed and misc books 1-51 (to about 1980) digitized but viewable in office only; documents from 1980 to November 2000 being added; microfilmed documents from no. 22500 on are on NDRIN; tract index page copies $1 per page from the office. Exact online start date not clear from the sheet."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Hettinger County Recorder"
+      url: "https://www.ndrin.com/counties/hettinger/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38043":
+    name: Kidder County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Kidder County Recorder"
+      url: "https://www.ndrin.com/counties/kidder/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: images and data on NDRIN from April 1990; images 1883-1990 online but not indexed (search by book/page)."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Kidder County Recorder"
+      url: "https://www.ndrin.com/counties/kidder/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38045":
+    name: LaMoure County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - LaMoure County Recorder"
+      url: "https://www.ndrin.com/counties/lamoure/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2022): images back to the beginning; before 1978 only document number and book/page indexed; indexing from 1978 (doc 130561) with gaps; complete from 2013-01-01."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - LaMoure County Recorder"
+      url: "https://www.ndrin.com/counties/lamoure/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38047":
+    name: Logan County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Logan County Recorder"
+      url: "https://www.ndrin.com/counties/logan/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2022): all deeds scanned and searchable by legal description; other documents online but need document number or book/page."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Logan County Recorder"
+      url: "https://www.ndrin.com/counties/logan/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). County information sheet says only deeds are searchable by legal description; mortgages need document number or book/page."
+  "38049":
+    name: McHenry County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - McHenry County Recorder"
+      url: "https://www.ndrin.com/counties/mchenry/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2022): records on NDRIN from 1988-04-20, exported daily."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - McHenry County Recorder"
+      url: "https://www.ndrin.com/counties/mchenry/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38051":
+    name: McIntosh County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - McIntosh County Recorder"
+      url: "https://www.ndrin.com/counties/mcintosh/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data and images back to the early 1950s."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - McIntosh County Recorder"
+      url: "https://www.ndrin.com/counties/mcintosh/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38053":
+    name: McKenzie County
+    deeds:
+      name: "McKenzie County Recorder - McKenzie County Virtual Vault (MCVV)"
+      url: "https://www.mcvvault.com/"
+      access: "paid"
+      note: "McKenzie stopped publishing index and images to NDRIN (NDRIN sign-up page, read 2026-12-11). NETR Online lists the recorder's online records at mcvvault.com 'By Subscription Only'; a search snippet of the vendor's About page says all McKenzie County records are digitized with documents, reception records and grantor/grantee records. mcvvault.com returned HTTP 503 and mckenziecountynd.gov returned HTTP 403 to automated fetching on 2026-12-11, so price, coverage and terms were not confirmed."
+    mortgages:
+      name: "McKenzie County Recorder - McKenzie County Virtual Vault (MCVV)"
+      url: "https://www.mcvvault.com/"
+      access: "paid"
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Not on NDRIN (one of three non-member counties)."
+  "38055":
+    name: McLean County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - McLean County Recorder"
+      url: "https://www.ndrin.com/counties/mclean/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (June 2026): all document images digitized; records before 1982 being back-indexed."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - McLean County Recorder"
+      url: "https://www.ndrin.com/counties/mclean/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38057":
+    name: Mercer County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Mercer County Recorder"
+      url: "https://www.ndrin.com/counties/mercer/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data from 1999-10-06 (doc 167803); images back-scanned to 2004-02-19 as of the sheet's date; courthouse fire in 1906 destroyed earlier records."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Mercer County Recorder"
+      url: "https://www.ndrin.com/counties/mercer/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38059":
+    name: Morton County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Morton County Recorder"
+      url: "https://www.ndrin.com/counties/morton/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2024): data and images from 1996-01-01 to present; tract index page copies $1 per page from the office."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Morton County Recorder"
+      url: "https://www.ndrin.com/counties/morton/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38061":
+    name: Mountrail County
+    deeds:
+      name: "Mountrail County Recorder - iDocMarket"
+      url: "https://idocmarket.com/Subscription/Subscribe?county=MOUND1"
+      access: "paid"
+      note: "iDocMarket subscription page (read 2026-12-11): $5 day pass (24 hours) or $15 monthly, prints $1.00; data and images available 2006-10-16 to present, older documents being added. Mountrail stopped publishing to NDRIN (NDRIN sign-up page). County recorder page (http://www.co.mountrail.nd.us/pages/recorders-office) returned HTTP 503 to automated fetching. No free index found."
+    mortgages:
+      name: "Mountrail County Recorder - iDocMarket"
+      url: "https://idocmarket.com/Subscription/Subscribe?county=MOUND1"
+      access: "paid"
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Not on NDRIN (one of three non-member counties)."
+  "38063":
+    name: Nelson County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Nelson County Recorder"
+      url: "https://www.ndrin.com/counties/nelson/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2022): records on NDRIN back to 1995-01-01."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Nelson County Recorder"
+      url: "https://www.ndrin.com/counties/nelson/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38065":
+    name: Oliver County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Oliver County Recorder"
+      url: "https://www.ndrin.com/counties/oliver/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2020): all documents imaged and indexed as of 2006-11-01."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Oliver County Recorder"
+      url: "https://www.ndrin.com/counties/oliver/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38067":
+    name: Pembina County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Pembina County Recorder"
+      url: "https://www.ndrin.com/counties/pembina/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data and images from 2003-01-01, a few earlier documents."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Pembina County Recorder"
+      url: "https://www.ndrin.com/counties/pembina/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38069":
+    name: Pierce County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Pierce County Recorder"
+      url: "https://www.ndrin.com/counties/pierce/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: 2000 to present."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Pierce County Recorder"
+      url: "https://www.ndrin.com/counties/pierce/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38071":
+    name: Ramsey County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Ramsey County Recorder"
+      url: "https://www.ndrin.com/counties/ramsey/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2024): images 1882 to present (1882-1925 by book/page only); indexing for 1979 and earlier being updated and may contain errors."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Ramsey County Recorder"
+      url: "https://www.ndrin.com/counties/ramsey/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38073":
+    name: Ransom County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Ransom County Recorder"
+      url: "https://www.ndrin.com/counties/ransom/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data and images back to the 1950s."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Ransom County Recorder"
+      url: "https://www.ndrin.com/counties/ransom/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38075":
+    name: Renville County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Renville County Recorder"
+      url: "https://www.ndrin.com/counties/renville/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (Feb 2026): deeds with images back to 1972-06-27 (excluding books 84-86); misc back to 1989-01-18."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Renville County Recorder"
+      url: "https://www.ndrin.com/counties/renville/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). Mortgages: data and images back to 2003-03-11; data only (no images) 1990-05-08 to 2003-03-10 (county information sheet)."
+  "38077":
+    name: Richland County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Richland County Recorder"
+      url: "https://www.ndrin.com/counties/richland/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2024): all real estate data and images; tract index books scanned into NDRIN (search instrument type 'Tract Index')."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Richland County Recorder"
+      url: "https://www.ndrin.com/counties/richland/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38079":
+    name: Rolette County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Rolette County Recorder"
+      url: "https://www.ndrin.com/counties/rolette/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: images back to 1999."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Rolette County Recorder"
+      url: "https://www.ndrin.com/counties/rolette/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38081":
+    name: Sargent County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Sargent County Recorder"
+      url: "https://www.ndrin.com/counties/sargent/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2024): data and images from September 2002; back-indexing in progress."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Sargent County Recorder"
+      url: "https://www.ndrin.com/counties/sargent/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38083":
+    name: Sheridan County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Sheridan County Recorder"
+      url: "https://www.ndrin.com/counties/sheridan/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). No county information sheet on the NDRIN county page; coverage dates not stated."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Sheridan County Recorder"
+      url: "https://www.ndrin.com/counties/sheridan/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38085":
+    name: Sioux County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Sioux County Recorder"
+      url: "https://www.ndrin.com/counties/sioux/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2023): images from 2012-04-17 (document 41978)."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Sioux County Recorder"
+      url: "https://www.ndrin.com/counties/sioux/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38087":
+    name: Slope County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Slope County Recorder"
+      url: "https://www.ndrin.com/counties/slope/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2025): complete indexing and images from January 1967."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Slope County Recorder"
+      url: "https://www.ndrin.com/counties/slope/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38089":
+    name: Stark County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Stark County Recorder"
+      url: "https://www.ndrin.com/counties/stark/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (Aug 2026): images from 1999-03-22 (document 3000000); not all indexed and verified."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Stark County Recorder"
+      url: "https://www.ndrin.com/counties/stark/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38091":
+    name: Steele County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Steele County Recorder"
+      url: "https://www.ndrin.com/counties/steele/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2026): deeds from 1997-07-01, other documents from 2003-01-01."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Steele County Recorder"
+      url: "https://www.ndrin.com/counties/steele/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). Mortgages from 2003-01-01 only (county information sheet)."
+  "38093":
+    name: Stutsman County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Stutsman County Recorder"
+      url: "https://www.ndrin.com/counties/stutsman/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2021): images from 1994-03-15; earlier by request to the office."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Stutsman County Recorder"
+      url: "https://www.ndrin.com/counties/stutsman/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38095":
+    name: Towner County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Towner County Recorder"
+      url: "https://www.ndrin.com/counties/towner/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2024): deeds from 1926-06-24, misc from 1993-02-02; not all images indexed."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Towner County Recorder"
+      url: "https://www.ndrin.com/counties/towner/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). Mortgages from 2004-01-01 (county information sheet)."
+  "38097":
+    name: Traill County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Traill County Recorder"
+      url: "https://www.ndrin.com/counties/traill/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: imaging since 2008-03-01 (document 170021); not all records on NDRIN."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Traill County Recorder"
+      url: "https://www.ndrin.com/counties/traill/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38099":
+    name: Walsh County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Walsh County Recorder"
+      url: "https://www.ndrin.com/counties/walsh/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information PDF (2025) on the NDRIN page had no extractable text; coverage dates not confirmed."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Walsh County Recorder"
+      url: "https://www.ndrin.com/counties/walsh/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38101":
+    name: Ward County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Ward County Recorder"
+      url: "https://www.ndrin.com/counties/ward/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet: data and images from 1998-06-29; images back to the patent viewable by document number or book/page only (1978-07-24 to 1998-06-29 by document number), using index pages the sheet says are on the Ward County website (www.wardnd.com, Recorders tab; not checked: a guessed page URL returned HTTP 503)."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Ward County Recorder"
+      url: "https://www.ndrin.com/counties/ward/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+  "38103":
+    name: Wells County
+    deeds:
+      name: "NDRIN (North Dakota Recorders Information Network) - Wells County Recorder"
+      url: "https://www.ndrin.com/counties/wells/"
+      access: "paid"
+      note: "NDRIN subscription (FAQ and sign-up page read 2026-12-11): $30 per 30 days (auto-renewing) or $7.00 day pass, one user per account, credit/debit card only; previewing images is free for subscribers, printing $1 per page. No free public index, no bulk download and no county list in text form found (membership read from the site's interactive map config: 50 member counties, McKenzie, Mountrail and Williams shown as non-members). County information sheet (2026): imaging since August 1995; deeds from 1940-03-01, misc from 1933, lis pendens from 1927, attachments from 1926; old books combine judgments and easements; indexing before August 1995 not verified."
+    mortgages:
+      name: "NDRIN (North Dakota Recorders Information Network) - Wells County Recorder"
+      url: "https://www.ndrin.com/counties/wells/"
+      access: "paid"
+      note: "Same NDRIN index as deeds (mortgages are recorded with the county recorder). Mortgages from 1933-05-16 (county information sheet)."
+  "38105":
+    name: Williams County
+    deeds:
+      name: "Williams County Recorder - iDocMarket"
+      url: "https://idocmarket.com/Subscription/Subscribe?county=WILND1"
+      access: "paid"
+      note: "iDocMarket subscription page (read 2026-12-11): $5 day pass (24 hours) or $15 monthly, prints $1.00 per page; all documents indexed by title, party and legal description from patent to present. A search snippet of the county page (https://www.williamsnd.com/search-recorded-documents/) says an iDocMarket account is required to search or download. Williams stopped publishing to NDRIN (NDRIN sign-up page). williamsnd.com returned HTTP 403 to automated fetching on 2026-12-11. No free index found."
+    mortgages:
+      name: "Williams County Recorder - iDocMarket"
+      url: "https://idocmarket.com/Subscription/Subscribe?county=WILND1"
+      access: "paid"
+      note: "Same index as deeds (mortgages are recorded with the county recorder). See the deeds note."
+    note: "Not on NDRIN (one of three non-member counties)."
