@@ -65,3 +65,22 @@ in.hamilton.judgment_dockets:
 # courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
 ak.courts.general_civil_filed:
   min_interval_s: 2.0
+# Union County (NJ) Clerk land-records date search (src/equity/adapters/nj/
+# union_recorder_index.py; doc types and terms in config/recorders/nj.union.recorder_index.yaml).
+# The Terms of Use allow "up to 150 searches per hour and 500 searches per day"; exceeding
+# them gets the client denied. A search is any request to /UCPA/DateResults (each post, each
+# further results page, each retry). The adapter refuses a config above the terms.
+#   min_interval_s         seconds between any two requests to the site (>= 24 = 3600/150)
+#   max_searches_per_hour  in any 60 minutes (<= 150)
+#   max_searches_per_day   in any 24 hours, counted across runs in a ledger under data/work
+#                          (<= 500; 50 are left for searches made by hand in a browser)
+#   results_per_page       rpp posted with each search; the site returns at most 100 rows a
+#                          page (rpp=1000 gave 100 rows and a Next link, 2026-12-11), so a
+#                          busy type's day (deeds, mortgages, discharges) can take 2 searches
+#   max_pages_per_search   pages read per search before it is reported as cut short
+nj.union.recorder_index:
+  min_interval_s: 30.0
+  max_searches_per_hour: 120
+  max_searches_per_day: 450
+  results_per_page: 100
+  max_pages_per_search: 10

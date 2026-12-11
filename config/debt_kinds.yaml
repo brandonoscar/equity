@@ -79,6 +79,7 @@ sources:
   tx.harris.clerk.rp: recorded_judgment_or_lien
   ky.fayette.recorder_daily_notebook: recorded_judgment_or_lien
   ky.fayette.recorder_index: recorded_judgment_or_lien
+  nj.union.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien
   # administrative hearings and orders
   ny.nyc.oath.judgments: administrative_judgment
