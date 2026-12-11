@@ -1,0 +1,170 @@
+# Union County (NJ) Clerk, Public Land Records date-range search (clerk.ucnj.org/UCPA). Read
+# by src/equity/adapters/nj/union_recorder_index.py; the search quota and spacing are in
+# config/sources.yaml (nj.union.recorder_index). Notes: research_notes/Nationwide recorder
+# and judgment sweep/northeast.md, "Union County NJ Clerk, UCPA".
+#
+# The "Date Range Search" form (DocIndex?s=date) POSTs dt (document type code), from and to
+# (MM/DD/YYYY, at most 31 days apart), rpp (results per page) and pOpt (1 = list by grantor)
+# to /UCPA/DateResults, which answers 303 to DateResults?page=1&search=<id>. No name is
+# needed. A JSESSIONID cookie from the form page is required (without it the site answers
+# "Your session has timed out"). A page with more rows links "Next"
+# (DateResults?page=2&rpp=N&search=<id>); rpp is fixed when the search is posted and the site
+# returns at most 100 rows a page (rpp=1000 gave 100 rows and a Next link). Read live
+# 2026-12-11 (2026-12-01: 34 mortgages and 19 deeds, one row per document).
+#
+# Each result row: document type, the first grantor-side party (with its party type, e.g.
+# Mortgagor), the recorded date, the first grantee-side party (e.g. Mortgagee) and the book/
+# page or file number; the row's links carry the instrument number. No block, lot,
+# municipality or amount, so no instrument_parcel rows and no amounts. The per-document
+# detail page (NameDetails) lists every party but costs a request per document, which the
+# quota cannot carry (a recording day has a few hundred documents), so it is not fetched.
+# Instrument numbers and book series are per document type (deeds 59696 in book 6640 and
+# mortgages 99580 in book 15887 on 2026-12-01), so an instrument is <dt>-<book>-<page>.
+#
+# Index coverage (home page, read 2026-12-10): "June 1, 1977 through December 8, 2026";
+# images before January 1986 are still being added.
+
+# First recording day to load (the adapter refuses to plan while this is null). The index
+# starts 1977-06-01. Each recording day costs one search per type below (20) plus a search per
+# extra results page of 100 rows. Ten years is about 2,600 weekdays, so at least 52,000
+# searches: about 104 days of fetching at the terms' 500 searches a day, about 116 days at the
+# 450 a day the adapter allows itself (config/sources.yaml), i.e. about 22 recording days per
+# calendar day (fewer on days a busy type needs a second page).
+# The build stops with QuotaExceeded when a day's quota is spent and resumes where it stopped.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read. The index trailed the calendar by two days on 2026-12-10, and
+# whether a day is complete when it first appears is not known, so a day is planned only once
+# it is this many days old.
+index_lag_days: 14
+
+# Searched types, by dt code (the form's option value):
+#   label    the form's name for the type
+#   docs     the document label a result row carries -> doc_type. One search can return
+#            several labels (the Lis Pendens search also lists Lis Pendens Discharge rows); a
+#            label not listed loads as OTHER with an unknown_doc_code data_issue.
+#   parties  the party type a row shows -> instrument_party role. The row's first party is the
+#            grantor side and its "first reverse party" the grantee side, but which party type
+#            comes first varies (Lis Pendens: Defendant first; Lis Pendens Discharge:
+#            Complainant first), so roles follow the label, not the side. An unlisted party type
+#            loads as other with an unknown_party_type data_issue.
+# Labels and party types read live 2026-12-11 over 2026-11-01..12-01 (first 100 rows of each
+# type). Federal tax liens and their releases list only the taxpayer, UCCs only the debtor
+# (no IRS or secured party is shown, so none is loaded).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - 3 Mortgage Cancellation and 6 Discharge are RELEASE (the index does not cite the mortgage
+#    released, so no instrument_ref is written; a release closes nothing until a rule matches
+#    it by name and lot, and this index has no lot).
+#  - 5 Release (Releasor / Releasee) is PARTIAL_RELEASE (in NJ practice a release of part of
+#    the mortgaged premises); if it is a full release it should be RELEASE.
+#  - 7 Lis Pendens parties are other / other (as in the Utah and Harris indexes: the suit may
+#    not be about a debt); 17 Foreclosure is LIS_PENDENS (the notice of a foreclosure action;
+#    there is no FORECLOSURE doc type) with the Defendant as debtor and the Complainant as
+#    creditor (only the first defendant is shown: usually the owner, sometimes a junior lienor).
+#  - Construction liens and NUBs: the Owner is the debtor and the Claimant the creditor (the
+#    owner's interest is what the lien encumbers; the claimant's customer may be a contractor
+#    or tenant). NUB (Notice of Unpaid Balance and Right to File Lien, N.J.S.A. 2A:44A-20, a
+#    notice before a lien) is OTHER; its discharge is RELEASE.
+#  - 33 Construction Lien Amend is MODIFICATION; 34 Construction Lien BondRel (the lien moved
+#    to a bond) and 35 Construction Lien Dischar(ge) are RELEASE.
+#  - 36 Const Lien Partial Rel and 59 NUB Amendment had no rows in the month read, so their
+#    document labels are unknown: their rows load as OTHER (with a data_issue) until a label
+#    is added here.
+#  - 11 UCC Initial (a county UCC is a fixture filing) is FIXTURE_FILING; 15 Notice of
+#    Settlement (a pending sale or mortgage, N.J.S.A. 46:26A-11) is OTHER with grantor /
+#    grantee roles.
+#  - Not searched (3 searches a day saved): 39 Inheritance Tax Waivers (they name decedents),
+#    57 Trade Name and 58 Trade Name Dissolution (business names, not land). Add them here to
+#    load them.
+types:
+  "1":
+    label: Deed
+    docs: {Deed: DEED}
+    parties: {Grantor: grantor, Grantee: grantee}
+  "2":
+    label: Mortgage
+    docs: {Mortgage: MORTGAGE}
+    parties: {Mortgagor: borrower, Mortgagee: lender}
+  "3":
+    label: Mortgage Cancellation
+    docs: {Mortgage Cancellation: RELEASE}
+    parties: {Mortgagor: borrower, Mortgagee: lender}
+  "4":
+    label: Assignment
+    docs: {Assignment: ASSIGNMENT}
+    parties: {Assignor: assignor, Assignee: assignee}
+  "5":
+    label: Release
+    docs: {Release: PARTIAL_RELEASE}
+    parties: {Releasor: lender, Releasee: borrower}
+  "6":
+    label: Discharge
+    docs: {Discharge: RELEASE}
+    parties: {Dischargor: lender, Dischargee: borrower}
+  "7":
+    label: Lis Pendens
+    docs: {Lis Pendens: LIS_PENDENS, Lis Pendens Discharge: RELEASE}
+    parties: {Complainant: other, Defendant: other}
+  "10":
+    label: Federal Tax Lien
+    docs: {Federal Tax Lien: TAX_LIEN_FEDERAL}
+    parties: {Taxpayer: debtor}
+  "11":
+    label: UCC
+    docs: {UCC Initial: FIXTURE_FILING}
+    parties: {Debtor: debtor}
+  "15":
+    label: Notice of Settlement
+    docs: {Notice of Settlement: OTHER}
+    parties: {"Seller/ Mortgagor": grantor, "Purchaser/ Mortgagee": grantee}
+  "17":
+    label: Foreclosure
+    docs: {Foreclosure: LIS_PENDENS}
+    parties: {Defendant: debtor, Complainant: creditor}
+  "30":
+    label: Fed Tax Release
+    docs: {Federal Tax Lien Release: RELEASE}
+    parties: {Taxpayer: debtor}
+  "31":
+    label: Notice of Unpaid Bal
+    docs: {NUB: OTHER}
+    parties: {Owner: debtor, Claimant: creditor}
+  "32":
+    label: Construction Lien
+    docs: {Construction Lien: MECHANICS_LIEN}
+    parties: {Owner: debtor, Claimant: creditor}
+  "33":
+    label: Const Lien Amend
+    docs: {Construction Lien Amend: MODIFICATION}
+    parties: {Owner: debtor, Claimant: creditor}
+  "34":
+    label: Const Lien Bond Rel
+    docs: {Construction Lien BondRel: RELEASE}
+    parties: {Owner: debtor, Claimant: creditor}
+  "35":
+    label: Const Lien Discharge
+    docs: {Construction Lien Dischar: RELEASE}
+    parties: {Owner: debtor, Claimant: creditor}
+  "36":
+    label: Const Lien Partial Rel
+    docs: {}
+    parties: {Owner: debtor, Claimant: creditor}
+  "50":
+    label: NUB Discharge
+    docs: {NUB Discharge: RELEASE}
+    parties: {Owner: debtor, Claimant: creditor}
+  "59":
+    label: NUB Amendment
+    docs: {}
+    parties: {Owner: debtor, Claimant: creditor}
+# TODO(Brandon): the index footer reads "This Index is copyrighted 1997-2026. County of Union,
+# New Jersey -- Union County Clerk. All rights reserved." What that notice means for loading the
+# index's entries into a private records graph is still an open owner question (the search
+# postbacks themselves are allowed: owner_decision below).
+terms:
+  url: https://clerk.ucnj.org/UCPA/DocIndex?s=terms
+  summary: "Union County NJ Clerk's Office Public Land Records (UCPA), public search pages, no login, CAPTCHA, account, click-through or fee (a session cookie from the form page only). Terms of Use, re-read 2026-12-11: 'You may perform up to 150 searches per hour and 500 searches per day. Exceeding this will result in your being denied access to the web site.' The adapter enforces this: searches are spaced at least 30 s apart (at most 120 an hour) and capped at 450 in any 24 hours across runs (a ledger under data/work), a search being every request to /UCPA/DateResults (each post, each further results page and each retry); a day's searches are not started unless the whole day fits. The index footer reads 'This Index is copyrighted 1997-2026. County of Union, New Jersey -- Union County Clerk. All rights reserved.' and 'The Land Document Index that you can search by is provided as a public service for your convenience.' TODO(Brandon): owner decision on the copyright notice before a build (what 'All rights reserved' on the index means for loading its entries into a private records graph). clerk.ucnj.org/robots.txt answers 404 (no rules, re-checked 2026-12-11)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

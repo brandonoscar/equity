@@ -1,0 +1,384 @@
+{
+ "day": "2025-06-02",
+ "searches": [
+  {
+   "dt": "1",
+   "label": "Deed",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "6582/2818",
+     "doc": "Deed",
+     "dt": "1",
+     "instrument": "46526",
+     "name": "TESTOWNER A6A830",
+     "party_type": "Grantor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER C4CEBB",
+     "reverse_type": "Grantee"
+    },
+    {
+     "book_page": "6582/2824",
+     "doc": "Deed",
+     "dt": "1",
+     "instrument": "46527",
+     "name": "TESTOWNER 75AC0D INC",
+     "party_type": "Grantor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER E86164",
+     "reverse_type": "Grantee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "2",
+   "label": "Mortgage",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "15642/2242",
+     "doc": "Mortgage",
+     "dt": "2",
+     "instrument": "78374",
+     "name": "TESTOWNER 4D7762",
+     "party_type": "Mortgagor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 5294CD",
+     "reverse_type": "Mortgagee"
+    },
+    {
+     "book_page": "15642/2262",
+     "doc": "Mortgage",
+     "dt": "2",
+     "instrument": "78375",
+     "name": "TESTOWNER 2987BB",
+     "party_type": "Mortgagor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 0C4465",
+     "reverse_type": "Mortgagee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "3",
+   "label": "Mortgage Cancellation",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "14876/167",
+     "doc": "Mortgage Cancellation",
+     "dt": "3",
+     "instrument": "3316",
+     "name": "TESTOWNER C74744",
+     "party_type": "Mortgagor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 01BB2E LLC",
+     "reverse_type": "Mortgagee"
+    },
+    {
+     "book_page": "15470/367",
+     "doc": "Mortgage Cancellation",
+     "dt": "3",
+     "instrument": "62203",
+     "name": "TESTOWNER EF9605",
+     "party_type": "Mortgagor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 4E64B9",
+     "reverse_type": "Mortgagee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "4",
+   "label": "Assignment",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "1503/2716",
+     "doc": "Assignment",
+     "dt": "4",
+     "instrument": "13171",
+     "name": "TESTOWNER D06B16",
+     "party_type": "Assignor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 3CEDB5 CO",
+     "reverse_type": "Assignee"
+    },
+    {
+     "book_page": "1503/2719",
+     "doc": "Assignment",
+     "dt": "4",
+     "instrument": "13172",
+     "name": "TESTOWNER 6169E8",
+     "party_type": "Assignor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER DE4FFD",
+     "reverse_type": "Assignee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "5",
+   "label": "Release",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "402/56",
+     "doc": "Release",
+     "dt": "5",
+     "instrument": "1519",
+     "name": "TESTOWNER F50B47",
+     "party_type": "Releasor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 329C31",
+     "reverse_type": "Releasee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "6",
+   "label": "Discharge",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "1084/87",
+     "doc": "Discharge",
+     "dt": "6",
+     "instrument": "61109",
+     "name": "TESTOWNER C7E160",
+     "party_type": "Dischargor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 779E3D LLC",
+     "reverse_type": "Dischargee"
+    },
+    {
+     "book_page": "1084/89",
+     "doc": "Discharge",
+     "dt": "6",
+     "instrument": "61110",
+     "name": "TESTOWNER C7E160",
+     "party_type": "Dischargor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 779E3D LLC",
+     "reverse_type": "Dischargee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "7",
+   "label": "Lis Pendens",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "47/798",
+     "doc": "Lis Pendens Discharge",
+     "dt": "27",
+     "instrument": "2206",
+     "name": "TESTOWNER 38C6DF",
+     "party_type": "Complainant",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 209FBD",
+     "reverse_type": "Defendant"
+    },
+    {
+     "book_page": "47/801",
+     "doc": "Lis Pendens Discharge",
+     "dt": "27",
+     "instrument": "2207",
+     "name": "TESTOWNER 19E485 CORP",
+     "party_type": "Complainant",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER FDE642",
+     "reverse_type": "Defendant"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "10",
+   "label": "Federal Tax Lien",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "11",
+   "label": "UCC",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "8501",
+     "doc": "UCC Initial",
+     "dt": "40",
+     "instrument": "8501",
+     "name": "TESTOWNER 7321CF",
+     "party_type": "Debtor",
+     "recorded": "06/02/2025",
+     "reverse_name": "",
+     "reverse_type": ""
+    },
+    {
+     "book_page": "8502",
+     "doc": "UCC Initial",
+     "dt": "40",
+     "instrument": "8502",
+     "name": "TESTOWNER 5055B6",
+     "party_type": "Debtor",
+     "recorded": "06/02/2025",
+     "reverse_name": "",
+     "reverse_type": ""
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "15",
+   "label": "Notice of Settlement",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "51360",
+     "doc": "Notice of Settlement",
+     "dt": "15",
+     "instrument": "51360",
+     "name": "TESTOWNER 142AEA LLC",
+     "party_type": "Seller/ Mortgagor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 0D575D",
+     "reverse_type": "Purchaser/ Mortgagee"
+    },
+    {
+     "book_page": "51361",
+     "doc": "Notice of Settlement",
+     "dt": "15",
+     "instrument": "51361",
+     "name": "TESTOWNER 0D575D",
+     "party_type": "Seller/ Mortgagor",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 995C8C LLC",
+     "reverse_type": "Purchaser/ Mortgagee"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "17",
+   "label": "Foreclosure",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [
+    {
+     "book_page": "89/108",
+     "doc": "Foreclosure",
+     "dt": "17",
+     "instrument": "2102",
+     "name": "TESTOWNER 7F82B3",
+     "party_type": "Defendant",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER 19E485 CORP",
+     "reverse_type": "Complainant"
+    },
+    {
+     "book_page": "89/112",
+     "doc": "Foreclosure",
+     "dt": "17",
+     "instrument": "2103",
+     "name": "TESTOWNER 6331C9 LLC",
+     "party_type": "Defendant",
+     "recorded": "06/02/2025",
+     "reverse_name": "TESTOWNER F16BFB",
+     "reverse_type": "Complainant"
+    }
+   ],
+   "unparsed": 0
+  },
+  {
+   "dt": "30",
+   "label": "Fed Tax Release",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "31",
+   "label": "Notice of Unpaid Bal",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "32",
+   "label": "Construction Lien",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "33",
+   "label": "Const Lien Amend",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "34",
+   "label": "Const Lien Bond Rel",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "35",
+   "label": "Const Lien Discharge",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "36",
+   "label": "Const Lien Partial Rel",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "50",
+   "label": "NUB Discharge",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  },
+  {
+   "dt": "59",
+   "label": "NUB Amendment",
+   "more_pages": false,
+   "pages": 1,
+   "rows": [],
+   "unparsed": 0
+  }
+ ]
+}
