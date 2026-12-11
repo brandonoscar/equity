@@ -25,6 +25,12 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 24
     mode: append
+  # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
+  # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
+  # part, rows already stored dropped): no day is lost.
+  - match: [ak.courts.general_civil_filed]
+    every_hours: 24
+    mode: append
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
@@ -114,6 +120,9 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
+    # Oregon State Sheriffs' Association notices: held until the owner rules on the site's
+    # terms (config/liens/or.ossa.sheriff_sales.yaml, terms_approved), so never scheduled.
+    exclude: [or.ossa.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument

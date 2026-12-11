@@ -1,0 +1,140 @@
+{
+ "rows": [
+  {
+   "county": "Harney",
+   "id": "11009",
+   "link": "TESTOWNER B9BF11",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-10",
+   "posted": "2026-12-10",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER BF5980",
+   "title": "TESTOWNER C198D8"
+  },
+  {
+   "county": "Washington",
+   "id": "10997",
+   "link": "TESTOWNER 9C9385",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-08",
+   "posted": "2026-12-08",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER F69889",
+   "title": "TESTOWNER 7F5560"
+  },
+  {
+   "county": "Jackson",
+   "id": "10994",
+   "link": "TESTOWNER A97897",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-07",
+   "posted": "2026-12-07",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 86A7DE",
+   "title": "TESTOWNER 67617A"
+  },
+  {
+   "county": "Lane",
+   "id": "10991",
+   "link": "TESTOWNER F2210D CORP",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-07",
+   "posted": "2026-12-07",
+   "property_types": "Sheriffs Sale Personal Property",
+   "slug": "TESTOWNER C0A0AC CORP",
+   "title": "TESTOWNER F72563 CORP"
+  },
+  {
+   "county": "Clackamas",
+   "id": "10977",
+   "link": "TESTOWNER 212315",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 64036A",
+   "title": "TESTOWNER C6C004"
+  },
+  {
+   "county": "Multnomah",
+   "id": "10974",
+   "link": "TESTOWNER 088702",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 83A497",
+   "title": "TESTOWNER 366F9A"
+  },
+  {
+   "county": "Multnomah",
+   "id": "10971",
+   "link": "TESTOWNER D7F4BD",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER EA8F66",
+   "title": "TESTOWNER C7E170"
+  },
+  {
+   "county": "Multnomah",
+   "id": "10968",
+   "link": "TESTOWNER 9C02FA",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 37034C",
+   "title": "TESTOWNER 9AAEEC"
+  },
+  {
+   "county": "Multnomah",
+   "id": "10965",
+   "link": "TESTOWNER 866E86",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 21D55A",
+   "title": "TESTOWNER EC823A"
+  },
+  {
+   "county": "Multnomah",
+   "id": "10962",
+   "link": "TESTOWNER DA6CD9",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 0C53A5",
+   "title": "TESTOWNER 08127C"
+  },
+  {
+   "county": "Multnomah",
+   "id": "10959",
+   "link": "TESTOWNER 1B681C",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-12-01",
+   "posted": "2026-12-01",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER A10CB8",
+   "title": "TESTOWNER E59509"
+  },
+  {
+   "county": "Jackson",
+   "id": "10954",
+   "link": "TESTOWNER 9CD96E",
+   "listing_url": "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100",
+   "modified": "2026-11-24",
+   "posted": "2026-11-24",
+   "property_types": "28 Day Real Property Notice Sheriffs Sale",
+   "slug": "TESTOWNER 39C7DC",
+   "title": "TESTOWNER AFCACC"
+  }
+ ],
+ "site": "all",
+ "urls": [
+  "https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100"
+ ]
+}

@@ -262,6 +262,10 @@ sources:
   in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
   co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
+  az.maricopa.sheriff_sales: foreclosure           # sheriff sale under a court judgment (CivilView)
+  nv.clark.sheriff_sales: foreclosure              # sheriff sale under a writ or decree (no names: APN)
+  wa.thurston.sheriff_sales: foreclosure           # sheriff sale under a writ (no names; in no run yet)
+  or.ossa.sheriff_sales: foreclosure               # OSSA notices (held on terms; in no run)
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency

@@ -61,3 +61,7 @@ ky.fayette.recorder_index:
 in.hamilton.judgment_dockets:
   min_interval_s: 2.0
   poll_days: 35
+# Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
+# courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
+ak.courts.general_civil_filed:
+  min_interval_s: 2.0
