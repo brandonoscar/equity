@@ -1,0 +1,197 @@
+state: VT
+checked_on: 2026-12-11
+note: "Vermont records land at the municipal level, not the county: deeds, mortgages, releases, attachments and judgment liens are recorded by the town or city clerk of each of about 256 recording jurisdictions (towns, cities, gores and grants; VSARA 2024 Act 171 report). The 14 counties keep no recorder. A final civil judgment becomes a lien on the debtor's real property only when recorded as Chapter 113 of Title 12 provides (12 V.S.A. 2901); the lien is recorded in the land records of the town where the land lies, so judgment liens sit in the same town indexes as deeds. Town clerks put land records online through several vendors: Cott Systems RECORDhub (recordhub.cottsystems.com; Cott's older Vermont Town Clerks eSearch portal at cotthosting.com/vtportal now lists 43 towns as moved to RECORDhub and says to create a RECORDhub account; guest view of the index without a subscription, images and printing for subscribers), Avenu Insights / US Land Records (i2j.uslandrecords.com/VT/<Town>; Burlington's page: index search and watermarked images free with no registration, $3/page to print), Kofile TownFusion (countyfusion*.kofiletech.us, guest login; fees not confirmed), NEMRC (terms not confirmed: nemrc.com showed only a bot-verification page to automated fetching) and a few towns' own sites. Per-county vendor tallies come from a law firm's town link list (LawyerTitle.com, https://montpelierlaw.com/, 'as of 1/22/24', 134 towns online, covering only the 9 northern counties) plus the Cott eSearch town list, town clerk pages and search snippets of the VMCTA directory; the authoritative town-by-town directory is the Vermont Municipal Clerks' and Treasurers' Association page https://vmcta.org/Vermont_Land_Records_Online, which returned HTTP 403 to automated fetching on 2026-12-11. Many small towns have no online index (index by email or in the office only). In the 2022 Consolidated Town Fee Report data, 81 of 146 reporting jurisdictions had a land records system and 65 had none (VSARA 2024 report). No town clerk bulk download of recorded instruments was found. Statewide FREE BULK owner data exists but is not the recorded instrument index: VCGI statewide standardized parcel data joined to the grand list (see statewide deeds note) and the Tax Department's weekly public property transfer tax (PTT) data."
+statewide:
+  deeds:
+    name: "Vermont Department of Taxes - weekly public Property Transfer Tax (PTT) return data"
+    url: "https://tax.vermont.gov/data-and-statistics/ptt"
+    access: free_bulk
+    note: "FREE BULK per the Department's own description (seen only through search snippets: tax.vermont.gov returned HTTP 403 to automated fetching on 2026-12-11, so the download itself, its third-party host and its fields were not opened). The Department publishes weekly public PTT data on a separate (third-party) web server, restructured to align with form PTT-172 (Vermont Property Transfer Tax Return) and PTT-175 (Additional Transferors and Transferees), with documentation mapping file fields to form lines; the return format changed in 2020 and again for closings on or after 2024-08-01. Whether transferor/transferee names are in the public file was NOT confirmed (the return itself carries them). Quarterly and calendar-year town and county summary spreadsheets are also published (valid sales only). Covers every transfer of title to Vermont real property that files a PTT return (exempt transfers still file); it is a tax return, not the recorded deed, and has no mortgages. Separately FREE BULK: VCGI statewide standardized parcel data with the grand list joined by SPAN (metadata https://maps.vcgi.vermont.gov/gisdata/metadata/CadastralParcels_VTPARCELS.htm: fields include SPAN, OWNER1, OWNER2, owner mailing address ADDRGL1/ADDRGL2/CITYGL/STGL/ZIPGL, E911ADDR, REAL_FLV listed value, HSTED_FLV homestead value, LAND_LV, IMPRV_LV, exemptions; updated weekly; shapefile/geodatabase download at no charge; no sale date, price or book/page), current download via the Vermont Open Geodata Portal https://geodata.vermont.gov/pages/cd71310823624b249cb63ab3246f20e7 and 16 dated statewide snapshots 2018-09-30 to 2026-03-09 (latest joins the 2024 grand list) at https://archives.vcgi.vermont.gov/files/Historical%20Snapshots%20of%20Vermont%20Parcel%20GIS%20Data/A__readme.html. vcgi.vermont.gov itself returned HTTP 403; the maps. and archives. subdomains loaded. The Tax Department also takes grand list data requests (owner of record on April 1; 7-14 business days) at https://tax.vermont.gov/municipal-officials/grand-list-request-form (page returned 403; terms not confirmed)."
+  judgments:
+    name: "Vermont Judiciary Public Portal (Odyssey; Superior Court Civil Division, statewide)"
+    url: "https://portal.vtcourts.gov/Portal"
+    access: free_search
+    note: "One statewide portal for all 14 county units of the Superior Court. Per the portal page, anonymous public users (no registration) can view case summaries for Civil Division and Judicial Bureau cases remotely; documents in civil and other case types are available to the general public only at courthouse public access terminals (free to use, printing charged; copies by Request for Access to Court Records form, 25 cents/page, $1 minimum, certified $5). Elevated access needs registration and is for parties and attorneys. The portal page shows no terms of use, fee or captcha notice; whether anonymous Smart Search works by party name was not confirmed from the page. Court data requests (possible compiled/bulk data) go through the Judiciary's Data and Information Request Form (https://www.vtcourts.gov/about-vermont-judiciary/data-and-information-requests); no bulk product or price was published there. Judgments become liens on real property only when recorded in the town land records (county entries)."
+counties:
+  "50001":
+    name: Addison County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (3 of 23 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "23 towns and cities. Confirmed: Cott RECORDhub 3 (Cornwall, Leicester, Middlebury; from Cott's Vermont eSearch moved-towns list; RECORDhub needs a free account, guest index view, images/prints by subscription); Kofile TownFusion 2 (Addison, index and images from 1975 per VMCTA snippet; Vergennes, from 1980, guest login at https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?town=VergennesVT&countyname=TownFusion, fees not stated). Remaining 18 towns not checked: search budget (the LawyerTitle list does not cover this county and the VMCTA directory blocked fetching)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (3 of 23 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Mortgages and discharges are recorded in the same town land records as deeds; same vendor split."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50003":
+    name: Bennington County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (4 of 17 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "17 towns. Confirmed Cott RECORDhub 4: Dorset, Manchester, Pownal (Cott eSearch moved-towns list) and Bennington (VMCTA directory snippet). Manchester's own infographic: general index 1874 to Nov 2004 and index from Nov 2004 online, some images from May 1953; access from outside the clerk's office requires a subscription (paid). Remaining 13 towns not checked: search budget."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (4 of 17 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50005":
+    name: Caledonia County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (4 of 17 towns; NEMRC has 9)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "17 towns (LawyerTitle list as of 2024-01-22). NEMRC 9 (Barnet, Burke, Kirby, Lyndon, Newark, Peacham, Sutton, Wheelock, Waterford from 2017; NEMRC access terms not confirmed, https://www.nemrc.com/ showed a bot-verification page); Cott RECORDhub 4 (Danville, Groton, Hardwick index from 2015-06-29, Walden; free account, guest index, images by subscription); Avenu US Land Records 1 (St. Johnsbury, free index search per the vendor pattern seen in Burlington); no online index 3 (Ryegate and Sheffield index by email; Stannard not listed)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (4 of 17 towns; NEMRC has 9)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50007":
+    name: Chittenden County
+    deeds:
+      name: "Town clerk land records - Avenu Insights / US Land Records (8 of 19 towns; mixed vendors)"
+      url: "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"
+      access: free_search
+      note: "19 towns and cities (LawyerTitle list as of 2024-01-22). Avenu / US Land Records 8 (Burlington, Colchester, Jericho, Shelburne, South Burlington, Westford, Williston, Winooski; town URL pattern i2j.uslandrecords.com/VT/<Town>/D/Default.aspx). Burlington's portal: index search and watermarked image viewing free without registration, prints $3/page, search-result prints $1.50/page; land index and images from 1929 (certified from 1910), liens/UCCs from 2012 in the same search. Colchester's Avenu portal asks users to start an account; research free, official copies $3/page. Kofile 4 (Essex Town, Essex Junction City, Milton, Underhill); NEMRC 2 (Hinesburg, Richmond); Cott RECORDhub 2 (Bolton, Huntington); no online link found 3 (Charlotte, St. George; Buels Gore not listed)."
+    mortgages:
+      name: "Town clerk land records - Avenu Insights / US Land Records (8 of 19 towns; mixed vendors)"
+      url: "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"
+      access: free_search
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50009":
+    name: Essex County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (2 of about 18 towns/gores; NEMRC has 3)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "LawyerTitle list as of 2024-01-22: NEMRC 3 (Canaan, East Haven last updated 2021-05-06, Maidstone; terms not confirmed); Cott RECORDhub 2 (Concord, Lunenburg); no online link 9 (Bloomfield, Brighton tax data only, Brunswick, Ferdinand, Granby, Guildhall, Lemington, Norton, Victory). Unorganized gores and grants (Averill, Avery's Gore, Lewis, Warren Gore, Warner's Grant) not listed; their records are kept by the county's unorganized-towns supervisor (not checked)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (2 of about 18 towns/gores; NEMRC has 3)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50011":
+    name: Franklin County
+    deeds:
+      name: "Town clerk land records - Avenu Insights / US Land Records (4 of 15 towns; mixed vendors)"
+      url: "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"
+      access: free_search
+      note: "15 towns and cities (LawyerTitle list as of 2024-01-22). Avenu / US Land Records 4 (Fairfax, Fairfield, Highgate, Sheldon; URL pattern i2j.uslandrecords.com/VT/<Town>/D/Default.aspx, terms per town not confirmed); Cott RECORDhub 3 (Montgomery, St. Albans City, St. Albans Town); NEMRC 2 (Berkshire, Franklin); no online index 4 (Enosburgh, Georgia and Swanton index by email, Richford tax data only); Bakersfield and Fletcher not listed."
+    mortgages:
+      name: "Town clerk land records - Avenu Insights / US Land Records (4 of 15 towns; mixed vendors)"
+      url: "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"
+      access: free_search
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50013":
+    name: Grand Isle County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (3 of 5 towns; all 5 online)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "LawyerTitle list as of 2024-01-22: Cott RECORDhub 3 (Alburgh, Isle La Motte, South Hero); NEMRC 1 (Grand Isle); Avenu / US Land Records 1 (North Hero). RECORDhub needs a free account; guest index view, images by subscription."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (3 of 5 towns; all 5 online)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50015":
+    name: Lamoille County
+    deeds:
+      name: "Town clerk land records - Kofile TownFusion (5 of 10 towns; mixed vendors)"
+      url: "https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?town=VergennesVT&countyname=TownFusion"
+      access: free_search
+      note: "10 towns (LawyerTitle list as of 2024-01-22). Kofile 5 (Cambridge, Eden pending, Hyde Park, Morristown, Wolcott); Cott RECORDhub 2 (Elmore, Stowe); NEMRC 1 (Belvidere); Avenu / US Land Records 1 (Johnson); Waterville not listed. The URL shown is a Vergennes Kofile TownFusion login (guest login; each town has its own town= parameter); Kofile's guest access was not opened and image/print fees were not confirmed, so free_search is the guest-index level only."
+    mortgages:
+      name: "Town clerk land records - Kofile TownFusion (5 of 10 towns; mixed vendors)"
+      url: "https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?town=VergennesVT&countyname=TownFusion"
+      access: free_search
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50017":
+    name: Orange County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (8 of 17 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "17 towns (LawyerTitle list as of 2024-01-22 plus Cott list). Cott RECORDhub 8 (Bradford, Chelsea from 2023 with an own-site index from Aug 2004, Fairlee, Orange, Randolph, Thetford, Vershire, West Fairlee); NEMRC 3 (Corinth, Strafford, Topsham); Avenu / US Land Records 1 (Newbury); no online index 5 (Braintree index by email, Williamstown tax-map data only; Brookfield, Tunbridge, Washington not listed)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (8 of 17 towns; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50019":
+    name: Orleans County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (2 of 19 towns; NEMRC has 7)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "19 towns and cities (LawyerTitle list as of 2024-01-22). NEMRC 7 (Barton, Brownington, Coventry, Holland, Lowell, Westfield, Westmore; terms not confirmed); Cott RECORDhub 2 (Glover, Troy); Avenu / US Land Records 1 (Newport City); Kofile 1 (Newport Town); own site 1 (Charleston, index only from 1960-01-01); no online land-record index 7 (Albany and Derby index by email, Craftsbury, Greensboro, Jay, Morgan grand list or tax data only, Irasburg not listed)."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (2 of 19 towns; NEMRC has 7)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50021":
+    name: Rutland County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (10 of 27 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "27 towns and cities. Confirmed Cott RECORDhub 10 (Chittenden, Clarendon, Killington, Mendon, Mount Holly from April 1976, Pawlet, Pittsford, Poultney, Wallingford, West Rutland; Cott eSearch moved-towns list). Rutland City: a VMCTA snippet names Cott eSearch, but rutlandcity.org showed only a bot-verification page, so not confirmed. Remaining 16 towns not checked: search budget."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (10 of 27 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50023":
+    name: Washington County
+    deeds:
+      name: "Town clerk land records - Avenu Insights / US Land Records (6 of 20 towns; mixed vendors)"
+      url: "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"
+      access: free_search
+      note: "20 towns and cities (LawyerTitle list as of 2024-01-22). Avenu / US Land Records 6 (Barre City, East Montpelier, Middlesex, Moretown, Roxbury pending, Waterbury; URL pattern i2j.uslandrecords.com/VT/<Town>/D/Default.aspx); Cott RECORDhub 6 (Berlin, Cabot, Calais, Marshfield, Montpelier, Northfield; Calais: guest index free, deeds digitized from 1941 and mortgages from 1972, images and prints for subscribers); NEMRC 4 (Plainfield, Waitsfield, Warren, Worcester); Kofile 2 (Barre Town, Duxbury); no online index 2 (Fayston index by email; Woodbury not listed)."
+    mortgages:
+      name: "Town clerk land records - Avenu Insights / US Land Records (6 of 20 towns; mixed vendors)"
+      url: "https://i2j.uslandrecords.com/VT/Burlington/D/Default.aspx"
+      access: free_search
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50025":
+    name: Windham County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (5 of 23 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "23 towns. Confirmed Cott RECORDhub 5 (Grafton, Newfane, Putney, Whitingham, Wilmington; Cott eSearch moved-towns list); Avenu / US Land Records 1 (Brattleboro, https://i2j.uslandrecords.com/VT/Brattleboro/D/Default.aspx, land records from 1813-10-05 and maps from 1857 per the town page; VMCTA snippet says index and images from 1945). Guilford's page describes land records indexed for viewing in the office (no online link seen). Remaining 16 towns not checked: search budget."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (5 of 23 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
+  "50027":
+    name: Windsor County
+    deeds:
+      name: "Town clerk land records - Cott Systems RECORDhub (3 of 24 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "24 towns. Confirmed Cott RECORDhub 3 (Hartland, Norwich index back to 1983, Weathersfield; Cott eSearch moved-towns list); Kofile 1 (Chester, index and images from Nov 1979, VMCTA snippet); Avenu 1 (Barnard, VMCTA snippet). Hartford, Springfield, Woodstock, Windsor and the remaining towns not checked: search budget."
+    mortgages:
+      name: "Town clerk land records - Cott Systems RECORDhub (3 of 24 towns confirmed; mixed vendors)"
+      url: "https://recordhub.cottsystems.com/"
+      access: login
+      note: "Same town land records and vendor split as deeds."
+    note: "Judgment liens (12 V.S.A. 2901) and attachments are recorded in the same town land records."
