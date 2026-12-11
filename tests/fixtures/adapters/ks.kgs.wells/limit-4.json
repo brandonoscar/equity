@@ -1,0 +1,108 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API_NUMBER": "15-007-20313",
+    "COMPLETION_DATE_TXT": " ",
+    "COUNTY": "Barber",
+    "FIELD_NAME": "Unknown",
+    "KCC_PERMIT": null,
+    "KID": 1001184504,
+    "LEASE_NAME": "TESTOWNER 19E285",
+    "OBJECTID": 188997196,
+    "OPERATOR_NAME": "TESTOWNER B5DFCC CO",
+    "PERMIT_DATE_TXT": " ",
+    "PLUG_DATE_TXT": " ",
+    "ROTARY_TOTAL_DEPTH": null,
+    "SPUD_DATE_TXT": " ",
+    "STATUS": "LOC",
+    "STATUS2": "Expired Intent to Drill (C-1)",
+    "WELL_NAME": "TESTOWNER E25702",
+    "WELL_TYPE": "ABND"
+   },
+   "geometry": {
+    "x": -98.6896021,
+    "y": 37.0348857
+   }
+  },
+  {
+   "attributes": {
+    "API_NUMBER": "15-007-20314",
+    "COMPLETION_DATE_TXT": " ",
+    "COUNTY": "Barber",
+    "FIELD_NAME": "Hardtner",
+    "KCC_PERMIT": null,
+    "KID": 1001184505,
+    "LEASE_NAME": "TESTOWNER F8B3F1",
+    "OBJECTID": 188997197,
+    "OPERATOR_NAME": "TESTOWNER D58063 CO",
+    "PERMIT_DATE_TXT": " ",
+    "PLUG_DATE_TXT": " ",
+    "ROTARY_TOTAL_DEPTH": null,
+    "SPUD_DATE_TXT": " ",
+    "STATUS": "LOC",
+    "STATUS2": "Expired Intent to Drill (C-1)",
+    "WELL_NAME": "TESTOWNER 5002C6",
+    "WELL_TYPE": "ABND"
+   },
+   "geometry": {
+    "x": -98.6895635,
+    "y": 37.0385772
+   }
+  },
+  {
+   "attributes": {
+    "API_NUMBER": "15-007-20316",
+    "COMPLETION_DATE_TXT": " ",
+    "COUNTY": "Barber",
+    "FIELD_NAME": "Unknown",
+    "KCC_PERMIT": null,
+    "KID": 1001184507,
+    "LEASE_NAME": "TESTOWNER 628662",
+    "OBJECTID": 188997198,
+    "OPERATOR_NAME": "TESTOWNER B5DFCC CO",
+    "PERMIT_DATE_TXT": "04/14/1975",
+    "PLUG_DATE_TXT": " ",
+    "ROTARY_TOTAL_DEPTH": null,
+    "SPUD_DATE_TXT": " ",
+    "STATUS": "LOC",
+    "STATUS2": "Expired Intent to Drill (C-1)",
+    "WELL_NAME": "TESTOWNER 8ABE5D",
+    "WELL_TYPE": "LOC"
+   },
+   "geometry": {
+    "x": -98.6838369,
+    "y": 37.0519091
+   }
+  },
+  {
+   "attributes": {
+    "API_NUMBER": "15-007-20353",
+    "COMPLETION_DATE_TXT": " ",
+    "COUNTY": "Barber",
+    "FIELD_NAME": "Unknown",
+    "KCC_PERMIT": null,
+    "KID": 1001184544,
+    "LEASE_NAME": "TESTOWNER D52D47",
+    "OBJECTID": 188997199,
+    "OPERATOR_NAME": "TESTOWNER B0469D INC",
+    "PERMIT_DATE_TXT": "09/17/1975",
+    "PLUG_DATE_TXT": " ",
+    "ROTARY_TOTAL_DEPTH": null,
+    "SPUD_DATE_TXT": " ",
+    "STATUS": "LOC",
+    "STATUS2": "Expired Intent to Drill (C-1)",
+    "WELL_NAME": "TESTOWNER C2A777",
+    "WELL_TYPE": "LOC"
+   },
+   "geometry": {
+    "x": -98.8523058,
+    "y": 37.0757533
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 3857,
+ "layer_url": "https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/Oil_and_Gas_Wells_Download/FeatureServer/0",
+ "where": "1=1"
+}

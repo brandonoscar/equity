@@ -60,6 +60,8 @@ FACT_TABLES: dict[str, FactTable] = {
             ("geo_type", "geoid", "parent_geoid", "measure", "period_start", "period_end"),
         ),
         FactTable("area_boundary", ("geo_type", "geoid", "vintage")),
+        # V0041: oil and gas wells as each regulator publishes them (config/wells/).
+        FactTable("oil_gas_well", ("well_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),
@@ -208,6 +210,8 @@ OTHER_TABLES: dict[str, str] = {
     "flood_zone_point": "row_id",
     # V0039: the area (census tract, HUD FMR area) a parcel point lies in (equity.area_points).
     "point_in_area": "row_id",
+    # V0041: distance from a parcel point to the nearest well in its county (equity.well_distance).
+    "parcel_well_distance": "row_id",
 }
 
 

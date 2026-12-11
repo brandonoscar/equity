@@ -1,0 +1,108 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "CompanyName": "TESTOWNER 2D9524",
+    "CompanyNo": 6186.0,
+    "CountyName": "ALCONA",
+    "DTD": 729.0,
+    "FieldName": null,
+    "OBJECTID": 1,
+    "PKey": 58111,
+    "PermitDate": null,
+    "PermitNumber": "319",
+    "PluggingDate": null,
+    "Slant": "V",
+    "WellName": "TESTOWNER 325941",
+    "WellNumber": "1",
+    "WellStatus": "Plugging Approved",
+    "WellType": "Dry Hole",
+    "api_num": "21001003199000",
+    "well_type": "DH"
+   },
+   "geometry": {
+    "x": -83.4615949,
+    "y": 44.7377704
+   }
+  },
+  {
+   "attributes": {
+    "CompanyName": "TESTOWNER 934B14",
+    "CompanyNo": 9471.0,
+    "CountyName": "ALCONA",
+    "DTD": 506.0,
+    "FieldName": null,
+    "OBJECTID": 2,
+    "PKey": 55232,
+    "PermitDate": null,
+    "PermitNumber": "383",
+    "PluggingDate": null,
+    "Slant": "V",
+    "WellName": "TESTOWNER D63C1A",
+    "WellNumber": "1",
+    "WellStatus": "Plugging Approved",
+    "WellType": "Dry Hole",
+    "api_num": "21001003839000",
+    "well_type": "DH"
+   },
+   "geometry": {
+    "x": -83.2961639,
+    "y": 44.6567361
+   }
+  },
+  {
+   "attributes": {
+    "CompanyName": "TESTOWNER CCBD18 CO",
+    "CompanyNo": 6076.0,
+    "CountyName": "ALCONA",
+    "DTD": 1710.0,
+    "FieldName": null,
+    "OBJECTID": 3,
+    "PKey": 74722,
+    "PermitDate": null,
+    "PermitNumber": "453",
+    "PluggingDate": null,
+    "Slant": "V",
+    "WellName": "TESTOWNER C24F7F",
+    "WellNumber": "1",
+    "WellStatus": "Plugging Approved",
+    "WellType": "Dry Hole",
+    "api_num": "21001004539000",
+    "well_type": "DH"
+   },
+   "geometry": {
+    "x": -83.3233318,
+    "y": 44.7261682
+   }
+  },
+  {
+   "attributes": {
+    "CompanyName": "TESTOWNER 632510",
+    "CompanyNo": 2688.0,
+    "CountyName": "ALCONA",
+    "DTD": 600.0,
+    "FieldName": null,
+    "OBJECTID": 4,
+    "PKey": 4091,
+    "PermitDate": -1287187200000,
+    "PermitNumber": "456",
+    "PluggingDate": null,
+    "Slant": "V",
+    "WellName": "TESTOWNER B39850",
+    "WellNumber": "1",
+    "WellStatus": "Plugging Approved",
+    "WellType": "Dry Hole",
+    "api_num": "21001004560000",
+    "well_type": "DH"
+   },
+   "geometry": {
+    "x": -83.45187,
+    "y": 44.62949
+   }
+  }
+ ],
+ "layer": "surface_locations",
+ "layer_srid": 3785,
+ "layer_url": "https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/GrmdOpenData/MapServer/10",
+ "where": "1=1"
+}

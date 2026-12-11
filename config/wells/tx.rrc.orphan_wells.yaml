@@ -1,0 +1,25 @@
+source_id: tx.rrc.orphan_wells
+state: TX
+title: RRC Public Viewer map service, layer 2 'Orphan Wells'
+publisher: Railroad Commission of Texas
+# 12,322 wells on 2026-12-11: the RRC's orphan well list (wells whose operator's P-5
+# organization report has been delinquent more than 12 months and that have been inactive
+# more than 12 months, Tex. Nat. Res. Code 89.047), API and point only.
+layers:
+  - {key: orphan_wells, url: "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/2", orphan: orphaned}
+oid_field: OBJECTID
+page_size: 1000
+window: 25000
+min_interval_s: 1.0
+uid: API
+api: {prefix: "42"}
+fields:
+  api: API
+county: {api: true}
+pii: []
+terms:
+  url: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer
+  summary: "Railroad Commission of Texas public GIS viewer service (rrc_public), no login, free; the service states no licence or use restriction. Texas public information. gis.rrc.texas.gov/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

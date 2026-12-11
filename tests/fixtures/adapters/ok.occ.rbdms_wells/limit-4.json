@@ -1,0 +1,76 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "api": 3500100002,
+    "county": "ADAIR",
+    "objectid": 1,
+    "operator": "TESTOWNER 03FEB7",
+    "symbol_class": "PLUGGED",
+    "well_name": "TESTOWNER 386229",
+    "well_num": "#1",
+    "wellstatus": "PA",
+    "welltype": "DRY"
+   },
+   "geometry": {
+    "x": -94.78241,
+    "y": 35.894723
+   }
+  },
+  {
+   "attributes": {
+    "api": 3500100003,
+    "county": "ADAIR",
+    "objectid": 2,
+    "operator": "TESTOWNER 03FEB7",
+    "symbol_class": "PLUGGED",
+    "well_name": "TESTOWNER 7117FF",
+    "well_num": "#1",
+    "wellstatus": "PA",
+    "welltype": "DRY"
+   },
+   "geometry": {
+    "x": -94.56562,
+    "y": 35.86112
+   }
+  },
+  {
+   "attributes": {
+    "api": 3500100004,
+    "county": "ADAIR",
+    "objectid": 3,
+    "operator": "TESTOWNER 03FEB7",
+    "symbol_class": "PLUGGED",
+    "well_name": "TESTOWNER B57E0A",
+    "well_num": "#1",
+    "wellstatus": "PA",
+    "welltype": "DRY"
+   },
+   "geometry": {
+    "x": -94.70484,
+    "y": 36.001609
+   }
+  },
+  {
+   "attributes": {
+    "api": 3500100005,
+    "county": "ADAIR",
+    "objectid": 4,
+    "operator": "TESTOWNER 03FEB7",
+    "symbol_class": "PLUGGED",
+    "well_name": "TESTOWNER ED62C5",
+    "well_num": "#1",
+    "wellstatus": "PA",
+    "welltype": "DRY"
+   },
+   "geometry": {
+    "x": -94.53226,
+    "y": 35.692463
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 4326,
+ "layer_url": "https://gis.occ.ok.gov/server/rest/services/Hosted/RBDMS_WELLS/FeatureServer/2",
+ "where": "1=1"
+}

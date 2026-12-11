@@ -1,0 +1,112 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API_NO": "34001200010000",
+    "COMPANY_NAME": "TESTOWNER D8DFA4",
+    "COMP_DATE": -351216000000,
+    "COUNTY": "ADAMS",
+    "LEASE_NAME": "TESTOWNER 98DE42",
+    "Last_Nonzero_Production_Year": null,
+    "MAPSYMBOL_DESCRIPTION": "Dry hole with gas show",
+    "OBJECTID": 1,
+    "OrphanWellProgramStatus": "Referred",
+    "PERMIT_ISSUED_DATE": -359769600000,
+    "PLUG_DATE": null,
+    "SLANT": "V",
+    "TOTAL_DEPTH": 904,
+    "WELL_NAME": "TESTOWNER 800A5A",
+    "WELL_NO": "1",
+    "WELL_STATUS": "NF",
+    "WELL_STATUS_DESCRIPTION": "Field Inspected, Well Not Found",
+    "WELL_TYP": "OG_R"
+   },
+   "geometry": {
+    "x": -83.6036733,
+    "y": 38.7037905
+   }
+  },
+  {
+   "attributes": {
+    "API_NO": "34001200020000",
+    "COMPANY_NAME": "TESTOWNER D8DFA4",
+    "COMP_DATE": -348192000000,
+    "COUNTY": "ADAMS",
+    "LEASE_NAME": "TESTOWNER A8486F",
+    "Last_Nonzero_Production_Year": null,
+    "MAPSYMBOL_DESCRIPTION": "Dry hole",
+    "OBJECTID": 2,
+    "OrphanWellProgramStatus": "Referred",
+    "PERMIT_ISSUED_DATE": -351850920000,
+    "PLUG_DATE": null,
+    "SLANT": "V",
+    "TOTAL_DEPTH": 937,
+    "WELL_NAME": "TESTOWNER 2C119C",
+    "WELL_NO": "1",
+    "WELL_STATUS": "PA",
+    "WELL_STATUS_DESCRIPTION": "Plugged and Abandoned",
+    "WELL_TYP": "OG_R"
+   },
+   "geometry": {
+    "x": -83.5266583,
+    "y": 38.7133325
+   }
+  },
+  {
+   "attributes": {
+    "API_NO": "34001200030000",
+    "COMPANY_NAME": "TESTOWNER D8DFA4",
+    "COMP_DATE": -162864000000,
+    "COUNTY": "ADAMS",
+    "LEASE_NAME": "TESTOWNER F63917",
+    "Last_Nonzero_Production_Year": null,
+    "MAPSYMBOL_DESCRIPTION": "Dry hole",
+    "OBJECTID": 3,
+    "OrphanWellProgramStatus": null,
+    "PERMIT_ISSUED_DATE": -163153320000,
+    "PLUG_DATE": -162259200000,
+    "SLANT": "V",
+    "TOTAL_DEPTH": 2162,
+    "WELL_NAME": "TESTOWNER F8172A",
+    "WELL_NO": "1",
+    "WELL_STATUS": "PA",
+    "WELL_STATUS_DESCRIPTION": "Plugged and Abandoned",
+    "WELL_TYP": "OG_R"
+   },
+   "geometry": {
+    "x": -83.3336212,
+    "y": 38.7828155
+   }
+  },
+  {
+   "attributes": {
+    "API_NO": "34001200040000",
+    "COMPANY_NAME": "TESTOWNER BBAB7F",
+    "COMP_DATE": -161222400000,
+    "COUNTY": "ADAMS",
+    "LEASE_NAME": "TESTOWNER F63917",
+    "Last_Nonzero_Production_Year": null,
+    "MAPSYMBOL_DESCRIPTION": "Plugged with oil show",
+    "OBJECTID": 4,
+    "OrphanWellProgramStatus": "Referred",
+    "PERMIT_ISSUED_DATE": -161943720000,
+    "PLUG_DATE": -161136000000,
+    "SLANT": "V",
+    "TOTAL_DEPTH": 3790,
+    "WELL_NAME": "TESTOWNER AF3E84",
+    "WELL_NO": "1-A",
+    "WELL_STATUS": "PA",
+    "WELL_STATUS_DESCRIPTION": "Plugged and Abandoned",
+    "WELL_TYP": "OG_R"
+   },
+   "geometry": {
+    "x": -83.3345412,
+    "y": 38.7826165
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 3735,
+ "layer_url": "https://services5.arcgis.com/ajRlmtxbNBjZggOT/arcgis/rest/services/Oil_And_Gas_Wells/FeatureServer/3",
+ "where": "1=1"
+}

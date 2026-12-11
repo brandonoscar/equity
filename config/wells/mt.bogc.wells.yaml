@@ -1,0 +1,31 @@
+source_id: mt.bogc.wells
+state: MT
+title: BOG Wells (ArcGIS Online, owner MontanaDNRC), layer 1
+publisher: Montana Board of Oil and Gas Conservation (Department of Natural Resources and Conservation)
+# 42,041 wells on 2026-12-11. Completion dates are printed MM/DD/YYYY. No county field: the
+# county is read from the API number (Montana's API county codes are its FIPS county codes).
+layers:
+  - {key: wells, url: "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/BOG_Wells/FeatureServer/1"}
+oid_field: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+window: 25000
+min_interval_s: 1.0
+uid: APIWellNumber
+fields:
+  api: APIWellNumber
+  well_name: WellName
+  operator_name: CompanyName
+  well_type: Type
+  status: Status
+  completion_date: Completed
+  field_name: Reg_Field
+  total_depth_ft: DTD
+county: {api: true}
+pii: [WellName]
+operator_fields: [CompanyName]
+terms:
+  url: https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/BOG_Wells/FeatureServer
+  summary: "Montana DNRC public hosted feature service 'BOG Wells' (owner MontanaDNRC), no login, free. licenseInfo: informational purposes, not for legal, engineering or survey use, no warranty; no redistribution restriction. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

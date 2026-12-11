@@ -137,6 +137,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
@@ -155,6 +156,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_csv_parcel_adapters(),
     *all_zoning_adapters(),
     *all_lien_adapters(),
+    *all_well_adapters(),
     *all_deed_adapters(),
     LocalZoningAdapter,
     NJMunicipalCodeLinks,

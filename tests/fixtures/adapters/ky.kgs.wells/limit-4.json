@@ -1,0 +1,92 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API": "16001025440000",
+    "Cmpl_Date": 375148800000,
+    "County": "ADAIR",
+    "KGS_Permit": "  43158",
+    "KGS_Recno": 18,
+    "OBJECTID": 1,
+    "Org_Farm": "TESTOWNER 355575",
+    "Org_Oper": "TESTOWNER 11990A",
+    "Org_Result": "D&A",
+    "Org_WClass": "DPT",
+    "Org_WellNo": "1",
+    "Plug_Date": 375148800000,
+    "TD": 2005
+   },
+   "geometry": {
+    "x": -85.423783,
+    "y": 36.959901
+   }
+  },
+  {
+   "attributes": {
+    "API": "16001011820000",
+    "Cmpl_Date": 347068800000,
+    "County": "ADAIR",
+    "KGS_Permit": "  34082",
+    "KGS_Recno": 25,
+    "OBJECTID": 2,
+    "Org_Farm": "TESTOWNER F898A7",
+    "Org_Oper": "TESTOWNER DCFACE",
+    "Org_Result": "OIL",
+    "Org_WClass": "DEV",
+    "Org_WellNo": "1",
+    "Plug_Date": 328233600000,
+    "TD": 305
+   },
+   "geometry": {
+    "x": -85.441409,
+    "y": 36.961508
+   }
+  },
+  {
+   "attributes": {
+    "API": "16001018520000",
+    "Cmpl_Date": 216777600000,
+    "County": "ADAIR",
+    "KGS_Permit": "  31454",
+    "KGS_Recno": 49,
+    "OBJECTID": 3,
+    "Org_Farm": "TESTOWNER E7C979",
+    "Org_Oper": "TESTOWNER B644B2 CO",
+    "Org_Result": "D&A",
+    "Org_WClass": "NPW",
+    "Org_WellNo": "1",
+    "Plug_Date": 216777600000,
+    "TD": 1800
+   },
+   "geometry": {
+    "x": -85.402855,
+    "y": 36.94911
+   }
+  },
+  {
+   "attributes": {
+    "API": "16001008670000",
+    "Cmpl_Date": 368928000000,
+    "County": "ADAIR",
+    "KGS_Permit": "  44309",
+    "KGS_Recno": 66,
+    "OBJECTID": 4,
+    "Org_Farm": "TESTOWNER 9977EE",
+    "Org_Oper": "TESTOWNER F31FEA",
+    "Org_Result": "D&A",
+    "Org_WClass": "DEV",
+    "Org_WellNo": "2",
+    "Plug_Date": 400896000000,
+    "TD": 425
+   },
+   "geometry": {
+    "x": -85.292327,
+    "y": 36.993822
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 3857,
+ "layer_url": "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/KGS_Oil_Gas_Wells/FeatureServer/0",
+ "where": "1=1"
+}

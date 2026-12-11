@@ -1,0 +1,76 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "APIWellNumber": "25001050000000",
+    "CompanyName": "TESTOWNER 5872F4",
+    "Completed": "01/08/1982",
+    "DTD": 812,
+    "OBJECTID": 7361727,
+    "Reg_Field": "Wildcat Beaverhead",
+    "Status": "P&A - Approved",
+    "Type": "Dry Hole",
+    "WellName": "TESTOWNER F4FD51"
+   },
+   "geometry": {
+    "x": -112.7998126,
+    "y": 45.2585164
+   }
+  },
+  {
+   "attributes": {
+    "APIWellNumber": "25001050010000",
+    "CompanyName": "TESTOWNER 28A3A6 CO",
+    "Completed": "01/01/1924",
+    "DTD": 2500,
+    "OBJECTID": 7361728,
+    "Reg_Field": "Wildcat Beaverhead",
+    "Status": "P&A - Approved",
+    "Type": "Dry Hole",
+    "WellName": "TESTOWNER 9DB607"
+   },
+   "geometry": {
+    "x": -112.6742226,
+    "y": 45.0922264
+   }
+  },
+  {
+   "attributes": {
+    "APIWellNumber": "25001050020000",
+    "CompanyName": "TESTOWNER 28A3A6 CO",
+    "Completed": "01/01/1928",
+    "DTD": 1225,
+    "OBJECTID": 7361729,
+    "Reg_Field": "Wildcat Beaverhead",
+    "Status": "P&A - Approved",
+    "Type": "Dry Hole",
+    "WellName": "TESTOWNER DBC7E0"
+   },
+   "geometry": {
+    "x": -112.6742226,
+    "y": 45.0922264
+   }
+  },
+  {
+   "attributes": {
+    "APIWellNumber": "25001050030000",
+    "CompanyName": "TESTOWNER 28A3A6 CO",
+    "Completed": "01/01/1917",
+    "DTD": 1800,
+    "OBJECTID": 7361730,
+    "Reg_Field": "Wildcat Beaverhead",
+    "Status": "P&A - Approved",
+    "Type": "Dry Hole",
+    "WellName": "TESTOWNER 2A40DB"
+   },
+   "geometry": {
+    "x": -112.6640226,
+    "y": 45.0996864
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 4269,
+ "layer_url": "https://services2.arcgis.com/DRQySz3VhPgOv7Bo/arcgis/rest/services/BOG_Wells/FeatureServer/1",
+ "where": "1=1"
+}
