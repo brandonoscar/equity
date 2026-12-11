@@ -1,0 +1,938 @@
+state: WV
+checked_on: '2026-12-11'
+note: 'West Virginia has 55 counties. Each County Clerk (clerk of the county commission) records deeds, deeds of trust (the usual mortgage instrument) and releases, and keeps the judgment lien docket: a money judgment becomes a lien on the debtor''s real estate in a county once an abstract is docketed in that county clerk''s judgment lien docket (W. Va. Code 38-3-6 and 38-3-7), so judgment liens are in the county clerk''s index (usually the ''Liens'' index), not only in court records. Vendor: Compiled Technologies (Doc IDX / ''IDX Search'') hosts the clerk index for 49 of the 55 counties; its home page (https://www.compiled-technologies.com/, West Virginia list) links each county''s search, many on WV state-network addresses (129.71.x.x). On 2026-12-11, 41 of those searches opened directly to a free public name search (no login), 3 (Harrison, Monongalia, Wetzel) sat behind a captcha, and 5 (Berkeley, Hampshire, Kanawha, Mercer, Raleigh) behind an account login (Berkeley $15/month). Other counties: Hardy (Courthouse Computer Systems, paid), Putnam (Cott Systems RECORDhub, login), Jackson (not online pending County Commission authorization, W. Va. Code 39-1-11), Braxton, Clay and Webster (no online index found). Remote copy/print fees under W. Va. Code 59-1-10 ($1.50 first two pages, $1.00 each after) are charged by several clerks through signed online-user agreements. No free bulk download of recorded instruments or judgment liens was found for any county; IDX result grids export to PDF/Excel/CSV one search at a time. Free bulk, statewide (not instruments): the WV GIS Technical Center''s WV_Parcels MapServer table 11 ''ParcelSummary'' (https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/11), built from county assessor GIS and the State Tax Department''s IAS roll, is a free ArcGIS REST API with no login: 1,503,439 rows, all 55 counties, TaxYear 2026, with owner names and mailing address (Owner1, Owner2, FullOwnerName), the current vesting deed book/page (DeedBook, DeedPage), a pending-transfer owner with book/page (NewOwner, NewBook, NewPage; 39,070 rows non-empty) and appraised values. It points to the latest deed but is not an instrument index (no deeds of trust or judgments). The repo already loads it (source wv.statewide.parcels) plus the WVGISTC weekly delinquent-lands layer (wv.statewide.delinquent). Courts: the Supreme Court of Appeals'' WVPASS (launched 2025-03-10, vendor i3 Verticals) covers circuit court civil and criminal records in all 55 counties from 1999; search is free for registered users and documents cost $0.25 per page. Magistrate court civil cases (small claims) are on the free Magistrate Case Record Search (no registration, but a captcha entry page). Search budget: 8 of 15 web searches used; every county''s clerk system was reached or identified.'
+statewide:
+  judgments:
+    name: Supreme Court of Appeals of West Virginia - WVPASS (West Virginia Public Access Search System), circuit courts
+    url: https://wvpass.courtswva.com/
+    access: login
+    note: 'Statewide circuit court records for all 55 counties (linked from https://www.courtswv.gov/court-record-access). Per the Court''s 2025-02-24 release: online access to all publicly available circuit court civil and criminal documents dating back to 1999; registration is free; search is free for registered users; document downloads cost $0.25 per page plus a card processing fee; sealed filings and juvenile cases excluded; vendor i3 Verticals. The site is a JavaScript app that showed only a loading/error shell to automated fetching on 2026-12-11, so the search screens and whether judgments are shown as dispositions were not confirmed. Not Odyssey. Magistrate court (civil claims at the magistrate limit) cases are on the free Magistrate Case Record Search, https://mcrsearch.courtswv.gov/ (2024-01-25 release: free, no registration, search by name or case number, shows filing date, disposition and document list; on 2026-12-11 it opened on a captcha entry page). The judgment LIEN on land is the abstract docketed with the county clerk (see county entries). No free bulk court data found.'
+counties:
+  '54001':
+    name: Barbour County
+    deeds:
+      name: Barbour County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.241/WEBInquiry/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary / Misc Ucc''s Marriages Births Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Barbour County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.241/WEBInquiry/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Barbour County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.117.241/WEBInquiry/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54003':
+    name: Berkeley County
+    deeds:
+      name: Berkeley County Clerk - Electronic Record Search (Compiled Technologies IDX, subscription)
+      url: https://www.berkeleywv.org/541/Electronic-Record-Search
+      access: paid
+      note: 'The clerk''s Electronic Record Search page says records online are: Deeds 1945 to present, Deeds of Trust 1918 to present, Liens & Judgements 1998 to present, Releases 1992 to present; User Fee $15.00 per month; Record Access Fee $1.50 for the first two pages and $1.00 per subsequent page; register by submitting the Online Users Agreement. The search itself (https://records.berkeleywv.org/Login.aspx, Compiled Technologies IDX) shows only a login form.'
+    mortgages:
+      name: Berkeley County Clerk - Electronic Record Search (Compiled Technologies IDX, subscription)
+      url: https://www.berkeleywv.org/541/Electronic-Record-Search
+      access: paid
+      note: Deeds of trust online 1918 to present per the clerk's page; same $15/month subscription and per-page fees as deeds.
+    judgments:
+      name: Berkeley County Clerk - Electronic Record Search (Compiled Technologies IDX, subscription)
+      url: https://www.berkeleywv.org/541/Electronic-Record-Search
+      access: paid
+      note: Liens & Judgements online 1998 to present per the clerk's page (judgment lien docket); same $15/month subscription.
+  '54005':
+    name: Boone County
+    deeds:
+      name: Boone County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.203.53/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Marriage Vitals Miscellaneous. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Boone County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.203.53/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Boone County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.203.53/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: A 2015 GovTech article lists Boone and Logan (with Putnam) on a shared Cott Systems WV portal at that time; on 2026-12-11 Boone's clerk search is the Compiled Technologies IDX system below.
+  '54007':
+    name: Braxton County
+    deeds:
+      name: Braxton County Clerk - no online index found
+      access: none_found
+      note: The county site (https://www.braxtoncountywv.gov/county-clerk) links only a third-party public-records directory and the assessor's property search (wvias.agdmaps.com); no clerk instrument search found. Not on the Compiled Technologies county list (2026-12-11) or NETR Online's county page. A commercial chain-of-title site (wvrecordsearch.com) lists the county but is not the source of record.
+    mortgages:
+      name: Braxton County Clerk - no online index found
+      access: none_found
+      note: Deeds of trust are recorded with the county clerk; nothing online found (see deeds).
+    note: 'Judgment lien docket is at the county clerk (in person); court cases: statewide WVPASS (circuit) and magistrate search apply.'
+  '54009':
+    name: Brooke County
+    deeds:
+      name: Brooke County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.252/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Brooke County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.252/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Brooke County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.117.252/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54011':
+    name: Cabell County
+    deeds:
+      name: Cabell County Clerk - IDX Search (Compiled Technologies)
+      url: http://www.recordscabellcountyclerk.org/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc Misc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Cabell County Clerk - IDX Search (Compiled Technologies)
+      url: http://www.recordscabellcountyclerk.org/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Cabell County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://www.recordscabellcountyclerk.org/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54013':
+    name: Calhoun County
+    deeds:
+      name: Calhoun County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.140/IDXSearch/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Will / Misc Ucc''s Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Calhoun County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.140/IDXSearch/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Calhoun County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.205.140/IDXSearch/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54015':
+    name: Clay County
+    deeds:
+      name: Clay County Clerk - no online index found
+      access: none_found
+      note: The clerk's page on claycounty.wv.gov lists no online search; no clerk instrument search found. Not on the Compiled Technologies county list (2026-12-11) or NETR Online's county page. A commercial chain-of-title site (wvrecordsearch.com) lists the county but is not the source of record.
+    mortgages:
+      name: Clay County Clerk - no online index found
+      access: none_found
+      note: Deeds of trust are recorded with the county clerk; nothing online found (see deeds).
+    note: 'Judgment lien docket is at the county clerk (in person); court cases: statewide WVPASS (circuit) and magistrate search apply.'
+  '54017':
+    name: Doddridge County
+    deeds:
+      name: Doddridge County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.43/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Doddridge County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.43/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Doddridge County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.118.43/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54019':
+    name: Fayette County
+    deeds:
+      name: Fayette County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.202.7/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Fayette County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.202.7/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Fayette County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.202.7/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54021':
+    name: Gilmer County
+    deeds:
+      name: Gilmer County Clerk - IDX Search (Compiled Technologies)
+      url: http://www.gilmercountywv.gov/IDXSearch/
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary Ucc''s Marriage Birth Death Misc. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Gilmer County Clerk - IDX Search (Compiled Technologies)
+      url: http://www.gilmercountywv.gov/IDXSearch/
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Gilmer County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://www.gilmercountywv.gov/IDXSearch/
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54023':
+    name: Grant County
+    deeds:
+      name: Grant County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.112.124/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Marriages Births Deaths Misc. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Grant County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.112.124/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Grant County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.112.124/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54025':
+    name: Greenbrier County
+    deeds:
+      name: Greenbrier County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.208/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Misc Ucc''s Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Greenbrier County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.208/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Greenbrier County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.205.208/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54027':
+    name: Hampshire County
+    deeds:
+      name: Hampshire County Clerk - IDX Search (Compiled Technologies), account required
+      url: http://129.71.118.54/IDXSearch/Default.aspx
+      access: login
+      note: Compiled Technologies IDX system; redirected to an IDX Login page on 2026-12-11. The clerk's site (https://hampshirecountyclerk.weebly.com/) says to log in with an existing account or submit the Online Account Application (Links/Forms tab); the Hampshire County Online User Agreement bills copies and downloads at $1.50 for the first two pages and $1.00 per additional page (W. Va. Code 59-1-10(d)), invoiced monthly. No monthly fee is stated for searching. The clerk's page also links a second address, http://129.71.205.207/idxsearch (not checked).
+    mortgages:
+      name: Hampshire County Clerk - IDX Search (Compiled Technologies), account required
+      url: http://129.71.118.54/IDXSearch/Default.aspx
+      access: login
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds; same account-only access.
+    judgments:
+      name: Hampshire County Clerk - IDX Search (Compiled Technologies), account required
+      url: http://129.71.118.54/IDXSearch/Default.aspx
+      access: login
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket (Liens index in WV IDX systems; not confirmed behind this login); same account-only access.
+  '54029':
+    name: Hancock County
+    deeds:
+      name: Hancock County Clerk - IDX Search (Compiled Technologies)
+      url: https://hancockwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Hancock County Clerk - IDX Search (Compiled Technologies)
+      url: https://hancockwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Hancock County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://hancockwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54031':
+    name: Hardy County
+    deeds:
+      name: Hardy County Clerk - Courthouse Computer Systems online search (subscription)
+      url: https://us4.courthousecomputersystems.com/HardyWV/
+      access: paid
+      note: 'Courthouse Computer Systems (CCS) online search, framed from https://hardywv.net/. Entering the site leads to the CCS Client Access Portal login (https://authorize.courthousecomputersystems.com/login/hardywv) with plans: daily $5.00, monthly $50.00, 6 months $150.00, 1 year $200.00 (plus 5% service fee). The portal terms forbid bots, crawlers and any automated access. Index content not seen (behind login).'
+    mortgages:
+      name: Hardy County Clerk - Courthouse Computer Systems online search (subscription)
+      url: https://us4.courthousecomputersystems.com/HardyWV/
+      access: paid
+      note: Deeds of trust are recorded with the county clerk; same subscription site as deeds (contents behind login not seen).
+    judgments:
+      name: Hardy County Clerk - Courthouse Computer Systems online search (subscription)
+      url: https://us4.courthousecomputersystems.com/HardyWV/
+      access: paid
+      note: Judgment lien docket is kept by the county clerk; whether it is in this online index was not confirmed (behind paid login).
+  '54033':
+    name: Harrison County
+    deeds:
+      name: Harrison County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: https://lookup.harrisoncountywv.com/Default.aspx
+      access: free_search
+      note: Compiled Technologies IDX system; on 2026-12-11 the link redirected to a slider reCAPTCHA page ('Verify you are not a robot! Slide to verify'; the page says it was added because of scripting tools and DDoS attacks) before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    mortgages:
+      name: Harrison County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: https://lookup.harrisoncountywv.com/Default.aspx
+      access: free_search
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds. Compiled Technologies IDX system; on 2026-12-11 the link redirected to a slider reCAPTCHA page ('Verify you are not a robot! Slide to verify'; the page says it was added because of scripting tools and DDoS attacks) before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    judgments:
+      name: Harrison County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: https://lookup.harrisoncountywv.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket are indexed in other WV IDX systems under 'Liens'; not confirmed here. Compiled Technologies IDX system; on 2026-12-11 the link redirected to a slider reCAPTCHA page ('Verify you are not a robot! Slide to verify'; the page says it was added because of scripting tools and DDoS attacks) before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    note: Captcha gate in front of the clerk's search; recorded, not bypassed.
+  '54035':
+    name: Jackson County
+    deeds:
+      name: Jackson County Clerk - recorded documents not online
+      url: https://jacksoncountyclerkwv.com/records/
+      access: none_found
+      note: 'The clerk''s Records page says ''Jackson County''s Recorded Documents Are Not Available Online'': the clerk has prepared the records for online access, but authorization from the County Commission under W. Va. Code 39-1-11 is still needed. Indexes and records are available in the clerk''s record room (Ripley), and copies by request under W. Va. Code 29B-1-3.'
+    mortgages:
+      name: Jackson County Clerk - recorded documents not online
+      url: https://jacksoncountyclerkwv.com/records/
+      access: none_found
+      note: 'Same as deeds: not online pending County Commission authorization.'
+    note: 'Not on the Compiled Technologies county list. Court cases: statewide WVPASS (circuit) and magistrate search apply.'
+  '54037':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk - IDX Search (Compiled Technologies)
+      url: http://documents.jeffersoncountywv.org/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Misc Birth Death Marriage Minutes. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Jefferson County Clerk - IDX Search (Compiled Technologies)
+      url: http://documents.jeffersoncountywv.org/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Jefferson County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://documents.jeffersoncountywv.org/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54039':
+    name: Kanawha County
+    deeds:
+      name: Kanawha County Clerk - IDX Search (Compiled Technologies), account required
+      url: https://kanawhawv.compiled-technologies.com/Default.aspx
+      access: login
+      note: Compiled Technologies IDX system; redirected to an IDX Login page (username/password) on 2026-12-11. The clerk's office page (https://kanawha.us/county-clerks-office/) does not describe online access, an account application or fees; account terms not found.
+    mortgages:
+      name: Kanawha County Clerk - IDX Search (Compiled Technologies), account required
+      url: https://kanawhawv.compiled-technologies.com/Default.aspx
+      access: login
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds; same account-only access.
+    judgments:
+      name: Kanawha County Clerk - IDX Search (Compiled Technologies), account required
+      url: https://kanawhawv.compiled-technologies.com/Default.aspx
+      access: login
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket (Liens index in WV IDX systems; not confirmed behind this login); same account-only access.
+  '54041':
+    name: Lewis County
+    deeds:
+      name: Lewis County Clerk - IDX Search (Compiled Technologies)
+      url: http://inquiry.lewiscountywv.org/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary Miscellaneous Marriage Birth Death Assign. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Lewis County Clerk - IDX Search (Compiled Technologies)
+      url: http://inquiry.lewiscountywv.org/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Lewis County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://inquiry.lewiscountywv.org/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54043':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.62/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Lincoln County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.62/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Lincoln County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.206.62/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54045':
+    name: Logan County
+    deeds:
+      name: Logan County Clerk - IDX Search (Compiled Technologies)
+      url: https://loganwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Misc Ucc''s Marriage Births Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Logan County Clerk - IDX Search (Compiled Technologies)
+      url: https://loganwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Logan County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://loganwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: A 2015 GovTech article lists Logan and Boone (with Putnam) on a shared Cott Systems WV portal at that time; on 2026-12-11 Logan's clerk search is the Compiled Technologies IDX system below.
+  '54047':
+    name: McDowell County
+    deeds:
+      name: McDowell County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.46/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: McDowell County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.46/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: McDowell County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.206.46/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54049':
+    name: Marion County
+    deeds:
+      name: Marion County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.22/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Misc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Marion County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.22/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Marion County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.118.22/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54051':
+    name: Marshall County
+    deeds:
+      name: Marshall County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.225/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Births Marriages Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Marshall County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.225/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Marshall County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.117.225/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54053':
+    name: Mason County
+    deeds:
+      name: Mason County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.28/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc Marriage Birth Death Misc Chancery Oil & Gas. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Mason County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.28/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Mason County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.206.28/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: Index categories also include Chancery and Oil & Gas.
+  '54055':
+    name: Mercer County
+    deeds:
+      name: Mercer County Clerk - IDX Search (Compiled Technologies), account required
+      url: https://inquiry.mercerclerkwv.com/Default.aspx
+      access: login
+      note: Compiled Technologies IDX system; showed an IDX Login page (username/password) to automated fetching on 2026-12-11 (curl timed out; WebFetch saw the login form). The clerk's county page returned a bot-check page ('One moment, please...'). Account terms not found.
+    mortgages:
+      name: Mercer County Clerk - IDX Search (Compiled Technologies), account required
+      url: https://inquiry.mercerclerkwv.com/Default.aspx
+      access: login
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds; same account-only access.
+    judgments:
+      name: Mercer County Clerk - IDX Search (Compiled Technologies), account required
+      url: https://inquiry.mercerclerkwv.com/Default.aspx
+      access: login
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket (Liens index in WV IDX systems; not confirmed behind this login); same account-only access.
+  '54057':
+    name: Mineral County
+    deeds:
+      name: Mineral County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.112.118/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary Ucc''s Misc Marriages Vitals. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Mineral County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.112.118/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Mineral County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.112.118/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: The clerk's records page (https://www.mineralwv.gov/county-clerk-records/) lists deeds, releases, judgments, liens, abstracts, assignments and more as searchable online through this system.
+  '54059':
+    name: Mingo County
+    deeds:
+      name: Mingo County Clerk - IDX Search (Compiled Technologies)
+      url: https://mingowv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary Ucc''s Marriage Birth Death Misc. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Mingo County Clerk - IDX Search (Compiled Technologies)
+      url: https://mingowv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Mingo County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://mingowv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54061':
+    name: Monongalia County
+    deeds:
+      name: Monongalia County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: https://searchrecords.monongaliacountyclerk.com/Default.aspx
+      access: free_search
+      note: Compiled Technologies IDX system; on 2026-12-11 the link redirected to a slider reCAPTCHA page ('Verify you are not a robot! Slide to verify'; the page says it was added because of scripting tools and DDoS attacks) before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    mortgages:
+      name: Monongalia County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: https://searchrecords.monongaliacountyclerk.com/Default.aspx
+      access: free_search
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds. Compiled Technologies IDX system; on 2026-12-11 the link redirected to a slider reCAPTCHA page ('Verify you are not a robot! Slide to verify'; the page says it was added because of scripting tools and DDoS attacks) before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    judgments:
+      name: Monongalia County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: https://searchrecords.monongaliacountyclerk.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket are indexed in other WV IDX systems under 'Liens'; not confirmed here. Compiled Technologies IDX system; on 2026-12-11 the link redirected to a slider reCAPTCHA page ('Verify you are not a robot! Slide to verify'; the page says it was added because of scripting tools and DDoS attacks) before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    note: Captcha gate in front of the clerk's search; recorded, not bypassed. The repo already loads the Monongalia County Assessor's ParcelWeb sales listing (dated ownership history with sale price and deed book/page; source wv.monongalia.assessor.parcelweb, free public HTML search) and the assessor's ArcGIS parcels; those are assessor records, not the clerk's instrument index.
+  '54063':
+    name: Monroe County
+    deeds:
+      name: Monroe County Clerk - IDX Search (Compiled Technologies)
+      url: https://monroewv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Misc Estates Ucc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Monroe County Clerk - IDX Search (Compiled Technologies)
+      url: https://monroewv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Monroe County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://monroewv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: The clerk's Online Document Inquiry page (https://www.monroecountywv.gov/clerk/online-document-inquiry/159) says to search by last name then first name and click 'Image' (shown where the document has been scanned) to view it; unscanned documents need the hardback indexes in the record room.
+  '54065':
+    name: Morgan County
+    deeds:
+      name: Morgan County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.67/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Misc Estates Ucc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Morgan County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.67/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Morgan County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.118.67/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: The clerk's Online Records System agreement (effective 2017-11-01, linked from https://morgancountywv.gov/county-clerk/) says viewing documents is available to everyone, but remote printing needs a signed agreement and a $15.00/month minimum user fee, then $1.50 for the first two pages and $1.00 per page after.
+  '54067':
+    name: Nicholas County
+    deeds:
+      name: Nicholas County Clerk - IDX Search (Compiled Technologies)
+      url: https://nicholaswv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Miscellaneous Marriages Births Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Nicholas County Clerk - IDX Search (Compiled Technologies)
+      url: https://nicholaswv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Nicholas County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://nicholaswv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54069':
+    name: Ohio County
+    deeds:
+      name: Ohio County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.182/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Oil & Gas Birth Death Marriage. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Ohio County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.182/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Ohio County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.117.182/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: Index categories also include Oil & Gas.
+  '54071':
+    name: Pendleton County
+    deeds:
+      name: Pendleton County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.1/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Births Marriages Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Pendleton County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.118.1/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Pendleton County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.118.1/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: The clerk's page (https://pencowv.com/departments/county-clerk/) says records can be searched by book and page or by name, not all records are indexed by name yet, and 'Image' next to a document means it may be viewed and/or printed.
+  '54073':
+    name: Pleasants County
+    deeds:
+      name: Pleasants County Clerk - IDX Search (Compiled Technologies)
+      url: https://pleasantswv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Will / Misc Ucc''s Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Pleasants County Clerk - IDX Search (Compiled Technologies)
+      url: https://pleasantswv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Pleasants County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://pleasantswv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54075':
+    name: Pocahontas County
+    deeds:
+      name: Pocahontas County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.203.38/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Misc Estates Ucc Birth Marriage Death Commission Minutes. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Pocahontas County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.203.38/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Pocahontas County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.203.38/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54077':
+    name: Preston County
+    deeds:
+      name: Preston County Clerk - IDX Search (Compiled Technologies)
+      url: https://prestonwv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Misc Estates Other Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Preston County Clerk - IDX Search (Compiled Technologies)
+      url: https://prestonwv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Preston County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://prestonwv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: Reached through the clerk's Document Inquiry page (https://www.prestoncountyclerkwv.com/services/document-inquiry/), which has a disclaimer to acknowledge before entering.
+  '54079':
+    name: Putnam County
+    deeds:
+      name: Putnam County Clerk - Cott Systems RECORDhub
+      url: https://recordhub.cottsystems.com/Home/Index
+      access: login
+      note: The Putnam County Clerk's page (https://putnamcountywv.gov/county-clerk/) links 'Online Doc Search' to Cott Systems RECORDhub. RECORDhub needs a sign-up/login to search; its FAQ says some sites offer a no-cost search with limits and others require a purchased subscription to view, print or download. Putnam's plan and prices were not visible without logging in. A 2015 GovTech article on the Cott portal said deeds back to 1962 were online and printing cost $1.50 for the first two pages and $1.00 after.
+    mortgages:
+      name: Putnam County Clerk - Cott Systems RECORDhub
+      url: https://recordhub.cottsystems.com/Home/Index
+      access: login
+      note: Deeds of trust are recorded with the county clerk; same RECORDhub access as deeds (whether paid not confirmed).
+    judgments:
+      name: Putnam County Clerk - Cott Systems RECORDhub
+      url: https://recordhub.cottsystems.com/Home/Index
+      access: login
+      note: Judgment lien docket is kept by the county clerk; whether it is indexed in RECORDhub was not confirmed (behind login).
+    note: Putnam is not on the Compiled Technologies county list.
+  '54081':
+    name: Raleigh County
+    deeds:
+      name: Raleigh County Clerk - IDX Search (Compiled Technologies), account required
+      url: http://129.71.206.131/Default.aspx
+      access: login
+      note: Compiled Technologies IDX system; redirected to an IDX Login page (username/password) on 2026-12-11. The clerk's site (https://raleighcountyclerk.com/) does not describe online access or fees; account terms not found.
+    mortgages:
+      name: Raleigh County Clerk - IDX Search (Compiled Technologies), account required
+      url: http://129.71.206.131/Default.aspx
+      access: login
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds; same account-only access.
+    judgments:
+      name: Raleigh County Clerk - IDX Search (Compiled Technologies), account required
+      url: http://129.71.206.131/Default.aspx
+      access: login
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket (Liens index in WV IDX systems; not confirmed behind this login); same account-only access.
+  '54083':
+    name: Randolph County
+    deeds:
+      name: Randolph County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.90/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Randolph County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.117.90/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Randolph County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.117.90/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54085':
+    name: Ritchie County
+    deeds:
+      name: Ritchie County Clerk - IDX Search (Compiled Technologies)
+      url: https://ritchiewvidx.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Misc Fiduciary Vitals Marriages. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Ritchie County Clerk - IDX Search (Compiled Technologies)
+      url: https://ritchiewvidx.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Ritchie County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://ritchiewvidx.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54087':
+    name: Roane County
+    deeds:
+      name: Roane County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.30/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary Ucc''s Marriages Births Deaths Misc. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Roane County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.30/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Roane County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.205.30/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54089':
+    name: Summers County
+    deeds:
+      name: Summers County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.41/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Misc Estates Ucc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Summers County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.206.41/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Summers County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.206.41/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: The clerk's page (https://www.summerscountywv.gov/countyclerk) says an 'Image' link appears next to scanned documents, which may be viewed and printed.
+  '54091':
+    name: Taylor County
+    deeds:
+      name: Taylor County Clerk - IDX Search (Compiled Technologies)
+      url: https://taylorwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Wills / Misc Ucc''s Marriages Births Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Taylor County Clerk - IDX Search (Compiled Technologies)
+      url: https://taylorwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Taylor County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://taylorwv.compiled-technologies.com/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54093':
+    name: Tucker County
+    deeds:
+      name: Tucker County Clerk - IDX Search (Compiled Technologies)
+      url: http://50.21.77.9/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Misc Ucc''s Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Tucker County Clerk - IDX Search (Compiled Technologies)
+      url: http://50.21.77.9/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Tucker County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://50.21.77.9/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54095':
+    name: Tyler County
+    deeds:
+      name: Tyler County Clerk - IDX Search (Compiled Technologies)
+      url: https://tylerwv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Miscellaneous Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Tyler County Clerk - IDX Search (Compiled Technologies)
+      url: https://tylerwv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Tyler County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://tylerwv.compiled-technologies.com/IDXSearch/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54097':
+    name: Upshur County
+    deeds:
+      name: Upshur County Clerk - IDX Search (Compiled Technologies)
+      url: http://inquiry.upshurcounty.org/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Upshur County Clerk - IDX Search (Compiled Technologies)
+      url: http://inquiry.upshurcounty.org/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Upshur County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://inquiry.upshurcounty.org/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54099':
+    name: Wayne County
+    deeds:
+      name: Wayne County Clerk - IDX Search (Compiled Technologies)
+      url: http://www.waynecountywv.us/IDXSearch/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Will / Misc Ucc Marriage Birth Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Wayne County Clerk - IDX Search (Compiled Technologies)
+      url: http://www.waynecountywv.us/IDXSearch/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Wayne County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://www.waynecountywv.us/IDXSearch/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54101':
+    name: Webster County
+    deeds:
+      name: Webster County Clerk - no online index found
+      access: none_found
+      note: The clerk's page on webstercounty.wv.gov lists no online search; no clerk instrument search found. Not on the Compiled Technologies county list (2026-12-11) or NETR Online's county page. A commercial chain-of-title site (wvrecordsearch.com) lists the county but is not the source of record.
+    mortgages:
+      name: Webster County Clerk - no online index found
+      access: none_found
+      note: Deeds of trust are recorded with the county clerk; nothing online found (see deeds).
+    note: 'Judgment lien docket is at the county clerk (in person); court cases: statewide WVPASS (circuit) and magistrate search apply.'
+  '54103':
+    name: Wetzel County
+    deeds:
+      name: Wetzel County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: http://www.wetzelcountywv.us/WEBInquiry/Default.aspx
+      access: free_search
+      note: Compiled Technologies IDX system; on 2026-12-11 the link redirected to a typed-code reCAPTCHA page ('Type the code shown') before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    mortgages:
+      name: Wetzel County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: http://www.wetzelcountywv.us/WEBInquiry/Default.aspx
+      access: free_search
+      note: Deeds of trust are recorded with the county clerk in the same index as deeds. Compiled Technologies IDX system; on 2026-12-11 the link redirected to a typed-code reCAPTCHA page ('Type the code shown') before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    judgments:
+      name: Wetzel County Clerk - IDX Search (Compiled Technologies), captcha-gated
+      url: http://www.wetzelcountywv.us/WEBInquiry/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the clerk's judgment lien docket are indexed in other WV IDX systems under 'Liens'; not confirmed here. Compiled Technologies IDX system; on 2026-12-11 the link redirected to a typed-code reCAPTCHA page ('Type the code shown') before any search page. The captcha was not passed, so the index categories and image terms behind it were not confirmed; access is assumed free (no login prompt seen) but unconfirmed.
+    note: Captcha gate in front of the clerk's search; recorded, not bypassed.
+  '54105':
+    name: Wirt County
+    deeds:
+      name: Wirt County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.87/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Fiduciary / Misc Ucc''s Marriages Births Deaths. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Wirt County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.87/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Wirt County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.205.87/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), abstract of execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+  '54107':
+    name: Wood County
+    deeds:
+      name: Wood County Clerk - IDX Search (Compiled Technologies)
+      url: https://inquiries.woodcountywv.com/legacywebinquiry/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Will / Misc Ucc Marriage Birth Death Misc. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Wood County Clerk - IDX Search (Compiled Technologies)
+      url: https://inquiries.woodcountywv.com/legacywebinquiry/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Wood County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: https://inquiries.woodcountywv.com/legacywebinquiry/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment lien, judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
+    note: Link from the vendor list is the 'legacywebinquiry' path; the host root (https://inquiries.woodcountywv.com/) returned HTTP 403 on 2026-12-11, so whether a newer Wood County inquiry system exists was not confirmed.
+  '54109':
+    name: Wyoming County
+    deeds:
+      name: Wyoming County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.79/Default.aspx
+      access: free_search
+      note: 'Compiled Technologies IDX Search, free public index (search page loaded without login on 2026-12-11; a search was not run by automated fetching). Index categories shown: Deeds Liens Estates Ucc''s Misc Birth Marriage Death. Name search (grantor/grantee) with date range, document-type and book filters; result grids offer per-search export to PDF/Excel/CSV, not a bulk download. ''Image'' links appear for scanned documents (images and printing terms vary by county; some clerks bill remote printing). Data depth not confirmed (the date picker''s default start is not a coverage date).'
+    mortgages:
+      name: Wyoming County Clerk - IDX Search (Compiled Technologies)
+      url: http://129.71.205.79/Default.aspx
+      access: free_search
+      note: Deeds of trust (trust deeds) and releases are in the same IDX index as deeds (document-type list includes deed of trust / trust deed entries). Same free index search; no bulk download.
+    judgments:
+      name: Wyoming County Clerk - IDX Search, Liens index (judgment lien docket)
+      url: http://129.71.205.79/Default.aspx
+      access: free_search
+      note: Abstracts of judgment docketed in the county clerk's judgment lien docket are in the IDX 'Liens' index (creditor/debtor names); document types seen include judgment (JUDGMENT/JUDGEMENT), execution, lis pendens. Free index search, one name at a time. The court case itself is in the statewide WVPASS (login) or magistrate search.
