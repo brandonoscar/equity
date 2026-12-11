@@ -1,0 +1,1081 @@
+state: NE
+checked_on: 2026-12-11
+note: 'Nebraska has 93 counties. Deeds, mortgages and trust deeds are recorded with each county''s Register of Deeds (in small counties the County Clerk is ex officio Register of Deeds); there is no statewide recording index. 61 counties put their index on Nebraska Deeds Online (nebraskadeedsonline.us, MIPS Inc.), a free name/legal-description search with no login (one county at a time, no bulk download); others use Fidlar Laredo/Tapestry (Buffalo, Custer: paid), CIC eSearch (Lincoln: paid), a subscription system (Douglas, Dodge), Tyler (Lancaster: free index), the county''s own RODLookup (Sarpy: free) or gWorks (Otoe); about 24 small counties have no online search. Civil cases of all 93 county and district courts are in one statewide system, Nebraska JUSTICE, which is pay-per-use (no free online search; free only at courthouse kiosks and some law libraries). Under Neb. Rev. Stat. 25-1504 a district court judgment binds the debtor''s lands in the county where it is entered from the day it is rendered, i.e. entered on the judgment index; lands in other counties are bound only when seized in execution (page read 2026-12-11; transcript-filing rules for county court and out-of-county judgments not re-read). Judgment liens are therefore in the court''s judgment index (JUSTICE), not the Register of Deeds. The Nebraska Department of Revenue Property Assessment Division keeps a state sales file built from Real Estate Transfer Statements (Form 521), available on request for appraisal, assessment or equalization use per its regulations (Title 350 ch. 12); no free public download was found, and it is a sales file, not the record of deeds. No free_bulk source was found for deeds, mortgages or judgments. Sites that blocked automated fetching on 2026-12-11: nebraska.gov/justice subscriber pages (HTTP 401, login), registerofdeeds.douglascounty-ne.gov (403), otoe.gworks.com (403), registerofdeeds.com (503); several small-county sites were unreachable.'
+statewide:
+  judgments:
+    name: Nebraska JUSTICE - trial court case search (all 93 county and district courts)
+    url: https://www.nebraska.gov/justicecc/ccname.cgi
+    access: paid
+    note: 'One-time party-name search: $17 per search (charged even with no results), up to 30 records, images of documents filed after 2008-04-16 included (search page fetched 2026-12-11). Subscriber accounts (https://www.nebraska.gov/subscriber/, annual fee $100 per the Judicial Branch eServices page): free list searches by party, court, case type, county or year, then $2.00 per case "Details" view; $2 judgment-date search (https://www.nebraska.gov/courts/jcs/index.cgi) and case-number search; these pages returned HTTP 401 (login) to automated fetching. Bulk options are paid: Trial Court Case Searches Bulk Subscription $1,000/month (up to 20,000 cases), Trial Court Record Index $1,200/month (new cases) or $2,000/month (statewide case index), per the subscriber page fetched 2026-12-11 (pricing changed 2026-01-01). Case records include register of actions and judgments assessed and paid. Free access only at courthouse public kiosks and some law libraries (Judicial Branch eServices page https://nebraskajudicial.gov/e-services/case-information-eservices). Judgment liens on land arise from entry on the district court judgment index (Neb. Rev. Stat. 25-1504), so this index is also where judgment liens are found. Federal judgments (D. Neb.) are in PACER, not covered here.'
+counties:
+  '31001':
+    name: Adams County
+    deeds:
+      name: Adams County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=14
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Adams County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=14
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31003':
+    name: Antelope County
+    deeds:
+      name: Antelope County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=26
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2005-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Antelope County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=26
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31005':
+    name: Arthur County
+    deeds:
+      name: Arthur County Register of Deeds
+      access: none_found
+      note: NETR Online lists only the county website (no online data); the county Register of Deeds page (arthurcounty.nebraska.gov/content/register-deeds) returned 404 on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Arthur County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31007':
+    name: Banner County
+    deeds:
+      name: Banner County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=85
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1996-01-03; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Banner County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=85
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31009':
+    name: Blaine County
+    deeds:
+      name: Blaine County Register of Deeds
+      access: none_found
+      note: County site (blainecounty.nebraska.gov, Online Services page) fetched 2026-12-11 lists no deed search; NETR Online lists website only; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Blaine County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31011':
+    name: Boone County
+    deeds:
+      name: Boone County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=23
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2009-01-05; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Boone County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=23
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31013':
+    name: Box Butte County
+    deeds:
+      name: Box Butte County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=65
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Box Butte County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=65
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31015':
+    name: Boyd County
+    deeds:
+      name: Boyd County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=63
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Boyd County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=63
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31017':
+    name: Brown County
+    deeds:
+      name: Brown County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=75
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2008-12-17; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Brown County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=75
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31019':
+    name: Buffalo County
+    deeds:
+      name: Buffalo County Register of Deeds - Fidlar Laredo / Tapestry
+      url: https://buffalocounty.ne.gov/DEEDS-RECORDS-ONLINE
+      access: paid
+      note: 'County page fetched 2026-12-11: Laredo Anywhere subscription ($75/month for 250 minutes up to $450/month unlimited; account from the Register of Deeds) or Tapestry Eon pay-per-search ($8.95 per search, $1.00 per printed page, fees effective 2026-07-01; https://landrecords.com). No free search found. Date coverage not stated.'
+    mortgages:
+      name: Buffalo County Register of Deeds - Fidlar Laredo / Tapestry
+      url: https://buffalocounty.ne.gov/DEEDS-RECORDS-ONLINE
+      access: paid
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31021':
+    name: Burt County
+    deeds:
+      name: Burt County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=31
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2000-01-26; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Burt County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=31
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31023':
+    name: Butler County
+    deeds:
+      name: Butler County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=25
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Butler County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=25
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31025':
+    name: Cass County
+    deeds:
+      name: Cass County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=20
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1936-10-28; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Cass County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=20
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31027':
+    name: Cedar County
+    deeds:
+      name: Cedar County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=13
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2004-01-02; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Cedar County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=13
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31029':
+    name: Chase County
+    deeds:
+      name: Chase County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=72
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2021-07-10; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Chase County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=72
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31031':
+    name: Cherry County
+    deeds:
+      name: Cherry County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (cherrycountyne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search (the site template links Nebraska Deeds Online in its menu, but this county is not one of that site's participating counties); the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Cherry County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31033':
+    name: Cheyenne County
+    deeds:
+      name: Cheyenne County Register of Deeds
+      access: none_found
+      note: County site (cheyennecounty.nebraska.gov, Online Services page) fetched 2026-12-11 lists no deed search; NETR Online lists website only; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Cheyenne County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31035':
+    name: Clay County
+    deeds:
+      name: Clay County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=30
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1973-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Clay County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=30
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31037':
+    name: Colfax County
+    deeds:
+      name: Colfax County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=43
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Colfax County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=43
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31039':
+    name: Cuming County
+    deeds:
+      name: Cuming County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=24
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2001-06-10; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Cuming County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=24
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31041':
+    name: Custer County
+    deeds:
+      name: Custer County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login
+      access: paid
+      note: County Register of Deeds page (custercountyne.gov/register-of-deeds/) links "Land Records" to Fidlar Tapestry Eon (login/pay per search; Buffalo County lists Tapestry at $8.95 per search). The same page also links Nebraska Deeds Online, but Custer is not in that site's county list (its old county URL redirects to the county picker). Date coverage not stated.
+    mortgages:
+      name: Custer County Register of Deeds - Fidlar Tapestry
+      url: https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/login
+      access: paid
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31043':
+    name: Dakota County
+    deeds:
+      name: Dakota County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=70
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2002-03-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Dakota County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=70
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31045':
+    name: Dawes County
+    deeds:
+      name: Dawes County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=69
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2007-01-03; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Dawes County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=69
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31047':
+    name: Dawson County
+    deeds:
+      name: Dawson County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=18
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1999-03-15; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Dawson County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=18
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31049':
+    name: Deuel County
+    deeds:
+      name: Deuel County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (deuelcountyne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search; the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Deuel County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31051':
+    name: Dixon County
+    deeds:
+      name: Dixon County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (dixoncountyne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search (the site template links Nebraska Deeds Online in its menu, but this county is not one of that site's participating counties); the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Dixon County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31053':
+    name: Dodge County
+    deeds:
+      name: Dodge County Register of Deeds - registerofdeeds.com
+      url: http://www.registerofdeeds.com/
+      access: paid
+      note: The county Register of Deeds page (dodgecounty.nebraska.gov/register-of-deeds) links www.registerofdeeds.com; NETR Online lists it as "By Subscription Only". That site returned HTTP 503 to automated fetching on 2026-12-11, so price, terms and coverage were not confirmed.
+    mortgages:
+      name: Dodge County Register of Deeds - registerofdeeds.com
+      url: http://www.registerofdeeds.com/
+      access: paid
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31055':
+    name: Douglas County
+    deeds:
+      name: Douglas County Register of Deeds - LandmarkWeb official records search
+      url: https://landmarkweb.douglascounty-ne.gov/LandmarkWeb
+      access: paid
+      note: Pioneer Technology LandmarkWeb with Log On; the conditions of release say data is available only by permission of the Douglas County Assessor/Register of Deeds. NETR Online lists the Register of Deeds online records as "By Subscription Only" (dcregisterofdeeds.org/premium-services, which redirects to registerofdeeds.douglascounty-ne.gov/record-search-subscription-information/; that page returned HTTP 403 to automated fetching on 2026-12-11, so prices were not confirmed). Whether any anonymous index search exists (an "Index Book Search" for pre-1989 addition books is linked) was not confirmed. No bulk download found.
+    mortgages:
+      name: Douglas County Register of Deeds - LandmarkWeb official records search
+      url: https://landmarkweb.douglascounty-ne.gov/LandmarkWeb
+      access: paid
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31057':
+    name: Dundy County
+    deeds:
+      name: Dundy County Register of Deeds
+      access: none_found
+      note: NETR Online lists only the county website (no online data); the county site (dundycounty.nebraska.gov) could not be reached on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Dundy County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31059':
+    name: Fillmore County
+    deeds:
+      name: Fillmore County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=34
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2001-01-02; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Fillmore County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=34
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31061':
+    name: Franklin County
+    deeds:
+      name: Franklin County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (franklincountyne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search (the site template links Nebraska Deeds Online in its menu, but this county is not one of that site's participating counties); the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Franklin County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31063':
+    name: Frontier County
+    deeds:
+      name: Frontier County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=60
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Frontier County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=60
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31065':
+    name: Furnas County
+    deeds:
+      name: Furnas County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=38
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2020-10-23; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Furnas County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=38
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+    note: NETR Online still lists only the county website, but Furnas is live on Nebraska Deeds Online (index from 2020-10-23, archive link for older records).
+  '31067':
+    name: Gage County
+    deeds:
+      name: Gage County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=3
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1997-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Gage County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=3
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31069':
+    name: Garden County
+    deeds:
+      name: Garden County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=77
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2007-01-08; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Garden County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=77
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31071':
+    name: Garfield County
+    deeds:
+      name: Garfield County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=83
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1998-10-05; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Garfield County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=83
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31073':
+    name: Gosper County
+    deeds:
+      name: Gosper County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=73
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2005-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Gosper County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=73
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31075':
+    name: Grant County
+    deeds:
+      name: Grant County Register of Deeds
+      access: none_found
+      note: NETR Online lists no online link for the Register of Deeds; the county site (grantcounty.nebraska.gov) could not be reached on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Grant County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31077':
+    name: Greeley County
+    deeds:
+      name: Greeley County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=62
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Greeley County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=62
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31079':
+    name: Hall County
+    deeds:
+      name: Hall County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=8
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1988-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Hall County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=8
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+    note: Nebraska Deeds Online carries Hall from 1988-01-01; the Hall County DeedSifter site (https://deeds.hallcountyne.gov/, linked from the MIPS page for older records) has public instrument-number, book/page, grantor/grantee and numerical (section-township-range) indexes with some document images (index dropdowns from 1867 to 1988); no fee or login stated.
+  '31081':
+    name: Hamilton County
+    deeds:
+      name: Hamilton County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=28
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2004-06-30; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Hamilton County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=28
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31083':
+    name: Harlan County
+    deeds:
+      name: Harlan County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=51
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1961-05-05; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Harlan County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=51
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31085':
+    name: Hayes County
+    deeds:
+      name: Hayes County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (hayescounty.ne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search; the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Hayes County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31087':
+    name: Hitchcock County
+    deeds:
+      name: Hitchcock County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=67
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Hitchcock County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=67
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31089':
+    name: Holt County
+    deeds:
+      name: Holt County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (holtcounty.nebraska.gov/about/county-register-deeds) and Online Services page fetched 2026-12-11 list fees and forms but no online document search; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Holt County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31091':
+    name: Hooker County
+    deeds:
+      name: Hooker County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (hookercountyne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search (the site template links Nebraska Deeds Online in its menu, but this county is not one of that site's participating counties); the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Hooker County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31093':
+    name: Howard County
+    deeds:
+      name: Howard County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=49
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Howard County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=49
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31095':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=33
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2007-01-16; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Jefferson County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=33
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31097':
+    name: Johnson County
+    deeds:
+      name: Johnson County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=57
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Johnson County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=57
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31099':
+    name: Kearney County
+    deeds:
+      name: Kearney County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=52
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2011-07-07; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Kearney County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=52
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31101':
+    name: Keith County
+    deeds:
+      name: Keith County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=68
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Keith County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=68
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31103':
+    name: Keya Paha County
+    deeds:
+      name: Keya Paha County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (keyapahacountyne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search; the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Keya Paha County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31105':
+    name: Kimball County
+    deeds:
+      name: Kimball County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (kimballcountyne.gov) fetched 2026-12-11 says the Clerk's office does not do searches of the records (hire an abstractor) and links no online search; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Kimball County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31107':
+    name: Knox County
+    deeds:
+      name: Knox County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=12
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1989-01-11; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Knox County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=12
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31109':
+    name: Lancaster County
+    deeds:
+      name: Lancaster County Register of Deeds - Tyler recorder search
+      url: https://lancastercountyne-recorder.tylerhost.net/lancasterrecorder/web/
+      access: free_search
+      note: 'Public index search (Tyler) fetched 2026-12-11: electronic index and PDF images for documents filed on or after 1987-06-19; earlier records in handwritten index books and microfilm at the office (a "Pre-1987 Images" link points to another site, not checked). The page says online access to images is restricted to registered users (registration form linked; no fee stated, so images may be login). Whether index searching itself needs an account was not stated. No bulk download found.'
+    mortgages:
+      name: Lancaster County Register of Deeds - Tyler recorder search
+      url: https://lancastercountyne-recorder.tylerhost.net/lancasterrecorder/web/
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31111':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Register of Deeds - eSearch (CIC)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'County page (lincolncountyne.gov/deeds/) fetched 2026-12-11: online search costs $20.00 for 24 hours or $50.00 for a month, no charge to print copies. A separate free Laserfiche "Genealogy Search" portal is linked (https://portal.laserfiche.com/Portal/browse.aspx?id=6624&repo=r-8d24990a; coverage not stated). Online date coverage not stated.'
+    mortgages:
+      name: Lincoln County Register of Deeds - eSearch (CIC)
+      url: https://esearch.cichosting.com/
+      access: paid
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31113':
+    name: Logan County
+    deeds:
+      name: Logan County Register of Deeds
+      access: none_found
+      note: NETR Online lists only a courthouse information page (stapleton-ne.com) with no online data; the county site (logancounty.nebraska.gov) could not be reached on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Logan County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31115':
+    name: Loup County
+    deeds:
+      name: Loup County Register of Deeds
+      access: none_found
+      note: County site (loupcounty.nebraska.gov, Online Services page) fetched 2026-12-11 lists no deed search; NETR Online lists website only; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Loup County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31117':
+    name: McPherson County
+    deeds:
+      name: McPherson County Register of Deeds
+      access: none_found
+      note: NETR Online lists no online link for the Register of Deeds; the county site (mcphersoncounty.nebraska.gov) could not be reached on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: McPherson County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31119':
+    name: Madison County
+    deeds:
+      name: Madison County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=7
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2005-09-08; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Madison County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=7
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31121':
+    name: Merrick County
+    deeds:
+      name: Merrick County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=46
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2005-10-03; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Merrick County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=46
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31123':
+    name: Morrill County
+    deeds:
+      name: Morrill County Register of Deeds
+      access: none_found
+      note: NETR Online lists only the county website (no online data); the county site (morrillcountyne.gov) could not be reached on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Morrill County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31125':
+    name: Nance County
+    deeds:
+      name: Nance County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=58
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2011-01-17; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Nance County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=58
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31127':
+    name: Nemaha County
+    deeds:
+      name: Nemaha County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=44
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Nemaha County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=44
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31129':
+    name: Nuckolls County
+    deeds:
+      name: Nuckolls County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=42
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1993-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Nuckolls County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=42
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+    note: The Nebraska Deeds Online county page shows no valid "records last updated" date (other counties show early December 2026), so currency was not confirmed.
+  '31131':
+    name: Otoe County
+    deeds:
+      name: Otoe County Register of Deeds - gWorks online document search
+      url: https://otoe.gworks.com/?t=deeds/
+      access: free_search
+      note: The county Register of Deeds page (otoecountyne.gov/departments/register_of_deeds/register_of_deeds.php) links "Online Document Search" to this gWorks page; NETR Online lists it as "Go to Data Online" (not subscription). otoe.gworks.com returned HTTP 403 to automated fetching on 2026-12-11, so free/no-login status, search fields and coverage were NOT confirmed.
+    mortgages:
+      name: Otoe County Register of Deeds - gWorks online document search
+      url: https://otoe.gworks.com/?t=deeds/
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31133':
+    name: Pawnee County
+    deeds:
+      name: Pawnee County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=54
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2000-01-03; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Pawnee County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=54
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31135':
+    name: Perkins County
+    deeds:
+      name: Perkins County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=74
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2004-01-02; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Perkins County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=74
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31137':
+    name: Phelps County
+    deeds:
+      name: Phelps County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=37
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Phelps County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=37
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31139':
+    name: Pierce County
+    deeds:
+      name: Pierce County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=40
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2004-12-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Pierce County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=40
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31141':
+    name: Platte County
+    deeds:
+      name: Platte County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=10
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2003-10-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Platte County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=10
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31143':
+    name: Polk County
+    deeds:
+      name: Polk County Register of Deeds
+      access: none_found
+      note: County site (polkcounty.ne.gov) fetched 2026-12-11 links no deed search (the deeds page NETR lists returned 404); NETR Online lists website only; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Polk County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31145':
+    name: Red Willow County
+    deeds:
+      name: Red Willow County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=48
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1993-01-01; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Red Willow County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=48
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31147':
+    name: Richardson County
+    deeds:
+      name: Richardson County Register of Deeds
+      access: none_found
+      note: County Register of Deeds page (richardsoncounty.ne.gov/register-of-deeds/) fetched 2026-12-11 lists office hours, contacts and recording fees but no online document search; the county is not in the Nebraska Deeds Online (MIPS) county list. Records by visit or request to the office.
+    mortgages:
+      name: Richardson County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31149':
+    name: Rock County
+    deeds:
+      name: Rock County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=81
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1985-01-03; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Rock County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=81
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31151':
+    name: Saline County
+    deeds:
+      name: Saline County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=22
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2009-06-24; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Saline County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=22
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31153':
+    name: Sarpy County
+    deeds:
+      name: Sarpy County Register of Deeds - RODLookup
+      url: https://apps.sarpy.gov/RODLookup/default.aspx
+      access: free_search
+      note: 'Free public search fetched 2026-12-11 (no login seen): Daily Filings (by begin/end recording date), instrument number, grantor/grantee name and subdivision searches, plus historical book images and a grantor/grantee index for 1857-1990. The page showed "Indexed Thru: 3/11/2026" and "Imaged Thru: 3/11/2026" on 2026-12-11 (possibly stale or not updated). The date-range Daily Filings search is the closest to a bulk feed but is a search page, not a download. No bulk download found.'
+    mortgages:
+      name: Sarpy County Register of Deeds - RODLookup
+      url: https://apps.sarpy.gov/RODLookup/default.aspx
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31155':
+    name: Saunders County
+    deeds:
+      name: Saunders County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=6
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1991-08-04; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Saunders County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=6
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31157':
+    name: Scotts Bluff County
+    deeds:
+      name: Scotts Bluff County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=21
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Scotts Bluff County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=21
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31159':
+    name: Seward County
+    deeds:
+      name: Seward County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=16
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2007-10-04; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Seward County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=16
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31161':
+    name: Sheridan County
+    deeds:
+      name: Sheridan County Register of Deeds
+      access: none_found
+      note: NETR Online lists no online link for the Clerk/Register of Deeds; the county site (sheridancounty.nebraska.gov) could not be reached on 2026-12-11. No online search found; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Sheridan County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31163':
+    name: Sherman County
+    deeds:
+      name: Sherman County Register of Deeds
+      access: none_found
+      note: County site (shermancounty.nebraska.gov, Online Services page) fetched 2026-12-11 lists only a document recording PDF for the Clerk/Register of Deeds, no online search; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Sherman County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31165':
+    name: Sioux County
+    deeds:
+      name: Sioux County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=80
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Sioux County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=80
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31167':
+    name: Stanton County
+    deeds:
+      name: Stanton County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=53
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1912-07-03; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Stanton County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=53
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31169':
+    name: Thayer County
+    deeds:
+      name: Thayer County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=32
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1900-06-25; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Thayer County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=32
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31171':
+    name: Thomas County
+    deeds:
+      name: Thomas County Register of Deeds
+      access: none_found
+      note: County site (thomascountynebraska.us) fetched 2026-12-11 lists online services (voter registration, court fines, property taxes) but no deed search; not in the Nebraska Deeds Online county list.
+    mortgages:
+      name: Thomas County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31173':
+    name: Thurston County
+    deeds:
+      name: Thurston County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=55
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Thurston County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=55
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31175':
+    name: Valley County
+    deeds:
+      name: Valley County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=47
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2023-04-11; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Valley County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=47
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31177':
+    name: Washington County
+    deeds:
+      name: Washington County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=29
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1992-02-05; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Washington County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=29
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31179':
+    name: Wayne County
+    deeds:
+      name: Wayne County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=27
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 1998-03-05; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Wayne County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=27
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31181':
+    name: Webster County
+    deeds:
+      name: Webster County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=45
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. No start date or archive link shown on the county page. Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: Webster County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=45
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
+  '31183':
+    name: Wheeler County
+    deeds:
+      name: Wheeler County Register of Deeds
+      access: none_found
+      note: County site (wheelercounty.ne.gov) fetched 2026-12-11 shows no online document search (its menu links Nebraska Deeds Online generically, but Wheeler is not one of that site's participating counties).
+    mortgages:
+      name: Wheeler County Register of Deeds
+      access: none_found
+      note: Mortgages are recorded with the Register of Deeds in the same index as deeds; no online search found.
+  '31185':
+    name: York County
+    deeds:
+      name: York County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=17
+      access: free_search
+      note: 'Nebraska Deeds Online (MIPS Inc.): free public grantor/grantee name and property (legal description) search; the site says index fields (instrument, date, type, grantor, grantee, legal description) are free to view and a PDF image icon shows where the record was scanned (whether image viewing is free was not confirmed). No login seen. Main index starts 2003-06-04; the county page links an archive search for older records (archive coverage not stated). Search page fetched 2026-12-11. No bulk download found.'
+    mortgages:
+      name: York County Register of Deeds - Nebraska Deeds Online (MIPS)
+      url: https://www.nebraskadeedsonline.us/search.aspx?county=17
+      access: free_search
+      note: 'Same index as deeds: mortgages and trust deeds are recorded with the Register of Deeds. Same access terms.'
