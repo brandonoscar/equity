@@ -84,3 +84,44 @@ nj.union.recorder_index:
   max_searches_per_day: 450
   results_per_page: 100
   max_pages_per_search: 10
+# Texas county clerk official public records indexes on Tyler Technologies Self-Service
+# (src/equity/adapters/tyler_selfservice.py, one config per county in config/recorders/).
+# min_interval_s: seconds between requests to the county's tylerhost.net site (the adapter
+# refuses anything under 2). A day costs 3 requests to open the session (once), one search
+# post, one request per 100 results and one per release / assignment / modification.
+
+tx.aransas.recorder_index:
+  min_interval_s: 3.0
+
+tx.burnet.recorder_index:
+  min_interval_s: 3.0
+
+tx.calhoun.recorder_index:
+  min_interval_s: 3.0
+
+tx.carson.recorder_index:
+  min_interval_s: 3.0
+
+tx.colorado.recorder_index:
+  min_interval_s: 3.0
+
+tx.dallam.recorder_index:
+  min_interval_s: 3.0
+
+tx.delta.recorder_index:
+  min_interval_s: 3.0
+
+tx.donley.recorder_index:
+  min_interval_s: 3.0
+
+tx.mclennan.recorder_index:
+  min_interval_s: 3.0
+
+tx.somervell.recorder_index:
+  min_interval_s: 3.0
+
+tx.taylor.recorder_index:
+  min_interval_s: 3.0
+
+tx.williamson.recorder_index:
+  min_interval_s: 3.0

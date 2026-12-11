@@ -80,6 +80,18 @@ sources:
   ky.fayette.recorder_daily_notebook: recorded_judgment_or_lien
   ky.fayette.recorder_index: recorded_judgment_or_lien
   nj.union.recorder_index: recorded_judgment_or_lien
+  tx.aransas.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.burnet.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.calhoun.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.carson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.colorado.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.dallam.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.delta.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.donley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.mclennan.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.somervell.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.taylor.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.williamson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   ct.sots.liens: recorded_judgment_or_lien
   # administrative hearings and orders
   ny.nyc.oath.judgments: administrative_judgment
