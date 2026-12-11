@@ -1,0 +1,255 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 7,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CC356E LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DC1907",
+      "TESTOWNER A401F0"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 02:04 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOCC163154",
+   "number": "25-0512",
+   "related": null,
+   "stamp": null,
+   "volref": "V: 414 P: 693"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DC1907",
+      "TESTOWNER A401F0"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 538A79",
+      "TESTOWNER 3B276D",
+      "TESTOWNER 96DDB1"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:59 PM"
+     ]
+    }
+   },
+   "desc": "GENERAL WARRANTY DEED",
+   "docid": "DOCC163153",
+   "number": "25-0511",
+   "related": null,
+   "stamp": null,
+   "volref": "V: 414 P: 690"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 511448 INC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3F1AAC",
+      "TESTOWNER A1400F"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 01:33 PM"
+     ]
+    }
+   },
+   "desc": "DEED IN LIEU OF FORECLOSURE",
+   "docid": "DOCC163152",
+   "number": "25-0510",
+   "related": null,
+   "stamp": null,
+   "volref": "V: 414 P: 685"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5B1D30 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 7A2883",
+      "TESTOWNER 1AB906"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:49 AM"
+     ]
+    }
+   },
+   "desc": "CERTIFIED STATEMENT OF TRANSFER OF TAX LIEN",
+   "docid": "DOCC163151",
+   "number": "25-0509",
+   "related": null,
+   "stamp": null,
+   "volref": "V: 414 P: 683"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 11C3A1",
+      "TESTOWNER BBED11"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER CC0B58 INC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:46 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN",
+   "docid": "DOCC163150",
+   "number": "25-0508",
+   "related": [],
+   "stamp": null,
+   "volref": "V: 414 P: 681"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E57676 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER C98405",
+      "TESTOWNER 327B74",
+      "TESTOWNER 0C60CC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:42 AM"
+     ]
+    }
+   },
+   "desc": "CORPORATION ASSIGN DT",
+   "docid": "DOCC163149",
+   "number": "25-0507",
+   "related": [],
+   "stamp": null,
+   "volref": "V: 414 P: 680"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 0E7934"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2026D8",
+      "TESTOWNER F6CAAE"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 11:38 AM"
+     ]
+    }
+   },
+   "desc": "CASH WARRANTY DEED",
+   "docid": "DOCC163148",
+   "number": "25-0506",
+   "related": null,
+   "stamp": null,
+   "volref": "V: 414 P: 677"
+  }
+ ],
+ "search_id": "DOCSEARCH144S1",
+ "total": 7
+}

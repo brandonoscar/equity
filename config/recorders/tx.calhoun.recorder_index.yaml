@@ -1,0 +1,175 @@
+# Calhoun County, Texas: County Clerk official public records index on Tyler Technologies
+# Self-Service (https://calhouncountytx-web.tylerhost.net/web/, version 2025.1.17 on 2026-12-10).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search with Recording Date = that day, read every result page (100
+# rows a page; 16 documents on 2026-12-01; no result cap seen: a two-month McLennan search
+# returned 61 pages), and for releases, assignments, modifications, extensions, subordinations and
+# trustee substitutions read the row's Related Documents (document number and type of the
+# instrument it acts on). Result rows give document number, volume/page, document type
+# description, recording date, grantors, grantees and legal description; a list longer than 5
+# names is cut to 5 by the site (an index_list_truncated data_issue says so). No parcel id, amount
+# or address is in the index.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH316S1,
+# read 2026-12-10), mapped to config/doc_types.yaml. Rows carry the description, not the code; a
+# description not listed here loads as OTHER with the description kept in doc_type_raw (and an
+# unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from sampled result rows of the lien types
+# (recording dates 2026-01-01 to 2026-12-10, 2026-12-10/11):
+#  - abstracts of judgment: grantor = judgment creditor (often with its attorney), grantee =
+#    judgment debtor, in all 12 Tyler counties (the opposite of a grantor-debtor convention);
+#  - federal / state tax liens, child support liens and their releases name the IRS / the State
+#    (Comptroller, Workforce Commission) / the Attorney General on either side from county to
+#    county and row to row: creditor_side names the side holding the government party (it becomes
+#    the creditor, the other side the debtor); with no government name on exactly one side the
+#    grantors / grantees roles apply.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - hospital and EMS liens are OTHER (no DOC_TYPE fits) with the hospital as creditor: the
+#    grantor in sampled rows of every county but McLennan, where it is the grantee;
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", city liens and TRANSFER OF LIEN (Tax Code 32.06
+#    tax-lien transfers in some counties, mortgage assignments in others) are OTHER with
+#    other/other roles: the index does not say which statute or which side is the debtor;
+#  - mechanic's lien direction differs by county and by row (an owner's lien contract with a
+#    builder or bank, or a claimant's affidavit against an owner): roles follow the sampled rows,
+#    other/other where they disagreed;
+#  - JUDGMENT (a certified copy of a judgment) is COURT_ORDER, not a lien;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped before
+#    anything is stored (data minimization).
+platform: tyler_selfservice
+source_id: tx.calhoun.recorder_index
+name: Calhoun County Clerk official public records index (Tyler Self-Service)
+state: TX
+county_name: Calhoun
+fips: "48057"
+base_url: https://calhouncountytx-web.tylerhost.net/web/
+search_id: DOCSEARCH316S1
+date_field: RecDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://calhouncountytx-web.tylerhost.net/web/user/disclaimer
+  summary: "Calhoun County Clerk Self-Service disclaimer (read in full 2026-12-10): 'provides this web site as a public service ... By using this service, in any form, the user agrees to indemnify and hold harmless the County ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "ABST": {desc: "ABSTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "ACK": {desc: "ACKNOWLEDGEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AG": {desc: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AJ": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "AM": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANNEX": {desc: "ANNEXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "APP": {desc: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "APPT": {desc: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ART": {desc: "ARTICLES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASMP": {desc: "ASSUMPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSIGN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "BOND": {desc: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BRANDS": {desc: "BRANDS/MARKS", doc_type: OTHER, grantors: other, grantees: other}
+  "BS": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BYL": {desc: "BY-LAWS", doc_type: OTHER, grantors: other, grantees: other}
+  "CAN": {desc: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CC": {desc: "CERTIFIED COPY", doc_type: OTHER, grantors: other, grantees: other}
+  "CCOP": {desc: "CERTIFIED COPY PROBATE PROCEEDINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "CCP": {desc: "NAME CHANGE", doc_type: OTHER, grantors: other, grantees: other}
+  "CEM": {desc: "CEMETARY", doc_type: OTHER, grantors: other, grantees: other}
+  "CLAIM": {desc: "CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "CON": {desc: "CONSENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONT": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONV": {desc: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CORR": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
+  "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
+  "CTF": {desc: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CTN": {desc: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CVNT": {desc: "COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "DCG": {desc: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DE": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEC": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DED": {desc: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DES": {desc: "DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DIS": {desc: "DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DISC": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DIST": {desc: "DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EM": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ETA": {desc: "ESTATE TAX AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
+  "FOR": {desc: "FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "FS": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "HIST": {desc: "HISTORICAL", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSP": {desc: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "IB": {desc: "INDEMNITY BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "JUD": {desc: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEASE": {desc: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LN": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LP": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MEMO": {desc: "MEMORANDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "MER": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ML": {desc: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "MOD": {desc: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
+  "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTE": {desc: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "OGM": {desc: "OIL, GAS & MINERALS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDER": {desc: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "OSSF": {desc: "ON-SITE SEWAGE FACILITY", doc_type: OTHER, grantors: other, grantees: other}
+  "PA": {desc: "PARTITION", doc_type: OTHER, grantors: other, grantees: other}
+  "PARTNER": {desc: "PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "PASN": {desc: "PARTIAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PERMIT": {desc: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "PIER": {desc: "PIER", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {desc: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "PNE": {desc: "PUBLIC NOTICE OF ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
+  "PNM": {desc: "PUBLIC NOTICE OF MEETING", doc_type: OTHER, grantors: other, grantees: other}
+  "PNTS": {desc: "PUBLIC NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PRCSL": {desc: "PARTIAL REL CHILD SUPPORT LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
+  "PRFTL": {desc: "PARTIAL REL FED TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "PRL": {desc: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "QC": {desc: "QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RAT": {desc: "RATIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RCSL": {desc: "RELEASE CHILD SUPPORT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
+  "RCSLER": {desc: "RELEASE CHILD SUPPORT LIEN E RECORDED", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: attorney_general}
+  "RE": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "REASN": {desc: "REASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RECT": {desc: "RECEIPT", doc_type: OTHER, grantors: other, grantees: other}
+  "REN": {desc: "RENEWAL", doc_type: OTHER, grantors: other, grantees: other}
+  "REQ": {desc: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
+  "RESI": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIG": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REV": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RFTL": {desc: "RELEASE FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
+  "RL": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RLQ": {desc: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ROAT": {desc: "REMOVE AND/OR APPOINT TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "RS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RSTL": {desc: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
+  "SEC": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "STD": {desc: "SUBSTITUTE TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STL": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "STMT": {desc: "STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUB": {desc: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other, ref: subordinates}
+  "SUBS": {desc: "SUBSTITUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "T": {desc: "TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TFR": {desc: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "UCC": {desc: "UNIFORM COMMERCIAL CODE", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "UTIL": {desc: "UTILITY", doc_type: OTHER, grantors: other, grantees: other}
+  "VA": {desc: "VARIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "VAC": {desc: "VACATE", doc_type: OTHER, grantors: other, grantees: other}
+  "WAV": {desc: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WRIT": {desc: "WRIT", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "CCDV": "CERTIFIED COPY DIVORCE"

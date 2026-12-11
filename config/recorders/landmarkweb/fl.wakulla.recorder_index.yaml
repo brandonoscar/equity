@@ -1,0 +1,80 @@
+# Wakulla County (FL) Clerk of the Circuit Court, LandmarkWeb Official Records search
+# (www.wakullaclerk.com/LandmarkWeb, LandmarkWeb 1.5.103.0). Read by
+# src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-11: the 2026-12-01 record-date search returned 66 documents (up to 2000
+# offered). No reCAPTCHA on the search page.
+#
+# The grid's Doc Type column holds the description; a few differ from the search page's list
+# ("ORDER-DOMESTIC" in the grid, "ORDERDOMESTIC" in the list), so both are listed where it
+# matters. Only descriptions seen on 2026-12-01 and in 2026-10-01..12-01 searches for
+# judgments, liens, lis pendens, satisfactions and financing statements are mapped (with
+# roles), plus a few whose name says what they are (roles other); any other loads as OTHER
+# with the description in doc_type_raw (and an unknown_doc_code data_issue).
+#
+# Directions, read from the rows: deeds direct = grantor; mortgages direct = borrower, reverse
+# = lender; civil judgments direct = creditor, reverse = debtor; liens direct = lienor (the
+# State of Florida in most), reverse = debtor; satisfactions and releases direct = the
+# releasing creditor; financial (financing) statements direct = debtor, reverse = secured
+# party. TERMINATION here is a notice of commencement's termination. The grid has no DocLinks
+# and no parcel id.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - CIVIL JUDGMENT is JUDGMENT_LIEN. In Florida a recorded certified copy of a judgment is a
+#    lien on the debtor's real property in the county (Fla. Stat. 55.10) only if it meets that
+#    statute's requirements (e.g. the creditor's address). We do not check that here.
+#  - JUD is excluded: all 13 JUD rows of 2026-10-01..12-01 were person v. person, 8 of them
+#    with a shared surname, which reads as family-law judgments (Hillsborough's index files
+#    keep those apart as DRJUD and fl.hillsborough.or excludes them). Confirm with the Clerk's
+#    doc-type guide; if JUD holds civil judgments between people, map it as CIVIL JUDGMENT.
+#  - FEDERAL TAX LIEN is TAX_LIEN_FEDERAL with roles other: no row was seen in two months, so
+#    its direction is not known.
+#  - CIVIL FORECLOSURE (a foreclosure judgment) is COURT_ORDER.
+#  - exclude: family-law judgments and orders, criminal judgments, injunctions for protection,
+#    expunged records and vital records are not loaded at all (data minimization).
+source_id: fl.wakulla.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-11 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "12129"
+base_url: https://www.wakullaclerk.com/LandmarkWeb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+exclude: [DEATH CERTIFICATE, MARRIAGE RECORD, MARRIAGE RECORD OUT OF STATE,
+          MARRIAGE RECORD W/COUNSELING, MARRIAGE RECORD W/O COUNSELING, MAR/AMENDED,
+          MARRIAGE/DUPLICATE/LOST, MILITARY DISCHARGE/SEPARATION, EXPUNGEMENT, FELONY JUDGMENT,
+          MISDEMEANOR JUDGMENT, FINAL JUDGMENT OF INJUNCTION FOR PROTECTION,
+          FINAL JUDGMENT OF INJUNCTION FOR PROTECTION OF A MINOR, ORDER-DOMESTIC,
+          ORDERDOMESTIC, JUD]
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGEXEMPT: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  MORTGAGE CREDIT UNION: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  CIVIL JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: other, reverse: other}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  CIVIL FORECLOSURE: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor}
+  FINANCIAL STATEMENT: {doc_type: FIXTURE_FILING, direct: debtor, reverse: creditor}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  MODIFICATION: {doc_type: MODIFICATION, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  AFFIDAVIT1: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF COMMENCEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  BOND: {doc_type: OTHER, direct: other, reverse: other}
+  PRO1: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://www.wakullaclerk.com/LandmarkWeb
+  summary: "Wakulla County Clerk LandmarkWeb Official Records search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): '... this index is not official ... Users should remember that the index is merely a guide to the information contained within the records referenced and should not be relied on in making any decision or determination regarding the underlying document. ... Any person or entity using this information hereby releases the Clerk and its officers, agents and employees from any and all claims arising from the use of this site or information contained herein. The Clerk maintains all immunities provided by law including ... Section 768.28, Florida Statues.' Nothing forbids automated access, data mining or bulk download. Access to public records is governed by Fla. Stat. ch. 119. www.wakullaclerk.com/robots.txt: 404 (no rules), re-read 2026-12-11. One request every 3 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

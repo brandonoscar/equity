@@ -61,6 +61,7 @@ sources:
   fl.hillsborough.civil.cases: court_judgment
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
+  in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
   # sheriff / constable sales under a writ of execution or order of sale (the judgment
   # creditor levying on the debtor's property)
   fl.duval.sheriff_writ_sales: court_judgment
@@ -75,7 +76,34 @@ sources:
   fl.hernando.or: recorded_judgment_or_lien
   fl.putnam.or: recorded_judgment_or_lien
   ut.utah.recorder_index: recorded_judgment_or_lien
+  oh.hamilton.recorder_index: recorded_judgment_or_lien  # federal tax, BWC, OBE, mechanics liens
+  sc.horry.recorder_index: recorded_judgment_or_lien  # federal, state tax, mechanics, condo liens
+  ms.desoto.recorder_index: recorded_judgment_or_lien  # federal tax, construction liens
+  fl.santa_rosa.recorder_index: recorded_judgment_or_lien
+  fl.duval.recorder_index: recorded_judgment_or_lien
   tx.harris.clerk.rp: recorded_judgment_or_lien
+  ky.fayette.recorder_daily_notebook: recorded_judgment_or_lien
+  ky.fayette.recorder_index: recorded_judgment_or_lien
+  nj.union.recorder_index: recorded_judgment_or_lien
+  tx.aransas.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.burnet.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.calhoun.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.carson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.colorado.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.dallam.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.delta.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.donley.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.mclennan.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.somervell.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.taylor.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  tx.williamson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  de.sussex.recorder_index: recorded_judgment_or_lien
+  fl.indian_river.recorder_index: recorded_judgment_or_lien
+  fl.martin.recorder_index: recorded_judgment_or_lien
+  fl.wakulla.recorder_index: recorded_judgment_or_lien
+  ny.erie.clerk_index: recorded_judgment_or_lien      # docketed judgments, warrants, tax liens
+  ca.san_mateo.recorder_index: recorded_judgment_or_lien
+  ca.orange.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien
   # administrative hearings and orders
   ny.nyc.oath.judgments: administrative_judgment
@@ -259,6 +287,10 @@ sources:
   in.morgan.sheriff_sales: foreclosure              # sheriff sale under a mortgage foreclosure judgment
   co.douglas.sheriff_sales: foreclosure             # sheriff sale under a writ of execution or decree
   co.larimer.sheriff_sales: foreclosure            # sheriff sale under a court decree (CivilView)
+  az.maricopa.sheriff_sales: foreclosure           # sheriff sale under a court judgment (CivilView)
+  nv.clark.sheriff_sales: foreclosure              # sheriff sale under a writ or decree (no names: APN)
+  wa.thurston.sheriff_sales: foreclosure           # sheriff sale under a writ (no names; in no run yet)
+  or.ossa.sheriff_sales: foreclosure               # OSSA notices (held on terms; in no run)
   mn.mille_lacs.tax_forfeited_land: tax_delinquency
   mn.wright.tax_forfeited_land: tax_delinquency
   pa.cumberland.tax_sales: tax_delinquency
