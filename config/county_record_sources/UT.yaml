@@ -1,0 +1,387 @@
+state: UT
+checked_on: '2026-12-11'
+note: 'Utah has 29 counties. Deeds, trust deeds and mortgages are recorded by each County Recorder; there is no statewide recorder index. Under Utah Code 78B-5-202 a judgment entered on or after 2002-07-01 does not create a lien on real property unless the judgment or an abstract of it is recorded with the county recorder together with the debtor''s identifying information (in the judgment or abstract or in a separate information statement of the judgment creditor); the lien then reaches the debtor''s non-exempt real property in that county. Recorded judgment liens are therefore in the same county recorder indexes as deeds. All district and justice court civil cases are in one statewide case system reached online through Utah Courts Xchange. Online recorder access varies widely: Utah County offers a free name/abstract search with free document images; Iron, Kane, Box Elder, Sevier, Tooele and Washington run Tyler EagleWeb sites with a free public index (images mostly paid or in office); Salt Lake, Davis, Weber, Cache, Duchesne, Uintah, Wasatch, Daggett and Grand sell subscriptions; Beaver and Garfield state that their records are not online. Free bulk: none found for recorded documents or court judgments in any Utah county (Washington County sells recorder plat/ownership zip files, $300-$500, paid). Parcels: UGRC''s SGID Utah Statewide Parcels (https://gis.utah.gov/products/sgid/cadastre/parcels/) is free bulk for all 29 counties, but under HB113 the statewide layer carries only boundary, parcel id, parcel address and owner type - no owner names; the 29 per-county Parcels_<County>_LIR layers add assessor values (owner names on only some, e.g. part of Utah County). This repo already has configs for both (config/states/ut.yaml ut.statewide.parcels, noted as read by no run because it has no owners; config/states/ut_lir.yaml ut.lir.parcels values only) and loads owner-bearing parcel layers from county GIS servers for Salt Lake (ut.salt_lake.parcels), Utah (ut.utah.parcels), Weber (ut.weber.parcels) and Iron (ut.iron.parcels), which the matcher uses as UT owner sources. Several county sites returned HTTP 503/403 or refused connections to automated fetching on 2026-12-11 (Davis, Carbon, Cache recorder page, Summit EagleWeb, Wasatch document lookup, Wayne, Duchesne 403, San Juan publicsearch 403, Washington and Sevier EagleWeb ports refused, Rich behind a bot-verification page), so several entries rest on the county''s own description, the NETR Online directory or search-result snippets, as said in each note.'
+statewide:
+  judgments:
+    name: Utah State Courts - Xchange online case search (district and justice courts, statewide)
+    url: https://www.utcourts.gov/en/court-records-publications/records/xchange.html
+    access: login
+    note: 'One statewide search of district, justice, appellate and juvenile (adult charges) court cases, including civil and small claims; case summaries, hearing histories and documents. Most courts online by late 1998; older converted cases show less detail; sealed, expunged, certain private civil and exclusive juvenile records excluded. The Xchange page (read 2026-12-11) says an account is required and lists Open Access (free): 50 searches and 50 document downloads a month, renewing on the 1st, with pay-as-you-go credits for more, plus a paid Subscription Access tier for high-volume users. The separate How to Subscribe / Fees page still lists older pricing (one-time account $10.00 credit, $0.35 per search, $1.00 per document; subscription $25.00 setup plus $40.00 a month for 500 searches, documents $1.00 each); which is current was not confirmed. Free public terminals at most district courthouses; MyCase is for parties to their own cases only. No bulk civil judgment download found. Judgment liens on land exist only once recorded with a county recorder (see county deeds sources).'
+counties:
+  '49001':
+    name: Beaver County
+    deeds:
+      name: Beaver County Recorder (no online search; documents by email request)
+      url: https://beaver.utah.gov/index.aspx?nid=123
+      access: request
+      note: The Recorder page (read 2026-12-11) says 'We are NOT yet online.' Recorded documents, tax rolls, plat maps and surveys can be requested as PDF by email (recorder@beaver.utah.gov) or the county request form (https://beaver.utah.gov/forms.aspx?FID=1232); the office does no title searches. Fees in the county fee schedule PDF (not read).
+    mortgages:
+      name: Beaver County Recorder (no online search; documents by email request)
+      url: https://beaver.utah.gov/index.aspx?nid=123
+      access: request
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The Recorder page (read 2026-12-11) says 'We are NOT yet online.' Recorded documents, tax rolls, plat maps and surveys can be requested as PDF by email (recorder@beaver.utah.gov) or the county request form (https://beaver.utah.gov/forms.aspx?FID=1232); the office does no title searches. Fees in the county fee schedule PDF (not read).
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49003':
+    name: Box Elder County
+    deeds:
+      name: Box Elder County Recorder - EagleWeb (Tyler) public document search
+      url: https://erecord.boxeldercountyut.gov/eaglesoftware/web/
+      access: free_search
+      note: 'Tyler EagleWeb; a ''Public Web Limited Viewer'' login (no account) opened on 2026-12-11 with property search and a Document Search link. Per the site, searching indexed document data is free but shows no images; to view or print images a registered login is needed and images are sold: $1.50 per document or a subscription of $75 for one month, $200 for three months, $800 for one year (PayPal). Electronic index of documents to parcel numbers begins 1987-01-01; earlier images are typically online but not fully indexed (historical search). The document search fields and document-type list were not seen.'
+    mortgages:
+      name: Box Elder County Recorder - EagleWeb (Tyler) public document search
+      url: https://erecord.boxeldercountyut.gov/eaglesoftware/web/
+      access: free_search
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Tyler EagleWeb; a ''Public Web Limited Viewer'' login (no account) opened on 2026-12-11 with property search and a Document Search link. Per the site, searching indexed document data is free but shows no images; to view or print images a registered login is needed and images are sold: $1.50 per document or a subscription of $75 for one month, $200 for three months, $800 for one year (PayPal). Electronic index of documents to parcel numbers begins 1987-01-01; earlier images are typically online but not fully indexed (historical search). The document search fields and document-type list were not seen.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49005':
+    name: Cache County
+    deeds:
+      name: Cache County - CORE (Cache Online Records Express) subscriber search
+      url: https://core.cachecounty.gov/Home
+      access: paid
+      note: 'CORE home page (read 2026-12-11): Public Search $0/month, 100 searches a day, ''Basic tax information'', ''Detailed features unavailable''; Paid Subscriber Search $80/month for unlimited searches, images and abstracts (login); Bulk Records Request priced on request (''Varies'', real property data). The free tier was not confirmed to include the recorded document index. NETR lists the Recorder as ''By Subscription Only''. The Recorder page (https://www.cachecounty.org/recorder) returned HTTP 503 to automated fetching on 2026-12-11. The Recorder also runs a free Property Watch alert service for owners.'
+    mortgages:
+      name: Cache County - CORE (Cache Online Records Express) subscriber search
+      url: https://core.cachecounty.gov/Home
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). CORE home page (read 2026-12-11): Public Search $0/month, 100 searches a day, ''Basic tax information'', ''Detailed features unavailable''; Paid Subscriber Search $80/month for unlimited searches, images and abstracts (login); Bulk Records Request priced on request (''Varies'', real property data). The free tier was not confirmed to include the recorded document index. NETR lists the Recorder as ''By Subscription Only''. The Recorder page (https://www.cachecounty.org/recorder) returned HTTP 503 to automated fetching on 2026-12-11. The Recorder also runs a free Property Watch alert service for owners.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49007':
+    name: Carbon County
+    deeds:
+      name: Carbon County Recorder (no online recorder index confirmed)
+      url: https://www.carbon.utah.gov/department/recorder
+      access: none_found
+      note: The county site returned HTTP 503 to automated fetching on 2026-12-11. Search snippets of the county site say copies may be bought at the Recorder's Office 'or you may access select records online' and point to a Property Search (https://www.carbon.utah.gov/service/property-search/, assessor parcel data) and e-recording via Simplifile; a third-party directory (SearchSystems) calls a Carbon County deed index free and official, but no recorder index URL or terms were confirmed.
+    mortgages:
+      name: Carbon County Recorder (no online recorder index confirmed)
+      url: https://www.carbon.utah.gov/department/recorder
+      access: none_found
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The county site returned HTTP 503 to automated fetching on 2026-12-11. Search snippets of the county site say copies may be bought at the Recorder's Office 'or you may access select records online' and point to a Property Search (https://www.carbon.utah.gov/service/property-search/, assessor parcel data) and e-recording via Simplifile; a third-party directory (SearchSystems) calls a Carbon County deed index free and official, but no recorder index URL or terms were confirmed.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49009':
+    name: Daggett County
+    deeds:
+      name: Daggett County Recorder - property records subscription
+      url: https://www.daggettcounty.gov/551/Property-Records-Information
+      access: paid
+      note: The county page (read 2026-12-11) says 'You will need a subscription to access the files'; sign-up by the Property Records Subscription Form and online payment; fees in the county's Property Record Fee Schedule (DocumentCenter/View/12123, not read). Images and date coverage not stated. NETR lists the Recorder as 'By Subscription Only'.
+    mortgages:
+      name: Daggett County Recorder - property records subscription
+      url: https://www.daggettcounty.gov/551/Property-Records-Information
+      access: paid
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The county page (read 2026-12-11) says 'You will need a subscription to access the files'; sign-up by the Property Records Subscription Form and online payment; fees in the county's Property Record Fee Schedule (DocumentCenter/View/12123, not read). Images and date coverage not stated. NETR lists the Recorder as 'By Subscription Only'.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49011':
+    name: Davis County
+    deeds:
+      name: Davis County Recorder - REDI-Web subscription land records portal
+      url: https://www.daviscountyutah.gov/recorder/redi-web
+      access: paid
+      note: 'Subscription portal with 24/7 access to Davis County land records; records since 1981 per the county. Per search-result snippets of the county REDI-Web page: $25 monthly fee, digital document copies $1 each, a REDI Web Internet Connection User Agreement needed to sign up; the Recorder page refers fee questions to Information Systems (801-451-3347). The county site returned HTTP 503 to automated fetching on 2026-12-11, so these terms were not read from the page itself. No free recorder index found. Copies at the office $2/page.'
+    mortgages:
+      name: Davis County Recorder - REDI-Web subscription land records portal
+      url: https://www.daviscountyutah.gov/recorder/redi-web
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Subscription portal with 24/7 access to Davis County land records; records since 1981 per the county. Per search-result snippets of the county REDI-Web page: $25 monthly fee, digital document copies $1 each, a REDI Web Internet Connection User Agreement needed to sign up; the Recorder page refers fee questions to Information Systems (801-451-3347). The county site returned HTTP 503 to automated fetching on 2026-12-11, so these terms were not read from the page itself. No free recorder index found. Copies at the office $2/page.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49013':
+    name: Duchesne County
+    deeds:
+      name: Duchesne County Recorder - online subscription
+      url: https://duchesne.utah.gov/gov/elected-officials/recorder/online-subscriptions/
+      access: paid
+      note: 'Per search-result snippets of the county pages: ''this is a subscription service. We do not offer a one-time use for our system''; searches include a grantor-grantee search back to 1985; a 2021 county billing document lists $20.00 a month with a $20.00 setup fee (current price not confirmed). duchesne.utah.gov returned HTTP 403 to automated fetching on 2026-12-11.'
+    mortgages:
+      name: Duchesne County Recorder - online subscription
+      url: https://duchesne.utah.gov/gov/elected-officials/recorder/online-subscriptions/
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Per search-result snippets of the county pages: ''this is a subscription service. We do not offer a one-time use for our system''; searches include a grantor-grantee search back to 1985; a 2021 county billing document lists $20.00 a month with a $20.00 setup fee (current price not confirmed). duchesne.utah.gov returned HTTP 403 to automated fetching on 2026-12-11.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49015':
+    name: Emery County
+    deeds:
+      name: Emery County Recorder (no online document search found)
+      url: https://emerycounty.com/home/offices/recorder/
+      access: request
+      note: The Recorder page (read 2026-12-11) offers a map-based Search By Location (https://experience.arcgis.com/experience/f249bb931aaa45f1b89131ccc3ce3fe0) and a plat directory, and says 'To obtain documents contact Recorder's Office' ((435) 381-3520); no online recorded-document index found. NETR lists the Recorder as 'Website Only'.
+    mortgages:
+      name: Emery County Recorder (no online document search found)
+      url: https://emerycounty.com/home/offices/recorder/
+      access: request
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The Recorder page (read 2026-12-11) offers a map-based Search By Location (https://experience.arcgis.com/experience/f249bb931aaa45f1b89131ccc3ce3fe0) and a plat directory, and says 'To obtain documents contact Recorder's Office' ((435) 381-3520); no online recorded-document index found. NETR lists the Recorder as 'Website Only'.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49017':
+    name: Garfield County
+    deeds:
+      name: Garfield County Recorder (documents not online)
+      url: https://www.garfield.utah.gov/departments/recorder
+      access: request
+      note: The Recorder page (read 2026-12-11) says 'At this time, documents are not available online'; access in person or by phone (435-676-1110). It links an 'Online Parcel Records' site (https://coins-ut.us/) whose content and terms could not be read (page showed only its name).
+    mortgages:
+      name: Garfield County Recorder (documents not online)
+      url: https://www.garfield.utah.gov/departments/recorder
+      access: request
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The Recorder page (read 2026-12-11) says 'At this time, documents are not available online'; access in person or by phone (435-676-1110). It links an 'Online Parcel Records' site (https://coins-ut.us/) whose content and terms could not be read (page showed only its name).
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49019':
+    name: Grand County
+    deeds:
+      name: Grand County Recorder - remote access account
+      url: https://www.grandcountyutah.net/137/Recorder
+      access: paid
+      note: 'The Recorder page (read 2026-12-11) says select records can be searched in the county''s online records system with a remote access account (effective 2027-01-01): $250.00 setup, $80.00 a month, or a $30.00 day pass; request access by email; portal URL not given. Documents can also be requested by email ($5.00 retrieval per document plus $1.00 per page).'
+    mortgages:
+      name: Grand County Recorder - remote access account
+      url: https://www.grandcountyutah.net/137/Recorder
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The Recorder page (read 2026-12-11) says select records can be searched in the county''s online records system with a remote access account (effective 2027-01-01): $250.00 setup, $80.00 a month, or a $30.00 day pass; request access by email; portal URL not given. Documents can also be requested by email ($5.00 retrieval per document plus $1.00 per page).'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49021':
+    name: Iron County
+    deeds:
+      name: Iron County Recorder - EagleWeb (Tyler) public document search
+      url: https://eagleweb.ironcounty.net/eaglesoftware/eagleweb/docSearch.jsp
+      access: free_search
+      note: A public (no account) EagleWeb session opened on 2026-12-11 with a Document Search by entry number, book/page, name, parcel, recording date range, subdivision/section/township/range, legal description and document type. The site's About page says searching is free of charge and that viewing images of recorded documents requires a visit to the Recorder's office; index back to when the office began electronic indexes (start date not stated).
+    mortgages:
+      name: Iron County Recorder - EagleWeb (Tyler) public document search
+      url: https://eagleweb.ironcounty.net/eaglesoftware/eagleweb/docSearch.jsp
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). A public (no account) EagleWeb session opened on 2026-12-11 with a Document Search by entry number, book/page, name, parcel, recording date range, subdivision/section/township/range, legal description and document type. The site's About page says searching is free of charge and that viewing images of recorded documents requires a visit to the Recorder's office; index back to when the office began electronic indexes (start date not stated).
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49023':
+    name: Juab County
+    deeds:
+      name: Juab County Recorder - EagleWeb (Tyler-hosted) recorder site
+      url: https://juabcountyut-recorder.tylerhost.net/recorder/web/login.jsp?submit=Enter
+      access: login
+      note: A public-user session opened on 2026-12-11 with a property/account search (owner name, parcel, legal); the Document Search page showed only a registered-user login ('To become a registered user, Click here'), so name searches of recorded documents appear to need registration; whether registration is free and whether images are online not confirmed.
+    mortgages:
+      name: Juab County Recorder - EagleWeb (Tyler-hosted) recorder site
+      url: https://juabcountyut-recorder.tylerhost.net/recorder/web/login.jsp?submit=Enter
+      access: login
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). A public-user session opened on 2026-12-11 with a property/account search (owner name, parcel, legal); the Document Search page showed only a registered-user login ('To become a registered user, Click here'), so name searches of recorded documents appear to need registration; whether registration is free and whether images are online not confirmed.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49025':
+    name: Kane County
+    deeds:
+      name: Kane County Recorder/Assessor - EagleWeb (Tyler) public search
+      url: https://eagleweb.kane.utah.gov/eaglesoftware/web/
+      access: free_search
+      note: Public users can 'Login Without an Account'. The About page (read 2026-12-11) says the site 'can be used to search on any available information FREE OF CHARGE' and that images of recorded documents can only be viewed at the Recorder's office; the site says it is not official and official records are requested from the office. Date coverage and the document search fields not confirmed.
+    mortgages:
+      name: Kane County Recorder/Assessor - EagleWeb (Tyler) public search
+      url: https://eagleweb.kane.utah.gov/eaglesoftware/web/
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Public users can 'Login Without an Account'. The About page (read 2026-12-11) says the site 'can be used to search on any available information FREE OF CHARGE' and that images of recorded documents can only be viewed at the Recorder's office; the site says it is not official and official records are requested from the office. Date coverage and the document search fields not confirmed.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49027':
+    name: Millard County
+    deeds:
+      name: Millard County Recorder - EagleWeb (Tyler-hosted) recorder site
+      url: https://millardcountyut-recorder.tylerhost.net/recorder/web/login.jsp?submit=Enter+
+      access: login
+      note: The login page (read 2026-12-11) says 'Document searching requires a brief registration for all users'; public users then search Account and Document data only ('No images will be available for viewing'); registered users (registration by calling (435) 743-6210, cost not stated) get images and sales search. Information and images before 1987 may not be online.
+    mortgages:
+      name: Millard County Recorder - EagleWeb (Tyler-hosted) recorder site
+      url: https://millardcountyut-recorder.tylerhost.net/recorder/web/login.jsp?submit=Enter+
+      access: login
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The login page (read 2026-12-11) says 'Document searching requires a brief registration for all users'; public users then search Account and Document data only ('No images will be available for viewing'); registered users (registration by calling (435) 743-6210, cost not stated) get images and sales search. Information and images before 1987 may not be online.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49029':
+    name: Morgan County
+    deeds:
+      name: Morgan County Research Portal (Mediciland)
+      url: https://search.morgan.utah.gov.mediciland.com/
+      access: free_search
+      note: Linked from the Recorder page (https://www.morgancountyutah.gov/recorder) as the online search tool. The portal is a JavaScript 'Record Search' app that showed only a loading message to automated fetching on 2026-12-11, so free/no-login status, document types and date coverage were NOT confirmed. NETR lists the Recorder as 'Website Only'.
+    mortgages:
+      name: Morgan County Research Portal (Mediciland)
+      url: https://search.morgan.utah.gov.mediciland.com/
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Linked from the Recorder page (https://www.morgancountyutah.gov/recorder) as the online search tool. The portal is a JavaScript 'Record Search' app that showed only a loading message to automated fetching on 2026-12-11, so free/no-login status, document types and date coverage were NOT confirmed. NETR lists the Recorder as 'Website Only'.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49031':
+    name: Piute County
+    deeds:
+      name: Piute County record search (Mediciland)
+      url: https://search.piute.utah.gov.mediciland.com/
+      access: free_search
+      note: Listed by NETR Online as the Piute Recorder's online data. A JavaScript 'Record Search' app that showed only a loading message to automated fetching on 2026-12-11, so free/no-login status, document types and date coverage were NOT confirmed.
+    mortgages:
+      name: Piute County record search (Mediciland)
+      url: https://search.piute.utah.gov.mediciland.com/
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Listed by NETR Online as the Piute Recorder's online data. A JavaScript 'Record Search' app that showed only a loading message to automated fetching on 2026-12-11, so free/no-login status, document types and date coverage were NOT confirmed.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49033':
+    name: Rich County
+    deeds:
+      name: Rich County Recorder/Surveyor (no online document search found)
+      url: https://www.richcounty.gov/recorder-surveyor/
+      access: none_found
+      note: NETR lists the Recorder as 'Website Only'. The county page answered automated fetching on 2026-12-11 with a bot-verification wait page, so its content was not read; no online recorder index found.
+    mortgages:
+      name: Rich County Recorder/Surveyor (no online document search found)
+      url: https://www.richcounty.gov/recorder-surveyor/
+      access: none_found
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). NETR lists the Recorder as 'Website Only'. The county page answered automated fetching on 2026-12-11 with a bot-verification wait page, so its content was not read; no online recorder index found.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49035':
+    name: Salt Lake County
+    deeds:
+      name: Salt Lake County Recorder - Data Services (paid online search)
+      url: https://apps.saltlakecounty.gov/data-services/
+      access: paid
+      note: 'Data Services page (read 2026-12-11): owner of record, parcel history, legal descriptions, recorded documents, tract index, chain of title and plats; login required; a $5 purchase gives 24-hour access, or prepaid Data Packages (prices not on the page); card payment only. No free recorder index found.'
+    mortgages:
+      name: Salt Lake County Recorder - Data Services (paid online search)
+      url: https://apps.saltlakecounty.gov/data-services/
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Data Services page (read 2026-12-11): owner of record, parcel history, legal descriptions, recorded documents, tract index, chain of title and plats; login required; a $5 purchase gives 24-hour access, or prepaid Data Packages (prices not on the page); card payment only. No free recorder index found.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49037':
+    name: San Juan County
+    deeds:
+      name: San Juan County Recorder - PublicSearch (GovOS/Kofile) official record search
+      url: https://sanjuan.ut.publicsearch.us/
+      access: free_search
+      note: 'NETR Online lists it as the Recorder''s online data (''Go to Data Online''); page title per a directory: ''Official Record Search | Quick Search | San Juan County, UT County Recorder''. The site returned HTTP 403 to automated fetching on 2026-12-11, so no-login access, image fees and date coverage were NOT confirmed.'
+    mortgages:
+      name: San Juan County Recorder - PublicSearch (GovOS/Kofile) official record search
+      url: https://sanjuan.ut.publicsearch.us/
+      access: free_search
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). NETR Online lists it as the Recorder''s online data (''Go to Data Online''); page title per a directory: ''Official Record Search | Quick Search | San Juan County, UT County Recorder''. The site returned HTTP 403 to automated fetching on 2026-12-11, so no-login access, image fees and date coverage were NOT confirmed.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49039':
+    name: Sanpete County
+    deeds:
+      name: Sanpete County Recorder - Self-Service (Tyler) records search
+      url: https://selfservice.sanpetecountyutah.gov/web/user/disclaimer
+      access: free_search
+      note: 'Tyler self-service recorder portal; the landing page (read 2026-12-11) shows a disclaimer with an I Accept button and no login fields. A search was not run, so guest searching, image fees and date coverage were NOT confirmed. Note: the UGRC statewide parcel layer says its Sanpete parcels date from 2015.'
+    mortgages:
+      name: Sanpete County Recorder - Self-Service (Tyler) records search
+      url: https://selfservice.sanpetecountyutah.gov/web/user/disclaimer
+      access: free_search
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Tyler self-service recorder portal; the landing page (read 2026-12-11) shows a disclaimer with an I Accept button and no login fields. A search was not run, so guest searching, image fees and date coverage were NOT confirmed. Note: the UGRC statewide parcel layer says its Sanpete parcels date from 2015.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49041':
+    name: Sevier County
+    deeds:
+      name: Sevier County Recorder - qdocs EagleWeb (Tyler) search
+      url: https://qdocs.sevier.utah.gov/recorder/web/
+      access: free_search
+      note: The site (read 2026-12-11) says 'Index information can be viewed at no charge' and offers an 'Enter Web Search' option and a login link; images not mentioned. Documents before 2006-05-30 may not reflect current parcel descriptions (unproofed). A newer 'Recorder Records Self-Service System' at https://docs.sevier.utah.gov:8443/web/ refused the connection on 2026-12-11.
+    mortgages:
+      name: Sevier County Recorder - qdocs EagleWeb (Tyler) search
+      url: https://qdocs.sevier.utah.gov/recorder/web/
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The site (read 2026-12-11) says 'Index information can be viewed at no charge' and offers an 'Enter Web Search' option and a login link; images not mentioned. Documents before 2006-05-30 may not reflect current parcel descriptions (unproofed). A newer 'Recorder Records Self-Service System' at https://docs.sevier.utah.gov:8443/web/ refused the connection on 2026-12-11.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49043':
+    name: Summit County
+    deeds:
+      name: Summit County Recorder - EagleWeb (Tyler) property and document search
+      url: https://property.summitcounty.org/eaglesoftware/web/
+      access: free_search
+      note: Listed by NETR Online as the Recorder's online data and by a third-party guide as where document searches are run. The site returned HTTP 503 to automated fetching on 2026-12-11, so public access, image fees and coverage were NOT confirmed. CourthouseDirect.com (commercial, paid) resells Summit County document images.
+    mortgages:
+      name: Summit County Recorder - EagleWeb (Tyler) property and document search
+      url: https://property.summitcounty.org/eaglesoftware/web/
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Listed by NETR Online as the Recorder's online data and by a third-party guide as where document searches are run. The site returned HTTP 503 to automated fetching on 2026-12-11, so public access, image fees and coverage were NOT confirmed. CourthouseDirect.com (commercial, paid) resells Summit County document images.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49045':
+    name: Tooele County
+    deeds:
+      name: Tooele County Recorder - EagleWeb (Tyler) index and image search
+      url: https://erecording.tooeleco.gov/eaglesoftware/web/
+      access: free_search
+      note: The site (read 2026-12-11) offers 'Search Index and Images on documents recorded since January 1, 1995'; electronic index to parcels begins 1995-01-01, earlier images may not be online. The public login led to a terms-of-use acceptance screen (not accepted); no fee text seen. The page links a newer search site, tylerpublicrecords.tooeleco.gov (HTTP 404 on its root on 2026-12-11).
+    mortgages:
+      name: Tooele County Recorder - EagleWeb (Tyler) index and image search
+      url: https://erecording.tooeleco.gov/eaglesoftware/web/
+      access: free_search
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The site (read 2026-12-11) offers 'Search Index and Images on documents recorded since January 1, 1995'; electronic index to parcels begins 1995-01-01, earlier images may not be online. The public login led to a terms-of-use acceptance screen (not accepted); no fee text seen. The page links a newer search site, tylerpublicrecords.tooeleco.gov (HTTP 404 on its root on 2026-12-11).
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49047':
+    name: Uintah County
+    deeds:
+      name: Uintah County Recorder - online records subscription
+      url: https://apps.uintah.utah.gov/ords/ucdev/r/ucolids
+      access: paid
+      note: 'Recorder page (http://co.uintah.ut.us/departments/q_-_z_departments/recorder/index.php, read 2026-12-11): online access to recorded documents by subscription and user agreement, $100 setup fee, ongoing fees by calling (435) 781-5398; records computerized since 1983, books from 1894. A free Property Information Search (https://apps.uintah.utah.gov/ords/ucdev/r/public-searches/property-search) is parcel data, not the recorder index.'
+    mortgages:
+      name: Uintah County Recorder - online records subscription
+      url: https://apps.uintah.utah.gov/ords/ucdev/r/ucolids
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Recorder page (http://co.uintah.ut.us/departments/q_-_z_departments/recorder/index.php, read 2026-12-11): online access to recorded documents by subscription and user agreement, $100 setup fee, ongoing fees by calling (435) 781-5398; records computerized since 1983, books from 1894. A free Property Information Search (https://apps.uintah.utah.gov/ords/ucdev/r/public-searches/property-search) is parcel data, not the recorder index.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49049':
+    name: Utah County
+    deeds:
+      name: Utah County Recorder - Land Records (abstract, documents by name, document images)
+      url: https://www.utahcounty.gov/LandRecords/Index.asp
+      access: free_search
+      note: 'Free public pages with no login (read 2026-12-11): Documents by Name (PartyNameForm.asp), Abstract Information, Document Recording Search, Documents by Entry # or Book & Page, Document/Parcel Cross-Reference, KOI (document type) search, plus property, value and tax searches. The Recorder says document images ''can be accessed online at no charge'' (DocImgForm.asp, by entry number and year). Computerized alphabetical index from January 1978, computerized abstract from May 1980; official records 1870 to present. No bulk download of recorded documents found.'
+    mortgages:
+      name: Utah County Recorder - Land Records (abstract, documents by name, document images)
+      url: https://www.utahcounty.gov/LandRecords/Index.asp
+      access: free_search
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Free public pages with no login (read 2026-12-11): Documents by Name (PartyNameForm.asp), Abstract Information, Document Recording Search, Documents by Entry # or Book & Page, Document/Parcel Cross-Reference, KOI (document type) search, plus property, value and tax searches. The Recorder says document images ''can be accessed online at no charge'' (DocImgForm.asp, by entry number and year). Computerized alphabetical index from January 1978, computerized abstract from May 1980; official records 1870 to present. No bulk download of recorded documents found.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49051':
+    name: Wasatch County
+    deeds:
+      name: Wasatch County Recorder - Online Document Lookup / remote subscription
+      url: https://docs.wasatchcounty.gov/PublicAccess/sample-cq/index.html
+      access: paid
+      note: The Recorder page (https://www.wasatchcounty.gov/recorder, read 2026-12-11) links an Online Document Lookup Service at this URL and a Remote Tax System Subscription Service page; a search-result snippet of the county's 'Remote Tax and Document Lookup Subscription Services' page gives $1,150 a year plus a $1,000 account setup fee. The lookup service returned HTTP 503 and the subscription page 404 to automated fetching on 2026-12-11, so whether any free document lookup exists was NOT confirmed. Historical records from 1862.
+    mortgages:
+      name: Wasatch County Recorder - Online Document Lookup / remote subscription
+      url: https://docs.wasatchcounty.gov/PublicAccess/sample-cq/index.html
+      access: paid
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The Recorder page (https://www.wasatchcounty.gov/recorder, read 2026-12-11) links an Online Document Lookup Service at this URL and a Remote Tax System Subscription Service page; a search-result snippet of the county's 'Remote Tax and Document Lookup Subscription Services' page gives $1,150 a year plus a $1,000 account setup fee. The lookup service returned HTTP 503 and the subscription page 404 to automated fetching on 2026-12-11, so whether any free document lookup exists was NOT confirmed. Historical records from 1862.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49053':
+    name: Washington County
+    deeds:
+      name: Washington County Recorder - EagleWeb (Tyler) public property and document search
+      url: https://eweb.washco.utah.gov:8443/recorder/web/splash.jsp
+      access: free_search
+      note: 'The Recorder page (https://www.washco.utah.gov/departments/recorder/, read 2026-12-11) links ''Property Search'' (https://outpost.washco.utah.gov/apps/recorder/property-search/), which redirects to an EagleWeb public (guest) login; the EagleWeb host refused the connection on 2026-12-11, so search fields and image fees were NOT confirmed. Older records: Historical Documents before 1993 (https://search.washington.utah.gov.mediciland.com/) and an Old Abstract 1854-1992 (https://outpost.washco.utah.gov/apps/recorder/old-abstract/). Paid bulk: the fee page lists recorder zip files (official subdivision $500, ownership $300, yearly recorder data update $300); copies $1.00/page.'
+    mortgages:
+      name: Washington County Recorder - EagleWeb (Tyler) public property and document search
+      url: https://eweb.washco.utah.gov:8443/recorder/web/splash.jsp
+      access: free_search
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). The Recorder page (https://www.washco.utah.gov/departments/recorder/, read 2026-12-11) links ''Property Search'' (https://outpost.washco.utah.gov/apps/recorder/property-search/), which redirects to an EagleWeb public (guest) login; the EagleWeb host refused the connection on 2026-12-11, so search fields and image fees were NOT confirmed. Older records: Historical Documents before 1993 (https://search.washington.utah.gov.mediciland.com/) and an Old Abstract 1854-1992 (https://outpost.washco.utah.gov/apps/recorder/old-abstract/). Paid bulk: the fee page lists recorder zip files (official subdivision $500, ownership $300, yearly recorder data update $300); copies $1.00/page.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49055':
+    name: Wayne County
+    deeds:
+      name: Wayne County Treasurer/Recorder (no online document search found)
+      url: http://www.waynecountyutah.org/services/county-government-services/treasurerrecorder/
+      access: none_found
+      note: NETR lists the Recorder/Treasurer as 'Website Only'. The county page returned HTTP 503 to automated fetching on 2026-12-11; no online recorder index found.
+    mortgages:
+      name: Wayne County Treasurer/Recorder (no online document search found)
+      url: http://www.waynecountyutah.org/services/county-government-services/treasurerrecorder/
+      access: none_found
+      note: Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). NETR lists the Recorder/Treasurer as 'Website Only'. The county page returned HTTP 503 to automated fetching on 2026-12-11; no online recorder index found.
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
+  '49057':
+    name: Weber County
+    deeds:
+      name: Weber County Recorder - online abstract title search subscription
+      url: https://webercountyutah.gov/Recorder_Surveyor/abstract_title_reg.php
+      access: paid
+      note: 'Per search-result snippets of the county Recorder pages: online access subscription $150.00 a quarter ($300 two quarters, $450 three, $600 four; fee page dated 2026-05-06), a paid subscription to search real property abstracts; login at https://webercountyutah.gov/abstract/login.php (''WC Abstract'', read 2026-12-11, login form only). Copies by the Online Abstract Title Document Order Request Form. No free recorder index found; plat and dedication plat searches are free.'
+    mortgages:
+      name: Weber County Recorder - online abstract title search subscription
+      url: https://webercountyutah.gov/Recorder_Surveyor/abstract_title_reg.php
+      access: paid
+      note: 'Same recorder index as deeds (trust deeds and mortgages are recorded with the county recorder). Per search-result snippets of the county Recorder pages: online access subscription $150.00 a quarter ($300 two quarters, $450 three, $600 four; fee page dated 2026-05-06), a paid subscription to search real property abstracts; login at https://webercountyutah.gov/abstract/login.php (''WC Abstract'', read 2026-12-11, login form only). Copies by the Online Abstract Title Document Order Request Form. No free recorder index found; plat and dedication plat searches are free.'
+    note: Recorded judgment liens (a copy or abstract of a district court judgment recorded with the county recorder with the debtor information or a separate information statement, Utah Code 78B-5-202) are in this county's recorder records listed under deeds; court judgments are in the statewide Xchange case search.
