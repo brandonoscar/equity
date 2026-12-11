@@ -1,6 +1,6 @@
 state: GA
 checked_on: 2026-12-10
-note: "Georgia land records (warranty and quitclaim deeds, security deeds, cancellations, plats) and liens (fi.fa. on the General Execution Docket, materialman's, hospital and other liens) are recorded by the Clerk of Superior Court in each of the 159 counties, and every clerk sends index data and images to GSCCCA, which runs statewide Real Estate, Lien, Plat, PT-61 and UCC indexes; GSCCCA is therefore the statewide source for deeds, security deeds and recorded judgment liens. Its index search needs at least a free Limited account and images need a paid account; no free bulk or daily download of recorded documents was found anywhere in Georgia (no free_bulk source). Civil money judgments come from Superior, State and Magistrate Courts; online dockets vary by county (re:SearchGA, PeachCourt, county portals) and are mapped from the AOC e-access list on georgiacourts.gov. re:SearchGA (researchga.tylerhost.net) and its help center returned HTTP 403 to automated fetching on 2026-12-10, so its county list and fees come from search-engine snippets and county pages. The web search budget ran out mid-research, so courts the AOC page lists under an unnamed provider were not all identified, and counties with no entry fall back to the statewide GSCCCA sources."
+note: "Georgia land records (warranty and quitclaim deeds, security deeds, cancellations, plats) and liens (fi.fa. on the General Execution Docket, materialman's, hospital and other liens) are recorded by the Clerk of Superior Court in each of the 159 counties, and every clerk sends index data and images to GSCCCA, which runs statewide Real Estate, Lien, Plat, PT-61 and UCC indexes; GSCCCA is therefore the statewide source for deeds, security deeds and recorded judgment liens. Its index search needs at least a free Limited account and images need a paid account; no free bulk or daily download of recorded documents was found anywhere in Georgia (no free_bulk source). Civil money judgments come from Superior, State and Magistrate Courts; online dockets vary by county (re:SearchGA, PeachCourt, county portals) and are mapped from the AOC e-access list on georgiacourts.gov. re:SearchGA (researchga.tylerhost.net) and its help center returned HTTP 403 to automated fetching on 2026-12-10, so its county list and fees come from search-engine snippets and county pages. The web search budget ran out mid-research, so courts the AOC page lists under an unnamed provider were not all identified, and counties with no entry fall back to the statewide GSCCCA sources. Gap-fill pass 2026-12-11: those AOC entries link only to the AOC Vendors page (PeachCourt and re:SearchGA only); Camden, Oconee and Thomas clerks run their own Tyler CourtsCMWS docket search (account login), and Baker, Chattahoochee, Clay, Jenkins, Long, McIntosh and Warren remain unidentified."
 statewide:
   deeds:
     name: "GSCCCA (Georgia Superior Court Clerks' Cooperative Authority) - Georgia Consolidated Real Estate Index (all 159 counties)"
@@ -41,7 +41,7 @@ counties:
       note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13007":
     name: Baker County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior Court only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=4) names no court-records vendor. Not checked further: search budget. Judgments fall back to the statewide GSCCCA Lien Index."
   "13009":
     name: Baldwin County
     judgments:
@@ -150,7 +150,11 @@ counties:
       note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13039":
     name: Camden County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    judgments:
+      name: "Camden County Clerk of Superior Court - Civil & Criminal Online Records Search (Tyler CMWS)"
+      url: "https://docket.camdensuperiorclerk.com/CourtsCMWS/"
+      access: login
+      note: "Linked as 'Civil & Criminal Online Records Search' from the clerk's official page (https://www.camdencountyga.gov/1288/Clerk-of-Superior-Court). The docket host returned HTTP 503 on 2026-12-11, so the page itself was not seen; access is set to login because the same Tyler 'CourtsCMWS' product opened to a user name/password page in Thomas, Dougherty and Oconee counties (Oconee's guide: self-created account, search by party name or case number, images for clerk-approved accounts, unwatermarked copies paid). Whether accounts are free was not confirmed. The AOC e-access page links this county's Superior Court only to its generic Vendors page. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13043":
     name: Candler County
     judgments:
@@ -189,7 +193,7 @@ counties:
       note: "Superior and State Courts listed under re:SearchGA (Tyler Technologies) on the Judicial Council/AOC e-access page (georgiacourts.gov/eaccess). Party-name and case-number search of civil dockets; a free registered account is needed per county clerk pages, and third-party guides say non-parties pay per document for images (not confirmed). Portal returned HTTP 403 to automated fetching on 2026-12-10, so fees and coverage dates not confirmed. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13053":
     name: Chattahoochee County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index. PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior Court only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=26) names no court-records vendor. PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions). Not checked further: search budget. Judgments fall back to the statewide GSCCCA Lien Index."
   "13055":
     name: Chattooga County
     judgments:
@@ -213,7 +217,7 @@ counties:
       note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13061":
     name: Clay County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior Court only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=30) names no court-records vendor. Not checked further: search budget. Judgments fall back to the statewide GSCCCA Lien Index."
   "13063":
     name: Clayton County
     judgments:
@@ -577,7 +581,7 @@ counties:
       note: "Superior and State Courts listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13165":
     name: Jenkins County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior and State Courts only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=82) names no court-records vendor. A web search on 2026-12-11 found no county-run case search. Judgments fall back to the statewide GSCCCA Lien Index."
   "13167":
     name: Johnson County
     judgments:
@@ -636,7 +640,7 @@ counties:
       note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13183":
     name: Long County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior and State Courts only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=91) names no court-records vendor. A web search on 2026-12-11 found no county-run case search. Judgments fall back to the statewide GSCCCA Lien Index."
   "13185":
     name: Lowndes County
     judgments:
@@ -660,7 +664,7 @@ counties:
       note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13191":
     name: McIntosh County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior and State Courts only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=98) directs civil Superior and State Court e-filing to PeachCourt, so PeachCourt is the likely records-access provider, but the AOC page does not say so and it was not confirmed; no judgments entry is set for that reason. Judgments fall back to the statewide GSCCCA Lien Index."
   "13193":
     name: Macon County
     judgments:
@@ -748,7 +752,12 @@ counties:
       note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13219":
     name: Oconee County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index. PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions)."
+    judgments:
+      name: "Oconee County Clerk of Courts - Superior and Magistrate Court Docket Search (Tyler Case Management Plus)"
+      url: "https://oconeecountyga.com/CourtsCMWS/"
+      access: login
+      note: "Linked from the county page https://www.oconeecountyga.gov/721/Superior-and-Magistrate-Court-Docket-Sea ('Search Superior and Magistrate Court Dockets online'; 'Usernames and passwords previously set up should work'). The county's user guide (https://www.oconeecountyga.gov/DocumentCenter/View/18854/Docket-Search-User-Guide-2024, read 2026-12-11) says the Tyler 'Case Management Plus Web Search' searches public records by party name, case number and associated party after the user creates an account; 'Images are available to valid account holders approved by Clerk's office staff'; unwatermarked copies are bought through a funded account cart. No fee for the account itself is stated. Certified copies via the GSCCCA eCertification portal. Covers Superior and Magistrate Courts (Magistrate: civil claims up to $15,000). No bulk download. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
+    note: "PeachCourt's help pages list this county's Magistrate Court (civil) among courts it serves (lists differ between versions); the AOC e-access page links the Superior Court only to its generic Vendors page."
   "13221":
     name: Oglethorpe County
     judgments:
@@ -942,7 +951,11 @@ counties:
       note: "Superior Court listed under PeachCourt on the AOC e-access page (georgiacourts.gov/eaccess), which says an account with the provider is needed to search. A paid PeachCourt+ subscription tier exists; whether a free account can search dockets and view judgments was not confirmed. PeachCourt terms bar repackaging records in bulk. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13275":
     name: Thomas County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior and State Courts as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    judgments:
+      name: "Thomas County Clerk of Superior, State & Juvenile Courts - civil and criminal docket search (Tyler CMWS)"
+      url: "https://docket.thomascoclerkofcourt.org/CourtsCMWS/"
+      access: login
+      note: "Linked from the clerk's page (https://thomascountyboc.org/clerk-of-courts): 'Click here to Search Civil and Criminal Docket for Thomas County Superior & State Courts. If you are an attorney office, please contact the Clerk's office for information.' On 2026-12-11 it opened to a Tyler Technologies user name/password page with no guest search; whether public accounts are free was not confirmed (a directory claims free access, not confirmed). The AOC e-access page links this county's courts only to its generic Vendors page. Recorded judgment liens (fi.fa. on the General Execution Docket) are in the statewide GSCCCA Lien Index."
   "13277":
     name: Tift County
     judgments:
@@ -1031,7 +1044,7 @@ counties:
     note: "AOC e-access page also lists Superior Court under an unnamed provider."
   "13301":
     name: Warren County
-    note: "AOC e-access page (georgiacourts.gov/eaccess) lists Superior Court as offering online records access through a provider it does not name; the provider and terms were not identified. Judgments fall back to the statewide GSCCCA Lien Index."
+    note: "The AOC e-access page (georgiacourts.gov/eaccess) links this county's Superior Court only to its generic Vendors page (georgiacourts.gov/e-access-to-court-records/vendors/), which names just PeachCourt and re:SearchGA, so the provider is one of those two but which one was not confirmed. The county's GSCCCA clerk listing (https://www.gsccca.org/clerks/clerk-results?cid=149) names no court-records vendor. Not checked further: search budget. Judgments fall back to the statewide GSCCCA Lien Index."
   "13303":
     name: Washington County
     judgments:

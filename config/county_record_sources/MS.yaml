@@ -278,7 +278,10 @@ counties:
     mortgages:
       access: none_found
       note: 'No online land-records index found: NETR Online lists the chancery clerk as ''(no chancery entry)'', the LTAMS county page lists no online land records, and the county is not on Delta Computer Systems'' county list except tax.'
-    note: 'No online judgment roll found (LTAMS lists none); enrolled judgments must be checked with the circuit clerk; court cases are on MEC (statewide). County website not checked: search budget.'
+    judgments:
+      access: none_found
+      note: 'No online judgment roll (circuit clerk enrolled-judgment index) found: LTAMS lists none, the earlier pass found no Delta Computer Systems court-records listing for the county, and a targeted web search on 2026-12-11 found none. Enrolled judgments (Miss. Code 11-7-191) must be checked with the circuit clerk in person; court cases are on MEC (statewide).'
+    note: 'Gap-fill 2026-12-11: a targeted web search and the SearchSystems Mississippi recorded-documents directory (https://www.searchsystems.net/us/ms/recorded-documents) found no online land-records index or judgment roll for this county; Grenada: deeds.com/SearchSystems list no online deed index; LTAMS land-records field blank. The assessor''s parcel/GIS search is online but holds tax data, not recorded documents. No official county website with a records link was located, so the county site itself was not fetched.'
   '28045':
     name: Hancock County
     deeds:
@@ -344,7 +347,10 @@ counties:
     mortgages:
       access: none_found
       note: 'No online land-records index found: NETR Online lists the chancery clerk as ''(no entry)'', the LTAMS county page lists no online land records, and the county is not on Delta Computer Systems'' county list.'
-    note: 'No online judgment roll found (LTAMS lists none); enrolled judgments must be checked with the circuit clerk; court cases are on MEC (statewide). County website not checked: search budget.'
+    judgments:
+      access: none_found
+      note: 'No online judgment roll (circuit clerk enrolled-judgment index) found: LTAMS lists none, the earlier pass found no Delta Computer Systems court-records listing for the county, and a targeted web search on 2026-12-11 found none. Enrolled judgments (Miss. Code 11-7-191) must be checked with the circuit clerk in person; court cases are on MEC (statewide).'
+    note: 'Gap-fill 2026-12-11: a targeted web search and the SearchSystems Mississippi recorded-documents directory (https://www.searchsystems.net/us/ms/recorded-documents) found no online land-records index or judgment roll for this county; Humphreys: LTAMS land-records online field blank; no county site with records found. No official county website with a records link was located, so the county site itself was not fetched.'
   '28055':
     name: Issaquena County
     deeds:
@@ -353,7 +359,10 @@ counties:
     mortgages:
       access: none_found
       note: 'No online land-records index found: NETR Online lists the chancery clerk as ''(no entry)'', the LTAMS county page lists no online land records, and the county is not on Delta Computer Systems'' county list.'
-    note: 'No online judgment roll found (LTAMS lists none); enrolled judgments must be checked with the circuit clerk; court cases are on MEC (statewide). County website not checked: search budget.'
+    judgments:
+      access: none_found
+      note: 'No online judgment roll (circuit clerk enrolled-judgment index) found: LTAMS lists none, the earlier pass found no Delta Computer Systems court-records listing for the county, and a targeted web search on 2026-12-11 found none. Enrolled judgments (Miss. Code 11-7-191) must be checked with the circuit clerk in person; court cases are on MEC (statewide).'
+    note: 'Gap-fill 2026-12-11: a targeted web search and the SearchSystems Mississippi recorded-documents directory (https://www.searchsystems.net/us/ms/recorded-documents) found no online land-records index or judgment roll for this county; Issaquena: LTAMS land-records online field blank; deeds.com says e-recording not available. No official county website with a records link was located, so the county site itself was not fetched.'
   '28057':
     name: Itawamba County
     deeds:
@@ -485,7 +494,10 @@ counties:
     mortgages:
       access: none_found
       note: 'No online land-records index found: NETR Online lists the chancery clerk as ''(no chancery entry)'', the LTAMS county page lists no online land records, and the county is not on Delta Computer Systems'' county list.'
-    note: 'No online judgment roll found (LTAMS lists none); enrolled judgments must be checked with the circuit clerk; court cases are on MEC (statewide). County website not checked: search budget.'
+    judgments:
+      access: none_found
+      note: 'No online judgment roll (circuit clerk enrolled-judgment index) found: LTAMS lists none, the earlier pass found no Delta Computer Systems court-records listing for the county, and a targeted web search on 2026-12-11 found none. Enrolled judgments (Miss. Code 11-7-191) must be checked with the circuit clerk in person; court cases are on MEC (statewide).'
+    note: 'Gap-fill 2026-12-11: a targeted web search and the SearchSystems Mississippi recorded-documents directory (https://www.searchsystems.net/us/ms/recorded-documents) found no online land-records index or judgment roll for this county; Lawrence: LTAMS lists the clerk''s indexes with land-records online field blank; e-recording not available. No official county website with a records link was located, so the county site itself was not fetched.'
   '28079':
     name: Leake County
     deeds:
@@ -520,7 +532,10 @@ counties:
     mortgages:
       access: none_found
       note: 'No online land-records index found: NETR Online lists the chancery clerk as ''(no chancery entry)'', the LTAMS county page lists no online land records, and the county is not on Delta Computer Systems'' county list.'
-    note: 'No online judgment roll found (LTAMS lists none); enrolled judgments must be checked with the circuit clerk; court cases are on MEC (statewide). County website not checked: search budget.'
+    judgments:
+      access: none_found
+      note: 'No online judgment roll (circuit clerk enrolled-judgment index) found: LTAMS lists none, the earlier pass found no Delta Computer Systems court-records listing for the county, and a targeted web search on 2026-12-11 found none. Enrolled judgments (Miss. Code 11-7-191) must be checked with the circuit clerk in person; court cases are on MEC (statewide).'
+    note: 'Gap-fill 2026-12-11: a targeted web search and the SearchSystems Mississippi recorded-documents directory (https://www.searchsystems.net/us/ms/recorded-documents) found no online land-records index or judgment roll for this county; Leflore: LTAMS shows no online land records; SearchSystems has no verified chancery clerk page; e-recording not available. MDAH holds county records 1837-1969. No official county website with a records link was located, so the county site itself was not fetched.'
   '28085':
     name: Lincoln County
     deeds:
@@ -766,7 +781,10 @@ counties:
     mortgages:
       access: none_found
       note: 'No online land-records index found: NETR Online lists the chancery clerk as ''(no entry)'', the LTAMS county page lists no online land records, and the county is not on Delta Computer Systems'' county list.'
-    note: 'No online judgment roll found (LTAMS lists none); enrolled judgments must be checked with the circuit clerk; court cases are on MEC (statewide). County website not checked: search budget.'
+    judgments:
+      access: none_found
+      note: 'No online judgment roll (circuit clerk enrolled-judgment index) found: LTAMS lists none, the earlier pass found no Delta Computer Systems court-records listing for the county, and a targeted web search on 2026-12-11 found none. Enrolled judgments (Miss. Code 11-7-191) must be checked with the circuit clerk in person; court cases are on MEC (statewide).'
+    note: 'Gap-fill 2026-12-11: a targeted web search and the SearchSystems Mississippi recorded-documents directory (https://www.searchsystems.net/us/ms/recorded-documents) found no online land-records index or judgment roll for this county; Quitman: LTAMS land-records online field blank; deeds.com says e-recording not available. No official county website with a records link was located, so the county site itself was not fetched.'
   '28121':
     name: Rankin County
     deeds:
