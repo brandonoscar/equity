@@ -1,0 +1,444 @@
+state: OR
+checked_on: '2026-12-11'
+note: 'Oregon has 36 counties. Deeds, trust deeds and mortgages are recorded by each County Clerk; there is no statewide recorder index. Most clerks (at least 22 of 36, including Multnomah and Clackamas) run a Helion Software ''Digital Research Room'' index (DigitalResearchRoom[Public] URLs); Washington and Lane have no free online index (copies on request; Lane points to the paid RLID subscription), and several small eastern counties have no online index at all. A circuit court civil judgment with a money award creates a judgment lien on real property in the county where it is entered, noted in the court register (ORS 18.150); it becomes a lien in another county only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152). Civil judgment remedies expire 10 years after entry unless extended once by a recorded certificate of extension (ORS 18.180-18.182). So most judgment liens are found in the statewide court register (see statewide judgments), and cross-county ones in the clerk indexes. Free bulk: none found. No county recorder offered a free bulk download; OJD sells eCourt data extracts to business users (a news report cites about $1,200 per extract; not confirmed on an OJD page). Several counties (Benton, Columbia, Multnomah, Umatilla) offer a free Property Recording Alert Service (name watch by email), not a data feed. Sources: NETR Online county pages (publicrecords.netronline.com/state/OR) and county clerk pages fetched 2026-12-11; 12 web searches used. Blocked or unreachable: co.linn.or.us/linncountyor.gov (403), morrowcountyor.gov (403), tax.co.umatilla.or.us (503), www4.bakercounty.org:8080 (connection refused), rlid.org (empty page). No config/states/or*.yaml loader exists in this repo.'
+statewide:
+  judgments:
+    name: Oregon Judicial Department - Online Records Search (all circuit courts and Tax Court)
+    url: https://webportal.courts.oregon.gov/portal/
+    access: free_search
+    note: 'Free Tyler Odyssey portal (''free online access to limited case information in the circuit courts and Tax Court''); per the OJD FAQ (12/16/2020) no registration is needed, it covers ''all public court records'' of all 36 circuit courts (Oregon eCourt), searchable by party name or case/citation number, and shows basic case, party (first and last name only), event entries and dispositions; documents are NOT available. It is ''not the official ORS 7.020 register record''. Confidential types (adoption, juvenile, mental health, VAWA) excluded. The official register with judgment entries, including whether a judgment ''creates a judgment lien'', is OECI (Oregon eCourt Case Information) via OJCIN OnLine (https://www.courts.oregon.gov/services/online/Pages/ojcin.aspx): paid subscription, $170 setup fee plus a monthly fee (in a fee schedule PDF not read), statewide ''All Locations'' search of civil, small claims, domestic, criminal and tax cases; document images only for government users, Oregon State Bar members and business subscribers with a statutory need. Free public access terminals/kiosks in each circuit court show most documents. Records requests: $3.00 per case plus copy charges. On 2026-12-11 the OJD records page showed notices that Online Record Search and OECI were ''currently unavailable''; the portal landing page itself loaded. Judgment liens recorded in other counties (ORS 18.152) are in the county clerk records listed per county.'
+counties:
+  '41001':
+    name: Baker County
+    deeds:
+      name: Baker County Clerk - Clerks Index Search
+      url: https://www4.bakercountyor.gov/webclerks2
+      access: free_search
+      note: 'County clerk''s own index search, linked from the Clerk page (https://www.bakercountyor.gov/clerks/clerks.html): search by index number or by name (last name first) with a year selector running 2000-2026 by year and 1960-1999 by decade; loaded with no login on 2026-12-11. Document types, images and fees for the online index are not stated; the clerk lists research fees of $3.75 per document search and $0.25 per page copy (ORS 205.320). The older host www4.bakercounty.org:8080 listed by NETR Online refused the connection. A third-party directory names a separate ''recording.bakerclerk.com'' system from 1948, not confirmed on any county page.'
+    mortgages:
+      name: Baker County Clerk - Clerks Index Search
+      url: https://www4.bakercountyor.gov/webclerks2
+      access: free_search
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). County clerk''s own index search, linked from the Clerk page (https://www.bakercountyor.gov/clerks/clerks.html): search by index number or by name (last name first) with a year selector running 2000-2026 by year and 1960-1999 by decade; loaded with no login on 2026-12-11. Document types, images and fees for the online index are not stated; the clerk lists research fees of $3.75 per document search and $0.25 per page copy (ORS 205.320). The older host www4.bakercounty.org:8080 listed by NETR Online refused the connection. A third-party directory names a separate ''recording.bakerclerk.com'' system from 1948, not confirmed on any county page.'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41003':
+    name: Benton County
+    deeds:
+      name: Benton County Records - Real Property Records Index Search (Helion DRR)
+      url: https://apps.benton-or.helioncloud.com/DigitalResearchRoomPublic
+      access: free_search
+      note: Linked as 'Search Records Online' from https://re.bentoncountyor.gov/real-property-records-index-search/. The county says 'Online information is currently limited to index data'; document images by request or in person. Index online for 1966-2002 and 2003-present (search tips differ by period), 1848-1966 deed index in person only. A paid Digital Research Room subscription for online documents costs $150/month, $900/6 months or $1,800/year (https://re.bentoncountyor.gov/real-property-records/digital-research-room-subscription/). Free Property Recording Alert Service emails when a monitored name is recorded.
+    mortgages:
+      name: Benton County Records - Real Property Records Index Search (Helion DRR)
+      url: https://apps.benton-or.helioncloud.com/DigitalResearchRoomPublic
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Linked as 'Search Records Online' from https://re.bentoncountyor.gov/real-property-records-index-search/. The county says 'Online information is currently limited to index data'; document images by request or in person. Index online for 1966-2002 and 2003-present (search tips differ by period), 1848-1966 deed index in person only. A paid Digital Research Room subscription for online documents costs $150/month, $900/6 months or $1,800/year (https://re.bentoncountyor.gov/real-property-records/digital-research-room-subscription/). Free Property Recording Alert Service emails when a monitored name is recorded.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41005':
+    name: Clackamas County
+    deeds:
+      name: Clackamas County Clerk - Digital Research Room (Helion)
+      url: https://apps.clackamas.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: 'Linked from https://www.clackamas.us/recording: ''provides access to non-confidential records recorded in the County Clerk''s Office, including deeds, easements, mortgages, liens, releases, and more''; ''most recorded documents dating back to 1990''. Landing page is a Helion disclaimer with ''I Agree'', no login shown. Whether images are free and any fees were NOT confirmed (search not run).'
+    mortgages:
+      name: Clackamas County Clerk - Digital Research Room (Helion)
+      url: https://apps.clackamas.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Linked from https://www.clackamas.us/recording: ''provides access to non-confidential records recorded in the County Clerk''s Office, including deeds, easements, mortgages, liens, releases, and more''; ''most recorded documents dating back to 1990''. Landing page is a Helion disclaimer with ''I Agree'', no login shown. Whether images are free and any fees were NOT confirmed (search not run).'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41007':
+    name: Clatsop County
+    deeds:
+      name: Clatsop County Records - Locate a Document
+      url: https://records.clatsopcounty.gov/
+      access: free_search
+      note: Linked as 'Locate a Document' under Records Research on https://www.clatsopcounty.gov/records (the division records deeds, mortgages, plats and more). The page fetched on 2026-12-11 showed only the title 'Clatsop County Records', so vendor, login, fees, coverage dates and image access were NOT confirmed; access value assumed from the public link. Copies by Recorded Document Request (/575/Recorded-Document-Request).
+    mortgages:
+      name: Clatsop County Records - Locate a Document
+      url: https://records.clatsopcounty.gov/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Linked as 'Locate a Document' under Records Research on https://www.clatsopcounty.gov/records (the division records deeds, mortgages, plats and more). The page fetched on 2026-12-11 showed only the title 'Clatsop County Records', so vendor, login, fees, coverage dates and image access were NOT confirmed; access value assumed from the public link. Copies by Recorded Document Request (/575/Recorded-Document-Request).
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41009':
+    name: Columbia County
+    deeds:
+      name: Columbia County Clerk - Recording (copies on request)
+      url: https://www.columbiacountyor.gov/departments/CountyClerk/recording
+      access: request
+      note: No online recorded-document index found on the county Clerk or Recording pages or in web search on 2026-12-11; contact clerk@columbiacountyOR.gov or 503-397-3796. The county offers a free Property Recording Alert Service (email when a monitored name is recorded; https://www.columbiacountyor.gov/PropertyRecordingAlertService). FamilySearch has digitized county land records 1854-1958 (historical only).
+    mortgages:
+      name: Columbia County Clerk - Recording (copies on request)
+      url: https://www.columbiacountyor.gov/departments/CountyClerk/recording
+      access: request
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). No online recorded-document index found on the county Clerk or Recording pages or in web search on 2026-12-11; contact clerk@columbiacountyOR.gov or 503-397-3796. The county offers a free Property Recording Alert Service (email when a monitored name is recorded; https://www.columbiacountyor.gov/PropertyRecordingAlertService). FamilySearch has digitized county land records 1854-1958 (historical only).
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41011':
+    name: Coos County
+    deeds:
+      name: Coos County Clerk - Digital Research Room (Helion)
+      url: https://records.co.coos.or.us/DigitalResearchRoomPublic
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Coos County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Coos County Clerk - Digital Research Room (Helion)
+      url: https://records.co.coos.or.us/DigitalResearchRoomPublic
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Coos County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41013':
+    name: Crook County
+    deeds:
+      name: Crook County Clerk - Digital Research Room (Helion)
+      url: https://clerk.crookcountyor.gov/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Crook County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Crook County Clerk - Digital Research Room (Helion)
+      url: https://clerk.crookcountyor.gov/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Crook County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41015':
+    name: Curry County
+    deeds:
+      name: Curry County Clerk - Digital Research Room (Helion)
+      url: https://clerk.co.curry.or.us/DigitalResearchRoomPublic
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Curry County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Curry County Clerk - Digital Research Room (Helion)
+      url: https://clerk.co.curry.or.us/DigitalResearchRoomPublic
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Curry County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41017':
+    name: Deschutes County
+    deeds:
+      name: Deschutes County Clerk - Digital Research Room (Helion)
+      url: https://recordings.deschutes.org/DigitalResearchRoomPublic/
+      access: free_search
+      note: 'Linked from the Clerk''s Recording and Records Research pages (https://www.deschutescounty.gov/530/Records-Research): official records 1983-present; deed records 1871-present searchable by book and page (Advanced Search). Scanned deed index books (1871-1984) and mortgage index books (1896-1984) are on the county''s Laserfiche WebLink (https://weblink.deschutes.org/Public/Browse.aspx?id=1146&dbid=0&repo=LFPUB). Fees and whether images are free were NOT confirmed (search not run).'
+    mortgages:
+      name: Deschutes County Clerk - Digital Research Room (Helion)
+      url: https://recordings.deschutes.org/DigitalResearchRoomPublic/
+      access: free_search
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Linked from the Clerk''s Recording and Records Research pages (https://www.deschutescounty.gov/530/Records-Research): official records 1983-present; deed records 1871-present searchable by book and page (Advanced Search). Scanned deed index books (1871-1984) and mortgage index books (1896-1984) are on the county''s Laserfiche WebLink (https://weblink.deschutes.org/Public/Browse.aspx?id=1146&dbid=0&repo=LFPUB). Fees and whether images are free were NOT confirmed (search not run).'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41019':
+    name: Douglas County
+    deeds:
+      name: Douglas County Clerk - Digital Research Room (Helion)
+      url: https://clerkresearch.douglascountyor.gov/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Douglas County, linked as the recorder's online data by NETR Online's county directory (older NETR link clerkresearch.co.douglas.or.us; the douglascountyor.gov host appeared in web search with the Helion credit; not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Douglas County Clerk - Digital Research Room (Helion)
+      url: https://clerkresearch.douglascountyor.gov/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Douglas County, linked as the recorder's online data by NETR Online's county directory (older NETR link clerkresearch.co.douglas.or.us; the douglascountyor.gov host appeared in web search with the Helion credit; not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41021':
+    name: Gilliam County
+    deeds:
+      name: Gilliam County Clerk's Office (records on request)
+      url: https://www.gilliamcountyor.gov/government/clerk_s_office/index.php
+      access: request
+      note: 'No online recorded-document index found: NETR Online lists the clerk''s website only, and the clerk page (fetched 2026-12-11) names no search; records by request to the clerk in Condon.'
+    mortgages:
+      name: Gilliam County Clerk's Office (records on request)
+      url: https://www.gilliamcountyor.gov/government/clerk_s_office/index.php
+      access: request
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). No online recorded-document index found: NETR Online lists the clerk''s website only, and the clerk page (fetched 2026-12-11) names no search; records by request to the clerk in Condon.'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41023':
+    name: Grant County
+    deeds:
+      name: Grant County Clerk - Recordings (records on request)
+      url: https://grantcountyoregon.net/393/Recordings
+      access: request
+      note: 'No online recorded-document index found (NETR Online lists the clerk''s website only; the Recordings page covers only e-recording via Simplifile and CSC). Clerk research fees: search $3.75, name search $17.50 with documents, emailed images $2.50 plus search and copy fees; phone 541-575-1675.'
+    mortgages:
+      name: Grant County Clerk - Recordings (records on request)
+      url: https://grantcountyoregon.net/393/Recordings
+      access: request
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). No online recorded-document index found (NETR Online lists the clerk''s website only; the Recordings page covers only e-recording via Simplifile and CSC). Clerk research fees: search $3.75, name search $17.50 with documents, emailed images $2.50 plus search and copy fees; phone 541-575-1675.'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41025':
+    name: Harney County
+    deeds:
+      name: Harney County Clerk - Digital Research Room (Helion)
+      url: https://records.harneycountyor.gov/DigitalResearchRoomPublic
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Harney County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Harney County Clerk - Digital Research Room (Helion)
+      url: https://records.harneycountyor.gov/DigitalResearchRoomPublic
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Harney County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41027':
+    name: Hood River County
+    deeds:
+      name: Hood River County Records - Digital Research Room (Helion)
+      url: https://records.co.hood-river.or.us/DigitalResearchRoom/
+      access: free_search
+      note: Listed as 'NEW - Digital Research Room' on the county Records page (https://www.hoodrivercounty.gov/records), which also says 'If map or deed research is needed, that information may be obtained by visiting our office' (Records 541-386-1442). Coverage, login and fees NOT confirmed (portal not fetched).
+    mortgages:
+      name: Hood River County Records - Digital Research Room (Helion)
+      url: https://records.co.hood-river.or.us/DigitalResearchRoom/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Listed as 'NEW - Digital Research Room' on the county Records page (https://www.hoodrivercounty.gov/records), which also says 'If map or deed research is needed, that information may be obtained by visiting our office' (Records 541-386-1442). Coverage, login and fees NOT confirmed (portal not fetched).
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41029':
+    name: Jackson County
+    deeds:
+      name: Jackson County Clerk - Digital Research Room (Helion)
+      url: https://apps.jacksoncountyor.gov/DigitalResearchRoomPublic/disclaimer/
+      access: free_search
+      note: Helion DRR linked by NETR Online and the county; the disclaimer page loaded on 2026-12-11 (no login shown). Per the county's recorded document research page (https://jacksoncountyor.gov/departments/clerk/recording/services/recorded_document_research_and_copies.php, as summarised by a directory), ownership deeds can be viewed free with a watermark and purchased copies are $4.00 first page + $0.25 each additional; whether trust deed images are free was NOT confirmed.
+    mortgages:
+      name: Jackson County Clerk - Digital Research Room (Helion)
+      url: https://apps.jacksoncountyor.gov/DigitalResearchRoomPublic/disclaimer/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion DRR linked by NETR Online and the county; the disclaimer page loaded on 2026-12-11 (no login shown). Per the county's recorded document research page (https://jacksoncountyor.gov/departments/clerk/recording/services/recorded_document_research_and_copies.php, as summarised by a directory), ownership deeds can be viewed free with a watermark and purchased copies are $4.00 first page + $0.25 each additional; whether trust deed images are free was NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41031':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk - Digital Research Room (Helion)
+      url: https://clerk.co.jefferson.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Jefferson County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Jefferson County Clerk - Digital Research Room (Helion)
+      url: https://clerk.co.jefferson.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Jefferson County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41033':
+    name: Josephine County
+    deeds:
+      name: Josephine County Clerk - Digital Research Room (Helion)
+      url: https://alt.co.josephine.or.us/DigitalResearchRoom/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Josephine County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Josephine County Clerk - Digital Research Room (Helion)
+      url: https://alt.co.josephine.or.us/DigitalResearchRoom/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Josephine County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41035':
+    name: Klamath County
+    deeds:
+      name: Klamath County Clerk - Digital Research Room (Helion)
+      url: https://clerk.klamathcounty.org/DigitalResearchRoomPublic
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Klamath County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Klamath County Clerk - Digital Research Room (Helion)
+      url: https://clerk.klamathcounty.org/DigitalResearchRoomPublic
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Klamath County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41037':
+    name: Lake County
+    deeds:
+      name: Lake County Clerk - Records (search on request)
+      url: https://www.lakecountyor.org/government/records.php
+      access: request
+      note: The county says 'Our recorded documents are not currently searchable online. Please contact us for assistance with searching documents' (541-947-6006, recording@co.lake.or.us).
+    mortgages:
+      name: Lake County Clerk - Records (search on request)
+      url: https://www.lakecountyor.org/government/records.php
+      access: request
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). The county says 'Our recorded documents are not currently searchable online. Please contact us for assistance with searching documents' (541-947-6006, recording@co.lake.or.us).
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41039':
+    name: Lane County
+    deeds:
+      name: Lane County Clerk - Real Property Recording (records on request)
+      url: https://www.lanecountyor.gov/deeds
+      access: request
+      note: No free online recorded-document index found. The county page offers self-service in its Public Research Library (Eugene) and copies by phone/email/mail for a fee (search fee $3.75 per search per the fee page; fees rose 2026-07-01), and points to the paid Regional Land Information Database subscription (https://www.rlid.org/) for 'online property information'; whether RLID includes the recorder's document index was NOT confirmed (rlid.org returned an empty page to automated fetching). The Assessor's portal (https://apps.lanecounty.org/propertyaccountinformation/) is tax account data, not recorded documents.
+    mortgages:
+      name: Lane County Clerk - Real Property Recording (records on request)
+      url: https://www.lanecountyor.gov/deeds
+      access: request
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). No free online recorded-document index found. The county page offers self-service in its Public Research Library (Eugene) and copies by phone/email/mail for a fee (search fee $3.75 per search per the fee page; fees rose 2026-07-01), and points to the paid Regional Land Information Database subscription (https://www.rlid.org/) for 'online property information'; whether RLID includes the recorder's document index was NOT confirmed (rlid.org returned an empty page to automated fetching). The Assessor's portal (https://apps.lanecounty.org/propertyaccountinformation/) is tax account data, not recorded documents.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41041':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk - Digital Research Room (Helion)
+      url: https://helion.co.lincoln.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Lincoln County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Lincoln County Clerk - Digital Research Room (Helion)
+      url: https://helion.co.lincoln.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Lincoln County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41043':
+    name: Linn County
+    deeds:
+      name: Linn County Clerk
+      access: none_found
+      note: 'No online recorded-document index found: NETR Online lists the clerk''s website only (https://www.co.linn.or.us/clerk), and the county sites (co.linn.or.us, linncountyor.gov) returned HTTP 403 to automated fetching on 2026-12-11, so the clerk''s pages could not be read; not tried another way. Records by request to the County Clerk in Albany.'
+    mortgages:
+      name: Linn County Clerk
+      access: none_found
+      note: 'Same as deeds: no online index found; county site blocked automated fetching (HTTP 403).'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41045':
+    name: Malheur County
+    deeds:
+      name: Malheur County Clerk - Digital Research Room (Helion)
+      url: http://info.malheurco.org/DigitalResearchRoom
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Malheur County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11; NETR lists an http-only link). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Malheur County Clerk - Digital Research Room (Helion)
+      url: http://info.malheurco.org/DigitalResearchRoom
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Malheur County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11; NETR lists an http-only link). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41047':
+    name: Marion County
+    deeds:
+      name: Marion County Clerk - Digital Research Room (Helion)
+      url: https://lrmw-marioncountygcc.msappproxy.net/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Marion County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page (Microsoft app-proxy host) loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Marion County Clerk - Digital Research Room (Helion)
+      url: https://lrmw-marioncountygcc.msappproxy.net/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Marion County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page (Microsoft app-proxy host) loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41049':
+    name: Morrow County
+    deeds:
+      name: Morrow County Clerk - records page
+      access: none_found
+      note: NETR Online lists 'Go to Data Online' for the clerk at https://www.morrowcountyor.gov/clerk/page/morrow-county-clerk-records, but morrowcountyor.gov returned HTTP 403 to automated fetching on 2026-12-11, so whether an online index exists could NOT be confirmed; not tried another way.
+    mortgages:
+      name: Morrow County Clerk - records page
+      access: none_found
+      note: 'Same as deeds: county site blocked automated fetching (HTTP 403); unconfirmed.'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41051':
+    name: Multnomah County
+    deeds:
+      name: Multnomah County Recording - MultcoRecords.com (Helion DRR)
+      url: https://multcorecords.com/
+      access: free_search
+      note: 'County recorded documents website (Helion Digital Research Room): searchable by name, date, document type etc.; results show document number, type, recording date, party names and types, legal description. Online from February 2002; earlier records (deed index 1855-current, recorded documents 1955-current) at the Public Research Room terminals, free in person (1 hour/day). Document images are not free online: uncertified copies are bought through an online cart and downloadable after payment (fees under ORS 205.320). The county says ''Subscribers can search the lien index online through our Digital Research Room'' (subscription terms not found), while liens are free at lobby terminals. Sources: https://multco.us/recording/research-online, https://multco.us/recording/public-records-access.'
+    mortgages:
+      name: Multnomah County Recording - MultcoRecords.com (Helion DRR)
+      url: https://multcorecords.com/
+      access: free_search
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). County recorded documents website (Helion Digital Research Room): searchable by name, date, document type etc.; results show document number, type, recording date, party names and types, legal description. Online from February 2002; earlier records (deed index 1855-current, recorded documents 1955-current) at the Public Research Room terminals, free in person (1 hour/day). Document images are not free online: uncertified copies are bought through an online cart and downloadable after payment (fees under ORS 205.320). The county says ''Subscribers can search the lien index online through our Digital Research Room'' (subscription terms not found), while liens are free at lobby terminals. Sources: https://multco.us/recording/research-online, https://multco.us/recording/public-records-access.'
+    note: 'A free Property Recording Alert Service emails when a monitored name is indexed. Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41053':
+    name: Polk County
+    deeds:
+      name: Polk County Clerk - Digital Research Room (Helion), records 1984-present
+      url: https://apps2.co.polk.or.us/DigitalResearchRoom/Disclaimer?returnUrl=%2FDigitalResearchRoom%2F
+      access: free_search
+      note: Per NETR Online, the clerk's Helion DRR covers 1984 to the current year; a separate historical index 1854-1985 is at http://apps.co.polk.or.us/ClerkDirIndSearch/default.asp (not fetched). DRR disclaimer page loaded on 2026-12-11 (no login shown); fees and image access NOT confirmed.
+    mortgages:
+      name: Polk County Clerk - Digital Research Room (Helion), records 1984-present
+      url: https://apps2.co.polk.or.us/DigitalResearchRoom/Disclaimer?returnUrl=%2FDigitalResearchRoom%2F
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Per NETR Online, the clerk's Helion DRR covers 1984 to the current year; a separate historical index 1854-1985 is at http://apps.co.polk.or.us/ClerkDirIndSearch/default.asp (not fetched). DRR disclaimer page loaded on 2026-12-11 (no login shown); fees and image access NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41055':
+    name: Sherman County
+    note: 'not checked: search budget. NETR Online lists only the clerk''s website (http://www.sherman-county.com/govt_clerk.asp) with no online recorder data.'
+  '41057':
+    name: Tillamook County
+    deeds:
+      name: Tillamook County Clerk - Digital Research Room (Helion)
+      url: https://query.co.tillamook.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Tillamook County, linked as the recorder's online data by NETR Online's county directory. A directory quotes the county that deed, mortgage, lien and miscellaneous records from 1994 to present are searchable online (county page itself returned 404 on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Tillamook County Clerk - Digital Research Room (Helion)
+      url: https://query.co.tillamook.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Tillamook County, linked as the recorder's online data by NETR Online's county directory. A directory quotes the county that deed, mortgage, lien and miscellaneous records from 1994 to present are searchable online (county page itself returned 404 on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41059':
+    name: Umatilla County
+    deeds:
+      name: Umatilla County Records - Digital Research Room (Helion)
+      url: https://public.co.umatilla.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: 'Linked as ''Records Lookup'' on the county Records page (https://co.umatilla.or.us/departments/records): ''Search for recorded documents using our Digital Research Room''. The older NETR link (tax.co.umatilla.or.us/records) returned HTTP 503. Coverage, login and fees NOT confirmed (portal not fetched). The county also runs a free Property Recording Alert Service (PRAS).'
+    mortgages:
+      name: Umatilla County Records - Digital Research Room (Helion)
+      url: https://public.co.umatilla.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Linked as ''Records Lookup'' on the county Records page (https://co.umatilla.or.us/departments/records): ''Search for recorded documents using our Digital Research Room''. The older NETR link (tax.co.umatilla.or.us/records) returned HTTP 503. Coverage, login and fees NOT confirmed (portal not fetched). The county also runs a free Property Recording Alert Service (PRAS).'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41061':
+    name: Union County
+    deeds:
+      name: Union County Clerk & Recorder (records on request)
+      url: https://unioncountyor.gov/county-clerk/recording-information/
+      access: request
+      note: 'No online recorded-document index found: NETR Online lists the clerk website only, and the clerk/recording pages (fetched 2026-12-11) list only e-recording, a fee schedule and a public records request form (https://unioncountyor.gov/public-records-request/); phone 541-963-1006. The ''Property Records'' link (https://lookup.union-county.org/PSO) is the assessor''s property search, not confirmed to include recorded documents.'
+    mortgages:
+      name: Union County Clerk & Recorder (records on request)
+      url: https://unioncountyor.gov/county-clerk/recording-information/
+      access: request
+      note: 'Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). No online recorded-document index found: NETR Online lists the clerk website only, and the clerk/recording pages (fetched 2026-12-11) list only e-recording, a fee schedule and a public records request form (https://unioncountyor.gov/public-records-request/); phone 541-963-1006. The ''Property Records'' link (https://lookup.union-county.org/PSO) is the assessor''s property search, not confirmed to include recorded documents.'
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41063':
+    name: Wallowa County
+    note: 'not checked: search budget. NETR Online lists only the clerk''s website (no online recorder data); the old clerk URL now redirects to https://www.wallowacounty.gov/, whose home page showed no recording link.'
+  '41065':
+    name: Wasco County
+    deeds:
+      name: Wasco County Clerk - Digital Research Room (Helion)
+      url: https://public.co.wasco.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Wasco County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Wasco County Clerk - Digital Research Room (Helion)
+      url: https://public.co.wasco.or.us/DigitalResearchRoomPublic/
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Wasco County, linked as the recorder's online data by NETR Online's county directory (not fetched on 2026-12-11). Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41067':
+    name: Washington County
+    deeds:
+      name: Washington County Assessment & Taxation - Recording (copies on request)
+      url: https://www.washingtoncountyor.gov/at/recording
+      access: request
+      note: No online recorded-document index found on the county Recording pages or in two web searches on 2026-12-11. Documents can be viewed free on lobby computers in Hillsboro; copies $4.00 first page + $0.25 each additional by staff ($0.50/page self-made), phone/email requests prepaid (https://www.washingtoncountyor.gov/at/recording/copies-documents). The assessor's site (https://washcotax.co.washington.or.us/) holds property tax data, not the recorder index.
+    mortgages:
+      name: Washington County Assessment & Taxation - Recording (copies on request)
+      url: https://www.washingtoncountyor.gov/at/recording
+      access: request
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). No online recorded-document index found on the county Recording pages or in two web searches on 2026-12-11. Documents can be viewed free on lobby computers in Hillsboro; copies $4.00 first page + $0.25 each additional by staff ($0.50/page self-made), phone/email requests prepaid (https://www.washingtoncountyor.gov/at/recording/copies-documents). The assessor's site (https://washcotax.co.washington.or.us/) holds property tax data, not the recorder index.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
+  '41069':
+    name: Wheeler County
+    note: 'not checked: search budget. NETR Online lists no recorder or assessor link for this county.'
+  '41071':
+    name: Yamhill County
+    deeds:
+      name: Yamhill County Clerk - Digital Research Room (Helion)
+      url: https://clerkwebapp.co.yamhill.or.us/DigitalResearchRoom
+      access: free_search
+      note: Helion Software 'Digital Research Room' (DRR) county recorder index for Yamhill County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    mortgages:
+      name: Yamhill County Clerk - Digital Research Room (Helion)
+      url: https://clerkwebapp.co.yamhill.or.us/DigitalResearchRoom
+      access: free_search
+      note: Same county clerk index as deeds (trust deeds and mortgages are recorded with the county clerk). Helion Software 'Digital Research Room' (DRR) county recorder index for Yamhill County, linked as the recorder's online data by NETR Online's county directory; the disclaimer landing page loaded on 2026-12-11. Helion DRR sites open on a disclaimer page ('provided as a public service', 'I Agree' button) with no login form shown; a search was not run, so search fields, index start date, and whether images are free or sold per page were NOT confirmed.
+    note: 'Judgment liens: a circuit court money judgment is a lien in the county where it is entered in the court register (ORS 18.150; see statewide judgments); it reaches other counties only when a certified copy or lien record abstract is recorded in that county''s County Clerk Lien Record (ORS 18.152), which is part of this county clerk''s records listed under deeds.'
