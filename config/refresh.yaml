@@ -128,6 +128,13 @@ rules:
   - match: [us.fhfa.hpi_zip5, us.fhfa.hpi_tract]
     every_hours: 720
     mode: rebuild
+  # Area-level facts (docs/sources/area-facts.md): HUD FMR / SAFMR change once a fiscal year
+  # (HUD's ArcGIS copy is updated around October), LSC's tracker about monthly; checked
+  # monthly. ACS 5-year: a new release each December (the adapter's YEAR is bumped by hand
+  # when it is out); TIGER tracts: a new vintage each year, tract lines change at a census.
+  - match: [us.hud.fmr, us.hud.safmr, us.lsc.evictions]
+    every_hours: 720
+    mode: rebuild
   # Federal Register realty / surplus / lease-sale notices: new ones most business days.
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]
     every_hours: 24
