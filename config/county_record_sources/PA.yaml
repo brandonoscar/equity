@@ -1,0 +1,1145 @@
+state: PA
+checked_on: 2026-12-11
+note: 'Pennsylvania has 67 counties. Each county Recorder of Deeds records deeds and mortgages (in some counties the office is combined: Register & Recorder, Clerk of Judicial Records in Lehigh/Lackawanna, Real Estate Division in Allegheny, Department of Records in Philadelphia); there is no statewide recording index. A Common Pleas money judgment becomes a lien on the debtor''s land in a county when entered and indexed in that county''s Prothonotary judgment index (42 Pa.C.S. 4303), so judgment liens are found per county at the Prothonotary, not the recorder; a Magisterial District Judge judgment is not a lien on land until a transcript is filed with the Prothonotary. There is no central online source for Common Pleas civil dockets (Temple law library guide; UJS portal help lists Common Pleas civil cases among dockets not available there). Common vendors: Landex (30 recorders; WebStore index search free, images and Landex Remote paid), INFOCON County Access (paid per minute; the current
+  online source here for 26 Prothonotaries and 10 Recorders), Tyler EagleWeb, Kofile CountyFusion/PublicSearch, Avenu uslandrecords.com, SearchIQS, and Infocon CountySuite/Tyler PSI civil public searches. FREE BULK: Philadelphia Real Estate Transfers (OpenDataPhilly, already loaded as pa.philadelphia.rtt) for deeds and mortgages; Allegheny WPRDC deed sales since 2012 without parties (already loaded as pa.allegheny.property_sales); Perry County''s weekly civil judgments PDF. Recorder access per county is from NETR Online county pages plus county pages where fetched; Prothonotary access is from the Temple University law library guide (date of last update not shown) plus county pages. Many vendor hosts blocked or failed automated fetching on 2026-12-11 (tylerhost.net, publicsearch.us, searchiqs.com HTTP 403; kofiletech.us HTTP 502; uslandrecords.com, fjdefile.phila.gov, prothy.countyofberks.com, Butler and Cambria civil portals HTTP 503), so for those the access value is from directories and
+  the note says it was not confirmed. PA Recorders of Deeds Association and Prothonotaries'' association county lists were not fetched.'
+statewide:
+  judgments:
+    name: UJS Web Portal - Case Search (Magisterial District Court civil and landlord/tenant dockets)
+    url: https://ujsportal.pacourts.us/CaseSearch
+    access: free_search
+    note: Free, no login for public docket sheets (secure sheets need an approved login). Docket types include Civil and Landlord/Tenant for Magisterial District Courts, plus Common Pleas criminal and appellate dockets; per the UJS help documents and the Temple guide, Common Pleas civil dockets are NOT on the portal, so Common Pleas money judgments and the judgment index must come from each county Prothonotary (county entries below). MDJ civil judgments (claims up to $12,000) bind land only after a transcript is filed with the county Prothonotary. No public bulk download found; AOPC data requests not checked. Search page uses dropdown-driven forms; no captcha seen in the fetched HTML.
+counties:
+  '42001':
+    name: Adams County
+    deeds:
+      name: Adams County Recorder of Deeds - online land records
+      url: https://landrecordspa.adamscountypa.gov/external/User/Login.aspx
+      access: paid
+      note: County-hosted login page; NETR Online lists it as 'By Subscription Only'. Fee schedule not read. No bulk download found.
+    mortgages:
+      name: Adams County Recorder of Deeds - online land records
+      url: https://landrecordspa.adamscountypa.gov/external/User/Login.aspx
+      access: paid
+      note: County-hosted login page; NETR Online lists it as 'By Subscription Only'. Fee schedule not read. No bulk download found. Mortgages are in the same index.
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42003':
+    name: Allegheny County
+    deeds:
+      name: Allegheny County Department of Administration, Real Estate Division - Online Land Records Search
+      url: https://pa_allegheny.uslandrecords.com/palr/
+      access: paid
+      note: 'Recorder of deeds functions sit in the Real Estate Division. County pages say the online land records search is reached through a registered casual or commercial account with a prepaid drawdown (card charged $100, recharged) and copies at $0.50/page up to 10 pages; the per-page rate may be dated. The search site returned HTTP 503 to automated fetching on 2026-12-11. FREE BULK (partial): WPRDC ''Property Sale Transactions'' (https://data.wprdc.org/dataset/real-estate-sales, CKAN API, no login, monthly) lists every deed recorded on a parcel since 2012 with date, price, deed book/page and instrument type but no grantor/grantee; the repo already loads it as pa.allegheny.property_sales.'
+    mortgages:
+      name: Allegheny County Department of Administration, Real Estate Division - Online Land Records Search
+      url: https://pa_allegheny.uslandrecords.com/palr/
+      access: paid
+      note: Recorder of deeds functions sit in the Real Estate Division. County pages say the online land records search is reached through a registered casual or commercial account with a prepaid drawdown (card charged $100, recharged) and copies at $0.50/page up to 10 pages; the per-page rate may be dated. The search site returned HTTP 503 to automated fetching on 2026-12-11. Mortgages are in the same Real Estate Division index; WPRDC has no mortgage dataset found.
+    judgments:
+      name: Allegheny County Department of Court Records, Civil/Family Division (former Prothonotary)
+      url: https://dcr.alleghenycounty.us/Civil/LoginSearch.aspx
+      access: login
+      note: The public search page shows a login form with a case-ID search; the Temple law library guide says search needs a case ID (dockets back to 2002, documents free) and courtreference.com says registration and payment are required, with historical indices 1973-1994 free. Whether a name search of the judgment index needs a paid account was not confirmed from the county. Tax liens filed with the DCR are free bulk on WPRDC ('Allegheny County Tax Liens Filed and Satisfied', already loaded as pa.allegheny.tax_liens); not money judgments.
+    note: 'Largest free_bulk in western PA is WPRDC (University of Pittsburgh): deed transfers since 2012 and DCR tax liens, both already loaded.'
+  '42005':
+    name: Armstrong County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index and images 1805-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index and images 1805-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11).'
+    note: INFOCON also carries an older Armstrong Recorder of Deeds file (1942-04/30/2010).
+  '42007':
+    name: Beaver County
+    deeds:
+      name: Beaver County Recorder of Deeds - Tyler EagleWeb public search
+      url: https://beavercountypa-web.tylerhost.net/web/
+      access: free_search
+      note: NETR Online lists it as 'Go to Data Online' (not subscription). tylerhost.net portals returned HTTP 403 to automated fetching on 2026-12-11, so free/no-login status and coverage were not confirmed. No bulk download found.
+    mortgages:
+      name: Beaver County Recorder of Deeds - Tyler EagleWeb public search
+      url: https://beavercountypa-web.tylerhost.net/web/
+      access: free_search
+      note: NETR Online lists it as 'Go to Data Online' (not subscription). tylerhost.net portals returned HTTP 403 to automated fetching on 2026-12-11, so free/no-login status and coverage were not confirmed. No bulk download found. Mortgages are in the same index.
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON''s county list shows Beaver Prothonotary with images.'
+  '42009':
+    name: Bedford County
+    deeds:
+      name: Bedford County Recorder of Deeds - Kofile CountyFusion
+      url: https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?town=&countyname=BedfordPA
+      access: login
+      note: 'CountyFusion login page (NETR: ''Go to Data Online''); whether a guest login or fee applies was not confirmed (Kofile hosts returned HTTP 502 on 2026-12-11). INFOCON (paid) carries the Bedford Recorder of Deeds file up to 1/31/2021. No bulk download found.'
+    mortgages:
+      name: Bedford County Recorder of Deeds - Kofile CountyFusion
+      url: https://countyfusion12.kofiletech.us/countyweb/loginDisplay.action?town=&countyname=BedfordPA
+      access: login
+      note: 'CountyFusion login page (NETR: ''Go to Data Online''); whether a guest login or fee applies was not confirmed (Kofile hosts returned HTTP 502 on 2026-12-11). INFOCON (paid) carries the Bedford Recorder of Deeds file up to 1/31/2021. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Bedford Prothonotary and Prothonotary Archives with images.'
+  '42011':
+    name: Berks County
+    deeds:
+      name: Berks County Recorder of Deeds - online records (CountyFusion register/login; Cloud Search)
+      url: https://berkspa.gov/departments/recorder-of-deeds/search-records-on-line-(register-login)
+      access: login
+      note: County page 'Search Records On-Line (Register/Login)'; county instructions point to a CountyFusion login (countyfusion4.kofiletech.us) with a username and password. A 'Cloud Search' covers documents recorded since 1900 (from search-engine summaries of county pages). Fees for viewing not confirmed; copies paid by card. Kofile host returned HTTP 502 on 2026-12-11. No bulk download found.
+    mortgages:
+      name: Berks County Recorder of Deeds - online records (CountyFusion register/login; Cloud Search)
+      url: https://berkspa.gov/departments/recorder-of-deeds/search-records-on-line-(register-login)
+      access: login
+      note: County page 'Search Records On-Line (Register/Login)'; county instructions point to a CountyFusion login (countyfusion4.kofiletech.us) with a username and password. A 'Cloud Search' covers documents recorded since 1900 (from search-engine summaries of county pages). Fees for viewing not confirmed; copies paid by card. Kofile host returned HTTP 502 on 2026-12-11. No bulk download found. Mortgages are in the same index.
+    judgments:
+      name: Berks County Prothonotary - civil case management public search
+      url: https://prothy.countyofberks.com/cms/
+      access: free_search
+      note: 'Per the Temple law library guide: civil and family dockets back to 1994, no documents. Returned HTTP 503 to automated fetching on 2026-12-11, so fee/login status was not confirmed.'
+  '42013':
+    name: Blair County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds/mortgages index 1942-, deed images 1846-, mortgage images 1960-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds/mortgages index 1942-, deed images 1846-, mortgage images 1960-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON''s county list shows Blair Prothonotary without images.'
+  '42015':
+    name: Bradford County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1945-50 and 1970-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1945-50 and 1970-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Bradford County Prothonotary - PSI public case search
+      url: http://records.bradfordco.org/PSI/v/search/case
+      access: free_search
+      note: 'Per the Temple law library guide: civil dockets back to the mid-1980s, documents $0.25/page. Not fetched directly.'
+  '42017':
+    name: Bucks County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1980-, images 1684-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1980-, images 1684-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Bucks County Prothonotary - PSI public case search
+      url: https://propublic.buckscountyonline.org/PSI/v/search/case
+      access: free_search
+      note: 'Per the Temple and Jenkins law library guides: civil and family dockets back to the 1950s, docket search free, documents $0.10/page (''fees may apply''). Not fetched directly.'
+  '42019':
+    name: Butler County
+    deeds:
+      name: Butler County Recorder of Deeds - online deed search (paxworld)
+      url: https://www2.co.butler.pa.us/paxworld/
+      access: login
+      note: Linked from the county's 'Search Deed Records' page; the same software at Westmoreland shows a username/password login with 'Create Account'. Fees not stated on the county page (fee schedule not read). No bulk download found.
+    mortgages:
+      name: Butler County Recorder of Deeds - online deed search (paxworld)
+      url: https://www2.co.butler.pa.us/paxworld/
+      access: login
+      note: Linked from the county's 'Search Deed Records' page; the same software at Westmoreland shows a username/password login with 'Create Account'. Fees not stated on the county page (fee schedule not read). No bulk download found. Mortgages are in the same index.
+    judgments:
+      name: Butler County Prothonotary - civil case management public access
+      url: https://civil.co.butler.pa.us/CaseSearch/
+      access: free_search
+      note: The county Prothonotary page says this link 'provides public access to our case management system'. Returned HTTP 503 to automated fetching on 2026-12-11; fee status not confirmed. INFOCON (paid) carries the older Prothonotary file to 11/30/2021, a 1925 judgment index and old books.
+  '42021':
+    name: Cambria County
+    deeds:
+      name: Cambria County Recorder of Deeds - Tyler EagleWeb
+      url: https://cambriacountypa-web.tylerhost.net/web/user/disclaimer
+      access: paid
+      note: NETR Online lists it as 'By Subscription Only'. tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so terms were not confirmed. No bulk download found.
+    mortgages:
+      name: Cambria County Recorder of Deeds - Tyler EagleWeb
+      url: https://cambriacountypa-web.tylerhost.net/web/user/disclaimer
+      access: paid
+      note: NETR Online lists it as 'By Subscription Only'. tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so terms were not confirmed. No bulk download found. Mortgages are in the same index.
+    judgments:
+      name: Cambria County Prothonotary - civil public search portal
+      url: https://proportal.cambriacountypa.gov/civil.publicsearch
+      access: free_search
+      note: 'Search-engine summary of the portal: search by name, case number, participant address or reference number. Returned HTTP 503 to automated fetching on 2026-12-11; fee/login not confirmed. The Temple guide (possibly older) lists Cambria as an INFOCON county; INFOCON''s current county list no longer shows a Cambria Prothonotary file.'
+  '42023':
+    name: Cameron County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 7/1975-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 7/1975-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42025':
+    name: Carbon County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1988-, deed books 1954-69, images 1994- (Landex listed the Carbon service as down on 2026-12-11). The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1988-, deed books 1954-69, images 1994- (Landex listed the Carbon service as down on 2026-12-11). The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Carbon County Prothonotary - online civil records (carboncourts.com)
+      url: https://www.carboncourts.com/login-prothy.php
+      access: paid
+      note: 'Per the Temple guide and courtreference.com: registration and a $300/year subscription; dockets back to 1984, documents from 2000.'
+  '42027':
+    name: Centre County
+    deeds:
+      name: Centre County WEBIA (Web Information Access) - Recorder of Deeds indexes
+      url: http://centrecountypa.gov/684/Web-Information-Access-WEBIA
+      access: paid
+      note: 'Prepaid credits, not a subscription: $10 one-time activation, credit packages from $7.50/50 credits; one credit per page view (typical document $0.10-$0.45); credits expire after a year. Covers mortgage index, grantor/grantee indexes and plat index. No bulk download found.'
+    mortgages:
+      name: Centre County WEBIA (Web Information Access) - Recorder of Deeds indexes
+      url: http://centrecountypa.gov/684/Web-Information-Access-WEBIA
+      access: paid
+      note: 'Prepaid credits, not a subscription: $10 one-time activation, credit packages from $7.50/50 credits; one credit per page view (typical document $0.10-$0.45); credits expire after a year. Covers mortgage index, grantor/grantee indexes and plat index. No bulk download found.'
+    judgments:
+      name: Centre County WEBIA - Prothonotary (judgments, municipal liens, dockets)
+      url: http://centrecountypa.gov/684/Web-Information-Access-WEBIA
+      access: paid
+      note: WEBIA's Prothonotary section includes judgments, the municipal lien index, general dockets and the mechanics lien docket; same prepaid-credit pricing. The Temple guide says searchable from 1993. A directory names civil.centrecountypa.gov as a civil case search, but on 2026-12-11 that host showed only a default IIS page.
+  '42029':
+    name: Chester County
+    deeds:
+      name: Chester County Recorder of Deeds - online records
+      url: http://chesterpa.countygovernmentrecords.com/ChesterRecorder/web/splash.jsp
+      access: free_search
+      note: Disclaimer splash page with an optional 'Login' link; 'documents recorded since September 15, 1905'. Whether searching or image viewing is free was not stated on the page (not confirmed). No bulk download found.
+    mortgages:
+      name: Chester County Recorder of Deeds - online records
+      url: http://chesterpa.countygovernmentrecords.com/ChesterRecorder/web/splash.jsp
+      access: free_search
+      note: Disclaimer splash page with an optional 'Login' link; 'documents recorded since September 15, 1905'. Whether searching or image viewing is free was not stated on the page (not confirmed). No bulk download found. Mortgages are in the same index.
+    judgments:
+      name: Chester County ChescoPIN / EPIN (civil dockets)
+      url: https://epin.chesco.org/EPIN/
+      access: paid
+      note: 'Per the Temple and Jenkins guides: subscription ($50 setup, $10/month); free only on terminals at Chester County libraries.'
+  '42031':
+    name: Clarion County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Clarion Recorder of Deeds with images; NETR lists no recorder link.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Clarion Recorder of Deeds with images; NETR lists no recorder link. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON''s county list shows Clarion Prothonotary without images.'
+  '42033':
+    name: Clearfield County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 9/1959-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 9/1959-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Clearfield County Prothonotary - civil case search
+      url: https://clearfieldco.org/Civil.CaseSearch/
+      access: free_search
+      note: 'Per the Temple guide: civil and family dockets back to the early 2000s, documents from late 2021. Not fetched directly; fee status not confirmed.'
+  '42035':
+    name: Clinton County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Linked from the county''s ''Online Public Records Access'' page (NETR).'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Linked from the county''s ''Online Public Records Access'' page (NETR). Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Clinton Prothonotary with images.'
+  '42037':
+    name: Columbia County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 1966-, mortgages 1974-, images 1813-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 1966-, mortgages 1974-, images 1813-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse. Only court opinions (from 2000) are posted.
+  '42039':
+    name: Crawford County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1951-, images 1800-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1951-, images 1800-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Crawford County Prothonotary - civil court public search
+      url: https://www2.crawfordcountypa.net/civilcourtpublic/
+      access: free_search
+      note: 'Per the Temple guide: dockets back to 1999, no documents. Not fetched directly; fee status not confirmed.'
+  '42041':
+    name: Cumberland County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 1952-, mortgages 1954-, deed images 1750-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 1952-, mortgages 1954-, deed images 1750-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Cumberland County Prothonotary - OnBase public civil search
+      url: https://onbaseweb.ccpa.net/psi
+      access: free_search
+      note: 'County page: case and party-name search, login optional, docket entries free, documents $0.08/page plus convenience fee; records filed after 1994; PFA and post-6/21/2010 family cases excluded.'
+  '42043':
+    name: Dauphin County
+    deeds:
+      name: Dauphin County Recorder of Deeds - AcclaimWeb public search
+      url: https://deeds.dauphincounty.gov/AcclaimWeb
+      access: free_search
+      note: 'County page: ''Acknowledge disclaimer to begin searching records''; all deeds and miscellaneous documents from 1785, mortgages from 1979. Fees for searching not stated (not confirmed free). No bulk download found.'
+    mortgages:
+      name: Dauphin County Recorder of Deeds - AcclaimWeb public search
+      url: https://deeds.dauphincounty.gov/AcclaimWeb
+      access: free_search
+      note: 'County page: ''Acknowledge disclaimer to begin searching records''; all deeds and miscellaneous documents from 1785, mortgages from 1979. Fees for searching not stated (not confirmed free). No bulk download found.'
+    judgments:
+      name: Dauphin County Prothonotary - civil case search
+      url: https://publicaccess.dauphincounty.gov/civil.casesearch/
+      access: free_search
+      note: 'County ''Searchable Civil Records'' page: civil records Nov 1, 2001 to current; suits index 1992-Oct 2001 and misc./ejectment indexes 1785-1991 on separate pages (SearchIQS guest search). The county warns of a case-management transition so some records may be missing. Fees not stated.'
+  '42045':
+    name: Delaware County
+    deeds:
+      name: Delaware County Recorder of Deeds - Cloud Search (GovOS/Kofile PublicSearch)
+      url: https://delaware.pa.publicsearch.us
+      access: free_search
+      note: County 'public access sites' page lists the Cloud Search and the older CountyFusion system (https://delcorodonlineservices.co.delaware.pa.us); certified copies only via Cloud Search. Whether searching is free was not stated on the county page (not confirmed). No bulk download found.
+    mortgages:
+      name: Delaware County Recorder of Deeds - Cloud Search (GovOS/Kofile PublicSearch)
+      url: https://delaware.pa.publicsearch.us
+      access: free_search
+      note: County 'public access sites' page lists the Cloud Search and the older CountyFusion system (https://delcorodonlineservices.co.delaware.pa.us); certified copies only via Cloud Search. Whether searching is free was not stated on the county page (not confirmed). No bulk download found.
+    judgments:
+      name: Delaware County Office of Judicial Support - Public Access (civil dockets and judgment index)
+      url: https://delcopublicaccess.co.delaware.pa.us/
+      access: free_search
+      note: 'County page calls it ''Court of Common Pleas Civil Case Dockets and Judgment Index''; a public-user entry exists per search summaries; Temple guide: back to 1986 (minimal before 2010), documents from about 2013. Fees not confirmed.'
+  '42047':
+    name: Elk County
+    deeds:
+      name: Elk County Recorder of Deeds - Kofile CountyFusion
+      url: https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=Elk
+      access: login
+      note: 'CountyFusion login page (NETR: ''Go to Data Online''); guest access/fees not confirmed (HTTP 502 on 2026-12-11). No bulk download found.'
+    mortgages:
+      name: Elk County Recorder of Deeds - Kofile CountyFusion
+      url: https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=Elk
+      access: login
+      note: 'CountyFusion login page (NETR: ''Go to Data Online''); guest access/fees not confirmed (HTTP 502 on 2026-12-11). No bulk download found.'
+    judgments:
+      name: Elk County Prothonotary - civil search
+      url: http://prothonotary.countyofelkpa.com/
+      access: free_search
+      note: 'Per the Temple guide: dockets back to 1998, divorce dockets to the 1960s, no documents. Not fetched directly; fee status not confirmed.'
+  '42049':
+    name: Erie County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). NETR lists Erie Recorder of Deeds as INFOCON ''By Subscription Only''; INFOCON''s list shows old deed/mortgage books before 1976 and 1976-1995 history files.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). NETR lists Erie Recorder of Deeds as INFOCON ''By Subscription Only''; INFOCON''s list shows old deed/mortgage books before 1976 and 1976-1995 history files. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON''s Erie Prothonotary file covers 1992-April 2024; no filings were added after April 12, 2024. Newer filings are in a Paperless Solutions case viewer run by the Erie County courts (courts.eriecountypa.gov user guide lists a Non-Party Judgment Index); its URL and access terms were not confirmed.'
+  '42051':
+    name: Fayette County
+    deeds:
+      name: Fayette County Recorder of Deeds - Pennsylvania Land Records (uslandrecords.com, Avenu)
+      url: https://pa.uslandrecords.com/palr2/PalrApp/index.jsp
+      access: login
+      note: Shared site for Allegheny, Fayette, Pike, Schuylkill and Union recorders; the page does not state access terms and the same vendor's Allegheny site needs a registered account with paid copies. Not confirmed. No bulk download found.
+    mortgages:
+      name: Fayette County Recorder of Deeds - Pennsylvania Land Records (uslandrecords.com, Avenu)
+      url: https://pa.uslandrecords.com/palr2/PalrApp/index.jsp
+      access: login
+      note: Shared site for Allegheny, Fayette, Pike, Schuylkill and Union recorders; the page does not state access terms and the same vendor's Allegheny site needs a registered account with paid copies. Not confirmed. No bulk download found.
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Fayette Prothonotary, Old Books and Russell Index with images.'
+  '42053':
+    name: Forest County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Forest Recorder of Deeds with images (Recorder and Prothonotary are one office).'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Forest Recorder of Deeds with images (Recorder and Prothonotary are one office). Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11).'
+  '42055':
+    name: Franklin County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 1947-, mortgages 1785-, deed images 1785-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 1947-, mortgages 1785-, deed images 1785-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Franklin Prothonotary with images.'
+  '42057':
+    name: Fulton County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Fulton Recorder of Deeds 1965-present with images.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Fulton Recorder of Deeds 1965-present with images. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Fulton Prothonotary 1999-present.'
+  '42059':
+    name: Greene County
+    deeds:
+      name: Greene County Recorder of Deeds - SearchIQS
+      url: https://www.searchiqs.com/PAGRE/Login.aspx
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. SearchIQS usually offers a guest search; searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so guest/free status was not confirmed. No bulk download found.'
+    mortgages:
+      name: Greene County Recorder of Deeds - SearchIQS
+      url: https://www.searchiqs.com/PAGRE/Login.aspx
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. SearchIQS usually offers a guest search; searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so guest/free status was not confirmed. No bulk download found.'
+    judgments:
+      name: Greene County Prothonotary - Civil Search
+      url: https://www.greenecountypa.gov/CivilSearch
+      access: free_search
+      note: 'County Prothonotary page: ''Our records are now accessible online.'' Temple guide: back to 1996, some documents from about 2005, free.'
+  '42061':
+    name: Huntingdon County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Huntingdon Recorder of Deeds and a scanned grantor/grantee index with images.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Huntingdon Recorder of Deeds and a scanned grantor/grantee index with images. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11).'
+  '42063':
+    name: Indiana County
+    deeds:
+      name: Indiana County Recorder of Deeds - Kofile PublicSearch
+      url: https://indiana.pa.publicsearch.us/
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11, so free status and coverage were not confirmed. No bulk download found.'
+    mortgages:
+      name: Indiana County Recorder of Deeds - Kofile PublicSearch
+      url: https://indiana.pa.publicsearch.us/
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11, so free status and coverage were not confirmed. No bulk download found.'
+    judgments:
+      name: Indiana County Prothonotary - online civil access
+      url: https://www.indianacountypa.gov/departments/prothonotary-clerk-of-courts/
+      access: paid
+      note: 'Per the county''s online-access form and the Temple guide: subscription ($25-30/month plus setup); dockets back to the mid-1980s with documents.'
+  '42065':
+    name: Jefferson County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Jefferson Recorder of Deeds (current and several historical files 1828-1993) with images.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Jefferson Recorder of Deeds (current and several historical files 1828-1993) with images. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Jefferson Prothonotary with images.'
+  '42067':
+    name: Juniata County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1831-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1831-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42069':
+    name: Lackawanna County
+    deeds:
+      name: Lackawanna County Recorder of Deeds - Tyler EagleWeb
+      url: https://lackawannacountypa-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11; free status not confirmed. No bulk download found.'
+    mortgages:
+      name: Lackawanna County Recorder of Deeds - Tyler EagleWeb
+      url: https://lackawannacountypa-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11; free status not confirmed. No bulk download found.'
+    judgments:
+      name: Lackawanna County Clerk of Judicial Records - civil records search
+      url: http://www.lpa-homes.org/LPA_Applications.htm
+      access: free_search
+      note: 'Per the Temple guide: civil and family dockets back to 1995, free documents from the early 2000s; directories say the county''s free online records search started in 2011. The county website was in maintenance mode on 2026-12-11.'
+  '42071':
+    name: Lancaster County
+    deeds:
+      name: Lancaster County Recorder of Deeds - Tyler EagleWeb document search
+      url: https://lancastercountypa-web.tylerhost.net/web/search/DOCSEARCH138S1
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11; free status not confirmed. No bulk download found.'
+    mortgages:
+      name: Lancaster County Recorder of Deeds - Tyler EagleWeb document search
+      url: https://lancastercountypa-web.tylerhost.net/web/search/DOCSEARCH138S1
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11; free status not confirmed. No bulk download found.'
+    judgments:
+      name: Lancaster County Prothonotary - CountySuite civil public search
+      url: https://portal.lancaster.pa.countysuite-azuregov.us/courts.civil.publicsearch/
+      access: free_search
+      note: 'Per the Temple guide: back to the late 1980s, some documents, free; archival judgment images at https://it.co.lancaster.pa.us/imagesync/. The older host prothonotary.co.lancaster.pa.us did not resolve from this session.'
+  '42073':
+    name: Lawrence County
+    deeds:
+      name: Lawrence County Recorder of Deeds - Kofile PublicSearch
+      url: https://lawrence.pa.publicsearch.us/
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11; free status not confirmed. No bulk download found.'
+    mortgages:
+      name: Lawrence County Recorder of Deeds - Kofile PublicSearch
+      url: https://lawrence.pa.publicsearch.us/
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11; free status not confirmed. No bulk download found.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Lawrence Prothonotary with images.'
+  '42075':
+    name: Lebanon County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds 1813-1878 and 1922-, mortgages 1933-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds 1813-1878 and 1922-, mortgages 1933-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Lebanon County Prothonotary - CountySuite civil portal
+      url: https://portal.lebanon.pa.countysuite-azuregov.us/courts.civil.portal/CaseSearch
+      access: free_search
+      note: 'Per the Temple guide: free, back to 1985, documents free. Not fetched directly.'
+  '42077':
+    name: Lehigh County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1984-, deed/mortgage images 1812-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1984-, deed/mortgage images 1812-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Lehigh County Clerk of Judicial Records - Odyssey Public Access (civil, judgments)
+      url: https://lehighcounty.org/Services/Online-Records-Access-ORA/Odyssey-Public-Access
+      access: paid
+      note: 'County page: Odyssey Public Access holds civil and family dockets, judgments and ejectments; $300/year subscription (free for Pennsylvania Bar Association attorneys per the Temple guide). The county also posts a free ''Daily Judgments'' list (https://www.lehighcounty.org/Departments/Clerk-of-Judicial-Records/Daily-Judgments) - new entries only, not a full index.'
+  '42079':
+    name: Luzerne County
+    deeds:
+      name: Landex WebStore (Luzerne Recorder of Deeds)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'County ''Document Search'' page (https://www.luzernecounty.org/864/Document-Search): WebStore covers all documents filed from August 1993; ''There is no fee to search the index''; views/copies paid by card. Landex Remote (deeds and mortgages 1968-, $0.10/minute, $0.15/copy) and an IQS e-film reader for deeds 1787-1967 (https://searchiqs.com/paluze/) are paid. No bulk download found.'
+    mortgages:
+      name: Landex WebStore (Luzerne Recorder of Deeds)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'County ''Document Search'' page (https://www.luzernecounty.org/864/Document-Search): WebStore covers all documents filed from August 1993; ''There is no fee to search the index''; views/copies paid by card. Landex Remote (deeds and mortgages 1968-, $0.10/minute, $0.15/copy) and an IQS e-film reader for deeds 1787-1967 (https://searchiqs.com/paluze/) are paid. No bulk download found.'
+    judgments:
+      name: Luzerne County Prothonotary - SearchIQS civil records
+      url: https://www.searchiqs.com/paluz/Login.aspx
+      access: free_search
+      note: 'Per the Temple guide: guest search, back to the 1980s, documents $0.35/page; directories say documents from March 2005 are searchable by name, case type, parcel or attorney. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11.'
+  '42081':
+    name: Lycoming County
+    deeds:
+      name: Lycoming County Recorder of Deeds - SearchIQS
+      url: https://searchiqs.com/palyc
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11; guest/free status not confirmed. No bulk download found.'
+    mortgages:
+      name: Lycoming County Recorder of Deeds - SearchIQS
+      url: https://searchiqs.com/palyc
+      access: free_search
+      note: 'NETR: ''Go to Data Online''. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11; guest/free status not confirmed. No bulk download found.'
+    judgments:
+      name: Lycoming County Prothonotary - Civil Courts Online Portal
+      url: https://civilportal.lyco.org/civil.portal
+      access: free_search
+      note: 'County page: search by name or case number; scanned documents before 3/31/2022 on a Documents tab, later ones attached to docket entries. Temple guide: back to 2013. Fees/login not stated.'
+  '42083':
+    name: McKean County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds 1806-, mortgages 1972-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds 1806-, mortgages 1972-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists McKean Prothonotary without images.'
+  '42085':
+    name: Mercer County
+    deeds:
+      name: Mercer County Recorder of Deeds - online records
+      url: https://recorder.mercercountypa.gov/User/Login.aspx
+      access: login
+      note: 'County-hosted login page (NETR: ''Go to Data Online''); whether an account is free or paid was not confirmed. No bulk download found.'
+    mortgages:
+      name: Mercer County Recorder of Deeds - online records
+      url: https://recorder.mercercountypa.gov/User/Login.aspx
+      access: login
+      note: 'County-hosted login page (NETR: ''Go to Data Online''); whether an account is free or paid was not confirmed. No bulk download found.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Mercer Prothonotary with images.'
+  '42087':
+    name: Mifflin County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Mifflin Recorder of Deeds and a Russell index with images.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Mifflin Recorder of Deeds and a Russell index with images. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11).'
+  '42089':
+    name: Monroe County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 8/1958-, images 1836-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 8/1958-, images 1836-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Monroe County Prothonotary - C-Track public access (civil docket and judgment index)
+      url: https://monroecountypa.gov/departments/prothonotary/resources/c-track
+      access: free_search
+      note: 'County page: accept the disclaimer and ''CONTINUE AS A PUBLIC USER''; active since March 15, 2021; family cases excluded; older documents being back-scanned. Fees not stated. INFOCON (paid) holds the older Prothonotary file to 3/11/2021.'
+  '42091':
+    name: Montgomery County
+    deeds:
+      name: Montgomery County Recorder of Deeds - public access (countyweb)
+      url: http://rodviewer.montcopa.org/countyweb/login.jsp?countyname=Montgomery
+      access: login
+      note: A 2019 county announcement says remote users create an account; NETR lists it as 'By Subscription Only' while a directory says registration is free - fee status not confirmed. No bulk download found.
+    mortgages:
+      name: Montgomery County Recorder of Deeds - public access (countyweb)
+      url: http://rodviewer.montcopa.org/countyweb/login.jsp?countyname=Montgomery
+      access: login
+      note: A 2019 county announcement says remote users create an account; NETR lists it as 'By Subscription Only' while a directory says registration is free - fee status not confirmed. No bulk download found.
+    judgments:
+      name: Montgomery County Prothonotary - PSI case search
+      url: https://courtsapp.montcopa.org/psi/v/search/case
+      access: free_search
+      note: 'County ''Docket Searches'' page links Prothonotary case searches here; Temple guide: civil and family back to the 1980s, documents $0.50 first page and $0.10 each additional; directories describe a free judgment name index.'
+  '42093':
+    name: Montour County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Montour Recorder of Deeds with images.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Montour Recorder of Deeds with images. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Montour Prothonotary with images.'
+  '42095':
+    name: Northampton County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 5/1978-, mortgages 12/1984-, deed images 8/1947-, mortgage images 2/1951-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds index 5/1978-, mortgages 12/1984-, deed images 8/1947-, mortgage images 2/1951-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Northampton County Prothonotary - CountySuite civil public search
+      url: https://web.northamptoncounty.org/CountySuite.CivilPublic/
+      access: free_search
+      note: 'Per the Temple guide: back to the mid-1980s, dockets do not link to documents. Page returned only its title to automated fetching; fees not confirmed.'
+  '42097':
+    name: Northumberland County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1928-, images 1772-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1928-, images 1772-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42099':
+    name: Perry County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1820-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1820-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Perry County Prothonotary - weekly Civil Judgments report (PDF)
+      url: https://perryco.org/departments/clerk-of-courts/civil-judgements/
+      access: free_bulk
+      note: 'FREE BULK: county page posts a weekly-prepared Civil Judgments report as a downloadable PDF on Google Drive, ''as a service to the public''; the Temple guide says it summarizes civil judgments from 1990. Report contents and fields were not opened. Civil dockets themselves are not online. Official record is at the Prothonotary.'
+  '42101':
+    name: Philadelphia County
+    deeds:
+      name: City of Philadelphia Department of Records - Real Estate Transfers (OpenDataPhilly)
+      url: https://opendataphilly.org/datasets/real-estate-transfers/
+      access: free_bulk
+      note: 'FREE BULK, already loaded as pa.philadelphia.rtt (Carto SQL API https://phl.carto.com/api/v2/sql, table rtt_summary). Every document recorded since December 6, 1999 plus older records: deeds, sheriff deeds, mortgages, assignments, satisfactions, lis pendens, with grantor/grantee and transfer tax; CSV by year, GeoJSON, shapefile, API; updated daily; City of Philadelphia license (as-is). Document images are in the Department of Records'' paid PhilaDox system (https://epayss.phila-records.com/web/ per NETR).'
+    mortgages:
+      name: City of Philadelphia Department of Records - Real Estate Transfers (OpenDataPhilly)
+      url: https://opendataphilly.org/datasets/real-estate-transfers/
+      access: free_bulk
+      note: 'FREE BULK, already loaded as pa.philadelphia.rtt (Carto SQL API https://phl.carto.com/api/v2/sql, table rtt_summary). Every document recorded since December 6, 1999 plus older records: deeds, sheriff deeds, mortgages, assignments, satisfactions, lis pendens, with grantor/grantee and transfer tax; CSV by year, GeoJSON, shapefile, API; updated daily; City of Philadelphia license (as-is). Document images are in the Department of Records'' paid PhilaDox system (https://epayss.phila-records.com/web/ per NETR).'
+    judgments:
+      name: First Judicial District - Court of Common Pleas Civil Docket Access and Judgment Search
+      url: https://fjdefile.phila.gov/efsfjd/zk_fjd_public_qry_00.zp_disclaimer
+      access: free_search
+      note: Public search by party/company name, a separate judgment search by name (zk_fjd_public_qry_02.zp_judgment_setup_idx) and case-ID docket reports; civil back to 1971; documents from late 2008 at $0.25/page; search pages mention a $5 convenience fee at checkout for purchases. Returned HTTP 503 to automated fetching on 2026-12-11, so details come from search-engine summaries and the Temple guide. Municipal Court civil claims are at https://fjdclaims.phila.gov/phmuni/login.do (terms not checked). Municipal liens and judgments are with the Prothonotary (Office of Judicial Records), not in the RTT table.
+  '42103':
+    name: Pike County
+    deeds:
+      name: Pike County Recorder of Deeds - uslandrecords.com (Avenu)
+      url: https://www.uslandrecords.com/uslr/UslrApp/index.jsp
+      access: login
+      note: 'NETR: ''Go to Data Online''; access terms not stated; the same vendor''s Allegheny site needs a registered account with paid copies (not confirmed for Pike). No bulk download found.'
+    mortgages:
+      name: Pike County Recorder of Deeds - uslandrecords.com (Avenu)
+      url: https://www.uslandrecords.com/uslr/UslrApp/index.jsp
+      access: login
+      note: 'NETR: ''Go to Data Online''; access terms not stated; the same vendor''s Allegheny site needs a registered account with paid copies (not confirmed for Pike). No bulk download found.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Pike Prothonotary with images (remote server).'
+  '42105':
+    name: Potter County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1997-, deed images all years, mortgages 2003-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1997-, deed images all years, mortgages 2003-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Potter Prothonotary with images.'
+  '42107':
+    name: Schuylkill County
+    deeds:
+      name: Schuylkill County Recorder of Deeds - Pennsylvania Land Records (uslandrecords.com, Avenu)
+      url: https://pa.uslandrecords.com/palr2/PalrApp/index.jsp
+      access: login
+      note: Shared site for Allegheny, Fayette, Pike, Schuylkill and Union recorders; the page does not state access terms and the same vendor's Allegheny site needs a registered account with paid copies. Not confirmed. No bulk download found.
+    mortgages:
+      name: Schuylkill County Recorder of Deeds - Pennsylvania Land Records (uslandrecords.com, Avenu)
+      url: https://pa.uslandrecords.com/palr2/PalrApp/index.jsp
+      access: login
+      note: Shared site for Allegheny, Fayette, Pike, Schuylkill and Union recorders; the page does not state access terms and the same vendor's Allegheny site needs a registered account with paid copies. Not confirmed. No bulk download found.
+    judgments:
+      name: Schuylkill County Prothonotary - civil inquiry
+      url: http://www.co.schuylkill.pa.us/info/Civil/Inquiry/Search.csp
+      access: free_search
+      note: 'Per the Temple guide: dockets back to 1989, no documents. On 2026-12-11 this URL redirected to the county home page (https://schuylkillcountypa.gov/), so the current search location was not confirmed.'
+  '42109':
+    name: Snyder County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1973-, images 1855-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1973-, images 1855-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Snyder County Prothonotary - eportal civil portal
+      url: https://eportal.snydercounty.org/courts.civil.portal/
+      access: paid
+      note: 'Per the Temple guide: subscription ($20 initial fee, $25/month); back to 2002; documents for an extra fee.'
+  '42111':
+    name: Somerset County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1930-, record books 1795-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1930-, record books 1795-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Somerset Prothonotary with images.'
+  '42113':
+    name: Sullivan County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1980-, images 1847-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1980-, images 1847-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42115':
+    name: Susquehanna County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1810-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds 1810-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON''s Susquehanna Prothonotary file runs to 02/27/2023 without images; no current online source found after that date.'
+  '42117':
+    name: Tioga County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1977-, images 1806-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1977-, images 1806-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42119':
+    name: Union County
+    deeds:
+      name: Union County Recorder of Deeds - Pennsylvania Land Records (uslandrecords.com, Avenu)
+      url: https://pa.uslandrecords.com/palr2/PalrApp/index.jsp
+      access: login
+      note: Shared site for Allegheny, Fayette, Pike, Schuylkill and Union recorders; the page does not state access terms and the same vendor's Allegheny site needs a registered account with paid copies. Not confirmed. No bulk download found.
+    mortgages:
+      name: Union County Recorder of Deeds - Pennsylvania Land Records (uslandrecords.com, Avenu)
+      url: https://pa.uslandrecords.com/palr2/PalrApp/index.jsp
+      access: login
+      note: Shared site for Allegheny, Fayette, Pike, Schuylkill and Union recorders; the page does not state access terms and the same vendor's Allegheny site needs a registered account with paid copies. Not confirmed. No bulk download found.
+    judgments:
+      name: No online civil docket or judgment index found
+      access: none_found
+      note: The Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11) says civil dockets are not available online for this county; the Prothonotary's judgment index is at the courthouse.
+  '42121':
+    name: Venango County
+    deeds:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Venango Recorder of Deeds with images (as of 10/30/2026) and a Russell index; NETR links the county Register & Recorder page (https://www.co.venango.pa.us/279/Register-Recorder) as ''By Subscription Only''.'
+    mortgages:
+      name: INFOCON County Access - Recorder of Deeds
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). INFOCON lists Venango Recorder of Deeds with images (as of 10/30/2026) and a Russell index; NETR links the county Register & Recorder page (https://www.co.venango.pa.us/279/Register-Recorder) as ''By Subscription Only''. Mortgages are in the same Recorder of Deeds index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Venango Prothonotary with images.'
+  '42123':
+    name: Warren County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds and mortgages 1/1985-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds and mortgages 1/1985-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Warren Prothonotary without images.'
+  '42125':
+    name: Washington County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1952-, deed images 1780-, mortgage images 1841-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1952-, deed images 1780-, mortgage images 1841-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: Washington County Prothonotary - C-Track public portal (Thomson Reuters)
+      url: https://efile.ctrack.washingtoncourts.us/portal/search
+      access: free_search
+      note: 'Per the Temple guide: free search without documents, paid subscriptions for documents, back to 1984. The page needs a modern browser and showed only a browser warning to automated fetching on 2026-12-11.'
+  '42127':
+    name: Wayne County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds 2/1907-1940 and 6/1941-, mortgages 1923-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: deeds 2/1907-1940 and 6/1941-, mortgages 1923-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Wayne Prothonotary without images.'
+  '42129':
+    name: Westmoreland County
+    deeds:
+      name: Westmoreland County Recorder of Deeds - public access (paxworld)
+      url: https://deeds.westmorelandcountypa.gov/paxworld/
+      access: login
+      note: '''PUBLIC ACCESS'' page with username/password and ''Create Account''; fees not stated. No bulk download found.'
+    mortgages:
+      name: Westmoreland County Recorder of Deeds - public access (paxworld)
+      url: https://deeds.westmorelandcountypa.gov/paxworld/
+      access: login
+      note: '''PUBLIC ACCESS'' page with username/password and ''Create Account''; fees not stated. No bulk download found.'
+    judgments:
+      name: Westmoreland County Prothonotary - public search (iJEMS)
+      url: https://prothonotary.co.westmoreland.pa.us/ijems/#/main
+      access: free_search
+      note: 'Per the Temple guide and directories: free ''Public Search'' without document links, back to the 1980s (1985); images need a $50/month or $240/year subscription. The county ''Public Record Searches'' page returned HTTP 403 on 2026-12-11.'
+  '42131':
+    name: Wyoming County
+    deeds:
+      name: Wyoming County Recorder of Deeds - Kofile CountyFusion
+      url: https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=Wyoming
+      access: login
+      note: 'CountyFusion login page (NETR: ''Go to Data Online''); guest access/fees not confirmed. No bulk download found.'
+    mortgages:
+      name: Wyoming County Recorder of Deeds - Kofile CountyFusion
+      url: https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=Wyoming
+      access: login
+      note: 'CountyFusion login page (NETR: ''Go to Data Online''); guest access/fees not confirmed. No bulk download found.'
+    judgments:
+      name: INFOCON County Access - Prothonotary (civil docket and judgment index)
+      url: https://www.infoconcountyaccess.com/
+      access: paid
+      note: 'INFOCON County Access, a subscriber-only service: $25 one-time activation, $1.10 per minute of search time, $25 monthly minimum in months with use, credit card only (infoconcountyaccess.com introduction page, read 2026-12-11). Listed as an INFOCON county for civil dockets by the Temple University Law Library guide to PA Common Pleas civil dockets (read 2026-12-11). INFOCON lists Wyoming Prothonotary with images.'
+  '42133':
+    name: York County
+    deeds:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1944-, mortgages 1974-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Deeds.'
+    mortgages:
+      name: Landex WebStore (county Recorder of Deeds index and images)
+      url: https://www.landex.com/webstore/jsp/cart/DocumentSearch.jsp
+      access: free_search
+      note: 'Landex Remote coverage listed for this county: Recorder of Deeds index 1944-, mortgages 1974-. The WebStore index search is free and document views/copies are paid by credit card, per Luzerne County''s own description of the service (not confirmed separately for this county). The fuller Landex Remote product is paid by time and page (Luzerne lists $0.10/minute and $0.15/copy). NETR Online lists this county''s recorder as ''By Subscription Only'' via Landex. No bulk download found. Mortgages are in the same index.'
+    judgments:
+      name: York County Prothonotary - CountySuite public web search
+      url: https://prothysearchnew.yorkcountypa.gov/
+      access: free_search
+      note: 'Per the Temple guide: back to 1986, some documents, free. Page returned only its title to automated fetching on 2026-12-11.'
