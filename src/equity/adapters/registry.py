@@ -81,6 +81,7 @@ from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
+from equity.adapters.landmarkweb import landmarkweb_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
@@ -218,6 +219,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FayetteRecorderIndex,
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # Texas county clerk indexes on Tyler Self-Service
+    *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,

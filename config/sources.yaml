@@ -124,4 +124,16 @@ tx.taylor.recorder_index:
   min_interval_s: 3.0
 
 tx.williamson.recorder_index:
+# LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
+# config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
+de.sussex.recorder_index:
+  min_interval_s: 3.0
+
+fl.indian_river.recorder_index:
+  min_interval_s: 3.0
+
+fl.martin.recorder_index:
+  min_interval_s: 3.0
+
+fl.wakulla.recorder_index:
   min_interval_s: 3.0

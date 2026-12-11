@@ -92,6 +92,10 @@ sources:
   tx.somervell.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.taylor.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.williamson.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  de.sussex.recorder_index: recorded_judgment_or_lien
+  fl.indian_river.recorder_index: recorded_judgment_or_lien
+  fl.martin.recorder_index: recorded_judgment_or_lien
+  fl.wakulla.recorder_index: recorded_judgment_or_lien
   ct.sots.liens: recorded_judgment_or_lien
   # administrative hearings and orders
   ny.nyc.oath.judgments: administrative_judgment
