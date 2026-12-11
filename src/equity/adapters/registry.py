@@ -77,6 +77,7 @@ from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
+from equity.adapters.landmarkweb import landmarkweb_adapters
 from equity.adapters.licenses import all_license_adapters
 from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
@@ -207,6 +208,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoCivilFilings,
     PutnamOfficialRecords,
     UtahRecorderIndex,
+    *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
