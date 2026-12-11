@@ -1,0 +1,1210 @@
+state: NC
+checked_on: 2026-12-10
+note: "North Carolina has 100 counties, each with an elected Register of Deeds who records deeds, deeds of trust (the usual mortgage instrument) and their cancellations; deeds of trust are in the same grantor/grantee index as deeds, so the mortgages entries point to the same county search. Civil money judgments are not recorded with the Register of Deeds: the Clerk of Superior Court indexes and records each judgment on the county judgment docket, and under G.S. 1-234 the judgment is a lien on the debtor's real property in the county where it is docketed (present and after-acquired) for 10 years from entry; it can be docketed in another county by filing a transcript with that county's clerk. So judgment liens are found through the court system (statewide eCourts Portal), not the land records. County Register of Deeds URLs come from NETR Online's North Carolina county pages (publicrecords.netronline.com/state/NC), each checked by loading it on 2026-12-10; the NC Association of Registers of Deeds site (ncard.us) showed only a bot-verification page and was not used. Main vendors seen: Courthouse Computer Systems (32 counties, all Cloudflare-challenged to automated fetching), Cott Systems (19), Logan Systems (19), BIS-style search.<county>deeds.com (11), Tyler Self-Service/EagleWeb (Wake, Durham, Johnston). No free bulk deed, deed-of-trust or judgment source was found. Free bulk for property (not documents): NC OneMap statewide parcels (all 100 counties plus Eastern Band of Cherokee lands; shapefile/file geodatabase, by county or all at once from the NC OneMap download page, see https://services.gis.nc.gov/secure/rest/services/NC1Map_Parcels/MapServer/0/metadata) with owner name, assessed value, last sale date (SALEDATE) and a source-document reference (SOURCEREF, often deed book/page) - useful to link parcels to deeds, worth loading; download links were not rendered to automated fetching so file size and refresh date were not confirmed."
+statewide:
+  judgments:
+    name: "NC Judicial Branch eCourts Portal (Tyler Enterprise Justice / Odyssey) - Smart Search and NC Judgment Search, all 100 counties"
+    url: "https://portal-nc.tylertech.cloud/Portal/"
+    access: free_search
+    note: "eCourts (Odyssey) was live in all 100 counties as of 2025-10-13 (nccourts.gov/ecourts). The Portal's Smart Search gives a case summary (parties, events, dispositions, financial information) for civil actions, special proceedings, estates and criminal cases; 'NC Judgment Search' searches the N.C. judgment indexes by party name or case number (civil, small claims, family, special proceedings, criminal, miscellaneous). The court's FAQ says 'Registration for Portal is not required for anonymous users to search and view publicly available court information'; registration adds no access. The court says background checks should go through the county clerk, not Portal. The Portal host returned HTTP 403 to automated fetching on 2026-12-10 (nccourts.gov/portal redirects to it), so the search itself, its fees for documents, its captcha status and how far back pre-eCourts (legacy VCAP) civil judgments are indexed were not confirmed; not tried another way. Paid alternative: the AOC Remote Public Access (RPA) program (https://www.nccourts.gov/services/remote-public-access-program) licenses online access to civil and criminal data, including judgments and tax liens, from all 100 counties: $495 one-time setup, $0.39 per transaction, license agreement. RPA bulk extracts cost money and need a $5,000 performance bond; the only civil extracts offered are tax liens (historical $2,355, weekly $365/month) - no civil judgment extract was listed. Public terminals in every clerk's office also show civil case information."
+counties:
+  "37001":
+    name: Alamance County
+    deeds:
+      name: "Alamance County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCALAMANCEEXTERNAL/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Alamance County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCALAMANCEEXTERNAL/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37003":
+    name: Alexander County
+    deeds:
+      name: "Alexander County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncalexander/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. Linked from the county Register of Deeds page (alexandercountync.gov/rod)."
+    mortgages:
+      name: "Alexander County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncalexander/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37005":
+    name: Alleghany County
+    deeds:
+      name: "Alleghany County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://alleghanync.courthousecomputersystems.com/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Alleghany County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://alleghanync.courthousecomputersystems.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37007":
+    name: Anson County
+    deeds:
+      name: "Anson County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.ansonncrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Site text says full indexed images back to deed book 1 are online and a free name-filing e-mail notification service exists."
+    mortgages:
+      name: "Anson County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.ansonncrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37009":
+    name: Ashe County
+    deeds:
+      name: "Ashe County Register of Deeds - online real estate index"
+      url: "https://www.ashencrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records site (page title). The Opening.asp path listed by NETR Online returned HTTP 404 and the site root showed 'An unhandled error has occurred. Reload.' on 2026-12-10, so a working search, free/no-login status and coverage were not confirmed."
+    mortgages:
+      name: "Ashe County Register of Deeds - online real estate index"
+      url: "https://www.ashencrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37011":
+    name: Avery County
+    deeds:
+      name: "Avery County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.averydeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Avery County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.averydeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37013":
+    name: Beaufort County
+    deeds:
+      name: "Beaufort County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/BeaufortNC2/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Beaufort County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/BeaufortNC2/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37015":
+    name: Bertie County
+    deeds:
+      name: "Bertie County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.bertiedeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Bertie County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.bertiedeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37017":
+    name: Bladen County
+    deeds:
+      name: "Bladen County Register of Deeds - online real estate index"
+      url: "https://www.bladenncrod.org/"
+      access: free_search
+      note: "County Register of Deeds site with a 'Search Online' link; loaded without login on 2026-12-10; vendor not confirmed (similar address pattern to Logan Systems sites). Site says birth/death/marriage data were added to the online search."
+    mortgages:
+      name: "Bladen County Register of Deeds - online real estate index"
+      url: "https://www.bladenncrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37019":
+    name: Brunswick County
+    deeds:
+      name: "Brunswick County Register of Deeds - online real estate index"
+      url: "https://brunswick-live.inttek.net/"
+      access: free_search
+      note: "Inttek-hosted Register of Deeds on-line records. Page says 'Login and password no longer required', but the entry page has a math-problem CAPTCHA ('tests whether you are a human'); recorded, not bypassed. No bulk export found."
+    mortgages:
+      name: "Brunswick County Register of Deeds - online real estate index"
+      url: "https://brunswick-live.inttek.net/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37021":
+    name: Buncombe County
+    deeds:
+      name: "Buncombe County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://registerofdeeds.buncombenc.gov/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain)."
+    mortgages:
+      name: "Buncombe County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://registerofdeeds.buncombenc.gov/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37023":
+    name: Burke County
+    deeds:
+      name: "Burke County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/BurkeNC2/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Burke County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/BurkeNC2/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37025":
+    name: Cabarrus County
+    deeds:
+      name: "Cabarrus County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.cabarrusncrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Linked as 'Online Records Search' from the county Register of Deeds page (cabarruscounty.us)."
+    mortgages:
+      name: "Cabarrus County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.cabarrusncrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37027":
+    name: Caldwell County
+    deeds:
+      name: "Caldwell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us3.courthousecomputersystems.com/CaldwellNC/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. Linked from caldwellrod.org (Real Estate Records)."
+    mortgages:
+      name: "Caldwell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us3.courthousecomputersystems.com/CaldwellNC/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37029":
+    name: Camden County
+    deeds:
+      name: "Camden County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/camdennc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Camden County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/camdennc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37031":
+    name: Carteret County
+    deeds:
+      name: "Carteret County Register of Deeds - online real estate index"
+      url: "https://deeds.carteretcountync.gov/"
+      access: free_search
+      note: "The county's Recording and Real Estate page (carteretcountync.gov/1012) says land records can be viewed and printed from the Register of Deeds Online Database at this address; the database host returned HTTP 403 to automated fetching on 2026-12-10, so free/no-login status and vendor were not confirmed. Not tried another way. Copies can be ordered at carteretrod.permitium.com."
+    mortgages:
+      name: "Carteret County Register of Deeds - online real estate index"
+      url: "https://deeds.carteretcountync.gov/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37033":
+    name: Caswell County
+    deeds:
+      name: "Caswell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/caswellnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (caswellrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Caswell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/caswellnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37035":
+    name: Catawba County
+    deeds:
+      name: "Catawba County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://catawbarod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Catawba County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://catawbarod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37037":
+    name: Chatham County
+    deeds:
+      name: "Chatham County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.chathamncrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Chatham County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.chathamncrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37039":
+    name: Cherokee County
+    deeds:
+      name: "Cherokee County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.cherokeencrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Site text calls the service free."
+    mortgages:
+      name: "Cherokee County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.cherokeencrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37041":
+    name: Chowan County
+    deeds:
+      name: "Chowan County Register of Deeds - online real estate index"
+      url: "http://72.15.246.186/ChowanNC/"
+      access: free_search
+      note: "County Register of Deeds online search on a bare-IP host (disclaimer names Courthouse Computer Systems); loaded without login on 2026-12-10. Plain-http only."
+    mortgages:
+      name: "Chowan County Register of Deeds - online real estate index"
+      url: "http://72.15.246.186/ChowanNC/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37043":
+    name: Clay County
+    deeds:
+      name: "Clay County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.claydeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Clay County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.claydeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37045":
+    name: Cleveland County
+    deeds:
+      name: "Cleveland County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/clevelandnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Cleveland County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/clevelandnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37047":
+    name: Columbus County
+    deeds:
+      name: "Columbus County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.columbusdeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found. Linked from the county Register of Deeds site (columbusdeeds.com)."
+    mortgages:
+      name: "Columbus County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.columbusdeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37049":
+    name: Craven County
+    deeds:
+      name: "Craven County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/CravenNC2"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Craven County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/CravenNC2"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37051":
+    name: Cumberland County
+    deeds:
+      name: "Cumberland County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.ccrodinternet.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Cumberland County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.ccrodinternet.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37053":
+    name: Currituck County
+    deeds:
+      name: "Currituck County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us3.courthousecomputersystems.com/currituckNC/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. Linked from the county Register of Deeds page (currituckcountync.gov/rod)."
+    mortgages:
+      name: "Currituck County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us3.courthousecomputersystems.com/currituckNC/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37055":
+    name: Dare County
+    deeds:
+      name: "Dare County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://www.courthousecomputersystems.com/darenc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Dare County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://www.courthousecomputersystems.com/darenc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37057":
+    name: Davidson County
+    deeds:
+      name: "Davidson County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://davidsondeeds.com/davidsonNameSearch.php"
+      access: free_search
+      note: "County 'Search Deeds' name-search portal (NameSearch.php with accept-disclaimer page; same platform in Davidson, Forsyth, Guilford and New Hanover; vendor not named on the page). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Davidson County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://davidsondeeds.com/davidsonNameSearch.php"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37059":
+    name: Davie County
+    deeds:
+      name: "Davie County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.daviencrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Davie County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.daviencrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37061":
+    name: Duplin County
+    deeds:
+      name: "Duplin County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://courthousecomputersystems.com/DuplinCountyROD/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (duplinrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Duplin County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://courthousecomputersystems.com/DuplinCountyROD/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37063":
+    name: Durham County
+    deeds:
+      name: "Durham County Register of Deeds - online real estate index (Tyler Technologies Self-Service / EagleWeb)"
+      url: "https://rodweb.dconc.gov/web/"
+      access: free_search
+      note: "Tyler (Eagle) Self-Service recorder search. Disclaimer page loads without login on 2026-12-10; accepting it is gated by Google reCAPTCHA, so a search was not run (not bypassed). A shopping cart sells copies; the platform also has paid subscription options. No public bulk export found."
+    mortgages:
+      name: "Durham County Register of Deeds - online real estate index (Tyler Technologies Self-Service / EagleWeb)"
+      url: "https://rodweb.dconc.gov/web/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37065":
+    name: Edgecombe County
+    deeds:
+      name: "Edgecombe County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncedgecombeexternal/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. Linked from the county Register of Deeds page (edgecombecountync.gov)."
+    mortgages:
+      name: "Edgecombe County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncedgecombeexternal/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37067":
+    name: Forsyth County
+    deeds:
+      name: "Forsyth County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://forsythdeeds.com/disclaimer.php"
+      access: free_search
+      note: "County 'Search Deeds' name-search portal (NameSearch.php with accept-disclaimer page; same platform in Davidson, Forsyth, Guilford and New Hanover; vendor not named on the page). Loaded without login on 2026-12-10; no bulk export found. The county page (co.forsyth.nc.us/rod) describes it as 'Free public online searches for land records, miscellaneous documents, and vital records indexes'."
+    mortgages:
+      name: "Forsyth County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://forsythdeeds.com/disclaimer.php"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37069":
+    name: Franklin County
+    deeds:
+      name: "Franklin County Register of Deeds - online real estate index"
+      url: "https://www.franklincountync.gov/274/Index-Search"
+      access: free_search
+      note: "County 'Index Search' page (listed by NETR Online). franklincountync.gov returned a Cloudflare challenge to automated fetching on 2026-12-10; not tried another way. A web search found no other confirmed public search address, so free/no-login status and vendor are not confirmed."
+    mortgages:
+      name: "Franklin County Register of Deeds - online real estate index"
+      url: "https://www.franklincountync.gov/274/Index-Search"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37071":
+    name: Gaston County
+    deeds:
+      name: "Gaston County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://gastonnc.courthousecomputersystems.com/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Gaston County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://gastonnc.courthousecomputersystems.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37073":
+    name: Gates County
+    deeds:
+      name: "Gates County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/gatesnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (gatesrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Gates County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/gatesnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37075":
+    name: Graham County
+    deeds:
+      name: "Graham County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncgraham/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Graham County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncgraham/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37077":
+    name: Granville County
+    deeds:
+      name: "Granville County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://www.granvillecountydeeds.org/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain)."
+    mortgages:
+      name: "Granville County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://www.granvillecountydeeds.org/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37079":
+    name: Greene County
+    deeds:
+      name: "Greene County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://greenenc.courthousecomputersystems.com/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Greene County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://greenenc.courthousecomputersystems.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37081":
+    name: Guilford County
+    deeds:
+      name: "Guilford County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://rdlxweb.guilfordcountync.gov/guilfordNameSearch.php"
+      access: free_search
+      note: "County 'Search Deeds' name-search portal (NameSearch.php with accept-disclaimer page; same platform in Davidson, Forsyth, Guilford and New Hanover; vendor not named on the page). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Guilford County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://rdlxweb.guilfordcountync.gov/guilfordNameSearch.php"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37083":
+    name: Halifax County
+    deeds:
+      name: "Halifax County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCHALIFAXEXTERNAL/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Halifax County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCHALIFAXEXTERNAL/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37085":
+    name: Harnett County
+    deeds:
+      name: "Harnett County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us6.courthousecomputersystems.com/HarnettNC/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Harnett County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us6.courthousecomputersystems.com/HarnettNC/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37087":
+    name: Haywood County
+    deeds:
+      name: "Haywood County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.haywooddeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Haywood County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.haywooddeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37089":
+    name: Henderson County
+    deeds:
+      name: "Henderson County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/hendersonnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county page 'Search Register of Deeds Online (Deed Index 1979-present)' redirects here."
+    mortgages:
+      name: "Henderson County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/hendersonnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37091":
+    name: Hertford County
+    deeds:
+      name: "Hertford County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/hertfordnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (hertfordrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Hertford County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/hertfordnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37093":
+    name: Hoke County
+    deeds:
+      name: "Hoke County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.hokencrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Hoke County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.hokencrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37095":
+    name: Hyde County
+    deeds:
+      name: "Hyde County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/Hydenc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (hyderod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Hyde County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/Hydenc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37097":
+    name: Iredell County
+    deeds:
+      name: "Iredell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://iredellnc.courthousecomputersystems.com/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Iredell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://iredellnc.courthousecomputersystems.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37099":
+    name: Jackson County
+    deeds:
+      name: "Jackson County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://deeds.jacksonnc.org/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain)."
+    mortgages:
+      name: "Jackson County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://deeds.jacksonnc.org/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37101":
+    name: Johnston County
+    deeds:
+      name: "Johnston County Register of Deeds - online real estate index (Tyler Technologies EagleWeb)"
+      url: "https://erec.johnstonnc.com/recorder/web/"
+      access: free_search
+      note: "Tyler EagleWeb recorder search ('Welcome to EagleWeb'); disclaimer page loaded without login on 2026-12-10 and offers guest access. Copies sold per document. No public bulk export found."
+    mortgages:
+      name: "Johnston County Register of Deeds - online real estate index (Tyler Technologies EagleWeb)"
+      url: "https://erec.johnstonnc.com/recorder/web/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37103":
+    name: Jones County
+    deeds:
+      name: "Jones County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncjones/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. Jones County's page links this Cott search as 'Current Real Estate Search' and a separate CCS site (https://us5.courthousecomputersystems.com/jonesnc/, Cloudflare-challenged to automated fetching) for real estate prior to 1978."
+    mortgages:
+      name: "Jones County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncjones/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37105":
+    name: Lee County
+    deeds:
+      name: "Lee County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.leencrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Lee County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.leencrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37107":
+    name: Lenoir County
+    deeds:
+      name: "Lenoir County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://cottweb.co.lenoir.nc.us/external/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain)."
+    mortgages:
+      name: "Lenoir County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://cottweb.co.lenoir.nc.us/external/LandRecords/protected/SrchQuickName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37109":
+    name: Lincoln County
+    deeds:
+      name: "Lincoln County Register of Deeds - online real estate index"
+      url: "https://lincolnrod.com/disclaimer/"
+      access: free_search
+      note: "Register of Deeds site; disclaimer page is a JavaScript application ('Loading...') that did not render to automated fetching on 2026-12-10; vendor and free/no-login status not confirmed."
+    mortgages:
+      name: "Lincoln County Register of Deeds - online real estate index"
+      url: "https://lincolnrod.com/disclaimer/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37111":
+    name: McDowell County
+    deeds:
+      name: "McDowell County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.mcdowelldeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found. Linked from the county Register of Deeds site (mcdowelldeeds.com)."
+    mortgages:
+      name: "McDowell County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.mcdowelldeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37113":
+    name: Macon County
+    deeds:
+      name: "Macon County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.macondeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Macon County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.macondeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37115":
+    name: Madison County
+    deeds:
+      name: "Madison County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/madisonnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (madisonrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Madison County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/madisonnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37117":
+    name: Martin County
+    deeds:
+      name: "Martin County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.martinrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Site text calls the service free."
+    mortgages:
+      name: "Martin County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.martinrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37119":
+    name: Mecklenburg County
+    deeds:
+      name: "Mecklenburg County Register of Deeds - online real estate index"
+      url: "https://meckrod.manatron.com/RealEstate/SearchEntry.aspx"
+      access: free_search
+      note: "Linked from https://deeds.mecknc.gov/services/real-estate-records. The search (Manatron/Aumentum host) returned HTTP 403 to automated fetching on 2026-12-10; not tried another way, so free/no-login status not confirmed from the search itself. Mecklenburg also takes public-records requests at pi.mecknc.gov."
+    mortgages:
+      name: "Mecklenburg County Register of Deeds - online real estate index"
+      url: "https://meckrod.manatron.com/RealEstate/SearchEntry.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37121":
+    name: Mitchell County
+    deeds:
+      name: "Mitchell County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.mitchelldeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Mitchell County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.mitchelldeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37123":
+    name: Montgomery County
+    deeds:
+      name: "Montgomery County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/montgomerync/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (montgomeryrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Montgomery County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/montgomerync/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37125":
+    name: Moore County
+    deeds:
+      name: "Moore County Register of Deeds - online real estate index"
+      url: "https://rod.moorecountync.gov/"
+      access: free_search
+      note: "'Moore Public Access' (Harris/Aumentum recorder application); loaded without login on 2026-12-10. Site notes older index entries (1888-1988) are being added and the office's books should still be checked."
+    mortgages:
+      name: "Moore County Register of Deeds - online real estate index"
+      url: "https://rod.moorecountync.gov/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37127":
+    name: Nash County
+    deeds:
+      name: "Nash County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCNashExternal/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Nash County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCNashExternal/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37129":
+    name: New Hanover County
+    deeds:
+      name: "New Hanover County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://search.newhanoverdeeds.com/NameSearch.php"
+      access: free_search
+      note: "County 'Search Deeds' name-search portal (NameSearch.php with accept-disclaimer page; same platform in Davidson, Forsyth, Guilford and New Hanover; vendor not named on the page). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "New Hanover County Register of Deeds - online real estate index ('Search Deeds' NameSearch portal)"
+      url: "https://search.newhanoverdeeds.com/NameSearch.php"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37131":
+    name: Northampton County
+    deeds:
+      name: "Northampton County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://northamptonrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Site text calls the service free."
+    mortgages:
+      name: "Northampton County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://northamptonrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37133":
+    name: Onslow County
+    deeds:
+      name: "Onslow County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://deeds.onslowcountync.gov/External/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain). The Onslow page also mentions a subscription option."
+    mortgages:
+      name: "Onslow County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://deeds.onslowcountync.gov/External/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37135":
+    name: Orange County
+    deeds:
+      name: "Orange County Register of Deeds - online real estate index"
+      url: "https://rod.orangecountync.gov/orangenc/"
+      access: free_search
+      note: "Listed by NETR Online as the Register of Deeds online records site; returned HTTP 522 (origin timeout) on 2026-12-10 to both checks, so vendor and access were not confirmed."
+    mortgages:
+      name: "Orange County Register of Deeds - online real estate index"
+      url: "https://rod.orangecountync.gov/orangenc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37137":
+    name: Pamlico County
+    deeds:
+      name: "Pamlico County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCPAMLICOEXTERNAL/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Pamlico County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCPAMLICOEXTERNAL/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37139":
+    name: Pasquotank County
+    deeds:
+      name: "Pasquotank County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/pasquotanknc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (pasquotankrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Pasquotank County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/pasquotanknc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37141":
+    name: Pender County
+    deeds:
+      name: "Pender County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/pendernc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Pender County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/pendernc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37143":
+    name: Perquimans County
+    deeds:
+      name: "Perquimans County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/perquimansnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (perquimansrod.us) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Perquimans County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/perquimansnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37145":
+    name: Person County
+    deeds:
+      name: "Person County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/personnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (personrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Person County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/personnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37147":
+    name: Pitt County
+    deeds:
+      name: "Pitt County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://regdeeds.pittcountync.gov/External/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain)."
+    mortgages:
+      name: "Pitt County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://regdeeds.pittcountync.gov/External/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37149":
+    name: Polk County
+    deeds:
+      name: "Polk County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncpolkexternal/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Polk County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/ncpolkexternal/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37151":
+    name: Randolph County
+    deeds:
+      name: "Randolph County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/RandolphNC2"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Randolph County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/RandolphNC2"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37153":
+    name: Richmond County
+    deeds:
+      name: "Richmond County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/richmondnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (richmondrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Richmond County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us5.courthousecomputersystems.com/richmondnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37155":
+    name: Robeson County
+    deeds:
+      name: "Robeson County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://robeson.bislandrecords.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Robeson County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://robeson.bislandrecords.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37157":
+    name: Rockingham County
+    deeds:
+      name: "Rockingham County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://www.courthousecomputersystems.com/RockinghamNC/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Rockingham County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://www.courthousecomputersystems.com/RockinghamNC/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37159":
+    name: Rowan County
+    deeds:
+      name: "Rowan County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://rod.rowancountync.gov/external/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain). The Rowan page also mentions a subscription option."
+    mortgages:
+      name: "Rowan County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://rod.rowancountync.gov/external/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37161":
+    name: Rutherford County
+    deeds:
+      name: "Rutherford County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCRUTHERFORDEXTERNAL/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found."
+    mortgages:
+      name: "Rutherford County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCRUTHERFORDEXTERNAL/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37163":
+    name: Sampson County
+    deeds:
+      name: "Sampson County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.sampsonrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Sampson County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.sampsonrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37165":
+    name: Scotland County
+    deeds:
+      name: "Scotland County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCScotlandExternal/"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. Linked from the county Register of Deeds page (scotlandcounty.org/341)."
+    mortgages:
+      name: "Scotland County Register of Deeds - online real estate index (Cott Systems)"
+      url: "https://cotthosting.com/NCScotlandExternal/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37167":
+    name: Stanly County
+    deeds:
+      name: "Stanly County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://courthousecomputersystems.com/stanlycountyrod/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (stanlyrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Stanly County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://courthousecomputersystems.com/stanlycountyrod/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37169":
+    name: Stokes County
+    deeds:
+      name: "Stokes County Register of Deeds - online real estate index"
+      url: "https://www.stokescorod.org/"
+      access: free_search
+      note: "Listed by NETR Online as the Register of Deeds online records site; returned HTTP 503 / no connection on 2026-12-10, so vendor and access were not confirmed (address pattern resembles Logan Systems sites)."
+    mortgages:
+      name: "Stokes County Register of Deeds - online real estate index"
+      url: "https://www.stokescorod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37171":
+    name: Surry County
+    deeds:
+      name: "Surry County Register of Deeds - online real estate index"
+      url: "http://rod.co.surry.nc.us/surryncnwpub/application.asp?resize=true"
+      access: free_search
+      note: "Linked from the county Register of Deeds Real Estate page; real estate records back to 1771 per the county. The search host did not answer (connection failure) on 2026-12-10, so free/no-login status and coverage were not confirmed."
+    mortgages:
+      name: "Surry County Register of Deeds - online real estate index"
+      url: "http://rod.co.surry.nc.us/surryncnwpub/application.asp?resize=true"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37173":
+    name: Swain County
+    deeds:
+      name: "Swain County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.swaincorod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Site text calls the service free."
+    mortgages:
+      name: "Swain County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.swaincorod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37175":
+    name: Transylvania County
+    deeds:
+      name: "Transylvania County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.transylvaniadeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found."
+    mortgages:
+      name: "Transylvania County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.transylvaniadeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37177":
+    name: Tyrrell County
+    deeds:
+      name: "Tyrrell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/Tyrrellnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (tyrrellrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Tyrrell County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/Tyrrellnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37179":
+    name: Union County
+    deeds:
+      name: "Union County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.unionconcrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Union County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.unionconcrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37181":
+    name: Vance County
+    deeds:
+      name: "Vance County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.vancencrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Vance County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.vancencrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37183":
+    name: Wake County
+    deeds:
+      name: "Wake County Register of Deeds - online real estate index (Tyler Technologies Self-Service / EagleWeb)"
+      url: "https://rodrecords.wake.gov/web/"
+      access: free_search
+      note: "Tyler (Eagle) Self-Service recorder search. Disclaimer page loads without login on 2026-12-10; accepting it is gated by Google reCAPTCHA, so a search was not run (not bypassed). A shopping cart sells copies; the platform also has paid subscription options. No public bulk export found. Wake also has a Consolidated Real Property Index at https://rodcrpi.wake.gov/booksweb (search requires a name, date range or book/page), not checked further."
+    mortgages:
+      name: "Wake County Register of Deeds - online real estate index (Tyler Technologies Self-Service / EagleWeb)"
+      url: "https://rodrecords.wake.gov/web/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37185":
+    name: Warren County
+    deeds:
+      name: "Warren County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.warrenrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found. Site text calls the service free."
+    mortgages:
+      name: "Warren County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.warrenrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37187":
+    name: Washington County
+    deeds:
+      name: "Washington County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/washingtonnc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way. The county's own site (washingtonrod.net) is a frameset that loads this CCS search."
+    mortgages:
+      name: "Washington County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us4.courthousecomputersystems.com/washingtonnc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37189":
+    name: Watauga County
+    deeds:
+      name: "Watauga County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us3.courthousecomputersystems.com/watauganc/"
+      access: free_search
+      note: "CCS-hosted Register of Deeds public search (courthousecomputersystems.com). The CCS host returned a Cloudflare 'Attention Required' challenge to automated fetching on 2026-12-10, so the search page itself was not loaded and free/no-login status is not confirmed from it (CCS public-access sites are generally open index-and-image searches). Not tried another way."
+    mortgages:
+      name: "Watauga County Register of Deeds - online real estate index (Courthouse Computer Systems (CCS))"
+      url: "https://us3.courthousecomputersystems.com/watauganc/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37191":
+    name: Wayne County
+    deeds:
+      name: "Wayne County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://rod.waynegov.com/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Cott Systems land records search. The entry page offers 'Sign in as Guest' (no account) for index search; the page loads Google reCAPTCHA and document images/copies are sold through a shopping cart. No bulk export found. County-hosted Cott Systems instance (same Cott 'External/LandRecords' application, on a county domain)."
+    mortgages:
+      name: "Wayne County Register of Deeds - online real estate index (Cott Systems)"
+      url: "http://rod.waynegov.com/External/LandRecords/protected/v4/SrchName.aspx"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37193":
+    name: Wilkes County
+    deeds:
+      name: "Wilkes County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.wilkesncrod.org/"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Wilkes County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.wilkesncrod.org/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37195":
+    name: Wilson County
+    deeds:
+      name: "Wilson County Register of Deeds - online real estate index"
+      url: "https://www.wilsoncountync.gov/departments/register-of-deeds"
+      access: free_search
+      note: "wilsoncountync.gov returned 'Access Denied' to automated fetching on 2026-12-10; not tried another way. A search-engine summary of this page says the online search holds real estate indexes since 1974 with images being added; a third-party directory says the records page needs a login. Free/no-login status not confirmed."
+    mortgages:
+      name: "Wilson County Register of Deeds - online real estate index"
+      url: "https://www.wilsoncountync.gov/departments/register-of-deeds"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37197":
+    name: Yadkin County
+    deeds:
+      name: "Yadkin County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.yadkincorod.org/FullSystem"
+      access: free_search
+      note: "Logan Systems Public Records search (page title 'Logan Systems Public Records'); site loaded without login on 2026-12-10; index and images, free per the site's own text where stated. Search is a JavaScript application; per-name/per-document only, no bulk export found."
+    mortgages:
+      name: "Yadkin County Register of Deeds - online real estate index (Logan Systems)"
+      url: "https://www.yadkincorod.org/FullSystem"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
+  "37199":
+    name: Yancey County
+    deeds:
+      name: "Yancey County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.yanceydeeds.com/"
+      access: free_search
+      note: "search.<county>deeds.com land records search with an accept-disclaimer entry page, the same platform as robeson.bislandrecords.com (Business Information Systems style; vendor inferred from the county's fraud-alert link to bislandrecords.com where shown). Loaded without login on 2026-12-10; no bulk export found. Linked from the county Register of Deeds site (yanceydeeds.com)."
+    mortgages:
+      name: "Yancey County Register of Deeds - online real estate index (BIS land records search)"
+      url: "https://search.yanceydeeds.com/"
+      access: free_search
+      note: "Deeds of trust and their cancellations are in the same Register of Deeds index as deeds; see the deeds note for access caveats."
