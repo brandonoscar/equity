@@ -1,0 +1,162 @@
+{
+ "layer": "https://gis.charlottenc.gov/arcgis/rest/services/HNS/CodeEnforcementOrderstoDemolish/MapServer/0",
+ "rows": [
+  {
+   "CaseNumber": "20210015439",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1617178791000,
+   "FullAddress": "1874 TEST ST",
+   "OBJECTID": 71701,
+   "ParcelId": "05913125"
+  },
+  {
+   "CaseNumber": "20210060969",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1637664143000,
+   "FullAddress": "6519 TEST ST",
+   "OBJECTID": 117225,
+   "ParcelId": "06706307"
+  },
+  {
+   "CaseNumber": "20220003651",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1643719187000,
+   "FullAddress": "7536 TEST ST",
+   "OBJECTID": 126446,
+   "ParcelId": "06906601"
+  },
+  {
+   "CaseNumber": "20220015658",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1649931842000,
+   "FullAddress": "708 TEST ST",
+   "OBJECTID": 138453,
+   "ParcelId": "06909460"
+  },
+  {
+   "CaseNumber": "20220031161",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1657559691000,
+   "FullAddress": "3226 TEST ST",
+   "OBJECTID": 153956,
+   "ParcelId": "09306315"
+  },
+  {
+   "CaseNumber": "20220066584",
+   "CaseOrigin": "Fire",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1641290580000,
+   "FullAddress": "7926 TEST ST",
+   "OBJECTID": 183767,
+   "ParcelId": "04513206"
+  },
+  {
+   "CaseNumber": "20230004501",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1674736997000,
+   "FullAddress": "2459 TEST ST",
+   "OBJECTID": 188814,
+   "ParcelId": "05711205"
+  },
+  {
+   "CaseNumber": "20230032472",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1686834132000,
+   "FullAddress": "1352 TEST ST",
+   "OBJECTID": 216785,
+   "ParcelId": "07706306"
+  },
+  {
+   "CaseNumber": "20230033098",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1687335433000,
+   "FullAddress": "3995 TEST ST",
+   "OBJECTID": 217411,
+   "ParcelId": "14316102"
+  },
+  {
+   "CaseNumber": "20230042399",
+   "CaseOrigin": "Public Agency",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1691481003000,
+   "FullAddress": "4822 TEST ST",
+   "OBJECTID": 226712,
+   "ParcelId": "08112903"
+  },
+  {
+   "CaseNumber": "20230042594",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Commercial",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1691488656000,
+   "FullAddress": "6904 TEST ST",
+   "OBJECTID": 226907,
+   "ParcelId": "05535137"
+  },
+  {
+   "CaseNumber": "20230059363",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1698761022000,
+   "FullAddress": "926 TEST ST",
+   "OBJECTID": 243676,
+   "ParcelId": "14517519"
+  },
+  {
+   "CaseNumber": "20230060458",
+   "CaseOrigin": "Field Observation",
+   "CaseStatus": "Open",
+   "CaseType": "Housing",
+   "Conclusion": null,
+   "DateClosed": null,
+   "DateCreated": 1699359746000,
+   "FullAddress": "1445 TEST ST",
+   "OBJECTID": 244771,
+   "ParcelId": "12705508"
+  }
+ ],
+ "where": "1=1"
+}

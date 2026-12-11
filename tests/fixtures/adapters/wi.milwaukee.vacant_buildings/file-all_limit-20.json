@@ -1,0 +1,225 @@
+{
+ "rows": [
+  {
+   "addrfullline": "TESTOWNER 929CA4",
+   "aldermanicdistrict": "9",
+   "censustract": "101",
+   "dateopened": "2019-06-10 00:00:00",
+   "landuse": "5932",
+   "neighborhood": "6202",
+   "parcelnbr": "0320143100",
+   "valueimproved": "1190500",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER C8581F",
+   "aldermanicdistrict": "9",
+   "censustract": "101",
+   "dateopened": "2024-09-12 00:00:00",
+   "landuse": "8830",
+   "neighborhood": "6610",
+   "parcelnbr": "0330181000",
+   "valueimproved": "422400",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER DF7CE0",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2026-08-14 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0400235000",
+   "valueimproved": "434700",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER C0F923",
+   "aldermanicdistrict": "9",
+   "censustract": "102",
+   "dateopened": "2018-08-10 00:00:00",
+   "landuse": "6010",
+   "neighborhood": "6417",
+   "parcelnbr": "0430581100",
+   "valueimproved": "1325700",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER FD5AC2",
+   "aldermanicdistrict": "9",
+   "censustract": "102",
+   "dateopened": "2021-02-09 00:00:00",
+   "landuse": "5812",
+   "neighborhood": "6440",
+   "parcelnbr": "0430852000",
+   "valueimproved": "1329400",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER D8503B",
+   "aldermanicdistrict": "9",
+   "censustract": "102",
+   "dateopened": "2019-07-02 00:00:00",
+   "landuse": "8899",
+   "neighborhood": "6206",
+   "parcelnbr": "0449952110",
+   "valueimproved": "675900",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER B814DB",
+   "aldermanicdistrict": "9",
+   "censustract": "102",
+   "dateopened": "2026-09-17 00:00:00",
+   "landuse": "8211",
+   "neighborhood": "",
+   "parcelnbr": "0449971110",
+   "valueimproved": "0",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER 611EAD",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2024-08-02 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0720510000",
+   "valueimproved": "278800",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 56CAF8",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2026-09-02 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0730042000",
+   "valueimproved": "303900",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 5FED5B",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2024-07-17 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0730103000",
+   "valueimproved": "252700",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 9B89DF",
+   "aldermanicdistrict": "9",
+   "censustract": "201",
+   "dateopened": "2026-02-09 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0740265000",
+   "valueimproved": "453500",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 3485CA",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2018-10-31 00:00:00",
+   "landuse": "7400",
+   "neighborhood": "6453",
+   "parcelnbr": "0760001000",
+   "valueimproved": "977000",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER EF69B6",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2026-05-08 00:00:00",
+   "landuse": "7400",
+   "neighborhood": "6453",
+   "parcelnbr": "0760011000",
+   "valueimproved": "660000",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 61EA9C",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2019-03-07 00:00:00",
+   "landuse": "7400",
+   "neighborhood": "6453",
+   "parcelnbr": "0760031000",
+   "valueimproved": "676000",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 95AFF3",
+   "aldermanicdistrict": "9",
+   "censustract": "202",
+   "dateopened": "2026-01-05 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0789990100",
+   "valueimproved": "200200",
+   "zipcode": "53224"
+  },
+  {
+   "addrfullline": "TESTOWNER 40503B",
+   "aldermanicdistrict": "9",
+   "censustract": "102",
+   "dateopened": "2026-09-23 00:00:00",
+   "landuse": "8810",
+   "neighborhood": "0240",
+   "parcelnbr": "0819987110",
+   "valueimproved": "172500",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER 33B8AB",
+   "aldermanicdistrict": "9",
+   "censustract": "700",
+   "dateopened": "2026-05-21 00:00:00",
+   "landuse": "7359",
+   "neighborhood": "6300",
+   "parcelnbr": "0820014000",
+   "valueimproved": "2305300",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER 119543",
+   "aldermanicdistrict": "9",
+   "censustract": "700",
+   "dateopened": "2026-05-21 00:00:00",
+   "landuse": "1799",
+   "neighborhood": "6300",
+   "parcelnbr": "0820022000",
+   "valueimproved": "1683300",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER E6482D",
+   "aldermanicdistrict": "9",
+   "censustract": "700",
+   "dateopened": "2026-05-21 00:00:00",
+   "landuse": "9999",
+   "neighborhood": "6206",
+   "parcelnbr": "0820052000",
+   "valueimproved": "1148400",
+   "zipcode": "53223"
+  },
+  {
+   "addrfullline": "TESTOWNER F2A2E1",
+   "aldermanicdistrict": "9",
+   "censustract": "700",
+   "dateopened": "2025-04-29 00:00:00",
+   "landuse": "8811",
+   "neighborhood": "5110",
+   "parcelnbr": "0830227000",
+   "valueimproved": "69600",
+   "zipcode": "53223"
+  }
+ ],
+ "url": "https://data.milwaukee.gov/dataset/a9d52246-c06e-4ec2-a58e-a53ea0a72ded/resource/46dca88b-fec0-48f1-bda6-7296249ea61f/download/accelavacantbuilding.csv"
+}

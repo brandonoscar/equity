@@ -1,0 +1,33 @@
+source_id: oh.cincinnati.vacant_foreclosed_registrations
+state: OH
+county_fips: "39061"   # Hamilton County (City of Cincinnati)
+# City of Cincinnati Buildings and Inspections "Vacant & Foreclosed Property Registration"
+# (data.cincinnati-oh.gov w3jp-dfxy, 7,200 registrations entered 2012-07 to 2026-11 on
+# 2026-12-11, updated daily): the registry of vacant buildings and of foreclosed properties
+# (Cincinnati Municipal Code 1123), one row per registration and year, with the number key
+# (VFP...), the registration year and type, the status ('Vacant - Registered Vacant'...),
+# entered and last-updated dates, neighborhood and the address. Not in the code enforcement
+# cases (oh.cincinnati.code_enforcement has no VFP case). No owner and no parcel id are
+# published: OTHER instruments naming the registered building by address, in no match run.
+portal: https://data.cincinnati-oh.gov
+dataset: w3jp-dfxy
+order_by: [number_key]
+select: [number_key, work_type, display_agency, comp_type, comp_type_desc, sub_type,
+         sub_type_desc, entered_date, data_status, data_status_display, status_class,
+         city_id, last_updated, neighborhood, full_address, city_county]
+date_field: entered_date
+single_partition: true
+uid: number_key
+doc_type: OTHER
+doc_type_raw: {field: data_status_display}
+parties:
+  - role: other                 # the registered building; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: full_address, city_const: CINCINNATI, state_const: OH}
+extra_pii: [full_address]
+terms:
+  url: https://data.cincinnati-oh.gov/d/w3jp-dfxy
+  summary: "CincyInsights open data (Socrata), Buildings and Inspections, dataset license Public Domain (views API read 2026-12-11), free, no login. data.cincinnati-oh.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

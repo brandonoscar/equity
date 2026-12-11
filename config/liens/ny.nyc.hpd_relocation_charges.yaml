@@ -1,0 +1,35 @@
+source_id: ny.nyc.hpd_relocation_charges
+state: NY
+county_fips: "36061"
+# NYC HPD "Local Law 159 of 2019: Vacate Relocation Charges By Building"
+# (data.cityofnewyork.us 3bkg-usya, 8,972 building-months on 2026-12-11): for each building under
+# a vacate order, the monthly total HPD spent relocating its tenants, which the City charges
+# to the owner (NYC Admin. Code 26-305: a lien on the building until paid). One row per
+# vacate order and month, dated Jan 1 of its year (the month is in the raw row), with the
+# vacating agency and order number, reason and the BBL. The monthly total is the amount.
+# Debt kind: code_enforcement_charge. In no match run.
+portal: https://data.cityofnewyork.us
+dataset: 3bkg-usya
+order_by: [vacatenumber, year, month]
+select: [bldg_id, boro_id, block, lot, housenumber, streetname, borough, vacateagency,
+         vacatenumber, vacatecode, vacatereason, monthlyrelocationtotal, month, year,
+         postcode, bbl]
+year_dates: [year]
+year_number: true
+date_field: year
+partition: year
+first_year: 2019
+uid: [vacatenumber, year, month]
+doc_type: OTHER
+doc_type_raw: {field: vacatereason}
+amount: monthlyrelocationtotal
+parties:
+  - {role: creditor, const: "NYC DEPARTMENT OF HOUSING PRESERVATION AND DEVELOPMENT", person_names: false}
+parcel: {kind: nyc_bbl10, field: bbl}
+extra_pii: [housenumber, streetname]
+terms:
+  url: https://data.cityofnewyork.us/d/3bkg-usya
+  summary: "NYC Open Data (Socrata), HPD, free, no login; NYC Open Data terms of use (no license field on the dataset, views API read 2026-12-11). data.cityofnewyork.us/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

@@ -1,0 +1,221 @@
+{
+ "dataset": "n5xc-7jfa",
+ "rows": [
+  {
+   "aka_address": "6678 TEST ST",
+   "bbl": "1000390006",
+   "bin": "1000879",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2022-06-09T00:00:00.000",
+   "ocpcy_desc": "Business",
+   "status_change_date": "2022-01-02T00:00:00.000",
+   "vac_date": "2019-03-18T00:00:00.000"
+  },
+  {
+   "aka_address": "7203 TEST ST",
+   "bbl": "1001740005",
+   "bin": "1001886",
+   "bor": "MN",
+   "description": "Rescinded",
+   "lst_compl_insp_date": "2019-04-12T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2019-07-25T00:00:00.000",
+   "vac_date": "2019-03-14T00:00:00.000"
+  },
+  {
+   "aka_address": "1091 TEST ST",
+   "bbl": "1002810008",
+   "bin": "1003484",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2013-09-13T00:00:00.000",
+   "ocpcy_desc": "Business",
+   "status_change_date": "2013-05-31T00:00:00.000",
+   "vac_date": "2012-10-04T00:00:00.000"
+  },
+  {
+   "aka_address": "4524 TEST ST",
+   "bbl": "1004160053",
+   "bin": "1005522",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2012-02-16T00:00:00.000",
+   "ocpcy_desc": "Mercantile",
+   "status_change_date": "2012-03-13T00:00:00.000",
+   "vac_date": "1997-10-08T00:00:00.000"
+  },
+  {
+   "aka_address": "2248 TEST ST",
+   "bbl": "1004260025",
+   "bin": "1005715",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2015-08-24T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "vac_date": "2014-05-03T00:00:00.000"
+  },
+  {
+   "aka_address": "1775 TEST ST",
+   "bbl": "1004470023",
+   "bin": "1006239",
+   "bor": "MN",
+   "description": "Rescinded",
+   "lst_compl_insp_date": "2024-12-03T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2024-11-22T00:00:00.000",
+   "vac_date": "2024-09-09T00:00:00.000"
+  },
+  {
+   "aka_address": "2753 TEST ST",
+   "bbl": "1004700038",
+   "bin": "1006940",
+   "bor": "MN",
+   "lst_compl_insp_date": "2025-11-24T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2025-12-24T00:00:00.000",
+   "vac_date": "2025-09-17T00:00:00.000"
+  },
+  {
+   "aka_address": "2912 TEST ST",
+   "bbl": "1004700039",
+   "bin": "1006941",
+   "bor": "MN",
+   "lst_compl_insp_date": "2025-11-19T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2025-12-19T00:00:00.000",
+   "vac_date": "2025-09-17T00:00:00.000"
+  },
+  {
+   "aka_address": "3451 TEST ST",
+   "bbl": "1004830003",
+   "bin": "1007228",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2025-05-29T00:00:00.000",
+   "ocpcy_desc": "Business",
+   "status_change_date": "2025-06-16T00:00:00.000",
+   "vac_date": "2025-02-15T00:00:00.000"
+  },
+  {
+   "aka_address": "3700 TEST ST",
+   "bbl": "1008030065",
+   "bin": "1015094",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2013-03-21T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2012-11-14T00:00:00.000",
+   "vac_date": "2011-04-20T00:00:00.000"
+  },
+  {
+   "aka_address": "5556 TEST ST",
+   "bbl": "1008940057",
+   "bin": "1019153",
+   "bor": "MN",
+   "description": "Rescinded",
+   "lst_compl_insp_date": "2019-06-28T00:00:00.000",
+   "ocpcy_desc": "Business",
+   "status_change_date": "2019-07-16T00:00:00.000",
+   "vac_date": "2019-02-25T00:00:00.000"
+  },
+  {
+   "aka_address": "6788 TEST ST",
+   "bbl": "1009940045",
+   "bin": "1022577",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2016-02-19T00:00:00.000",
+   "ocpcy_desc": "Business",
+   "status_change_date": "2016-03-05T00:00:00.000",
+   "vac_date": "2015-02-22T00:00:00.000"
+  },
+  {
+   "aka_address": "6125 TEST ST",
+   "bbl": "1010650048",
+   "bin": "1026853",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2025-04-29T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2024-11-08T00:00:00.000",
+   "vac_date": "2024-04-18T00:00:00.000"
+  },
+  {
+   "aka_address": "6397 TEST ST",
+   "bbl": "1012350036",
+   "bin": "1033215",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2015-07-06T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2015-07-07T00:00:00.000",
+   "vac_date": "2013-04-03T00:00:00.000"
+  },
+  {
+   "aka_address": "7996 TEST ST",
+   "bbl": "1015710014",
+   "bin": "1050753",
+   "bor": "MN",
+   "lst_compl_insp_date": "2021-08-17T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2021-09-03T10:21:20.000",
+   "vac_date": "2019-05-01T00:00:00.000"
+  },
+  {
+   "aka_address": "806 TEST ST",
+   "bbl": "1016210070",
+   "bin": "1051661",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2012-01-12T00:00:00.000",
+   "ocpcy_desc": "Mercantile",
+   "status_change_date": "2012-01-31T00:00:00.000",
+   "vac_date": "1998-07-18T00:00:00.000"
+  },
+  {
+   "aka_address": "5793 TEST ST",
+   "bbl": "1017240006",
+   "bin": "1053542",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2013-03-05T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2013-03-09T13:34:08.000",
+   "vac_date": "2010-07-23T00:00:00.000"
+  },
+  {
+   "aka_address": "8495 TEST ST",
+   "bbl": "1018300029",
+   "bin": "1055205",
+   "bor": "MN",
+   "description": "Rescinded",
+   "lst_compl_insp_date": "2012-01-20T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2012-01-31T00:00:00.000",
+   "vac_date": "1992-03-25T00:00:00.000"
+  },
+  {
+   "aka_address": "1508 TEST ST",
+   "bbl": "1018400064",
+   "bin": "1055509",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2014-06-28T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "vac_date": "2011-06-11T00:00:00.000"
+  },
+  {
+   "aka_address": "4840 TEST ST",
+   "bbl": "1018640039",
+   "bin": "1056034",
+   "bor": "MN",
+   "description": "Dismissal",
+   "lst_compl_insp_date": "2018-06-04T00:00:00.000",
+   "ocpcy_desc": "Residential",
+   "status_change_date": "2018-07-09T00:00:00.000",
+   "vac_date": "2015-11-21T00:00:00.000"
+  }
+ ],
+ "where": "1=1"
+}

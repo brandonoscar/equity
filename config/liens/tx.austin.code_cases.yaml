@@ -1,0 +1,34 @@
+source_id: tx.austin.code_cases
+state: TX
+county_fips: "48453"   # Travis County
+# City of Austin Development Services "Austin Code Complaint Cases" (datahub.austintexas.gov
+# 6wtj-zbtb, 82,538 cases on 2026-12-11): code complaint cases with the case id, priority,
+# status, opened and closed dates, case type and description, last update, the linked
+# violation case number and whether it is repeat-offender or short-term-rental related, and
+# the address. The parcel id is the TCAD map id (geo_id), not the TCAD property id
+# tx.travis.parcels keys on, so the building is named by address. OTHER instruments, in no
+# match run. Inspector names and phone numbers are not read.
+portal: https://datahub.austintexas.gov
+dataset: 6wtj-zbtb
+order_by: [case_id]
+select: [case_id, priority, status, address, house_number, street_name, city, state,
+         zip_code, opened_date, closed_date, case_type, description, date_updated,
+         last_update, violationcasenumber, parcelid, repeatoffenderrelated,
+         shorttermrentalrelated]
+date_field: opened_date
+partition: year
+first_year: 2000
+uid: case_id
+doc_type: OTHER
+doc_type_raw: {field: description}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: [house_number, street_name], city: city, state: state, zip: zip_code}
+extra_pii: [address, street_name]
+terms:
+  url: https://datahub.austintexas.gov/d/6wtj-zbtb
+  summary: "City of Austin open data (Socrata), Development Services, dataset license Public Domain U.S. Government (views API read 2026-12-11), free, no login. datahub.austintexas.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

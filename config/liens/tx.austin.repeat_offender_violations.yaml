@@ -1,0 +1,29 @@
+source_id: tx.austin.repeat_offender_violations
+state: TX
+county_fips: "48453"   # Travis County
+# City of Austin "Repeat Offender Violation Cases With Notice of Violation Link"
+# (datahub.austintexas.gov cdze-ufp8, 3,153 violation cases on 2026-12-11): violation cases at
+# rental properties registered in the Repeat Offender Program (City Code 4-14), with the
+# registration number and status, registered units, the violation case number and date and
+# the address. OTHER instruments naming the property by address, in no match run.
+portal: https://datahub.austintexas.gov
+dataset: cdze-ufp8
+order_by: [violation_case_number]
+select: [rop_registration_number, registered_address, registration_status, city, state,
+         zip_code, registeredunits, violation_case_number, violation_case_date, parcelid]
+date_field: violation_case_date
+single_partition: true
+uid: violation_case_number
+doc_type: OTHER
+doc_type_raw: {field: registration_status}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: registered_address, city: city, state: state, zip: zip_code}
+extra_pii: [registered_address]
+terms:
+  url: https://datahub.austintexas.gov/d/cdze-ufp8
+  summary: "City of Austin open data (Socrata), dataset license Public Domain (views API read 2026-12-11), free, no login. datahub.austintexas.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

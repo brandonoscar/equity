@@ -1,0 +1,31 @@
+source_id: nc.fayetteville.code_enforcement
+state: NC
+county_fips: "37051"   # Cumberland County
+# City of Fayetteville Development Services "Code Enforcement - Data" (MapServer
+# DevelopmentServices/CodeEnforcement/0, 14,907 cases initiated 2025-12 to 2026-12 on
+# 2026-12-11): the last twelve months of cases (substandard building, vehicle, lot, zoning...)
+# with the case number, type, violation, status, initiation date and address. A rolling
+# year, so it is polled in append mode. OTHER instruments naming the cited building by
+# address, in no match run. The NAME column (a person, role not stated) is not read.
+api: arcgis
+layer_url: https://gismaps.fayettevillenc.gov/cofopendatagis/rest/services/DevelopmentServices/CodeEnforcement/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, CASE_NUMBER, CASE_TYPE, CASE_TYPE_DESC, VIOLATION, STATUS, LOCATION,
+         LIST_VALUE, DATE_INITIATED]
+date_field: DATE_INITIATED
+partition: none
+append_polls: true
+uid: CASE_NUMBER
+doc_type: OTHER
+doc_type_raw: {field: CASE_TYPE_DESC}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: LOCATION, city_const: FAYETTEVILLE, state_const: NC}
+extra_pii: [LOCATION]
+terms:
+  url: https://gismaps.fayettevillenc.gov/cofopendatagis/rest/services/DevelopmentServices/CodeEnforcement/MapServer
+  summary: "City of Fayetteville open data GIS (ArcGIS Server MapServer cofopendatagis), public, free, no login; no license or terms published on the service (read 2026-12-11). gismaps.fayettevillenc.gov robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

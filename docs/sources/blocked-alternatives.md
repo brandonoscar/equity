@@ -310,7 +310,7 @@ The owner approved four held sources (API keys stay on hold):
 | Allegheny County PA conservatorship filings (WPRDC) | **Built:** `pa.allegheny.conservatorship_filings` (582 Act 135 petitions; only petitioners are named, the owner comes from the parcel), in the PA-ALLEGHENY run. |
 | King County WA Real Property Tax Receivables (dkna-i698) | **Built:** `wa.king.rp_tax_receivables` (receivables still owed, per tax account; see its config for how the account is tied to a parcel and owner). |
 | Carbon County PA judicial sale layer | **Built:** `pa.carbon.judicial_sale` (the county's 'Judicial_Sale_Parcels' layer; its service description says 2019, see the config). |
-| Cincinnati Vacant & Foreclosed Property Registration (w3jp-dfxy) | Address and case status only: no owner name and no parcel id. Not loaded. |
+| Cincinnati Vacant & Foreclosed Property Registration (w3jp-dfxy) | Address and case status only: no owner name and no parcel id. **Built 2026-12-11** as `oh.cincinnati.vacant_foreclosed_registrations` (OTHER instruments by address, like `oh.cincinnati.code_enforcement`; see "Code violations, vacancy and demolition orders" below). |
 | Pierce County WA Tax Parcels (PCWA_OpenData) | **Built:** `wa.pierce.parcels` (340,482 parcels: values, site and mailing address, senior / disability exemption; no owner or taxpayer names, as Business_Name is the business on site, not the owner), in the WA run. |
 | Arkansas COSL post-sale results (cosl.org/Home/PostSaleResult) | Sold parcels with sale number, date, parcel and bidder, rendered without an HTML table, and no former owner: adds little to `ar.cosl.unsold_tax_parcels`. Not loaded. |
 | Bexar County TX Clerk foreclosure notices (ForeclosuresProd MapServer) | **Built:** `tx.bexar.mortgage_foreclosures` and `tx.bexar.tax_foreclosures` (notices of foreclosure sale by document number and address). |
@@ -328,7 +328,7 @@ The owner approved four held sources (API keys stay on hold):
 | California DRE licensee list (secure.dre.ca.gov/datafile/CurrList.zip) | **Built:** `ca.dre.licensees` (salespersons, brokers, corporations and officers, updated daily); the licence CSV reader reads a zip member in byte windows of the uncompressed file. |
 | Missouri county clerk liquor licences (data.mo.gov hbmv-rqk9) | **Built:** `mo.atc.county_clerk_licenses`. |
 | Cincinnati business licences (data.cincinnati-oh.gov 7dk3-gngs) | `business_name` is empty on all 35,383 rows: names no licensee. Not loaded. |
-| Code enforcement: Chicago 22u3-xenr, NYC HPD wvxf-dwi5, KCMO vq3e-m9ge/ax3m-jhxx, Cincinnati cncm-znd6, Cambridge f8su-kv88, Montgomery MD k9nj-z35d/qdey-wt67 | **Built:** `il.chicago.building_violations`, `ny.nyc.hpd_violations`, `mo.kansas_city.npd_violations` and `mo.kansas_city.dangerous_buildings`, `oh.cincinnati.code_enforcement`. Cambridge and Montgomery MD: no owner names and no amounts owed; not loaded. |
+| Code enforcement: Chicago 22u3-xenr, NYC HPD wvxf-dwi5, KCMO vq3e-m9ge/ax3m-jhxx, Cincinnati cncm-znd6, Cambridge f8su-kv88, Montgomery MD k9nj-z35d/qdey-wt67 | **Built:** `il.chicago.building_violations`, `ny.nyc.hpd_violations`, `mo.kansas_city.npd_violations` and `mo.kansas_city.dangerous_buildings`, `oh.cincinnati.code_enforcement`. Cambridge and Montgomery MD: no owner names and no amounts owed; not loaded. 2026-12-11: Montgomery MD k9nj-z35d **built** as `md.montgomery.housing_code_violations` (address-only OTHER instruments, as Chicago and Cincinnati are); Cambridge and Montgomery MD qdey-wt67 still not loaded. |
 
 ### Sales under writs of execution (2026-12-01)
 
@@ -371,3 +371,70 @@ Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson
   Miami-Dade are behind Cloudflare challenges and Citrus OR terms forbid automation. Details,
   phase-2 and paid options: `recorder-sources.md`, "Mortgage and release coverage, priority
   counties".
+
+### Code violations, vacancy and demolition orders (2026-12-11)
+
+City and county open data searched through the Socrata discovery API, ArcGIS Online search and
+CKAN package search, then each candidate read live (row count, date range, fields, robots.txt,
+license). All built sources are generic lien-adapter configs (`config/liens/`, and
+`config/deeds/ny.nyc.dob_violations.yaml` for its YYYYMMDD text dates), each with a pseudonymized
+fixture; none is in a match run except as noted. Inspector names and phones, e-mail
+addresses and free-text notes are left out with `select`.
+
+| source_id | Publisher | Rows on 2026-12-11 |
+|---|---|---|
+| `nc.charlotte.code_enforcement_cases` | Charlotte HNS (ArcGIS) | 427,279 cases 2019-2026, Mecklenburg parcel |
+| `nc.charlotte.demolition_orders` | Charlotte HNS orders to demolish (ArcGIS, append) | 13 |
+| `nc.greensboro.code_compliance_cases` | Greensboro (ArcGIS table) | 98,696 cases 2011 to 2024-06 (no newer rows), owner and mailing address |
+| `nc.durham.code_violations` | Durham NIS open cases (ArcGIS Online, append, listed_on) | 997 |
+| `nc.fayetteville.code_enforcement` | Fayetteville (ArcGIS, rolling 12 months, append) | 14,907 |
+| `az.scottsdale.code_violations` | Scottsdale (ArcGIS) | 18,912 since 2021-09, Maricopa APN |
+| `az.maricopa.code_violations` | Maricopa County unincorporated (ArcGIS Online) | 2,742 (2008 to 2024-11), APN |
+| `ga.dekalb.code_enforcement` | DeKalb County (ArcGIS, Hansen) | 34,677 (2011-2026) |
+| `tn.nashville.property_standards_violations` | Metro Nashville Codes (ArcGIS Online) | 43,101 since 2023-12, owner and parcel |
+| `mi.detroit.completed_demolitions` | Detroit (ArcGIS Online) | 31,959 (2014-2026), parcel |
+| `mi.detroit.demolition_pipeline` | Detroit (ArcGIS Online, append, listed_on) | 30 |
+| `md.baltimore_county.vacant_properties` | Baltimore County PAI vacant registry (ArcGIS) | 631, owner and tax account |
+| `tx.plano.property_standards_violations` | Plano (ArcGIS) | 238,399 since 2000 |
+| `tx.plano.substandard_structure_violations` | Plano (ArcGIS) | 30,273 since 2010 |
+| `al.montgomery.code_violations` | City of Montgomery (ArcGIS) | 95,215 since 2021; 8,612 'Lien Filed' and 4,143 'Lien Released' read as STATUTORY_LIEN (debt kind `code_enforcement_lien`) |
+| `co.el_paso.code_violations` | El Paso County CO (ArcGIS Online; year only) | 6,625 |
+| `ky.louisville.property_maintenance_violations` | Louisville Metro Codes (ArcGIS Online, rolling 30 days, append) | 14,500 violations with citation amounts (debt kind `code_enforcement_charge`) |
+| `tx.fort_worth.code_violations` | Fort Worth (ArcGIS; the Socrata copy spnu-bq4u is gone) | 89,923 since 2014 |
+| `oh.youngstown.code_violations` | Youngstown (ArcGIS Online, append) | 1,760 open, 519 dated, Mahoning parcel |
+| `wi.milwaukee.vacant_buildings` | Milwaukee DNS (CKAN CSV download; CC-BY) | 1,795, tax key |
+| `ny.nyc.hpd_vacate_orders` | NYC HPD (Socrata tb8q-a3ar) | 9,073, BBL |
+| `ny.nyc.hpd_relocation_charges` | NYC HPD Local Law 159 (Socrata 3bkg-usya) | 8,972 building-months with relocation cost (debt kind `code_enforcement_charge`) |
+| `ny.nyc.fdny_vacate_list` | FDNY (Socrata n5xc-7jfa) | 357, BBL |
+| `ny.nyc.hpd_aep_buildings` | NYC HPD AEP (Socrata hcir-3275) | 4,387, BBL |
+| `ny.nyc.dob_violations` | NYC DOB BIS violations (Socrata 3h2n-5cm9) | count timed out; BBL |
+| `la.baton_rouge.condemnations` | Baton Rouge (Socrata uu23-j77y; Public Domain) | 1,168 |
+| `la.nola.code_abatements` | New Orleans (Socrata xv8z-gn8b) | 7,240 |
+| `la.nola.lot_abatement_cases` | New Orleans chapter 66 (Socrata xhih-vxs6) | 23,535 |
+| `tx.austin.code_cases` | Austin (Socrata 6wtj-zbtb; Public Domain) | 82,538 |
+| `tx.austin.repeat_offender_violations` | Austin (Socrata cdze-ufp8) | 3,153 |
+| `md.montgomery.housing_code_violations` | Montgomery County MD DHCA (Socrata k9nj-z35d; Public Domain) | 973,724 items ('No Violations Observed' items skipped) |
+| `mo.kansas_city.demolished_dangerous_buildings` | Kansas City MO (Socrata u8q5-qug6; ODbL) | 1,912 |
+| `oh.cincinnati.vacant_foreclosed_registrations` | Cincinnati (Socrata w3jp-dfxy; Public Domain) | 7,200 |
+
+Not built:
+
+| Candidate | Reason |
+|---|---|
+| Boston ISD Building and Property Violations (data.boston.gov 800a2663...) | The dataset page now answers a Cloudflare Turnstile challenge (403, 'Turnstile verification required'): not fetched. The portal's robots.txt also disallows /api/ and /datastore/. |
+| Reading PA Code Violations (readingpa.data.socrata.com b2kb-9vvv) | robots.txt on the host is `Disallow: /` (all paths, /resource/ included). |
+| Milwaukee vacant buildings on milwaukeemaps.milwaukee.gov (ArcGIS) | robots.txt `Disallow: /`; the same registry is read from the CKAN CSV download instead. |
+| Dallas code violations (Socrata) | Stale: 2018-2019 only. |
+| Fort Worth Code Violations (data.fortworthtexas.gov spnu-bq4u) | Stale or 404; the city's ArcGIS copy is built. |
+| Houston DON code enforcement (CKAN XLSX) | Last updated 2023. |
+| Prince George's County MD code violations (9hyf-46qb) | Stale: last rows 2021. |
+| Gainesville FL code violations (vu9p-a5f7) | Stale: last rows 2023. |
+| Pierce County WA code enforcement (9wmg-abtz), San Mateo County housing violations (g2nt-tbkx) | Quarterly or yearly counts only, no cases. San Mateo's robots.txt is also `Disallow: /`. |
+| Marin County code enforcement (ti2m-gwng) | 520 rows, no dates. |
+| Cambridge MA housing code violations (f8su-kv88) | Kept as decided: small, no owner, amount or parcel. |
+| Fresno, Topeka, Huntington WV code layers | Only enforcement-area polygons, no cases. |
+| Augusta GA demolition list | An address list with no dates. |
+| South Bend demolition orders | Labelled "Historic / Non-Authoritative", 80 rows, last 2025-04. |
+| Wake County "codecases_90days_test" | A test layer. |
+| NYC DOB Safety Violations (855j-jady) | Elevator and device violations, not building condition. |
+| Phoenix, San Antonio, Jacksonville, Atlanta, Denver, Memphis | No open code-case dataset found. |

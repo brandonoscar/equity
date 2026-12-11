@@ -1,0 +1,34 @@
+source_id: ny.nyc.dob_violations
+state: NY
+county_fips: "36061"
+# NYC Department of Buildings "DOB Violations" (data.cityofnewyork.us 3h2n-5cm9, the BIS
+# violations, updated daily; a full row count timed out on 2026-12-11): violations DOB issued (construction,
+# elevator, boiler, local law filings...), with the violation number, type and category
+# (active, dismissed, resolved), issue and disposition dates (YYYYMMDD text), ECB
+# number and the borough, block and lot. OTHER instruments on the BBL, in no match run.
+# The ECB (OATH) side with penalties is ny.nyc.dob_ecb_violations. The description and
+# disposition comments (inspector free text) are not read.
+portal: https://data.cityofnewyork.us
+dataset: 3h2n-5cm9
+order_by: [":id"]
+select: [isn_dob_bis_viol, boro, bin, block, lot, issue_date, violation_type_code,
+         violation_number, house_number, street, disposition_date, ecb_number, number,
+         violation_category, violation_type]
+date_field: issue_date
+date_format: {issue_date: ymd}
+date_is_text: true
+partition: year
+first_year: 1980
+uid: isn_dob_bis_viol
+doc_type: OTHER
+doc_type_raw: {field: violation_category}
+parties:
+  - {role: creditor, const: "NYC DEPARTMENT OF BUILDINGS", person_names: false}
+parcel: {kind: nyc_bbl, borough: boro, block: block, lot: lot}
+extra_pii: [house_number, street]
+terms:
+  url: https://data.cityofnewyork.us/d/3h2n-5cm9
+  summary: "NYC Open Data (Socrata), Department of Buildings, free, no login; NYC Open Data terms of use (no license field on the dataset, views API read 2026-12-11). data.cityofnewyork.us/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

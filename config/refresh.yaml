@@ -186,6 +186,33 @@ rules:
             pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
     every_hours: 168
     mode: rebuild
+  # City and county code cases, vacancy registries, vacate and demolition orders (South,
+  # Southwest, Northeast and Midwest open data; data/code-violations-2), updated daily to
+  # monthly: read weekly. Current lists and rolling windows (Durham's open cases,
+  # Fayetteville's last 12 months, Louisville's last 30 days of site visits, Youngstown's open
+  # violations, Charlotte's orders to demolish, Detroit's demolition pipeline) are polled in
+  # append mode so a row that drops off the list stays in the lake.
+  - match: [nc.durham.code_violations, nc.fayetteville.code_enforcement,
+            ky.louisville.property_maintenance_violations, oh.youngstown.code_violations,
+            nc.charlotte.demolition_orders, mi.detroit.demolition_pipeline]
+    every_hours: 168
+    mode: append
+  - match: [nc.charlotte.code_enforcement_cases, nc.greensboro.code_compliance_cases,
+            az.scottsdale.code_violations, az.maricopa.code_violations,
+            ga.dekalb.code_enforcement, tn.nashville.property_standards_violations,
+            mi.detroit.completed_demolitions, md.baltimore_county.vacant_properties,
+            tx.plano.property_standards_violations,
+            tx.plano.substandard_structure_violations, al.montgomery.code_violations,
+            co.el_paso.code_violations, tx.fort_worth.code_violations,
+            wi.milwaukee.vacant_buildings, ny.nyc.hpd_vacate_orders,
+            ny.nyc.hpd_relocation_charges, ny.nyc.fdny_vacate_list, ny.nyc.hpd_aep_buildings,
+            ny.nyc.dob_violations, la.baton_rouge.condemnations, la.nola.code_abatements,
+            la.nola.lot_abatement_cases, tx.austin.code_cases,
+            tx.austin.repeat_offender_violations, md.montgomery.housing_code_violations,
+            mo.kansas_city.demolished_dangerous_buildings,
+            oh.cincinnati.vacant_foreclosed_registrations]
+    every_hours: 168
+    mode: rebuild
   # State licence lists republished whole on a schedule: Virginia DPOR regulant lists (every
   # 5 business days) and the California DRE licensee file (daily), read weekly.
   - match: ["va.dpor.*", ca.dre.licensees]
