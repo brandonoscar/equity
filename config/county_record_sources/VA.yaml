@@ -1,6 +1,6 @@
 state: VA
 checked_on: '2026-12-11'
-note: 'Virginia has 95 counties and 38 independent cities (133 FIPS). Each locality''s Clerk of the Circuit Court records deeds, deeds of trust (the usual mortgage instrument) and releases in the land records, and keeps the judgment lien docket: under Va. Code 8.01-458 a money judgment is a lien on the debtor''s real estate from the time it is recorded on the judgment lien docket of the clerk''s office of the county or city where the land lies, so deeds, mortgages and judgment liens are all with the same clerk. 120 circuit court clerks serve the 133 localities (OES Circuit Courts Directory, vacourts.gov/static/directories/circ.pdf, printed 12/10/2026): no separate circuit court clerk for the cities of Covington (Alleghany), Emporia (Greensville), Fairfax (Fairfax County), Falls Church (Arlington, from 1988; earlier Falls Church instruments stay in Fairfax County), Franklin (Southampton), Galax (not confirmed), Harrisonburg (Rockingham), Lexington (Rockbridge), Manassas and Manassas Park (Prince William), Norton (Wise), Poquoson (York/Poquoson Circuit Court) and Williamsburg (Williamsburg/James City Circuit Court). Remote access to land records is by law a paid subscription set by each clerk (Va. Code 17.1-279 and 17.1-294; fee capped at $50 per month per subscriber plus at most $2 per transaction and a per-image fee, 17.1-276), and 17.1-293(H) forbids selling or posting data obtained by secure remote access on any other website. Most clerks use the Supreme Court of Virginia''s Secure Remote Access (SRA) on the OES COVERS system; a clerk may enable free index-only searching in SRA (listed as ''Available'' on SRA''s Available Courts tab), but that tab is a JavaScript app that could not be read by automated fetching, so which clerks offer a free index was confirmed only where a clerk''s own page says so. Some clerks run their own systems (Fairfax CPAN, Prince William LRMS, Loudoun PAX, Arlington GovOS publicsearch, Henrico/Virginia Beach/Chesapeake/Montgomery via Logan Systems, Hanover Tyler Self Service). No free bulk source of recorded land instruments or judgment liens was found for any Virginia locality. Civil money judgments: every city and county has a General District Court (civil claims up to the GDC limit) whose civil cases are searchable free, one court at a time, on the OES General District Court Online Case Information System; circuit court civil cases are on the OES Circuit Court Case Information system for participating clerks (not Fairfax). The only bulk court data found is the private virginiacourtdata.org, whose free downloads are anonymized (no party names). Search budget: 15 web searches were allowed for all 133 localities, so most localities were not checked one by one; those entries say so.'
+note: 'Virginia has 95 counties and 38 independent cities (133 FIPS). Each locality''s Clerk of the Circuit Court records deeds, deeds of trust (the usual mortgage instrument) and releases in the land records, and keeps the judgment lien docket: under Va. Code 8.01-458 a money judgment is a lien on the debtor''s real estate from the time it is recorded on the judgment lien docket of the clerk''s office of the county or city where the land lies, so deeds, mortgages and judgment liens are all with the same clerk. 120 circuit court clerks serve the 133 localities (OES Circuit Courts Directory, vacourts.gov/static/directories/circ.pdf, printed 12/10/2026): no separate circuit court clerk for the cities of Covington (Alleghany), Emporia (Greensville), Fairfax (Fairfax County), Falls Church (Arlington, from 1988; earlier Falls Church instruments stay in Fairfax County), Franklin (Southampton), Galax (not confirmed), Harrisonburg (Rockingham), Lexington (Rockbridge), Manassas and Manassas Park (Prince William), Norton (Wise), Poquoson (York/Poquoson Circuit Court) and Williamsburg (Williamsburg/James City Circuit Court). Remote access to land records is by law a paid subscription set by each clerk (Va. Code 17.1-279 and 17.1-294; fee capped at $50 per month per subscriber plus at most $2 per transaction and a per-image fee, 17.1-276), and 17.1-293(H) forbids selling or posting data obtained by secure remote access on any other website. Most clerks use the Supreme Court of Virginia''s Secure Remote Access (SRA) on the OES COVERS system; a clerk may enable free index-only searching in SRA (listed as ''Available'' on SRA''s Available Courts tab), but that tab is a JavaScript app that could not be read by automated fetching, so which clerks offer a free index was confirmed only where a clerk''s own page says so. Some clerks run their own systems (Fairfax CPAN, Prince William LRMS, Loudoun PAX, Arlington GovOS publicsearch, Henrico/Virginia Beach/Chesapeake/Montgomery via Logan Systems, Hanover Tyler Self Service). No free bulk source of recorded land instruments or judgment liens was found for any Virginia locality. Civil money judgments: every city and county has a General District Court (civil claims up to the GDC limit) whose civil cases are searchable free, one court at a time, on the OES General District Court Online Case Information System; circuit court civil cases are on the OES Circuit Court Case Information system for participating clerks (not Fairfax). The only bulk court data found is the private virginiacourtdata.org, whose free downloads are anonymized (no party names). Search budget: 15 web searches were allowed for all 133 localities, so most localities were not checked one by one; those entries say so. Gap-fill pass 2026-12-11: clerk pages, NETR Online''s Virginia directory and the clerks'' vendor sites were read for the remaining localities (SRA itself was not queried). Several clerks host land records with Logan Systems on their own domains (e.g. <name>vacocc.org, <name>landrecords.org); some of those offer a free name index without login (Albemarle, Caroline, Isle of Wight, New Kent, Richmond County; Portsmouth per a search summary), Rockingham runs a free-index Tyler EagleWeb site, and Rappahannock and York-Poquoson enable SRA''s free index-only search. Every other clerk confirmed so far sells remote access by subscription (typically $35-$50 per month or $420-$600 per year). Still no free bulk source of Virginia land records or judgment liens.'
 statewide:
   deeds:
     name: Supreme Court of Virginia Secure Remote Access (SRA) to circuit court land records (COVERS)
@@ -20,22 +20,41 @@ statewide:
 counties:
   '51001':
     name: Accomack County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Accomack Circuit Court land records (SRA)
+      url: https://www.accomack.gov/250/Land-Records
+      access: paid
+      note: 'SRA subscription: the clerk''s Land Records page (fetched 2026-12-11) says land records are available in the office and through the clerk''s secure remote access (SRA) site; subscription $50 per month for a minimum of 3 months or $550 per year; print and mail the application. No free index mentioned.'
+    mortgages:
+      name: Accomack Circuit Court land records (SRA)
+      url: https://www.accomack.gov/250/Land-Records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s Land Records page (fetched 2026-12-11) says land records are available in the office and through the clerk''s secure remote access (SRA) site; subscription $50 per month for a minimum of 3 months or $550 per year; print and mail the application. No free index mentioned.'
   '51003':
     name: Albemarle County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Albemarle Circuit Court secure remote access site (Logan Systems)
+      url: https://www.albemarlelandrecords.org/
+      access: free_search
+      note: The clerk's own remote access site (Logan Systems since 2017-07-24, not the Supreme Court SRA). Its home page (fetched 2026-12-11) says 'Free access is provided to index information' (link on the page); images need a signed subscriber agreement delivered to the clerk and payment to the clerk (fee not stated on the page). The free index itself was not opened, so record types and date range were not confirmed.
+    mortgages:
+      name: Albemarle Circuit Court secure remote access site (Logan Systems)
+      url: https://www.albemarlelandrecords.org/
+      access: free_search
+      note: Deeds of trust and releases are in the same index as deeds; the clerk's own remote access site (Logan Systems since 2017-07-24, not the Supreme Court SRA). Its home page (fetched 2026-12-11) says 'Free access is provided to index information' (link on the page); images need a signed subscriber agreement delivered to the clerk and payment to the clerk (fee not stated on the page). The free index itself was not opened, so record types and date range were not confirmed.
+    note: 'Judgment lien docket: not stated whether it is in the free index (statewide OES GDC search for court cases).'
   '51005':
     name: Alleghany County
-    note: 'Also serves the City of Covington (51580). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'Also serves the City of Covington (51580). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). The county site did not respond to fetching; NETR Online links only the vacourts court page.'
   '51007':
     name: Amelia County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). The clerk''s page on ameliacova.com (fetched 2026-12-11) describes in-office records and VADeed Alert only; online land records access not described.'
   '51009':
     name: Amherst County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site fetched; no clerk land-records access page found.'
   '51011':
     name: Appomattox County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site mentions VADeed Alert only.'
   '51013':
     name: Arlington County
     deeds:
@@ -56,43 +75,125 @@ counties:
     note: Also records for the City of Falls Church (51610) from 1988.
   '51015':
     name: Augusta County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Augusta Circuit Court online land records (Logan Systems)
+      url: https://www.co.augusta.va.us/government/circuit-court-clerk/online-access-to-land-records
+      access: paid
+      note: 'Per a search-result summary of this clerk page (co.augusta.va.us returned HTTP 403 to fetching on 2026-12-11; not tried another way): annual fee $600 per subscriber. The land records site augustaland.org is a Logan Systems script app that showed only ''An unhandled error has occurred'' to fetching; NETR Online lists it ''By Subscription Only''. Whether a free index (Logan ''Free Access'' button, as in Virginia Beach/Chesapeake) exists was not confirmed.'
+    mortgages:
+      name: Augusta Circuit Court online land records (Logan Systems)
+      url: https://www.co.augusta.va.us/government/circuit-court-clerk/online-access-to-land-records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; per a search-result summary of this clerk page (co.augusta.va.us returned HTTP 403 to fetching on 2026-12-11; not tried another way): annual fee $600 per subscriber. The land records site augustaland.org is a Logan Systems script app that showed only ''An unhandled error has occurred'' to fetching; NETR Online lists it ''By Subscription Only''. Whether a free index (Logan ''Free Access'' button, as in Virginia Beach/Chesapeake) exists was not confirmed.'
   '51017':
     name: Bath County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page (bathcountyva.gov) lists VA Deed Alert only.'
   '51019':
     name: Bedford County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Bedford Circuit Court land records (Logan Systems)
+      url: https://www.bedfordcountyva.gov/government/departments-offices-a-d/circuit-court-clerk/deeds-and-land-recordings
+      access: paid
+      note: 'Per a search-result summary of this clerk page (bedfordcountyva.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way): subscription $600 per year. Land records site bedfordvacocc.org is a Logan Systems script app (not readable by fetching); NETR Online lists the clerk ''By Subscription Only''. Free index not confirmed.'
+    mortgages:
+      name: Bedford Circuit Court land records (Logan Systems)
+      url: https://www.bedfordcountyva.gov/government/departments-offices-a-d/circuit-court-clerk/deeds-and-land-recordings
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; per a search-result summary of this clerk page (bedfordcountyva.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way): subscription $600 per year. Land records site bedfordvacocc.org is a Logan Systems script app (not readable by fetching); NETR Online lists the clerk ''By Subscription Only''. Free index not confirmed.'
   '51021':
     name: Bland County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Bland Circuit Court land records (SRA)
+      url: https://www.blandcountyva.gov/departments/clerk_of_circuit_court.php
+      access: paid
+      note: 'SRA subscription: the clerk''s page (fetched 2026-12-11) describes SRA as the online service for deed and other public records and links an application (the link was broken). Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Bland Circuit Court land records (SRA)
+      url: https://www.blandcountyva.gov/departments/clerk_of_circuit_court.php
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s page (fetched 2026-12-11) describes SRA as the online service for deed and other public records and links an application (the link was broken). Fee not stated; no free index mentioned.'
   '51023':
     name: Botetourt County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site fetched; no clerk land-records access page found.'
   '51025':
     name: Brunswick County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Brunswick Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.brunswickvalandrecords.org/
+      access: paid
+      note: 'SRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds historical records only (scanned land index books 1912-1995, deed books 45-292, over 3000 plats) and is opened remotely only to subscribers of the clerk''s current Supreme Court SRA site, with the same expiry. Current records are on SRA (paid; fee not stated). No free index mentioned.'
+    mortgages:
+      name: Brunswick Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.brunswickvalandrecords.org/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds historical records only (scanned land index books 1912-1995, deed books 45-292, over 3000 plats) and is opened remotely only to subscribers of the clerk''s current Supreme Court SRA site, with the same expiry. Current records are on SRA (paid; fee not stated). No free index mentioned.'
   '51027':
     name: Buchanan County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site did not respond to fetching.'
   '51029':
     name: Buckingham County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Buckingham Circuit Court land records (SRA)
+      url: https://www.buckinghamcountyva.org/services/courts/secure_remote_access_.php
+      access: paid
+      note: 'SRA subscription (fetched 2026-12-11): notarized subscriber application and agreement; deeds and land records 1869-01-01 to present; judgments, financing statements, marriage licenses and wills 2001-01-01 to present. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Buckingham Circuit Court land records (SRA)
+      url: https://www.buckinghamcountyva.org/services/courts/secure_remote_access_.php
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription (fetched 2026-12-11): notarized subscriber application and agreement; deeds and land records 1869-01-01 to present; judgments, financing statements, marriage licenses and wills 2001-01-01 to present. Fee not stated; no free index mentioned.'
+    judgments:
+      name: Buckingham Circuit Court land records (SRA)
+      url: https://www.buckinghamcountyva.org/services/courts/secure_remote_access_.php
+      access: paid
+      note: 'Judgments 2001-01-01 to present are in the same SRA subscription (paid). Court cases: statewide OES GDC search.'
   '51031':
     name: Campbell County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site fetched; no clerk land-records access page found.'
   '51033':
     name: Caroline County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Caroline Circuit Court remote access site (Logan Systems)
+      url: https://www.carolinevacocc.org/
+      access: free_search
+      note: The clerk's Logan Systems site (fetched 2026-12-11) says 'Land and related indexing information has been made available for free on this site'; images need a registered subscription with signed agreement ($50 per month for shorter-term access). From 2023-01-01 land, judgment and financing statement records are no longer indexed by book and page. Free index not opened.
+    mortgages:
+      name: Caroline Circuit Court remote access site (Logan Systems)
+      url: https://www.carolinevacocc.org/
+      access: free_search
+      note: Deeds of trust and releases are in the same index as deeds; the clerk's Logan Systems site (fetched 2026-12-11) says 'Land and related indexing information has been made available for free on this site'; images need a registered subscription with signed agreement ($50 per month for shorter-term access). From 2023-01-01 land, judgment and financing statement records are no longer indexed by book and page. Free index not opened.
+    judgments:
+      name: Caroline Circuit Court remote access site (Logan Systems)
+      url: https://www.carolinevacocc.org/
+      access: paid
+      note: 'Judgment records are on the same site for subscribers ($50/month); whether the free ''land and related'' index includes the judgment lien docket was not confirmed. Court cases: statewide OES GDC search.'
   '51035':
     name: Carroll County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Carroll Circuit Court land records (SRA)
+      url: https://www.carrollcountyva.gov/courts/circuit_court/records/index.php
+      access: paid
+      note: 'SRA subscription (clerk''s Online Services and Records page, fetched 2026-12-11): signed SRA agreement and a $35 monthly fee (card payments 4% convenience fee). No free index mentioned. Carroll may also hold part of Galax''s records (see 51640; not confirmed).'
+    mortgages:
+      name: Carroll Circuit Court land records (SRA)
+      url: https://www.carrollcountyva.gov/courts/circuit_court/records/index.php
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription (clerk''s Online Services and Records page, fetched 2026-12-11): signed SRA agreement and a $35 monthly fee (card payments 4% convenience fee). No free index mentioned. Carroll may also hold part of Galax''s records (see 51640; not confirmed).'
   '51036':
     name: Charles City County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site fetched; no clerk land-records access page found.'
   '51037':
     name: Charlotte County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Charlotte Circuit Court land records (SRA)
+      url: https://www.charlottecountyva.gov/departments/judicial_system.php
+      access: paid
+      note: 'SRA subscription: the county''s Judicial System page (fetched 2026-12-11) links ''Charlotte County Circuit Court-Secure Remote Access Link to Land Records'' to risweb.vacourts.gov SRA. Fee not stated; free index not mentioned.'
+    mortgages:
+      name: Charlotte Circuit Court land records (SRA)
+      url: https://www.charlottecountyva.gov/departments/judicial_system.php
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the county''s Judicial System page (fetched 2026-12-11) links ''Charlotte County Circuit Court-Secure Remote Access Link to Land Records'' to risweb.vacourts.gov SRA. Fee not stated; free index not mentioned.'
   '51041':
     name: Chesterfield County
     deeds:
@@ -108,19 +209,51 @@ counties:
     note: 'Judgment lien docket: not stated online (docketing fee $13 domestic, $28 foreign). Chesterfield''s clerk points to the free OES circuit case information (civil and criminal 1990 to current).'
   '51043':
     name: Clarke County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Clarke Circuit Court secure remote access site (Logan Systems)
+      url: https://www.clarkevacocc.org/
+      access: paid
+      note: 'The clerk''s Logan Systems site (fetched 2026-12-11): subscribers get index and images for land, will, judgment and plat records (land, will and plat records back to the county''s inception); written agreement and payment to the clerk; fee not stated. No free index mentioned.'
+    mortgages:
+      name: Clarke Circuit Court secure remote access site (Logan Systems)
+      url: https://www.clarkevacocc.org/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; the clerk''s Logan Systems site (fetched 2026-12-11): subscribers get index and images for land, will, judgment and plat records (land, will and plat records back to the county''s inception); written agreement and payment to the clerk; fee not stated. No free index mentioned.'
+    judgments:
+      name: Clarke Circuit Court secure remote access site (Logan Systems)
+      url: https://www.clarkevacocc.org/
+      access: paid
+      note: 'Judgment records are on the same subscriber site (paid). Court cases: statewide OES GDC search.'
   '51045':
     name: Craig County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site fetched; no clerk land-records access page found (NETR Online has no clerk link).'
   '51047':
     name: Culpeper County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Culpeper Circuit Court Secure Remote Access
+      url: https://web.culpepercounty.gov/circuit/page/secure-remote-access
+      access: paid
+      note: 'Per a search-result summary of this page and its fee sheet (revised 2026-02-24); the page returned HTTP 403 to fetching on 2026-12-11, not tried another way: per user $50 monthly, $240 for six months, or $420 per year. Free index not confirmed. NETR Online lists the clerk ''By Subscription Only''.'
+    mortgages:
+      name: Culpeper Circuit Court Secure Remote Access
+      url: https://web.culpepercounty.gov/circuit/page/secure-remote-access
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; per a search-result summary of this page and its fee sheet (revised 2026-02-24); the page returned HTTP 403 to fetching on 2026-12-11, not tried another way: per user $50 monthly, $240 for six months, or $420 per year. Free index not confirmed. NETR Online lists the clerk ''By Subscription Only''.'
   '51049':
     name: Cumberland County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Cumberland Circuit Court Records Management System (SRA)
+      url: https://www.cumberlandcounty.virginia.gov/181/Deeds-Records
+      access: paid
+      note: 'Clerk''s Deeds & Records page (fetched 2026-12-11): secure remote access to land records from 1988-03-25 by RMS subscriber application; fees since 2021-09-20: individual $50 per month ($540 per year), multiple user $250 per month (5 users, $2,940 per year). No free index mentioned.'
+    mortgages:
+      name: Cumberland Circuit Court Records Management System (SRA)
+      url: https://www.cumberlandcounty.virginia.gov/181/Deeds-Records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Deeds & Records page (fetched 2026-12-11): secure remote access to land records from 1988-03-25 by RMS subscriber application; fees since 2021-09-20: individual $50 per month ($540 per year), multiple user $250 per month (5 users, $2,940 per year). No free index mentioned.'
   '51051':
     name: Dickenson County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site describes the clerk as register of deeds; no online access described.'
   '51053':
     name: Dinwiddie County
     deeds:
@@ -140,7 +273,16 @@ counties:
       note: 'Judgment lien docket in SRA: index and images 1987 to present; index free per the clerk''s page, images paid. Court cases: statewide OES GDC search.'
   '51057':
     name: Essex County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Essex Circuit Court land records (SRA)
+      url: https://www.essexva.gov/1219/Public-Records
+      access: paid
+      note: 'Clerk''s Public Records page (fetched 2026-12-11): records by subscription through Secure Remote Access, $50 per month or $600 per year; application from the office. Not all documents are online. No free index mentioned.'
+    mortgages:
+      name: Essex Circuit Court land records (SRA)
+      url: https://www.essexva.gov/1219/Public-Records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Public Records page (fetched 2026-12-11): records by subscription through Secure Remote Access, $50 per month or $600 per year; application from the office. Not all documents are online. No free index mentioned.'
   '51059':
     name: Fairfax County
     deeds:
@@ -173,22 +315,45 @@ counties:
       note: 'Deeds of trust and releases are in the same index as deeds; per search-result summaries: annual subscription $400 for up to two users, through the clerk''s Land Records Management System (whether this is SRA or the clerk''s own system is unclear). fauquiercounty.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way. No free index confirmed.'
   '51063':
     name: Floyd County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County clerk page returned 404.'
   '51065':
     name: Fluvanna County
     note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
   '51067':
     name: Franklin County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page (franklincountyva.gov/507) lists VA Deed Alert; online land records access not described.'
   '51069':
     name: Frederick County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Frederick Circuit Court Secure Remote Access
+      url: https://winfredclerk.com/secure-remote-access-web-enabled-records-management-system/
+      access: paid
+      note: 'Joint Winchester/Frederick clerk site (fetched 2026-12-11): remote access to land records through the Virginia Records Indexing System (SRA, risweb.vacourts.gov); notarized subscriber agreement per user, separate accounts for Frederick and Winchester; $500 per year for up to three users, $100 each additional. No free index mentioned.'
+    mortgages:
+      name: Frederick Circuit Court Secure Remote Access
+      url: https://winfredclerk.com/secure-remote-access-web-enabled-records-management-system/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; joint Winchester/Frederick clerk site (fetched 2026-12-11): remote access to land records through the Virginia Records Indexing System (SRA, risweb.vacourts.gov); notarized subscriber agreement per user, separate accounts for Frederick and Winchester; $500 per year for up to three users, $100 each additional. No free index mentioned.'
   '51071':
     name: Giles County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site did not respond / returned 503.'
   '51073':
     name: Gloucester County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Gloucester Circuit Court Secured Remote Access
+      url: https://gloucesterva.gov/circuit-court-clerk/resources
+      access: paid
+      note: 'Clerk''s Resources page (fetched 2026-12-11): paid subscription only, clerk approval, $150 per user per quarter prepaid; deeds and land records 1862-08-23 to present; financing statements 1994-09-01 on; judgments 1993-10-18 to present; wills 1862 on. No free index mentioned.'
+    mortgages:
+      name: Gloucester Circuit Court Secured Remote Access
+      url: https://gloucesterva.gov/circuit-court-clerk/resources
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Resources page (fetched 2026-12-11): paid subscription only, clerk approval, $150 per user per quarter prepaid; deeds and land records 1862-08-23 to present; financing statements 1994-09-01 on; judgments 1993-10-18 to present; wills 1862 on. No free index mentioned.'
+    judgments:
+      name: Gloucester Circuit Court Secured Remote Access
+      url: https://gloucesterva.gov/circuit-court-clerk/resources
+      access: paid
+      note: 'Judgment lien docket 1993-10-18 to present in the same subscription (paid). Court cases: statewide OES GDC search.'
   '51075':
     name: Goochland County
     deeds:
@@ -203,16 +368,44 @@ counties:
       note: Deeds of trust and releases are in the same index as deeds; paid subscribers only through a secure web portal (SRA); per a search-result summary, non-residents may need to show good standing in Virginia. Fee not confirmed (page not fetched).
   '51077':
     name: Grayson County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Grayson Circuit Court online records
+      url: https://www.graysoncountyva.gov/160/Circuit-Court-Clerk
+      access: paid
+      note: 'Clerk page (fetched 2026-12-11): ''Deeds, wills, marriages, and civil suits are obtainable online by paid subscription''; contact the office. System (SRA or other) and fee not stated. Galax property may partly record here (see 51640; not confirmed).'
+    mortgages:
+      name: Grayson Circuit Court online records
+      url: https://www.graysoncountyva.gov/160/Circuit-Court-Clerk
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk page (fetched 2026-12-11): ''Deeds, wills, marriages, and civil suits are obtainable online by paid subscription''; contact the office. System (SRA or other) and fee not stated. Galax property may partly record here (see 51640; not confirmed).'
   '51079':
     name: Greene County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page (greenecountyva.gov/232) mentions VADeed Alert only.'
   '51081':
     name: Greensville County
-    note: 'Also serves the City of Emporia (51595). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Greensville Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.greensvillevalandrecords.org/
+      access: paid
+      note: 'SRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds historical images only (scanned land index books 1781-1975, will indexes 1781-1998, deed books 1-97, will books 1-52) and is opened remotely only to subscribers of the clerk''s current SRA site. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Greensville Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.greensvillevalandrecords.org/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds historical images only (scanned land index books 1781-1975, will indexes 1781-1998, deed books 1-97, will books 1-52) and is opened remotely only to subscribers of the clerk''s current SRA site. Fee not stated; no free index mentioned.'
+    note: Also serves the City of Emporia (51595).
   '51083':
     name: Halifax County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Halifax Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.halifaxvacocc.org/
+      access: paid
+      note: 'SRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds scanned index books and images for land records 1928-1995 and plats 1746-1996, opened remotely only to subscribers of the clerk''s current SRA site (same user names). Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Halifax Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.halifaxvacocc.org/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds scanned index books and images for land records 1928-1995 and plats 1746-1996, opened remotely only to subscribers of the clerk''s current SRA site (same user names). Fee not stated; no free index mentioned.'
   '51085':
     name: Hanover County
     deeds:
@@ -244,13 +437,31 @@ counties:
       note: Deeds of trust and releases are in the same index as deeds; henrico's land records are hosted by Logan Systems (not SRA); subscription for images granted by the clerk. Search-result summaries of henrico.gov (which returned HTTP 403 to fetching on 2026-12-11) say the clerk 'is now offering free access to indexing information'. The Logan site is a script app that showed only 'An unhandled error has occurred' to fetching, so free/no-login index access was not confirmed from the site itself.
   '51089':
     name: Henry County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Henry Circuit Court Secure Remote Access
+      url: https://henrycountyva.gov/DocumentCenter/View/1413/SRA-Application
+      access: paid
+      note: 'SRA subscription per the clerk''s SRA application (PDF, read 2026-12-11): $50 per month payable six months in advance ($300) or $500 per year; fees waived for government agencies. No free index mentioned.'
+    mortgages:
+      name: Henry Circuit Court Secure Remote Access
+      url: https://henrycountyva.gov/DocumentCenter/View/1413/SRA-Application
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription per the clerk''s SRA application (PDF, read 2026-12-11): $50 per month payable six months in advance ($300) or $500 per year; fees waived for government agencies. No free index mentioned.'
   '51091':
     name: Highland County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). highlandcova.org returned HTTP 403 to fetching on 2026-12-11; not tried another way.'
   '51093':
     name: Isle of Wight County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Isle of Wight Circuit Court land records index (Logan Systems)
+      url: https://www.isleofwightcocc.org/
+      access: free_search
+      note: 'Per the clerk''s Property Notification Center page on isleofwight.gov (fetched 2026-12-11): ''The Clerk''s Office offers free access to the Clerk''s land records index. The public can view a listing of documents recorded (searchable by name) at any time and without any registration necessary.'' The index site is a Logan Systems script app not readable by fetching, so record types and dates were not confirmed; images by subscription (fee not found).'
+    mortgages:
+      name: Isle of Wight Circuit Court land records index (Logan Systems)
+      url: https://www.isleofwightcocc.org/
+      access: free_search
+      note: 'Deeds of trust and releases are in the same index as deeds; per the clerk''s Property Notification Center page on isleofwight.gov (fetched 2026-12-11): ''The Clerk''s Office offers free access to the Clerk''s land records index. The public can view a listing of documents recorded (searchable by name) at any time and without any registration necessary.'' The index site is a Logan Systems script app not readable by fetching, so record types and dates were not confirmed; images by subscription (fee not found).'
   '51095':
     name: James City County
     deeds:
@@ -266,7 +477,16 @@ counties:
     note: Also serves the City of Williamsburg (51830).
   '51097':
     name: King and Queen County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: King and Queen Circuit Court land records (SRA)
+      url: https://kingandqueenco.net/circuit-court/
+      access: paid
+      note: 'SRA subscription: clerk page (fetched 2026-12-11) says secure remote access to land records is available by subscription through risweb.vacourts.gov SRA, application linked. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: King and Queen Circuit Court land records (SRA)
+      url: https://kingandqueenco.net/circuit-court/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: clerk page (fetched 2026-12-11) says secure remote access to land records is available by subscription through risweb.vacourts.gov SRA, application linked. Fee not stated; no free index mentioned.'
   '51099':
     name: King George County
     deeds:
@@ -281,13 +501,31 @@ counties:
       note: 'Deeds of trust and releases are in the same index as deeds; per kinggeorgecountyva.gov/156 (fetched 2026-12-11): free public index (index only, no documents); images by annual subscription $550 per user lump sum or $600 paid monthly. Judgments not mentioned. Index site itself not loaded.'
   '51101':
     name: King William County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: King William Circuit Court land records (SRA)
+      url: https://www.kwc.gov/361/Land-Records
+      access: paid
+      note: 'SRA subscription: clerk''s Land Records page (fetched 2026-12-11): access by subscription only, fee paid in advance, notarized application submitted through the SRA website or in person. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: King William Circuit Court land records (SRA)
+      url: https://www.kwc.gov/361/Land-Records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: clerk''s Land Records page (fetched 2026-12-11): access by subscription only, fee paid in advance, notarized application submitted through the SRA website or in person. Fee not stated; no free index mentioned.'
   '51103':
     name: Lancaster County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page (lancova.com) mentions VADeed Alert only.'
   '51105':
     name: Lee County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Lee Circuit Court land records (SRA)
+      url: https://www.leeccc.com/resources
+      access: paid
+      note: 'SRA subscription: the clerk''s own site (leeccc.com, fetched 2026-12-11) links an ''Application for SRA'' and ''SRA Online (Secure Remote Access)'' instructions; the Land Records page lists only in-office copies. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Lee Circuit Court land records (SRA)
+      url: https://www.leeccc.com/resources
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s own site (leeccc.com, fetched 2026-12-11) links an ''Application for SRA'' and ''SRA Online (Secure Remote Access)'' instructions; the Land Records page lists only in-office copies. Fee not stated; no free index mentioned.'
   '51107':
     name: Loudoun County
     deeds:
@@ -307,61 +545,180 @@ counties:
       note: 'Not confirmed whether the judgment lien docket is in PAX (the clerk has a separate Judgments page, not read). Court case files: LOCRA subscription for attorneys only. Loudoun GDC civil: statewide OES GDC search.'
   '51109':
     name: Louisa County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site fetched; no clerk land-records access page found.'
   '51111':
     name: Lunenburg County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page on lunenburgva.gov describes no online access; NETR Online lists the clerk ''By Subscription Only'' (unconfirmed).'
   '51113':
     name: Madison County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Madison Circuit Court SRA
+      url: https://www.madisonco.virginia.gov/241/Online-Records-Information
+      access: paid
+      note: 'Clerk''s Online Records page (fetched 2026-12-11): SRA application and subscriber agreement with annual subscription fee $600. Deeds and land records from 1991-07-01 (deed indexes and books back to 1793 scanned into ''Special Index Search''); judgments from 1995-01-03. No free index mentioned.'
+    mortgages:
+      name: Madison Circuit Court SRA
+      url: https://www.madisonco.virginia.gov/241/Online-Records-Information
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Online Records page (fetched 2026-12-11): SRA application and subscriber agreement with annual subscription fee $600. Deeds and land records from 1991-07-01 (deed indexes and books back to 1793 scanned into ''Special Index Search''); judgments from 1995-01-03. No free index mentioned.'
+    judgments:
+      name: Madison Circuit Court SRA
+      url: https://www.madisonco.virginia.gov/241/Online-Records-Information
+      access: paid
+      note: 'Judgments from 1995-01-03 in the same SRA subscription ($600/year). Court cases: statewide OES GDC search.'
   '51115':
     name: Mathews County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Mathews Circuit Court SRA
+      url: https://www.mathewscountyva.gov/222/Clerk-of-Circuit-Court
+      access: paid
+      note: 'Clerk page (fetched 2026-12-11): secure remote access to land records from 1995-12-29 for $50 per month via risweb.vacourts.gov SRA; online renewal. No free index mentioned.'
+    mortgages:
+      name: Mathews Circuit Court SRA
+      url: https://www.mathewscountyva.gov/222/Clerk-of-Circuit-Court
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk page (fetched 2026-12-11): secure remote access to land records from 1995-12-29 for $50 per month via risweb.vacourts.gov SRA; online renewal. No free index mentioned.'
   '51117':
     name: Mecklenburg County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County site mentions VADeed Alert only.'
   '51119':
     name: Middlesex County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Middlesex Circuit Court Secured Remote Access
+      url: https://www.co.middlesex.va.us/222/Access-to-Online-Records
+      access: paid
+      note: 'Clerk''s Access to Online Records page (fetched 2026-12-11): paid subscription only, clerk approval, $150 per user per quarter prepaid; deeds and land records 2004-04-20 to present; financing statements 2006-01-19 on; judgments 1990-01-25 to present. No free index mentioned.'
+    mortgages:
+      name: Middlesex Circuit Court Secured Remote Access
+      url: https://www.co.middlesex.va.us/222/Access-to-Online-Records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Access to Online Records page (fetched 2026-12-11): paid subscription only, clerk approval, $150 per user per quarter prepaid; deeds and land records 2004-04-20 to present; financing statements 2006-01-19 on; judgments 1990-01-25 to present. No free index mentioned.'
+    judgments:
+      name: Middlesex Circuit Court Secured Remote Access
+      url: https://www.co.middlesex.va.us/222/Access-to-Online-Records
+      access: paid
+      note: 'Judgments 1990-01-25 to present in the same subscription (paid). Court cases: statewide OES GDC search.'
   '51121':
     name: Montgomery County
-    note: Per a search-result summary of the clerk's land records page (montgomerycountyva.gov, 404 to fetching on 2026-12-11), some documents can be viewed online by Logan Systems subscription; not all are online. URL, fee and free-index status not confirmed.
+    deeds:
+      name: Montgomery Circuit Court land records (Logan Systems)
+      url: https://montva.com/1/departments-services/clerk-of-circuit-court/deeds-land-records
+      access: paid
+      note: 'Clerk''s Deeds & Land Records page (fetched 2026-12-11): with a Logan Systems Inc. subscription you can view or print many documents online at montgomeryvalandrecords.org (not all documents are there); otherwise view in person. Fee not stated. The Logan site is a script app not readable by fetching; free index not confirmed.'
+    mortgages:
+      name: Montgomery Circuit Court land records (Logan Systems)
+      url: https://montva.com/1/departments-services/clerk-of-circuit-court/deeds-land-records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Deeds & Land Records page (fetched 2026-12-11): with a Logan Systems Inc. subscription you can view or print many documents online at montgomeryvalandrecords.org (not all documents are there); otherwise view in person. Fee not stated. The Logan site is a script app not readable by fetching; free index not confirmed.'
   '51125':
     name: Nelson County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). nelsoncounty-va.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way.'
   '51127':
     name: New Kent County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: New Kent Circuit Court remote access site (Logan Systems)
+      url: https://www.newkentvacocc.org/
+      access: free_search
+      note: The clerk's Logan Systems site (fetched 2026-12-11) says 'In response to the COVID-19 judicial emergency, free access to indexing information can be accessed here' (still on the page; may be withdrawn). Full access needs a subscriber user name and password (fee not stated). Free index not opened.
+    mortgages:
+      name: New Kent Circuit Court remote access site (Logan Systems)
+      url: https://www.newkentvacocc.org/
+      access: free_search
+      note: Deeds of trust and releases are in the same index as deeds; the clerk's Logan Systems site (fetched 2026-12-11) says 'In response to the COVID-19 judicial emergency, free access to indexing information can be accessed here' (still on the page; may be withdrawn). Full access needs a subscriber user name and password (fee not stated). Free index not opened.
   '51131':
     name: Northampton County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Northampton Circuit Court land records (SRA)
+      url: https://www.co.northampton.va.us/government/departments_elected_offices/courts/deeds
+      access: paid
+      note: 'Clerk''s Deeds page (fetched 2026-12-11): uses the Supreme Court SRA, subscription only; deed index and images 1997 to present; wills 1990/1997 on; judgment records 1997 to present; UCC index 1997 on. Fee not stated on the page; no free index mentioned.'
+    mortgages:
+      name: Northampton Circuit Court land records (SRA)
+      url: https://www.co.northampton.va.us/government/departments_elected_offices/courts/deeds
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Deeds page (fetched 2026-12-11): uses the Supreme Court SRA, subscription only; deed index and images 1997 to present; wills 1990/1997 on; judgment records 1997 to present; UCC index 1997 on. Fee not stated on the page; no free index mentioned.'
+    judgments:
+      name: Northampton Circuit Court land records (SRA)
+      url: https://www.co.northampton.va.us/government/departments_elected_offices/courts/deeds
+      access: paid
+      note: 'Judgment records 1997 to present in the same SRA subscription (paid). Court cases: statewide OES GDC search.'
   '51133':
     name: Northumberland County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Northumberland Circuit Court land records (SRA)
+      url: https://ncccva.org/deeds-%26-land-records
+      access: paid
+      note: 'Clerk''s own site (read with WebFetch 2026-12-11; curl failed with a TLS error): ''For a monthly fee, we also offer a secure remote access online subscription service'' (SRA application PDF linked; fee not stated). Deeds on the computer from 2006 to present, deed books 1948-2005 and earlier indexes scanned. No free index mentioned. Judgments are docketed by the clerk; online availability not stated.'
+    mortgages:
+      name: Northumberland Circuit Court land records (SRA)
+      url: https://ncccva.org/deeds-%26-land-records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s own site (read with WebFetch 2026-12-11; curl failed with a TLS error): ''For a monthly fee, we also offer a secure remote access online subscription service'' (SRA application PDF linked; fee not stated). Deeds on the computer from 2006 to present, deed books 1948-2005 and earlier indexes scanned. No free index mentioned. Judgments are docketed by the clerk; online availability not stated.'
   '51135':
     name: Nottoway County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page on nottoway.org describes no online access.'
   '51137':
     name: Orange County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Orange Circuit Court Secure Remote Access
+      url: https://orangecountyva.gov/987/Land-Records-and-Genealogy
+      access: paid
+      note: 'Clerk''s Land Records page (fetched 2026-12-11): limited access to the Land Records Management System by subscription only, clerk approval; $300 for 6 months or $600 for 12 months; not all records online. No free index mentioned.'
+    mortgages:
+      name: Orange Circuit Court Secure Remote Access
+      url: https://orangecountyva.gov/987/Land-Records-and-Genealogy
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Land Records page (fetched 2026-12-11): limited access to the Land Records Management System by subscription only, clerk approval; $300 for 6 months or $600 for 12 months; not all records online. No free index mentioned.'
   '51139':
     name: Page County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Page Circuit Court Secure Remote Access
+      url: https://www.pagecounty.virginia.gov/151/Circuit-Court
+      access: paid
+      note: 'SRA subscription: clerk page (fetched 2026-12-11) says land records are available through Secure Remote Access; new subscriptions by subscriber agreement; the 2021 agreement (PDF) sets $600 per year or $50 per month. No free index mentioned.'
+    mortgages:
+      name: Page Circuit Court Secure Remote Access
+      url: https://www.pagecounty.virginia.gov/151/Circuit-Court
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: clerk page (fetched 2026-12-11) says land records are available through Secure Remote Access; new subscriptions by subscriber agreement; the 2021 agreement (PDF) sets $600 per year or $50 per month. No free index mentioned.'
   '51141':
     name: Patrick County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Patrick Circuit Court secure remote access
+      url: https://www.co.patrick.va.us/168/Clerk-of-Court
+      access: paid
+      note: 'Clerk page (fetched 2026-12-11): since 2017-07-01 secure remote access to land records for $50 per month paid 6 months in advance ($300) or $600 per year. No free index mentioned.'
+    mortgages:
+      name: Patrick Circuit Court secure remote access
+      url: https://www.co.patrick.va.us/168/Clerk-of-Court
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk page (fetched 2026-12-11): since 2017-07-01 secure remote access to land records for $50 per month paid 6 months in advance ($300) or $600 per year. No free index mentioned.'
   '51143':
     name: Pittsylvania County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk pages (pittsylvaniacountyva.gov/365, /598) describe in-office records only.'
   '51145':
     name: Powhatan County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Powhatan Circuit Court Secure Remote Access
+      url: https://powhatanva.gov/DocumentCenter/View/211/Secure-Remote-Access-Agreement-PDF
+      access: paid
+      note: 'Per the clerk''s 2014 new-subscriber agreement (PDF, read 2026-12-11; no newer fee sheet found): $600 per calendar year; subscription covers deeds and deed books, wills, judgment records (July 2002 to present), plats, general miscellaneous and UCC index. Current fee not confirmed. No free index mentioned.'
+    mortgages:
+      name: Powhatan Circuit Court Secure Remote Access
+      url: https://powhatanva.gov/DocumentCenter/View/211/Secure-Remote-Access-Agreement-PDF
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; per the clerk''s 2014 new-subscriber agreement (PDF, read 2026-12-11; no newer fee sheet found): $600 per calendar year; subscription covers deeds and deed books, wills, judgment records (July 2002 to present), plats, general miscellaneous and UCC index. Current fee not confirmed. No free index mentioned.'
+    judgments:
+      name: Powhatan Circuit Court Secure Remote Access
+      url: https://powhatanva.gov/DocumentCenter/View/211/Secure-Remote-Access-Agreement-PDF
+      access: paid
+      note: 'Judgment records July 2002 to present in the same subscription (paid; 2014 agreement). Court cases: statewide OES GDC search.'
   '51147':
     name: Prince Edward County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). co.prince-edward.va.us returned HTTP 403 to fetching on 2026-12-11; not tried another way.'
   '51149':
     name: Prince George County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page mentions VADeed Alert only.'
   '51153':
     name: Prince William County
     deeds:
@@ -382,40 +739,142 @@ counties:
     note: Also serves the cities of Manassas (51683) and Manassas Park (51685).
   '51155':
     name: Pulaski County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Pulaski Circuit Court Secure Remote Access
+      url: https://www.pulaskicounty.org/documents/courts/Application%202026%20Secure%20Remote%20Access%20Agreement%20and%20Application.pdf
+      access: paid
+      note: 'SRA subscription per the clerk''s 2026 SRA agreement and application (PDF, read 2026-12-11): $600 per year from 2025-01-01, other terms available; inquiry-only access; all deed books and will books scanned. No free index mentioned.'
+    mortgages:
+      name: Pulaski Circuit Court Secure Remote Access
+      url: https://www.pulaskicounty.org/documents/courts/Application%202026%20Secure%20Remote%20Access%20Agreement%20and%20Application.pdf
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription per the clerk''s 2026 SRA agreement and application (PDF, read 2026-12-11): $600 per year from 2025-01-01, other terms available; inquiry-only access; all deed books and will books scanned. No free index mentioned.'
   '51157':
     name: Rappahannock County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Rappahannock Circuit Court land records index via SRA (free index-only)
+      url: https://www.rappahannockcountyva.gov/government/departments/clerk_of_the_circuit_court.php
+      access: free_search
+      note: 'Clerk page (fetched 2026-12-11): ''A searchable index to our land records (from 01/05/1987 to present) is available for free'' through SRA''s Available Courts tab (https://risweb.vacourts.gov/jsra/sra/#/search/indexCourts); images by subscription $600 per year. Free index not loaded (SRA app not read).'
+    mortgages:
+      name: Rappahannock Circuit Court land records index via SRA (free index-only)
+      url: https://www.rappahannockcountyva.gov/government/departments/clerk_of_the_circuit_court.php
+      access: free_search
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk page (fetched 2026-12-11): ''A searchable index to our land records (from 01/05/1987 to present) is available for free'' through SRA''s Available Courts tab (https://risweb.vacourts.gov/jsra/sra/#/search/indexCourts); images by subscription $600 per year. Free index not loaded (SRA app not read).'
   '51159':
     name: Richmond County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Richmond County Circuit Court remote access site (Logan Systems)
+      url: http://richmondcountylandrecords.org/
+      access: free_search
+      note: 'The clerk''s Logan Systems site (fetched 2026-12-11): ''We are making the indexing data available to the public. You will still need to be a registered subscriber to access images.'' County page co.richmond.va.us/circuit-court-records: records computerized back to 1753; subscription individual $50 per month or $550 per year, business/multi-user $200 per month or $2,200 per year (5 users). Free index not opened.'
+    mortgages:
+      name: Richmond County Circuit Court remote access site (Logan Systems)
+      url: http://richmondcountylandrecords.org/
+      access: free_search
+      note: 'Deeds of trust and releases are in the same index as deeds; the clerk''s Logan Systems site (fetched 2026-12-11): ''We are making the indexing data available to the public. You will still need to be a registered subscriber to access images.'' County page co.richmond.va.us/circuit-court-records: records computerized back to 1753; subscription individual $50 per month or $550 per year, business/multi-user $200 per month or $2,200 per year (5 users). Free index not opened.'
   '51161':
     name: Roanoke County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Roanoke County Circuit Court SRA
+      url: https://www.roanokecountyva.gov/1833/Secure-Remote-Access-SRA
+      access: paid
+      note: 'Clerk''s SRA page (fetched 2026-12-11): records via SRA with application, agreement and clerk approval; minimum 3-month subscription $125. Deeds and land records 1838 to current; financing statements index 1989-07-03 on; judgments index and images 1983-09-22 to current. No free index mentioned.'
+    mortgages:
+      name: Roanoke County Circuit Court SRA
+      url: https://www.roanokecountyva.gov/1833/Secure-Remote-Access-SRA
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s SRA page (fetched 2026-12-11): records via SRA with application, agreement and clerk approval; minimum 3-month subscription $125. Deeds and land records 1838 to current; financing statements index 1989-07-03 on; judgments index and images 1983-09-22 to current. No free index mentioned.'
+    judgments:
+      name: Roanoke County Circuit Court SRA
+      url: https://www.roanokecountyva.gov/1833/Secure-Remote-Access-SRA
+      access: paid
+      note: 'Judgments index and images 1983-09-22 to current in SRA (paid). Court cases: statewide OES GDC search.'
   '51163':
     name: Rockbridge County
-    note: 'Also serves the City of Lexington (51678). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'Also serves the City of Lexington (51678). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). NETR Online lists the clerk ''By Subscription Only'' (unconfirmed); county site gave no access page.'
   '51165':
     name: Rockingham County
-    note: 'Also serves the City of Harrisonburg (51660). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Rockingham Circuit Court Self Service (Tyler EagleWeb)
+      url: https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'Clerk''s Land Records Division page (fetched 2026-12-11): ''Indexes are free to use. A subscription is required to view, download or print most images''; subscriptions 15 minutes $5.20, 30 days $31.20, 1 year $374.40 (incl. 4% card surcharge). Land records indexed from 1941 (historical index search back to 1864). Covers Rockingham County and the City of Harrisonburg. Tyler EagleWeb, not the Supreme Court SRA. Whether the free index needs a guest login was not checked.'
+    mortgages:
+      name: Rockingham Circuit Court Self Service (Tyler EagleWeb)
+      url: https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Land Records Division page (fetched 2026-12-11): ''Indexes are free to use. A subscription is required to view, download or print most images''; subscriptions 15 minutes $5.20, 30 days $31.20, 1 year $374.40 (incl. 4% card surcharge). Land records indexed from 1941 (historical index search back to 1864). Covers Rockingham County and the City of Harrisonburg. Tyler EagleWeb, not the Supreme Court SRA. Whether the free index needs a guest login was not checked.'
+    judgments:
+      name: Rockingham Circuit Court Self Service (Tyler EagleWeb)
+      url: https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'The clerk''s Online Records page lists land records, judgments, UCCs and wills on the same secure remote access (index free, images by subscription). Court cases: statewide OES GDC search.'
+    note: Also serves the City of Harrisonburg (51660).
   '51167':
     name: Russell County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Russell Circuit Court Online Records (SRA)
+      url: https://www.russellcountyva.us/270/Online-Records-SRA
+      access: paid
+      note: 'Clerk''s SRA page (fetched 2026-12-11): application and agreement with clerk approval; $600 one year, $300 six months, $150 three months. Deeds and land records 1966 to current; financing statements 1995 on; judgments 1989 to current. No free index mentioned.'
+    mortgages:
+      name: Russell Circuit Court Online Records (SRA)
+      url: https://www.russellcountyva.us/270/Online-Records-SRA
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s SRA page (fetched 2026-12-11): application and agreement with clerk approval; $600 one year, $300 six months, $150 three months. Deeds and land records 1966 to current; financing statements 1995 on; judgments 1989 to current. No free index mentioned.'
+    judgments:
+      name: Russell Circuit Court Online Records (SRA)
+      url: https://www.russellcountyva.us/270/Online-Records-SRA
+      access: paid
+      note: 'Judgments 1989 to current in the same SRA subscription (paid). Court cases: statewide OES GDC search.'
   '51169':
     name: Scott County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Scott Circuit Court land records subscription
+      url: https://www.scottcountyva.gov/336/Circuit-Court-Clerk
+      access: paid
+      note: Clerk page (fetched 2026-12-11) lists a 'Land Records Only' subscriber agreement (fee not on the page; OCRA court records $120 per year). System (SRA or other) not stated; no free index mentioned.
+    mortgages:
+      name: Scott Circuit Court land records subscription
+      url: https://www.scottcountyva.gov/336/Circuit-Court-Clerk
+      access: paid
+      note: Deeds of trust and releases are in the same index as deeds; clerk page (fetched 2026-12-11) lists a 'Land Records Only' subscriber agreement (fee not on the page; OCRA court records $120 per year). System (SRA or other) not stated; no free index mentioned.
   '51171':
     name: Shenandoah County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). County clerk page fetched; no online access described.'
   '51173':
     name: Smyth County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Smyth Circuit Court SRA
+      url: https://www.smythcounty.gov/departments/circuit_court_clerk/land_records.php
+      access: paid
+      note: 'Clerk''s Land Records page (fetched 2026-12-11): land records online through SRA with subscriber agreement and $50 per month; SRA includes all land records, marriage licenses, probate and estate documents, judgments and financing statements. No free index mentioned.'
+    mortgages:
+      name: Smyth Circuit Court SRA
+      url: https://www.smythcounty.gov/departments/circuit_court_clerk/land_records.php
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Land Records page (fetched 2026-12-11): land records online through SRA with subscriber agreement and $50 per month; SRA includes all land records, marriage licenses, probate and estate documents, judgments and financing statements. No free index mentioned.'
+    judgments:
+      name: Smyth Circuit Court SRA
+      url: https://www.smythcounty.gov/departments/circuit_court_clerk/land_records.php
+      access: paid
+      note: 'Judgments are in the same SRA subscription ($50/month). Court cases: statewide OES GDC search.'
   '51175':
     name: Southampton County
-    note: 'Also serves the City of Franklin (51620). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'Also serves the City of Franklin (51620). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page on southamptoncounty.org describes recording duties only.'
   '51177':
     name: Spotsylvania County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Spotsylvania Circuit Court land records (Logan Systems)
+      url: https://www.spotsylandrecords.org/
+      access: paid
+      note: Logan Systems script app (showed only 'An unhandled error has occurred' to fetching on 2026-12-11); the county home page links it (also for deed fraud alerts). Recorded as paid on NETR Online's listing ('By Subscription Only'); fee and whether a free index button exists were not confirmed.
+    mortgages:
+      name: Spotsylvania Circuit Court land records (Logan Systems)
+      url: https://www.spotsylandrecords.org/
+      access: paid
+      note: Deeds of trust and releases are in the same index as deeds; logan Systems script app (showed only 'An unhandled error has occurred' to fetching on 2026-12-11); the county home page links it (also for deed fraud alerts). Recorded as paid on NETR Online's listing ('By Subscription Only'); fee and whether a free index button exists were not confirmed.
   '51179':
     name: Stafford County
     deeds:
@@ -430,31 +889,73 @@ counties:
       note: 'Deeds of trust and releases are in the same index as deeds; internet access to land records through the clerk''s SRA site https://www.staffordcocc.org: notarized application with $300 for 6 months or $600 for 12 months. Documents from 1699 to present. No free index mentioned; free property-alert emails only.'
   '51181':
     name: Surry County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). A Logan Systems land records site exists at https://surryvacocc.org/ (script app, not readable by fetching); access terms not found.'
   '51183':
     name: Sussex County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Sussex Circuit Court online land records (Logan Systems)
+      url: https://sussexcountyva.gov/department/clerk-of-circuit-court/online-access-to-land-records/
+      access: paid
+      note: 'Clerk''s Online Access page (fetched 2026-12-11): land records 1754 to the most recently completed deed book (plats to July 2012) online for $300 per year or $150 per half year; wills not online; an index to judgment liens from 2004 is included. Hosted at sussexvacocc.org (Logan Systems). No free index mentioned.'
+    mortgages:
+      name: Sussex Circuit Court online land records (Logan Systems)
+      url: https://sussexcountyva.gov/department/clerk-of-circuit-court/online-access-to-land-records/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Online Access page (fetched 2026-12-11): land records 1754 to the most recently completed deed book (plats to July 2012) online for $300 per year or $150 per half year; wills not online; an index to judgment liens from 2004 is included. Hosted at sussexvacocc.org (Logan Systems). No free index mentioned.'
+    judgments:
+      name: Sussex Circuit Court online land records (Logan Systems)
+      url: https://sussexcountyva.gov/department/clerk-of-circuit-court/online-access-to-land-records/
+      access: paid
+      note: 'Index to judgment liens from 2004 included in the same subscription (paid). Court cases: statewide OES GDC search.'
   '51185':
     name: Tazewell County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). tazewellcounty.org did not respond; NETR Online lists the clerk ''By Subscription Only'' (unconfirmed).'
   '51187':
     name: Warren County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Warren Circuit Court Secure Remote Access (SRA)
+      url: https://www.warrencountyva.gov/240/Online-Records-Access
+      access: paid
+      note: 'SRA subscription: the county''s Online Records Access page (fetched 2026-12-11) links the Circuit Court Secure Remote Access to Land Records website (risweb.vacourts.gov) and says user fees and user names come from the Clerk of Court. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Warren Circuit Court Secure Remote Access (SRA)
+      url: https://www.warrencountyva.gov/240/Online-Records-Access
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the county''s Online Records Access page (fetched 2026-12-11) links the Circuit Court Secure Remote Access to Land Records website (risweb.vacourts.gov) and says user fees and user names come from the Clerk of Court. Fee not stated; no free index mentioned.'
   '51191':
     name: Washington County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Washington Circuit Court secure remote access site (Logan Systems)
+      url: https://washingtonvalandrecords.org/
+      access: paid
+      note: 'The clerk''s Logan Systems SRA site (fetched 2026-12-11): register, return the SRA individual/business/government application and agreement to the clerk; login required. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Washington Circuit Court secure remote access site (Logan Systems)
+      url: https://washingtonvalandrecords.org/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; the clerk''s Logan Systems SRA site (fetched 2026-12-11): register, return the SRA individual/business/government application and agreement to the clerk; login required. Fee not stated; no free index mentioned.'
   '51193':
     name: Westmoreland County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk and Land Records pages on westmoreland-county.org describe no online access; NETR Online lists ''By Subscription Only'' (unconfirmed).'
   '51195':
     name: Wise County
-    note: 'Also serves the City of Norton (51720). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'Also serves the City of Norton (51720). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). NETR Online lists the clerk ''By Subscription Only'' (unconfirmed).'
   '51197':
     name: Wythe County
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). Clerk page on wytheco.org describes no online access; NETR Online lists ''By Subscription Only'' (unconfirmed).'
   '51199':
     name: York County
-    note: 'Also serves the City of Poquoson (51735). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: York County-Poquoson Circuit Court index via SRA (free index-only)
+      url: https://www.ypcircuitcourt.com/index-of-recorded-documents/
+      access: free_search
+      note: 'Clerk''s own site (fetched 2026-12-11): index of recorded documents is free through SRA''s Available Courts tab (select York County - Poquoson, ''Available''; court code 199, https://risweb.vacourts.gov/jsra/sra/#/search/indexCourts); images are available in the clerk''s office. Free index not loaded (SRA app not read); remote image subscription terms not read.'
+    mortgages:
+      name: York County-Poquoson Circuit Court index via SRA (free index-only)
+      url: https://www.ypcircuitcourt.com/index-of-recorded-documents/
+      access: free_search
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s own site (fetched 2026-12-11): index of recorded documents is free through SRA''s Available Courts tab (select York County - Poquoson, ''Available''; court code 199, https://risweb.vacourts.gov/jsra/sra/#/search/indexCourts); images are available in the clerk''s office. Free index not loaded (SRA app not read); remote image subscription terms not read.'
+    note: Also serves the City of Poquoson (51735).
   '51510':
     name: Alexandria city
     deeds:
@@ -470,13 +971,36 @@ counties:
     note: 'Alexandria Circuit Court civil cases: not confirmed whether in the OES circuit case information system (task note says Alexandria runs its own); Alexandria GDC civil: statewide OES GDC search.'
   '51520':
     name: Bristol city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Bristol Circuit Court Secured Remote Access (SRA)
+      url: https://www.bristolva.gov/544/Secured-Remote-Access
+      access: paid
+      note: 'Clerk''s SRA page (fetched 2026-12-11): subscription only, monthly fee $50.00 paid in advance, clerk approval; land record images 1974-07-01 to present; judgments 1994-08-15 to present; financing statements 1986-01-01 on. No free index mentioned.'
+    mortgages:
+      name: Bristol Circuit Court Secured Remote Access (SRA)
+      url: https://www.bristolva.gov/544/Secured-Remote-Access
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s SRA page (fetched 2026-12-11): subscription only, monthly fee $50.00 paid in advance, clerk approval; land record images 1974-07-01 to present; judgments 1994-08-15 to present; financing statements 1986-01-01 on. No free index mentioned.'
+    judgments:
+      name: Bristol Circuit Court Secured Remote Access (SRA)
+      url: https://www.bristolva.gov/544/Secured-Remote-Access
+      access: paid
+      note: 'Judgments 1994-08-15 to present in SRA ($50/month). Court cases: statewide OES GDC search.'
   '51530':
     name: Buena Vista city
-    note: 'Buena Vista has its own circuit court clerk (OES directory). not checked: search budget.'
+    note: 'Buena Vista has its own circuit court clerk (OES directory). not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). City pages mention VADeed Alert only.'
   '51540':
     name: Charlottesville city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Charlottesville Circuit Court public records (third-party pay-per-view)
+      url: https://www.charlottesville.gov/178/Online-Resources
+      access: paid
+      note: 'City Online Resources page (fetched 2026-12-11): remote access to public court records is ''provided through a 3rd party vendor, on a pay-per-view basis'' (named US Land Records; the link points to the vacourts SRA page). Fees not stated; no free index mentioned.'
+    mortgages:
+      name: Charlottesville Circuit Court public records (third-party pay-per-view)
+      url: https://www.charlottesville.gov/178/Online-Resources
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; city Online Resources page (fetched 2026-12-11): remote access to public court records is ''provided through a 3rd party vendor, on a pay-per-view basis'' (named US Land Records; the link points to the vacourts SRA page). Fees not stated; no free index mentioned.'
   '51550':
     name: Chesapeake city
     deeds:
@@ -491,16 +1015,44 @@ counties:
       note: 'Deeds of trust and releases are in the same index as deeds; logan Systems-hosted (''Logan Systems Public Records - Chesapeake''). Per search-result summaries of the clerk''s pages: subscription only for images, $600 per subscriber per year paid in advance; free access to index information through a ''Free Access'' button on the sign-in page. The clerk''s page (chesapeakeva.gov) returned HTTP 503 and the Logan site is a script app, so not confirmed from either page on 2026-12-11.'
   '51570':
     name: Colonial Heights city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Colonial Heights Circuit Court Secure Remote Access (Logan Systems)
+      url: http://www.colonialheightsva.gov/140/Records-Research
+      access: paid
+      note: 'Clerk''s Records Research page (fetched 2026-12-11): land records via SRA website, subscription only, annual fee paid in advance (amount not stated); records from 1961-02-01. The SRA site is colonialheightscocc.org (Logan Systems). No free index mentioned. Judgment docketing fee $10 ($25 foreign); online judgment docket not described.'
+    mortgages:
+      name: Colonial Heights Circuit Court Secure Remote Access (Logan Systems)
+      url: http://www.colonialheightsva.gov/140/Records-Research
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Records Research page (fetched 2026-12-11): land records via SRA website, subscription only, annual fee paid in advance (amount not stated); records from 1961-02-01. The SRA site is colonialheightscocc.org (Logan Systems). No free index mentioned. Judgment docketing fee $10 ($25 foreign); online judgment docket not described.'
   '51580':
     name: Covington city
     note: 'No circuit court clerk of its own: City of Covington deeds, deeds of trust and the judgment lien docket are with the Alleghany Circuit Court (clerk''s office in Covington); see 51005. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
   '51590':
     name: Danville city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Danville Circuit Court remote access to land records
+      url: https://www.danvilleva.gov/501/Land-Records
+      access: paid
+      note: 'Clerk''s Land Records page (fetched 2026-12-11): ''Remote Internet Access to Land Records is available on a subscription basis''; contact the clerk. Records 1841 to present. System and fee not stated; no free index mentioned.'
+    mortgages:
+      name: Danville Circuit Court remote access to land records
+      url: https://www.danvilleva.gov/501/Land-Records
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Land Records page (fetched 2026-12-11): ''Remote Internet Access to Land Records is available on a subscription basis''; contact the clerk. Records 1841 to present. System and fee not stated; no free index mentioned.'
   '51595':
     name: Emporia city
-    note: 'No circuit court clerk of its own: City of Emporia deeds, deeds of trust and the judgment lien docket are with the Greensville Circuit Court (clerk''s office in Emporia); see 51081. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
+    deeds:
+      name: Greensville Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.greensvillevalandrecords.org/
+      access: paid
+      note: 'Via the Greensville Circuit Court (no clerk of its own; see 51081). SRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds historical images only (scanned land index books 1781-1975, will indexes 1781-1998, deed books 1-97, will books 1-52) and is opened remotely only to subscribers of the clerk''s current SRA site. Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Greensville Circuit Court land records (SRA, plus Logan historical site)
+      url: https://www.greensvillevalandrecords.org/
+      access: paid
+      note: 'Via the Greensville Circuit Court (no clerk of its own; see 51081). Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s Logan Systems site (fetched 2026-12-11) holds historical images only (scanned land index books 1781-1975, will indexes 1781-1998, deed books 1-97, will books 1-52) and is opened remotely only to subscribers of the clerk''s current SRA site. Fee not stated; no free index mentioned.'
+    note: 'No circuit court clerk of its own: City of Emporia land records and the judgment lien docket are with the Greensville Circuit Court (51081).'
   '51600':
     name: Fairfax city
     note: 'No circuit court clerk of its own: the Fairfax Circuit Court land records division records City of Fairfax instruments (fairfaxcounty.gov/courts/circuit/land-records) and keeps its judgment lien docket; see Fairfax County (51059). City of Fairfax General District Court civil cases: statewide OES GDC search.'
@@ -527,19 +1079,43 @@ counties:
     note: 'The OES circuit court directory lists no Galax circuit court. Deeds.com says Galax real property is recorded with the Carroll (51035) or Grayson (51077) Circuit Court Clerk depending on the property''s location; another directory lists a Galax clerk''s office address; not confirmed from an official source. not checked: search budget.'
   '51650':
     name: Hampton city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). hampton.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way.'
   '51660':
     name: Harrisonburg city
-    note: 'No circuit court clerk of its own: City of Harrisonburg deeds, deeds of trust and the judgment lien docket are with the Rockingham Circuit Court (clerk''s office in Harrisonburg); see 51165. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
+    deeds:
+      name: Rockingham Circuit Court Self Service (Tyler EagleWeb)
+      url: https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'Via the Rockingham Circuit Court (no clerk of its own; see 51165). Clerk''s Land Records Division page (fetched 2026-12-11): ''Indexes are free to use. A subscription is required to view, download or print most images''; subscriptions 15 minutes $5.20, 30 days $31.20, 1 year $374.40 (incl. 4% card surcharge). Land records indexed from 1941 (historical index search back to 1864). Covers Rockingham County and the City of Harrisonburg. Tyler EagleWeb, not the Supreme Court SRA. Whether the free index needs a guest login was not checked.'
+    mortgages:
+      name: Rockingham Circuit Court Self Service (Tyler EagleWeb)
+      url: https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'Via the Rockingham Circuit Court (no clerk of its own; see 51165). Deeds of trust and releases are in the same index as deeds; clerk''s Land Records Division page (fetched 2026-12-11): ''Indexes are free to use. A subscription is required to view, download or print most images''; subscriptions 15 minutes $5.20, 30 days $31.20, 1 year $374.40 (incl. 4% card surcharge). Land records indexed from 1941 (historical index search back to 1864). Covers Rockingham County and the City of Harrisonburg. Tyler EagleWeb, not the Supreme Court SRA. Whether the free index needs a guest login was not checked.'
+    judgments:
+      name: Rockingham Circuit Court Self Service (Tyler EagleWeb)
+      url: https://rockinghamcountyva-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: 'Via the Rockingham Circuit Court (no clerk of its own; see 51165). The clerk''s Online Records page lists land records, judgments, UCCs and wills on the same secure remote access (index free, images by subscription). Court cases: statewide OES GDC search.'
+    note: 'No circuit court clerk of its own: City of Harrisonburg land records and the judgment lien docket are with the Rockingham Circuit Court (51165), whose Self Service site says it covers Harrisonburg.'
   '51670':
     name: Hopewell city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). City site fetched; no clerk land-records access page found.'
   '51678':
     name: Lexington city
     note: 'No circuit court clerk of its own: City of Lexington deeds, deeds of trust and the judgment lien docket are with the Rockbridge Circuit Court (clerk''s office in Lexington); see 51163. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
   '51680':
     name: Lynchburg city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Lynchburg Circuit Court Secure Remote Access (SRA)
+      url: https://www.lynchburgva.gov/162/Deeds
+      access: paid
+      note: 'Clerk''s Deeds page (fetched 2026-12-11): SRA via risweb.vacourts.gov; notarized application by mail; $50 per month, $270 per six months or $480 per year. No free index mentioned.'
+    mortgages:
+      name: Lynchburg Circuit Court Secure Remote Access (SRA)
+      url: https://www.lynchburgva.gov/162/Deeds
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; clerk''s Deeds page (fetched 2026-12-11): SRA via risweb.vacourts.gov; notarized application by mail; $50 per month, $270 per six months or $480 per year. No free index mentioned.'
   '51683':
     name: Manassas city
     note: 'No circuit court clerk of its own: City of Manassas land records and judgment liens are with the Prince William Circuit Court (see 51153). Manassas General District Court civil cases (if separate from Prince William''s) not checked: statewide OES GDC search.'
@@ -548,7 +1124,16 @@ counties:
     note: 'No circuit court clerk of its own: City of Manassas Park land records and judgment liens are with the Prince William Circuit Court (see 51153). Manassas Park General District Court civil cases (if separate from Prince William''s) not checked: statewide OES GDC search.'
   '51690':
     name: Martinsville city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Martinsville Circuit Court Secure Remote Access
+      url: https://www.martinsville-va.gov/m/newsflash/Home/Detail/209?arc=321
+      access: paid
+      note: Per a search-result summary of city pages, citizens may request online Secure Remote Access to Martinsville land records; this news page loaded on 2026-12-11 but its text did not describe access, fee or free index. Recorded as paid (SRA subscription) without confirmation.
+    mortgages:
+      name: Martinsville Circuit Court Secure Remote Access
+      url: https://www.martinsville-va.gov/m/newsflash/Home/Detail/209?arc=321
+      access: paid
+      note: Deeds of trust and releases are in the same index as deeds; per a search-result summary of city pages, citizens may request online Secure Remote Access to Martinsville land records; this news page loaded on 2026-12-11 but its text did not describe access, fee or free index. Recorded as paid (SRA subscription) without confirmation.
   '51700':
     name: Newport News city
     deeds:
@@ -583,13 +1168,41 @@ counties:
     note: 'No circuit court clerk of its own: City of Norton deeds, deeds of trust and the judgment lien docket are with the Wise Circuit Court (no Norton circuit court in the OES directory); see 51195. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
   '51730':
     name: Petersburg city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Petersburg Circuit Court Secure Remote Access
+      url: http://www.petersburgva.gov/346/Circuit-Court
+      access: paid
+      note: 'SRA subscription: the clerk''s page (fetched 2026-12-11) links a Secure Remote Access application (2017). Fee not stated; no free index mentioned.'
+    mortgages:
+      name: Petersburg Circuit Court Secure Remote Access
+      url: http://www.petersburgva.gov/346/Circuit-Court
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; sRA subscription: the clerk''s page (fetched 2026-12-11) links a Secure Remote Access application (2017). Fee not stated; no free index mentioned.'
   '51735':
     name: Poquoson city
-    note: 'No circuit court clerk of its own: City of Poquoson deeds, deeds of trust and the judgment lien docket are with the York/Poquoson Circuit Court; see 51199. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
+    deeds:
+      name: York County-Poquoson Circuit Court index via SRA (free index-only)
+      url: https://www.ypcircuitcourt.com/index-of-recorded-documents/
+      access: free_search
+      note: 'Via the York County-Poquoson Circuit Court (no clerk of its own; see 51199). Clerk''s own site (fetched 2026-12-11): index of recorded documents is free through SRA''s Available Courts tab (select York County - Poquoson, ''Available''; court code 199, https://risweb.vacourts.gov/jsra/sra/#/search/indexCourts); images are available in the clerk''s office. Free index not loaded (SRA app not read); remote image subscription terms not read.'
+    mortgages:
+      name: York County-Poquoson Circuit Court index via SRA (free index-only)
+      url: https://www.ypcircuitcourt.com/index-of-recorded-documents/
+      access: free_search
+      note: 'Via the York County-Poquoson Circuit Court (no clerk of its own; see 51199). Deeds of trust and releases are in the same index as deeds; clerk''s own site (fetched 2026-12-11): index of recorded documents is free through SRA''s Available Courts tab (select York County - Poquoson, ''Available''; court code 199, https://risweb.vacourts.gov/jsra/sra/#/search/indexCourts); images are available in the clerk''s office. Free index not loaded (SRA app not read); remote image subscription terms not read.'
+    note: 'No circuit court clerk of its own: City of Poquoson land records and the judgment lien docket are with the York County-Poquoson Circuit Court (51199).'
   '51740':
     name: Portsmouth city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Portsmouth Circuit Court Secure Remote Access (Logan Systems)
+      url: https://www.portsmouthva.gov/secure-remote-access
+      access: free_search
+      note: 'Per a search-result summary of this page (its text loads by script and was not readable by fetching on 2026-12-11): effective 2022-11-01 Portsmouth Circuit Court offers Free Index Only Access with no account; subscribers keep index and image access (fee not found). The land records site portsmouthvacocc.org is a Logan Systems script app. Not confirmed from the page itself.'
+    mortgages:
+      name: Portsmouth Circuit Court Secure Remote Access (Logan Systems)
+      url: https://www.portsmouthva.gov/secure-remote-access
+      access: free_search
+      note: 'Deeds of trust and releases are in the same index as deeds; per a search-result summary of this page (its text loads by script and was not readable by fetching on 2026-12-11): effective 2022-11-01 Portsmouth Circuit Court offers Free Index Only Access with no account; subscribers keep index and image access (fee not found). The land records site portsmouthvacocc.org is a Logan Systems script app. Not confirmed from the page itself.'
   '51750':
     name: Radford city
     deeds:
@@ -626,13 +1239,31 @@ counties:
       note: 'Judgments (the judgment lien docket) are among the SRA records: $50/month subscription. Court cases: statewide OES GDC search and OES circuit case information.'
   '51770':
     name: Roanoke city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Roanoke City Circuit Court Secured Remote Access
+      url: https://www.roanokeva.gov/848/Secured-Remote-Access
+      access: paid
+      note: 'Per a search-result summary of this page (roanokeva.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way): $600 per year covers both of the clerk''s websites, each with a full index of documents. roanokevacocc.org is a Logan Systems script app, probably this clerk''s (not confirmed). Free index not confirmed.'
+    mortgages:
+      name: Roanoke City Circuit Court Secured Remote Access
+      url: https://www.roanokeva.gov/848/Secured-Remote-Access
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; per a search-result summary of this page (roanokeva.gov returned HTTP 403 to fetching on 2026-12-11; not tried another way): $600 per year covers both of the clerk''s websites, each with a full index of documents. roanokevacocc.org is a Logan Systems script app, probably this clerk''s (not confirmed). Free index not confirmed.'
   '51775':
     name: Salem city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). City site fetched; no clerk land-records access page found.'
   '51790':
     name: Staunton city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Staunton Circuit Court remote land records
+      url: https://www.ci.staunton.va.us/departments/clerk-of-circuit-court/deeds-land-recordings
+      access: paid
+      note: 'Per a search-result summary of this page (ci.staunton.va.us returned HTTP 403 to fetching on 2026-12-11; not tried another way): $420 per year per user. System and free index not confirmed.'
+    mortgages:
+      name: Staunton Circuit Court remote land records
+      url: https://www.ci.staunton.va.us/departments/clerk-of-circuit-court/deeds-land-recordings
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; per a search-result summary of this page (ci.staunton.va.us returned HTTP 403 to fetching on 2026-12-11; not tried another way): $420 per year per user. System and free index not confirmed.'
   '51800':
     name: Suffolk city
     deeds:
@@ -664,10 +1295,29 @@ counties:
       note: Deeds of trust and releases are in the same index as deeds; logan Systems-hosted land records; per a search-result summary of the site, free index access by clicking Sign In and then the 'Free Access' button below the login fields; images need a clerk subscription. The site is a script app that showed only 'An unhandled error has occurred' to fetching on 2026-12-11, so not confirmed from the site, and fees were not found.
   '51820':
     name: Waynesboro city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply). waynesboro.va.us returned HTTP 403 to fetching on 2026-12-11; not tried another way. NETR Online lists ''By Subscription Only'' (unconfirmed).'
   '51830':
     name: Williamsburg city
-    note: 'No circuit court clerk of its own: City of Williamsburg deeds, deeds of trust and the judgment lien docket are with the Williamsburg/James City Circuit Court; see 51095. Statewide SRA/OES GDC sources apply; that clerk''s free-index status not checked: search budget.'
+    deeds:
+      name: Williamsburg/James City Circuit Court Secure Remote Records
+      url: https://www.jamescitycountyva.gov/179/Secure-Remote-Records
+      access: paid
+      note: 'Via the Williamsburg/James City Circuit Court (no clerk of its own; see 51095). Per a search-result summary of this page (403 to fetching on 2026-12-11): paid subscription $150 per user per quarter, prepaid, nonrefundable, 24/7. No free index found. Serves the City of Williamsburg.'
+    mortgages:
+      name: Williamsburg/James City Circuit Court Secure Remote Records
+      url: https://www.jamescitycountyva.gov/179/Secure-Remote-Records
+      access: paid
+      note: 'Via the Williamsburg/James City Circuit Court (no clerk of its own; see 51095). Deeds of trust and releases are in the same index as deeds; per a search-result summary of this page (403 to fetching on 2026-12-11): paid subscription $150 per user per quarter, prepaid, nonrefundable, 24/7. No free index found. Serves the City of Williamsburg.'
+    note: 'No circuit court clerk of its own: City of Williamsburg land records and the judgment lien docket are with the Williamsburg/James City Circuit Court (51095).'
   '51840':
     name: Winchester city
-    note: 'not checked: search budget (statewide SRA, paid, and OES GDC case search, free, apply; whether this clerk is on SRA and offers a free index was not confirmed).'
+    deeds:
+      name: Winchester Circuit Court Secure Remote Access
+      url: https://winfredclerk.com/secure-remote-access-web-enabled-records-management-system/
+      access: paid
+      note: 'Joint Winchester/Frederick clerk site (fetched 2026-12-11): remote access through the Virginia Records Indexing System (SRA, risweb.vacourts.gov); notarized subscriber agreement per user with a separate Winchester account; $500 per year for up to three users, $100 each additional. No free index mentioned.'
+    mortgages:
+      name: Winchester Circuit Court Secure Remote Access
+      url: https://winfredclerk.com/secure-remote-access-web-enabled-records-management-system/
+      access: paid
+      note: 'Deeds of trust and releases are in the same index as deeds; joint Winchester/Frederick clerk site (fetched 2026-12-11): remote access through the Virginia Records Indexing System (SRA, risweb.vacourts.gov); notarized subscriber agreement per user with a separate Winchester account; $500 per year for up to three users, $100 each additional. No free index mentioned.'
