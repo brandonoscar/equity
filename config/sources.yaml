@@ -43,3 +43,11 @@ us.uspto.trademark_assignments:
   min_interval_s: 5.0
   backfill_days: 30
   poll_days: 7
+
+# Hamilton County (IN) Clerk's weekly Judgment Books and Indexes (src/equity/adapters/
+# in_hamilton_judgments.py): one PDF download per spaced request. poll_days: how far back a
+# refresh poll (append mode) looks for files uploaded or changed in this and last year's
+# folders; five weeks covers a missed weekly poll and a late upload.
+in.hamilton.judgment_dockets:
+  min_interval_s: 2.0
+  poll_days: 35
