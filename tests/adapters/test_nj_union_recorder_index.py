@@ -511,8 +511,17 @@ def test_fetch_rejects_days_before_the_index() -> None:
         _adapter(FakeSite({})).fetch(FetchRequest({"day": "1977-05-31"}))
 
 
+def test_partitions_held_until_terms_approved() -> None:
+    a = _adapter(FakeSite({}))
+    assert not load_config().terms_approved  # held: the copyright notice is an owner question
+    a.config = dataclasses.replace(a.config, terms_approved=False)
+    with pytest.raises(RuntimeError, match="terms_approved is not set"):
+        list(a.partitions())
+
+
 def test_partitions_need_the_owner_first_day() -> None:
     a = _adapter(FakeSite({}))
+    a.config = dataclasses.replace(a.config, terms_approved=True)
     a.config = dataclasses.replace(a.config, first_day=None)
     with pytest.raises(RuntimeError, match="first_day is not set"):
         list(a.partitions())

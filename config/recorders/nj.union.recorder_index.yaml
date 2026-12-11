@@ -157,6 +157,9 @@ types:
     label: NUB Amendment
     docs: {}
     parties: {Owner: debtor, Claimant: creditor}
+# terms_approved: null holds the source (partitions refuse; no refresh schedule) until the owner
+# rules on the copyright notice below; set it to true to allow the build.
+terms_approved: null
 # TODO(Brandon): the index footer reads "This Index is copyrighted 1997-2026. County of Union,
 # New Jersey -- Union County Clerk. All rights reserved." What that notice means for loading the
 # index's entries into a private records graph is still an open owner question (the search

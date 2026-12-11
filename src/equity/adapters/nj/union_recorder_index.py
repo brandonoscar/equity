@@ -101,6 +101,7 @@ class TypeSpec:
 @dataclass(frozen=True)
 class UnionConfig:
     first_day: date | None
+    terms_approved: bool
     index_lag_days: int
     types: Mapping[str, TypeSpec]
     terms: Mapping[str, Any]
@@ -138,6 +139,7 @@ def parse_config(recorder: Mapping[str, Any], params: Mapping[str, Any]) -> Unio
         types[str(code)] = spec
     cfg = UnionConfig(
         first_day=first_day,
+        terms_approved=recorder.get("terms_approved", True) is True,
         index_lag_days=int(recorder["index_lag_days"]),
         types=types,
         terms=dict(recorder["terms"]),
@@ -391,6 +393,11 @@ class UnionRecorderIndex(Adapter):
     def partitions(self) -> Iterator[dict[str, str]]:
         """One partition per weekday, first_day through the weekday index_lag_days ago."""
         cfg = self.config
+        if not cfg.terms_approved:
+            raise RuntimeError(
+                f"{self.source_id}: terms_approved is not set in config/{CONFIG} (owner decision "
+                "pending: the index's copyright notice, see the TODO above its terms)"
+            )
         if cfg.first_day is None:
             raise RuntimeError(
                 f"{self.source_id}: first_day is not set in config/{CONFIG} (owner decision: "
