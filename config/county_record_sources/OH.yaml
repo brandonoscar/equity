@@ -67,7 +67,7 @@ counties:
       url: "https://cotthosting.com/ohashtabula/LandRecords/protected/SrchQuickName.aspx"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts site (https://ashtabulacountyclerk.us/home, per the Ohio Clerk of Courts Association directory) did not answer automated fetching; online case search not checked: search budget. Auditor links a county GIS open-data hub (https://gis-ashtabulacounty.opendata.arcgis.com/); no sales bulk file confirmed."
+    note: "Clerk of Courts site (https://ashtabulacountyclerk.us/home, per the Ohio Clerk of Courts Association directory) did not answer automated fetching; online case search not checked: search budget. Auditor links a county GIS open-data hub (https://gis-ashtabulacounty.opendata.arcgis.com/); no sales bulk file confirmed. Third-party sites (not confirmed) describe a Clerk of Courts CourtView eServices / eAccess portal for Common Pleas and area courts; official address not found in the gap-fill pass."
   '39009':
     name: Athens County
     deeds:
@@ -168,7 +168,7 @@ counties:
       url: "https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=CarrollOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) offers free downloads: Full Real Estate Data (CAMA & Tax, XML) https://www.carrollcountyauditor.us/data-downloads-full-real-estate-data-cama-tax-in-xml-format, condensed Excel data, a shapefile, quarterly valid sales spreadsheets and a Real Estate Sales report - free_bulk, not opened."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) offers free downloads: Full Real Estate Data (CAMA & Tax, XML) https://www.carrollcountyauditor.us/data-downloads-full-real-estate-data-cama-tax-in-xml-format, condensed Excel data, a shapefile, quarterly valid sales spreadsheets and a Real Estate Sales report - free_bulk, not opened. Gap-fill pass 2026-12-11: the Clerk page https://carrollcountyohio.us/ClerkOfCourts lists forms only, with no case-search link."
   '39021':
     name: Champaign County
     deeds:
@@ -288,7 +288,12 @@ counties:
       url: "https://crawfordoh.compiled-technologies.com/"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts site is https://coclerk.crawford-co.org/; no online case search link was found on it; not checked: search budget."
+    judgments:
+      name: "Crawford County Common Pleas Court - CaseLook record search (Henschen & Associates)"
+      url: "https://caselook.crawford-co.org/search/1701"
+      access: free_search
+      note: "CaseLook portal (https://caselook.crawford-co.org/, 'developed by Henschen & Associates') lists Common Pleas Record Search, Hearing Calendar, Warrant List and Probation Search; no login, fee or captcha mentioned on the portal page. Found by web search; the Clerk site (https://coclerk.crawford-co.org/) showed no link to it. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
+    note: "Clerk of Courts site is https://coclerk.crawford-co.org/; judgments entry is the Henschen CaseLook portal found by web search."
   '39035':
     name: Cuyahoga County
     deeds:
@@ -337,7 +342,11 @@ counties:
       url: "https://ohdefiance.fidlar.com/OHDefiance/AvaWeb/#/search"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    judgments:
+      name: "Defiance County Clerk of Courts - CourtView eServices"
+      url: "https://eservices.defianceohcountycourts.org"
+      access: free_search
+      note: "The Clerk of Courts page (https://www.defiance-county.com/clerk-of-courts/index.php) links 'CourtView Case Management' at this address; the eServices host returned HTTP 403 to automated fetching on 2026-12-11, so coverage, captcha and terms were not seen. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39041':
     name: Delaware County
     deeds:
@@ -404,7 +413,12 @@ counties:
       url: "https://countyfusion8.kofiletech.us/countyweb/login.do?countyname=FayetteOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform, https://www.fayettecountyauditor.org/) has a free Data Download page (https://www.fayettecountyauditor.org/data-download) and a Real Estate Sales report - free_bulk candidate, not opened."
+    judgments:
+      name: "Fayette County Common Pleas Court - Record Search (Henschen & Associates CaseLook)"
+      url: "https://courts.fayette-co-oh.com/"
+      access: free_search
+      note: "Page reads 'Fayette County - Ohio / Common Pleas Court / Record Search', search services provided by Henschen & Associates; terms click-through ('By clicking Continue below, you agree to these terms'), no login, fee or captcha mentioned; disclaimer covers the Court and Clerk of Court and warns postings lag filings by at least 24 hours. Found by web search (the Clerk page in the OCCA directory returned HTTP 404). Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform, https://www.fayettecountyauditor.org/) has a free Data Download page (https://www.fayettecountyauditor.org/data-download) and a Real Estate Sales report - free_bulk candidate, not opened."
   '39049':
     name: Franklin County
     deeds:
@@ -593,7 +607,7 @@ counties:
       url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=HenryOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Gap-fill pass 2026-12-11: the OCCA-listed Clerk page (https://www.henrycountyohio.com/clerk.htm, now henrycountyohio.gov) returned HTTP 404; the county homepage showed no Clerk or case-search link."
   '39071':
     name: Highland County
     deeds:
@@ -606,7 +620,12 @@ counties:
       url: "https://countyfusion7.kofiletech.us/countyweb/login.do?town=&countyname=HighlandOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts site (https://www.highlandclerkofcourts.org/) did not answer automated fetching; online case search not checked: search budget. Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+    judgments:
+      name: "Highland County Common Pleas - CourtView eServices (eaccess.hccpc.org)"
+      url: "https://eaccess.hccpc.org/eservices/home.page.2"
+      access: free_search
+      note: "Listed as a Highland County CourtView 'Welcome Page' by a web search on 2026-12-11; the page returned only a no-JavaScript redirect notice and hccpc.org showed a bot-verification page to automated fetching, so the county attribution, coverage and terms were not confirmed on the site itself. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
+    note: "Clerk of Courts site (https://www.highlandclerkofcourts.org/) did not answer automated fetching. Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
   '39073':
     name: Hocking County
     deeds:
@@ -691,7 +710,11 @@ counties:
       url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?town=&countyname=JeffersonOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    judgments:
+      name: "Jefferson County Clerk of Courts - Public Search Case Lookup and Payments"
+      url: "https://jeffersoncountyoh.com/court/case-lookup-and-payments"
+      access: free_search
+      note: "The Clerk of Courts site (https://jeffersoncountyohcoc.com/) links 'Public Search Case Lookup And Payments' to this county page; the page is script-rendered and showed no content to automated fetching, so the underlying search system, captcha and terms were not seen (access value assumed from the link label, not confirmed). The Clerk site also links 'Indexed Records (1910 - 1981)' at https://jeffco.myscview.com/Login.aspx?&d=jeffco&u=public (a login page with a public user parameter; not opened). Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39083':
     name: Knox County
     deeds:
@@ -877,7 +900,12 @@ counties:
       url: "http://recorder-search.medinacounty.gov/"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts site (https://medinacountyclerk.org/) returned HTTP 403 to automated fetching; a web search found only third-party descriptions of an online docket search; not confirmed. Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+    judgments:
+      name: "Medina County Clerk of Courts - Docket Search"
+      url: "https://medinacountyclerk.org/"
+      access: free_search
+      note: "The Clerk's own new-website notice (https://medinacountyclerk.org/new-website-launch/, seen only as a web search result) says the site gives access to court dockets and document search; third-party guides name a page https://medinacountyclerk.org/accessing-the-docket-search-portal. The site returned empty pages (or HTTP 403) to automated fetching on 2026-12-11, so the portal address, captcha, login and fees were not confirmed. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
   '39105':
     name: Meigs County
     deeds:
@@ -907,7 +935,11 @@ counties:
       url: "https://www.mercercountyohio.org:8443/LandmarkWebLive"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    judgments:
+      name: "Mercer County Clerk of Courts - CourtView eServices"
+      url: "https://eservices.mercercountyohiocourts.org/"
+      access: free_search
+      note: "The Clerk of Courts Legal Division page (https://www.mercercountyoh.gov/elected-officials/clerk-of-courts/legal/) links CourtView at this address; its disclaimer says the documents are a convenience to the public, not official records of the Mercer County Common Pleas Court; login and fees not mentioned. eServices page not opened. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39109':
     name: Miami County
     deeds:
@@ -1012,7 +1044,11 @@ counties:
       url: "http://70.62.18.10/"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    judgments:
+      name: "Noble County Common Pleas Court - Record Search (Henschen & Associates)"
+      url: "https://noblecommonpleas.org/recordSearch.php"
+      access: free_search
+      note: "The Noble Common Pleas site (http://noblecommonpleas.org/, linked by the Seventh District Court of Appeals) links Record Search (recordSearch.php), eFiling via efile.henschen.com and a Title Information page; no login or fee mentioned. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39123':
     name: Ottawa County
     deeds:
@@ -1061,7 +1097,11 @@ counties:
       url: "https://oh3laredo.fidlar.com/OHPerry/AvaWeb/#!/search"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Common Pleas site (http://www.pccommonpleas.com) returned HTTP 403 to automated fetching; online case search not identified."
+    judgments:
+      name: "Perry County Common Pleas Court - Record Search (Henschen & Associates CaseLook)"
+      url: "https://pccommonpleas.com/recordSearch.php"
+      access: free_search
+      note: "Perry County Common Pleas Court Record Search with a 'Notice to all CaseLook Users' terms click-through; postings lag filings by at least 24 hours; no login, fee or captcha mentioned; links to the Clerk of Courts page. (The site root http://www.pccommonpleas.com returned HTTP 403 earlier; this page answered on 2026-12-11.) Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39129':
     name: Pickaway County
     deeds:
@@ -1099,7 +1139,12 @@ counties:
       note: "Clerk's record search (Henschen & Associates style recordSearch.php form, by name or case number); not searched. Whether certificate of judgment (judgment lien) records are included was not confirmed. No bulk export found."
   '39133':
     name: Portage County
-    note: "Recorder page (http://www.co.portage.oh.us/recorder.htm) returned HTTP 403 to automated fetching; recorder search not identified. County sites (co.portage.oh.us, portagecounty-oh.gov) returned HTTP 403 to automated fetching; a web search shows a Clerk of Courts 'Search Court Records' page on portagecounty-oh.gov, not opened."
+    judgments:
+      name: "Portage County Common Pleas Court - Public Access Case Search (CourtView, per third parties)"
+      url: "https://www.portagecounty-oh.gov/common-pleas-court"
+      access: free_search
+      note: "A web search shows the county's Common Pleas page lists a 'Public Access Case Search' link; third-party guides describe a Clerk of Courts CourtView database (Common Pleas and municipal records from about 1992, free basic search). portagecounty-oh.gov returned HTTP 403 to automated fetching on 2026-12-11, so the search address and terms were not confirmed; url is the court page that links it. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
+    note: "Recorder page (http://www.co.portage.oh.us/recorder.htm) returned HTTP 403 to automated fetching; recorder search not identified. County sites (co.portage.oh.us, portagecounty-oh.gov) returned HTTP 403 to automated fetching."
   '39135':
     name: Preble County
     deeds:
@@ -1148,7 +1193,11 @@ counties:
       url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=RichlandOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts page not reached; third-party directories (not confirmed) describe a QuickLink/CourtView civil search; not checked: search budget."
+    judgments:
+      name: "Richland County Clerk of Courts - CourtView eServices"
+      url: "https://richlandcourtsoh.us/eservices/home.page.2"
+      access: free_search
+      note: "A web search on 2026-12-11 returned this CourtView page with wording that case information is generated from computerized records maintained by the Richland County Clerk of Courts and is public information; the host returned HTTP 404 to automated fetching of the welcome page, so terms and captcha were not seen. Third-party directories also mention a 'QuickLink' service. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39141':
     name: Ross County
     deeds:
@@ -1161,7 +1210,7 @@ counties:
       url: "https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=RossOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Gap-fill pass 2026-12-11: the OCCA-listed Clerk page (http://www.co.ross.oh.us/clerk/index.html) showed a bot-verification page to automated fetching; not tried another way."
   '39143':
     name: Sandusky County
     deeds:
@@ -1192,7 +1241,11 @@ counties:
       url: "https://ohscioto.fidlar.com/OHScioto/AvaWeb/#!/search"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Common Pleas site (http://www.sciotocountycpcourt.org) returned HTTP 403 to automated fetching; online case search not identified."
+    judgments:
+      name: "Scioto County Clerk of Courts - Online Records (CourtView eServices)"
+      url: "https://www.sciotocountycpcourt.org/eservices/home.page"
+      access: free_search
+      note: "The Clerk of Courts page (https://sciotoclerk.com/online-records) links 'ONLINE RECORDS' to this eServices address ('view online records or register for e-filing'; postings may lag at least 24 hours); sciotocountycpcourt.org returned HTTP 403 to automated fetching, so the search page itself was not seen. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
   '39147':
     name: Seneca County
     deeds:
@@ -1205,7 +1258,12 @@ counties:
       url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=SenecaOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) has Real Estate Property Transfer and Sales Report pages; no data-download link was seen on its homepage."
+    judgments:
+      name: "Seneca County Clerk of Courts - Court Case Inquiry (Henschen & Associates record search)"
+      url: "https://senecacountyclerk.org/recordSearch.php?k=searchForm7404"
+      access: free_search
+      note: "The Clerk's Legal page (https://senecacountyclerk.org/legal.php) links 'Court Case Inquiry' at this recordSearch.php path; the office handles all civil, felony criminal and domestic relations cases of the Common Pleas Court. Third-party guides (not confirmed) say the search covers civil and certificate of judgment cases from 1993. Login and fees not mentioned. Not searched; no bulk export found."
+    note: "Auditor site (ISSG platform) has Real Estate Property Transfer and Sales Report pages; no data-download link was seen on its homepage."
   '39149':
     name: Shelby County
     deeds:
@@ -1218,7 +1276,7 @@ counties:
       url: "https://countyfusion13.kofiletech.us/countyweb/loginDisplay.action?countyname=ShelbyOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) has a free Property Data Downloads page (https://realestate.shelbycountyauditors.com/property-data-downloads) and a Real Estate Sales Report - free_bulk candidate, not opened."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site (ISSG platform) has a free Property Data Downloads page (https://realestate.shelbycountyauditors.com/property-data-downloads) and a Real Estate Sales Report - free_bulk candidate, not opened. Gap-fill pass 2026-12-11: the OCCA-listed Clerk page (https://co.shelby.oh.us/clerk-of-courts/) returned HTTP 404; the county homepage showed no case-search link."
   '39151':
     name: Stark County
     deeds:
@@ -1302,7 +1360,7 @@ counties:
       url: "https://www2.co.union.oh.us/PaxWorld5/"
       access: login
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "The Clerk of Courts records page (https://www.unioncountyohio.gov/Clerk-of-Courts-Records) lists docket types (appearance, trial, civil appearance dockets) but no online case search was identified; not checked: search budget. The repo already has this county's auditor parcel layer (config/counties/39159.yaml)."
+    note: "The Clerk of Courts records page (https://www.unioncountyohio.gov/Clerk-of-Courts-Records) lists docket types (appearance, trial, civil appearance dockets) but no online case search was identified; not checked: search budget. The repo already has this county's auditor parcel layer (config/counties/39159.yaml). Gap-fill pass 2026-12-11: https://www.unioncountyohio.gov/clerk-of-courts returned HTTP 404; a third-party directory lists only a Marysville Municipal Court record search (municourt.co.union.oh.us), not a Common Pleas one."
   '39161':
     name: Van Wert County
     deeds:
@@ -1315,7 +1373,12 @@ counties:
       url: "https://countyfusion7.kofiletech.us/countyweb/login.do?countyname=VanWertOH"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
+    judgments:
+      name: "Van Wert County Clerk of Courts - CourtView eServices"
+      url: "https://eservices.vanwertcountyohio.gov/eservices/home.page.2"
+      access: free_search
+      note: "CourtView eServices public case search (party name / case number). Web search snippet of the welcome page: records prior to May 1, 1998 are not available on the site; at least the first three letters of the last name are required. The page returned only a no-JavaScript redirect notice to automated fetching. Whether certificate of judgment (judgment lien) records are included was not confirmed. Not searched; no bulk export found."
+    note: "Auditor site returned HTTP 403 (or no answer) to automated fetching on 2026-12-11; bulk downloads not checked."
   '39163':
     name: Vinton County
     deeds:
@@ -1398,7 +1461,7 @@ counties:
       url: "https://ohwilliams.fidlar.com/OHWilliams/AvaWeb/#/search"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Gap-fill pass 2026-12-11: the OCCA-listed Clerk page (http://www.co.williams.oh.us/236/Clerk-of-Courts) returned HTTP 503."
   '39173':
     name: Wood County
     judgments:
@@ -1419,4 +1482,4 @@ counties:
       url: "https://ava.fidlar.com/OHWyandot/AvaWeb/#/search"
       access: free_search
       note: "Same recorder index as deeds (mortgages, assignments and releases are recorded with the County Recorder)."
-    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching)."
+    note: "Clerk of Courts online case search: not checked: search budget (the Clerk page from the Ohio Clerk of Courts Association directory showed no case-search link to automated fetching). Gap-fill pass 2026-12-11: the OCCA-listed Clerk page (http://www.co.wyandot.oh.us/clerk/index.html) returned HTTP 404."
