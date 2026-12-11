@@ -1,6 +1,6 @@
 state: TX
 checked_on: '2026-12-11'
-note: "Each of Texas's 254 County Clerks records deeds, deeds of trust and abstracts of judgment in the county's Official Public Records; a judgment becomes a lien on the debtor's real property in a county when an abstract of judgment is recorded and indexed there (Tex. Prop. Code 52.001), so judgment liens are in the same clerk index as deeds. Civil money judgments themselves are entered by district courts, county courts at law and justice courts; there is no free statewide trial-court case search (re:SearchTX needs a free account). County entries were placed from vendor/portal pages and from NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); where a county's link was not opened its note says so. Most county indexes are free_search; the only free_bulk found is in Harris County (District Clerk public datasets and Justice Court extracts), plus the statewide TCEQ civil judgments dataset on data.texas.gov (7ift-kbgd, already loaded as tx.tceq.civil_judgments, 264 rows) and appraisal-district rolls (not recorded documents). Several vendor hosts blocked automated fetching on 2026-12-11 (tx.publicsearch.us, tylerhost.net, tccsearch.org, the GovOS/Kofile help centre, re:SearchTX, Galveston County site, tcdca.org: HTTP 403; edoctecinc.com 503; kofiletech CountyFusion 502)."
+note: "Each of Texas's 254 County Clerks records deeds, deeds of trust and abstracts of judgment in the county's Official Public Records; a judgment becomes a lien on the debtor's real property in a county when an abstract of judgment is recorded and indexed there (Tex. Prop. Code 52.001), so judgment liens are in the same clerk index as deeds. Civil money judgments themselves are entered by district courts, county courts at law and justice courts; there is no free statewide trial-court case search (re:SearchTX needs a free account). County entries were placed from vendor/portal pages and from NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); where a county's link was not opened its note says so. Most county indexes are free_search; the only free_bulk found is in Harris County (District Clerk public datasets and Justice Court extracts), plus the statewide TCEQ civil judgments dataset on data.texas.gov (7ift-kbgd, already loaded as tx.tceq.civil_judgments, 264 rows) and appraisal-district rolls (not recorded documents). Several vendor hosts blocked automated fetching on 2026-12-11 (tx.publicsearch.us, tylerhost.net, tccsearch.org, the GovOS/Kofile help centre, re:SearchTX, Galveston County site, tcdca.org: HTTP 403; edoctecinc.com 503; kofiletech CountyFusion 502). A gap-fill pass on 2026-12-11 re-read the current County Clerk pages of the 98 counties the first pass had not checked (links from govdir.com's Texas land-records directory) and vendor county lists (idocmarket.com/Sites, tx.countygovernmentrecords.com county list, countyrecordsguide.com, landmanlife.com's county records table as of August 2026); counties with no official online index fall back to the statewide TexasFile entry, and their notes list the commercial indexes (countyrecords.com by halFILE: free sign-up, paid documents; Courthouse Direct: paid). No new free_bulk source was found in that pass."
 statewide:
   deeds:
     name: TexasFile - county clerk records, all 254 counties
@@ -92,10 +92,10 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48009':
     name: Archer County
-    note: "The County Clerk web page listed by NETR (http://www.co.archer.tx.us/default.aspx?Archer_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.co.archer.tx.us/page/archer.County.Clerk, read 2026-12-11) links no online records search (it names LGS, but no LGS search link was found). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1971-2026); Courthouse Direct (paid; index from 1880). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48011':
     name: Armstrong County
-    note: "The County Clerk web page listed by NETR (http://publicrecords.onlinesearches.com/TX_Armstrong.htm, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Hill Country (HCSS)."
+    note: "The County Clerk's page (https://www.co.armstrong.tx.us/page/armstrong.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account). District Clerk case management system per the OCA 2025 district clerk directory: Hill Country (HCSS)."
   '48013':
     name: Atascosa County
     deeds:
@@ -134,7 +134,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48017':
     name: Bailey County
-    note: "The County Clerk web page listed by NETR (http://www.co.bailey.tx.us/default.aspx?Bailey_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's current page (https://www.co.bailey.tx.us/page/bailey.County.Clerk) returned HTTP 404 on 2026-12-11 and NETR's older link showed no search; not confirmed. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48019':
     name: Bandera County
     deeds:
@@ -155,10 +155,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: NaviLine (Central Square Technologies)."
   '48021':
     name: Bastrop County
-    note: "The County Clerk web page listed by NETR (http://www.cc.co.bastrop.tx.us/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Bastrop County Clerk - Official Public Records search"
+      url: "http://cc.co.bastrop.tx.us/"
+      access: free_search
+      note: "The county clerk's page (https://www.bastropcounty.gov/page/co.county_clerk, read 2026-12-11) links 'Official Public Records i.e. Land Recording' to this site; countyrecordsguide.com names it Aumentum Recorder Public Access (Harris Recording Solutions) with copy fees only ($1.00/page). The site returned HTTP 503 to automated fetching on 2026-12-11, so free/no-login access was not confirmed."
+    mortgages:
+      name: "Bastrop County Clerk - Official Public Records search"
+      url: "http://cc.co.bastrop.tx.us/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Bastrop County Clerk - Official Public Records search"
+      url: "http://cc.co.bastrop.tx.us/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's own Official Public Records search found on the county site."
   '48023':
     name: Baylor County
-    note: "The County Clerk web page listed by NETR (http://www.co.baylor.tx.us/page/baylor.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.co.baylor.tx.us/page/baylor.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2006-2026); Courthouse Direct (paid; index from 2006). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48025':
     name: Bee County
     deeds:
@@ -233,13 +248,43 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48033':
     name: Borden County
-    note: "The County Clerk web page listed by NETR (https://www.co.borden.tx.us/page/borden.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.borden.tx.us/page/County.Clerk, read 2026-12-11) links no online records search and says the office does not conduct real property searches. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1880-2026); Courthouse Direct (paid; index from 1880). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48035':
     name: Bosque County
-    note: "The County Clerk web page listed by NETR (http://bosquecounty.us/bosquewebsite/bosque-county-clerk/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
+    deeds:
+      name: "Bosque County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/BOSTX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site BOSTX1 listed on idocmarket.com/Sites (read 2026-12-11); the county clerk's page (https://www.bosquecounty.gov/171/County-Clerk--Recording-lifes-events-sin) links it as 'Bosque County Land Records From 1984 to Current' and links historical index books (Volume A-50) at https://kofilequicklinks.com/Bosque/."
+    mortgages:
+      name: "Bosque County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/BOSTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Bosque County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/BOSTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk land records are on iDoc Market (subscription). District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48037':
     name: Bowie County
-    note: "The County Clerk web page listed by NETR (http://www.co.bowie.tx.us/page/bowie.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Bowie County Clerk - official records search"
+      url: "https://bowiecountytx-web.tylerhost.net/web"
+      access: free_search
+      note: "Tyler EagleWeb/Self-Service recorder search, entered by acknowledging a disclaimer (no account in most counties); image fees vary by county. Not opened: *.tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so the no-login status and fees were not confirmed. Link from countyrecordsguide.com's Bowie County page (read 2026-12-11); NETR's older clerk link showed none."
+    mortgages:
+      name: "Bowie County Clerk - official records search"
+      url: "https://bowiecountytx-web.tylerhost.net/web"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Bowie County Clerk - official records search"
+      url: "https://bowiecountytx-web.tylerhost.net/web"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records search (Tyler Self-Service) found via countyrecordsguide.com's Bowie County page (read 2026-12-11); NETR's older clerk link showed none. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48039':
     name: Brazoria County
     deeds:
@@ -296,10 +341,10 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48045':
     name: Briscoe County
-    note: "The County Clerk web page listed by NETR (http://www.co.briscoe.tx.us/default.aspx?Briscoe_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.briscoe.tx.us/page/briscoe.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1887). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48047':
     name: Brooks County
-    note: "The County Clerk web page listed by NETR (https://www.co.brooks.tx.us/page/brooks.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: CourtView."
+    note: "The County Clerk's page (https://www.co.brooks.tx.us/page/brooks.County.Clerk, read 2026-12-11) links no land records search; it links a county eServices search of probate, civil and criminal records (https://eservices.countyofbrooks.com/eservices, HTTP 403 to automated fetching, terms not confirmed). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1912-2026). District Clerk case management system per the OCA 2025 district clerk directory: CourtView."
   '48049':
     name: Brown County
     note: "No free online recorder index confirmed (clerk page http://www.browncountytx.org/page/brown.RealProperty read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. The clerk's page links 'Real Property Records Search' to http://www.texasonlinerecords.com/realproperty/?office_id=21, which redirected to govrec.com on 2026-12-11 (terms not shown). District Clerk case management system per the OCA 2025 district clerk directory: NetData - ICON."
@@ -359,10 +404,40 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48057':
     name: Calhoun County
-    note: "NETR links the County Clerk to https://calhouncoclerk.org/records-online (did not load on 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Calhoun County Clerk - official records search"
+      url: "https://calhouncountytx-web.tylerhost.net/web/"
+      access: free_search
+      note: "Tyler EagleWeb/Self-Service recorder search, entered by acknowledging a disclaimer (no account in most counties); image fees vary by county. Not opened: *.tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so the no-login status and fees were not confirmed. Link from govdir.com's Texas land-records directory (read 2026-12-11); Calhoun is also listed on the County Government Records.com portal (login, free registration). NETR's link (calhouncoclerk.org/records-online) did not load."
+    mortgages:
+      name: "Calhoun County Clerk - official records search"
+      url: "https://calhouncountytx-web.tylerhost.net/web/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Calhoun County Clerk - official records search"
+      url: "https://calhouncountytx-web.tylerhost.net/web/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records search (Tyler Self-Service) found via govdir.com's Texas land-records directory (read 2026-12-11); Calhoun is also listed on the County Government Records.com portal (login, free registration). NETR's link (calhouncoclerk.org/records-online) did not load. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48059':
     name: Callahan County
-    note: "The County Clerk web page listed by NETR (http://www.co.callahan.tx.us/default.aspx?Callahan_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    deeds:
+      name: "Callahan County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.callahancounty.org/page/callahan.County.Clerk, read 2026-12-11)."
+    mortgages:
+      name: "Callahan County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Callahan County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.callahancounty.org/page/callahan.County.Clerk, read 2026-12-11). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48061':
     name: Cameron County
     deeds:
@@ -403,10 +478,40 @@ counties:
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
   '48067':
     name: Cass County
-    note: "NETR links the County Clerk to https://cc.co.cass.tx.us/ (did not load on 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Cass County Clerk - public records search"
+      url: "https://cc.co.cass.tx.us/"
+      access: free_search
+      note: "The county clerk's page (https://www.co.cass.tx.us/page/cass.County.Clerk, read 2026-12-11) links 'Search Cass County Public Records' ('View Search records online') here; vendor not named. The site returned HTTP 503 to automated fetching on 2026-12-11, so record types, free/no-login access and fees were not confirmed."
+    mortgages:
+      name: "Cass County Clerk - public records search"
+      url: "https://cc.co.cass.tx.us/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Cass County Clerk - public records search"
+      url: "https://cc.co.cass.tx.us/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's own public records search found on the county site."
   '48069':
     name: Castro County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    deeds:
+      name: "Castro County Clerk - Real Property Records search (US Land Records)"
+      url: "https://i2i.uslandrecords.com/TX/Castro/D/Default.aspx"
+      access: free_search
+      note: "Avenu US Land Records search: the county page reads 'Searching and watermarked document viewing is provided as a free service'; casual printing/downloading $1.00 per page with no registration, or a monthly subscription (read 2026-12-11). Real property index and images from 1881 to current; document types include deeds, deeds of trust, liens and releases. Link from govdir.com's Texas land-records directory (read 2026-12-11)."
+    mortgages:
+      name: "Castro County Clerk - Real Property Records search (US Land Records)"
+      url: "https://i2i.uslandrecords.com/TX/Castro/D/Default.aspx"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Castro County Clerk - Real Property Records search (US Land Records)"
+      url: "https://i2i.uslandrecords.com/TX/Castro/D/Default.aspx"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Free official index confirmed on the county's US Land Records page. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48071':
     name: Chambers County
     deeds:
@@ -464,7 +569,22 @@ counties:
     note: "No free online recorder index confirmed (clerk page https://www.claycountytx.net/county-clerk read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. The clerk's page links civil records to re:SearchTX (statewide entry) and criminal records to a Tyler portal; no online land-records index linked. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48079':
     name: Cochran County
-    note: "The County Clerk web page listed by NETR (http://www.co.cochran.tx.us/default.aspx?Cochran_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    deeds:
+      name: "Cochran County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://cochran.tx.publicsearch.us/"
+      access: free_search
+      note: "Tyler Technologies/Kofile PublicSearch (GovOS Cloud Search) official public records index: search by grantor/grantee, document type, number and recorded date, with a 'certified through' date; landmanlife.com describes PublicSearch as free with no login. *.tx.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11, so it was not opened. Listed for Cochran in govdir.com's Texas land-records directory (read 2026-12-11) and in landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11) (certified through 08/13/2026)."
+    mortgages:
+      name: "Cochran County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://cochran.tx.publicsearch.us/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Cochran County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://cochran.tx.publicsearch.us/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "PublicSearch site listed by two directories. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48081':
     name: Coke County
     note: "No free online recorder index confirmed (clerk page http://www.co.coke.tx.us/default.aspx?Coke_County/County.Clerk read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. Court calendar on iDocket (https://online.idocket.com/courtcalendar/028/bo). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
@@ -506,13 +626,43 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48087':
     name: Collingsworth County
-    note: "The County Clerk web page listed by NETR (https://www.co.collingsworth.tx.us/page/collingsworth.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.collingsworth.tx.us/page/collingsworth.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1967). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48089':
     name: Colorado County
-    note: "The County Clerk web page listed by NETR (http://www.co.colorado.tx.us/default.aspx?Colorado_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    deeds:
+      name: "Colorado County Clerk - official records search"
+      url: "https://coloradocountytx-web.tylerhost.net/web"
+      access: free_search
+      note: "Tyler EagleWeb/Self-Service recorder search, entered by acknowledging a disclaimer (no account in most counties); image fees vary by county. Not opened: *.tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so the no-login status and fees were not confirmed. Link from the county clerk's page (https://www.co.colorado.tx.us/page/colorado.County.Clerk, read 2026-12-11: 'Records Public Access ... Search and Records Request online')."
+    mortgages:
+      name: "Colorado County Clerk - official records search"
+      url: "https://coloradocountytx-web.tylerhost.net/web"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Colorado County Clerk - official records search"
+      url: "https://coloradocountytx-web.tylerhost.net/web"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records search (Tyler Self-Service) found via the county clerk's page (https://www.co.colorado.tx.us/page/colorado.County.Clerk, read 2026-12-11: 'Records Public Access ... Search and Records Request online'). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48091':
     name: Comal County
-    note: "The County Clerk web page listed by NETR (https://comal.landrecordsonline.com/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Comal County Clerk - Land Records Online (ROAM)"
+      url: "https://comal.landrecordsonline.com/"
+      access: login
+      note: "ROAM county clerk web access (Harris Recording Solutions): the subscriptions page (read 2026-12-11) offers a $0/month Pay-As-You-Go account with unlimited searching and watermarked previews, official images $1.00/page, or unlimited plans ($100 or $250/month individual); a free registration is required before searching. Records from sovereignty to present. NETR lists the clerk link as 'By Subscription Only'."
+    mortgages:
+      name: "Comal County Clerk - Land Records Online (ROAM)"
+      url: "https://comal.landrecordsonline.com/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Comal County Clerk - Land Records Online (ROAM)"
+      url: "https://comal.landrecordsonline.com/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's own records site needs a free account."
   '48093':
     name: Comanche County
     deeds:
@@ -587,7 +737,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48101':
     name: Cottle County
-    note: "The County Clerk web page listed by NETR (https://www.co.cottle.tx.us/page/cottle.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.cottlecountytx.gov/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 2005). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48103':
     name: Crane County
     deeds:
@@ -608,16 +758,31 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48105':
     name: Crockett County
-    note: "The County Clerk web page listed by NETR (https://www.co.crockett.tx.us/page/crockett.CountyClerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    deeds:
+      name: "Crockett County Clerk - property index and images (iDocket)"
+      url: "https://idocket.com/pro/homepage2.htm"
+      access: paid
+      note: "iDocket (idocket.com) records site; iDocket access is subscription-based (basic access reported as one search per day). The iDocket PRO page returned HTTP 404 to automated fetching on 2026-12-11, so terms for this county were not read. The county clerk's page (https://www.co.crockett.tx.us/page/crockett.CountyClerk, read 2026-12-11) says 'Property Index and Images can be found at' this link."
+    mortgages:
+      name: "Crockett County Clerk - property index and images (iDocket)"
+      url: "https://idocket.com/pro/homepage2.htm"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Crockett County Clerk - property index and images (iDocket)"
+      url: "https://idocket.com/pro/homepage2.htm"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk property index is on iDocket (subscription). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48107':
     name: Crosby County
-    note: "The County Clerk web page listed by NETR (https://www.co.crosby.tx.us/page/crosby.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.crosby.tx.us/page/crosby.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1886)."
   '48109':
     name: Culberson County
-    note: "The County Clerk web page listed by NETR (http://www.co.culberson.tx.us/page/culberson.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.culberson.tx.us/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1901-2026); Courthouse Direct (paid; index from 1900). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48111':
     name: Dallam County
-    note: "The County Clerk web page listed by NETR (http://www.dallam.org/county/clerk.shtml, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.dallam.org/county/clerk.shtml, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1877). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48113':
     name: Dallas County
     deeds:
@@ -638,7 +803,7 @@ counties:
     note: "Dallas County Courts Portal (Tyler, https://courtsportal.dallascounty.org/DALLASPROD) offers a court records 'Smart Search'; registration stated as required only for defense attorneys and county employees; civil coverage and no-login status not confirmed. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48115':
     name: Dawson County
-    note: "The County Clerk web page listed by NETR (https://www.co.dawson.tx.us/page/dawson.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.co.dawson.tx.us/page/dawson.County.Clerk, read 2026-12-11) links no online records search (only vital-records applications). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1996-2026); Courthouse Direct (paid; index from 1878). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48117':
     name: Deaf Smith County
     deeds:
@@ -731,13 +896,13 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48127':
     name: Dimmit County
-    note: "The County Clerk web page listed by NETR (https://www.dimmitcounty.org/government/departments/county_clerk.php, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.dimmitcounty.org/government/departments/county_clerk.php, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1880-2026); Courthouse Direct (paid; index from 1880). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48129':
     name: Donley County
-    note: "The County Clerk web page listed by NETR (https://www.co.donley.tx.us/page/donley.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.donley.tx.us/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1978). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48131':
     name: Duval County
-    note: "The County Clerk web page listed by NETR (https://www.co.duval.tx.us/page/duval.county-clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.duval.tx.us/page/duval.county-clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1877-2026); Courthouse Direct (paid; index from 2009). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48133':
     name: Eastland County
     deeds:
@@ -776,7 +941,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48137':
     name: Edwards County
-    note: "The County Clerk web page listed by NETR (https://www.co.edwards.tx.us/page/edwards.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.edwards.tx.us/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1990-2026); Courthouse Direct (paid; index from 1883)."
   '48139':
     name: Ellis County
     deeds:
@@ -869,7 +1034,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48149':
     name: Fayette County
-    note: "The County Clerk web page listed by NETR (http://www.co.fayette.tx.us/default.aspx?Fayette_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Fayette County Clerk - deed records search (eDocTec)"
+      url: "https://mclennan.edoctec.com/Fayette/"
+      access: free_search
+      note: "eDoc Technologies public records search; the county clerk's page (https://www.co.fayette.tx.us/page/fayette.County.Clerk, read 2026-12-11) says 'Search Deed Records and Vital Statistics Indexes Online'. Access terms (free index, image fees) not stated and not confirmed."
+    mortgages:
+      name: "Fayette County Clerk - deed records search (eDocTec)"
+      url: "https://mclennan.edoctec.com/Fayette/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Fayette County Clerk - deed records search (eDocTec)"
+      url: "https://mclennan.edoctec.com/Fayette/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's online deed search found on the county site. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48151':
     name: Fisher County
     deeds:
@@ -908,7 +1088,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48155':
     name: Foard County
-    note: "The County Clerk web page listed by NETR (https://www.foardcounty.texas.gov/page/foard.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.foardcounty.texas.gov/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48157':
     name: Fort Bend County
     deeds:
@@ -964,7 +1144,22 @@ counties:
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
   '48163':
     name: Frio County
-    note: "The County Clerk web page listed by NETR (http://www.co.frio.tx.us/page/frio.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Frio County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.frio.tx.us/page/co.county-clerk, read 2026-12-11); link text 'Search Online Deed And Land Records for Frio County', and the county posts the LGS FAQ (guest login: free index search)."
+    mortgages:
+      name: "Frio County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Frio County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.frio.tx.us/page/co.county-clerk, read 2026-12-11); link text 'Search Online Deed And Land Records for Frio County', and the county posts the LGS FAQ (guest login: free index search). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48165':
     name: Gaines County
     deeds:
@@ -985,10 +1180,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48167':
     name: Galveston County
-    note: "The County Clerk web page listed by NETR (https://www.galvestoncountytx.gov/our-county/county-clerk/records-search, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Galveston County Clerk - official records search (Fidlar AVA)"
+      url: "https://ava.fidlar.com/TXGalveston/AvaWeb/#/search"
+      access: free_search
+      note: "Fidlar AVA official records index search (free name/document index; images through Fidlar's paid products). Link from govdir.com's Texas land-records directory (read 2026-12-11) and countyrecordsguide.com ('Official Records Online'); the AVA page needs JavaScript and the county site returned HTTP 403, so terms were not confirmed for this county."
+    mortgages:
+      name: "Galveston County Clerk - official records search (Fidlar AVA)"
+      url: "https://ava.fidlar.com/TXGalveston/AvaWeb/#/search"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Galveston County Clerk - official records search (Fidlar AVA)"
+      url: "https://ava.fidlar.com/TXGalveston/AvaWeb/#/search"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Official records search found via two directories (county site blocks automated fetching). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48169':
     name: Garza County
-    note: "The County Clerk web page listed by NETR (https://www.garzacounty.net/page/clerk.home, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.garzacounty.gov/page/clerk.home, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1964-2026); Courthouse Direct (paid; index from 1987). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48171':
     name: Gillespie County
     deeds:
@@ -1009,6 +1219,21 @@ counties:
     note: "PublicSearch site seen in web search results on 2026-12-11; NETR still lists an older link. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48173':
     name: Glasscock County
+    deeds:
+      name: "Glasscock County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/GLATX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site GLATX1 listed on idocmarket.com/Sites (read 2026-12-11), as linked from the clerk's page (see county note)."
+    mortgages:
+      name: "Glasscock County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/GLATX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Glasscock County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/GLATX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
     note: "No free online recorder index confirmed (clerk page http://www.co.glasscock.tx.us/page/glasscock.County.Clerk read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. The clerk's page links 'Search Public Records' to https://idocmarket.com/GLATX1/Document/Search (Tyler idocmarket; index and images 'from sovereignty to present', results capped at 500; sign-in/fee terms not stated on the page). District Clerk case management system per the OCA 2025 district clerk directory: Hill Country (HCSS)."
   '48175':
     name: Goliad County
@@ -1104,25 +1329,100 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48187':
     name: Guadalupe County
-    note: "The County Clerk web page listed by NETR (https://roam.guadalupetx.gov/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Guadalupe County Clerk - ROAM search"
+      url: "https://roam.guadalupetx.gov/"
+      access: login
+      note: "ROAM county clerk web access (Harris Recording Solutions): the subscriptions page (read 2026-12-11) offers a $0/month Pay-As-You-Go account with unlimited searching and watermarked previews, official images $1.00/page, or unlimited plans ($100 or $250/month individual); a free registration is required before searching. Records 1970 to present; pre-1970 indexes are on a separate Kofile QuickLinks site (countyrecordsguide.com)."
+    mortgages:
+      name: "Guadalupe County Clerk - ROAM search"
+      url: "https://roam.guadalupetx.gov/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Guadalupe County Clerk - ROAM search"
+      url: "https://roam.guadalupetx.gov/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's own records site needs a free account. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48189':
     name: Hale County
-    note: "The County Clerk web page listed by NETR (http://www.halecounty.org/county_offices/county_clerk.php, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Hale County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "County Government Records.com (Texas) multi-county recorder portal (Tyler): users must register (registration free) to search the index; most counties charge per image (prices vary by county) or by monthly subscription. The portal's county list (landrecords/countyFAQ.jsp, read 2026-12-11) names Caldwell, Calhoun, Hale, Jasper, Karnes, Lamar, Morris, Ochiltree, Pecos, Stephens, Titus, Van Zandt, Waller and Yoakum."
+    mortgages:
+      name: "Hale County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Hale County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the County Government Records.com portal (free registration). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48191':
     name: Hall County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Hall County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.hall.tx.us/page/hall.District.County.Clerk, read 2026-12-11); 'OUR RECORDS ARE NOW AVAILABLE ONLINE'."
+    mortgages:
+      name: "Hall County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Hall County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.hall.tx.us/page/hall.District.County.Clerk, read 2026-12-11); 'OUR RECORDS ARE NOW AVAILABLE ONLINE'. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48193':
     name: Hamilton County
     note: "No free online recorder index confirmed (clerk page https://www.co.hamilton.tx.us/page/hamilton.coclerk read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. The clerk's page links 'Land Records' to https://hamiltoncountytx-kiosk.tylerhost.net/intranet/ (Tyler kiosk; access not confirmed). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48195':
     name: Hansford County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.hansford.tx.us/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1984-2026); Courthouse Direct (paid; index from 1877)."
   '48197':
     name: Hardeman County
-    note: "The County Clerk web page listed by NETR (http://www.hardemancountytexas.us/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
+    deeds:
+      name: "Hardeman County Clerk - records search (eDocTec)"
+      url: "http://www.edoctecinc.com/"
+      access: free_search
+      note: "eDoc Technologies public records search. edoctecinc.com returned HTTP 503 to automated fetching on 2026-12-11, so access terms (free index, image fees) were not confirmed. The county/district clerk's page (https://www.co.hardeman.tx.us/page/hardeman.County.District.Clerk, read 2026-12-11) says to 'search records from October 31, 2006 to current records' there; older records are in the office's books."
+    mortgages:
+      name: "Hardeman County Clerk - records search (eDocTec)"
+      url: "http://www.edoctecinc.com/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Hardeman County Clerk - records search (eDocTec)"
+      url: "http://www.edoctecinc.com/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's online records search (from 2006-10-31) found on the county site. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48199':
     name: Hardin County
-    note: "The County Clerk web page listed by NETR (http://www.co.hardin.tx.us/default.aspx?Hardin_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Hardin County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (countyrecordsguide.com's Hardin County page, read 2026-12-11): 'Free index search (guest login or free account)'."
+    mortgages:
+      name: "Hardin County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Hardin County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (countyrecordsguide.com's Hardin County page, read 2026-12-11): 'Free index search (guest login or free account)'. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48201':
     name: Harris County
     deeds:
@@ -1161,10 +1461,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48205':
     name: Hartley County
-    note: "The County Clerk web page listed by NETR (http://www.co.hartley.tx.us/default.aspx?Hartley_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Hartley County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/HARTX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site HARTX1 listed on idocmarket.com/Sites (read 2026-12-11); the county clerk's page (https://www.co.hartley.tx.us/page/hartley.County.Clerk) links it for recorded document images and mentions day passes and subscriptions."
+    mortgages:
+      name: "Hartley County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/HARTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Hartley County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/HARTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk land records are on iDoc Market (subscription). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48207':
     name: Haskell County
-    note: "The County Clerk web page listed by NETR (https://www.haskellcountytx.gov/page/haskell.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.haskellcountytx.gov/1206/County-Clerk, read 2026-12-11) links no online records search (only a 'County Clerk Searches' document). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1987-2026). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48209':
     name: Hays County
     deeds:
@@ -1185,7 +1500,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48211':
     name: Hemphill County
-    note: "The County Clerk web page listed by NETR (http://www.co.hemphill.tx.us/default.aspx?Hemphill_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Hemphill County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/HEMTX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site HEMTX1 listed on idocmarket.com/Sites (read 2026-12-11); the county clerk's page (https://www.co.hemphill.tx.us/page/hemphill.County.Clerk) says 'Official Public Records (Land Record) are now available at' idocmarket.com."
+    mortgages:
+      name: "Hemphill County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/HEMTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Hemphill County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/HEMTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk land records are on iDoc Market (subscription). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48213':
     name: Henderson County
     deeds:
@@ -1314,7 +1644,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48229':
     name: Hudspeth County
-    note: "The County Clerk web page listed by NETR (https://www.texasfile.com/search/texas/hudspeth-county/county-clerk-records/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. NETR links the clerk only to TexasFile (statewide entry). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "No current online index from the clerk: Kofile QuickLinks (https://kofilequicklinks.com/HUDSPETH/, read 2026-12-11; listed by govdir.com) holds historical index books and land records 1884-1988 (plats 1917-2020); buying pages needs registration ($1.00/page + $0.25); search terms not stated. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1906-2026); Courthouse Direct (paid; index from 2007). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48231':
     name: Hunt County
     deeds:
@@ -1356,10 +1686,10 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48237':
     name: Jack County
-    note: "The County Clerk web page listed by NETR (http://www.jackcounty.org/clerk/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's current page (https://www.jackcounty.texas.gov/county-clerk) returned HTTP 403 to automated fetching on 2026-12-11 and NETR's older link showed no search; not confirmed. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1860-2026); Courthouse Direct (paid; index from 1816). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48239':
     name: Jackson County
-    note: "The County Clerk web page listed by NETR (http://www.co.jackson.tx.us/default.aspx?Jackson_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    note: "The County Clerk's page (https://www.co.jackson.tx.us/page/County.Clerk, read 2026-12-11) links no online records search; deed copies by emailed request form ($1.00/page). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1961-2026); Courthouse Direct (paid; index from 1993). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48241':
     name: Jasper County
     deeds:
@@ -1380,7 +1710,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48243':
     name: Jeff Davis County
-    note: "The County Clerk web page listed by NETR (http://www.co.jeff-davis.tx.us/default.aspx?Jeff-Davis_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    note: "No current online index from the clerk: the County Clerk's page (https://www.jeffdaviscounty.texas.gov/page/jeffdavis.County.Clerk, read 2026-12-11) links Kofile QuickLinks (https://kofilequicklinks.com/JeffDavis/), historical index books and land records 1879-1997 (deeds, deeds of trust, OPR, liens, lis pendens); buying pages needs registration ($1.00/page + $0.25); search terms not stated. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1910-2026); Courthouse Direct (paid; index from 2016). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48245':
     name: Jefferson County
     deeds:
@@ -1455,7 +1785,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48253':
     name: Jones County
-    note: "The County Clerk web page listed by NETR (http://www.co.jones.tx.us/default.aspx?Jones_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Jones County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.jones.tx.us/page/jones.County.Clerk, read 2026-12-11); land records 1991 to present."
+    mortgages:
+      name: "Jones County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Jones County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.jones.tx.us/page/jones.County.Clerk, read 2026-12-11); land records 1991 to present."
   '48255':
     name: Karnes County
     deeds:
@@ -1512,10 +1857,10 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48261':
     name: Kenedy County
-    note: "The County Clerk web page listed by NETR (https://www.kenedycountytx.gov/page/kenedy.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.kenedycountytx.gov/page/kenedy.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1991-2026); Courthouse Direct (paid; index from 2006)."
   '48263':
     name: Kent County
-    note: "The County Clerk web page listed by NETR (https://www.co.kent.tx.us/page/kent.CountyClerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.co.kent.tx.us/page/kent.CountyClerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2000-2026); Courthouse Direct (paid; index from 2009). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48265':
     name: Kerr County
     deeds:
@@ -1536,13 +1881,43 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48267':
     name: Kimble County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    deeds:
+      name: "Kimble County Clerk - public records (iDocket)"
+      url: "https://idocket.com/"
+      access: paid
+      note: "iDocket (idocket.com) records site; iDocket access is subscription-based (basic access reported as one search per day). The iDocket PRO page returned HTTP 404 to automated fetching on 2026-12-11, so terms for this county were not read. The county clerk's page (https://www.co.kimble.tx.us/page/County.Clerk, read 2026-12-11) links 'Kimble County Site for Public Records' (Real Property section) to idocket.com and also lists a Tyler portal and re:SearchTX for court records."
+    mortgages:
+      name: "Kimble County Clerk - public records (iDocket)"
+      url: "https://idocket.com/"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Kimble County Clerk - public records (iDocket)"
+      url: "https://idocket.com/"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk real property records are on iDocket (subscription). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48269':
     name: King County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    deeds:
+      name: "King County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.king.tx.us/page/king.County.Clerk, read 2026-12-11)."
+    mortgages:
+      name: "King County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "King County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.king.tx.us/page/king.County.Clerk, read 2026-12-11). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48271':
     name: Kinney County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "No current online index from the clerk: the County Clerk's page (https://www.co.kinney.tx.us/page/County.Clerk, read 2026-12-11) links Kofile QuickLinks (https://kofilequicklinks.com/kinney/): Index to Deeds 1873-2000 and Register of Instruments 1956-2017; land records bought by contacting the office; search terms not stated. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 2000). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48273':
     name: Kleberg County
     deeds:
@@ -1563,7 +1938,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48275':
     name: Knox County
-    note: "The County Clerk web page listed by NETR (https://www.knoxcountytexas.org/page/knox.county.district.clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.knoxcountytexas.org/page/knox.county.district.clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2008-2026). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48277':
     name: Lamar County
     deeds:
@@ -1584,7 +1959,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48279':
     name: Lamb County
-    note: "The County Clerk web page listed by NETR (http://www.co.lamb.tx.us/default.aspx?Lamb_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Journal Technologies (Just Ware)."
+    deeds:
+      name: "Lamb County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/LAMTX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site LAMTX1 listed on idocmarket.com/Sites (read 2026-12-11); listed for Lamb in govdir.com's Texas land-records directory (read 2026-12-11)."
+    mortgages:
+      name: "Lamb County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/LAMTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Lamb County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/LAMTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk land records are on iDoc Market (subscription). District Clerk case management system per the OCA 2025 district clerk directory: Journal Technologies (Just Ware)."
   '48281':
     name: Lampasas County
     deeds:
@@ -1605,10 +1995,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48283':
     name: La Salle County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Hill Country (HCSS)."
+    note: "No current online index from the clerk: Kofile QuickLinks (https://kofilequicklinks.com/LaSalle/, read 2026-12-11; listed by govdir.com) has an Index to Deeds from 1880 (to 1951/2005; the page is inconsistent); copies by contacting the office; search terms not stated. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1877). District Clerk case management system per the OCA 2025 district clerk directory: Hill Country (HCSS)."
   '48285':
     name: Lavaca County
-    note: "The County Clerk web page listed by NETR (http://www.co.lavaca.tx.us/page/lavaca.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Lavaca County Clerk - official records search"
+      url: "https://lavacacountytx-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Tyler EagleWeb/Self-Service recorder search, entered by acknowledging a disclaimer (no account in most counties); image fees vary by county. Not opened: *.tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so the no-login status and fees were not confirmed. Link from the county clerk's page (https://www.co.lavaca.tx.us/page/County.Clerk, read 2026-12-11: 'Official Public Records Access')."
+    mortgages:
+      name: "Lavaca County Clerk - official records search"
+      url: "https://lavacacountytx-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Lavaca County Clerk - official records search"
+      url: "https://lavacacountytx-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records search (Tyler Self-Service) found via the county clerk's page (https://www.co.lavaca.tx.us/page/County.Clerk, read 2026-12-11: 'Official Public Records Access'). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48287':
     name: Lee County
     deeds:
@@ -1682,7 +2087,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48295':
     name: Lipscomb County
-    note: "The County Clerk web page listed by NETR (https://www.co.lipscomb.tx.us/page/lipscomb.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.co.lipscomb.tx.us/page/lipscomb.County.Clerk, read 2026-12-11) links no land records search (LGS is linked only for marriage applications). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2010-2026). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48297':
     name: Live Oak County
     deeds:
@@ -1703,7 +2108,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48299':
     name: Llano County
-    note: "The County Clerk web page listed by NETR (https://www.co.llano.tx.us/page/llano.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    deeds:
+      name: "Llano County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://llano.tx.publicsearch.us/"
+      access: free_search
+      note: "Tyler Technologies/Kofile PublicSearch (GovOS Cloud Search) official public records index: search by grantor/grantee, document type, number and recorded date, with a 'certified through' date; landmanlife.com describes PublicSearch as free with no login. *.tx.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11, so it was not opened. Listed for Llano in landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11); the county clerk's page was not re-read."
+    mortgages:
+      name: "Llano County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://llano.tx.publicsearch.us/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Llano County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://llano.tx.publicsearch.us/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "PublicSearch site listed in a records directory. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48301':
     name: Loving County
     deeds:
@@ -1742,7 +2162,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: KiCorp."
   '48305':
     name: Lynn County
-    note: "The County Clerk web page listed by NETR (http://www.co.lynn.tx.us/default.aspx?Lynn_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.co.lynn.tx.us/page/lynn.County.Clerk, read 2026-12-11) links no online records search; Official Public Records by request form. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2013-2026); Courthouse Direct (paid; index from 1881). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48307':
     name: McCulloch County
     deeds:
@@ -1780,10 +2200,40 @@ counties:
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
   '48311':
     name: McMullen County
-    note: "NETR links the County Clerk to http://www.co.mcmullen.tx.us/default.aspx?McMullen_County/County.Clerk (did not load on 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "McMullen County Clerk - Real Property Records search (US Land Records)"
+      url: "https://i2j.uslandrecords.com/TX/McMullen/D/Default.aspx"
+      access: free_search
+      note: "Avenu US Land Records search: the county page reads 'Searching and watermarked document viewing is provided as a free service'; casual printing/downloading $1.00 per page with no registration, or a monthly subscription (read 2026-12-11). Real property index and images from 1840 to current. The county clerk's page (https://www.mcmullencounty.org/county-clerk, read 2026-12-11) links 'Official Public Records' to US Land Records."
+    mortgages:
+      name: "McMullen County Clerk - Real Property Records search (US Land Records)"
+      url: "https://i2j.uslandrecords.com/TX/McMullen/D/Default.aspx"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "McMullen County Clerk - Real Property Records search (US Land Records)"
+      url: "https://i2j.uslandrecords.com/TX/McMullen/D/Default.aspx"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Free official index confirmed on the county's US Land Records page. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48313':
     name: Madison County
-    note: "The County Clerk web page listed by NETR (http://www.co.madison.tx.us/default.aspx?Madison_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
+    deeds:
+      name: "Madison County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://madison.tx.publicsearch.us/"
+      access: free_search
+      note: "Tyler Technologies/Kofile PublicSearch (GovOS Cloud Search) official public records index: search by grantor/grantee, document type, number and recorded date, with a 'certified through' date; landmanlife.com describes PublicSearch as free with no login. *.tx.publicsearch.us returned HTTP 403 to automated fetching on 2026-12-11, so it was not opened. Listed for Madison in landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11); the county clerk's page was not re-read."
+    mortgages:
+      name: "Madison County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://madison.tx.publicsearch.us/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Madison County Clerk - Official Public Records search (PublicSearch)"
+      url: "https://madison.tx.publicsearch.us/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "PublicSearch site listed in a records directory. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48315':
     name: Marion County
     deeds:
@@ -1822,7 +2272,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48319':
     name: Mason County
-    note: "The County Clerk web page listed by NETR (http://www.co.mason.tx.us/default.aspx?Mason_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's current page (https://www.co.mason.tx.us/page/mason.County.Clerk) returned HTTP 404 on 2026-12-11; govdir.com lists no deeds link for Mason; not confirmed. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1970-2024)."
   '48321':
     name: Matagorda County
     deeds:
@@ -1877,7 +2327,22 @@ counties:
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
   '48327':
     name: Menard County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Menard County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.menard.tx.us/page/menard.County.Clerk, read 2026-12-11)."
+    mortgages:
+      name: "Menard County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Menard County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.menard.tx.us/page/menard.County.Clerk, read 2026-12-11). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48329':
     name: Midland County
     deeds:
@@ -1916,7 +2381,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48333':
     name: Mills County
-    note: "The County Clerk web page listed by NETR (https://www.co.mills.tx.us/page/mills.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Mills County Clerk - official records search"
+      url: "https://millscountytx-web.tylerhost.net/web/"
+      access: free_search
+      note: "Tyler EagleWeb/Self-Service recorder search, entered by acknowledging a disclaimer (no account in most counties); image fees vary by county. Not opened: *.tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so the no-login status and fees were not confirmed. Link from the county clerk's page (https://www.millscountytx.gov/page/County.Clerk, read 2026-12-11: 'view and purchase documents', 1998 - present)."
+    mortgages:
+      name: "Mills County Clerk - official records search"
+      url: "https://millscountytx-web.tylerhost.net/web/"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Mills County Clerk - official records search"
+      url: "https://millscountytx-web.tylerhost.net/web/"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records search (Tyler Self-Service) found via the county clerk's page (https://www.millscountytx.gov/page/County.Clerk, read 2026-12-11: 'view and purchase documents', 1998 - present). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48335':
     name: Mitchell County
     deeds:
@@ -1973,7 +2453,22 @@ counties:
     note: "PublicSearch site seen in web search results on 2026-12-11; NETR still lists an older link. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48341':
     name: Moore County
-    note: "The County Clerk web page listed by NETR (http://www.co.moore.tx.us/default.aspx?Moore_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Moore County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.moore.tx.us/page/moore.County.Clerk, read 2026-12-11); the page also links an LGS 'Public Inquiry' page (http://www.lgs-hosted.com/rmtmoorecck.html)."
+    mortgages:
+      name: "Moore County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Moore County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.moore.tx.us/page/moore.County.Clerk, read 2026-12-11); the page also links an LGS 'Public Inquiry' page (http://www.lgs-hosted.com/rmtmoorecck.html). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48343':
     name: Morris County
     deeds:
@@ -1994,7 +2489,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48345':
     name: Motley County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.motley.tx.us/page/motley.County.Clerk, read 2026-12-11) links only an iDocket 'Records Search' (https://idocket.com/homepage2.htm, subscription-based; not stated to cover land records). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48347':
     name: Nacogdoches County
     deeds:
@@ -2033,10 +2528,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48351':
     name: Newton County
-    note: "The County Clerk web page listed by NETR (http://www.co.newton.tx.us/default.aspx?Newton_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Kellpro."
+    note: "The County Clerk's page (https://www.co.newton.tx.us/page/newton.County.Clerk, read 2026-12-11) links records search at https://www.texasonlinerecords.com/tor/ (third party; support via i3 Verticals; it redirected to govrec.com, which showed no terms to automated fetching) and says 'Fees are being reinstated as of May 2021'; whether index searching is free was not confirmed. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1886-2026); Courthouse Direct (paid; index from 1959). District Clerk case management system per the OCA 2025 district clerk directory: Kellpro."
   '48353':
     name: Nolan County
-    note: "The County Clerk web page listed by NETR (http://www.co.nolan.tx.us/default.aspx?Nolan_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Nolan County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.nolan.tx.us/page/nolan.County.Clerk, read 2026-12-11); property records 'searchable from sovereignty and include images'."
+    mortgages:
+      name: "Nolan County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Nolan County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.nolan.tx.us/page/nolan.County.Clerk, read 2026-12-11); property records 'searchable from sovereignty and include images'."
   '48355':
     name: Nueces County
     deeds:
@@ -2057,10 +2567,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48357':
     name: Ochiltree County
-    note: "The County Clerk web page listed by NETR (http://www.co.ochiltree.tx.us/default.aspx?Ochiltree_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    deeds:
+      name: "Ochiltree County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "County Government Records.com (Texas) multi-county recorder portal (Tyler): users must register (registration free) to search the index; most counties charge per image (prices vary by county) or by monthly subscription. The portal's county list (landrecords/countyFAQ.jsp, read 2026-12-11) names Caldwell, Calhoun, Hale, Jasper, Karnes, Lamar, Morris, Ochiltree, Pecos, Stephens, Titus, Van Zandt, Waller and Yoakum."
+    mortgages:
+      name: "Ochiltree County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Ochiltree County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the County Government Records.com portal (free registration). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48359':
     name: Oldham County
-    note: "The County Clerk web page listed by NETR (http://www.co.oldham.tx.us/default.aspx?Oldham_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.oldham.tx.us/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1992-2026); Courthouse Direct (paid; index from 1879). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48361':
     name: Orange County
     deeds:
@@ -2135,13 +2660,43 @@ counties:
     note: "Parker County judicial records search: https://portal-txparker.tylertech.cloud/Portal/ (Tyler portal; access not confirmed). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48369':
     name: Parmer County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    note: "The County Clerk's page (https://parmercounty.texas.gov/?page_id=155, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1910). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48371':
     name: Pecos County
-    note: "The County Clerk web page listed by NETR (http://12.227.48.139/member/countyclerk/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. NETR links the clerk to a 'member' page at http://12.227.48.139/member/countyclerk/ and the County Government Records portal lists Pecos (login, free registration). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Pecos County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "County Government Records.com (Texas) multi-county recorder portal (Tyler): users must register (registration free) to search the index; most counties charge per image (prices vary by county) or by monthly subscription. The portal's county list (landrecords/countyFAQ.jsp, read 2026-12-11) names Caldwell, Calhoun, Hale, Jasper, Karnes, Lamar, Morris, Ochiltree, Pecos, Stephens, Titus, Van Zandt, Waller and Yoakum."
+    mortgages:
+      name: "Pecos County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Pecos County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the County Government Records.com portal (free registration). NETR links the clerk to a 'member' page at http://12.227.48.139/member/countyclerk/ and the County Government Records portal lists Pecos (login, free registration). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48373':
     name: Polk County
-    note: "The County Clerk web page listed by NETR (http://www.co.polk.tx.us/default.aspx?Polk_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Polk County Clerk - online index search"
+      url: "http://polkcountytx.net/nd2/cgindx501.html"
+      access: free_search
+      note: "The county clerk's page (https://www.polktx.gov/306/County-Clerk, read 2026-12-11) links this 'Online Research Website' and publishes a shared public user name and password that 'will allow a free index search' (no personal account); copies by request form ($5 search fee per clerk-performed search). Vendor not named (countyrecordsguide.com: Integrated Data Services). The site returned HTTP 503 to automated fetching on 2026-12-11."
+    mortgages:
+      name: "Polk County Clerk - online index search"
+      url: "http://polkcountytx.net/nd2/cgindx501.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Polk County Clerk - online index search"
+      url: "http://polkcountytx.net/nd2/cgindx501.html"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's own free index search found on the county site. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48375':
     name: Potter County
     deeds:
@@ -2162,10 +2717,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48377':
     name: Presidio County
-    note: "The County Clerk web page listed by NETR (https://www.co.presidio.tx.us/page/presidio.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.presidio.tx.us/page/presidio.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1911-2026); Courthouse Direct (paid; index from 2002)."
   '48379':
     name: Rains County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Rains County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.rains.tx.us/page/rains.County.Clerk, read 2026-12-11); the page does not say which record types the search covers."
+    mortgages:
+      name: "Rains County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Rains County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.rains.tx.us/page/rains.County.Clerk, read 2026-12-11); the page does not say which record types the search covers. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48381':
     name: Randall County
     deeds:
@@ -2186,10 +2756,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48383':
     name: Reagan County
+    deeds:
+      name: "Reagan County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/REATX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site REATX1 listed on idocmarket.com/Sites (read 2026-12-11), as linked from the clerk's page (see county note)."
+    mortgages:
+      name: "Reagan County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/REATX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Reagan County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/REATX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
     note: "No free online recorder index confirmed (clerk page https://www.co.reagan.tx.us/page/reagan.County.District.Clerk read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. The clerk's page links 'Online Property Records' to https://idocmarket.com/ (Tyler idocmarket; terms not confirmed). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48385':
     name: Real County
-    note: "The County Clerk web page listed by NETR (https://www.co.real.tx.us/page/real.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.real.tx.us/page/real.County.Clerk, read 2026-12-11) links no online records search; records by mail. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1994). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48387':
     name: Red River County
     deeds:
@@ -2245,10 +2830,25 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48393':
     name: Roberts County
-    note: "The County Clerk web page listed by NETR (https://www.co.roberts.tx.us/page/roberts.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.roberts.tx.us/page/roberts.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1871-2026); Courthouse Direct (paid; index from 1877)."
   '48395':
     name: Robertson County
-    note: "The County Clerk web page listed by NETR (http://www.co.robertson.tx.us/default.aspx?Robertson_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
+    deeds:
+      name: "Robertson County Clerk - official records search (Texas Land Records)"
+      url: "https://www.texaslandrecords.com/txlr/TxlrApp/index.jsp"
+      access: free_search
+      note: "Texas Land Records (Avenu Insights & Analytics) real property official records search: free search and free watermarked image viewing; $1/page to download or print without an account, or a monthly subscription. Linked as 'Texas Land Records' from the county clerk's page (https://www.co.robertson.tx.us/page/robertson.County.Clerk, read 2026-12-11)."
+    mortgages:
+      name: "Robertson County Clerk - official records search (Texas Land Records)"
+      url: "https://www.texaslandrecords.com/txlr/TxlrApp/index.jsp"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Robertson County Clerk - official records search (Texas Land Records)"
+      url: "https://www.texaslandrecords.com/txlr/TxlrApp/index.jsp"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "Clerk's official records search found on the county site. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48397':
     name: Rockwall County
     deeds:
@@ -2269,7 +2869,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48399':
     name: Runnels County
-    note: "The County Clerk web page listed by NETR (http://www.co.runnels.tx.us/default.aspx?Runnels_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Runnels County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.runnelscounty.org/page/runnels.County.Clerk, read 2026-12-11); property records index and images 1997 to current, index only 1991-1996."
+    mortgages:
+      name: "Runnels County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Runnels County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.runnelscounty.org/page/runnels.County.Clerk, read 2026-12-11); property records index and images 1997 to current, index only 1991-1996. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48401':
     name: Rusk County
     deeds:
@@ -2290,7 +2905,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48403':
     name: Sabine County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    note: "The County Clerk's current page (https://www.co.sabine.tx.us/page/sabine.County.Clerk) returned HTTP 404 on 2026-12-11 and NETR lists no clerk link; not confirmed. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1876-2026); Courthouse Direct (paid; index from 1943). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48405':
     name: San Augustine County
     deeds:
@@ -2346,10 +2961,10 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48411':
     name: San Saba County
-    note: "The County Clerk web page listed by NETR (http://www.co.san-saba.tx.us/default.aspx?San-Saba_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.san-saba.tx.us/page/sansaba.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2020-2022)."
   '48413':
     name: Schleicher County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.schleichercounty.gov/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1992-2026); Courthouse Direct (paid; index from 1885)."
   '48415':
     name: Scurry County
     deeds:
@@ -2370,7 +2985,7 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48417':
     name: Shackelford County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    note: "The County Clerk's page (https://www.shackelfordcounty.org/page/shackelford.County.Clerk.Fees, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1987-2026); Courthouse Direct (paid; index from 1874). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48419':
     name: Shelby County
     note: "No free online recorder index confirmed (clerk page http://cc.co.shelby.tx.us/ read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. The clerk's site mentions Harris Recording Solutions' Aumentum Recorder (vendor only; no public search link found). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
@@ -2411,7 +3026,22 @@ counties:
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
   '48425':
     name: Somervell County
-    note: "The County Clerk web page listed by NETR (http://pa.co.somervell.tx.us/, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    deeds:
+      name: "Somervell County Clerk - official records search"
+      url: "https://somervellcountytx-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Tyler EagleWeb/Self-Service recorder search, entered by acknowledging a disclaimer (no account in most counties); image fees vary by county. Not opened: *.tylerhost.net returned HTTP 403 to automated fetching on 2026-12-11, so the no-login status and fees were not confirmed. Link from the county clerk's page (https://www.somervell.co/178/County-Clerk, read 2026-12-11: 'ONLINE PUBLIC ACCESS SITE')."
+    mortgages:
+      name: "Somervell County Clerk - official records search"
+      url: "https://somervellcountytx-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Somervell County Clerk - official records search"
+      url: "https://somervellcountytx-web.tylerhost.net/web/user/disclaimer"
+      access: free_search
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records search (Tyler Self-Service) found via the county clerk's page (https://www.somervell.co/178/County-Clerk, read 2026-12-11: 'ONLINE PUBLIC ACCESS SITE'). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48427':
     name: Starr County
     deeds:
@@ -2431,19 +3061,64 @@ counties:
       note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
   '48429':
     name: Stephens County
-    note: "The County Clerk web page listed by NETR (http://www.co.stephens.tx.us/default.aspx?Stephens_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    deeds:
+      name: "Stephens County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "County Government Records.com (Texas) multi-county recorder portal (Tyler): users must register (registration free) to search the index; most counties charge per image (prices vary by county) or by monthly subscription. The portal's county list (landrecords/countyFAQ.jsp, read 2026-12-11) names Caldwell, Calhoun, Hale, Jasper, Karnes, Lamar, Morris, Ochiltree, Pecos, Stephens, Titus, Van Zandt, Waller and Yoakum."
+    mortgages:
+      name: "Stephens County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Stephens County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the County Government Records.com portal (free registration). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48431':
     name: Sterling County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.sterlingcotx.gov/page/County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1891-2026); Courthouse Direct (paid; index from 2008)."
   '48433':
     name: Stonewall County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Stonewall County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.stonewallcounty.org/page/stonewall.County.Clerk, read 2026-12-11)."
+    mortgages:
+      name: "Stonewall County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Stonewall County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.stonewallcounty.org/page/stonewall.County.Clerk, read 2026-12-11). District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48435':
     name: Sutton County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
+    deeds:
+      name: "Sutton County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/SUTTX1/Document/Search"
+      access: paid
+      note: "iDoc Market (Tyler) county records site. Its FAQ (read 2026-12-11) says 'A subscription is required to search, view, and print records on iDoc Market' (day passes and subscriptions; prices per county on the Subscribe page; free registration). Some counties offer an index-only 'Basic Search'; not confirmed for this county. County site SUTTX1 listed on idocmarket.com/Sites (read 2026-12-11)."
+    mortgages:
+      name: "Sutton County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/SUTTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Sutton County Clerk - land records (iDoc Market)"
+      url: "https://www.idocmarket.com/SUTTX1/Document/Search"
+      access: paid
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk land records are on iDoc Market (subscription). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48437':
     name: Swisher County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.swisher.tx.us/page/swisher.County.Clerk, read 2026-12-11) links only the clerk's own site (http://www.swisherclerk.com), which showed no land records search (vital records ordering only). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1890). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48439':
     name: Tarrant County
     deeds:
@@ -2482,13 +3157,28 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48443':
     name: Terrell County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.terrell.tx.us/page/terrell.County.Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1924-2026); Courthouse Direct (paid; index from 2009). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48445':
     name: Terry County
-    note: "The County Clerk web page listed by NETR (http://www.co.terry.tx.us/default.aspx?Terry_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
+    deeds:
+      name: "Terry County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.co.terry.tx.us/page/terry.County.Clerk, read 2026-12-11); 'Online Records' 1981-present."
+    mortgages:
+      name: "Terry County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Terry County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.co.terry.tx.us/page/terry.County.Clerk, read 2026-12-11); 'Online Records' 1981-present. District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48447':
     name: Throckmorton County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.throckmortoncounty.org/page/throckmorton.countyclerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); Courthouse Direct (paid; index from 1879)."
   '48449':
     name: Titus County
     deeds:
@@ -2545,10 +3235,10 @@ counties:
     note: "Travis County District Clerk lists online case information at https://www.traviscountytx.gov/district-clerk/online-case-information (not opened). Index data held: parcels only (tx.travis.parcels). District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48455':
     name: Trinity County
-    note: "The County Clerk web page listed by NETR (http://www.co.trinity.tx.us/page/trinity.County.Clerk2, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
+    note: "The County Clerk's page (https://www.co.trinity.tx.us/page/trinity.County.Clerk2, read 2026-12-11) mentions an 'online records site' but links none. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1999-2026). District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48457':
     name: Tyler County
-    note: "The County Clerk web page listed by NETR (https://www.co.tyler.tx.us/page/tyler.County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: NetData."
+    note: "The County Clerk's Official Public Records page (https://www.co.tyler.tx.us/page/tyler.OfficialPublicRecords, read 2026-12-11) links no online search; real property imaging is offered by written request ($30.00/month). Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 2004-2026); Courthouse Direct (paid; index from 2004). District Clerk case management system per the OCA 2025 district clerk directory: NetData."
   '48459':
     name: Upshur County
     deeds:
@@ -2765,7 +3455,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48483':
     name: Wheeler County
-    note: "No clerk link in NETR Online's Texas directory (publicrecords.netronline.com, read 2026-12-11); not checked: search budget. TexasFile (statewide) covers the county's clerk records. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
+    deeds:
+      name: "Wheeler County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.wheelercounty.texas.gov/page/County.Clerk, read 2026-12-11); the page does not say which record types the search covers."
+    mortgages:
+      name: "Wheeler County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Wheeler County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.wheelercounty.texas.gov/page/County.Clerk, read 2026-12-11); the page does not say which record types the search covers. District Clerk case management system per the OCA 2025 district clerk directory: Local Government Solutions (LGS)."
   '48485':
     name: Wichita County
     deeds:
@@ -2804,7 +3509,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: eDoc Technologies."
   '48489':
     name: Willacy County
-    note: "The County Clerk web page listed by NETR (http://www.co.willacy.tx.us/default.aspx?Willacy_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Willacy County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Local Government Solutions (LGS) Online Records Search (one portal for many county offices): per the LGS customer FAQ that counties post, a Guest Login shows the index and image previews free without an account; buying images needs a free registration (5 images, then a county-priced monthly/annual subscription; $0.30 transaction fee). Linked from the County Clerk's own web page (https://www.willacy.gov/page/willacy.County.Clerk, read 2026-12-11) - the page posts an 'LGS Notice and FAQ' next to the real property fee schedule but no direct search link, so the land-record coverage was not confirmed."
+    mortgages:
+      name: "Willacy County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Willacy County Clerk - official records search (LGS)"
+      url: "https://public.lgsonlinesolutions.com/ors.html"
+      access: free_search
+      note: "The LGS portal also carries the office's civil court case index where offered. Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the LGS Online Records Search, linked from the clerk's page (https://www.willacy.gov/page/willacy.County.Clerk, read 2026-12-11) - the page posts an 'LGS Notice and FAQ' next to the real property fee schedule but no direct search link, so the land-record coverage was not confirmed."
   '48491':
     name: Williamson County
     deeds:
@@ -2896,7 +3616,22 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: Odyssey (Tyler Technologies)."
   '48501':
     name: Yoakum County
-    note: "The County Clerk web page listed by NETR (http://www.co.yoakum.tx.us/default.aspx?Yoakum_County/County.Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    deeds:
+      name: "Yoakum County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "County Government Records.com (Texas) multi-county recorder portal (Tyler): users must register (registration free) to search the index; most counties charge per image (prices vary by county) or by monthly subscription. The portal's county list (landrecords/countyFAQ.jsp, read 2026-12-11) names Caldwell, Calhoun, Hale, Jasper, Karnes, Lamar, Morris, Ochiltree, Pecos, Stephens, Titus, Van Zandt, Waller and Yoakum."
+    mortgages:
+      name: "Yoakum County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index as deeds (deeds of trust, releases of lien)."
+    judgments:
+      name: "Yoakum County Clerk - official records search"
+      url: "https://tx.countygovernmentrecords.com/texas/web/"
+      access: login
+      note: "Same county clerk index: abstracts of judgment (the judgment lien on land, Tex. Prop. Code 52.001) are recorded here; the court judgments themselves are with the district/county clerk (statewide re:SearchTX)."
+    note: "County Clerk records are on the County Government Records.com portal (free registration)."
   '48503':
     name: Young County
     note: "No free online recorder index confirmed (clerk page https://www.texasonlinerecords.com/clerk/?office_id=11 read 2026-12-11; see below). TexasFile (statewide) covers the county's clerk records. NETR links the clerk to https://www.texasonlinerecords.com/clerk/?office_id=11 (redirects to govrec.com; terms not shown)."
@@ -2920,4 +3655,4 @@ counties:
     note: "District Clerk case management system per the OCA 2025 district clerk directory: iDocket. iDocket (idocket.com) case lookup is subscription-based (basic access reported as one search per day)."
   '48507':
     name: Zavala County
-    note: "The County Clerk web page listed by NETR (http://www.co.zavala.tx.us/page/County%20Clerk, read 2026-12-11) links no online recorder index; other county sites not checked: search budget. TexasFile (statewide) covers the county's clerk records."
+    note: "The County Clerk's page (https://www.co.zavala.tx.us/page/County%20Clerk, read 2026-12-11) links no online records search. Commercial indexes for the county per landmanlife.com's Texas county records table (as of August 2026, read 2026-12-11): TexasFile (statewide entry; free index with an account); countyrecords.com (halFILE/hal Systems; free sign-up, documents $1.50/page or more; index 1887-2026); Courthouse Direct (paid; index from 1875)."
