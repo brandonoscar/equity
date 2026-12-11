@@ -60,6 +60,11 @@ FACT_TABLES: dict[str, FactTable] = {
             ("geo_type", "geoid", "parent_geoid", "measure", "period_start", "period_end"),
         ),
         FactTable("area_boundary", ("geo_type", "geoid", "vintage")),
+        # V0040: EPA sites and boundaries, NWI wetlands, Census 2010-2020 tract relationship.
+        FactTable("tract_relationship", ("tract_2020", "tract_2010", "relationship_vintage")),
+        FactTable("env_site", ("site_uid",)),
+        FactTable("env_site_boundary", ("boundary_uid",)),
+        FactTable("wetland_area", ("wetland_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),
@@ -208,6 +213,8 @@ OTHER_TABLES: dict[str, str] = {
     "flood_zone_point": "row_id",
     # V0039: the area (census tract, HUD FMR area) a parcel point lies in (equity.area_points).
     "point_in_area": "row_id",
+    # V0040: the NPL site boundary or NWI wetland a parcel point lies in (equity.env_points).
+    "point_in_env_area": "row_id",
 }
 
 
