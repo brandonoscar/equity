@@ -1,0 +1,684 @@
+state: MT
+checked_on: '2026-12-10'
+note: 'Montana has 56 counties. Deeds, mortgages and trust indentures are recorded by each county''s Clerk and Recorder; there is no statewide recorder index. Online indexes are mostly on Tyler Technologies platforms: 22 counties are on iDocMarket (12 with an index-only Basic Search, one of which, Madison, asks for credentials; 10 subscription-only), Yellowstone, Gallatin, Cascade and Lewis and Clark run Tyler EagleWeb, Lake runs Tyler Self-Service (subscription), Missoula runs its own Land Records Research search, and Lincoln a mtcounty.com document search. No county recorder offers a bulk download. Civil money judgments are entered by the clerk of the district court of each county. Under MCA 25-9-301 a judgment, once entered in the judgment docket, is a lien on the debtor''s non-exempt real property (including after-acquired) in that county for 10 years unless satisfied earlier (child-support exception in subsection 3); under MCA 25-9-302 it becomes a lien in another county when a certified copy of the docket transcript is filed with that county''s district court clerk. Judgment liens on land are therefore in the district court records, not the Clerk and Recorder index. Courts: the statewide District Court Public Access Portal (FullCourt Enterprise) lists all 56 district courts (searches run court by court). FREE BULK (ownership, not deeds): the Montana Cadastral parcel database (Montana State Library MSDI, from the Department of Revenue ORION CAMA system; Ravalli, Silver Bow, Missoula, Flathead and Yellowstone maintain their own parcels) is a free no-login download updated monthly: statewide file geodatabase (MTParcels_GDB.zip, about 249 MB), shapefile (MTParcels_SHP.zip, about 518 MB) and CAMA SQL Server Express databases (StatewideCama.zip, about 80 MB), all dated 2026-12-01 at https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/Cadastral/Parcels/Statewide/, plus an ArcGIS REST service (https://gisservice.mt.gov/arcgis/rest/services/msdi_cadastral_map_v1/MapServer/1). Fields include OwnerName, CareOfTaxpayer, owner mailing address, situs address, TotalValue/land/building value, TaxYear, legal description, certificate of survey and acres; no sale, deed or mortgage fields (per the parcel metadata). Its use constraints cite MCA 2-6-1017 (limits on selling or distributing mailing lists built from the data). Worth loading as current owner of record and value, not as deeds. The DOR also has a free one-parcel-at-a-time property search (https://svc.mt.gov/dor/property). County recorder vendors were mapped from NETR Online''s 56 county pages and iDocMarket''s site list; many small county sites returned 403/404/503 or did not resolve on 2026-12-10, so none_found there means no online index was found in those directories, not that the county site was read. Sites that blocked automated fetching (HTTP 403) on 2026-12-10: gallatincountymt-recorder.tylerhost.net, eagle-web.lccountymt.gov, lccountymt.gov, richlandcountymt.documents-on-demand.com, dawsoncountymontana.org, levelset.com; bot-verification pages: parkcounty.org, beaverheadcounty.org.'
+statewide:
+  judgments:
+    name: Montana District Court Public Access Portal (FullCourt Enterprise, all 56 district courts)
+    url: https://dcportal.pubcourts.mt.gov/
+    access: free_search
+    note: 'Run by the Montana Supreme Court Office of Court Administrator; the court selection list showed all 56 county district courts plus the Asbestos Court on 2026-12-10 (a courts.mt.gov page reportedly said ''53 of 56 Courts Converted'' to FCE, so older history may be incomplete in some courts). Searches are court by court, by party name (parties over 18) or case number. The portal rules (https://courts.mt.gov/external/fullcourt/rules/public-access.pdf) give every member of the public the same access ''at no cost'' and list party indexes, new filings, register of actions and calendars; documents themselves are at each courthouse (copy costs by statute). The landing page is titled ''Log In to Public Access Portal'' and has a Log In button; whether a guest search needs an account was not confirmed (no search run). Data refreshed every 24 hours; sealed and youth cases excluded; down nightly 10 p.m. to 7:30 a.m. Described as ''a courtesy, it is not a required statutory service''. Judgment liens on land arise from the district court judgment docket (MCA 25-9-301/302), so this portal is the online pointer to them. No bulk download found. Courts of limited jurisdiction (justice/city courts, including small claims) have a separate portal: https://coljportal.pubcourts.mt.gov/ (their judgments are not land liens unless docketed in district court; mechanism not checked).'
+counties:
+  '30001':
+    name: Beaverhead County
+    deeds:
+      name: Beaverhead County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BEAMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'; the county site (beaverheadcounty.org) showed a bot-verification page to automated fetching on 2026-12-10. No free index or bulk download found.
+    mortgages:
+      name: Beaverhead County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BEAMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'; the county site (beaverheadcounty.org) showed a bot-verification page to automated fetching on 2026-12-10. No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30003':
+    name: Big Horn County
+    deeds:
+      name: Big Horn County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BIGMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). The county Clerk-Recorder page (https://www.bighorncountymt.gov/161/Clerk-Recorder) has an 'iDoc Market' quick link. No free index or bulk download found.
+    mortgages:
+      name: Big Horn County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BIGMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). The county Clerk-Recorder page (https://www.bighorncountymt.gov/161/Clerk-Recorder) has an 'iDoc Market' quick link. No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30005':
+    name: Blaine County
+    deeds:
+      name: Blaine County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. The county Clerk and Recorder page (http://blainecounty-mt.gov/clerk-and-recorder/) says documents recorded since 1973 are available in the courthouse lobby in Chinook (in person); no online search listed; not on iDocMarket's site list (22 Montana counties, checked 2026-12-10).
+    mortgages:
+      name: Blaine County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. The county Clerk and Recorder page (http://blainecounty-mt.gov/clerk-and-recorder/) says documents recorded since 1973 are available in the courthouse lobby in Chinook (in person); no online search listed; not on iDocMarket's site list (22 Montana counties, checked 2026-12-10).
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30007':
+    name: Broadwater County
+    deeds:
+      name: Broadwater County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BROMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    mortgages:
+      name: Broadwater County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=BROMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30009':
+    name: Carbon County
+    deeds:
+      name: Carbon County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/CARMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began 5/4/1995; document images are available from that date to present'' (some certificates of survey and road records back to 1900, in progress). Instrument groups include Deeds and Deed of Trust/Mortgage. No bulk download found.'
+    mortgages:
+      name: Carbon County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/CARMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began 5/4/1995; document images are available from that date to present'' (some certificates of survey and road records back to 1900, in progress). Instrument groups include Deeds and Deed of Trust/Mortgage. No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30011':
+    name: Carter County
+    deeds:
+      name: Carter County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Carter County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30013':
+    name: Cascade County
+    deeds:
+      name: Cascade County Clerk and Recorder - EagleWeb (Tyler Technologies)
+      url: https://cascadecountymt-recorder.tylerhost.net/recorder/web/
+      access: login
+      note: Landing page loaded 2026-12-10 with Register and Login links and a disclaimer ('I AGREE NOT TO USE THE NAMES OBTAINED FROM THIS INDEX TO SOLICIT MAILINGS, HOUSECALLS, OR PHONE CALLS'); it did not say whether a guest/public search exists, so recorded as login. Fees and coverage not stated on the page. No bulk download found.
+    mortgages:
+      name: Cascade County Clerk and Recorder - EagleWeb (Tyler Technologies)
+      url: https://cascadecountymt-recorder.tylerhost.net/recorder/web/
+      access: login
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Landing page loaded 2026-12-10 with Register and Login links and a disclaimer ('I AGREE NOT TO USE THE NAMES OBTAINED FROM THIS INDEX TO SOLICIT MAILINGS, HOUSECALLS, OR PHONE CALLS'); it did not say whether a guest/public search exists, so recorded as login. Fees and coverage not stated on the page. No bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30015':
+    name: Chouteau County
+    deeds:
+      name: Chouteau County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page (http://www.co.chouteau.mt.us/clerk.htm) returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Chouteau County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page (http://www.co.chouteau.mt.us/clerk.htm) returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30017':
+    name: Custer County
+    deeds:
+      name: Custer County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/CUSMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Document imaging goes back to July 1993 and imaging began July 10, 1998.'' No bulk download found.'
+    mortgages:
+      name: Custer County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/CUSMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Document imaging goes back to July 1993 and imaging began July 10, 1998.'' No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30019':
+    name: Daniels County
+    deeds:
+      name: Daniels County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Daniels County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30021':
+    name: Dawson County
+    deeds:
+      name: Dawson County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site (http://www.dawsoncountymontana.org/) returned HTTP 403 to automated fetching on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Dawson County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site (http://www.dawsoncountymontana.org/) returned HTTP 403 to automated fetching on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30023':
+    name: Deer Lodge County
+    deeds:
+      name: Anaconda-Deer Lodge County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=DLMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    mortgages:
+      name: Anaconda-Deer Lodge County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=DLMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    note: 'Consolidated city-county of Anaconda-Deer Lodge. Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30025':
+    name: Fallon County
+    deeds:
+      name: Fallon County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=FALMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). No free index or bulk download found.
+    mortgages:
+      name: Fallon County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=FALMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30027':
+    name: Fergus County
+    deeds:
+      name: Fergus County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=FERMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    mortgages:
+      name: Fergus County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=FERMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30029':
+    name: Flathead County
+    deeds:
+      name: Flathead County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/FLAMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began on 1/1/1984'' and ''Images are available from 1984 to present.'' No bulk download found. The county''s public records page (https://flatheadcounty.gov/department-directory/clerk-and-recorder/public-records) says iDocMarket (1984 on) and its County Record Archives site (https://archives.flatheadcounty.gov/, pre-1984) ''Both require an account and charge access fees''.'
+    mortgages:
+      name: Flathead County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/FLAMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began on 1/1/1984'' and ''Images are available from 1984 to present.'' No bulk download found. The county''s public records page (https://flatheadcounty.gov/department-directory/clerk-and-recorder/public-records) says iDocMarket (1984 on) and its County Record Archives site (https://archives.flatheadcounty.gov/, pre-1984) ''Both require an account and charge access fees''.'
+    note: 'Flathead maintains its own parcel data in the state cadastral (per the MSDI metadata). Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30031':
+    name: Gallatin County
+    deeds:
+      name: Gallatin County Clerk and Recorder - EagleWeb document search (Tyler Technologies)
+      url: https://gallatincountymt-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: 'URL from NETR Online. The portal returned HTTP 403 to automated fetching on 2026-12-10 and the county pages returned 404, so terms come from search-result snippets of county pages: public users click a Public Login button to search; the index covers documents recorded since September 6, 1980; images $2.00 first page and $0.50 each additional page for registered users; a historical-records FTP site costs $100/year. An older host (eagleweb.gallatin.mt.gov) also appears in search results. Free guest search not confirmed directly. No bulk download found.'
+    mortgages:
+      name: Gallatin County Clerk and Recorder - EagleWeb document search (Tyler Technologies)
+      url: https://gallatincountymt-recorder.tylerhost.net/recorder/web/
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). URL from NETR Online. The portal returned HTTP 403 to automated fetching on 2026-12-10 and the county pages returned 404, so terms come from search-result snippets of county pages: public users click a Public Login button to search; the index covers documents recorded since September 6, 1980; images $2.00 first page and $0.50 each additional page for registered users; a historical-records FTP site costs $100/year. An older host (eagleweb.gallatin.mt.gov) also appears in search results. Free guest search not confirmed directly. No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30033':
+    name: Garfield County
+    deeds:
+      name: Garfield County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page (http://garfieldco.us/clerk--recorder.html) returned an error page on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Garfield County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page (http://garfieldco.us/clerk--recorder.html) returned an error page on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30035':
+    name: Glacier County
+    deeds:
+      name: Glacier County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Glacier County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30037':
+    name: Golden Valley County
+    deeds:
+      name: Golden Valley County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Golden Valley County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30039':
+    name: Granite County
+    deeds:
+      name: Granite County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=GRAMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    mortgages:
+      name: Granite County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=GRAMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). NETR Online also lists the recorder as 'By Subscription Only'. No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30041':
+    name: Hill County
+    deeds:
+      name: Hill County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/HILMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began in May 2001''; earlier documents are being indexed and imaged. No bulk download found.'
+    mortgages:
+      name: Hill County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/HILMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began in May 2001''; earlier documents are being indexed and imaged. No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30043':
+    name: Jefferson County
+    deeds:
+      name: Jefferson County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/JEFMT1/Document/Search
+      access: free_search
+      note: Listed with a Basic Search link on iDocMarket's site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county's prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). No coverage dates on the search page; a third-party directory (searchsystems.net) cites a free grantor/grantee index from 1980 or 1990 (conflicting, not confirmed). No bulk download found.
+    mortgages:
+      name: Jefferson County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/JEFMT1/Document/Search
+      access: free_search
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket's site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county's prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). No coverage dates on the search page; a third-party directory (searchsystems.net) cites a free grantor/grantee index from 1980 or 1990 (conflicting, not confirmed). No bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30045':
+    name: Judith Basin County
+    deeds:
+      name: Judith Basin County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Judith Basin County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30047':
+    name: Lake County
+    deeds:
+      name: Lake County Clerk and Recorder - Document Search Land Records (Tyler Self-Service)
+      url: https://lakecountymt-web.tylerhost.net/web/action/ACTIONGROUP72S1
+      access: paid
+      note: Linked from the county Clerk-Recorder page (https://www.lakemt.gov/157/Clerk-Recorder), which says 'Purchase an annual or monthly subscription to access documents' (subscription page https://lakecountymt-web.tylerhost.net/web/subscriptionAction/SUBSCRIPTION89S1). Prices and whether index search is free without a subscription not confirmed. NETR Online lists Lake as 'Website Only' (out of date). No bulk download found.
+    mortgages:
+      name: Lake County Clerk and Recorder - Document Search Land Records (Tyler Self-Service)
+      url: https://lakecountymt-web.tylerhost.net/web/action/ACTIONGROUP72S1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Linked from the county Clerk-Recorder page (https://www.lakemt.gov/157/Clerk-Recorder), which says 'Purchase an annual or monthly subscription to access documents' (subscription page https://lakecountymt-web.tylerhost.net/web/subscriptionAction/SUBSCRIPTION89S1). Prices and whether index search is free without a subscription not confirmed. NETR Online lists Lake as 'Website Only' (out of date). No bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30049':
+    name: Lewis and Clark County
+    deeds:
+      name: Lewis and Clark County Clerk and Recorder - EagleWeb document search (Tyler Technologies)
+      url: https://eagle-web.lccountymt.gov/recorder/web/loginPOST.jsp?guest=true
+      access: free_search
+      note: Guest-login URL as listed by searchsystems.net; NETR Online links https://eagle-web.lccountymt.gov/recorder/web/. eagle-web.lccountymt.gov and lccountymt.gov returned HTTP 403 to automated fetching on 2026-12-10. A search-result snippet of the site says it covers records recorded since January 1, 1865. Guest access, image fees and coverage not confirmed directly. No bulk download found.
+    mortgages:
+      name: Lewis and Clark County Clerk and Recorder - EagleWeb document search (Tyler Technologies)
+      url: https://eagle-web.lccountymt.gov/recorder/web/loginPOST.jsp?guest=true
+      access: free_search
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Guest-login URL as listed by searchsystems.net; NETR Online links https://eagle-web.lccountymt.gov/recorder/web/. eagle-web.lccountymt.gov and lccountymt.gov returned HTTP 403 to automated fetching on 2026-12-10. A search-result snippet of the site says it covers records recorded since January 1, 1865. Guest access, image fees and coverage not confirmed directly. No bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30051':
+    name: Liberty County
+    deeds:
+      name: Liberty County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site (co.liberty.mt.us) did not resolve on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Liberty County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site (co.liberty.mt.us) did not resolve on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30053':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk and Recorder - Document Search (mtcounty.com)
+      url: https://webx.mtcounty.com/bmsrdl.php?customer_id=188&current_app=doc&header_text=Document%20Search&body_include=doc_search_form
+      access: free_search
+      note: Page titled 'Lincoln County | Document Search' loaded 2026-12-10 with a form (document number, grantor, grantee, recording date range, book/page, township/range/section) and no login prompt or fee text; NETR Online lists it as 'By Subscription Only'. Whether results and images are free was not confirmed (no search run). Coverage not stated. No bulk download found.
+    mortgages:
+      name: Lincoln County Clerk and Recorder - Document Search (mtcounty.com)
+      url: https://webx.mtcounty.com/bmsrdl.php?customer_id=188&current_app=doc&header_text=Document%20Search&body_include=doc_search_form
+      access: free_search
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Page titled 'Lincoln County | Document Search' loaded 2026-12-10 with a form (document number, grantor, grantee, recording date range, book/page, township/range/section) and no login prompt or fee text; NETR Online lists it as 'By Subscription Only'. Whether results and images are free was not confirmed (no search run). Coverage not stated. No bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30055':
+    name: McCone County
+    deeds:
+      name: McCone County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: McCone County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30057':
+    name: Madison County
+    deeds:
+      name: Madison County Clerk and Recorder - iDocMarket document search (Tyler Technologies)
+      url: https://www.idocmarket.com/MADMT1/Document/Search
+      access: paid
+      note: Listed with a Basic Search link on iDocMarket's site list, but the search page says 'Users must have a valid username and password to access Document Search site' and to contact the Recorder's Office for credentials; NETR Online lists Madison's online documents as 'By Subscription Only' and the county's Online Documents page (https://madisoncountymt.gov/164/Online-Documents) points to idocmarket.com. Whether credentials are free was not confirmed; recorded here as paid on NETR's listing. Validated through 12/9/2026. No bulk download found.
+    mortgages:
+      name: Madison County Clerk and Recorder - iDocMarket document search (Tyler Technologies)
+      url: https://www.idocmarket.com/MADMT1/Document/Search
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket's site list, but the search page says 'Users must have a valid username and password to access Document Search site' and to contact the Recorder's Office for credentials; NETR Online lists Madison's online documents as 'By Subscription Only' and the county's Online Documents page (https://madisoncountymt.gov/164/Online-Documents) points to idocmarket.com. Whether credentials are free was not confirmed; recorded here as paid on NETR's listing. Validated through 12/9/2026. No bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30059':
+    name: Meagher County
+    deeds:
+      name: Meagher County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site (meaghercounty.mt.gov) did not resolve from this session on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Meagher County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County site (meaghercounty.mt.gov) did not resolve from this session on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30061':
+    name: Mineral County
+    deeds:
+      name: Mineral County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Mineral County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30063':
+    name: Missoula County
+    deeds:
+      name: Missoula County Land Records Research - document search
+      url: https://gis.missoulacounty.us/Research/DOC/ByName
+      access: free_search
+      note: 'County Land Records Research site (https://gis.missoulacounty.us/Research), linked from the county''s property-records page as ''Documents and surveys'': recorded-document search by grantor/grantee name, tax ID, geocode, book/page, legal description or document ID; the name search page loaded with no login or fee shown on 2026-12-10. Whether deeds and mortgages of all years are indexed and whether images are free was not confirmed (no search run). No bulk download found.'
+    mortgages:
+      name: Missoula County Land Records Research - document search
+      url: https://gis.missoulacounty.us/Research/DOC/ByName
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). County Land Records Research site (https://gis.missoulacounty.us/Research), linked from the county''s property-records page as ''Documents and surveys'': recorded-document search by grantor/grantee name, tax ID, geocode, book/page, legal description or document ID; the name search page loaded with no login or fee shown on 2026-12-10. Whether deeds and mortgages of all years are indexed and whether images are free was not confirmed (no search run). No bulk download found.'
+    note: 'Missoula maintains its own parcel data in the state cadastral (per the MSDI metadata). Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30065':
+    name: Musselshell County
+    deeds:
+      name: Musselshell County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Musselshell County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30067':
+    name: Park County
+    deeds:
+      name: Park County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/PARMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began on March 13, 1972'', indexed through 12/8/2026. No bulk download found. The county''s own site (parkcounty.org) showed a bot-verification page to automated fetching on 2026-12-10 and was not read.'
+    mortgages:
+      name: Park County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/PARMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began on March 13, 1972'', indexed through 12/8/2026. No bulk download found. The county''s own site (parkcounty.org) showed a bot-verification page to automated fetching on 2026-12-10 and was not read.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30069':
+    name: Petroleum County
+    deeds:
+      name: Petroleum County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Petroleum County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30071':
+    name: Phillips County
+    deeds:
+      name: Phillips County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Phillips County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30073':
+    name: Pondera County
+    deeds:
+      name: Pondera County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PONMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). No free index or bulk download found.
+    mortgages:
+      name: Pondera County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=PONMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30075':
+    name: Powder River County
+    deeds:
+      name: Powder River County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Powder River County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR returned HTTP 404 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30077':
+    name: Powell County
+    deeds:
+      name: Powell County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR's only online link for Powell is the Tyler iTax tax site (https://itax.tylertech.com/PowellMT/), not recorded documents; the county home page (https://www.powellcountymt.gov/) shows no recorded-document search. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Powell County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR's only online link for Powell is the Tyler iTax tax site (https://itax.tylertech.com/PowellMT/), not recorded documents; the county home page (https://www.powellcountymt.gov/) shows no recorded-document search. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30079':
+    name: Prairie County
+    deeds:
+      name: Prairie County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR redirects to an unrelated site. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Prairie County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page listed by NETR redirects to an unrelated site. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30081':
+    name: Ravalli County
+    deeds:
+      name: Ravalli County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/RAVMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). No coverage dates on the search page (''Validated Through: 12/8/2026''). No bulk download found. Linked as ''Document Search Online'' from the county Clerk and Recorder page (http://ravallicounty.gov/129/Clerk-Recorder).'
+    mortgages:
+      name: Ravalli County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/RAVMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). No coverage dates on the search page (''Validated Through: 12/8/2026''). No bulk download found. Linked as ''Document Search Online'' from the county Clerk and Recorder page (http://ravallicounty.gov/129/Clerk-Recorder).'
+    note: 'Ravalli maintains its own parcel data in the state cadastral (per the MSDI metadata). Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30083':
+    name: Richland County
+    deeds:
+      name: Richland County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. The county Clerk and Recorder page (https://www.richland.org/clerk--recorder.html) lists no recorded-document search; its 'Documents' link goes to richlandcountymt.documents-on-demand.com, which returned HTTP 403 to automated fetching on 2026-12-10 (the same host serves vital-record order forms; whether it offers land records not confirmed). Not on iDocMarket's site list (22 Montana counties, checked 2026-12-10).
+    mortgages:
+      name: Richland County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. The county Clerk and Recorder page (https://www.richland.org/clerk--recorder.html) lists no recorded-document search; its 'Documents' link goes to richlandcountymt.documents-on-demand.com, which returned HTTP 403 to automated fetching on 2026-12-10 (the same host serves vital-record order forms; whether it offers land records not confirmed). Not on iDocMarket's site list (22 Montana counties, checked 2026-12-10).
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30085':
+    name: Roosevelt County
+    deeds:
+      name: Roosevelt County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page (https://www.rooseveltcountymt.gov/clerk-and-recorder/) returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Roosevelt County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page (https://www.rooseveltcountymt.gov/clerk-and-recorder/) returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30087':
+    name: Rosebud County
+    deeds:
+      name: Rosebud County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/ROSMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Generally, all documents from 1950 to Present are indexed''; all books imaged but not all indexed. No bulk download found.'
+    mortgages:
+      name: Rosebud County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/ROSMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Generally, all documents from 1950 to Present are indexed''; all books imaged but not all indexed. No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30089':
+    name: Sanders County
+    deeds:
+      name: Sanders County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/SANMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began in 1990''; earlier documents being indexed and imaged. The county home page (http://www.sanderscounty.gov/) links iDocMarket as ''Legal Document Search''. No bulk download found.'
+    mortgages:
+      name: Sanders County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/SANMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began in 1990''; earlier documents being indexed and imaged. The county home page (http://www.sanderscounty.gov/) links iDocMarket as ''Legal Document Search''. No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30091':
+    name: Sheridan County
+    deeds:
+      name: Sheridan County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Sheridan County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30093':
+    name: Silver Bow County
+    deeds:
+      name: Butte-Silver Bow County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/BUTMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began October of 1990. Images are available starting in February 2009 to present.'' No bulk download found.'
+    mortgages:
+      name: Butte-Silver Bow County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/BUTMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began October of 1990. Images are available starting in February 2009 to present.'' No bulk download found.'
+    note: 'Consolidated city-county of Butte-Silver Bow; its Clerk and Recorder page (https://www.bsbmt.gov/155/Clerk-Recorder) points to iDocMarket for online records. Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30095':
+    name: Stillwater County
+    deeds:
+      name: Stillwater County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Stillwater County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). County page returned HTTP 503 on 2026-12-10. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30097':
+    name: Sweet Grass County
+    deeds:
+      name: Sweet Grass County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/SWEMT1/Document/Search
+      access: free_search
+      note: 'Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began 9/1/2000. Images available from 9/1/2000.'' No bulk download found.'
+    mortgages:
+      name: Sweet Grass County Clerk and Recorder - iDocMarket Basic Search (Tyler Technologies)
+      url: https://www.idocmarket.com/SWEMT1/Document/Search
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed with a Basic Search link on iDocMarket''s site list. Per the iDocMarket FAQ, Basic Search is index-only searching without document images; viewing/printing images needs a paid pass (the Carbon County subscribe page showed $5/hour, $15/day, $50/month, $480/year, prints $0.15/page; this county''s prices not checked). The search form loaded without signing in, but whether a search runs without an account was not confirmed (no search was run). Search page: ''Computer indexing began 9/1/2000. Images available from 9/1/2000.'' No bulk download found.'
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30099':
+    name: Teton County
+    deeds:
+      name: Teton County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=TETMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). The county Clerk and Recorder page (https://tetoncomt.org/clerk-recorder-elections/) points to idocmarket.com and says 'Not all records are available just yet'. No free index or bulk download found.
+    mortgages:
+      name: Teton County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=TETMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). The county Clerk and Recorder page (https://tetoncomt.org/clerk-recorder-elections/) points to idocmarket.com and says 'Not all records are available just yet'. No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30101':
+    name: Toole County
+    deeds:
+      name: Toole County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=TOOMT1
+      access: paid
+      note: Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). No free index or bulk download found.
+    mortgages:
+      name: Toole County Clerk and Recorder - iDocMarket (Tyler Technologies), subscription
+      url: https://www.idocmarket.com/Subscription/Subscribe?county=TOOMT1
+      access: paid
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Listed on iDocMarket's site list with a Subscribe link and no Basic Search; per the iDocMarket FAQ a subscription is required to search, view and print unless the county offers Basic Search. Prices for this county not checked (Carbon County's page showed $5/hour to $480/year). No free index or bulk download found.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30103':
+    name: Treasure County
+    deeds:
+      name: Treasure County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Treasure County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30105':
+    name: Valley County
+    deeds:
+      name: Valley County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. The county Clerk-Recorder page (https://www.valleycountymt.gov/1250/Clerk-Recorder-Superintendent-of-Schools) lists no online recorded-document search (only a link to the state cadastral); not on iDocMarket's site list (22 Montana counties, checked 2026-12-10).
+    mortgages:
+      name: Valley County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. The county Clerk-Recorder page (https://www.valleycountymt.gov/1250/Clerk-Recorder-Superintendent-of-Schools) lists no online recorded-document search (only a link to the state cadastral); not on iDocMarket's site list (22 Montana counties, checked 2026-12-10).
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30107':
+    name: Wheatland County
+    deeds:
+      name: Wheatland County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Wheatland County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30109':
+    name: Wibaux County
+    deeds:
+      name: Wibaux County Clerk and Recorder
+      access: none_found
+      note: No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    mortgages:
+      name: Wibaux County Clerk and Recorder
+      access: none_found
+      note: Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). No online index of recorded documents found. NETR Online county page (publicrecords.netronline.com, checked 2026-12-10) lists the recorder as 'Website Only' or with no link, and the county is not on iDocMarket's site list (22 Montana counties, checked 2026-12-10). NETR lists no recorder URL; county site not fetched. Copies by request to the county Clerk and Recorder.
+    note: 'Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
+  '30111':
+    name: Yellowstone County
+    deeds:
+      name: Yellowstone County Clerk and Recorder - EagleWeb document search (Tyler Technologies)
+      url: https://crdocs.yellowstonecountymt.gov/recorder/web/
+      access: free_search
+      note: 'Landing page loaded 2026-12-10: ''Searching the index is free'' after acknowledging a disclaimer; full-resolution images cost $2.00 for the first page and $0.25 each additional page (registration needed to buy), or a $100/year subscription for unlimited searching and image view/print. The county may limit or suspend access for excessive use. Index start date not stated. No bulk download found.'
+    mortgages:
+      name: Yellowstone County Clerk and Recorder - EagleWeb document search (Tyler Technologies)
+      url: https://crdocs.yellowstonecountymt.gov/recorder/web/
+      access: free_search
+      note: 'Same Clerk and Recorder index as deeds (mortgages are recorded with the Clerk and Recorder). Landing page loaded 2026-12-10: ''Searching the index is free'' after acknowledging a disclaimer; full-resolution images cost $2.00 for the first page and $0.25 each additional page (registration needed to buy), or a $100/year subscription for unlimited searching and image view/print. The county may limit or suspend access for excessive use. Index start date not stated. No bulk download found.'
+    note: 'Yellowstone maintains its own parcel data in the state cadastral (per the MSDI metadata). Judgment liens in Montana are not recorded with the Clerk and Recorder: under MCA 25-9-301 a docketed judgment is a lien on the debtor''s non-exempt real property in the county where it is docketed, and under MCA 25-9-302 in another county once a certified copy of the docket transcript is filed with that county''s clerk of district court; see the statewide district court portal.'
