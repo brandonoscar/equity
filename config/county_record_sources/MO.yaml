@@ -1,0 +1,1176 @@
+state: MO
+checked_on: 2026-12-10
+note: "Missouri has 114 counties plus the independent City of St. Louis (115 recording jurisdictions), each with an elected Recorder of Deeds (in some small counties the circuit clerk is ex officio recorder) who records deeds, deeds of trust (the usual mortgage instrument), releases and liens; there is no statewide land-records index. Most counties sell online access through a vendor: 67 counties run an iCounty iRecord portal (<county>mo.icounty.com; 60 give a free account with index search and charge for images, 7 require a paid subscription to search), 23 have a Fidlar county host (15 confirmed on Tapestry pay-per-search / Laredo subscription, St. Louis City with a free Fidlar Direct Search, 7 not confirmed), a few use Software Finesse SFFlexSuite or Tyler iDoc Market (paid), and Jackson County runs its own free Aumentum search. Vendor membership was found by checking each county's iCounty and Fidlar host names on 2026-12-10 plus county recorder pages; counties with no portal found and an unreachable county site are noted per county. No free bulk download of recorded documents was found for any county (Greene County sells a 'Subscribers' Download' of raw data; price unknown). Civil judgments: all circuit courts are on Missouri Case.net (statewide below). Under RSMo 511.350 a circuit-court judgment is a lien on the debtor's real estate in the county where the court sits (associate-division judgments only once filed with the circuit clerk; small-claims and municipal judgments are not liens); under RSMo 511.440 it becomes a lien in another county when a transcript is filed with that county's circuit clerk. Judgment liens are therefore in the circuit clerks' records (Case.net), not the recorders' indexes."
+statewide:
+  judgments:
+    name: "Missouri Case.net (Missouri Judiciary, all circuit courts)"
+    url: "https://www.courts.mo.gov/casenet/"
+    access: free_search
+    note: "Statewide case-information portal for the circuit courts (all 46 circuits, including St. Louis City and St. Louis County); search by litigant name, case number or filing date. The Missouri Courts 'Logon Help' page (seen as a search snippet) says public users do not have to log on to make inquiries and view public cases. Court Operating Rule 2 lists the public electronic indexes as case number, file date, party name, calendar date and 'Judgment Against'. Case.net states its information is not an official court record. Documents: remote public access only for documents filed on or after 2023-07-01, phased in by circuit; earlier documents only on courthouse public-access terminals. courts.mo.gov returned HTTP 403 to every automated fetch on 2026-12-10 (Case.net and the courts' info pages), so coverage, captcha and terms of use were NOT read directly; facts above come from search-result snippets of courts.mo.gov pages. No public bulk download or data API was found (data requests would go to the Office of State Courts Administrator; not confirmed)."
+counties:
+  "29001":
+    name: Adair County
+    note: "A Fidlar county host exists (https://moadair.fidlar.com/MOAdair/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder site showed only a 'request is being verified' page to automated fetching. Land-records access not confirmed, so no kind entry."
+  "29003":
+    name: Andrew County
+    deeds:
+      name: "Andrew County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://andrewmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Andrew County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://andrewmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29005":
+    name: Atchison County
+    note: "County recorder site (atchisoncountyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29007":
+    name: Audrain County
+    deeds:
+      name: "Audrain County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County Recorder page (read 2026-12-10) links Tapestry; land records in the office back to 1837, online range not stated."
+    mortgages:
+      name: "Audrain County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29009":
+    name: Barry County
+    deeds:
+      name: "Barry County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://barrymo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Barry County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://barrymo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29011":
+    name: Barton County
+    deeds:
+      name: "Barton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://bartonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Barton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://bartonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29013":
+    name: Bates County
+    deeds:
+      name: "Bates County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://batesmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Bates County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://batesmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29015":
+    name: Benton County
+    deeds:
+      name: "Benton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://bentonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Benton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://bentonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29017":
+    name: Bollinger County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29019":
+    name: Boone County
+    deeds:
+      name: "Boone County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://boonemo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) includes image preview; copies about $1.00/page; optional paid day/monthly subscriptions. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Boone County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://boonemo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County page (read 2026-12-10): searching and viewing a protected image is free for registered users (accounts made before 2023-09-01 must re-register); index 1965 to present plus images of handwritten index books 1821-1965; subscription needed for pre-1965 documents; copies paid."
+  "29021":
+    name: Buchanan County
+    deeds:
+      name: "Buchanan County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://buchananmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Buchanan County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://buchananmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29023":
+    name: Butler County
+    deeds:
+      name: "Butler County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10) links Tapestry via landrecords.com; computerized real estate index from 1970."
+    mortgages:
+      name: "Butler County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29025":
+    name: Caldwell County
+    deeds:
+      name: "Caldwell County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://caldwellmo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($10/day). No bulk download offered."
+    mortgages:
+      name: "Caldwell County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://caldwellmo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "Caldwell is also listed on Tyler's iDoc Market (https://www.idocmarket.com/, paid day pass/subscription); which system is current was not confirmed."
+  "29027":
+    name: Callaway County
+    deeds:
+      name: "Callaway County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://callawaymo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Callaway County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://callawaymo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29029":
+    name: Camden County
+    deeds:
+      name: "Camden County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://camdenmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Camden County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://camdenmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29031":
+    name: Cape Girardeau County
+    note: "A Fidlar county host exists (https://mocapegirardeau.fidlar.com/MOCapeGirardeau/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned no content to automated fetching. Land-records access not confirmed, so no kind entry."
+  "29033":
+    name: Carroll County
+    deeds:
+      name: "Carroll County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://carrollmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Carroll County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://carrollmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29035":
+    name: Carter County
+    deeds:
+      name: "Carter County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Tyler Technologies iDoc Market. Its home page (read 2026-12-10) says users register free, then buy a county Day Pass or subscription for unlimited searches and pay per print; Missouri counties listed there on 2026-12-10: Caldwell, Carter, Holt. No free search or bulk download found."
+    mortgages:
+      name: "Carter County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29037":
+    name: Cass County
+    deeds:
+      name: "Cass County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://cassmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: the only tier is a free 'Registered User' ($0.00, account required) with image preview, $0.00/doc and 50 downloads included; the county's own page says it can be searched for free with registration. Index search not tried (needs an account). No bulk download offered."
+    mortgages:
+      name: "Cass County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://cassmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29039":
+    name: Cedar County
+    deeds:
+      name: "Cedar County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://cedarmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Cedar County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://cedarmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29041":
+    name: Chariton County
+    deeds:
+      name: "Chariton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://charitonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Chariton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://charitonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29043":
+    name: Christian County
+    deeds:
+      name: "Christian County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://christianmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Christian County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://christianmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "Third-party directory (searchsystems.net) also lists the Christian County iCounty portal with free registration (no preview) and paid plans, matching the portal."
+  "29045":
+    name: Clark County
+    deeds:
+      name: "Clark County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://clarkmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Clark County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://clarkmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29047":
+    name: Clay County
+    deeds:
+      name: "Clay County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://claymo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) includes image preview; copies about $1.00/page; optional paid day/monthly subscriptions. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Clay County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://claymo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County page (read 2026-12-10): registration required; searching and viewing images free, copies paid; online records from 1968, imaging from August 1999; name index only (no address search)."
+  "29049":
+    name: Clinton County
+    deeds:
+      name: "Clinton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://clintonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Clinton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://clintonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29051":
+    name: Cole County
+    deeds:
+      name: "Cole County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://colemo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($10/day). No bulk download offered."
+    mortgages:
+      name: "Cole County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://colemo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29053":
+    name: Cooper County
+    deeds:
+      name: "Cooper County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10) describes Tapestry as 'online, pay per search for land records'; the office does not do title or lien searches."
+    mortgages:
+      name: "Cooper County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29055":
+    name: Crawford County
+    deeds:
+      name: "Crawford County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://crawfordmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Crawford County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://crawfordmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29057":
+    name: Dade County
+    deeds:
+      name: "Dade County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dademo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Dade County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dademo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29059":
+    name: Dallas County
+    deeds:
+      name: "Dallas County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dallasmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Dallas County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dallasmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29061":
+    name: Daviess County
+    deeds:
+      name: "Daviess County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://daviessmo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($20/day). No bulk download offered."
+    mortgages:
+      name: "Daviess County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://daviessmo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29063":
+    name: DeKalb County
+    deeds:
+      name: "DeKalb County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dekalbmo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($15/day). No bulk download offered."
+    mortgages:
+      name: "DeKalb County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dekalbmo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County Recorder page (read 2026-12-10): real estate indexed images 1977 to current; tax liens indexed 1997 on; free Deed Watch alerts."
+  "29065":
+    name: Dent County
+    deeds:
+      name: "Dent County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dentmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Dent County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dentmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29067":
+    name: Douglas County
+    deeds:
+      name: "Douglas County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://douglasmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Douglas County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://douglasmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29069":
+    name: Dunklin County
+    deeds:
+      name: "Dunklin County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dunklinmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Dunklin County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://dunklinmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29071":
+    name: Franklin County
+    deeds:
+      name: "Franklin County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County Land Records page (read 2026-12-10): Tapestry EON with records back to 1865; Laredo download tool by subscription form returned to the Recorder."
+    mortgages:
+      name: "Franklin County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29073":
+    name: Gasconade County
+    note: "A Fidlar county host exists (https://mogasconade.fidlar.com/MOGasconade/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county page fetched returned no content. Land-records access not confirmed, so no kind entry."
+  "29075":
+    name: Gentry County
+    note: "County recorder site (gentrycountyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29077":
+    name: Greene County
+    deeds:
+      name: "Greene County Recorder of Deeds - Real Estate Search"
+      url: "https://greenecountymo.gov/recorder/real_estate_search/legal.php"
+      access: free_search
+      note: "The Recorder's menu lists Real Estate Search, Tax Lien Search, Marriage License Search and 'Subscribers' Download'. The Real Estate Search page showed only a 'Human Verification' gate to automated fetching on 2026-12-10 (not passed), so fields, free status and images are NOT confirmed from the search itself; third-party directories describe it as a free search by document number, name, type or book/page. The Recorder's FAQ says the Subscribers' Download is 'a subscription service which allows downloading of raw data' (no images); price and contents not stated - a possible paid bulk source worth asking the Recorder about."
+    mortgages:
+      name: "Greene County Recorder of Deeds - Real Estate Search"
+      url: "https://greenecountymo.gov/recorder/real_estate_search/legal.php"
+      access: free_search
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "Real estate search sits behind a human-verification (captcha) gate."
+  "29079":
+    name: Grundy County
+    note: "County recorder page listed by the Missouri Recorders' Association returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29081":
+    name: Harrison County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29083":
+    name: Henry County
+    deeds:
+      name: "Henry County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://henrymo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Henry County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://henrymo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29085":
+    name: Hickory County
+    deeds:
+      name: "Hickory County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://hickorymo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Hickory County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://hickorymo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29087":
+    name: Holt County
+    deeds:
+      name: "Holt County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Tyler Technologies iDoc Market. Its home page (read 2026-12-10) says users register free, then buy a county Day Pass or subscription for unlimited searches and pay per print; Missouri counties listed there on 2026-12-10: Caldwell, Carter, Holt. No free search or bulk download found."
+    mortgages:
+      name: "Holt County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29089":
+    name: Howard County
+    deeds:
+      name: "Howard County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://howardmo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($10/day). No bulk download offered."
+    mortgages:
+      name: "Howard County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://howardmo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29091":
+    name: Howell County
+    deeds:
+      name: "Howell County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://howellmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Howell County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://howellmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29093":
+    name: Iron County
+    deeds:
+      name: "Iron County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal. The portal page (read 2026-12-10) says new users must create an account and join a county user group for paid credit-card access (time passes or per-page passes) or monthly/annual subscriptions; prices set by the county. Iron County page: public pay-per-use pass $30/hour or $70/3 hours plus $2 fee; subscriber groups (print images, batch download images) by application to the Recorder; images of real estate documents still being completed. No free search found."
+    mortgages:
+      name: "Iron County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29095":
+    name: Jackson County
+    deeds:
+      name: "Jackson County Recorder of Deeds - Official Public Records search (Aumentum)"
+      url: "https://aumentumweb.jacksongov.org/"
+      access: free_search
+      note: "County page 'Searching Documents Online' (read 2026-12-10): 'All online documents are available, free of charge for viewing and printing'; cookie-enabled browser needed, no login mentioned. Online records from the early 1960s, plats from 1826; over 90% land documents (deeds, deeds of trust, assignments, releases, liens) plus judgments, affidavits and others. One search at a time; no bulk download or data subscription found."
+    mortgages:
+      name: "Jackson County Recorder of Deeds - Official Public Records search (Aumentum)"
+      url: "https://aumentumweb.jacksongov.org/"
+      access: free_search
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "Two recording offices (Kansas City and Independence) share one index. Recorded judgments appear in the recorder index, but judgment liens arise from the circuit court docket (see statewide)."
+  "29097":
+    name: Jasper County
+    deeds:
+      name: "Jasper County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://jaspermo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Jasper County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://jaspermo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29099":
+    name: Jefferson County
+    deeds:
+      name: "Jefferson County Recorder of Deeds - Tapestry pay-per-search (landrecords.net), Laredo subscription, Cott RecordHub"
+      url: "http://www.landrecords.net/"
+      access: paid
+      note: "County FAQ (read 2026-12-10) lists three online options, all paid: landrecords.net pay per search ($8.95 per search plus $1/page, recommended for minimal searches); Fidlar Laredo subscription (several plans, signed user agreement, April 1985 to present); Cott Systems RecordHub subscription (https://recordhub.cottsystems.com/, March 1985 back to 1817). No free search or bulk download found."
+    mortgages:
+      name: "Jefferson County Recorder of Deeds - Tapestry pay-per-search (landrecords.net), Laredo subscription, Cott RecordHub"
+      url: "http://www.landrecords.net/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29101":
+    name: Johnson County
+    deeds:
+      name: "Johnson County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://johnsonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Johnson County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://johnsonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29103":
+    name: Knox County
+    deeds:
+      name: "Knox County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://knoxmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Knox County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://knoxmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29105":
+    name: Laclede County
+    deeds:
+      name: "Laclede County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lacledemo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Laclede County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lacledemo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29107":
+    name: Lafayette County
+    deeds:
+      name: "Lafayette County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County 'Online Access' page (read 2026-12-10): Tapestry EON pay-as-you-go, Laredo Anywhere monthly subscription; land records online back to January 1990; no free online search mentioned."
+    mortgages:
+      name: "Lafayette County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29109":
+    name: Lawrence County
+    deeds:
+      name: "Lawrence County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lawrencemo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Lawrence County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lawrencemo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29111":
+    name: Lewis County
+    deeds:
+      name: "Lewis County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lewismo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Lewis County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lewismo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29113":
+    name: Lincoln County
+    deeds:
+      name: "Lincoln County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lincolnmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Lincoln County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://lincolnmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29115":
+    name: Linn County
+    note: "A Fidlar county host exists (https://molinn.fidlar.com/MOLinn/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the guessed county site did not resolve. Land-records access not confirmed, so no kind entry."
+  "29117":
+    name: Livingston County
+    deeds:
+      name: "Livingston County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://livingstonmo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($10/day). No bulk download offered."
+    mortgages:
+      name: "Livingston County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://livingstonmo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29119":
+    name: McDonald County
+    deeds:
+      name: "McDonald County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://mcdonaldmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "McDonald County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://mcdonaldmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29121":
+    name: Macon County
+    deeds:
+      name: "Macon County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10) links Laredo and Tapestry (landrecords.com); terms not stated."
+    mortgages:
+      name: "Macon County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29123":
+    name: Madison County
+    note: "County office index page returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29125":
+    name: Maries County
+    deeds:
+      name: "Maries County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://mariesmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Maries County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://mariesmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29127":
+    name: Marion County
+    note: "A Fidlar county host exists (https://momarion.fidlar.com/MOMarion/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned HTTP 503. Land-records access not confirmed, so no kind entry."
+  "29129":
+    name: Mercer County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29131":
+    name: Miller County
+    deeds:
+      name: "Miller County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://millermo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Miller County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://millermo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29133":
+    name: Mississippi County
+    deeds:
+      name: "Mississippi County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10): Tapestry remote search and Laredo Anywhere subscription (agreement required); fees not stated."
+    mortgages:
+      name: "Mississippi County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29135":
+    name: Moniteau County
+    deeds:
+      name: "Moniteau County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://moniteaumo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Moniteau County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://moniteaumo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29137":
+    name: Monroe County
+    note: "A Fidlar county host exists (https://momonroe.fidlar.com/MOMonroe/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching. Land-records access not confirmed, so no kind entry."
+  "29139":
+    name: Montgomery County
+    note: "The guessed county domain (montgomerycountymo.org) serves an unrelated blog; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29141":
+    name: Morgan County
+    deeds:
+      name: "Morgan County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://morganmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Morgan County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://morganmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County page: items recorded from January 1990 searchable; 1956-1990 deed images online but not indexed (book/page from the office index)."
+  "29143":
+    name: New Madrid County
+    deeds:
+      name: "New Madrid County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://newmadridmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "New Madrid County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://newmadridmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29145":
+    name: Newton County
+    deeds:
+      name: "Newton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://newtonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Newton County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://newtonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29147":
+    name: Nodaway County
+    deeds:
+      name: "Nodaway County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://nodawaymo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Nodaway County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://nodawaymo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29149":
+    name: Oregon County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29151":
+    name: Osage County
+    deeds:
+      name: "Osage County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://osagemo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Osage County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://osagemo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29153":
+    name: Ozark County
+    deeds:
+      name: "Ozark County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://ozarkmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Ozark County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://ozarkmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29155":
+    name: Pemiscot County
+    note: "County recorder page returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29157":
+    name: Perry County
+    deeds:
+      name: "Perry County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10): Tapestry 'for occasional users / pay as you go' (landrecords.net), Laredo 'monthly subscription available'."
+    mortgages:
+      name: "Perry County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29159":
+    name: Pettis County
+    deeds:
+      name: "Pettis County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10): Tapestry land records 1983 to present; Laredo subscription. The page also links a free 'Online Index Book' search on Cott Systems RecordHub (https://recordhub.cottsystems.com) covering 1833-1994 index books only (historical, not current records)."
+    mortgages:
+      name: "Pettis County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29161":
+    name: Phelps County
+    deeds:
+      name: "Phelps County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10) links 'Tapestry Public Online Search'; free/paid not stated there."
+    mortgages:
+      name: "Phelps County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29163":
+    name: Pike County
+    deeds:
+      name: "Pike County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal. The portal page (read 2026-12-10) says new users must create an account and join a county user group for paid credit-card access (time passes or per-page passes) or monthly/annual subscriptions; prices set by the county. Pike County page: one-time sign-up required; printing images $7.00 per 15-minute pass or $25.00 per hour plus $1.95 fee; subscriptions by application. Deeds indexed with images from January 1995; older real estate records indexed from March 1902 with some images. Whether index search itself is free not stated."
+    mortgages:
+      name: "Pike County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29165":
+    name: Platte County
+    deeds:
+      name: "Platte County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://plattemo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) includes image preview; copies about $1.00/page; optional paid day/monthly subscriptions. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Platte County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://plattemo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29167":
+    name: Polk County
+    deeds:
+      name: "Polk County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://polkmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Polk County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://polkmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29169":
+    name: Pulaski County
+    deeds:
+      name: "Pulaski County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://pulaskimo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Pulaski County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://pulaskimo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29171":
+    name: Putnam County
+    deeds:
+      name: "Putnam County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://putnammo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Putnam County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://putnammo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29173":
+    name: Ralls County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29175":
+    name: Randolph County
+    deeds:
+      name: "Randolph County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://randolphmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Randolph County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://randolphmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29177":
+    name: Ray County
+    deeds:
+      name: "Ray County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://raymo.icounty.com/"
+      access: paid
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10 says 'A subscription is required to search' this county: no free tier; plans start at a paid single-day subscription ($10/day). No bulk download offered."
+    mortgages:
+      name: "Ray County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://raymo.icounty.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29179":
+    name: Reynolds County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29181":
+    name: Ripley County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29183":
+    name: St. Charles County
+    deeds:
+      name: "St. Charles County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. The county Recorder page (read 2026-12-10) links 'Online Public Research' to Tapestry EON; free/paid not stated there."
+    mortgages:
+      name: "St. Charles County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/TapestryEON/TapestryEON.WebSite/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County uses Fidlar (county host mostcharles.fidlar.com, Apex vital-records portal)."
+  "29185":
+    name: St. Clair County
+    deeds:
+      name: "St. Clair County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://stclairmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "St. Clair County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://stclairmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29186":
+    name: Ste. Genevieve County
+    deeds:
+      name: "Ste. Genevieve County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Tyler Technologies iDoc Market. Its home page (read 2026-12-10) says users register free, then buy a county Day Pass or subscription for unlimited searches and pay per print; Missouri counties listed there on 2026-12-10: Caldwell, Carter, Holt. The county Recorder page (read 2026-12-10) points to idocmarket.com 'to search & view records on line' (Tyler Identity account; viewing images requires a subscription fee); indexed records and images back to 1896. Ste. Genevieve was not in iDoc Market's Missouri list on 2026-12-10, so the current arrangement is not confirmed."
+    mortgages:
+      name: "Ste. Genevieve County Recorder of Deeds - iDoc Market (Tyler Technologies)"
+      url: "https://www.idocmarket.com/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29187":
+    name: St. Francois County
+    deeds:
+      name: "St. Francois County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10): all deed index books and all recorded documents are online through Tapestry ('Land Records Search'); Laredo subscription on request."
+    mortgages:
+      name: "St. Francois County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29189":
+    name: St. Louis County
+    note: "St. Louis County Recorder of Deeds (Clayton). The county site stlouiscountymo.gov returned HTTP 403 to automated fetching on 2026-12-10 and was not tried another way; online search access not confirmed (not checked further: search budget). Judgments: 21st Judicial Circuit, on Case.net (statewide)."
+  "29195":
+    name: Saline County
+    deeds:
+      name: "Saline County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County Recorder page (read 2026-12-10): Tapestry pay-as-you-go by credit card, Laredo monthly subscription; online land records back to 1958."
+    mortgages:
+      name: "Saline County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29197":
+    name: Schuyler County
+    deeds:
+      name: "Schuyler County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://schuylermo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Schuyler County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://schuylermo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29199":
+    name: Scotland County
+    deeds:
+      name: "Scotland County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://scotlandmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Scotland County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://scotlandmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29201":
+    name: Scott County
+    deeds:
+      name: "Scott County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://scottmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Scott County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://scottmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29203":
+    name: Shannon County
+    deeds:
+      name: "Shannon County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://shannonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Shannon County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://shannonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County web page is titled Circuit Clerk-Recorder (one office); it returned HTTP 403 to automated fetching on 2026-12-10."
+  "29205":
+    name: Shelby County
+    note: "County recorder site (shelbyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29207":
+    name: Stoddard County
+    deeds:
+      name: "Stoddard County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://stoddardmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Stoddard County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://stoddardmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29209":
+    name: Stone County
+    deeds:
+      name: "Stone County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://stonemo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Stone County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://stonemo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29211":
+    name: Sullivan County
+    note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; county recorder site not checked: search budget."
+  "29213":
+    name: Taney County
+    note: "A Fidlar county host exists (https://motaney.fidlar.com/MOTaney/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching; a third-party directory lists Taney as a pay-site county. Land-records access not confirmed, so no kind entry."
+  "29215":
+    name: Texas County
+    deeds:
+      name: "Texas County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://texasmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Texas County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://texasmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29217":
+    name: Vernon County
+    deeds:
+      name: "Vernon County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://vernonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Vernon County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://vernonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29219":
+    name: Warren County
+    deeds:
+      name: "Warren County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties (county pages call it pay per search / pay as you go; price not shown on the pages read, Tapestry site is a JavaScript app). Laredo is Fidlar's monthly subscription client, enrolled through the Recorder with a signed user agreement. No free search or bulk download found. County page (read 2026-12-10): Laredo remote monthly subscription (user agreement PDF) and landrecords.com one-time search and copies."
+    mortgages:
+      name: "Warren County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29221":
+    name: Washington County
+    deeds:
+      name: "Washington County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://washingtonmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Washington County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://washingtonmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29223":
+    name: Wayne County
+    note: "County recorder site (waynecountyrecorder.com) returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29225":
+    name: Webster County
+    deeds:
+      name: "Webster County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://webstermo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Webster County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://webstermo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29227":
+    name: Worth County
+    note: "The domain listed by the Missouri Recorders' Association (worthcounty.us) now serves unrelated spam content; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+  "29229":
+    name: Wright County
+    deeds:
+      name: "Wright County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://wrightmo.icounty.com/"
+      access: login
+      note: "iCounty iRecord portal of the county Recorder of Deeds (vendor iCounty Technologies). Landing page read 2026-12-10: a free 'Registered User' tier ($0.00, account required) lets a registered user search the index, without image preview; document images are bought at about $1.00/page; paid single-day ($10) and monthly subscriptions (about $50-$250, $0.50-$1.00/page) add image preview. Index search not tried (needs an account). One name/document at a time; no bulk download offered."
+    mortgages:
+      name: "Wright County Recorder of Deeds - iCounty iRecord online search"
+      url: "https://wrightmo.icounty.com/"
+      access: login
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+  "29510":
+    name: St. Louis city
+    deeds:
+      name: "City of St. Louis Recorder of Deeds - Direct Land Record Search (Fidlar)"
+      url: "https://mostlouiscity.fidlar.com/MOStLouis/DirectSearch/"
+      access: free_search
+      note: "The Recorder's Land Records page (read 2026-12-10) calls it 'a free, online search of recorded land documents in the City of St. Louis'; copies are bought separately through Fidlar Tapestry (https://tapestry.fidlar.com/Tapestry2/). Login, coverage dates and image availability not stated on the page; the search is a JavaScript app and was not run. No bulk download found."
+    mortgages:
+      name: "City of St. Louis Recorder of Deeds - Direct Land Record Search (Fidlar)"
+      url: "https://mostlouiscity.fidlar.com/MOStLouis/DirectSearch/"
+      access: free_search
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "Independent city with its own Recorder of Deeds (not part of St. Louis County). Judgments: 22nd Judicial Circuit, on Case.net (statewide)."
