@@ -16,6 +16,7 @@ from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.liens import (
     LienConfigError,
     all_lien_adapters,
+    csv_table,
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
@@ -1632,3 +1633,10 @@ def test_a_lapse_date_is_the_maturity_date_and_9999_is_none(tmp_path: Path) -> N
         Fetched(cls.source_id, "x", AT, 200, body, "")) if r.table == "instrument"}  # fmt: skip
     assert {k: v["maturity_date"] for k, v in inst.items()} == {
         "A": datetime(2031, 1, 5, tzinfo=UTC).date(), "B": None, "C": None}  # fmt: skip
+
+
+def test_a_csv_with_carriage_return_line_ends_is_read_row_by_row() -> None:
+    # data.milwaukee.gov serves its Accela vacant building CSV with bare CR line ends.
+    rows = csv_table(b'"A","B"\r"1","x\ny"\r"2","z"\r')
+    assert rows == [["A", "B"], ["1", "x\ny"], ["2", "z"]]
+    assert csv_table(b"A,B\r\n1,2\r\n") == csv_table(b"A,B\n1,2\n") == [["A", "B"], ["1", "2"]]

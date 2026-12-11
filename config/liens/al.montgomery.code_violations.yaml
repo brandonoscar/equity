@@ -1,0 +1,36 @@
+source_id: al.montgomery.code_violations
+state: AL
+county_fips: "01101"   # Montgomery County
+# City of Montgomery code violations (ArcGIS Server HostedDatasets/Code_Violations/0, 95,215
+# cases dated 2021-01 to 2026-12 on 2026-12-11): nuisance and other code cases with the offence
+# number, case date, type, status, the lien status (8,612 'Lien Filed', 4,143 'Lien
+# Released', the rest 'NA') and the Montgomery County parcel number. A case whose lien is
+# filed is a STATUTORY_LIEN of the City on the parcel (the City's cost of abating a nuisance
+# is assessed as a lien, Code of Ala. 11-40-31); 'Lien Released' marks it satisfied; every
+# other case is OTHER. No owner is named. Debt kind: code_enforcement_lien. The complaint
+# remarks free text is not read.
+api: arcgis
+layer_url: https://gis.montgomeryal.gov/server/rest/services/HostedDatasets/Code_Violations/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, OffenceNum, CaseDate, CaseType, CaseStatus, LienStatus, ParcelNo, Address1,
+         City, STATE, Zip]
+date_field: CaseDate
+partition: year
+first_year: 2021
+uid: OffenceNum
+doc_type: {field: LienStatus, map: {LIEN FILED: STATUTORY_LIEN, LIEN RELEASED: STATUTORY_LIEN}, default: OTHER}
+doc_type_raw: {field: CaseType}
+satisfied_flag: LienStatus
+satisfied_values: [Lien Released]
+parties:
+  - role: creditor
+    const: CITY OF MONTGOMERY
+    person_names: false
+parcel: {kind: pin, field: ParcelNo, county_fips: "01101", strip: " ."}   # '11 06 24 3 015 032.000' -> al.montgomery.parcels PID '1106243015032000'
+extra_pii: [Address1]
+terms:
+  url: https://gis.montgomeryal.gov/server/rest/services/HostedDatasets/Code_Violations/FeatureServer
+  summary: "City of Montgomery GIS (ArcGIS Server, HostedDatasets), public, free, no login; no license or terms published on the service (read 2026-12-11). gis.montgomeryal.gov robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

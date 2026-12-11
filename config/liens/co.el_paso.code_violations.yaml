@@ -1,0 +1,29 @@
+source_id: co.el_paso.code_violations
+state: CO
+county_fips: "08041"   # El Paso County, Colorado (unincorporated areas)
+# El Paso County Planning and Community Development "EPC Code Violations - Status" (ArcGIS
+# Online Code_Enforcement_Violations/0, 6,625 files on 2026-12-11): code enforcement files with
+# the file number, violation(s), status, open/closed and the year opened (no full date: each
+# file is dated Jan 1 of its year) and the address. OTHER instruments naming the cited
+# property by address, in no match run.
+api: arcgis
+layer_url: https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Code_Enforcement_Violations/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Address, ZipCode, FILENum, Violation, Status, OpenClosed, Year]
+year_dates: [Year]
+date_field: Year
+partition: none
+uid: FILENum
+doc_type: OTHER
+doc_type_raw: {field: Status}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: Address, state_const: CO, zip: ZipCode}
+extra_pii: [Address]
+terms:
+  url: https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Code_Enforcement_Violations/FeatureServer/0
+  summary: "El Paso County (Colorado) public hosted layer (ArcGIS Online), free, no login; no license on the layer (read 2026-12-11). services3.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

@@ -133,6 +133,9 @@ sources:
   fl.miami_dade.code_liens: code_enforcement_lien
   fl.miami_dade.code_collections: code_enforcement_lien
   fl.miami_dade.building_liens: code_enforcement_lien
+  al.montgomery.code_violations: code_enforcement_lien     # only rows whose lien is filed are STATUTORY_LIEN
+  ky.louisville.property_maintenance_violations: code_enforcement_charge   # citation amount
+  ny.nyc.hpd_relocation_charges: code_enforcement_charge   # monthly relocation cost charged to the owner
   # foreclosure and housing
   pa.allegheny.foreclosures: foreclosure
   pa.washington.sheriff_sales: foreclosure

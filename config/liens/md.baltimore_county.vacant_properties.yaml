@@ -1,0 +1,30 @@
+source_id: md.baltimore_county.vacant_properties
+state: MD
+county_fips: "24005"   # Baltimore County
+# Baltimore County Permits, Approvals and Inspections "Vacant Properties" (MapServer
+# Facilities/Facilities/2, 631 registered vacant properties filed 2023-08 to 2026-11 on
+# 2026-12-11): the vacant property registry (Baltimore County Code 35-3) with the tax account
+# (TAXPIN), application status, file date, last inspection, tier (has violations or not) and
+# the owner of record. Each registration is an OTHER instrument naming the owner (role
+# owner) on 24005-<TAXPIN> (md.baltimore_county.parcels TAXPIN), in no match run.
+api: arcgis
+layer_url: https://bcgisdata.baltimorecountymd.gov/arcgis/rest/services/Facilities/Facilities/MapServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, TAXPIN, APP_STATUS, FILE_DATE, PROPERTY_ADDR, OWNER_NAME, ZIPCODE,
+         LAST_INSPECTION, PROPERTY_TIER]
+date_field: FILE_DATE
+partition: none
+uid: [TAXPIN, FILE_DATE]
+doc_type: OTHER
+doc_type_raw: {field: PROPERTY_TIER}
+parties:
+  - role: owner
+    name: OWNER_NAME
+parcel: {kind: pin, field: TAXPIN, county_fips: "24005"}
+extra_pii: [PROPERTY_ADDR]
+terms:
+  url: https://bcgisdata.baltimorecountymd.gov/arcgis/rest/services/Facilities/Facilities/MapServer
+  summary: "Baltimore County GIS (ArcGIS Server MapServer, the county's open data service), public, free, no login; no license or terms published on the service (read 2026-12-11). bcgisdata.baltimorecountymd.gov robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

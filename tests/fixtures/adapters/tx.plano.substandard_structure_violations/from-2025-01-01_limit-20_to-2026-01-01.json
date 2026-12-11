@@ -1,0 +1,166 @@
+{
+ "layer": "https://maps.planogis.org/arcgiswad/rest/services/OpenData/NeighborhoodServices_SubstandardStructureViolations/FeatureServer/0",
+ "rows": [
+  {
+   "DATE_OBSERVED": 1767160800000,
+   "OBJECTID": 1650,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER FC64DF",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Interior Structure - Interior Surfaces"
+  },
+  {
+   "DATE_OBSERVED": 1767074400000,
+   "OBJECTID": 1651,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER 8B8DC2",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Property - Rodent Harborage"
+  },
+  {
+   "DATE_OBSERVED": 1767074400000,
+   "OBJECTID": 1652,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER 2C8A9F",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Unsafe Conditions"
+  },
+  {
+   "DATE_OBSERVED": 1767074400000,
+   "OBJECTID": 1653,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER 2C8A9F",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Walls"
+  },
+  {
+   "DATE_OBSERVED": 1767074400000,
+   "OBJECTID": 1654,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER 909DB5",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Property - Sanitation"
+  },
+  {
+   "DATE_OBSERVED": 1766988000000,
+   "OBJECTID": 1655,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER E78459",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Plumbing - Sanitary Drainage System Maintenance"
+  },
+  {
+   "DATE_OBSERVED": 1766988000000,
+   "OBJECTID": 1656,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER FEB331",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Chimney and Towers"
+  },
+  {
+   "DATE_OBSERVED": 1766988000000,
+   "OBJECTID": 1657,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER E35E79",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Overhang Extensions"
+  },
+  {
+   "DATE_OBSERVED": 1766988000000,
+   "OBJECTID": 1658,
+   "PROPERTY_TYPE": "SHORT TERM RENTAL",
+   "SITE_ADDR": "TESTOWNER B5D642",
+   "VIOLATION_STATUS": "OPEN",
+   "VIOLATION_TYPE": "Unsafe Structures - Unlawful Structure"
+  },
+  {
+   "DATE_OBSERVED": 1766728800000,
+   "OBJECTID": 1659,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER 7A5954",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Electrical - Equipment Exposed to Water"
+  },
+  {
+   "DATE_OBSERVED": 1766728800000,
+   "OBJECTID": 1660,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER 7A5954",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Electrical - System Hazards"
+  },
+  {
+   "DATE_OBSERVED": 1766728800000,
+   "OBJECTID": 1661,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER 7A5954",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Fire - Smoke Alarms"
+  },
+  {
+   "DATE_OBSERVED": 1766728800000,
+   "OBJECTID": 1662,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER 7A5954",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Interior Structure - General"
+  },
+  {
+   "DATE_OBSERVED": 1766728800000,
+   "OBJECTID": 1663,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER 7A5954",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Interior Structure - Interior Surfaces"
+  },
+  {
+   "DATE_OBSERVED": 1766728800000,
+   "OBJECTID": 1664,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER 325B3C",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Plumbing - System and Fixtures - General"
+  },
+  {
+   "DATE_OBSERVED": 1766124000000,
+   "OBJECTID": 1665,
+   "PROPERTY_TYPE": "MULTI-FAMILY",
+   "SITE_ADDR": "TESTOWNER 78985E",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Pest Elimination - Infestation"
+  },
+  {
+   "DATE_OBSERVED": 1766124000000,
+   "OBJECTID": 1666,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER 4CF3C6",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Overhang Extensions"
+  },
+  {
+   "DATE_OBSERVED": 1766037600000,
+   "OBJECTID": 1667,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER C6D1DA",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Walls"
+  },
+  {
+   "DATE_OBSERVED": 1766037600000,
+   "OBJECTID": 1668,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER BFBDCF",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Exterior Structure - Overhang Extensions"
+  },
+  {
+   "DATE_OBSERVED": 1765951200000,
+   "OBJECTID": 1669,
+   "PROPERTY_TYPE": "RESIDENTIAL",
+   "SITE_ADDR": "TESTOWNER F54BA2",
+   "VIOLATION_STATUS": "CLOSED",
+   "VIOLATION_TYPE": "Plumbing - System and Fixtures - General"
+  }
+ ],
+ "where": "DATE_OBSERVED >= DATE '2025-01-01' AND DATE_OBSERVED < DATE '2026-01-01'"
+}

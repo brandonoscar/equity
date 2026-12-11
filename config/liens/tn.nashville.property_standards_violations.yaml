@@ -1,0 +1,33 @@
+source_id: tn.nashville.property_standards_violations
+state: TN
+county_fips: "47037"   # Davidson County (Metro Nashville)
+# Metro Nashville Codes "Property Standards Violations" (ArcGIS Online
+# Property_Standards_Violations_2/0, 43,101 requests received 2023-12 to 2026-12 on
+# 2026-12-11): property standards requests with the request number, date received, subtype,
+# status, last activity and result, violations noted, the Davidson map-parcel and the
+# property owner of record. Each request is an OTHER instrument naming the owner (role
+# owner) on 47037-<parcel> (the tn.davidson.parcels STANPAR form, as tn.nashville building
+# permits), in no match run. The reported-problem free text is not read.
+api: arcgis
+layer_url: https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Property_Standards_Violations_2/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, Request_Nbr, Date_Received, Property_APN, Property_Address, City, State, ZIP,
+         Property_Owner, Complaint_Source, Status, Last_Activity_Date, Last_Activity,
+         Last_Act__Result, Violations_Noted, Subtype_Description]
+date_field: Date_Received
+partition: year
+first_year: 2023
+uid: Request_Nbr
+doc_type: OTHER
+doc_type_raw: {field: Subtype_Description}
+parties:
+  - role: owner
+    name: Property_Owner
+parcel: {kind: pin, field: Property_APN, county_fips: "47037"}
+extra_pii: [Property_Address]
+terms:
+  url: https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Property_Standards_Violations_2/FeatureServer/0
+  summary: "Metro Nashville open data (ArcGIS Online, NashvilleOpenData), public hosted layer, free, no login; no licenseInfo on the layer (Metro's open data order FO018 applies to its portal). services2.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

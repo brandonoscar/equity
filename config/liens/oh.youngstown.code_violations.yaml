@@ -1,0 +1,32 @@
+source_id: oh.youngstown.code_violations
+state: OH
+county_fips: "39099"   # Mahoning County
+# City of Youngstown "Current Code Violations" (ArcGIS Online Open_Code_Violations/16, 1,760
+# open violations on 2026-12-11, 519 of them with an action date, 2025-03 to 2026-04; rows
+# without one, mostly 'Zlegacy' carry-overs, are skipped): open code violations (rental
+# inspection, condemnation / demolition inspections, exterior maintenance...) with the
+# Mahoning County parcel number, action date, description, status and subtype. No case
+# number, so a violation is keyed by parcel, action date and subtype (3 of the 519 dated
+# rows share a key and are read as one). A current list, polled in append mode. OTHER
+# instruments on 39099-<parcel> (oh.mahoning.parcels PARCEL_ID, '53-021-0-045.00-0'), in no
+# match run.
+api: arcgis
+layer_url: https://services7.arcgis.com/BdxVWim3RqQp6zGH/arcgis/rest/services/Open_Code_Violations/FeatureServer/16
+order_by: [ObjectID]
+select: [ObjectID, Parcel_Number, Action_Date, Violation_Description, Violation_Status,
+         Violation_Subtype]
+where: "Action_Date IS NOT NULL"
+date_field: Action_Date
+partition: none
+append_polls: true
+uid: [Parcel_Number, Action_Date, Violation_Subtype]
+doc_type: OTHER
+doc_type_raw: {field: Violation_Subtype}
+parties: []
+parcel: {kind: pin, field: Parcel_Number, county_fips: "39099"}
+terms:
+  url: https://services7.arcgis.com/BdxVWim3RqQp6zGH/arcgis/rest/services/Open_Code_Violations/FeatureServer/16
+  summary: "City of Youngstown public hosted layer (ArcGIS Online, Community Planning and Economic Development), free, no login; no license on the layer (read 2026-12-11). services7.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

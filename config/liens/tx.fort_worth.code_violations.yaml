@@ -1,0 +1,33 @@
+source_id: tx.fort_worth.code_violations
+state: TX
+county_fips: "48439"   # Tarrant County
+# City of Fort Worth Code Compliance "Code Violations - Since Jan 2014" (ArcGIS Server
+# CIVIC/Code_Violations_Experience_Builder/4, 89,923 violations created 2014-05 to 2026-12
+# on 2026-12-11; the older Socrata copy spnu-bq4u is gone): one row per violation with the case
+# id, violation id, complaint type (property maintenance, high grass, substandard
+# building...), violation and case status, dates and address. OTHER instruments naming the
+# cited building by address, in no match run. Code officer names and phone numbers are not
+# read.
+api: arcgis
+layer_url: https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/Code_Violations_Experience_Builder/MapServer/4
+order_by: [CCV_ID]
+select: [CCV_ID, Case_ID, Violation_ID, Address, City, State, ZipCode, Case_Created_Date,
+         Complaint_Type_Description, Violation_Current_Status, Case_Current_Status,
+         Violation_Created_Date, Update_Date]
+date_field: Violation_Created_Date
+partition: year
+first_year: 2014
+uid: Violation_ID
+doc_type: OTHER
+doc_type_raw: {field: Complaint_Type_Description}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: Address, city: City, state: State, zip: ZipCode}
+extra_pii: [Address]
+terms:
+  url: https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/Code_Violations_Experience_Builder/MapServer
+  summary: "City of Fort Worth GIS (ArcGIS Server mapit.fortworthtexas.gov, CIVIC folder), public, free, no login; no license or terms published on the service (read 2026-12-11). mapit.fortworthtexas.gov robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

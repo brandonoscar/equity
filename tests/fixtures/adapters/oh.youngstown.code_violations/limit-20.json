@@ -1,0 +1,166 @@
+{
+ "layer": "https://services7.arcgis.com/BdxVWim3RqQp6zGH/arcgis/rest/services/Open_Code_Violations/FeatureServer/16",
+ "rows": [
+  {
+   "Action_Date": "2025-05-27",
+   "ObjectID": 1,
+   "Parcel_Number": "53-021-0-045.00-0",
+   "Violation_Description": "546.04(26) Window, Skylight & Door Frames 07/09/2022 General-interior 07/09/2022 546.04(57) General 07/09/2022 546.04(20) Roofs and Drainage 07/09/2022 Handrails and Guards 07/09/2022 Code Enforcement - Rental Inspection 07/09/2022 546.04(82) Receptacles 07/09/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  },
+  {
+   "Action_Date": "2026-03-18",
+   "ObjectID": 2,
+   "Parcel_Number": "53-006-0-357.00-0",
+   "Violation_Description": "4 corner pics 8/21/2025 Legacy System Inspection 04/10/2014 Outcome - Deemed In Compliance 04/10/2014 546.04(7) Accessory Structures 10/27/2015 546.04(25) Handrails and Guards 10/27/2015 Outcome - Notice Issued 10/27/2015 Code Enforcement - Exterior Inspection 10/27/2015 546.04(26) Window, Skylight & Door Frames 10/27/2015 Outcome - Referred to Appeals 11/17/2015 Appeals Board Pictures 11/19/2015 Appeals Hearing Outcome - Follow-up Repair 11/19/2015 Code Enforcement - Appeals Hearing 11/19/2015 Appeals Board Pictures 04/07/2016 Appeals Hearing Outcome - Follow-up Repair 04/07/2016 Code Enforcement - Appeals Hearing 04/07/2016 Appeals Board Pictures 05/25/2016 Appeals Hearing Outcome - Follow-up Repair 05/26/2016 Code Enforcement - Appeals Hearing 05/26/2016 Appeals Board Pictures 06/09/2016 Appeals Hearing Outcome - Compliance Demolition 06/09/2016 Code Enforcement - Appeals Hearing 06/09/2016 Outcome - Deemed In Compliance 06/10/2016",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2026-01-22",
+   "ObjectID": 3,
+   "Parcel_Number": "53-014-0-034.00-0",
+   "Violation_Description": "General Handrail 04/14/2023 Code Enforcement - Rental Inspection 04/14/2023",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  },
+  {
+   "Action_Date": "2026-03-05",
+   "ObjectID": 4,
+   "Parcel_Number": "53-012-0-308.00-0",
+   "Violation_Description": "Code Enforcement - Exterior Inspection 11/12/2015 Outcome - Deemed In Compliance 11/12/2015",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  },
+  {
+   "Action_Date": "2026-01-23",
+   "ObjectID": 5,
+   "Parcel_Number": "53-046-0-091.00-0",
+   "Violation_Description": "Code Enforcement - Exterior Inspection 06/02/2021 QOL (01) - Accumulation, litter, garbage, rubbish 02/07/2023 Quality of Life Inspection 02/07/2023 QOL (17) - Storage of inoperable motor vehicles 02/07/2023 QOL (10) - Illegal parking of motor vehicles 02/07/2023",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2026-03-11",
+   "ObjectID": 6,
+   "Parcel_Number": "53-030-0-051.00-0",
+   "Violation_Description": "546.04(14) General 06/13/2016 546.04(4) Weeds 06/13/2016 546.04(20) Roofs and Drainage 06/13/2016 546.04(1) Sanitation 06/13/2016 Code Enforcement - Exterior Inspection 06/13/2016 546.04(30) Basement Hatchway 06/13/2016 546.04(14) General 07/21/2016 546.04(4) Weeds 07/21/2016 546.04(20) Roofs and Drainage 07/21/2016 546.04(1) Sanitation 07/21/2016 Code Enforcement - Exterior Inspection 07/21/2016 Outcome - Admin Penalty ($100) 07/25/2016 Mayoral Inspection Request 06/12/2016 546.04(14) General 08/25/2016 546.04(4) Weeds 08/25/2016 546.04(20) Roofs and Drainage 08/25/2016 546.04(1) Sanitation 08/25/2016 Code Enforcement - Exterior Inspection 08/25/2016 Outcome - Referred to Appeals 08/26/2016 Appeals Board Pictures 11/03/2016 Appeals Hearing Outcome - Follow-up Repair 11/03/2016 Code Enforcement - Appeals Hearing 11/03/2016 Appeals Board Pictures 11/17/2016 Appeals Hearing Outcome - Follow-up Repair 11/17/2016 Code Enforcement - Appeals Hearing 11/17/2016 Appeals Hearing Outcome - Follow-up Repair 12/15/2016 Code Enforcement - Appeals Hearing 12/15/2016 Appeals Board Pictures 01/19/2017 Appeals Hearing Outcome - Denied 01/19/2017 Code Enforcement - Appeals Hearing 01/19/2017 Outcome - Referred to Prosecutor Hearing 08/14/2017 Prosecutor Hearing Pictures 08/29/2017 Code Enforcement - Prosecutor Hearing 08/31/2017 Prosecutor Hearing Outcome - Follow-up 08/31/2017 Prosecutor Hearing Pictures 09/21/2017 Code Enforcement - Exterior Inspection 12/04/2018 546.04(1) Sanitation 12/04/2018 546.04(5) Rodent Harborage 12/04/2018 Outcome - Notice Issued 12/05/2018 Code Enforcement - Exterior Inspection 01/18/2019 546.04(1) Sanitation 01/18/2019 546.04(5) Rodent Harborage 01/18/2019 Outcome - Notice Issued 01/28/2019 Code Enforcement - Exterior Inspection 02/19/2019 546.04(1) Sanitation 02/19/2019 Code Enforcement - Exterior Inspection 03/14/2019 Outcome - Deemed In Compliance 03/14/2019 Code Enforcement - Exterior Inspection 07/01/2019 546.04(1) Sanitation 07/01/2019 546.04(8) Motor Vehicles 07/01/2019 Outcome - Notice Issued 07/02/2019 QOL (17) - Storage of inoperable motor vehicles 04/06/2021 Quality of Life Inspection 04/06/2021 QOL (18) - Storage of junk 04/06/2021 QOL (01) - Accumulation, litter, garbage, rubbish 04/06/2021 Code Enforcement - Exterior Inspection 05/03/2021 546.04(1) Sanitation 05/03/2021 Outcome - Notice Issued 05/03/2021 546.04(3) Sidewalks and Driveways 05/03/2021 546.04(5) Rodent Harborage 05/03/2021 546.04(26) Window, Skylight & Door Frames 05/03/2021 546.04(8) Motor Vehicles 05/03/2021 546.04(14) General 05/03/2021 QOL (17) - Storage of inoperable motor vehicles 05/14/2021 QOL (18) - Storage of junk 05/14/2021 Quality of Life Inspection 05/14/2021 QOL (01) - Accumulation, litter, garbage, rubbish 05/14/2021 546.04(4) Weeds 06/07/2021 Code Enforcement - Exterior Inspection 06/07/2021 546.04(1) Sanitation 06/07/2021 546.04(3) Sidewalks and Driveways 06/07/2021 Outcome - Admin Penalty ($100) 06/07/2021 546.04(5) Rodent Harborage 06/07/2021 546.04(8) Motor Vehicles 06/07/2021 546.04(14) General 06/07/2021 Code Enforcement - Exterior Inspection 07/12/2021 546.04(1) Sanitation 07/12/2021 546.04(3) Sidewalks and Driveways 07/12/2021 546.04(14) General 07/12/2021 QOL (17) - Storage of inoperable motor vehicles 03/23/2022 QOL (18) - Storage of junk 03/23/2022 Quality of Life Inspection 03/23/2022 QOL (01) - Accumulation, litter, garbage, rubbish 03/23/2022 QOL (17) - Storage of inoperable motor vehicles 04/29/2022 Quality of Life Inspection 04/29/2022 QOL (01) - Accumulation, litter, garbage, rubbish 04/29/2022 QOL (17) - Storage of inoperable motor vehicles 06/15/2022 QOL (07) - Dumping garbage, refuse or waste 06/15/2022 Quality of Life Inspection 06/15/2022 QOL (13) - Maintenance of grass/plants/weeds 06/15/2022 QOL (01) - Accumulation, litter, garbage, rubbish 06/15/2022 QOL (18) - Storage of junk 12/12/2022 QOL (07) - Dumping garbage, refuse or waste 12/12/2022 Quality of Life Inspection 12/12/2022 QOL (01) - Accumulation, litter, garbage, rubbish 12/12/2022 QOL #1 3/11/26",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Accumulation, littering or depositing of rubbish, garbage or junk"
+  },
+  {
+   "Action_Date": "2026-03-12",
+   "ObjectID": 7,
+   "Parcel_Number": "53-034-0-106.00-0",
+   "Violation_Description": "RD1-2026 546.04(20) Roofs and Drainage 05/13/2021 546.04(19) Exterior Walls 05/13/2021 546.04(14) General 05/13/2021 546.04(33) Vacant Structures 05/13/2021 546.04(4) Weeds 05/13/2021 546.04(1) Sanitation 05/13/2021 Code Enforcement - Exterior Inspection 05/13/2021 Outcome - Notice Issued 05/13/2021 546.04(26) Window, Skylight & Door Frames 05/13/2021 546.04(5) Rodent Harborage 05/13/2021 546.04(29) Doors (good condition, lockable) 05/13/2021 546.04(20) Roofs and Drainage 06/25/2021 546.04(19) Exterior Walls 06/25/2021 546.04(14) General 06/25/2021 546.04(4) Weeds 06/25/2021 Code Enforcement - Exterior Inspection 06/25/2021 546.04(1) Sanitation 06/25/2021 546.04(15) Protective Treatment 06/25/2021 Outcome - Admin Penalty ($100) 06/25/2021",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2026-03-02",
+   "ObjectID": 9,
+   "Parcel_Number": "53-050-0-078.00-0",
+   "Violation_Description": "546.04(19) Exterior Walls 05/02/2022 546.04(14) General 05/02/2022 546.04(4) Weeds 05/02/2022 546.04(20) Roofs and Drainage 05/02/2022 546.04(23) Stairways, Decks, Porches & Balconies 05/02/2022 Code Enforcement - Exterior Inspection 05/02/2022 546.04(1) Sanitation 05/02/2022 Outcome - Notice Issued 05/02/2022 546.04(33) Vacant Structures 05/02/2022 546.04(26) Window, Skylight & Door Frames 05/02/2022 546.04(15) Protective Treatment 05/02/2022 546.04(18)Foundation Walls 05/02/2022 546.04(3) Sidewalks and Driveways 05/02/2022 546.04(5) Rodent Harborage 05/02/2022 546.04(28) Insect Screens 05/02/2022 546.04(27) Glazing (free from cracks or holes) 05/02/2022 546.04(29) Doors (good condition, lockable) 05/02/2022 Code Enforcement - Exterior Inspection 06/01/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2025-04-23",
+   "ObjectID": 11,
+   "Parcel_Number": "53-055-0-013.00-0",
+   "Violation_Description": "EDR NOTICE ISSUED 4/25/2025 546.04(7) Accessory Structures 03/22/2022 546.04(20) Roofs and Drainage 03/22/2022 546.04(19) Exterior Walls 03/22/2022 546.04(14) General 03/22/2022 546.04(15) Protective Treatment 03/22/2022 546.04(1) Sanitation 03/22/2022 Code Enforcement - Exterior Inspection 03/22/2022 Outcome - Notice Issued 03/22/2022 546.04(7) Accessory Structures 05/02/2022 546.04(20) Roofs and Drainage 05/02/2022 546.04(14) General 05/02/2022 546.04(15) Protective Treatment 05/02/2022 546.04(1) Sanitation 05/02/2022 Code Enforcement - Exterior Inspection 05/02/2022 Outcome - Admin Penalty ($100) 05/02/2022 546.04(4) Weeds 05/31/2022 546.04(19) Exterior Walls 05/31/2022 546.04(14) General 05/31/2022 546.04(15) Protective Treatment 05/31/2022 Code Enforcement - Exterior Inspection 05/31/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2026-04-03",
+   "ObjectID": 12,
+   "Parcel_Number": "53-032-0-415.00-0",
+   "Violation_Description": "546.04(4) Weeds 10/27/2021 546.04(7) Accessory Structures 10/27/2021 546.04(20) Roofs and Drainage 10/27/2021 546.04(25) Handrails and Guards 10/27/2021 546.04(33) Vacant Structures 10/27/2021 546.04(23) Stairways, Decks, Porches & Balconies 10/27/2021 Code Enforcement - Exterior Inspection 10/27/2021 Outcome - Notice Issued 10/27/2021 546.04(26) Window, Skylight & Door Frames 10/27/2021 546.04(15) Protective Treatment 10/27/2021 546.04(18)Foundation Walls 10/27/2021 546.04(3) Sidewalks and Driveways 10/27/2021 546.04(19) Exterior Walls 10/27/2021 546.04(14) General 10/27/2021 546.04(7) Accessory Structures 01/04/2022 546.04(20) Roofs and Drainage 01/04/2022 546.04(23) Stairways, Decks, Porches & Balconies 01/04/2022 Code Enforcement - Exterior Inspection 01/04/2022 546.04(1) Sanitation 01/04/2022 546.04(16) Premises Identification 01/04/2022 546.04(15) Protective Treatment 01/04/2022 Outcome - Admin Penalty ($100) 01/04/2022 546.04(8) Motor Vehicles 01/04/2022 546.04(19) Exterior Walls 01/04/2022 546.04(14) General 01/04/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2026-02-27",
+   "ObjectID": 24,
+   "Parcel_Number": "53-059-0-135.00-0",
+   "Violation_Description": "raze or repair 5/13/2025 546.04(14) General 06/08/2021 546.04(4) Weeds 06/08/2021 546.04(7) Accessory Structures 06/08/2021 546.04(20) Roofs and Drainage 06/08/2021 546.04(33) Vacant Structures 06/08/2021 Code Enforcement - Exterior Inspection 06/08/2021 546.04(1) Sanitation 06/08/2021 Outcome - Notice Issued 06/08/2021 546.04(15) Protective Treatment 06/08/2021 546.04(14) General 07/12/2021 546.04(7) Accessory Structures 07/12/2021 546.04(20) Roofs and Drainage 07/12/2021 546.04(33) Vacant Structures 07/12/2021 Code Enforcement - Exterior Inspection 07/12/2021 546.04(1) Sanitation 07/12/2021 546.04(15) Protective Treatment 07/12/2021 Outcome - Admin Penalty ($100) 07/12/2021 546.04(14) General 08/16/2021 546.04(7) Accessory Structures 08/16/2021 546.04(20) Roofs and Drainage 08/16/2021 546.04(33) Vacant Structures 08/16/2021 Code Enforcement - Exterior Inspection 08/16/2021 546.04(23) Stairways, Decks, Porches & Balconies 08/16/2021 546.04(15) Protective Treatment 08/16/2021 Outcome - Admin Penalty ($500) 08/16/2021 Red Tag Review - Notes 08/17/2021 Outcome - Referred to Appeals 09/07/2021 Appeals Board Pictures 01/31/2022 Appeals Hearing Outcome - Follow-up Repair 02/03/2022 Code Enforcement - Appeals Hearing 02/03/2022 Appeals Hearing Outcome - Denied 02/17/2022 Code Enforcement - Appeals Hearing 02/17/2022 Code Enforcement - Exterior Inspection 03/08/2022 546.04(14) General 12/05/2023 546.04(4) Weeds 12/05/2023 546.04(7) Accessory Structures 12/05/2023 546.04(20) Roofs and Drainage 12/05/2023 546.04(1) Sanitation 12/05/2023 Code Enforcement - Exterior Inspection 12/05/2023 546.04(33) Vacant Structures 12/05/2023 546.04(23) Stairways, Decks, Porches & Balconies 12/05/2023 546.04(26) Window, Skylight & Door Frames 12/05/2023 546.04(3) Sidewalks and Driveways 12/05/2023 546.04(5) Rodent Harborage 12/05/2023",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2026-01-07",
+   "ObjectID": 27,
+   "Parcel_Number": "53-059-0-027.00-0",
+   "Violation_Description": "5/1/2025 Demo 4 corner pics Legacy System Inspection 01/01/2014 General Violations (Legacy System) 01/01/2014 Outcome - Referred to Prosecutor Hearing 01/01/2014 546.04(25) Handrails and Guards 02/03/2015 546.04(14) General 02/03/2015 546.04(1) Sanitation 02/03/2015 546.04(4) Weeds 02/03/2015 546.04(33) Vacant Structures 02/03/2015 546.04(23) Stairways, Decks, Porches & Balconies 02/03/2015 546.04(15) Protective Treatment 02/03/2015 Code Enforcement - Exterior Inspection 02/03/2015 546.04(8) Motor Vehicles 02/03/2015 546.04(14) General 08/24/2020 546.04(15) Protective Treatment 08/24/2020 546.04(33) Vacant Structures 08/24/2020 546.04(4) Weeds 08/24/2020 546.04(20) Roofs and Drainage 08/24/2020 546.04(1) Sanitation 08/24/2020 Code Enforcement - Exterior Inspection 08/24/2020 Outcome - Notice Issued 08/26/2020 546.04(14) General 09/30/2020 546.04(15) Protective Treatment 09/30/2020 546.04(33) Vacant Structures 09/30/2020 546.04(20) Roofs and Drainage 09/30/2020 546.04(1) Sanitation 09/30/2020 Code Enforcement - Exterior Inspection 09/30/2020 546.04(14) General 03/16/2021 546.04(15) Protective Treatment 03/16/2021 546.04(33) Vacant Structures 03/16/2021 546.04(20) Roofs and Drainage 03/16/2021 Code Enforcement - Exterior Inspection 03/16/2021 546.04(1) Sanitation 03/16/2021",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Condemnation/demolition inspections"
+  },
+  {
+   "Action_Date": "2025-10-28",
+   "ObjectID": 31,
+   "Parcel_Number": "53-060-0-313.00-0",
+   "Violation_Description": "546.04(14) General 10/28/2022 546.04(29) Doors (good condition, lockable) 10/28/2022 Code Enforcement - Rental Inspection 10/28/2022 546.04(63) Water Heater 10/28/2022 Outcome - Deemed In Compliance 11/18/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  },
+  {
+   "Action_Date": "2025-06-01",
+   "ObjectID": 32,
+   "Parcel_Number": "53-063-0-393.00-0",
+   "Violation_Description": "Code Enforcement - Exterior Inspection 10/23/2023 QOL (05) - Burning of trash, rubbish, garbage 01/25/2024 QOL (01) - Accumulation, litter, garbage, rubbish 01/25/2024 QOL (08) - Garbage receptacles 01/25/2024 QOL (04) - Barking or howling dogs 01/25/2024 QOL (10) - Illegal parking of motor vehicles 01/25/2024 QOL (18) - Storage of junk 01/25/2024 QOL (07) - Dumping garbage, refuse or waste 01/25/2024 Quality of Life Inspection 01/25/2024 QOL (17) - Storage of inoperable motor vehicles 01/25/2024 QOL ISSUED 3/5/25",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Accumulation, littering or depositing of rubbish, garbage or junk"
+  },
+  {
+   "Action_Date": "2026-03-16",
+   "ObjectID": 35,
+   "Parcel_Number": "53-065-0-158.00-0",
+   "Violation_Description": "546.04(14) General 11/12/2015 546.04(4) Weeds 11/12/2015 546.04(1) Sanitation 11/12/2015 Outcome - Notice Issued 11/12/2015 Code Enforcement - Exterior Inspection 11/12/2015 546.04(3) Sidewalks and Driveways 11/12/2015 X-S(304.18.2) Windows (security) 11/12/2015 546.04(14) General 01/04/2016 546.04(20) Roofs and Drainage 01/04/2016 546.04(4) Weeds 01/04/2016 546.04(33) Vacant Structures 01/04/2016 546.04(1) Sanitation 01/04/2016 Code Enforcement - Exterior Inspection 01/04/2016 546.04(14) General 05/09/2016 546.04(20) Roofs and Drainage 05/09/2016 546.04(4) Weeds 05/09/2016 546.04(1) Sanitation 05/09/2016 Code Enforcement - Exterior Inspection 05/09/2016 Outcome - Notice Issued 05/09/2016 Approval for Inspection 05/09/2016 546.04(14) General 06/09/2016 546.04(20) Roofs and Drainage 06/09/2016 546.04(4) Weeds 06/09/2016 546.04(1) Sanitation 06/09/2016 Code Enforcement - Exterior Inspection 06/09/2016 Outcome - Admin Penalty ($100) 06/09/2016 Code Enforcement - Exterior Inspection 07/18/2016 Outcome - Deemed In Compliance 07/18/2016 546.04(4) Weeds 10/20/2016 546.04(1) Sanitation 10/20/2016 Outcome - Notice Issued 10/20/2016 Code Enforcement - Exterior Inspection 10/20/2016 Outcome - Notice Issued 10/21/2016 Code Enforcement - Exterior Inspection 11/17/2016 Outcome - Deemed In Compliance 11/17/2016 Outcome - Red Tagged 07/17/2017 Outcome - Deemed In Compliance 08/09/2017 546.04(14) General 01/02/2020 546.04(20) Roofs and Drainage 01/02/2020 546.04(1) Sanitation 01/02/2020 546.04(23) Stairways, Decks, Porches & Balconies 01/02/2020 Outcome - Notice Issued 01/02/2020 Code Enforcement - Exterior Inspection 01/02/2020 546.04(25) Handrails and Guards 02/11/2020 546.04(1) Sanitation 02/11/2020 Code Enforcement - Exterior Inspection 02/11/2020 Outcome - Admin Penalty ($100) 02/11/2020 Code Enforcement - Exterior Inspection 04/07/2020 Code Enforcement - Exterior Inspection 05/07/2020 Outcome - Deemed In Compliance 05/07/202 Code Enforcement - Exterior Inspection 3/16/26 Gutters and downspouts",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "General"
+  },
+  {
+   "Action_Date": "2026-03-06",
+   "ObjectID": 41,
+   "Parcel_Number": "53-067-0-093.00-0",
+   "Violation_Description": "546.04(7) Accessory Structures 02/04/2015 546.04(25) Handrails and Guards 02/04/2015 546.04(1) Sanitation 02/04/2015 546.04(26) Window, Skylight & Door Frames 02/04/2015 Code Enforcement - Exterior Inspection 02/04/2015 Outcome - Notice Issued 02/04/2015 Outcome - Referred to Prosecutor Hearing 03/17/2015 Prosecutor Hearing Outcome - No Show 03/26/2015 Code Enforcement - Prosecutor Hearing 03/26/2015 Prosecutor Hearing Outcome - Follow-up 06/26/2015 Code Enforcement - Prosecutor Hearing 06/26/2015 Prosecutor Hearing Outcome - No Show 08/06/2015 Code Enforcement - Prosecutor Hearing 08/06/2015 Code Enforcement - Exterior Inspection 10/19/2015 546.04(25) Handrails and Guards 05/17/2016 546.04(14) General 05/17/2016 546.04(20) Roofs and Drainage 05/17/2016 546.04(7) Accessory Structures 05/17/2016 546.04(4) Weeds 05/17/2016 546.04(33) Vacant Structures 05/17/2016 546.04(1) Sanitation 05/17/2016 546.04(15) Protective Treatment 05/17/2016 Code Enforcement - Exterior Inspection 05/17/2016 Outcome - Notice Issued 05/17/2016 546.04(26) Window, Skylight & Door Frames 05/17/2016 Code Enforcement - Exterior Inspection 06/27/2016 546.04(14) General 08/15/2016 546.04(20) Roofs and Drainage 08/15/2016 546.04(7) Accessory Structures 08/15/2016 546.04(1) Sanitation 08/15/2016 546.04(23) Stairways, Decks, Porches & Balconies 08/15/2016 546.04(15) Protective Treatment 08/15/2016 Code Enforcement - Exterior Inspection 08/15/2016 Outcome - Admin Penalty ($100) 08/15/2016 546.04(26) Window, Skylight & Door Frames 08/15/2016 Code Enforcement - Exterior Inspection 09/21/2016 546.04(14) General 01/17/2017 546.04(20) Roofs and Drainage 01/17/2017 546.04(7) Accessory Structures 01/17/2017 546.04(15) Protective Treatment 01/17/2017 Code Enforcement - Exterior Inspection 01/17/2017 546.04(26) Window, Skylight & Door Frames 01/17/2017 Outcome - Admin Penalty ($500) 01/17/2017 Outcome - Referred to Appeals 01/25/2017 Appeals Board Pictures 06/21/2017 Appeals Hearing Outcome - Compliance Demolition 06/22/2017 Code Enforcement - Appeals Hearing 06/22/2017 Outcome - Deemed In Compliance 06/23/2017 Outcome - Deemed In Compliance 06/23/2017 Property should not have passed inspection on 12/04/25 Code Enforcement - Exterior inspection 03/06/26 start over",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "General"
+  },
+  {
+   "Action_Date": "2026-02-11",
+   "ObjectID": 55,
+   "Parcel_Number": "53-069-0-248.00-0",
+   "Violation_Description": "QOL (14) - Maintenance/removal trees/shrubs 02/09/2024 Quality of Life Inspection 02/09/2024 QOL (10) - Illegal parking of motor vehicles 02/09/2024 QOL Investigation 2/11/2026",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Accumulation, littering or depositing of rubbish, garbage or junk"
+  },
+  {
+   "Action_Date": "2025-05-31",
+   "ObjectID": 59,
+   "Parcel_Number": "53-077-0-357.08-0",
+   "Violation_Description": "546.04(19) Exterior Walls 06/17/2022 General-interior 06/17/2022 546.04(57) General 06/17/2022 546.04(20) Roofs and Drainage 06/17/2022 Code Enforcement - Rental Inspection 06/17/2022 546.04(83) Lighting Fixtures 06/17/2022 Outcome - Deemed In Compliance 07/15/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  },
+  {
+   "Action_Date": "2025-05-12",
+   "ObjectID": 60,
+   "Parcel_Number": "53-077-0-364.03-0",
+   "Violation_Description": "Code Enforcement - Rental Inspection 05/20/2023",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  },
+  {
+   "Action_Date": "2025-12-29",
+   "ObjectID": 62,
+   "Parcel_Number": "53-082-0-005.00-0",
+   "Violation_Description": "546.04(59) Plumbing Hazards 12/13/2022 Code Enforcement - Rental Inspection 12/13/2022",
+   "Violation_Status": "Open",
+   "Violation_Subtype": "Rental Inspection Violations"
+  }
+ ],
+ "where": "(Action_Date IS NOT NULL)"
+}

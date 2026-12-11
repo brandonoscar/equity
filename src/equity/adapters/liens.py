@@ -514,7 +514,7 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
 def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
     """A delimited text file as rows of cell text (a UTF-8 byte-order mark is dropped)."""
     text = content.decode("utf-8-sig", errors="replace")
-    return [list(r) for r in csv.reader(io.StringIO(text), delimiter=delimiter)]
+    return [list(r) for r in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)]
 
 
 class _TableParser(HTMLParser):

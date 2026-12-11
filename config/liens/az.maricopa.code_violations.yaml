@@ -1,0 +1,27 @@
+source_id: az.maricopa.code_violations
+state: AZ
+county_fips: "04013"   # Maricopa County (unincorporated areas)
+# Maricopa County Planning and Development "Code Case Violations" (ArcGIS Online
+# Code_Case_Violations/0, 2,742 cases opened 2008-09 to 2024-11 on 2026-12-11): code cases in
+# unincorporated Maricopa County with the case number, type, status (Notified, Legal
+# Action...), opened and closed dates, address and APN. OTHER instruments on 04013-<APN
+# without dashes>, in no match run.
+api: arcgis
+layer_url: https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Code_Case_Violations/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, CodeCaseNumber, Address, APN, Opened, Closed, Status, Type]
+date_field: Opened
+partition: year
+first_year: 2008
+uid: CodeCaseNumber
+doc_type: OTHER
+doc_type_raw: {field: Status}
+parties: []
+parcel: {kind: pin, field: APN, county_fips: "04013", strip: "-"}   # '304-91-058D' -> '30491058D'
+extra_pii: [Address]
+terms:
+  url: https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Code_Case_Violations/FeatureServer/0
+  summary: "Maricopa County public hosted layer (ArcGIS Online), free, no login; no license on the layer (read 2026-12-11). services.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

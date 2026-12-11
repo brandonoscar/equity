@@ -1,0 +1,26 @@
+source_id: wi.milwaukee.vacant_buildings
+state: WI
+county_fips: "55079"   # Milwaukee County (City of Milwaukee)
+# City of Milwaukee Department of Neighborhood Services "Vacant Buildings" (data.milwaukee.gov
+# CKAN, accelavacantbuilding.csv, 1,795 registered vacant buildings on 2026-12-11, refreshed
+# daily): the vacant building registry (Milwaukee Code 200-51.5) with the date opened, the
+# tax key, land use and improvement value. Read as the published CSV download (the portal's
+# robots.txt disallows /api/ and /datastore/; /dataset/.../download/ is allowed; the ArcGIS
+# copy on milwaukeemaps.milwaukee.gov is disallowed by its robots.txt). OTHER instruments on
+# 55079-<tax key> (the key wi.milwaukee.delinquent_taxes uses), in no match run.
+api: csv
+url: https://data.milwaukee.gov/dataset/a9d52246-c06e-4ec2-a58e-a53ea0a72ded/resource/46dca88b-fec0-48f1-bda6-7296249ea61f/download/accelavacantbuilding.csv
+date_field: dateopened
+uid: [parcelnbr, dateopened]
+doc_type: OTHER
+doc_type_raw: Milwaukee registered vacant building
+parties: []
+parcel: {kind: pin, field: parcelnbr, county_fips: "55079"}
+extra_pii: [addrfullline]   # the csv api lowercases column names
+terms:
+  url: https://data.milwaukee.gov/dataset/accelavacantbuilding
+  summary: "City of Milwaukee Open Data Portal (CKAN), Department of Neighborhood Services, license Creative Commons Attribution (package license, read 2026-12-11; attribution required), free, no login. data.milwaukee.gov/robots.txt (200) disallows /api/ and /datastore/ but not /dataset/ downloads (Crawl-delay: 10)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  use_restrictions: [attribution_required]
+  cost_model: free
