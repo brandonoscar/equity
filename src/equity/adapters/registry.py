@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from equity.adapters.ak.courts_civil_filed import AlaskaGeneralCivilFiled
 from equity.adapters.al_dor_transcripts import AlabamaStateHeldTaxLand
 from equity.adapters.ar.cosl_unsold import ArkansasUnsoldTaxParcels
 from equity.adapters.assessment_ratios import (
@@ -203,6 +204,7 @@ _ALL: tuple[type[Adapter], ...] = (
     CitrusCivil,
     HernandoOfficialRecords,
     HernandoCivilFilings,
+    AlaskaGeneralCivilFiled,
     PutnamOfficialRecords,
     UtahRecorderIndex,
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files

@@ -43,3 +43,8 @@ us.uspto.trademark_assignments:
   min_interval_s: 5.0
   backfill_days: 30
   poll_days: 7
+
+# Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
+# courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
+ak.courts.general_civil_filed:
+  min_interval_s: 2.0
