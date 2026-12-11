@@ -1,0 +1,265 @@
+state: NJ
+checked_on: 2026-12-11
+note: "New Jersey has 21 counties. Deeds and mortgages are recorded with each County Clerk, except Essex, where a separate Register of Deeds and Mortgages records them (Hudson's Register office is described on its site as a division of the County Clerk). Twenty counties have an online index search run by a vendor (NewVision RecordsNG/ClerkSearch, PRESS, Acclaim, CountyFusion, SearchIQS, uslandrecords); Hunterdon has none found. Most clerk search sites returned HTTP 403/502/503 or a bot-verification page to automated fetching on 2026-12-11, so access status for those comes from the county's own info pages, the NETR Online county pages and the NJ State Library county guide (libguides.njstatelib.org/genealogynjsl/county), and is marked unconfirmed in each note. No clerk offers a bulk download. The one free_bulk source is statewide: NJ Division of Taxation's SR1A deed-sales file and MOD-IV assessment list (both confirmed downloadable without login on 2026-12-11), but grantor/grantee names are blank in the public SR1A file. Civil money judgments are not recorded with the county clerks: a Superior Court judgment (and a Special Civil Part judgment once docketed with the Superior Court Clerk) is entered on the statewide Civil Judgment and Order Docket kept by the Superior Court Clerk's Office in Trenton, which is the statewide judgment-lien index (judgment liens on land under N.J.S.A. 2A:16-1, as given in the task brief; the statute text was not fetched because law.justia.com returned 403). That docket is searchable online only after registering a free NJ Courts account (Judgment Lien Public Access), or through the paid Electronic Access Program. County clerks do record related land instruments (lis pendens, construction liens, federal liens) in the same county indexes as deeds."
+statewide:
+  deeds:
+    name: "NJ Division of Taxation - SR1A Sales File (statewide deed sales, every county) and MOD-IV Property Assessment List"
+    url: "https://www.nj.gov/treasury/taxation/lpt/statdata.shtml"
+    access: free_bulk
+    note: "FREE BULK, confirmed 2026-12-11 by HTTP HEAD/download with no login: annual SR1A files Sales2020.zip to Sales2026.zip and a year-to-date file (https://www.nj.gov/treasury/taxation/lpt/statdata/YTDSR1A2027.zip, 3.1 MB zip, 46,612 fixed-width 663-byte records, last modified 2026-11-05, all 21 county codes present, recorded dates 2024-07 to 2026-10), layout https://www.nj.gov/treasury/taxation/pdf/lpt/SR1Afilelayout.pdf. Layout fields: county/district code, block/lot/qualifier (plus up to 5 additional lots), property location, reported and verified sale price, realty transfer fee, deed book/page, deed date, date recorded, assessed values, property class, NU (non-usable) codes, and grantor/grantee name and address fields; in the 2027 YTD file the grantor-name and grantee-name fields were blank in every record (redacted at source), so it links sales to parcels and deed book/page, not to parties. MOD-IV (annual modiv-2021.zip to modiv-2026.zip, e.g. https://www.nj.gov/treasury/taxation/pdf/lpt/modiv-2026.zip, 268 MB, last modified 2026-08-03; layout https://www.nj.gov/treasury/taxation/pdf/lpt/modivlayout.pdf) is the statewide property tax list: block/lot, property location, mailing street/city/ZIP, deed book/page, deed date, sale price, land/improvement/net values, exemptions, and a bank code and mortgage account number (tax-escrow lender reference, not a recorded mortgage); the 35-byte position before the mailing address is labelled FILLER in the published layout, consistent with this repo's coverage note that NJ owner names are redacted at source (Daniel's Law). Both are Treasury derivatives of recorded deeds and assessor lists, not the recorded instruments; the source of record is the County Clerk/Register. No statewide mortgage instrument file was found."
+  judgments:
+    name: "NJ Superior Court Clerk's Office - Civil Judgment and Order Docket (statewide), via Judgment Lien Public Access"
+    url: "https://www.njcourts.gov/public/find-a-case/judgment-lien-public-access"
+    access: login
+    note: "Statewide docket of lien judgments (Superior Court Law Division judgments, docketed Special Civil Part judgments, and other docketed judgments such as state certificates of debt). Search by party name, judgment number or docket number. The page says first-time users must register with NJ Courts (ESSO portal, https://portal-cloud.njcourts.gov/prweb/PRAuth/CloudSAMLAuth?AppName=ESSO); it states no fee, and a search-result summary described the public access search as free, but the no-fee status was not confirmed from the page itself. Per the Judiciary's 2009 Civil Judgment and Order Docket public access guide, judgments before February 1984 were indexed manually and can only be searched in person or by court staff. Bulk/remote alternative: the Electronic Access Program (https://www.njcourts.gov/courts/superior-court-clerks-office/electronic-access) gives subscribers the Civil Judgment and Order Docket (statewide lien judgments 1984 to present) plus ACMS civil cases at $4 per minute from a prepaid JACS account (minimum balance given as both $300 and $500 on the page), mail-in enrollment, no downloads and no screen-scraping, one screen at a time: paid, not bulk. Civil case dockets (Law Division, Special Civil Part, Chancery/foreclosure) are in the separate Civil and Foreclosure Public Access search, same free registration. No free bulk judgment data found."
+counties:
+  "34001":
+    name: Atlantic County
+    deeds:
+      name: "Atlantic County Clerk - Official Records Public Search (NewVision ClerkSearch)"
+      url: "https://atlantic.newvisionsystems.com/ClerkSearch/"
+      access: free_search
+      note: "Public search page loaded on 2026-12-11 (advanced search needs .NET Framework 2.0); the page does not state fees, login, years or document types. Listed as the Clerk's search by NETR Online and the NJ State Library guide (which gives 1972-2000, unconfirmed). Free/no-login status taken from directory listings, not confirmed on the county's own page (atlanticcountyclerk.org returned 503)."
+    mortgages:
+      name: "Atlantic County Clerk - Official Records Public Search (NewVision ClerkSearch)"
+      url: "https://atlantic.newvisionsystems.com/ClerkSearch/"
+      access: free_search
+      note: "Same index as deeds; coverage years not confirmed."
+  "34003":
+    name: Bergen County
+    deeds:
+      name: "Bergen County Clerk - Land Records Public Search"
+      url: "https://bclrs.co.bergen.nj.us/landrecords/"
+      access: free_search
+      note: "Page loaded 2026-12-11: land records 'from January 1, 1970 to present', basic and advanced (ClickOnce) search, no login or fee mentioned. Images online not confirmed. The Clerk's Land Records division also records assignments, discharges, lis pendens, construction and federal liens and tax sale certificates. A free Property Alert service is at https://bclrs.co.bergen.nj.us/propertyalert/."
+    mortgages:
+      name: "Bergen County Clerk - Land Records Public Search"
+      url: "https://bclrs.co.bergen.nj.us/landrecords/"
+      access: free_search
+      note: "Same index as deeds (page names deeds and mortgages), 1970 to present."
+  "34005":
+    name: Burlington County
+    deeds:
+      name: "Burlington County Clerk - PRESS (Public Records Electronic Search System)"
+      url: "https://press.burlingtoncountynj.gov/Press/clerk/ClerkHome.aspx?op=basic"
+      access: free_search
+      note: "A search-result summary of the Clerk's page describes a Quick Search without registration and an expanded search that needs registration and removes the watermark. Both press.burlingtoncountynj.gov and press.co.burlington.nj.us returned HTTP 503 to automated fetching on 2026-12-11, so not confirmed from the site. A third-party directory says parcel/name search covers records from 2012-03-01 (unconfirmed)."
+    mortgages:
+      name: "Burlington County Clerk - PRESS (Public Records Electronic Search System)"
+      url: "https://press.burlingtoncountynj.gov/Press/clerk/ClerkHome.aspx?op=basic"
+      access: free_search
+      note: "Same system as deeds; not confirmed from the site (503)."
+  "34007":
+    name: Camden County
+    deeds:
+      name: "Camden County Clerk - Online Property Records (NewVision ClerkSearch)"
+      url: "http://camden.newvisionsystems.com/clerksearch"
+      access: free_search
+      note: "Per the county's info page (https://www.camdencounty.com/service/county-clerk/online-property-records/, loaded 2026-12-11): Basic Access is free with no account, records from 1978 to present, updated nightly, documents watermarked 'Unofficial', covering primary documents (deeds, mortgages, discharges, cancellations). Premium Access ($25/month, registration) adds all other documents, including lis pendens, federal/municipal liens and construction liens, without watermark. Requires Microsoft Edge and .NET/Crystal Reports runtime."
+    mortgages:
+      name: "Camden County Clerk - Online Property Records (NewVision ClerkSearch)"
+      url: "http://camden.newvisionsystems.com/clerksearch"
+      access: free_search
+      note: "Mortgages, discharges and cancellations are in the free Basic tier, 1978 to present; liens and lis pendens are Premium only ($25/month)."
+  "34009":
+    name: Cape May County
+    deeds:
+      name: "Cape May County Clerk - Land Records Public Search"
+      url: "http://clerk.capemaycountynj.gov/landrecords/"
+      access: free_search
+      note: "Listed by NETR Online and the NJ State Library guide; returned HTTP 503 to automated fetching on 2026-12-11. The county also runs PRESS (https://press.capemaycountynj.gov/ProdPRESS/Index.aspx), a joint Clerk/Board of Taxation search by current owner name, address or block/lot that shows current and prior deed (sales) records; its FAQ says prior-owner searches belong in the Land Records Public Search. Third-party directories give online coverage from 1996 or 2000 (conflicting, unconfirmed). Fees for images not confirmed."
+    mortgages:
+      name: "Cape May County Clerk - Land Records Public Search"
+      url: "http://clerk.capemaycountynj.gov/landrecords/"
+      access: free_search
+      note: "Same index as deeds; not confirmed from the site (503)."
+  "34011":
+    name: Cumberland County
+    deeds:
+      name: "Cumberland County Clerk - Public Land Records Search (Kofile CountyFusion)"
+      url: "https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=CumberlandNJ"
+      access: free_search
+      note: "Per the Clerk's instructions page (https://ccclerknj.com/public-land-records/public-record-search-instructions/, loaded 2026-12-11): deed and mortgage records from 2002-01-01 to present online after agreeing to terms; data 'IS NOT' to be relied on for title searches. Whether a guest login is offered or an account is needed was not stated, and the CountyFusion page returned HTTP 502 to automated fetching, so no-login status is unconfirmed."
+    mortgages:
+      name: "Cumberland County Clerk - Public Land Records Search (Kofile CountyFusion)"
+      url: "https://countyfusion1.kofiletech.us/countyweb/login.do?countyname=CumberlandNJ"
+      access: free_search
+      note: "Mortgages from 2002-01-01 per the instructions page; guest access unconfirmed."
+  "34013":
+    name: Essex County
+    deeds:
+      name: "Essex County Register of Deeds and Mortgages - PRESS (Public Records Electronic Search System)"
+      url: "https://press.essexregisternj.gov/prodpress/index.aspx"
+      access: free_search
+      note: "Essex records deeds and mortgages with an elected Register of Deeds and Mortgages, not the County Clerk. The Register's site (essexregister.com now redirects to essexregisternj.gov) links PRESS as its Public Records Search but states no cost, registration or online years; the old host press.essexregister.com returned HTTP 503 to automated fetching on 2026-12-11. Free/no-login status unconfirmed. The Register offers a free Record Alert service."
+    mortgages:
+      name: "Essex County Register of Deeds and Mortgages - PRESS"
+      url: "https://press.essexregisternj.gov/prodpress/index.aspx"
+      access: free_search
+      note: "Same system as deeds; the Register also records mortgage cancellations, liens and foreclosure-related documents. Access unconfirmed (503)."
+  "34015":
+    name: Gloucester County
+    deeds:
+      name: "Gloucester County Clerk - Gloucester County Records Online (uslandrecords i2e)"
+      url: "https://i2e.uslandrecords.com/NJ/Gloucester/D/Default.aspx"
+      access: free_search
+      note: "The county's Land Records page (https://www.gloucestercountynj.gov/370/Land-Records, loaded 2026-12-11) links this search and says you can 'print out a copy of your deed for free'; no login or subscription mentioned. Online years not stated. The search URL itself failed with a redirect loop to automated fetching."
+    mortgages:
+      name: "Gloucester County Clerk - Gloucester County Records Online (uslandrecords i2e)"
+      url: "https://i2e.uslandrecords.com/NJ/Gloucester/D/Default.aspx"
+      access: free_search
+      note: "Same index as deeds; years not confirmed."
+  "34017":
+    name: Hudson County
+    deeds:
+      name: "Hudson County Register - online search (Harris Acclaim)"
+      url: "https://acclaim.hcnj.us/AcclaimWeb/"
+      access: free_search
+      note: "The Register's property-search page (http://www.hudsoncountyregister.org/property-search/, loaded 2026-12-11) links Acclaim to 'search for land records' and 'view and print records'; no fee or login stated, online years not stated. acclaim.hcnj.us returned HTTP 503 to automated fetching, so free/no-login status unconfirmed."
+    mortgages:
+      name: "Hudson County Register - online search (Harris Acclaim)"
+      url: "https://acclaim.hcnj.us/AcclaimWeb/"
+      access: free_search
+      note: "Same system as deeds; access unconfirmed (503)."
+  "34019":
+    name: Hunterdon County
+    deeds:
+      name: "Hunterdon County Clerk - Recording Section"
+      access: none_found
+      note: "No online index found: the Clerk's Recording Section page (https://www.co.hunterdon.nj.us/263/Recording-Section) describes physical Index Books and e-recording for submitters only; NETR Online lists 'website only' and the NJ State Library guide lists no searchable index. Records in person at the Hall of Records, Flemington. A paid third-party service (courthousedirect.com) lists Hunterdon; not a county source and not checked."
+    mortgages:
+      name: "Hunterdon County Clerk - Recording Section"
+      access: none_found
+      note: "As for deeds: no online index found."
+  "34021":
+    name: Mercer County
+    deeds:
+      name: "Mercer County Clerk - RecordsNG Search (NewVision)"
+      url: "https://records.mercercounty.org/RecordsNG_Search/"
+      access: free_search
+      note: "Returned HTTP 503 to automated fetching on 2026-12-11 and the county's land records page returned 403. Search-result summaries say remote access is free (the county's Property Information Portal says search and copy fees were eliminated) and one says users register as free users; whether registration is required to search was not confirmed (other NJ RecordsNG sites search without login behind a robot check). Online years not confirmed."
+    mortgages:
+      name: "Mercer County Clerk - RecordsNG Search (NewVision)"
+      url: "https://records.mercercounty.org/RecordsNG_Search/"
+      access: free_search
+      note: "Same system as deeds; access unconfirmed."
+  "34023":
+    name: Middlesex County
+    deeds:
+      name: "Middlesex County Clerk - Land Records Search (SearchNG)"
+      url: "https://mcrecords.co.middlesex.nj.us/recordssearch/"
+      access: free_search
+      note: "Page loaded 2026-12-11: deeds from 1929-01-01 to present, mortgages from 1950-01-01, all other documents from 1958-01-01; browser search or a .NET SearchNG application; no login or fee mentioned. Images online not confirmed."
+    mortgages:
+      name: "Middlesex County Clerk - Land Records Search (SearchNG)"
+      url: "https://mcrecords.co.middlesex.nj.us/recordssearch/"
+      access: free_search
+      note: "Mortgages from 1950-01-01 to present."
+  "34025":
+    name: Monmouth County
+    deeds:
+      name: "Monmouth County Clerk - OPRS (Online Public Records Search)"
+      url: "https://oprs.co.monmouth.nj.us/oprs/"
+      access: free_search
+      note: "A county-hosted page (via search result) says OPRS lets you view deeds, mortgage documents, liens and lien releases, searchable by name, address, block and lot; the county tax assessor pages link it for free noncertified deed copies. On 2026-12-11 the OPRS host returned 403/404 and a scheduled-maintenance page to automated fetching, so free/no-login status and online years are unconfirmed."
+    mortgages:
+      name: "Monmouth County Clerk - OPRS (Online Public Records Search)"
+      url: "https://oprs.co.monmouth.nj.us/oprs/"
+      access: free_search
+      note: "Same system as deeds; includes mortgages, liens and lien releases per the county description. Unconfirmed from the site."
+  "34027":
+    name: Morris County
+    deeds:
+      name: "Morris County Clerk - Online Records Search (NewVision RecordsNG)"
+      url: "https://mcclerksng.co.morris.nj.us/recordsng_web/default.aspx"
+      access: free_search
+      note: "The Clerk's Online Property Records Search page (https://morriscountyclerk.org/Registry/Online-Property-Records-Search, loaded 2026-12-11) says property records online back to 1960 (a search snippet of the same site said 1964); older records via the Records Vault. The search page loaded with no login required to search (optional account and print cart) but a 'not a robot' check on every search; some document images restricted."
+    mortgages:
+      name: "Morris County Clerk - Online Records Search (NewVision RecordsNG)"
+      url: "https://mcclerksng.co.morris.nj.us/recordsng_web/default.aspx"
+      access: free_search
+      note: "Same index as deeds (document type MTG)."
+  "34029":
+    name: Ocean County
+    deeds:
+      name: "Ocean County Clerk - Official Records Public Search"
+      url: "https://sng.co.ocean.nj.us/searchapplication/"
+      access: free_search
+      note: "Per a search-result snippet of the site, it holds documents recorded in the Official Records from 1977-04-01. The search and the Clerk's records page returned HTTP 503 to automated fetching on 2026-12-11; a third-party guide calls it 'enrollment required' and the Clerk refers to a Recording Customer Portal account, so free/no-login status is unconfirmed."
+    mortgages:
+      name: "Ocean County Clerk - Official Records Public Search"
+      url: "https://sng.co.ocean.nj.us/searchapplication/"
+      access: free_search
+      note: "Same index as deeds, from 1977-04-01; access unconfirmed."
+  "34031":
+    name: Passaic County
+    deeds:
+      name: "Passaic County Clerk - PRESS records search"
+      url: "https://records.passaiccountynj.org/PRESS/Clerk/ClerkHome.aspx?op=basic"
+      access: free_search
+      note: "A municipal notice (West Milford, via search result) says deeds and mortgages back to 1989 and all other documents back to 2000 can be searched and viewed online free of charge. NETR Online labels the office Register of Deeds; the county site places land records under the County Clerk. The search host returned HTTP 503 and passaiccountynj.org returned 403 to automated fetching on 2026-12-11."
+    mortgages:
+      name: "Passaic County Clerk - PRESS records search"
+      url: "https://records.passaiccountynj.org/PRESS/Clerk/ClerkHome.aspx?op=basic"
+      access: free_search
+      note: "Mortgages from 1989 per the same secondary source; unconfirmed from the site."
+  "34033":
+    name: Salem County
+    deeds:
+      name: "Salem County Clerk - Official Records Public Search (NewVision RecordsNG)"
+      url: "https://salemcountyclerk.org/public-records-search/"
+      access: free_search
+      note: "The Clerk's page launches a party-name search (search snippets give the app at clerkrecordsng.salemcountynj.gov/publicsearch). salemcountyclerk.org showed a bot-verification page to automated fetching on 2026-12-11; free status comes from third-party directories only. Online years not confirmed (deeds and mortgages on file from 1796)."
+    mortgages:
+      name: "Salem County Clerk - Official Records Public Search (NewVision RecordsNG)"
+      url: "https://salemcountyclerk.org/public-records-search/"
+      access: free_search
+      note: "Same index as deeds; unconfirmed."
+  "34035":
+    name: Somerset County
+    deeds:
+      name: "Somerset County Clerk - Land Records Search (Harris Acclaim)"
+      url: "https://liveacclaim.co.somerset.nj.us/AcclaimWeb/"
+      access: login
+      note: "Search-result summaries of the county's own guide say a free account must be created to view images; NETR Online labels it 'By Subscription Only' (conflicting, likely older). The Acclaim site and somersetcountynj.gov returned HTTP 403 to automated fetching on 2026-12-11, so whether the index itself can be searched without an account was not confirmed. Online years not confirmed. The county runs a Property Recording Notification Service."
+    mortgages:
+      name: "Somerset County Clerk - Land Records Search (Harris Acclaim)"
+      url: "https://liveacclaim.co.somerset.nj.us/AcclaimWeb/"
+      access: login
+      note: "Same system as deeds."
+  "34037":
+    name: Sussex County
+    deeds:
+      name: "Sussex County Clerk - Records Search (NewVision RecordsNG)"
+      url: "https://cefile.sussex.nj.us/RecordsNG_Web/"
+      access: free_search
+      note: "Search page loaded 2026-12-11: name, document type, date, instrument, book/page and parcel searches with a 'not a robot' check, optional account; no fees shown. Per the NJ State Library guide, deeds, mortgages and maps online 1950-present and liens 2007-present (unconfirmed on the county site, whose records page returned 404). The county GIS parcel document viewer (https://gis.sussex.nj.us/parceldocviewer/) also links documents by parcel."
+    mortgages:
+      name: "Sussex County Clerk - Records Search (NewVision RecordsNG)"
+      url: "https://cefile.sussex.nj.us/RecordsNG_Web/"
+      access: free_search
+      note: "Same index as deeds; mortgages 1950-present per the State Library guide."
+  "34039":
+    name: Union County
+    deeds:
+      name: "Union County Clerk - Online Public Land Records Search"
+      url: "https://clerk.ucnj.org/UCPA/DocIndex"
+      access: free_search
+      note: "Page loaded 2026-12-11: documents recorded from 1977-06-01 to the present are searchable online; 'the public can view any document that has been published on the web', image icon marks viewable documents, imaging of pre-1986 documents in progress; no login or fee for searching mentioned. Copies 1857-present in the Record Room."
+    mortgages:
+      name: "Union County Clerk - Online Public Land Records Search"
+      url: "https://clerk.ucnj.org/UCPA/DocIndex"
+      access: free_search
+      note: "Same index as deeds, 1977-06-01 to present."
+  "34041":
+    name: Warren County
+    deeds:
+      name: "Warren County Clerk - Public Land Records (SearchIQS, guest login)"
+      url: "https://www.searchiqs.com/NJWAR/Login.aspx"
+      access: free_search
+      note: "Per the county's Public Land Records page (https://warrencountynj.gov/government/warren-county-clerk-s-office/public-land-records, via search result; it timed out to direct fetching): hosted by Info Quick Solutions, 'You may search for and view available records at no charge. Simply log-in as guest' (no account needed). SearchIQS returned HTTP 403 to automated fetching on 2026-12-11. Online years not confirmed. NETR Online labels the office Register of Deeds."
+    mortgages:
+      name: "Warren County Clerk - Public Land Records (SearchIQS, guest login)"
+      url: "https://www.searchiqs.com/NJWAR/Login.aspx"
+      access: free_search
+      note: "Same system as deeds; guest access at no charge per the county."
