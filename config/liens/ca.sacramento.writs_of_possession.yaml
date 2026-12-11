@@ -1,0 +1,33 @@
+source_id: ca.sacramento.writs_of_possession
+state: CA
+county_fips: "06067"
+# Sacramento County "Writs of Possession SVI_WFL1" (Sacramento County Epidemiology ArcGIS
+# Online org, item a32e41b7921c46919f7f8600d1b654fa, layer 2; 2,225 rows on 2026-12-11):
+# Sacramento County Sheriff's Office writs of possession (unlawful-detainer evictions) served
+# in 2024, with the Sheriff's file number, the restoration date (possession returned to the
+# landlord), the status (all SERVED) and the premises address. A one-time 2024 extract.
+#
+# Tenant privacy: the layer also names the occupants (USER_Occupants). That field is not
+# fetched (select). One COURT_ORDER instrument per writ (debt kind eviction, in no match
+# run); the premises go in legal_desc_raw and an address row.
+api: arcgis
+layer_url: https://services6.arcgis.com/yeTSZ1znt7H7iDG7/arcgis/rest/services/Writs_of_Possession_SVI_WFL1/FeatureServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, File_Number, Restoration_Date, USER_Street_Address, USER_City, USER_State,
+         USER_Zip_Code, USER_Status]
+date_field: Restoration_Date
+partition: year
+first_year: 2023
+uid: File_Number
+doc_type: COURT_ORDER
+doc_type_raw: Sacramento County Sheriff writ of possession served
+facts: {compliance_status: USER_Status}
+property_address: {line1: USER_Street_Address, city: USER_City, state: USER_State,
+                   zip: USER_Zip_Code}
+parties: []
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a32e41b7921c46919f7f8600d1b654fa
+  summary: "Sacramento County Epidemiology public ArcGIS Online hosted layer, free, no login, token or fee. No licenseInfo, description or use restriction on the item (read 2026-12-11). services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

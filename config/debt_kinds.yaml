@@ -17,7 +17,7 @@ kinds:
   statutory_lien: other lien created by statute (UCC, labor, utility)
   foreclosure: foreclosure filing or sheriff-sale judgment (counted, not added to open amounts)
   housing_court_case: housing court litigation against an owner
-  eviction: eviction executed by a city marshal
+  eviction: "landlord-tenant eviction record (case filing, notice filed with a rent board, warrant or writ of possession, or executed eviction); never for tenant screening"
   charged_off_loan: federally guaranteed loan the lender charged off (a default, not a judgment)
   mortgage: recorded mortgage on a parcel (lien_status rows; no source is labeled with it)
 # Objective attributes of each kind (docs/definitions.md, "Debt kinds"); what a kind is
@@ -166,6 +166,16 @@ sources:
   pa.washington.sheriff_sales: foreclosure
   ny.nyc.hpd_litigation: housing_court_case
   ny.nyc.evictions: eviction
+  # eviction records, in no match run (docs/sources/evictions.md): property context only;
+  # tenants are not stored
+  ca.los_angeles.lahd_eviction_notices: eviction     # notices filed with LAHD, by APN
+  ca.san_francisco.eviction_notices: eviction        # notices filed with the Rent Board
+  ca.sacramento.writs_of_possession: eviction        # Sheriff writs served (2024 extract)
+  az.phoenix.eviction_filings: eviction              # justice court filings in Phoenix
+  az.pima.eviction_cases: eviction                   # justice court cases (2020-2025 extract)
+  md.baltimore_city.sheriff_evictions: eviction      # warrants of restitution at the Sheriff
+  mo.st_louis_county.eviction_cases: eviction        # circuit court landlord cases (Spanish Lake)
+  tx.bell.eviction_cases: eviction                   # justice court cases (2019-2021 extract)
   # from main (dreamy-ramanujan session)
   tx.harris.jp.judgments: court_judgment           # duplicate of tx.harris.jp.civil_judgments; in no run
   tx.travis.tax_delinquent: tax_delinquency

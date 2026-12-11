@@ -1,0 +1,256 @@
+{
+ "layer": "https://services6.arcgis.com/yeTSZ1znt7H7iDG7/arcgis/rest/services/Writs_of_Possession_SVI_WFL1/FeatureServer/2",
+ "rows": [
+  {
+   "File_Number": 2023039396,
+   "OBJECTID": 1,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Isleton",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "675 TEST ST",
+   "USER_Zip_Code": 95641
+  },
+  {
+   "File_Number": 2023039393,
+   "OBJECTID": 2,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "3568 TEST ST",
+   "USER_Zip_Code": 95818
+  },
+  {
+   "File_Number": 2023039422,
+   "OBJECTID": 3,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "350 TEST ST",
+   "USER_Zip_Code": 95833
+  },
+  {
+   "File_Number": 2023039417,
+   "OBJECTID": 4,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "4448 TEST ST",
+   "USER_Zip_Code": 95833
+  },
+  {
+   "File_Number": 2023039387,
+   "OBJECTID": 5,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "6413 TEST ST",
+   "USER_Zip_Code": 95814
+  },
+  {
+   "File_Number": 2023039411,
+   "OBJECTID": 6,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "7892 TEST ST",
+   "USER_Zip_Code": 95821
+  },
+  {
+   "File_Number": 2023039400,
+   "OBJECTID": 7,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "North Highlands",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "7916 TEST ST",
+   "USER_Zip_Code": 95660
+  },
+  {
+   "File_Number": 2023039406,
+   "OBJECTID": 8,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "619 TEST ST",
+   "USER_Zip_Code": 95842
+  },
+  {
+   "File_Number": 2023039423,
+   "OBJECTID": 9,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Carmichael",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "599 TEST ST",
+   "USER_Zip_Code": 95608
+  },
+  {
+   "File_Number": 2023039410,
+   "OBJECTID": 10,
+   "Restoration_Date": 1704240000000,
+   "USER_City": "Elk Grove",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "2568 TEST ST",
+   "USER_Zip_Code": 95757
+  },
+  {
+   "File_Number": 2023039502,
+   "OBJECTID": 11,
+   "Restoration_Date": 1704326400000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "7617 TEST ST",
+   "USER_Zip_Code": 95818
+  },
+  {
+   "File_Number": 2023039503,
+   "OBJECTID": 12,
+   "Restoration_Date": 1704326400000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "2269 TEST ST",
+   "USER_Zip_Code": 95820
+  },
+  {
+   "File_Number": 2023039503,
+   "OBJECTID": 13,
+   "Restoration_Date": 1704326400000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "2269 TEST ST",
+   "USER_Zip_Code": 95820
+  },
+  {
+   "File_Number": 2023039475,
+   "OBJECTID": 14,
+   "Restoration_Date": 1704326400000,
+   "USER_City": "Orangevale",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "2489 TEST ST",
+   "USER_Zip_Code": 95662
+  },
+  {
+   "File_Number": 2023039475,
+   "OBJECTID": 15,
+   "Restoration_Date": 1704326400000,
+   "USER_City": "Orangevale",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "2489 TEST ST",
+   "USER_Zip_Code": 95662
+  },
+  {
+   "File_Number": 2023039470,
+   "OBJECTID": 16,
+   "Restoration_Date": 1704326400000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "3428 TEST ST",
+   "USER_Zip_Code": 95823
+  },
+  {
+   "File_Number": 2023039736,
+   "OBJECTID": 17,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "495 TEST ST",
+   "USER_Zip_Code": 95814
+  },
+  {
+   "File_Number": 2023039591,
+   "OBJECTID": 18,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "9077 TEST ST",
+   "USER_Zip_Code": 95825
+  },
+  {
+   "File_Number": 2023039725,
+   "OBJECTID": 19,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "2276 TEST ST",
+   "USER_Zip_Code": 95825
+  },
+  {
+   "File_Number": 2023039730,
+   "OBJECTID": 20,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "4491 TEST ST",
+   "USER_Zip_Code": 95834
+  },
+  {
+   "File_Number": 2023039472,
+   "OBJECTID": 21,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "7368 TEST ST",
+   "USER_Zip_Code": 95842
+  },
+  {
+   "File_Number": 2023039399,
+   "OBJECTID": 22,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "3398 TEST ST",
+   "USER_Zip_Code": 95841
+  },
+  {
+   "File_Number": 2023039592,
+   "OBJECTID": 23,
+   "Restoration_Date": 1704412800000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "6577 TEST ST",
+   "USER_Zip_Code": 95823
+  },
+  {
+   "File_Number": 2023039471,
+   "OBJECTID": 24,
+   "Restoration_Date": 1704499200000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "954 TEST ST",
+   "USER_Zip_Code": 95823
+  },
+  {
+   "File_Number": 2023039942,
+   "OBJECTID": 25,
+   "Restoration_Date": 1704758400000,
+   "USER_City": "Sacramento",
+   "USER_State": "CA",
+   "USER_Status": "SERVED",
+   "USER_Street_Address": "8162 TEST ST",
+   "USER_Zip_Code": 95864
+  }
+ ],
+ "where": "Restoration_Date >= DATE '2024-01-01' AND Restoration_Date < DATE '2025-01-01'"
+}

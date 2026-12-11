@@ -115,9 +115,20 @@ Config keys:
                       "line1, city, ST 12345", slash "line1 / CITY ST 12345", city_state_zip
                       "City, ST 12345", city_st_zip "CITY ST 12345" (no street),
                       street_zip "1 Main St. 40210" (no city or state),
-                      street_city "line1, CITY" (no state or zip), into
+                      street_city "line1, CITY" (no state or zip),
+                      street_city_state "line1, City, ST, 12345, USA" or "line1, CITY ST"
+                      (a geocoder's comma-separated parts: the zip and a trailing country
+                      are optional), into
                       <prefix>line1/city/state/zip (the whole text stays line1 when it does
                       not split that way)
+  property_address    {line1: field|[fields], city | city_const, state | state_const, zip,
+                      address_row (default true)}: the property the record is about when no
+                      parcel id is published and no named party lives there (an eviction's
+                      premises, whose tenant is not stored). The text, as printed, goes in
+                      the instrument's legal_desc_raw and, unless address_row is false (a
+                      block-level address such as '700 Block Of Post Street'), a normalized
+                      address row is written for a later address join, as hud_reo does. Its
+                      line1 fields are pseudonymized in recorded fixtures
   zip_member          file apis: the download is a zip; read this member (matched on its file
                       name, any case; shell wildcards allowed for a name that carries the
                       issue date, e.g. 'OpenCertificates*.xlsx': the first match in name order) as
@@ -138,8 +149,12 @@ Config keys:
   uid                 field (or list of fields joined with '-') unique within the dataset
   doc_type            instrument doc_type (JUDGMENT_LIEN, TAX_LIEN_STATE, ...), or
                       {field, map: {VALUE: DOC_TYPE}, default} to map a row's value
-  doc_type_raw        constant label, or {field: name}
+  doc_type_raw        constant label, or {field: name}, or {label, flags: [fields]}: the label
+                      followed by the names of the flag fields the row marks true
+                      ('SF Rent Board eviction notice: nuisance, owner_move_in')
   amount              field holding the amount owed (principal_amount), or a list summed
+  zero_amount_is_blank true: an amount of 0.00 is stored as no amount (a case list that
+                      prints 0.00 until a judgment is entered)
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
@@ -318,6 +333,7 @@ class LienConfig:
             if p.get("person_names", True):
                 out |= set(_fields(p.get("name")))
             out |= set(_fields((p.get("address") or {}).get("line1")))
+        out |= set(_fields((self.data.get("property_address") or {}).get("line1")))
         return tuple(sorted(out | set(self.data.get("extra_pii") or ())))
 
 
@@ -866,6 +882,10 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         line, city = full.rsplit(",", 1)
         if line.strip() and city.strip():
             return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
+    if form == "street_city_state" and full and "," in full:
+        got = _street_city_state(full)
+        if got is not None:
+            return got
     if form == "city_state_zip" and full and "," in full:
         city, rest = full.rsplit(",", 1)
         m = ADDRESS_TAIL.match(rest.strip().upper())
@@ -877,6 +897,34 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         return {"line1": full, "city": None, "state": None, "zip": None}
     return {"line1": ", ".join(parts[:-2]), "city": parts[-2], "state": tail["state"],
             "zip": tail["zip"]}  # fmt: skip
+
+
+COUNTRY = re.compile(r"^(USA|US|UNITED STATES(?: OF AMERICA)?)$")
+STATE_ZIP = re.compile(r"^(?P<state>[A-Z]{2})\.?(?:\s+(?P<zip>[0-9]{5})(?:-?[0-9]{4})?)?$")
+CITY_STATE = re.compile(r"^(?P<city>.*?[^\s,])\s+(?P<state>[A-Z]{2})\.?"
+                        r"(?:\s+(?P<zip>[0-9]{5})(?:-?[0-9]{4})?)?$")  # fmt: skip
+
+
+def _street_city_state(full: str) -> dict[str, str | None] | None:
+    """A geocoder's comma-separated address: 'line1, City, ST, 12345, USA',
+    'line1, City, ST 12345' or 'line1, CITY  ST' (zip and country optional). None when the
+    text does not end in a two-letter state."""
+    parts = [" ".join(p.split()) for p in full.split(",") if p.strip()]
+    if parts and COUNTRY.match(parts[-1].upper()):
+        parts = parts[:-1]
+    zip5 = None
+    if len(parts) >= 3 and re.fullmatch(r"[0-9]{5}(?:-?[0-9]{4})?", parts[-1]):
+        zip5 = parts[-1][:5]
+        parts = parts[:-1]
+    if len(parts) >= 3 and (m := STATE_ZIP.match(parts[-1].upper())):
+        line = ", ".join(parts[:-2])
+        return {"line1": line, "city": parts[-2], "state": m["state"],
+                "zip": m["zip"] or zip5}  # fmt: skip
+    if len(parts) >= 2 and (c := CITY_STATE.match(parts[-1].upper())):
+        city = parts[-1][: c.end("city")].strip()
+        return {"line1": ", ".join(parts[:-1]), "city": city, "state": c["state"],
+                "zip": c["zip"] or zip5}  # fmt: skip
+    return None
 
 
 class LienAdapter(Adapter):
@@ -1536,15 +1584,15 @@ class LienAdapter(Adapter):
             ctx = RecordContext(fetched, county or self._county(first), uid_raw, "lien",
                                 rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
             uid = stable_id(self.source_id, "lien", uid_raw)
-            raw_type = cfg["doc_type_raw"]
-            doc_raw = (_text(first.get(raw_type["field"])) if isinstance(raw_type, dict)
-                       else str(raw_type)) or self._doc_type(first)  # fmt: skip
+            doc_raw = self._doc_type_raw(first)
             flag = cfg.get("satisfied_flag")
             done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
             if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            if amount == 0 and cfg.get("zero_amount_is_blank"):
+                amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
             lapse = _date(first.get(lapse_field)) if lapse_field else None
             if lapse is not None and lapse.year >= 9999:
@@ -1553,14 +1601,17 @@ class LienAdapter(Adapter):
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
                 price = None
+            premises, premises_row = self._property(first)
             yield ctx.source_record()
+            if premises_row is not None:
+                yield NormalizedRow("address", premises_row)
             yield ctx.fact(
                 "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
                 book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,
-                legal_desc_raw=None,
+                legal_desc_raw=premises,
             )  # fmt: skip
             for parcel_uid, _county in lots:
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
@@ -1599,6 +1650,37 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+
+    def _doc_type_raw(self, row: Mapping[str, Any]) -> str:
+        """The configured label: a constant, a field's value, or a label followed by the
+        flag fields the row marks true; the doc type when that is blank."""
+        spec = self.config["doc_type_raw"]
+        if isinstance(spec, dict) and "flags" in spec:
+            on = [str(f) for f in spec["flags"]
+                  if str(row.get(f)).strip().lower() in SATISFIED]  # fmt: skip
+            label = str(spec.get("label") or "")
+            return f"{label}: {', '.join(on)}" if on else label or self._doc_type(row)
+        if isinstance(spec, dict):
+            return _text(row.get(spec["field"])) or self._doc_type(row)
+        return str(spec) or self._doc_type(row)
+
+    def _property(self, row: Mapping[str, Any]) -> tuple[str | None, dict[str, Any] | None]:
+        """(text as printed, normalized address row) of config property_address, or Nones."""
+        spec = self.config.get("property_address")
+        if not spec:
+            return None, None
+        line1 = _join(row, spec.get("line1"))
+        city = _text(row.get(spec["city"])) if spec.get("city") else _text(spec.get("city_const"))
+        state = (_text(row.get(spec["state"])) if spec.get("state")
+                 else _text(spec.get("state_const")))  # fmt: skip
+        zipc = _text(row.get(spec["zip"])) if spec.get("zip") else None
+        zip5 = zipc[:5] if zipc and re.fullmatch(r"[0-9]{5}", zipc[:5]) else None
+        text = ", ".join(p for p in (line1, city, " ".join(x for x in (state, zip5) if x)) if p)
+        if not line1:
+            return None, None  # no street: nothing names the property
+        if spec.get("address_row", True) is False:
+            return text, None
+        return text, normalized_address(line1, city, state, zip5)
 
     def _facts(
         self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
