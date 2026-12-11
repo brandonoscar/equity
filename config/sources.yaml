@@ -43,3 +43,14 @@ us.uspto.trademark_assignments:
   min_interval_s: 5.0
   backfill_days: 30
   poll_days: 7
+
+# Fayette County (KY) Clerk (codes, roles and terms in config/recorders/ky.fayette.recorder.yaml).
+# Daily Notebook (src/equity/adapters/ky/fayette_notebook.py): one GET of a page that lists only
+# the current day's instruments; the first build loads today, then config/refresh.yaml polls it
+# daily (append mode).
+ky.fayette.recorder_daily_notebook:
+  min_interval_s: 2.0
+# Land-records search (src/equity/adapters/ky/fayette_index.py): one POST per recording day
+# (about 0.5 MB each), first_day through yesterday, more on a day over the 1,000-record cap.
+ky.fayette.recorder_index:
+  min_interval_s: 3.0

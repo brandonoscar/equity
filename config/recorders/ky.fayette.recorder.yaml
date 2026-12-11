@@ -1,0 +1,266 @@
+# Fayette County (KY, Lexington) Clerk recorder, www.fayettedeeds.com (software by Business
+# Information Systems, BIS). Shared by two sources (as config/recorders/ny.nyc.acris.yaml is):
+#   ky.fayette.recorder_daily_notebook  src/equity/adapters/ky/fayette_notebook.py, `notebook`
+#   ky.fayette.recorder_index           src/equity/adapters/ky/fayette_index.py, `index`
+# Shared code: src/equity/adapters/ky/fayette.py. Notes: research_notes/Nationwide recorder and
+# judgment sweep/southeast.md (KY, "Fayette County Clerk: BIS Daily Notebook").
+#
+# Daily Notebook (nontemp.php): one plain GET listing the current day's instruments, one table
+# row per party: Recording Date, Recording Time, Instrument Code (a label), Book Code, Book#,
+# Page#, Last Name, First Name, Image. Grantee rows have both name cells wrapped in
+# <div style="color:red;"> ("Grantees are in red"); grantor rows are plain. The Image cell's id is
+# the clerk's instrument number (YYYYMMDD + a 4-digit sequence). "Last update: December 10, 2026
+# 02:56:30 PM" dates the snapshot. No amounts, parcel ids, addresses or legal descriptions.
+# Read 2026-12-10: 398 party rows, 145 instruments, all recorded 12/10/2026; the "Last update"
+# time was the same at 2:56 pm and at 7:01 pm ET (the page is refreshed in batches).
+# One partition is the day the page shows; config/refresh.yaml polls it every 24 hours (append
+# mode, rows already stored dropped).
+#
+# Land-records search (landrecords/index.php): a POST form (no login, no CAPTCHA, no cookie;
+# owner ruling 2026-12-11 allows the postback) with a "Recorded Between" date filter back to
+# about 1990 and an instrument type filter (the 3-digit codes in `legend`), "limited to 1000
+# individual records" per search. One result row per instrument: <tr id="<instrument number>">
+# with Record Info (book/page, no book code), Rec. Date, Grantor and Grantee names, Instrument
+# Type (the same labels as the Notebook), Prop. Description (subdivision, lot, block, map/slide,
+# street address), Cross-References (the referenced instrument's number and book/page) and
+# Consideration ($200000.00). The script line "- Record Count: N" counts the instruments.
+# One partition per recording day, first_day (2016-12-11, owner decision 2026-12-11: 10 years)
+# through lag_days ago (the clerk's calendar).
+# Read 2026-12-11: the search for 12/10/2026 returned the same 145 instruments as that day's
+# Notebook, with the same names on the same sides (so yesterday is complete); 12/09/2026: 120;
+# Sunday 12/06/2026: 0.
+#
+# One recorded document is one instrument_uid in both sources, ky.fayette.recorder:<number>.
+#
+# Instrument codes: `legend` is the clerk's instrument type list (89 types, label: 3-digit code)
+# from the land-records search page, read 2026-12-10. Only labels that name the document plainly
+# are mapped in `codes`; a legend label not mapped loads as OTHER with the raw label kept, and a
+# label not on the legend at all loads as OTHER with an unknown_doc_code data_issue.
+#
+# Party roles: a code's grantor-side and grantee-side roles are set from instruments seen on the
+# Notebook (2026-12-10) and the search (12/09 and 12/10/2026, 265 instruments). Where the sides do
+# not separate debtor from creditor, both are `other`, so no one is labeled a debtor by guess.
+# Non-debt codes keep the page's own sides (grantor / grantee). Seen:
+#   MORTGAGE, COND MORTGAGE, MORT W/ASSIGNMT: grantors are borrowers, grantees the lender (on
+#     MORT W/ASSIGNMT also the assignee); consideration is the loan amount.
+#   DEED, CONDO DEED: grantors sell to the grantees; consideration is the price.
+#   RELEASE (33): grantor is the releasing lender, grantee the borrower; cross-reference = the
+#     released mortgage.
+#   ASSIGNMENT/MORT (6): grantor assigns to the grantee; cross-reference = the mortgage.
+#   FED LIEN (5): one grantor, the taxpayer (persons and LLCs); no grantee (the United States is
+#     not indexed). FED TAX RELEASE (2): grantors only, the taxpayers.
+#   JUDGEMENT LIEN (10): grantors only, no grantee, no consideration; 9 name one person, one names
+#     two persons and a business. No lender, collector or other usual judgment creditor appears,
+#     so the grantors are read as the judgment debtors (KRS 426.720: the clerk enters judgment
+#     lien notices "in the lis pendens records", book 849 here with FED LIEN and LIS PENDENS).
+#   ENC RELEASE (15): grantors only, persons mixed with HOAs, contractors and LLCs (lien holders
+#     releasing): both sides `other`.
+#   LIS PENDENS (3): every party (owners, lienholders, governments, banks) is a grantor.
+#   MECHANICS LIEN (1): grantor is the lien claimant (a contractor), grantees the general
+#     contractor and the owner.
+#   DEL TAX RELEASE (1): grantor is the tax certificate holder, grantee the owner.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGEMENT LIEN grantors as debtor rests on the 10 index rows above: confirm on one document
+#    image before relying on it (`uv run python -m equity.lake replay <source_id>` re-reads
+#    stored days after a change).
+#  - STATE TAX LIEN, LOCAL CTY LIEN and their releases have roles `other` on both sides until a
+#    day shows which side the debtor is on.
+#  - MECHANICS LIEN and DEL TAX RELEASE roles rest on one instrument each.
+#  - LOCAL CTY LIEN is STATUTORY_LIEN: the label does not say which county lien it is.
+#  - COND MTG W/ASSN (not seen) is a MORTGAGE with roles as MORT W/ASSIGNMT.
+#  - Unmapped (OTHER): AGREEMENT TO MTG (persons to one bank, mortgage book: if these are
+#    mortgage modifications, map to MODIFICATION), AGREEMENT TO DEED, CERT DEL ASSIGN and
+#    3RD PTY TAX REL (third-party tax certificates), DEED OF CORR (cross-references the deed
+#    corrected: `corrects`?), IN HOUSE REL, MISC RELEASE.
+#  - exclude_codes: child-support liens and their releases (a restricted privacy category, see
+#    config/debt_kinds.yaml restricted_kinds), marital agreements and name changes are never
+#    requested from the search and are dropped from the Notebook before anything is stored.
+
+# The pages' dates are the clerk's calendar, in this zone.
+timezone: America/New_York
+exclude_codes: ["CHILD SUPP LIEN OUT OF STATE", "REL SUPPORT LIEN OUT OF STATE", "MARITAL AGREE",
+                "NAME CHANGE"]
+# label: {doc_type, grantors: role, grantees: role, ref: instrument_ref type of the search's
+# cross-references (omitted: cross-references are kept in the source record only)}
+codes:
+  # deeds
+  DEED: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  CONDO DEED: {doc_type: DEED, grantors: grantor, grantees: grantee}
+  # mortgages, releases, assignments
+  MORTGAGE: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  COND MORTGAGE: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  MORT W/ASSIGNMT: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  COND MTG W/ASSN: {doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  RELEASE: {doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  ASSIGNMENT/MORT: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  # liens, lis pendens and their releases
+  FED LIEN: {doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  FED TAX RELEASE: {doc_type: RELEASE, grantors: debtor, grantees: creditor, ref: releases}
+  JUDGEMENT LIEN: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
+  ENC RELEASE: {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  MECHANICS LIEN: {doc_type: MECHANICS_LIEN, grantors: creditor, grantees: debtor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  STATE TAX LIEN: {doc_type: TAX_LIEN_STATE, grantors: other, grantees: other}
+  STATE TAX REL: {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  LOCAL CTY LIEN: {doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  LOCAL CTY REL: {doc_type: RELEASE, grantors: other, grantees: other, ref: releases}
+  DEL TAX RELEASE: {doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  # other document kinds the schema names
+  POWER OF ATTY: {doc_type: POWER_OF_ATTORNEY, grantors: grantor, grantees: grantee}
+  LEASES: {doc_type: LEASE, grantors: grantor, grantees: grantee}
+  LAND CONTRACT: {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  COND LAND CONTRACT: {doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  FIXTURE AND UCC: {doc_type: FIXTURE_FILING, grantors: grantor, grantees: grantee}
+  AFF CONVERSION REAL EST: {doc_type: AFFIDAVIT, grantors: grantor, grantees: grantee}
+  AFF REAL PROP TFR OR INTESTATE: {doc_type: AFFIDAVIT, grantors: grantor, grantees: grantee}
+  AFFD OF DESCENT: {doc_type: AFFIDAVIT, grantors: grantor, grantees: grantee}
+# The clerk's instrument types (label: code), from the land-records search page, 2026-12-10.
+legend:
+  "3RD PTY TAX REL": "056"
+  "AFF CONVERSION REAL EST": "005"
+  "AFF REAL PROP TFR OR INTESTATE": "007"
+  "AFFD OF DESCENT": "008"
+  "AGREEMENT TO DEED": "053"
+  "AGREEMENT TO MTG": "054"
+  "ARTICLES DISSOL": "040"
+  "ASSGN LAND CONTRACT": "077"
+  "ASSGN/ AMEND EASEMENT": "075"
+  "ASSGN/REL/MOD LEASE": "076"
+  "ASSGN/RENT COND": "015"
+  "ASSIGNMENT RENTS": "051"
+  "ASSIGNMENT/MORT": "021"
+  "ASSUMED NAME": "044"
+  "ASSUMED NAME WITHDRAW": "045"
+  "ASSUMTN OF MTG AGREE": "025"
+  "BOND TO REL ML": "035"
+  "CERT DEL ASSIGN": "071"
+  "CERTIFIED WILL": "062"
+  "CHILD SUPP LIEN OUT OF STATE": "052"
+  "COND LAND CONTRACT": "014"
+  "COND MORTGAGE": "024"
+  "COND MTG W/ASSN": "027"
+  "CONDO DEED": "002"
+  "CONDO DEED CORR": "017"
+  "CONDO PLAT": "059"
+  "CONTINUATION": "085"
+  "CORP RECORD FOR INC/ORG": "046"
+  "DECLR/TRUST": "063"
+  "DEED": "001"
+  "DEED OF CORR": "016"
+  "DEL TAX RELEASE": "072"
+  "DISCLAIMER": "066"
+  "EASEMENT": "010"
+  "EASEMENT RELEAS": "011"
+  "ENC RELEASE": "033"
+  "FED LIEN": "030"
+  "FED TAX RELEASE": "031"
+  "FIX AMED TERM": "082"
+  "FIX AMENDMENT": "084"
+  "FIX PART REL": "083"
+  "FIXTURE AND UCC": "080"
+  "IN HOUSE REL": "028"
+  "JUDGEMENT LIEN": "036"
+  "LAND CONTRACT": "009"
+  "LAND USE": "070"
+  "LEASES": "055"
+  "LIS PENDENS": "032"
+  "LOCAL CTY LIEN": "049"
+  "LOCAL CTY REL": "050"
+  "LTD PRTSHP AGRE": "042"
+  "MARITAL AGREE": "064"
+  "MASTER DEED/CDB": "013"
+  "MASTER DEED/DB": "012"
+  "MECHANICS LIEN": "034"
+  "MERGER": "048"
+  "MISC CONDO DEED": "094"
+  "MISC CONDO MTG": "093"
+  "MISC DEED BK": "097"
+  "MISC MISC BK": "099"
+  "MISC MTG BK": "096"
+  "MISC RELEASE": "095"
+  "MISC TO ENC BK": "098"
+  "MOD ASSIGNMENT OF LEASES/RENTS": "079"
+  "MORT W/ASSIGNMT": "023"
+  "MORTGAGE": "020"
+  "NAME CHANGE": "006"
+  "OPTION AGREE": "057"
+  "ORDER": "113"
+  "PLAT": "060"
+  "POWER ATTY REV": "004"
+  "POWER OF ATTY": "003"
+  "PROP BOND/SURET": "038"
+  "PTRSHP DISOL": "043"
+  "REASSIGN CERTIFICATE OF DEL": "073"
+  "REL LAND CONTRACT": "078"
+  "REL SUPPORT LIEN OUT OF STATE": "058"
+  "RELEASE": "022"
+  "RENUNCIATION": "065"
+  "RESTRICT/COVENANTS": "019"
+  "SEVER REAL EST": "074"
+  "SOLICITOR": "114"
+  "STATE TAX LIEN": "037"
+  "STATE TAX REL": "039"
+  "SUB AGREE": "026"
+  "UCC FIX ASSGNMT": "081"
+  "UNINCORPORATED STATEMENT OF AUTHORITY": "047"
+  "VOID DOC": "000"
+  "WILL": "061"
+
+notebook:
+  url: https://www.fayettedeeds.com/nontemp.php
+  terms:
+    url: https://www.fayettedeeds.com/
+    summary: "Fayette County Clerk online records (www.fayettedeeds.com, software by Business Information Systems): the Daily Notebook page is a plain GET with no login, CAPTCHA, account, fee or click-through. No terms of use, disclaimer or automation clause on the host: the home page, the Daily Notebook and the land-records search page carry none (re-read 2026-12-10 and 2026-12-11); the only terms seen in the earlier survey were Google reCAPTCHA terms on the contact form, which is not used. www.fayettedeeds.com/robots.txt answers 404 (no rules; re-read 2026-12-10 7:01 pm ET and 2026-12-11). Fetched once per poll, one page."
+    checked_on: 2026-12-10
+    robots_checked_on: 2026-12-10
+    cost_model: free
+
+index:
+  url: https://www.fayettedeeds.com/landrecords/index.php
+  # How far back to load (the search reaches about 1990: one POST per day, more on a day over
+  # the cap). Planning refuses while this is null; chosen days build with day=YYYY-MM-DD.
+  first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+  # A built day is never re-read, so a day is planned once it is this many days old. The search
+  # for 2026-12-10, read 2026-12-11, had every instrument of that day's Notebook.
+  lag_days: 1
+  # "Land record searches are limited to 1000 individual records": a day whose search counts this
+  # many is searched again one group of `groups` at a time; a group still at the cap is loaded
+  # as returned with a search_capped data_issue.
+  cap: 1000
+  # Doc types whose index consideration is a loan amount (principal_amount) or a price
+  # (consideration); other types' amounts stay in the source record only.
+  principal_doc_types: [MORTGAGE]
+  consideration_doc_types: [DEED]
+  # Instrument labels searched together when a day is over the cap. Every legend label not in
+  # exclude_codes is in exactly one group (tests/adapters/test_ky_fayette_recorder_index.py).
+  groups:
+    deeds: ["DEED", "CONDO DEED", "DEED OF CORR", "CONDO DEED CORR", "MASTER DEED/DB",
+            "MASTER DEED/CDB", "MISC CONDO DEED", "MISC DEED BK", "AFF CONVERSION REAL EST",
+            "AFF REAL PROP TFR OR INTESTATE", "AFFD OF DESCENT", "LAND CONTRACT",
+            "COND LAND CONTRACT", "ASSGN LAND CONTRACT", "REL LAND CONTRACT", "AGREEMENT TO DEED",
+            "SEVER REAL EST", "OPTION AGREE"]
+    mortgages: ["MORTGAGE", "COND MORTGAGE", "MORT W/ASSIGNMT", "COND MTG W/ASSN",
+                "ASSIGNMENT/MORT", "ASSUMTN OF MTG AGREE", "SUB AGREE", "AGREEMENT TO MTG",
+                "ASSIGNMENT RENTS", "ASSGN/RENT COND", "MOD ASSIGNMENT OF LEASES/RENTS",
+                "MISC CONDO MTG", "MISC MTG BK"]
+    releases: ["RELEASE", "IN HOUSE REL", "MISC RELEASE"]
+    liens: ["FED LIEN", "FED TAX RELEASE", "LIS PENDENS", "ENC RELEASE", "MECHANICS LIEN",
+            "BOND TO REL ML", "JUDGEMENT LIEN", "STATE TAX LIEN", "PROP BOND/SURET",
+            "STATE TAX REL", "LOCAL CTY LIEN", "LOCAL CTY REL", "3RD PTY TAX REL",
+            "CERT DEL ASSIGN", "DEL TAX RELEASE", "REASSIGN CERTIFICATE OF DEL", "MISC TO ENC BK"]
+    other: ["VOID DOC", "POWER OF ATTY", "POWER ATTY REV", "EASEMENT", "EASEMENT RELEAS",
+            "ASSGN/ AMEND EASEMENT", "RESTRICT/COVENANTS", "CONDO PLAT", "PLAT", "LAND USE",
+            "LEASES", "ASSGN/REL/MOD LEASE", "ARTICLES DISSOL", "LTD PRTSHP AGRE", "PTRSHP DISOL",
+            "ASSUMED NAME", "ASSUMED NAME WITHDRAW", "CORP RECORD FOR INC/ORG",
+            "UNINCORPORATED STATEMENT OF AUTHORITY", "MERGER", "WILL", "CERTIFIED WILL",
+            "DECLR/TRUST", "RENUNCIATION", "DISCLAIMER", "FIXTURE AND UCC", "UCC FIX ASSGNMT",
+            "FIX AMED TERM", "FIX PART REL", "FIX AMENDMENT", "CONTINUATION", "MISC MISC BK",
+            "ORDER", "SOLICITOR"]
+  terms:
+    url: https://www.fayettedeeds.com/landrecords/index.php
+    summary: "Fayette County Clerk land-records search (www.fayettedeeds.com/landrecords/index.php, software by Business Information Systems): a POST search form with no login, CAPTCHA, account, cookie or fee; the browser's default form fields plus the date range and instrument type codes are sent, one search per recording day. The page states 'Land record searches are limited to 1000 individual records for performance reasons'. No terms of use, disclaimer, click-through or automation clause on the search page or the host (re-read 2026-12-11). www.fayettedeeds.com/robots.txt and /landrecords/robots.txt answer 404 (no rules; re-read 2026-12-11). The adapter stops (raises) if a CAPTCHA ever appears. Fetched at most one search every 3 seconds."
+    checked_on: 2026-12-10
+    robots_checked_on: 2026-12-11
+    cost_model: free
+    owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
