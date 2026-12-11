@@ -6,6 +6,7 @@ state: IN
 # config/states/in.yaml has no owner names.
 layer_url: https://services5.arcgis.com/8CXRnvSfSpwdf0R6/arcgis/rest/services/Lake_County_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "089"}

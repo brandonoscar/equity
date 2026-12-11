@@ -5,6 +5,7 @@ state: NM
 # row): owner name and legal description only. No mailing or property address, no values.
 layer_url: https://services.arcgis.com/33TOOklri9xpic7U/arcgis/rest/services/Grant_County_Interactive_Parcel_Map/FeatureServer/0
 order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "017"}

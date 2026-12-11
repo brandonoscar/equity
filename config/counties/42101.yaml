@@ -2,6 +2,7 @@ source_id: pa.philadelphia.parcels
 state: PA
 layer_url: https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/OPA_PROPERTIES_PUBLIC/FeatureServer/0
 order_by: objectid
+location: point             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "101"}

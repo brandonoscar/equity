@@ -15,6 +15,7 @@ layers:
   - https://epv.ci.juneau.ak.us/arcgis/rest/services/prod/unc_property_layers_2b/MapServer/0
   - https://epv.ci.juneau.ak.us/arcgis/rest/services/prod/unc_property_layers_2b/MapServer/2
 order_by: FID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 paginate: false
 min_interval_s: 1.0

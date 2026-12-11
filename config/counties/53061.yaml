@@ -7,6 +7,7 @@ state: WA
 # polygons with their own PARCEL_ID.
 layer_url: https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 filter: "STATUS = 'A'"

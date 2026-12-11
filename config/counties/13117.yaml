@@ -6,6 +6,7 @@ state: GA
 # Tax_Parcel layer on the same server carries values and the postal ZIP but no owner name.
 layer_url: https://geo.forsythco.com/gis/rest/services/EnerGov/EnerGovParcelAddressMapService/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 5000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "117"}

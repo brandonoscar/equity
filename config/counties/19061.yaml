@@ -6,6 +6,7 @@ state: IA
 # line (this layer has no site city or ZIP), property class and full/taxable values. Layer 0 ('Building on Leased Land') is not used.
 layer_url: https://services5.arcgis.com/lCfrR7MoHN9FsfMi/arcgis/rest/services/AGOL_Land_Records/FeatureServer/6
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "061"}

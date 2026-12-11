@@ -6,6 +6,7 @@ state: ID
 # 63,803 rows on 2026-11-25 (owner filled on 62,779).
 layer_url: https://services2.arcgis.com/Xd5SMhLZ1h9t0F3b/arcgis/rest/services/Bonneville_Parcels_April_2025/FeatureServer/0
 order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "019"}

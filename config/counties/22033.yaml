@@ -2,6 +2,7 @@ source_id: la.eastbatonrouge.parcels
 state: LA
 layer_url: https://maps.brla.gov/gis/rest/services/Cadastral/Tax_Parcel/MapServer/0
 order_by: ID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 2000. Do not request SALE_YEAR: with it, paged queries return 0 rows.
 min_interval_s: 1.0
 county: {constant: "033"}

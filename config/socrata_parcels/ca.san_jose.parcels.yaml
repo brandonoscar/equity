@@ -16,6 +16,8 @@ min_interval_s: 1.0           # robots.txt Crawl-delay: 1
 county: {constant: "085"}
 fields:
   parcel_id: apn              # Santa Clara County APN without dashes, e.g. '46714003'
+  lat: latitude              # decimal degrees the table publishes per parcel (it also has the_geom polygons)
+  lon: longitude
   owner1: assessee
   owner_type: ownergroup      # 'Private', 'County of Santa Clara', ...
   mail_line1: mailingaddress

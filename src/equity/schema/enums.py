@@ -22,6 +22,9 @@ JUDGMENT_EVENTS: tuple[str, ...] = (
 )  # fmt: skip
 
 
+# parcel_geometry.location_method (V0037); docs/definitions.md defines each.
+LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source_point")
+
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
 VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
@@ -401,4 +404,6 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "compliance_status",
         "charge_description",
     ),
+    # V0037: where a parcel's point came from (adapters/parcel_location.py).
+    ("parcel_geometry", "location_method"): LOCATION_METHODS,
 }

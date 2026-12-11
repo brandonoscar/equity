@@ -5,6 +5,7 @@ state: NE
 # number; placeholder PIN 9999999999 rows are skipped as not a parcel.
 layer_url: https://dcgis.org/server/rest/services/vector/Parcels_public/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000
 min_interval_s: 1.0
 county: {constant: "055"}

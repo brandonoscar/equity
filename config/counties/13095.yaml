@@ -6,6 +6,7 @@ state: GA
 # and the rest of Dougherty County (Jurisdiction 'COUNTY' / city rows).
 layer_url: https://services6.arcgis.com/VKHi8CC6pMIyYUIs/arcgis/rest/services/Parcels_Public_View/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "095"}
