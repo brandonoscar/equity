@@ -4,7 +4,8 @@
 # registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
 # one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
 # day at one request a second), so a rebuild would fetch every day again; later days are added
-# by re-planning it by hand.
+# by re-planning it by hand. ky.fayette.recorder_index (one search POST per recording day) is
+# the same.
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)
@@ -28,6 +29,13 @@ rules:
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
   - match: [ia.polk.sheriff_writs]
+    every_hours: 24
+    mode: append
+  # Fayette County (KY) Clerk Daily Notebook: the page lists only the current day's instruments,
+  # so it is polled daily in append mode (each poll a new part, rows already stored dropped).
+  # Poll after the clerk's afternoon update ("Last update: 02:56:30 PM" on 2026-12-10, unchanged
+  # at 7 pm ET). Past days are loaded by ky.fayette.recorder_index (the land-records search).
+  - match: [ky.fayette.recorder_daily_notebook]
     every_hours: 24
     mode: append
   # Sheriff and constable sales under a writ (court judgments being enforced): open notices
