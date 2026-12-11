@@ -155,3 +155,32 @@ def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:
 def test_deed_adapters_meet_the_adapter_contract(empty_db) -> None:  # type: ignore[no-untyped-def]
     for cls in all_deed_adapters():
         check_contract(cls, sorted((FIXTURES / cls.source_id).glob("*.json")), empty_db)
+
+
+def test_wv_pending_transfers_link_to_the_wv_parcel_ids() -> None:
+    """NewOwner rows become DEEDs (book/page = NewBook/NewPage) on the parcel id
+    wv.statewide.parcels writes, including its numbering of the four M counties."""
+    from equity.adapters.wv.parcel_ids import parcel_uid_from_clean
+
+    (cls,) = [a for a in all_deed_adapters() if a.source_id == "wv.statewide.pending_transfers"]
+    rows = [
+        {"CleanParcelID": f"{n:02d}0200010002000{n:02d}000", "CountyName": name,
+         "Owner1": "TESTOWNER SELLER", "Owner2": "", "OwnerAddress1": "1 TEST ST",
+         "OwnerCity": "TESTTOWN", "OwnerStateCode": "WV", "OwnerZipCode": "26201",
+         "NewOwner": f"TESTOWNER BUYER{n} LLC", "NewOwnerAddress1": "2 TEST ST",
+         "NewOwnerAddress3": "TESTTOWN WV 26201 1234", "NewBook": "577", "NewPage": f"{n}"}
+        for n, name in ((1, "Barbour"), (24, "Marion"), (25, "Marshall"), (26, "Mason"),
+                        (27, "McDowell"))
+    ]  # fmt: skip
+    out = _facts(cls, rows)
+    insts = [r for t, r in out if t == "instrument"]
+    assert {(i["doc_type"], i["book_type"], i["book"]) for i in insts} == {("DEED", "DEED", "577")}
+    assert sorted(i["page"] for i in insts) == ["1", "24", "25", "26", "27"]
+    assert all(i["recorded_on"] == AT.date() for i in insts)  # no date published: read date
+    links = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert links == {parcel_uid_from_clean(r["CleanParcelID"]) for r in rows}
+    roles = sorted(r["role"] for t, r in out if t == "instrument_party")
+    assert roles == ["grantee"] * 5 + ["grantor"] * 5
+    zips = {r["zip5"] for t, r in out if t == "address"}
+    assert zips == {"26201"}  # 'CITY ST 12345 6789' is cut to the ZIP
+    assert {r["city"] for t, r in out if t == "address"} == {"TESTTOWN"}

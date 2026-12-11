@@ -1,0 +1,62 @@
+source_id: wv.statewide.pending_transfers
+state: WV
+# WV GIS Technical Center 'WV_Parcels' MapServer, table 11 'ParcelSummary' (the same table
+# wv.statewide.parcels loads; 1,503,439 rows for tax year 2026, 39,070 with a NewOwner on
+# 2026-12-11): the State Tax Department's IAS carries, beside the owner of record (Owner1,
+# Owner2, DeedBook/DeedPage), a transfer recorded since the roll was made: the new owner, the
+# new owner's mailing address and the deed's book and page (NewOwner, NewOwnerAddress1-3,
+# NewBook, NewPage). Only rows with a NewOwner are read. Loaded as DEED instruments: grantor =
+# the owner of record, grantee = NewOwner, book/page = NewBook/NewPage, on the parcel id
+# wv.statewide.parcels builds from CleanParcelID (county from CountyName, see county_aliases,
+# + the IAS id after the 2-digit county number). No recording date is published: the date is the day the
+# table was read, so recorded_on is an upper bound, not the recording date. One instrument per
+# parcel and deed (a deed naming several parcels is one instrument on each); the 121 rows with
+# a NewOwner but no NewBook or NewPage keep their parcel in the uid. 5,579 rows repeat the
+# current DeedBook/DeedPage as NewBook/NewPage. TODO(Brandon): see the terms below.
+api: arcgis
+layer_url: https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/11
+where: "NewOwner IS NOT NULL AND NewOwner <> ''"
+single_partition: true
+order_by: [ID]
+select: [ID, CleanParcelID, CountyName, TaxYear, DeedBook, DeedPage, Owner1, Owner2,
+         OwnerAddress1, OwnerAddress2, OwnerAddress3, OwnerCity, OwnerStateCode, OwnerZipCode,
+         NewOwner, NewOwnerAddress1, NewOwnerAddress2, NewOwnerAddress3, NewBook, NewPage]
+listed_on: listed_on
+date_field: listed_on
+uid: [CleanParcelID, NewBook, NewPage]
+doc_type: DEED
+doc_type_raw: WV IAS pending transfer (NewOwner)
+book: NewBook
+page: NewPage
+book_type: DEED
+# NewOwnerAddress3 is 'CITY ST 12345' or, on 57% of rows, 'CITY ST 12345 6789': the ZIP+4
+# is cut to the ZIP so the city, state and ZIP split.
+rewrite:
+  NewOwnerAddress3: {pattern: '^(.*\s\d{5})\s+\d{4}\s*$', replace: '\1'}
+county_name_field: CountyName
+# The parcel ids must be the ones wv.statewide.parcels writes, and equity.adapters.wv.parcel_ids
+# maps WV county number n to FIPS 2n-1, which is not the FIPS for four counties: WV numbers
+# Marion 24, Marshall 25, Mason 26, McDowell 27, but FIPS sorts McDowell first (047, then
+# Marion 049, Marshall 051, Mason 053). These aliases reproduce that mapping so the links
+# match the loaded parcels. TODO(Brandon): when parcel_ids.county_fips is fixed (and the WV
+# sources rebuilt), delete these four aliases in the same change.
+county_aliases: {MARION: McDowell, MARSHALL: Marion, MASON: Marshall, MCDOWELL: Mason}
+parties:
+  - role: grantor
+    name: Owner1
+    address: {line1: [OwnerAddress1, OwnerAddress2, OwnerAddress3], city: OwnerCity,
+              state: OwnerStateCode, zip: OwnerZipCode}
+  - role: grantor
+    name: Owner2
+    address: {line1: [OwnerAddress1, OwnerAddress2, OwnerAddress3], city: OwnerCity,
+              state: OwnerStateCode, zip: OwnerZipCode}
+  - role: grantee
+    name: NewOwner
+    address: {line1: [NewOwnerAddress1, NewOwnerAddress2], csz: NewOwnerAddress3}
+parcel: {kind: pin, field: CleanParcelID, rewrite: {pattern: '^\d{2}', replace: ''}}
+terms:
+  url: https://data.wvgis.wvu.edu/
+  summary: "WV GIS Technical Center public MapServer (services.wvgis.wvu.edu), no login, token or fee; the same table and terms as wv.statewide.parcels: free under SB 588 (2017), as-is disclaimer, no license text found (service copyrightText: WV County Assessor, WV Property Tax Division, WVDHSEM, WVGISTC; read 2026-12-11); commercial reuse not yet confirmed in writing. services.wvgis.wvu.edu/robots.txt answers 404 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

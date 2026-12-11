@@ -133,6 +133,8 @@ Config keys:
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
+  book, page          deeds: fields holding the recorded book and page (instrument book, page)
+  book_type           with book: a constant label for the book series (e.g. DEED)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
@@ -1448,10 +1450,13 @@ class LienAdapter(Adapter):
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
                 price = None
+            book = _text(first.get(cfg["book"])) if cfg.get("book") else None
+            page = _text(first.get(cfg["page"])) if cfg.get("page") else None
+            book_type = _text(cfg.get("book_type")) if book else None
             yield ctx.source_record()
             yield ctx.fact(
-                "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
-                book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
+                "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=book_type,
+                book=book, page=page, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=None,
                 amount_source="index" if amount is not None or price is not None else None,

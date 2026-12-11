@@ -1952,7 +1952,7 @@ STATES: dict[str, dict[str, Any]] = {
     # West Virginia, the pilot state: Bluefield's tax-delinquent list (names and addresses), plus
     # federal court judgments and the national debt lists against WV owners.
     "WV": {"debtors": ["wv.bluefield.tax_delinquent"], "owners": ["wv.statewide.parcels"],
-           "courts": FEDERAL_COURTS},
+           "courts": FEDERAL_COURTS, "deeds": ["wv.statewide.pending_transfers"]},
     # States and counties whose parcel layers carry owner names and that have no county debt
     # list yet: federal court judgments and the national debt lists (SBA) against their owners.
     "MT": {"debtors": [], "owners": ["mt.statewide.parcels"], "courts": FEDERAL_COURTS},
