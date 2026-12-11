@@ -51,6 +51,9 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("parcel_link", ("from_parcel_uid", "link_type")),
         FactTable("house_price_index", ("geo_level", "geo_id", "year", "period")),
         FactTable("building_footprint", ("building_uid",)),
+        # V0038: FEMA National Flood Hazard Layer polygons (us.fema.nfhl).
+        FactTable("flood_hazard_area", ("area_uid",)),
+        FactTable("flood_map_panel", ("panel_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),
@@ -195,6 +198,8 @@ OTHER_TABLES: dict[str, str] = {
     "judgment_clock": "row_id",
     "derived_fact": "row_id",  # V0026: replaces flag
     "match_decision": "decision_id",
+    # V0038: the flood zone of a parcel point or building centroid (equity.flood_zones).
+    "flood_zone_point": "row_id",
 }
 
 
