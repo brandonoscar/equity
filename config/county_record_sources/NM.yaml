@@ -1,0 +1,480 @@
+state: NM
+checked_on: '2026-12-11'
+note: 'New Mexico has 33 counties; each county clerk records deeds, mortgages and other real-property instruments, so deeds and mortgages
+  are in the same county clerk index and each county lists the same source for both. There is no statewide recording index. A money
+  judgment becomes a lien on real estate when a transcript of judgment is recorded with the county clerk of the county where the land
+  lies (NMSA 1978 39-1-6), so recorded judgment liens are in the same county clerk indexes; court cases and judgments themselves are
+  in the statewide NM Courts Case Lookup (statewide entry). No free_bulk source was found for any county''s recording index or for court
+  case data: Santa Fe sells a paid bulk/frequent-user subscription, Case Lookup terms forbid multi-record download, and NM dataXchange
+  (court and some county data, Socrata-based) is restricted to criminal justice partners by MOU. Most county portal URLs come from the
+  NETR Online county directory pages; many vendor portals (tylerhost.net, publicsearch.us, CountyFusion) returned HTTP 403/502 or a
+  bot check to automated fetching on 2026-12-11, so free/no-login status for those is inferred from the platform type and the directory
+  label and is marked unconfirmed in each note. Common platforms: Tyler EagleWeb/Self-Service, Kofile/GovOS CountyFusion, ClerkTrack
+  Web (login page; Santa Fe posts shared public credentials), a ''clerk.aspx'' lookup used by Lea, Luna, Sierra, Taos, Torrance and
+  Guadalupe, LandmarkWeb (Lincoln) and GovOS PublicSearch (Doña Ana).'
+statewide:
+  judgments:
+    name: New Mexico Courts - Case Lookup (statewide electronic court records)
+    url: https://caselookup.nmcourts.gov/caselookup/
+    access: free_search
+    note: 'Free, no-registration lookup of individual case records; per the judiciary and search summaries it covers the appellate,
+      district, magistrate, Bernalillo County Metropolitan and municipal courts (civil, criminal, probate, domestic and other case types;
+      per-court civil coverage and start dates not confirmed). The disclaimer limits use to ''viewing individual electronic court records''
+      under NMSA 1978 14-3-15.1 and prohibits attempts to download multiple records per transaction - no bulk. Docket/register entries
+      show whether a judgment was entered; whether document images are viewable on Case Lookup was not confirmed. Document access is
+      through re:Search NM (login: tiered registration with application and non-disclosure agreement; see https://selfrepresentation.nmcourts.gov/self-representation/public-access-and-researchnm/,
+      which showed a verification screen to automated fetching); the older Secured Odyssey Public Access (SOPA, registered users) was
+      announced to retire on 2026-12-04. Copies and records requests via the judiciary IPRA portal (https://ipra.nmcourts.gov/). NM
+      dataXchange (https://nmcourts.gov/nm-dataxchange/) is limited to criminal justice partners. Judgment liens on land are recorded
+      transcripts in each county clerk index (county deeds entries).'
+counties:
+  '35001':
+    name: Bernalillo County
+    deeds:
+      name: Bernalillo County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://bernalillocountynm-web.tylerhost.net/web/
+      access: free_search
+      note: The former address eagleweb.bernco.gov/recorder/eagleweb/docSearch.jsp (listed by NETR) now 301-redirects to this Tyler-hosted
+        portal. The portal returned HTTP 403 to automated fetching on 2026-12-11, so free/no-login index search was not confirmed from
+        the page; search-engine summaries of the older EagleWeb page say documents can be purchased online 24/7 (image fee per page,
+        amount not confirmed). No bulk download found.
+    mortgages:
+      name: Bernalillo County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://bernalillocountynm-web.tylerhost.net/web/
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+    note: Albuquerque. The NM dataXchange platform (criminal justice partners only, by MOU) carries some Bernalillo County data; it
+      is not public and not recording data.
+  '35003':
+    name: Catron County
+    deeds:
+      name: Catron County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://catroncountynm-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Tyler-hosted public search behind a disclaimer page; portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM)
+        ('Go to Data Online'). Not fetched (other tylerhost.net portals returned HTTP 403 to automated fetching); fees, image access
+        and coverage not confirmed.
+    mortgages:
+      name: Catron County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://catroncountynm-web.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35005':
+    name: Chaves County
+    deeds:
+      name: Chaves County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://chavescountynm-web.tylerhost.net/chavesweb/user/disclaimer
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM) ('Go to Data Online').
+        Returned HTTP 403 to automated fetching on 2026-12-11; free/no-login status, image fees and coverage not confirmed.
+    mortgages:
+      name: Chaves County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://chavescountynm-web.tylerhost.net/chavesweb/user/disclaimer
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35006':
+    name: Cibola County
+    deeds:
+      name: Cibola County Clerk - no online recording index found
+      access: none_found
+      note: NETR lists the clerk as 'Website Only'; the clerk's page (https://cibolacountynm.com/departments/clerk/index.php) mentions
+        only CSC eRecording, not a search. The county fee schedule lists a per-page charge plus a search fee for searches done by the
+        office. Copies by request to the clerk.
+    mortgages:
+      name: Cibola County Clerk - no online recording index found
+      access: none_found
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35007':
+    name: Colfax County
+    deeds:
+      name: Colfax County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion4.kofiletech.us/countyweb/login.do?countyname=Colfax
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). CountyFusion portals
+        open on a login page that usually offers a guest login for index search; returned HTTP 502 on 2026-12-11, so guest access, image
+        fees and coverage were not confirmed for this county.
+    mortgages:
+      name: Colfax County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion4.kofiletech.us/countyweb/login.do?countyname=Colfax
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35009':
+    name: Curry County
+    deeds:
+      name: Curry County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: http://ctweb.currycounty.org:82/login.aspx
+      access: login
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Opens on a login page;
+        connection refused on 2026-12-11, so whether shared public credentials (as Santa Fe posts) or a paid account is needed was not
+        confirmed.
+    mortgages:
+      name: Curry County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: http://ctweb.currycounty.org:82/login.aspx
+      access: login
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35011':
+    name: De Baca County
+    deeds:
+      name: De Baca County Clerk - no online recording index found
+      access: none_found
+      note: NETR lists the clerk with a phone number only, no website or data link; directories found no online search. Requests in
+        person, by phone or by mail to the clerk in Fort Sumner.
+    mortgages:
+      name: De Baca County Clerk - no online recording index found
+      access: none_found
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35013':
+    name: Doña Ana County
+    deeds:
+      name: Doña Ana County Clerk - Official Records Search (GovOS/Tyler PublicSearch)
+      url: https://donaana.nm.publicsearch.us/
+      access: free_search
+      note: PublicSearch platform, normally free name/document search without login; a third-party summary says images also appear viewable
+        free (unconfirmed). Returned HTTP 403 to automated fetching on 2026-12-11. An older CountyFusion address (records.donaanacounty.org/countyweb)
+        is listed by one directory. No bulk download found.
+    mortgages:
+      name: Doña Ana County Clerk - Official Records Search (GovOS/Tyler PublicSearch)
+      url: https://donaana.nm.publicsearch.us/
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35015':
+    name: Eddy County
+    deeds:
+      name: Eddy County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion2.govos.com/countyweb/loginDisplay.action?countyname=EddyNM
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Not fetched; guest
+        index access is usual on CountyFusion but was not confirmed for this county, nor image fees or coverage.
+    mortgages:
+      name: Eddy County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion2.govos.com/countyweb/loginDisplay.action?countyname=EddyNM
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35017':
+    name: Grant County
+    deeds:
+      name: Grant County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://grantcountynm.com/recorder/web/
+      access: free_search
+      note: Public index search page loads with a Login link (login requirement for searching not stated). The page states that access
+        to the images associated with the index is for Grant County business only; copies are obtained at the clerk's office for the
+        statutory fee. Index-only for the public.
+    mortgages:
+      name: Grant County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://grantcountynm.com/recorder/web/
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35019':
+    name: Guadalupe County
+    deeds:
+      name: 'Guadalupe County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage,
+        probate)'
+      url: http://67.209.213.193/clerk.aspx?source=clerk
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM); served from a bare
+        IP address. Not fetched; same lookup product as Lea, Luna, Sierra, Taos and Torrance (which show a bot-verification step). Fees,
+        images and coverage not confirmed.
+    mortgages:
+      name: 'Guadalupe County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage,
+        probate)'
+      url: http://67.209.213.193/clerk.aspx?source=clerk
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35021':
+    name: Harding County
+    deeds:
+      name: Harding County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion5.kofiletech.us/countyweb/login.do?countyname=HardingNM
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Not fetched; guest
+        access, image fees and coverage not confirmed.
+    mortgages:
+      name: Harding County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion5.kofiletech.us/countyweb/login.do?countyname=HardingNM
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35023':
+    name: Hidalgo County
+    deeds:
+      name: Hidalgo County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: http://records.hidalgocounty.org:8008/CTWeb
+      access: login
+      note: Linked as 'Search County Records' from the clerk's page (http://www.hidalgocounty.org/index.php/government/county-departments/county-clerk/).
+        ClerkTrack opens on a login page; not fetched, so whether public credentials or a paid account is needed was not confirmed.
+    mortgages:
+      name: Hidalgo County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: http://records.hidalgocounty.org:8008/CTWeb
+      access: login
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35025':
+    name: Lea County
+    deeds:
+      name: 'Lea County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: http://liveweb.leacounty-nm.org/clerk.aspx?source=clerk
+      access: free_search
+      note: Search by reception number, grantor, grantee, book/page, marriage, probate, plus a scanned index. Page stated recorded records
+        were current only through August 7, 2026 (lag). No login or fee stated on the page; image access not confirmed. No bulk download
+        found.
+    mortgages:
+      name: 'Lea County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: http://liveweb.leacounty-nm.org/clerk.aspx?source=clerk
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35027':
+    name: Lincoln County
+    deeds:
+      name: Lincoln County Clerk - LandmarkWeb online records
+      url: https://clerkdocuments.lincolncountynm.gov:8443/LandmarkWeb
+      access: free_search
+      note: Linked from the clerk's Recording Documents page ('CLICK HERE TO VIEW ONLINE RECORDS'); fees for online viewing not stated.
+        Connection refused to automated fetching on 2026-12-11; free status not confirmed.
+    mortgages:
+      name: Lincoln County Clerk - LandmarkWeb online records
+      url: https://clerkdocuments.lincolncountynm.gov:8443/LandmarkWeb
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35028':
+    name: Los Alamos County
+    deeds:
+      name: Los Alamos County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://eaglerecorderselfservice.losalamosnm.us/web/
+      access: free_search
+      note: Accept-disclaimer gate, no login shown; copies viewable online are watermarked ('For non-watermarked copies of these documents,
+        please contact the Clerk's Office'). Coverage dates not stated.
+    mortgages:
+      name: Los Alamos County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://eaglerecorderselfservice.losalamosnm.us/web/
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35029':
+    name: Luna County
+    deeds:
+      name: 'Luna County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: https://records.lunacountynm.us/clerk.aspx?source=clerk
+      access: free_search
+      note: Search by reception number, grantor, grantee, book/page, marriage, probate. The page shows a bot-verification step (not
+        attempted); login, fees, images and coverage not stated.
+    mortgages:
+      name: 'Luna County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: https://records.lunacountynm.us/clerk.aspx?source=clerk
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35031':
+    name: McKinley County
+    deeds:
+      name: McKinley County Clerk - EagleWeb (listed by NETR as 'By Subscription Only')
+      url: http://eagleweb.co.mckinley.nm.us/assessor/web/
+      access: paid
+      note: NETR marks the clerk's online data 'By Subscription Only' and links this EagleWeb address, which returned HTTP 404 on 2026-12-11.
+        No current county page describing the subscription or its price was found. Treat as unconfirmed.
+    mortgages:
+      name: McKinley County Clerk - EagleWeb (listed by NETR as 'By Subscription Only')
+      url: http://eagleweb.co.mckinley.nm.us/assessor/web/
+      access: paid
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35033':
+    name: Mora County
+    deeds:
+      name: Mora County Clerk - no online recording index found
+      access: none_found
+      note: NETR lists the clerk as 'Website Only' (http://countyofmora.com/countyclerk, HTTP 404). A January 2025 county notice says
+        the clerk's office is digitizing recorded documents; no online search found. Requests to the clerk in Mora.
+    mortgages:
+      name: Mora County Clerk - no online recording index found
+      access: none_found
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35035':
+    name: Otero County
+    deeds:
+      name: Otero County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: http://66.18.160.121/CTWeb/login.aspx
+      access: login
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM); served from a bare
+        IP address. Opens on a login page; not fetched, so whether public credentials or a paid account is needed was not confirmed.
+    mortgages:
+      name: Otero County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: http://66.18.160.121/CTWeb/login.aspx
+      access: login
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35037':
+    name: Quay County
+    deeds:
+      name: Quay County Clerk - no online recording index found
+      access: none_found
+      note: NETR lists the clerk as 'Website Only'; the clerk page (http://quaycounty-nm.gov/elected-officals/county-clerk/) showed
+        a bot-verification screen to automated fetching on 2026-12-11. Directories disagree whether an online index exists (one notes
+        an address incompatible with browsers). eRecording via Simplifile only.
+    mortgages:
+      name: Quay County Clerk - no online recording index found
+      access: none_found
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35039':
+    name: Rio Arriba County
+    deeds:
+      name: Rio Arriba County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://erecords.rio-arriba.org/web/user/disclaimer
+      access: free_search
+      note: Accept-disclaimer gate ('This search site is provided as a service to our customers'), no login shown; fees and coverage
+        not stated (page mentions card payment, so images/copies are likely purchased). NETR labels it 'Website Only'.
+    mortgages:
+      name: Rio Arriba County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://erecords.rio-arriba.org/web/user/disclaimer
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35041':
+    name: Roosevelt County
+    deeds:
+      name: Roosevelt County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://rooseveltcountynm-selfservice.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Not fetched (tylerhost.net
+        portals returned HTTP 403 to automated fetching); fees, images and coverage not confirmed.
+    mortgages:
+      name: Roosevelt County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://rooseveltcountynm-selfservice.tylerhost.net/web/user/disclaimer
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35043':
+    name: Sandoval County
+    deeds:
+      name: Sandoval County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search ('Search Property Records')
+      url: https://scclerk.sandovalcountynm.gov/web/
+      access: free_search
+      note: Linked from the clerk's 'Ways to obtain a document' page; accept-disclaimer gate. A third-party summary says the online
+        system is index-only and copies are $1 per page by request (clerksoffice@sandovalcountynm.gov, answered within 1 business day).
+        No bulk download found.
+    mortgages:
+      name: Sandoval County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search ('Search Property Records')
+      url: https://scclerk.sandovalcountynm.gov/web/
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+    note: The NM dataXchange platform (criminal justice partners only) carries some Sandoval County data; not public and not recording
+      data.
+  '35045':
+    name: San Juan County
+    deeds:
+      name: San Juan County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=SanJuan
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Not fetched; the county
+        Recording Department page (sjcounty.net) returned HTTP 403 and says copies are requested from the clerk by book/page or document
+        number. Guest access, image fees and coverage not confirmed.
+    mortgages:
+      name: San Juan County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=SanJuan
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+    note: The NM dataXchange platform (criminal justice partners only) carries some San Juan County data; not public and not recording
+      data.
+  '35047':
+    name: San Miguel County
+    deeds:
+      name: San Miguel County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://erecording.smcounty.net/recorder/web/login.jsp?submit=I+Acknowledge
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM); a search-engine result
+        shows a guest login path (loginPOST.jsp?guest=true), i.e. no account needed for the index. Not fetched; image fees and coverage
+        not confirmed.
+    mortgages:
+      name: San Miguel County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://erecording.smcounty.net/recorder/web/login.jsp?submit=I+Acknowledge
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35049':
+    name: Santa Fe County
+    deeds:
+      name: Santa Fe County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: https://clerktrackweb.santafecountynm.gov/CTWeb/login.aspx
+      access: free_search
+      note: 'The login page and the clerk''s Public Records Access page (https://www.santafecountynm.gov/clerk/divisions/public-records-access)
+        post shared public credentials, so no account is needed (not used by us): one to view and buy documents (card payment, emailed
+        copies, standard fees), one for probate, one for index information. An older county page says index searches are free. Frequent/bulk
+        users can buy a biannual ClerkTrackWeb subscription ($800 plus $100 setup per the current page; an archived page said $600)
+        - paid, not free bulk. The office reports digitizing over 480,000 records since 2021; full online date range not stated.'
+    mortgages:
+      name: Santa Fe County Clerk - ClerkTrack Web (CTWeb) recorded documents search
+      url: https://clerktrackweb.santafecountynm.gov/CTWeb/login.aspx
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35051':
+    name: Sierra County
+    deeds:
+      name: 'Sierra County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: http://liveweb.sierraco.org/clerk.aspx?source=clerk
+      access: free_search
+      note: Search by reception number, grantor, grantee, book/page, marriage, probate. Bot-verification step shown (not attempted);
+        login, fees, images and coverage not stated.
+    mortgages:
+      name: 'Sierra County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: http://liveweb.sierraco.org/clerk.aspx?source=clerk
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35053':
+    name: Socorro County
+    deeds:
+      name: Socorro County Clerk - no online recording index found
+      access: none_found
+      note: NETR lists the clerk as 'Website Only' (https://www.socorrocounty.net/elected-officials/clerks-office); that page lists
+        no online search and says clerks will not conduct searches (refers requesters to abstract and title companies). Records at the
+        clerk's office in Socorro.
+    mortgages:
+      name: Socorro County Clerk - no online recording index found
+      access: none_found
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35055':
+    name: Taos County
+    deeds:
+      name: 'Taos County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)
+        (''Clerk''s Office Land Record Lookups'')'
+      url: http://lookup.taoscounty.org/menux.aspx?source=main
+      access: free_search
+      note: Linked from the clerk's page (http://www.taoscounty.org/170/Clerk); menu for assessor, clerk and treasurer lookups with
+        a bot-verification step (not attempted). States 'For official copies of documents, please visit the County office.' Fees, images
+        and coverage not stated.
+    mortgages:
+      name: 'Taos County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)
+        (''Clerk''s Office Land Record Lookups'')'
+      url: http://lookup.taoscounty.org/menux.aspx?source=main
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35057':
+    name: Torrance County
+    deeds:
+      name: 'Torrance County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: http://liveweb.tcnm.us/clerk.aspx?source=clerk
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Returned HTTP 502 on
+        2026-12-11; same lookup product as Lea/Luna/Sierra. Fees, images and coverage not confirmed.
+    mortgages:
+      name: 'Torrance County Clerk - county clerk web lookup (clerk.aspx: reception number, grantor, grantee, book/page, marriage, probate)'
+      url: http://liveweb.tcnm.us/clerk.aspx?source=clerk
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35059':
+    name: Union County
+    deeds:
+      name: Union County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion5.kofiletech.us/countyweb/login.do?countyname=UnionNM
+      access: free_search
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). Not fetched; guest
+        access, image fees and coverage not confirmed.
+    mortgages:
+      name: Union County Clerk - Kofile/GovOS CountyFusion recorded documents search
+      url: https://countyfusion5.kofiletech.us/countyweb/login.do?countyname=UnionNM
+      access: free_search
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
+  '35061':
+    name: Valencia County
+    deeds:
+      name: Valencia County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://valenciacountynm-web.tylerhost.net/web/search/DOCSEARCH779S2
+      access: login
+      note: portal URL taken from the NETR Online county directory page (publicrecords.netronline.com/state/NM). The clerk's page (https://www.valencianm.gov/offices/clerk/)
+        says 'Online document viewing and printing are currently unavailable' and that the office is 'unable to process new online account
+        setups at this time' - online access appears to need an account and is suspended. Public computers at the clerk's office (one-hour
+        limit); copies prepaid by request; IPRA portal https://valenciacounty-nm.nextrequest.com/.
+    mortgages:
+      name: Valencia County Clerk - Tyler Technologies EagleWeb/Self-Service recorder search
+      url: https://valenciacountynm-web.tylerhost.net/web/search/DOCSEARCH779S2
+      access: login
+      note: Same county clerk recording index and terms as deeds (mortgages and their releases are recorded with the county clerk).
