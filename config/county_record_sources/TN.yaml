@@ -1,0 +1,1622 @@
+state: TN
+checked_on: '2026-12-11'
+note: 'Tennessee land records are kept by the elected Register of Deeds in each of the 95 counties: deeds, deeds of trust (the usual mortgage instrument), releases, liens and lis pendens. A money judgment becomes a lien on the debtor''s real estate in a county only when a certified copy is recorded in that county''s Register''s office (T.C.A. 25-5-101), so recorded judgment liens are in each Register''s index, the same source as deeds. Most Registers publish online through one of two paid vendors: US Title Search Network (ustitlesearch.net, 60 counties, $35/month base + $5 per county unit, $50 setup) and TitleSearcher.com by Business Information Systems (52 counties, $40-$50/month first county or pay-as-you-go $0.25 per name and $2 per image); 24 counties are on both. Davidson (BIS portal, $50/month), Knox ($40/month), Hamilton ($50/month) and Wilson (BIS, $35/month) run their own paid systems; Shelby''s Register search is free; Anderson''s American Land Records site is reported free (not
+  confirmed). No free bulk download of recorded documents was found for any county. Courts: no statewide public trial-court case search exists (tncourts.gov Public Case History covers appellate cases only; the AOC''s statewide case management, e-filing and public data portal project was still in procurement/development per 2025-2026 reports, not live); tncourts.gov answered automated fetching with a browser-validation page. Local Government Corporation''s Tennessee Online Court Records System (tncrtinfo.com, multi-county search at https://search.tncrtinfo.com) gives a free public name search for Circuit and General Sessions (and in some counties Chancery) cases in 65 counties; Davidson, Shelby, Hamilton and Knox clerks have their own systems. For counties outside these, the judgments entry points to recorded judgment liens in the Register index, and the clerks'' own online case searches were not checked (search budget). Vendor county lists were read from the vendors'' own pages on 2026-12-11;
+  per-county index start dates were not obtained.'
+counties:
+  '47001':
+    name: Anderson County
+    deeds:
+      name: Anderson County Register of Deeds - American Land Records site (andersondeeds.com)
+      url: http://www.americanlandrecords.com/sites/anderson-tn
+      access: free_search
+      note: 'andersondeeds.com (the Register''s link on NETR Online) redirects to American Land Records. The site renders only by script and could not be read by automated fetching; free status rests on a third-party directory saying Anderson provides free document images, not confirmed. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: Anderson County Register of Deeds - American Land Records site (andersondeeds.com)
+      url: http://www.americanlandrecords.com/sites/anderson-tn
+      access: free_search
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (Anderson County Register of Deeds)
+      url: http://www.americanlandrecords.com/sites/anderson-tn
+      access: free_search
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget. A third-party directory lists an Anderson Circuit and General Sessions case search at https://www.andersoncircuitcourt.com/Search/ (it looped redirects for automated fetching on 2026-12-11; terms unknown).'
+  '47003':
+    name: Bedford County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Bedford County court records
+      url: https://bedford.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47005':
+    name: Benton County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Benton County court records
+      url: https://benton.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47007':
+    name: Bledsoe County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47009':
+    name: Blount County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-4 county (4 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($55/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Blount County court records
+      url: https://blount.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47011':
+    name: Bradley County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. Also on US Title Search Network: Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-5 county (5 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($60/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47013':
+    name: Campbell County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. Also on US Title Search Network: Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Campbell County court records
+      url: https://campbell.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47015':
+    name: Cannon County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Cannon County court records
+      url: https://cannon.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47017':
+    name: Carroll County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Carroll County court records
+      url: https://carroll.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47019':
+    name: Carter County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. Also on US Title Search Network: Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47021':
+    name: Cheatham County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Cheatham County court records
+      url: https://cheatham.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47023':
+    name: Chester County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Chester County court records
+      url: https://chester.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47025':
+    name: Claiborne County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Claiborne County court records
+      url: https://claiborne.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47027':
+    name: Clay County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47029':
+    name: Cocke County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. Also on US Title Search Network: Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Cocke County court records
+      url: https://cocke.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47031':
+    name: Coffee County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Coffee County court records
+      url: https://coffee.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47033':
+    name: Crockett County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Crockett County court records
+      url: https://crockett.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47035':
+    name: Cumberland County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-4 county (4 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($55/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Cumberland County court records
+      url: https://cumberland.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47037':
+    name: Davidson County
+    deeds:
+      name: Davidson County (Metro Nashville) Register of Deeds - Davidson Co. Online Access Portal (Business Information Systems)
+      url: https://www.davidsonportal.com/
+      access: paid
+      note: Subscription portal run on Business Information Systems software since 2017-09-11 (sign-up needs a credit card). Metro Nashville's register pages (seen through search results; the Internet Services page returned HTTP 404 to fetching) give $50/month for one user plus $25/month per added user, with name/date index from 1964-07-01 to present and archive index books online. The office's free mobile app ('Nashville - Davidson Co. ROD') offers some property documents and property-fraud alerts; its document coverage was not confirmed. No public bulk download found.
+    mortgages:
+      name: Davidson County (Metro Nashville) Register of Deeds - Davidson Co. Online Access Portal (Business Information Systems)
+      url: https://www.davidsonportal.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: 'Davidson County Circuit Court Clerk - CaseSearch (public CaseLink inquiry: Circuit, Probate, General Sessions Civil)'
+      url: https://caselink.nashville.gov/public/
+      access: free_search
+      note: 'Free public search by party name (filters: party type, office, file-date range) of Circuit, Probate and General Sessions Civil cases, without document images; the paid CaseLink subscription (about $25/month per a dated FAQ, not confirmed current) adds images. Chancery Court cases are separate: the Clerk and Master''s public records search (Tyler Odyssey portal https://portal-tnnashville.tylertech.cloud/PublicAccess/default.aspx, most records 1997 to present; fee/login not stated). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds portal above. No bulk download found.'
+  '47039':
+    name: Decatur County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. Also on US Title Search Network: Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Decatur County court records
+      url: https://decatur.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47041':
+    name: DeKalb County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - DeKalb County court records
+      url: https://dekalb.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: General Sessions only. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47043':
+    name: Dickson County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Dickson County court records
+      url: https://dickson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47045':
+    name: Dyer County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Dyer County court records
+      url: https://dyer.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47047':
+    name: Fayette County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-4 county (4 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($55/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Fayette County court records
+      url: https://fayette.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47049':
+    name: Fentress County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Fentress County court records
+      url: https://fentress.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47051':
+    name: Franklin County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. NETR Online instead links the Register to a Courthouse Computer Systems login (https://authorize.courthousecomputersystems.com/?SetUserRoleID=8); which vendor is current was not confirmed.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Franklin County court records
+      url: https://franklin.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download. Franklin''s Circuit Court Clerk also offers TnCIS web access by registration and paid subscription (https://franklincountycircuitcourtclerk.org/tncis-web-access/, per a third-party directory).'
+  '47053':
+    name: Gibson County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Gibson County court records
+      url: https://gibson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court (Trenton), General Sessions (Trenton). Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47055':
+    name: Giles County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Giles County court records
+      url: https://giles.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47057':
+    name: Grainger County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47059':
+    name: Greene County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Greene County court records
+      url: https://greene.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47061':
+    name: Grundy County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Grundy County court records
+      url: https://grundy.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47063':
+    name: Hamblen County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Hamblen County court records
+      url: https://hamblen.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47065':
+    name: Hamilton County
+    deeds:
+      name: Hamilton County Register of Deeds - Online Record Search
+      url: https://register.hamiltontn.gov/OnlineRecordSearch/Home/Welcome.aspx
+      access: paid
+      note: Password access after an application and a $50 monthly access fee (paid before passwords are issued); classic and beta search interfaces. Coverage dates and image availability not stated. A free Property Fraud Alert emails users when documents with their name or address are recorded. No bulk download found.
+    mortgages:
+      name: Hamilton County Register of Deeds - Online Record Search
+      url: https://register.hamiltontn.gov/OnlineRecordSearch/Home/Welcome.aspx
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Hamilton County Circuit Court Clerk - TN Case Finder (Circuit and General Sessions Civil)
+      url: https://www.tennesseecasefinder.com/
+      access: login
+      note: The clerk's page says the service is free and gives 24/7 access to Circuit and General Sessions Civil cases (search by party name, file date, attorney); the site itself requires a free account (email and password, built by courtnet systems). Chancery (Equity) and Probate cases are on the Local Government Corporation system https://hamilton.tncrtinfo.com/ (free public search). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index (paid).
+  '47067':
+    name: Hancock County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47069':
+    name: Hardeman County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47071':
+    name: Hardin County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Hardin County court records
+      url: https://hardin.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47073':
+    name: Hawkins County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Hawkins County court records
+      url: https://hawkins.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47075':
+    name: Haywood County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Haywood County court records
+      url: https://haywood.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47077':
+    name: Henderson County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47079':
+    name: Henry County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Henry County court records
+      url: https://henry.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47081':
+    name: Hickman County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-4 county (4 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($55/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Hickman County court records
+      url: https://hickman.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47083':
+    name: Houston County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47085':
+    name: Humphreys County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Humphreys County court records
+      url: https://humphreys.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47087':
+    name: Jackson County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47089':
+    name: Jefferson County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Jefferson County court records
+      url: https://jefferson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47091':
+    name: Johnson County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Johnson County court records
+      url: https://johnson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47093':
+    name: Knox County
+    deeds:
+      name: Knox County Register of Deeds - internet subscription service (paxsub.knoxrod.org)
+      url: https://rod.knoxcounty.org/internet-service-subscription/
+      access: paid
+      note: 'Subscription remote access to the Register''s database: $40/month, first six months plus a $25 setup fee paid up front ($265 to open), covers multiple users. The portal https://paxsub.knoxrod.org/default needs a user account and sells document images; it also offers a free AlertMe recording notification. Coverage dates not stated. No bulk download found.'
+    mortgages:
+      name: Knox County Register of Deeds - internet subscription service (paxsub.knoxrod.org)
+      url: https://rod.knoxcounty.org/internet-service-subscription/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Knox County Clerk of the Circuit, Civil Sessions and Juvenile Courts
+      url: https://www.knoxcounty.org/civil/
+      access: paid
+      note: 'Not confirmed: knoxcounty.org returned HTTP 403 to automated fetching on 2026-12-11. A third-party directory says Circuit and Civil Sessions records are viewable online only by subscription (''KnoxCircuit Records''); fee not found. Knox Chancery Court online access not checked (search budget). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index (paid, above).'
+  '47095':
+    name: Lake County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Lake County court records
+      url: https://lake.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47097':
+    name: Lauderdale County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Lauderdale County court records
+      url: https://lauderdale.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47099':
+    name: Lawrence County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Lawrence County court records
+      url: https://lawrence.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47101':
+    name: Lewis County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47103':
+    name: Lincoln County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Lincoln County court records
+      url: https://lincoln.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47105':
+    name: Loudon County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Loudon County court records
+      url: https://loudon.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47107':
+    name: McMinn County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - McMinn County court records
+      url: https://mcminn.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47109':
+    name: McNairy County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47111':
+    name: Macon County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Macon County court records
+      url: https://macon.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47113':
+    name: Madison County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Madison County court records
+      url: https://madison.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47115':
+    name: Marion County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47117':
+    name: Marshall County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47119':
+    name: Maury County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Maury County court records
+      url: https://maury.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions, Mt Pleasant General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47121':
+    name: Meigs County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47123':
+    name: Monroe County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47125':
+    name: Montgomery County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-5 county (5 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($60/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Montgomery County court records
+      url: https://montgomery.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download. The Circuit Court Clerk''s site also has an online court records page (https://mcgtn.org/circuit/online-court-records; not checked).'
+  '47127':
+    name: Moore County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47129':
+    name: Morgan County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Morgan County court records
+      url: https://morgan.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47131':
+    name: Obion County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Obion County court records
+      url: https://obion.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47133':
+    name: Overton County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47135':
+    name: Perry County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Perry County court records
+      url: https://perry.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47137':
+    name: Pickett County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47139':
+    name: Polk County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47141':
+    name: Putnam County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Putnam County court records
+      url: https://putnam.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47143':
+    name: Rhea County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47145':
+    name: Roane County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Roane County court records
+      url: https://roane.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47147':
+    name: Robertson County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Robertson County court records
+      url: https://robertson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47149':
+    name: Rutherford County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-5 county (5 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($60/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Rutherford County court records
+      url: https://rutherford.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download. The Circuit Court Clerk''s own site (https://circuitcourtclerk.rutherfordcountytn.gov/) also describes online access to Circuit, Chancery and General Sessions records with login instructions (third-party directory; not checked).'
+  '47151':
+    name: Scott County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Scott County court records
+      url: https://scott.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47153':
+    name: Sequatchie County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47155':
+    name: Sevier County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-5 county (5 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($60/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Sevier County court records
+      url: https://sevier.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47157':
+    name: Shelby County
+    deeds:
+      name: Shelby County Register of Deeds - online property/document search
+      url: https://search.register.shelby.tn.us/search/index.php
+      access: free_search
+      note: The Register's own public search (instrument index and document images; the office FAQ says a digital copy of each recorded deed is available on its website); no login prompt seen. The search interface loads by script and could not be read by automated fetching, so free/no-login status rests on the office FAQ and third-party directories describing Shelby's index and images as free; coverage dates not confirmed. Also on TitleSearcher ($50/month). No bulk download found.
+    mortgages:
+      name: Shelby County Register of Deeds - online property/document search
+      url: https://search.register.shelby.tn.us/search/index.php
+      access: free_search
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Shelby County General Sessions Court Clerk - Civil Division public case query
+      url: https://gscivildata.shelbycountytn.gov/pls/gnweb/ck_public_qry_main.cp_main_srch_options
+      access: free_search
+      note: Public query by person or business name or case type with a judgment search (search-engine description). Shelby Circuit Court Clerk (https://circuitdata.shelbycountytn.gov/crweb/ck_public_qry_main.cp_main_srch_options) and Chancery Clerk and Master (https://chancerydata.shelbycountytn.gov/chweb/ck_public_qry_main.cp_main_srch_options) run the same kind of public query, Circuit also with a judgment search. All three returned HTTP 403 to automated fetching on 2026-12-11, so access terms were not confirmed from the pages. A paid, registration-only General Sessions civil case download service exists (https://apps1.shelbycountytn.gov/GSCVWeb/views/dcaseinfo/dlHome.xhtml, per a third-party directory; not free bulk). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index.
+  '47159':
+    name: Smith County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47161':
+    name: Stewart County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Stewart County court records
+      url: https://stewart.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47163':
+    name: Sullivan County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-4 county (4 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($55/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $50.00 for this county as the first county, $25.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Sullivan County court records
+      url: https://sullivan.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+    note: Sullivan has two Register of Deeds offices (1st District Blountville, 2nd District Bristol). NETR Online links the Blountville office to US Title Search and the Bristol office to TitleSearcher; both vendors list Sullivan County.
+  '47165':
+    name: Sumner County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-5 county (5 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($60/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Sumner County court records
+      url: https://sumner.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47167':
+    name: Tipton County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Tipton County court records
+      url: https://tipton.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47169':
+    name: Trousdale County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-1 county (1 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($40/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47171':
+    name: Unicoi County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-3 county (3 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($50/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (US Title Search Network (US Title Search Network Services, Inc.))
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47173':
+    name: Union County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Union County court records
+      url: https://union.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47175':
+    name: Van Buren County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $45.00 for this county as the first county, $20.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Register of Deeds index - recorded judgment liens (TitleSearcher.com (Business Information Systems))
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'A judgment becomes a lien on the debtor''s land in this county only when a certified copy is recorded with the county Register of Deeds (T.C.A. 25-5-101), so recorded judgment liens are in the same Register index as deeds (access as for deeds). Court case records themselves are kept by the county''s Circuit Court Clerk (Circuit and General Sessions civil) and Clerk and Master (Chancery); this county is not on the Local Government Corporation court-records system (tncrtinfo.com), and the clerks'' own online case search was not checked: search budget.'
+  '47177':
+    name: Warren County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Warren County court records
+      url: https://warren.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47179':
+    name: Washington County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-5 county (5 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($60/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download. Also on TitleSearcher: Listed among TitleSearcher''s Tennessee counties (monthly subscription $50.00 for this county as the first county, $25.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Washington County court records
+      url: https://washington.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47181':
+    name: Wayne County
+    deeds:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: 'Listed on US Title Search Network''s County Status page (index and images replicated from the Register''s system, last replication 2026-12-10). Paid subscription only: this county is a level-2 county (2 unit(s)); monthly price = $35 base + $5 per unit across chosen counties ($45/month for this county alone, per the subscribe page''s price calculator), plus a one-time $50 setup fee; a single-day (24 h) search of any county costs $10 by phone. Free accounts are only for government agencies. Index start dates not obtained (shown per county on the Available Images page after login). No public bulk download.'
+    mortgages:
+      name: US Title Search Network (US Title Search Network Services, Inc.) - Register of Deeds index and images
+      url: https://www.ustitlesearch.net/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Wayne County court records
+      url: https://wayne.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47183':
+    name: Weakley County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Weakley County court records
+      url: https://weakley.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47185':
+    name: White County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Listed among TitleSearcher's Tennessee counties (monthly subscription $40.00 for this county as the first county, $15.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download.
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - White County court records
+      url: https://white.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, General Sessions. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47187':
+    name: Williamson County
+    deeds:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: 'Listed among TitleSearcher''s Tennessee counties (monthly subscription $50.00 for this county as the first county, $25.00 as an added county) or pay-as-you-go ($5 minimum deposit, $0.25 per name opened in a name search, $2 per document image). Login required. Index start dates not obtained. No public bulk download. The Register''s site also links Williamson County Professional Access (http://proaccess.williamson-tn.org/proaccess/: property data, deeds/titles, maps, tax records; $50/month one concurrent user or $100/month unlimited, one-week free trial).'
+    mortgages:
+      name: TitleSearcher.com (Business Information Systems) - Register of Deeds index and images
+      url: https://www.titlesearcher.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Williamson County court records
+      url: https://williamson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Court, Clerk and Master (Chancery), General Sessions Civil, General Sessions Criminal. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download.'
+  '47189':
+    name: Wilson County
+    deeds:
+      name: Wilson County Register of Deeds - online search (Business Information Systems)
+      url: https://www.wilsondeeds.com/
+      access: paid
+      note: 'Online search by monthly subscription, $35/month paid by credit card (account system since 2019-09-03); FAQ says documents recorded since 1994-01-26 can be viewed and copied online. Document availability page: deeds indexed and imaged from November 1937 (images only back to February 1793), trust deeds from December 1969 (images from August 1952), liens from March 1992, index books scanned back to 1793. No bulk download found.'
+    mortgages:
+      name: Wilson County Register of Deeds - online search (Business Information Systems)
+      url: https://www.wilsondeeds.com/
+      access: paid
+      note: Same index as deeds (deeds of trust, releases and other liens are recorded with the county Register of Deeds); access as for deeds.
+    judgments:
+      name: Tennessee Online Court Records System (Local Government Corporation) - Wilson County court records
+      url: https://wilson.tncrtinfo.com/
+      access: free_search
+      note: 'Courts listed for this county on the tncrtinfo.com index: Circuit Civil, Circuit Criminal, General Sessions, General Sessions Division 3. Public search by party name, case reference, year or number and court office (civil or criminal), max 2,500 rows per search, behind a Cloudflare Turnstile browser check; a ''Subscription Login'' exists for subscribers (its terms/fees were not read). Operated by Local Government Corporation; the terms say it is not the Clerk''s official record. The multi-county search at https://search.tncrtinfo.com covers the same counties. Disposition/judgment detail available per case was not confirmed (the search runs only in a browser). Recorded judgment liens (T.C.A. 25-5-101) are in the Register of Deeds index listed under deeds. No bulk download. Wilson''s court clerks also sell subscription database access (https://wilsoncountycourts.com/http-wilsoncountycourts-com-site/webpage-subscription-services/, fee applies, per a third-party directory).'
