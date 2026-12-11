@@ -19,7 +19,7 @@ counties:
       name: Albany County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyalb/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Albany County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyalb/Login.aspx
@@ -36,7 +36,7 @@ counties:
       name: Allegany County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyall/
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Allegany County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyall/
@@ -71,7 +71,7 @@ counties:
       name: Broome County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nybro/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Broome County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nybro/Login.aspx
@@ -105,7 +105,7 @@ counties:
       name: Cayuga County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCAY/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Cayuga County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCAY/Login.aspx
@@ -122,7 +122,7 @@ counties:
       name: Chautauqua County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCHA/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only. A county PDF about its SearchIQS site lists land records 1961-present and court filings from 1997 (seen as a search snippet). searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. A county PDF about its SearchIQS site lists land records 1961-present and court filings from 1997 (seen as a search snippet). searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Chautauqua County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCHA/Login.aspx
@@ -190,7 +190,7 @@ counties:
       name: Columbia County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCOL/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Columbia County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCOL/Login.aspx
@@ -207,7 +207,7 @@ counties:
       name: Cortland County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCOR/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Cortland County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYCOR/Login.aspx
@@ -224,7 +224,7 @@ counties:
       name: Delaware County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYDEL/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Delaware County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYDEL/Login.aspx
@@ -275,7 +275,7 @@ counties:
       name: Essex County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYESS/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Essex County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYESS/Login.aspx
@@ -326,7 +326,7 @@ counties:
       name: Genesee County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nygen/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only. County Clerk page (https://www.geneseeny.gov/departments/countyclerk/index.php) links 'Search Genesee County Online Records' to this SearchIQS site but states no fees or coverage. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. County Clerk page (https://www.geneseeny.gov/departments/countyclerk/index.php) links 'Search Genesee County Online Records' to this SearchIQS site but states no fees or coverage. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Genesee County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nygen/Login.aspx
@@ -343,7 +343,7 @@ counties:
       name: Greene County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nygre/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Greene County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nygre/Login.aspx
@@ -360,7 +360,7 @@ counties:
       name: Hamilton County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYHAM/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Hamilton County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYHAM/Login.aspx
@@ -377,7 +377,7 @@ counties:
       name: Herkimer County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYHER/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Herkimer County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYHER/Login.aspx
@@ -394,7 +394,7 @@ counties:
       name: Jefferson County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyjef/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Jefferson County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyjef/Login.aspx
@@ -429,7 +429,7 @@ counties:
       name: Lewis County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYLEW/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Lewis County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYLEW/Login.aspx
@@ -463,7 +463,7 @@ counties:
       name: Madison County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYMAD/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Madison County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYMAD/Login.aspx
@@ -497,7 +497,7 @@ counties:
       name: Montgomery County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYMONT/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Montgomery County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYMONT/Login.aspx
@@ -549,7 +549,7 @@ counties:
       name: Niagara County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nynia/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Niagara County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nynia/Login.aspx
@@ -600,7 +600,7 @@ counties:
       name: Ontario County Clerk - SearchIQS land records index
       url: https://searchiqs.com/NYONT/
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Ontario County Clerk - SearchIQS land records index
       url: https://searchiqs.com/NYONT/
@@ -651,7 +651,7 @@ counties:
       name: Oswego County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYOSW/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Oswego County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYOSW/Login.aspx
@@ -668,7 +668,7 @@ counties:
       name: Otsego County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYOTS/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Otsego County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYOTS/Login.aspx
@@ -685,7 +685,7 @@ counties:
       name: Putnam County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyput/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Putnam County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyput/Login.aspx
@@ -720,7 +720,7 @@ counties:
       name: Rensselaer County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyren/
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Rensselaer County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyren/
@@ -772,7 +772,7 @@ counties:
       name: St. Lawrence County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSTL/
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: St. Lawrence County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSTL/
@@ -789,7 +789,7 @@ counties:
       name: Saratoga County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSAR/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Saratoga County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSAR/Login.aspx
@@ -806,7 +806,7 @@ counties:
       name: Schenectady County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSCH/
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only. County Clerk page (https://www.schenectadycountyny.gov/county-clerk) links 'Online & Land Records' to this SearchIQS site; fees and years not stated there. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. County Clerk page (https://www.schenectadycountyny.gov/county-clerk) links 'Online & Land Records' to this SearchIQS site; fees and years not stated there. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Schenectady County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSCH/
@@ -823,7 +823,7 @@ counties:
       name: Schoharie County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyscho/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Schoharie County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nyscho/Login.aspx
@@ -874,7 +874,7 @@ counties:
       name: Steuben County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSTE/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Steuben County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYSTE/Login.aspx
@@ -908,7 +908,7 @@ counties:
       name: Sullivan County Clerk - SearchIQS land records index
       url: https://searchiqs.com/nysul
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only. Per a county land records page seen as a search snippet, land records run from April 1970 to current on SearchIQS. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. Per a county land records page seen as a search snippet, land records run from April 1970 to current on SearchIQS. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Sullivan County Clerk - SearchIQS land records index
       url: https://searchiqs.com/nysul
@@ -959,7 +959,7 @@ counties:
       name: Ulster County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYULS/Login.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Ulster County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYULS/Login.aspx
@@ -976,7 +976,7 @@ counties:
       name: Warren County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nywar/LogIn.aspx
       access: free_search
-      note: Access value from the NETR Online directory label 'Go to Data Online' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'Go to Data Online'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Warren County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/nywar/LogIn.aspx
@@ -993,7 +993,7 @@ counties:
       name: Washington County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYWAS/Login.aspx
       access: paid
-      note: Access value from the NETR Online directory label 'By Subscription Only' only.  searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
+      note: Access value from the NETR Online directory label 'By Subscription Only'. searchiqs.com returned HTTP 403 to automated fetching on 2026-12-11, so the portal itself was not read. SearchIQS sites generally offer a free 'Search as Guest' index view with document images behind a paid day/month account (confirmed on the Chemung, Oneida and Monroe county pages, all three of which NETR labels 'By Subscription Only'), so NETR's label is not reliable for SearchIQS counties.
     mortgages:
       name: Washington County Clerk - SearchIQS land records index
       url: https://www.searchiqs.com/NYWAS/Login.aspx

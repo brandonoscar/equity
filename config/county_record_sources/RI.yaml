@@ -1,0 +1,75 @@
+state: RI
+checked_on: 2026-12-11
+note: "Rhode Island counties have no government. Deeds, mortgages, releases, writs of attachment and levied executions are recorded as land evidence records by each of the 39 cities and towns: the Recorder of Deeds in Providence, the town or city clerk everywhere else. The Superior and District Courts are statewide (RI Judiciary). The 5 counties here are only geographic groupings of towns. Town land records are online through several vendors. Avenu Insights US Land Records (uslandrecords.com) has 17 RI towns in its current town selector at https://i2b.uslandrecords.com/RI/ (checked 2026-12-11): Barrington, Burrillville, Central Falls, Charlestown, Coventry, Exeter, Glocester, Johnston, Middletown, Newport, North Providence, North Smithfield, Portsmouth, Tiverton, Warren, Warwick, Woonsocket. On the Avenu town pages checked (Barrington, Exeter, Newport, Warwick), searching and viewing watermarked images is free with no registration; non-subscribers pay $4.00/page to print, download or email and $1.50/page to print search results. Coverage start varies by town (Newport index and images from 1800, Barrington from 1952, Warwick from 1968, Exeter from 1985). The rest: SearchIQS 8 (Bristol, Little Compton, New Shoreham, Richmond, Smithfield, West Greenwich, West Warwick, Westerly), Kofile TownFusion/CountyFusion 6 (East Providence, Jamestown, Narragansett, North Kingstown, Providence, Scituate), New Vision/Catalis 2 (East Greenwich, Lincoln), and 6 towns on other systems (Cranston on Granicus ROAM, Cumberland, Foster, Hopkinton on Cott RECORDhub, Pawtucket, South Kingstown). Town-to-vendor mapping comes from NETR Online's per-town pages (publicrecords.netronline.com/state/RI), checked against Avenu's selector and town pages where those loaded. The state's own directory at https://www.ri.gov/towns/landtaxdata/ (no date shown, says 25 towns online) is out of date: it lists Avenu links for Bristol, East Providence, Narragansett, North Kingstown, Smithfield, West Warwick and Westerly, and none of those are in Avenu's current selector. No town clerk or state bulk download of recorded instruments was found. The only statewide transfer compilations found are commercial (Warren Group / Banker & Tradesman weekly RI real estate records, ATTOM), so there is no free_bulk source for RI. How a money judgment reaches land: an RI judgment is not by itself a lien on real estate. Under R.I. Gen. Laws 9-26-14 and 9-26-15, an officer levies an execution on real estate by filing a copy of the execution, with a description of the property, with the recorder of deeds or town/city clerk where the land lies. The clerk enters the parties, the judgment amount, the filing time and the court in a book, and that filing is the levy. Executions may issue within 6 years of judgment or of the last execution's return day (9-25-3). Since 2026-01-01, 9-25-3 bars filing an execution against a principal residence when the judgment is for medical debt (as defined in 6-60-1). Pre-judgment writs of attachment on real estate are also filed with the town clerk or recorder (10-5-9) and are discharged if execution is not levied within one year of judgment (9-25-23). Per 9-26-33 (read on Justia, 2023 version; the official text was not fetched), a real estate execution is discharged of record 20 years after the judgment date. So recorded judgment encumbrances (executions, attachments) are in the same town land evidence records as deeds and mortgages. searchiqs.com and publicportal.courts.ri.gov returned HTTP 403, and the Kofile countyfusion hosts returned HTTP 502, to automated fetching on 2026-12-11. They were not tried another way, and their access terms come from town pages and search snippets."
+statewide:
+  judgments:
+    name: "Rhode Island Judiciary Public Portal (Tyler Odyssey; statewide case access)"
+    url: "https://publicportal.courts.ri.gov/PublicPortal"
+    access: free_search
+    note: "The Judiciary's single point of remote access to case information. Under Article I Rule 5 of the Supreme Court Rules Governing Public Access to Records of the Judiciary, the public, self-represented litigants and parties have remote access only to the register of actions (docket), not to case documents, and no fee may be charged for remote access. Attorneys and agencies register for wider access under a Data Subscription Agreement. Non-public case types, sealed cases and exhibits are not available remotely. The courts' case-information page names courthouse terminals for the Supreme, Superior, Family, District and Workers' Compensation Courts and the Traffic Tribunal, but it does not say which civil case types (Superior civil, District civil, small claims) are on the remote portal. That was not confirmed. The portal returned HTTP 403 to automated fetching on 2026-12-11, so free and no-login public search is taken from the courts' own access page and Rule 5, not from a successful search. The Judiciary is moving from this portal to Tyler re:SearchRI. A Supreme Court hearing on the rule changes was set for 2026-04-29, and a 2026-03-25 news headline reported public online access delayed indefinitely. No launch was confirmed, and the move may change what the public can see. No bulk download or public API was found. Judgment liens on land are executions filed in the town land records (see the state note), not court records."
+counties:
+  "44001":
+    name: Bristol County
+    deeds:
+      name: "Town land evidence records - Avenu US Land Records (2 of 3 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "3 towns. Avenu 2: Barrington (https://i2l.uslandrecords.com/RI/Barrington/D/Default.aspx; index and images from 1952-01-07, plats from 1840; free search and watermarked viewing, $4/page to print) and Warren (https://i2m.uslandrecords.com/RI/Warren/D/Default.aspx). SearchIQS 1: Bristol (https://www.searchiqs.com/RIBRI/; guest access not confirmed because searchiqs.com blocked automated fetching). One aggregator snippet said Barrington now needs a one-day subscription to view watermarked documents. Avenu's own Barrington page, fetched 2026-12-11, says viewing is free."
+    mortgages:
+      name: "Town land evidence records - Avenu US Land Records (2 of 3 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "Same town land evidence records and vendor split as deeds."
+    note: "Executions levied on real estate (9-26-14) and writs of attachment (10-5-9) are filed in the same town land evidence records."
+  "44003":
+    name: Kent County
+    deeds:
+      name: "Town land evidence records - Avenu US Land Records (2 of 5 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "5 towns. Avenu 2: Coventry (https://i2l.uslandrecords.com/RI/Coventry/D/Default.aspx) and Warwick (https://i2l.uslandrecords.com/RI/Warwick/D/Default.aspx; index and images from 1968-11-25, plats from 1873; free search and watermarked viewing, $4/page to print). SearchIQS 2: West Greenwich (https://www.searchiqs.com/riwgree/) and West Warwick (https://www.searchiqs.com/riwwa/; the ri.gov directory still lists an Avenu link, but the town is not in Avenu's current selector). New Vision/Catalis 1: East Greenwich (https://webhost02.newvisionsystems.com/EGSearch/; the town says access is free but needs a login, first-time users create an account, index from 1962, images from October 2004, $1.50/page plus $2.00 per transaction for unwatermarked copies). SearchIQS guest access was not confirmed for these towns (searchiqs.com blocked automated fetching)."
+    mortgages:
+      name: "Town land evidence records - Avenu US Land Records (2 of 5 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "Same town land evidence records and vendor split as deeds."
+    note: "Executions levied on real estate (9-26-14) and writs of attachment (10-5-9) are filed in the same town land evidence records."
+  "44005":
+    name: Newport County
+    deeds:
+      name: "Town land evidence records - Avenu US Land Records (4 of 6 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "6 towns. Avenu 4: Middletown (https://i2l.uslandrecords.com/RI/Middletown/D/Default.aspx), Newport (https://i2l.uslandrecords.com/RI/Newport/D/Default.aspx; index and images from 1800-05-10, plans from 1915; free search and watermarked viewing, $4/page to print), Portsmouth (https://i2l.uslandrecords.com/RI/Portsmouth/D/Default.aspx) and Tiverton (https://i2l.uslandrecords.com/RI/Tiverton/D/Default.aspx). SearchIQS 1: Little Compton (https://www.searchiqs.com/RICOMP/). Kofile TownFusion 1: Jamestown (https://countyfusion2.kofiletech.us/countyweb/login.do?countyname=TownFusion&town=JamestownRI). The link opens a login page, and the town does not say whether it is free. Kofile hosts returned HTTP 502 to automated fetching, so this was not confirmed."
+    mortgages:
+      name: "Town land evidence records - Avenu US Land Records (4 of 6 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "Same town land evidence records and vendor split as deeds."
+    note: "Executions levied on real estate (9-26-14) and writs of attachment (10-5-9) are filed in the same town land evidence records."
+  "44007":
+    name: Providence County
+    deeds:
+      name: "Town land evidence records - Avenu US Land Records (7 of 16 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "16 cities and towns. Avenu 7: Burrillville, Central Falls, Glocester, Johnston, North Providence, North Smithfield, Woonsocket (e.g. https://i2l.uslandrecords.com/RI/Woonsocket/D/Default.aspx; free search and watermarked viewing per Avenu's terms). Kofile TownFusion 3: Providence (the Recorder of Deeds, https://countyfusion10.kofiletech.us/countyweb/login.do?countyname=TownFusion&town=ProvidenceRI; maps and drawings online too), East Providence (countyfusion8) and Scituate (countyfusion11). The links open login pages, and free or guest access was not confirmed because Kofile hosts returned HTTP 502. SearchIQS 1: Smithfield (https://www.searchiqs.com/RISMI/; the town's guide says records can be searched as a GUEST without an account). New Vision 1: Lincoln (https://webhost02.newvisionsystems.com/LincolnSearch/; NETR marks it subscription only; returned HTTP 503). Own systems 4: Cranston (https://cranston.landrecordsonline.com/; Granicus ROAM with log-in, register and subscription options; NETR marks it subscription only; fees not found), Cumberland (records portal http://131.109.113.243/landevidencesearch; index and images from 1988; the town says printing or downloading images incurs a subscription and/or per-page fee), Foster (https://lers.townoffoster.com/FosterRISearch/; NETR marks it subscription only; returned HTTP 503) and Pawtucket (ALIS system, http://98.186.16.251/ALIS/WW400R.HTM?WSIQTP=SY00 per NETR; the city says land evidence is searchable and viewable online from 1970; an aggregator says registration is needed for images; not confirmed)."
+    mortgages:
+      name: "Town land evidence records - Avenu US Land Records (7 of 16 towns; mixed vendors)"
+      url: "https://i2b.uslandrecords.com/RI/"
+      access: free_search
+      note: "Same town land evidence records and vendor split as deeds."
+    note: "Providence (the city) has its own Recorder of Deeds; every other town records with its town or city clerk. Executions levied on real estate (9-26-14) and writs of attachment (10-5-9) are filed in the same land evidence records. The Superior Court civil clerk for Providence and Bristol Counties sits in Providence, but court records are on the statewide portal."
+  "44009":
+    name: Washington County
+    deeds:
+      name: "Town land evidence records - SearchIQS (3 of 9 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "9 towns. SearchIQS 3: New Shoreham (https://www.searchiqs.com/RISHORE/), Richmond (https://www.searchiqs.com/riric/; electronic index from 1985-07-01, scanned images from 2005-07-01) and Westerly (https://www.searchiqs.com/RIWES/). Guest search was not confirmed for these towns because searchiqs.com returned HTTP 403; Smithfield's guide describes SearchIQS guest search. Avenu 2: Charlestown and Exeter (https://i2l.uslandrecords.com/RI/Exeter/D/Default.aspx; property records from 1985; free search and watermarked viewing, $4/page to print). Kofile TownFusion 2: Narragansett (countyfusion11) and North Kingstown (countyfusion7; the town says its computer index runs from November 1888). Both links open login pages; access was not confirmed. South Kingstown 1 (own Land Record Registry, https://southkingstownri.gov/276/Land-Record-Registry; viewing is free but needs an account and password; index and images from 1980, map images from 1998; $1.50/page plus a $2 card charge to save or print). Hopkinton 1 (Cott RECORDhub, https://recordhub.cottsystems.com/HopkintonRI/Portal/SearchSites/Home?OrganizationId=264 per ri.gov; NETR marks it subscription only; the town page returned HTTP 403)."
+    mortgages:
+      name: "Town land evidence records - SearchIQS (3 of 9 towns; mixed vendors)"
+      url: "https://www.searchiqs.com/"
+      access: free_search
+      note: "Same town land evidence records and vendor split as deeds."
+    note: "Executions levied on real estate (9-26-14) and writs of attachment (10-5-9) are filed in the same town land evidence records."
