@@ -87,6 +87,7 @@ from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
+from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj_sr1a import NewJerseySR1A
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
 from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
@@ -96,6 +97,7 @@ from equity.adapters.ny.name_history import NYNameHistory
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
+from equity.adapters.recorderworks import recorderworks_adapters
 from equity.adapters.ri_providence import ProvidenceTaxRoll
 from equity.adapters.socrata_parcels import all_api_parcel_adapters
 from equity.adapters.state_parcels import all_state_adapters
@@ -220,6 +222,9 @@ _ALL: tuple[type[Adapter], ...] = (
     UnionRecorderIndex,
     *all_tyler_selfservice_adapters(),  # Texas county clerk indexes on Tyler Self-Service
     *landmarkweb_adapters(),  # LandmarkWeb recorder searches, one per county config
+    # Vendor-platform recorder indexes: one config per county in config/recorders/
+    *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
+    *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,

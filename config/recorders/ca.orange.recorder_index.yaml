@@ -1,0 +1,136 @@
+# Orange County (CA) Clerk-Recorder: the recorded-document index behind the public search site
+# (RecorderWorks, https://cr.occlerkrecorder.gov/RecorderWorksInternet/). Read by
+# src/equity/adapters/recorderworks.py (one generic adapter for every RecorderWorks county;
+# this file is one county). Notes: research_notes/Nationwide recorder and judgment sweep/
+# west.md and vendor_platforms.md; reports/Nationwide recorder and judgment sweep.md.
+#
+# Same platform as config/recorders/ca.san_mateo.recorder_index.yaml (read its header): a
+# Document Type search per recording day, 100 rows a page, no login, no CAPTCHA on the search
+# (2026-12-11: no captcha on the landing page or in a search answer). Orange's type codes are
+# numbers. Index from 1982-01-04; read 2026-12-11: 516 type codes, getMax 2026-12-10. On
+# 2026-12-01 a search of abstracts, judgments and federal and state tax liens found 281
+# documents (90 state tax liens on the first page) and one of reconveyances, releases, lis
+# pendens and mechanic's liens 308. No amounts, no APN, no citation of the released document:
+# instruments join to people by name only.
+#
+# Party direction read on 2026-12-01 results (TODO(Brandon): confirm every mapping):
+#  - ABSTRACT JUDGMT: grantor = the judgment debtor (people and businesses), grantee = the
+#    creditor (mostly businesses). NOTICE ST LIEN: grantor = the taxpayer, grantee = the state
+#    agency (90 of 90 grantees agencies). MECHANICS LIEN: grantor = the owner, grantee = the
+#    lienor. MODIF TRUST DD and MORTGAGE: grantor = borrower, grantee = lender. ASGT TRUST
+#    DEED: grantor = assignor. RECONVEYANCE: no grantor, grantee = the borrower.
+#  - RELEASE (10) and PARTIAL RELEASE (67) are Orange's releases of liens and judgments
+#    (there is no satisfaction-of-judgment code): creditor -> debtor, not seen on 2026-12-01.
+#  - NT SUPPORT JDGT (support judgment) loads like any abstract of judgment: a lien beside ours
+#    on the debtor's land. Say if support judgments should be dropped.
+#  - JUDGMENT, AMEND JUDGMENT and MDF JUDGMENT are COURT_ORDER: a recorded judgment is not
+#    itself a money-judgment lien in California; the abstract is (CCP 697.310).
+#  - NOTICE OF LIEN (554) is STATUTORY_LIEN: the index does not say whose lien (HOA
+#    assessment liens may be recorded under it).
+#  - WRIT ATTACHMENT, NT OF ATTACHMNT, WRIT EXECUTION and NOTICE OF LEVY keep neutral roles.
+#  - SUBSTITUTION TR: grantor = the borrower (trustor), as San Mateo's read; not seen here.
+platform: recorderworks
+source_id: ca.orange.recorder_index
+name: Orange County Clerk-Recorder (CA)
+county_fips: "06059"
+base_url: https://cr.occlerkrecorder.gov/RecorderWorksInternet/
+# First recording day to load. The index reaches back to 1982.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (the index ran one
+# day behind on 2026-12-11; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests (a landing page, an options post and ~25-40 searches and pages
+# a day).
+min_interval_s: 3.0
+rows_per_page: 100
+skip_names: []
+# One search per group per day; every code below is in exactly one group. The codes of a
+# group map alike (doc type and roles), so a document whose result row shows a type outside
+# this file takes the group's mapping (see recorderworks.py); only the last group, of
+# neutral-role notices and orders, mixes doc types. About 19 searches and their pages a day.
+search_groups:
+  - ["16", "816", "155"]                  # ABSTRACT_OF_JUDGMENT debtor -> creditor
+  - ["922", "22"]                         # TAX_LIEN_FEDERAL
+  - ["221", "21"]                         # TAX_LIEN_STATE
+  - ["4", "554"]                          # STATUTORY_LIEN
+  - ["13"]                                # MECHANICS_LIEN
+  - ["776", "576"]                        # EXTENSION debtor -> creditor
+  - ["11", "916"]                         # MODIFICATION debtor -> creditor
+  - ["10"]                                # RELEASE creditor -> debtor
+  - ["67"]                                # PARTIAL_RELEASE creditor -> debtor
+  - ["1", "8"]                            # DEED_OF_TRUST
+  - ["30"]                                # MORTGAGE
+  - ["40", "150"]                         # MODIFICATION borrower -> lender
+  - ["3"]                                 # RELEASE lender -> borrower
+  - ["17"]                                # PARTIAL_RELEASE lender -> borrower
+  - ["135", "635", "108", "330"]          # ASSIGNMENT
+  - ["71"]                                # SUBSTITUTE_TRUSTEE
+  - ["5", "15", "7", "652", "37"]         # DEED
+  - ["84", "584"]                         # LIS_PENDENS
+  - ["35", "908", A14, "516", "43", "44", "183", "184", "504", "748", "384", "19", "210"]
+# Codes never searched (data minimization or no use here): birth and death reports and
+# certificates, postponed property tax liens (98), transfer-on-death deeds, easements, maps,
+# UCC filings, and every other code.
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  # judgments, writs and levies
+  "16": {name: "ABSTRACT JUDGMT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "816": {name: "ABSTRACT JDMT NO-FEE", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "155": {name: "NT SUPPORT JDGT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  "11": {name: "AMEND ABST JGMT", doc_type: MODIFICATION, grantors: debtor, grantees: creditor}
+  "916": {name: "AMEND ABST JDMT NO-FEE", doc_type: MODIFICATION, grantors: debtor, grantees: creditor}
+  "776": {name: "APPL RNWL JDGT", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "576": {name: "NT RNWL JDGT", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  "135": {name: "ASGT JUDGMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "635": {name: "PTL ASGT JUDGMT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "35": {name: "JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "908": {name: "AMEND JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  A14: {name: "AMEND JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "516": {name: "MDF JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "43": {name: "WRIT EXECUTION", doc_type: EXECUTION, grantors: other, grantees: other}
+  "44": {name: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  "183": {name: "WRIT ATTACHMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "184": {name: "NT OF ATTACHMNT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  # tax and other liens, and their releases
+  "922": {name: "FED TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "22": {name: "NOTICE FED LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  "221": {name: "NOTICE ST LIEN", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "21": {name: "LIEN STATE", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  "4": {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "554": {name: "NOTICE OF LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  "13": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  "10": {name: "RELEASE", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  "67": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  # trust deeds and mortgages
+  "1": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "8": {name: "CONSTR TRUST DD", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "30": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "40": {name: "MODIF TRUST DD", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "150": {name: "AMD TRUST DEED", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "504": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  "3": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "17": {name: "PARTL RECONVEY", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "108": {name: "ASGT TRUST DEED", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "330": {name: "ASSIGNMENT MTG", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "71": {name: "SUBSTITUTION TR", doc_type: SUBSTITUTE_TRUSTEE, grantors: borrower, grantees: trustee}
+  # deeds
+  "5": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "15": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "7": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "652": {name: "QUITCLAIM", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "37": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  # lis pendens and foreclosure notices
+  "84": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "584": {name: "NT LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "748": {name: "AMD LIS PENDENS", doc_type: MODIFICATION, grantors: other, grantees: other}
+  "384": {name: "REL LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "19": {name: "NOTICE DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "210": {name: "NT TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+terms:
+  url: https://www.ocgov.com/contact/use
+  summary: "Orange County Clerk-Recorder RecorderWorks search: free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-11; the adapter raises if one appears). The site has no terms page of its own. County of Orange acceptable use policy (ocgov.com/contact/use): no clause on automated access, robots, scraping or data mining; it prohibits 'Network Disruptions: Any activities that adversely affect the ability of other people or systems to use the County's portal' and says 'information presented on this website ... is considered in the public domain'. The county disclaimer (ocgov.com/contact/disclaimer) disclaims liability: 'IF YOU DO NOT AGREE ... PLEASE DO NOT USE THESE WEB PAGES'. robots.txt: cr.occlerkrecorder.gov/robots.txt is a 404 (no restrictions); ocrecorder.com and ocgov.com robots.txt disallow only Drupal core and admin paths. Searches are spaced 3 s apart, one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

@@ -1,0 +1,228 @@
+# Erie County (NY) Clerk: the land-records and docketed-judgment index behind the public
+# search site (NewVision Systems "BrowserView", https://ecclerk.erie.gov/BrowserView/). Read by
+# src/equity/adapters/newvision_browserview.py (one generic adapter for every BrowserView
+# county; this file is one county). Notes: research_notes/Nationwide recorder and judgment
+# sweep/northeast.md and vendor_platforms.md; reports/Nationwide recorder and judgment sweep.md.
+#
+# The site is an AngularJS page over a small JSON API, no login and no cookies:
+#   GET  api/search/clientinfo   site flags: authentication, useRecaptcha, useRecaptchaV3,
+#                                encryptData, verifyDate (index verified through that day).
+#                                Read before every fetch: the adapter raises when a flag turns
+#                                on (a CAPTCHA, a login or encrypted fields), never attempts it.
+#   POST api/search              {"DocTypes": "100,104", "FromDate": "20261201", "ToDate":
+#                                "20261201", ...} -> one row PER PARTY: doc_id, party_code
+#                                ("*" the direct party, "" the reverse party), party_name,
+#                                rec_date, doc_type, file_num (the county file number, CFN),
+#                                book, page, consid_1 (the amount), doc_status. At most 1,000
+#                                rows per search (_max_rows; there is no further page), so a
+#                                group whose total is larger is searched again code by code.
+#   POST api/document            {"ID": " <doc_id>"} -> one document: exec_date, case_num (the
+#                                court index number), book_type and `links`, the documents it
+#                                acts on (a satisfaction's judgment: link_cfn, link_doctype).
+# Read 2026-12-11: 825 codes; on 2026-12-01 a judgment-family search returned 128 party rows.
+#
+# Money judgments: under CPLR 5018 a New York money judgment is docketed with the County Clerk
+# (not recorded with the deeds), and once docketed it is a lien on the debtor's real property in
+# the county for ten years (CPLR 5203). This index is that docket: judgment rolls (104 ...),
+# transcripts from other courts (100), confessions of judgment (234), state tax and labor
+# warrants (108, 108T, filed like judgments), federal tax liens (817) and DOJ judgments (823),
+# with their satisfactions, assignments and renewals. Judgment detail pages label the direct
+# party DEFENDANT and the reverse party PLAINTIFF (read 2026-12-11): direct = debtor, reverse =
+# creditor. A satisfaction's search row names a placeholder ("SATISFACTION"); its detail page
+# links the judgment it satisfies, written as an instrument_ref.
+#
+# The Clerk is moving to a new Electronic Records Management system "anticipated to take
+# effect when the new system goes live in early Q1 2027", with paid bulk data tiers (Single
+# Document Index $250/month, Table Index Data $1,000/month, Public Images $5,000/month) and
+# day/week/month/year subscriptions (www4.erie.gov/clerk/records-access, read 2026-12-11).
+# This BrowserView site may change or close then.
+# TODO(Brandon): decide whether to buy Table Index Data once the paid tiers open (it would
+# replace this adapter's day-by-day reads, and may carry the parcel/SBL the free index lacks).
+platform: newvision_browserview
+source_id: ny.erie.clerk_index
+name: Erie County Clerk (NY)
+county_fips: "36029"
+base_url: https://ecclerk.erie.gov/BrowserView/
+# First recording day to load. The index reaches back to 1986.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded only once the Clerk has verified it (clientinfo verifyDate was 2026-11-24 on
+# 2026-12-11: 17 days behind), and a built day is never re-read.
+index_lag_days: 21
+# Seconds between requests to the host (one clientinfo, about 6 searches and one detail per
+# judgment-family satisfaction, assignment or renewal per day: ~20-80 requests a day; state
+# tax warrant satisfactions, 109, are ~50 a day). 10 years is about 3,650 days.
+min_interval_s: 2.0
+# Doc status of a verified index entry (others load with an unverified_index_entry issue).
+verified_status: [V, B]
+# Search-row names that stand for no party.
+skip_names: [SATISFACTION]
+# consid_1 is the principal amount on these doc types and the price on deeds.
+amount_doc_types: [MORTGAGE, JUDGMENT_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, MECHANICS_LIEN,
+                   HOA_LIEN, STATUTORY_LIEN]
+consideration_doc_types: [DEED]
+# One search per group per day; every code below is in exactly one group.
+search_groups:
+  - [100, 101, 102, 103, 104, 104E, 104S, 104W, 106, 10A, 112, 113, 116, 119, 128, 130, 138,
+     138T, 144, 154, 234, 24S, 24W, 350]
+  - [108, 108T, 109, 110, 135, 136, 817, 818, 821, 823, 824, 825, 833, 838]
+  - [312, 317, 318, 323, 324, 336, 370, 351, 352, 353, 354, 355, 363, 364, HUD, CFD]
+  - [MTG, M21, M22, M23, M24, M25, M26, M27, M28, M29, M2A, M2B, M99, 341]
+  - [3, 3A, 3C, 3F, 3M, 3OR, 3R, 3P, 4, 4B, 4R, M7, M7C, REL, RLT, RLTU, 721]
+  - [D1A, D1B, D1BU, D1C, D1CU, D1D, D1DU, D1F, D1FU, D1M, D1V, D1VU, D99, DBO, DBOU, DCO,
+     DCOU, DDO, DEED, DFO, DFOU, DVO, DVOU, 7L]
+# Codes never searched, so never stored (data minimization): matrimonial judgments (224 ...),
+# separation agreements, social services (305), mental hygiene (306), hospital (326) and
+# crime-victim (339) liens, which attach to an injured person's claim, not to real property,
+# transfer-on-death deeds (TOD: no transfer until a death) and Torrens conversions (TCV),
+# and everything outside the land and judgment books (DBAs, oaths, naturalization, criminal
+# bonds, UCC filings other than federal tax liens and DOJ judgments).
+#
+# code: {doc_type, direct: role, reverse: role, ref: instrument_ref type of the detail page's
+# links}. A code with a ref costs one detail request per document.
+# TODO(Brandon): confirm every mapping. In particular:
+#  - 100 TRANSCRIPT includes Family Court support-arrears transcripts (the detail page's court
+#    field says FAMILY; the search row does not). They load like any other docketed judgment:
+#    they are liens beside ours on the debtor's land. Dropping them would cost a detail
+#    request per transcript; say if they should go.
+#  - 108 WARRANT (state agencies other than Tax, e.g. Labor) and 135 WARRANT-EC HOTL (Erie
+#    County hotel occupancy tax) are TAX_LIEN_STATE, like 108T.
+#  - 113 SAT EXECUTION (the sheriff's execution returned satisfied) releases the judgment it
+#    links; 119 ORD CANCEL JUDG, 116 ORDER VACATE/DISMISS, 106 STIP/CRT VACATE and CFD
+#    CANCEL/DISCHARGE/SATISFY also end what they link.
+#  - 128 PART SATIS JUDG and 833 PARTIAL RELEASE-FTL load as PARTIAL_RELEASE with no ref (a
+#    partial release ref needs a parcel and a judgment has none).
+#  - 112 EXECUTION PREP and 350 NOTICE OF LEVY are EXECUTION (enforcement under way).
+#  - 103 ASSIGNMENT and 10A ASSIGN JUDGMENT, 138/138T RENEWAL JUDGMENT, 101 AMD JUDGMENT, 352
+#    AMD LIS PENDENS, 324 ORDER AMEND ML and 370 PUBLIC AUTHORITY LIEN were not seen in
+#    November 2026: their party direction follows the judgment codes and is unverified.
+#  - Mortgage discharges (3 ...), assignments (4 ...), modifications (M7 ...) and partial
+#    releases (REL ...) cite their mortgage only on the detail page, about 100-150 detail
+#    requests a day: not fetched, so a discharge is matched to its mortgage by borrower name
+#    (as Harris County's), not by citation. Say if the citation is worth the requests.
+#  - Direction read 2026-12-11: mortgages and discharges (3C, 3M) direct = mortgagor,
+#    reverse = mortgagee; 4 ASSIGN-MTG direct = assignor; REL direct = the releasing lender;
+#    312 MECHANIC LIEN and 336 CONDO/ASSOC LIEN detail labels OWNER / LIENOR; 817 and 818
+#    name the DEBTOR only; 102 and 113 search rows name "SATISFACTION".
+codes:
+  # docketed judgments
+  "100": {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  "104": {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  104E: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  104S: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  104W: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  "144": {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  "154": {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  "234": {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  24W: {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  "823": {doc_type: JUDGMENT_LIEN, direct: debtor, reverse: creditor}
+  "101": {doc_type: MODIFICATION, direct: debtor, reverse: creditor, ref: modifies}
+  "138": {doc_type: EXTENSION, direct: debtor, reverse: creditor, ref: extends}
+  138T: {doc_type: EXTENSION, direct: debtor, reverse: creditor, ref: extends}
+  "825": {doc_type: EXTENSION, direct: debtor, reverse: creditor, ref: extends}
+  "103": {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  10A: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  "102": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  24S: {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "130": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "113": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "119": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "116": {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  "106": {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  "824": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "128": {doc_type: PARTIAL_RELEASE, direct: debtor, reverse: creditor}
+  "112": {doc_type: EXECUTION, direct: debtor, reverse: creditor}
+  "350": {doc_type: EXECUTION, direct: debtor, reverse: creditor}
+  # state and federal tax liens and warrants
+  "108": {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  108T: {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  "110": {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  "135": {doc_type: TAX_LIEN_STATE, direct: debtor, reverse: creditor}
+  "109": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "136": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "817": {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  "821": {doc_type: EXTENSION, direct: debtor, reverse: creditor, ref: extends}
+  "818": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "838": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "833": {doc_type: PARTIAL_RELEASE, direct: debtor, reverse: creditor}
+  # mechanic's, condominium and other liens; lis pendens
+  "312": {doc_type: MECHANICS_LIEN, direct: debtor, reverse: creditor}
+  "317": {doc_type: EXTENSION, direct: debtor, reverse: creditor, ref: extends}
+  "323": {doc_type: EXTENSION, direct: debtor, reverse: creditor, ref: extends}
+  "324": {doc_type: MODIFICATION, direct: debtor, reverse: creditor, ref: modifies}
+  "318": {doc_type: RELEASE, direct: debtor, reverse: creditor, ref: releases}
+  "336": {doc_type: HOA_LIEN, direct: debtor, reverse: creditor}
+  "370": {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  CFD: {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  "351": {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  HUD: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  "352": {doc_type: MODIFICATION, direct: other, reverse: other, ref: modifies}
+  "353": {doc_type: EXTENSION, direct: other, reverse: other, ref: extends}
+  "354": {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  "355": {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  "364": {doc_type: RELEASE, direct: other, reverse: other, ref: releases}
+  "363": {doc_type: PARTIAL_RELEASE, direct: other, reverse: other}
+  # mortgages
+  MTG: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M21: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M22: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M23: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M24: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M25: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M26: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M27: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M28: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M29: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M2A: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M2B: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  M99: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  "341": {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  # mortgage discharges, assignments, modifications
+  "3": {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3A: {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3C: {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3F: {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3M: {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3OR: {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3R: {doc_type: RELEASE, direct: borrower, reverse: lender}
+  3P: {doc_type: PARTIAL_RELEASE, direct: borrower, reverse: lender}
+  REL: {doc_type: PARTIAL_RELEASE, direct: lender, reverse: borrower}
+  RLT: {doc_type: PARTIAL_RELEASE, direct: lender, reverse: borrower}
+  RLTU: {doc_type: PARTIAL_RELEASE, direct: lender, reverse: borrower}
+  "4": {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  4B: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  4R: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee}
+  M7: {doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  M7C: {doc_type: MODIFICATION, direct: borrower, reverse: lender}
+  "721": {doc_type: SUBORDINATION, direct: other, reverse: other}
+  # deeds
+  D1A: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1B: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1BU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1C: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1CU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1D: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1DU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1F: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1FU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1M: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1V: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D1VU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  D99: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DBO: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DBOU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DCO: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DCOU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DDO: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DFO: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DFOU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DVO: {doc_type: DEED, direct: grantor, reverse: grantee}
+  DVOU: {doc_type: DEED, direct: grantor, reverse: grantee}
+  7L: {doc_type: LAND_CONTRACT, direct: grantor, reverse: grantee}
+terms:
+  url: https://www4.erie.gov/clerk/general-rules-requesting-information
+  summary: "Erie County Clerk public search site (NewVision BrowserView): free index search with no login; clientinfo on 2026-12-11 reported authentication 0, freeAccessWithoutLogin 0, useRecaptcha 0, useRecaptchaV3 0, encryptData 0 (the adapter raises if any CAPTCHA or login flag turns on). The Clerk's rules page: 'Anyone may log on directly to our website to search thousands of Erie County records by choosing the Advanced Search option in our Public Search Site.' The public site disclaimer: the Clerk 'presents the information on this web site as a service to the public' and 'makes no warranty or guarantee concerning the accuracy or reliability'. No clause on automated access, robots, scraping or data mining found on the search site, the rules page or the records-access page; paid day/week/month/year subscriptions and bulk data tiers (from early Q1 2027) are for images and bulk files, not the index search. robots.txt: ecclerk.erie.gov/robots.txt redirects to /recordsng_web/robots.txt, a 404 (no restrictions); www4.erie.gov/robots.txt disallows only Drupal core and admin paths. Requests are spaced 2 s apart, one recording day at a time."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

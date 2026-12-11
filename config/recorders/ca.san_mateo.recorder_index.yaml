@@ -1,0 +1,136 @@
+# San Mateo County (CA) Assessor-County Clerk-Recorder: the recorded-document index behind the
+# public search site (RecorderWorks, https://apps.smcacre.org/recorderworks/). Read by
+# src/equity/adapters/recorderworks.py (one generic adapter for every RecorderWorks county;
+# this file is one county). Notes: research_notes/Nationwide recorder and judgment sweep/
+# west.md and vendor_platforms.md; reports/Nationwide recorder and judgment sweep.md.
+#
+# An ASP.NET site with a session cookie and no login. The "Document Type" search (SearchMode 3)
+# takes a recording date range and a list of type codes, posted to
+# Presentors/AjaxPresentor.aspx; the answer is an HTML fragment of result rows (document
+# number, grantors, grantees, document type name, recording date) and a total; pages of 100
+# (set with the site's own options post) are read with PageNum=2... A search too large for the
+# server answers "System may timeout due to the large range of documents" and is split code
+# by code. The index has no amounts, no APN and no citation of the document a release acts
+# on, so instruments join to people by name only (California parcel rolls withhold owner
+# names: parcels are matched through deeds' grantees and trust deeds' borrowers).
+# Index from 1985 (documents before 1985 only by number); read 2026-12-11: 291 type codes,
+# getMax 2026-12-09 (two days behind).
+#
+# Party direction read on 2026-12-01 results (TODO(Brandon): confirm every mapping):
+#  - DT deed of trust: grantor = borrower, grantee = lender (140 of 147 grantees businesses).
+#  - RE reconveyance: grantor is the placeholder "ENTRY NOT REQUIRED", grantee = the borrower.
+#  - ST substitution of trustee: grantor = the borrower (trustor), grantee = the new trustee.
+#  - JR release from judgment lien: grantor = the creditor (a child-support agency on both
+#    samples), grantee = the debtor. RS release of lien by state/county: grantor = the agency
+#    on 3 of 4 samples (the fourth was reversed). MR release of mechanic's lien: grantor = the
+#    lienor.
+#  - SX notice of state tax lien: grantor = the taxpayer, grantee = the agency (13 of 13).
+#  - Abstracts of judgment, federal tax liens, county liens, liens, mechanic's liens and HOA
+#    assessment liens: grantor = debtor, grantee = creditor, as Orange County's abstracts and
+#    mechanic's liens read on 2026-12-01; not seen here on that day.
+#  - JS judgment of support (or its abstract) loads like any abstract of judgment: a lien
+#    beside ours on the debtor's land. Say if support judgments should be dropped.
+#  - JU JUDGEMENT is COURT_ORDER: a recorded judgment (quiet title, partition, foreclosure)
+#    is not itself a money-judgment lien in California; the abstract is (CCP 697.310).
+#  - WA notice of attachment and NY notice of levy keep neutral roles (direction unread).
+platform: recorderworks
+source_id: ca.san_mateo.recorder_index
+name: San Mateo County Assessor-County Clerk-Recorder (CA)
+county_fips: "06081"
+base_url: https://apps.smcacre.org/recorderworks/
+# First recording day to load. The index reaches back to 1985.
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A built day is never re-read: a day is loaded only once it is this old (the index ran two
+# days behind on 2026-12-11; a week leaves room for late indexing).
+index_lag_days: 7
+# Seconds between requests (a landing page, an options post and ~20-30 searches and pages
+# a day).
+min_interval_s: 3.0
+rows_per_page: 100
+# Index names that stand for no party.
+skip_names: [ENTRY NOT REQUIRED]
+# One search per group per day; every code below is in exactly one group. The codes of a
+# group map alike (doc type and roles), so a document whose result row shows a type outside
+# this file takes the group's mapping (see recorderworks.py); only the last group, of
+# neutral-role notices, mixes doc types. About 17 searches and their pages a day.
+search_groups:
+  - [AJ, AW, JS]                          # ABSTRACT_OF_JUDGMENT debtor -> creditor
+  - [FX]                                  # TAX_LIEN_FEDERAL
+  - [SX]                                  # TAX_LIEN_STATE
+  - [CU, LN]                              # STATUTORY_LIEN
+  - [MLL]                                 # MECHANICS_LIEN
+  - [NH]                                  # HOA_LIEN
+  - [AR, EM]                              # EXTENSION debtor -> creditor
+  - [JA]                                  # MODIFICATION debtor -> creditor
+  - [AQ, JR, FE, WX, RS, RL, MR]          # RELEASE creditor -> debtor
+  - [PL]                                  # PARTIAL_RELEASE creditor -> debtor
+  - [DT]                                  # DEED_OF_TRUST
+  - [MG]                                  # MORTGAGE
+  - [MT]                                  # MODIFICATION borrower -> lender
+  - [RE, RM]                              # RELEASE lender -> borrower
+  - [PR]                                  # PARTIAL_RELEASE lender -> borrower
+  - [AT]                                  # ASSIGNMENT
+  - [ST]                                  # SUBSTITUTE_TRUSTEE
+  - [DE, QD, FL, TD, TP]                  # DEED
+  - [NP]                                  # LIS_PENDENS
+  - [JL, SD, JU, WA, NY, NW, ND, NT]      # neutral roles, mixed doc types
+# Codes never searched (data minimization or no use here): vital records (birth, death,
+# marriage), divorce decrees, postponed property tax liens (LP, R7: a senior-citizen program),
+# transfer-on-death deeds, maps, UCC filings, and every other code.
+#
+# code: {name: the type name the index shows, doc_type, grantors: role, grantees: role}
+codes:
+  # judgments
+  AJ: {name: "ABSTRACT OF JUDGEMENT (WITHOUT PROOF OF", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  AW: {name: "ABSTRACT OF JUDGEMENT (WITH PROOF OF SER", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  JS: {name: "JUDGEMENT OF SUPPORT OR ABSTRACT OF JS", doc_type: ABSTRACT_OF_JUDGMENT, grantors: debtor, grantees: creditor}
+  JA: {name: "AMEND TO ABSTRACT OF JUDGEMENT", doc_type: MODIFICATION, grantors: debtor, grantees: creditor}
+  AR: {name: "APPLIC FOR & RENEWAL OF JDGMT", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  AQ: {name: "ACKNOWLDGMNT SATISIFACTION JDGMT", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  JR: {name: "RELEASE FROM JUDGEMENT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  JL: {name: "SUBORDINATION OF JUDGEMENT LIEN", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  JU: {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  WA: {name: "NOTICE OF ATTACHMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  NY: {name: "NOTICE OF LEVY", doc_type: EXECUTION, grantors: other, grantees: other}
+  # tax and other liens
+  FX: {name: "NOTICE OF FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: debtor, grantees: creditor}
+  FE: {name: "CERT OF RELEASE OF FED TX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  WX: {name: "WITHDRAWAL OF FILED NOTICE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  SX: {name: "NOTICE OF STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor}
+  RS: {name: "RELEASE OF LIEN BY STATE/COUNTY", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  CU: {name: "NOTICE OF COUNTY LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  LN: {name: "LIEN", doc_type: STATUTORY_LIEN, grantors: debtor, grantees: creditor}
+  RL: {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  PL: {name: "PARTIAL RELEASE OF LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor}
+  MLL: {name: "MECHANIC'S LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
+  MR: {name: "RELEASE OF MECHANIC'S LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor}
+  EM: {name: "NTC OF EXTN OF MECHANIC'S LIEN", doc_type: EXTENSION, grantors: debtor, grantees: creditor}
+  NH: {name: "NTC OF ASSMT HOMEOWNER'S ASSOC", doc_type: HOA_LIEN, grantors: debtor, grantees: creditor}
+  # trust deeds and mortgages
+  DT: {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  MG: {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  MT: {name: "MODIFICATION TO DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  SD: {name: "SUBORDINATION DEED OF TRUST", doc_type: SUBORDINATION, grantors: other, grantees: other}
+  RE: {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  PR: {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  RM: {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  AT: {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  ST: {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: borrower, grantees: trustee}
+  # deeds
+  DE: {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  QD: {name: "QUITCLAIM DEEDS", doc_type: DEED, grantors: grantor, grantees: grantee}
+  FL: {name: "DEED IN LIEU OF FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
+  TD: {name: "TRUSTEE'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  TP: {name: "TAX DEED TO PURCH OF TX DEFLTD", doc_type: DEED, grantors: grantor, grantees: grantee}
+  # lis pendens and foreclosure notices
+  NP: {name: "NTC OF PENDING ACTION - LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  NW: {name: "NTC WITHDRAWAL OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  ND: {name: "NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  NT: {name: "NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+terms:
+  url: https://apps.smcacre.org/recorderworks/
+  summary: "San Mateo County Assessor-County Clerk-Recorder RecorderWorks search: free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-11; CAPTCHAs exist only on the paid copy order and download pages, which are not used; the adapter raises if one appears). Landing disclaimer: 'Online information is for reference only. The San Mateo Assessor-County Clerk-Recorder's Office presents the information on this Web site as a service to the public ... makes no warranty or guarantee concerning the accuracy or reliability'. smcgov.org endorsement and disclaimers page: 'information presented on this web site is considered in the public domain. It may be distributed or copied as permitted by law'; smcacre.gov privacy policy: 'Unauthorized attempts to upload or modify information in any way are forbidden'. No clause on automated access, robots, scraping or data mining found. robots.txt: apps.smcacre.org/robots.txt is a 404 (no restrictions); www.smcacre.gov/robots.txt disallows only Drupal core and admin paths. Searches are spaced 3 s apart, one recording day at a time, 100 rows a page."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
