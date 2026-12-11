@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/TsynfzBSE6sXfoLq/arcgis/rest/services/Cadastral_ProdA/FeatureServer/3",
+ "rows": [
+  {
+   "DeedBook": "14967",
+   "GPIN": "6666733042",
+   "OBJECTID": 166,
+   "Page": "0527",
+   "SaleDate": "2025-08-08 00:00:00",
+   "SalePrice": 350000
+  },
+  {
+   "DeedBook": "14874",
+   "GPIN": "6676643544",
+   "OBJECTID": 168,
+   "Page": "0240",
+   "SaleDate": "2025-05-07 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14907",
+   "GPIN": "6706628786",
+   "OBJECTID": 188,
+   "Page": "0321",
+   "SaleDate": "2025-06-09 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "15053",
+   "GPIN": "6736646497",
+   "OBJECTID": 215,
+   "Page": "0320",
+   "SaleDate": "2025-10-31 00:00:00",
+   "SalePrice": 735000
+  },
+  {
+   "DeedBook": "15078",
+   "GPIN": "6766756378",
+   "OBJECTID": 241,
+   "Page": "0022",
+   "SaleDate": "2025-11-25 00:00:00",
+   "SalePrice": 330000
+  },
+  {
+   "DeedBook": "14842",
+   "GPIN": "6806715969",
+   "OBJECTID": 310,
+   "Page": "0051",
+   "SaleDate": "2025-04-02 00:00:00",
+   "SalePrice": 630000
+  },
+  {
+   "DeedBook": "15109",
+   "GPIN": "6826694793",
+   "OBJECTID": 344,
+   "Page": "0791",
+   "SaleDate": "2025-12-29 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "15108",
+   "GPIN": "6836553561",
+   "OBJECTID": 361,
+   "Page": "0712",
+   "SaleDate": "2025-12-29 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14778",
+   "GPIN": "6836595116",
+   "OBJECTID": 370,
+   "Page": "0800",
+   "SaleDate": "2025-01-15 00:00:00",
+   "SalePrice": 200000
+  },
+  {
+   "DeedBook": "15095",
+   "GPIN": "6856563475",
+   "OBJECTID": 422,
+   "Page": "0725",
+   "SaleDate": "2025-12-12 00:00:00",
+   "SalePrice": 590000
+  },
+  {
+   "DeedBook": "14877",
+   "GPIN": "6856742199",
+   "OBJECTID": 439,
+   "Page": "0592",
+   "SaleDate": "2025-05-09 00:00:00",
+   "SalePrice": 200000
+  },
+  {
+   "DeedBook": "14942",
+   "GPIN": "6866663338",
+   "OBJECTID": 469,
+   "Page": "0706",
+   "SaleDate": "2025-07-15 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "13724",
+   "GPIN": "6866663992",
+   "OBJECTID": 471,
+   "Page": "942",
+   "SaleDate": "2025-12-11 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "10302",
+   "GPIN": "6866765950",
+   "OBJECTID": 492,
+   "Page": "786",
+   "SaleDate": "2025-03-05 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14815",
+   "GPIN": "6866774411",
+   "OBJECTID": 493,
+   "Page": "436",
+   "SaleDate": "2025-03-05 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14782",
+   "GPIN": "6866787868",
+   "OBJECTID": 495,
+   "Page": "0279",
+   "SaleDate": "2025-01-21 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14971",
+   "GPIN": "6876396698",
+   "OBJECTID": 506,
+   "Page": "0340",
+   "SaleDate": "2025-08-13 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "15042",
+   "GPIN": "6876714470",
+   "OBJECTID": 524,
+   "Page": "0999",
+   "SaleDate": "2025-10-22 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14888",
+   "GPIN": "6876882982",
+   "OBJECTID": 533,
+   "Page": "579",
+   "SaleDate": "2025-05-21 00:00:00",
+   "SalePrice": 101400
+  },
+  {
+   "DeedBook": "15102",
+   "GPIN": "6896689744",
+   "OBJECTID": 584,
+   "Page": "0431",
+   "SaleDate": "2025-12-18 00:00:00",
+   "SalePrice": 1250000
+  },
+  {
+   "DeedBook": "14848",
+   "GPIN": "6896705391",
+   "OBJECTID": 587,
+   "Page": "0623",
+   "SaleDate": "2025-04-10 00:00:00",
+   "SalePrice": 200000
+  },
+  {
+   "DeedBook": "14924",
+   "GPIN": "6896713730",
+   "OBJECTID": 590,
+   "Page": "795",
+   "SaleDate": "2025-06-26 00:00:00",
+   "SalePrice": 285000
+  },
+  {
+   "DeedBook": "14979",
+   "GPIN": "6896917168",
+   "OBJECTID": 616,
+   "Page": "0907",
+   "SaleDate": "2025-08-21 00:00:00",
+   "SalePrice": 0
+  },
+  {
+   "DeedBook": "14851",
+   "GPIN": "6906824433",
+   "OBJECTID": 662,
+   "Page": "0253",
+   "SaleDate": "2025-04-14 00:00:00",
+   "SalePrice": 425000
+  },
+  {
+   "DeedBook": "14979",
+   "GPIN": "6906922727",
+   "OBJECTID": 668,
+   "Page": "0870",
+   "SaleDate": "2025-08-21 00:00:00",
+   "SalePrice": 0
+  }
+ ],
+ "where": "SaleDate >= '2025-01-01' AND SaleDate < '2026-01-01'"
+}

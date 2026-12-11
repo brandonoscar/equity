@@ -1,0 +1,27 @@
+source_id: sc.berkeley.last_sale
+state: SC
+county_fips: "45015"
+# Berkeley County SC parcel layer (the layer sc.berkeley.parcels reads; 123,521 rows, 122,695
+# with SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it. DeedBook /
+# DeedPage are the deed book and page. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 45015-<O_TMS>: the sc.berkeley.parcels key.
+api: arcgis
+layer_url: https://gis.berkeleycountysc.gov/arcgis/rest/services/internet/MapServer/4
+order_by: [OBJECTID_1]
+select: [OBJECTID_1, O_TMS, SaleDate, SalePrice, DeedBook, DeedPage]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [O_TMS, SaleDate]
+doc_type: DEED
+doc_type_raw: Berkeley County SC assessor last sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: O_TMS, county_fips: "45015"}   # = sc.berkeley.parcels parcel_id
+terms:
+  url: https://gis.berkeleycountysc.gov/arcgis/rest/services/internet/MapServer
+  summary: "Berkeley County (SC) GIS ArcGIS Server, 'Berkeley County GIS Internet Mapping Service' (internet/MapServer), layer 4; public, no login, token or fee. No copyright, licence or use-restriction text on the service or its item info (read 2026-11-25). gis.berkeleycountysc.gov/robots.txt allows / for all crawlers (disallows only /pages/consortium/, /static/, /images/)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

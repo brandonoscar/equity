@@ -1,0 +1,29 @@
+source_id: sc.georgetown.last_sale
+state: SC
+county_fips: "45043"
+# Georgetown County SC parcel layer (the layer sc.georgetown.parcels reads; 57,312 rows, 55,892
+# with SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it. No deed
+# reference is published. No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 45043-<ParcelID>: the sc.georgetown.parcels key.
+api: arcgis
+layer_url: https://gis1.georgetowncountysc.org/portal/rest/services/GCGIS_OpenData/FeatureServer/7
+where: "ParcelID IS NOT NULL"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelID, SaleDate, SalePrice]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [ParcelID, SaleDate]
+doc_type: DEED
+doc_type_raw: Georgetown County SC assessor last sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelID, county_fips: "45043"}   # = sc.georgetown.parcels parcel_id
+use_restrictions: [internal_use_only, no_redistribution]
+terms:
+  url: https://gis1.georgetowncountysc.org/portal/rest/services/GCGIS_OpenData/FeatureServer
+  summary: "Georgetown County (SC) GIS portal, open-data feature service GCGIS_OpenData, table PARCELATTRIBUTES; public, no login, token or fee. Its licence (read 2026-11-24 during the county sweep) allows personal or internal use only and no copying or reproduction: recorded as internal_use_only and no_redistribution (the project keeps the data internal). gis1.georgetowncountysc.org/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

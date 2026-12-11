@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/1",
+ "rows": [
+  {
+   "OBJECTID": 39244217,
+   "Parcel_Id": "E13000100060002900",
+   "Sale_Date": 1755648000000,
+   "Sale_Price": 4274208.9,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244225,
+   "Parcel_Id": "E14000100060002900",
+   "Sale_Date": 1755648000000,
+   "Sale_Price": 4274208.9,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244240,
+   "Parcel_Id": "E14000100090002300",
+   "Sale_Date": 1755648000000,
+   "Sale_Price": 4274208.9,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244269,
+   "Parcel_Id": "E13000100090002100",
+   "Sale_Date": 1755648000000,
+   "Sale_Price": 4274208.9,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244471,
+   "Parcel_Id": "E13000100110008100",
+   "Sale_Date": 1753660800000,
+   "Sale_Price": 49000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244476,
+   "Parcel_Id": "E13000100110008200",
+   "Sale_Date": 1753660800000,
+   "Sale_Price": 49000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244483,
+   "Parcel_Id": "E13000100110008300",
+   "Sale_Date": 1753660800000,
+   "Sale_Price": 49000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244651,
+   "Parcel_Id": "E15000100020008900",
+   "Sale_Date": 1736812800000,
+   "Sale_Price": 17500.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244654,
+   "Parcel_Id": "E13000100050004200",
+   "Sale_Date": 1741046400000,
+   "Sale_Price": 1501072.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244712,
+   "Parcel_Id": "E13000100050004600",
+   "Sale_Date": 1756857600000,
+   "Sale_Price": 255000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244746,
+   "Parcel_Id": "E15000100020002400",
+   "Sale_Date": 1755648000000,
+   "Sale_Price": 72000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244747,
+   "Parcel_Id": "E15000100020002300",
+   "Sale_Date": 1767139200000,
+   "Sale_Price": 135000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244764,
+   "Parcel_Id": "E15000100020000900",
+   "Sale_Date": 1742947200000,
+   "Sale_Price": 55000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244773,
+   "Parcel_Id": "E15000100020010400",
+   "Sale_Date": 1742947200000,
+   "Sale_Price": 55000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244778,
+   "Parcel_Id": "E15000100020000700",
+   "Sale_Date": 1742947200000,
+   "Sale_Price": 55000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244781,
+   "Parcel_Id": "E15000100020000500",
+   "Sale_Date": 1762128000000,
+   "Sale_Price": 7000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244812,
+   "Parcel_Id": "E15000100010006600",
+   "Sale_Date": 1742947200000,
+   "Sale_Price": 55000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244836,
+   "Parcel_Id": "E15000100010006500",
+   "Sale_Date": 1742947200000,
+   "Sale_Price": 55000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39244982,
+   "Parcel_Id": "C05000100100006000",
+   "Sale_Date": 1739318400000,
+   "Sale_Price": 289900.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39245011,
+   "Parcel_Id": "L34000100071002900",
+   "Sale_Date": 1765929600000,
+   "Sale_Price": 545000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39245062,
+   "Parcel_Id": "L34000100071002800",
+   "Sale_Date": 1761523200000,
+   "Sale_Price": 385000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39245110,
+   "Parcel_Id": "L34000100071002600",
+   "Sale_Date": 1742342400000,
+   "Sale_Price": 295000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39245148,
+   "Parcel_Id": "E13000100140006100",
+   "Sale_Date": 1742947200000,
+   "Sale_Price": 25000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39245212,
+   "Parcel_Id": "K28000100250001200",
+   "Sale_Date": 1742860800000,
+   "Sale_Price": 2100000.0,
+   "Valid_Sale": 1
+  },
+  {
+   "OBJECTID": 39245255,
+   "Parcel_Id": "E13000100080004400",
+   "Sale_Date": 1758153600000,
+   "Sale_Price": 590000.0,
+   "Valid_Sale": 1
+  }
+ ],
+ "where": "Sale_Date >= DATE '2025-01-01' AND Sale_Date < DATE '2026-01-01'"
+}

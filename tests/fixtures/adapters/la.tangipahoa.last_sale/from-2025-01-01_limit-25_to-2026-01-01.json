@@ -1,0 +1,256 @@
+{
+ "layer": "https://tangis.tangipahoa.org/server/rest/services/Cadastral/TaxParcelAssessment_A/MapServer/0",
+ "rows": [
+  {
+   "ASSESSMENT_NO": 1902,
+   "OBJECTID": 845,
+   "conv_book": "1730",
+   "conv_folio": "648",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1172090",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-11-20"
+  },
+  {
+   "ASSESSMENT_NO": 9318,
+   "OBJECTID": 912,
+   "conv_book": "1720",
+   "conv_folio": "749",
+   "instr_type": "CASH DEED",
+   "instru_no": "1165757",
+   "purchase_price": 239000.0,
+   "transfer_date": "2025-08-06"
+  },
+  {
+   "ASSESSMENT_NO": 9601,
+   "OBJECTID": 915,
+   "conv_book": "1710",
+   "conv_folio": "166",
+   "instr_type": "CASH DEED",
+   "instru_no": "1159557",
+   "purchase_price": 180000.0,
+   "transfer_date": "2025-04-25"
+  },
+  {
+   "ASSESSMENT_NO": 10804,
+   "OBJECTID": 926,
+   "conv_book": "1733",
+   "conv_folio": "577",
+   "instr_type": "CASH DEED",
+   "instru_no": "1173967",
+   "purchase_price": 15000.0,
+   "transfer_date": "2025-12-30"
+  },
+  {
+   "ASSESSMENT_NO": 10901,
+   "OBJECTID": 927,
+   "conv_book": "1707",
+   "conv_folio": "707",
+   "instr_type": "DONATION",
+   "instru_no": "1158002",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-04-01"
+  },
+  {
+   "ASSESSMENT_NO": 10901,
+   "OBJECTID": 928,
+   "conv_book": "1707",
+   "conv_folio": "707",
+   "instr_type": "DONATION",
+   "instru_no": "1158002",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-04-01"
+  },
+  {
+   "ASSESSMENT_NO": 10901,
+   "OBJECTID": 929,
+   "conv_book": "1707",
+   "conv_folio": "707",
+   "instr_type": "DONATION",
+   "instru_no": "1158002",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-04-01"
+  },
+  {
+   "ASSESSMENT_NO": 13102,
+   "OBJECTID": 949,
+   "conv_book": "1706",
+   "conv_folio": "789",
+   "instr_type": "CREDIT DEED",
+   "instru_no": "1157551",
+   "purchase_price": 90000.0,
+   "transfer_date": "2025-03-24"
+  },
+  {
+   "ASSESSMENT_NO": 15318,
+   "OBJECTID": 969,
+   "conv_book": "1714",
+   "conv_folio": "310",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1162440",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-06-13"
+  },
+  {
+   "ASSESSMENT_NO": 16500,
+   "OBJECTID": 981,
+   "conv_book": "1721",
+   "conv_folio": "42",
+   "instr_type": "DONATION",
+   "instru_no": "1165917",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-08-08"
+  },
+  {
+   "ASSESSMENT_NO": 16918,
+   "OBJECTID": 985,
+   "conv_book": "1709",
+   "conv_folio": "394",
+   "instr_type": "REDEMPTION",
+   "instru_no": "1159026",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-04-22"
+  },
+  {
+   "ASSESSMENT_NO": 20605,
+   "OBJECTID": 1017,
+   "conv_book": "1706",
+   "conv_folio": "106",
+   "instr_type": "CASH DEED",
+   "instru_no": "1157091",
+   "purchase_price": 40000.0,
+   "transfer_date": "2025-03-14"
+  },
+  {
+   "ASSESSMENT_NO": 22705,
+   "OBJECTID": 1037,
+   "conv_book": "1730",
+   "conv_folio": "648",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1172090",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-11-20"
+  },
+  {
+   "ASSESSMENT_NO": 23108,
+   "OBJECTID": 1041,
+   "conv_book": "1730",
+   "conv_folio": "648",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1172090",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-11-20"
+  },
+  {
+   "ASSESSMENT_NO": 24902,
+   "OBJECTID": 1055,
+   "conv_book": "1722",
+   "conv_folio": "103",
+   "instr_type": "PARTITION",
+   "instru_no": "1166493",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-08-19"
+  },
+  {
+   "ASSESSMENT_NO": 26905,
+   "OBJECTID": 1075,
+   "conv_book": "1702",
+   "conv_folio": "371",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1154622",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-01-28"
+  },
+  {
+   "ASSESSMENT_NO": 27308,
+   "OBJECTID": 1078,
+   "conv_book": "1708",
+   "conv_folio": "758",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1158673",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-04-10"
+  },
+  {
+   "ASSESSMENT_NO": 28606,
+   "OBJECTID": 1091,
+   "conv_book": "1702",
+   "conv_folio": "371",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1154622",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-01-28"
+  },
+  {
+   "ASSESSMENT_NO": 30201,
+   "OBJECTID": 1105,
+   "conv_book": "1722",
+   "conv_folio": "103",
+   "instr_type": "PARTITION",
+   "instru_no": "1166493",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-08-19"
+  },
+  {
+   "ASSESSMENT_NO": 31305,
+   "OBJECTID": 1116,
+   "conv_book": "1720",
+   "conv_folio": "418",
+   "instr_type": "QUITCLAIM",
+   "instru_no": "1165522",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-08-01"
+  },
+  {
+   "ASSESSMENT_NO": 31518,
+   "OBJECTID": 1118,
+   "conv_book": "1729",
+   "conv_folio": "396",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1171217",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-11-05"
+  },
+  {
+   "ASSESSMENT_NO": 31518,
+   "OBJECTID": 1119,
+   "conv_book": "1729",
+   "conv_folio": "396",
+   "instr_type": "SUCCESSION",
+   "instru_no": "1171217",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-11-05"
+  },
+  {
+   "ASSESSMENT_NO": 34800,
+   "OBJECTID": 1150,
+   "conv_book": "1706",
+   "conv_folio": "721",
+   "instr_type": "DONATION",
+   "instru_no": "1157473",
+   "purchase_price": 0.0,
+   "transfer_date": "2025-03-21"
+  },
+  {
+   "ASSESSMENT_NO": 39705,
+   "OBJECTID": 1186,
+   "conv_book": "1707",
+   "conv_folio": "524",
+   "instr_type": "CASH DEED",
+   "instru_no": "1157957",
+   "purchase_price": 106700.0,
+   "transfer_date": "2025-03-31"
+  },
+  {
+   "ASSESSMENT_NO": 39918,
+   "OBJECTID": 1192,
+   "conv_book": "1729",
+   "conv_folio": "786",
+   "instr_type": "CASH DEED",
+   "instru_no": "1171508",
+   "purchase_price": 70000.0,
+   "transfer_date": "2025-11-12"
+  }
+ ],
+ "where": "(ASSESSMENT_NO > 0) AND transfer_date >= DATE '2025-01-01' AND transfer_date < DATE '2026-01-01'"
+}

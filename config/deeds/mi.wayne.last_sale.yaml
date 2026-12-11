@@ -1,0 +1,27 @@
+source_id: mi.wayne.last_sale
+state: MI
+county_fips: "26163"
+# Wayne County MI parcel layer (the layer mi.wayne.parcels reads; 377,940 rows, 340,038 with
+# sale_date on 2026-12-10): each parcel's latest sale as the layer carries it. sale_date is a
+# DateOnly field. No deed reference is published. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 26163-<parcel_id>: the mi.wayne.parcels key.
+api: arcgis
+layer_url: https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/parcel_file_current/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, parcel_id, sale_date, amt_sale_price]
+date_field: sale_date
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [parcel_id, sale_date]
+doc_type: DEED
+doc_type_raw: Wayne County MI assessor last sale
+consideration: amt_sale_price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_id, county_fips: "26163"}   # = mi.wayne.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3c784c118e5c4083b37038e9b38573df
+  summary: "City of Detroit Office of the Assessor, 'Parcels (Current)', updated daily (Detroit Open Data Portal, City of Detroit ArcGIS Online org). Free, no login. No licenseInfo on the item. No commercial-use or mailing-list restriction found. Wayne County outside Detroit has no free owner layer reachable from here."
+  checked_on: 2026-11-16
+  robots_checked_on: 2026-11-16
+  cost_model: free

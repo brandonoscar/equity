@@ -1,0 +1,28 @@
+source_id: va.fauquier.last_sale
+state: VA
+county_fips: "51061"
+# Fauquier County VA parcel layer (the layer va.fauquier.parcels reads; 36,328 rows, 36,328
+# with LASTSALEDA on 2026-12-10): each parcel's latest sale as the layer carries it. LASTSALEDA
+# is ISO text, LASTSALEPR text; Deed_Type is kept as doc_type_raw. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 51061-<PARCELID>: the va.fauquier.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/oAoeYJ1kqmAwcEC2/arcgis/rest/services/Tax_Parcels_DL/FeatureServer/0
+order_by: [FID]
+select: [FID, PARCELID, LASTSALEDA, LASTSALEPR, Deed_Type]
+date_field: LASTSALEDA
+date_is_text: true   # ISO text: year windows compare strings
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCELID, LASTSALEDA]
+doc_type: DEED
+doc_type_raw: {field: Deed_Type}
+consideration: LASTSALEPR
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "51061"}   # = va.fauquier.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=2bffa1330bcb4593929c7d65abbbd26b
+  summary: "Fauquier County (VA) ArcGIS org (urlKey FauquierGIS, item owner fauquierGIS, accessInformation 'Fauquier County GIS') item 'Tax_Parcels_DL', public hosted feature service, no login, token or fee; data last edited 2026-11-20. licenseInfo (read 2026-11-24): 'provided for informational purposes only. Fauquier County makes no warranties ... regarding the accuracy or completeness of this data'; no resale, redistribution or mailing-list clause. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "layer": "https://maps.lex-co.com/agstserver/rest/services/Property/MapServer/4",
+ "rows": [
+  {
+   "CAMA_DeedBook": "21190",
+   "CAMA_DeedPage": "1108",
+   "OBJECTID": 13,
+   "SaleDate": 1762318800000,
+   "SalePrice": 10.0,
+   "TMS": "006620-04-010"
+  },
+  {
+   "CAMA_DeedBook": "21179",
+   "CAMA_DeedPage": "1086",
+   "OBJECTID": 50,
+   "SaleDate": 1754625600000,
+   "SalePrice": 5.0,
+   "TMS": "006824-03-002"
+  },
+  {
+   "CAMA_DeedBook": "21185",
+   "CAMA_DeedPage": "2674",
+   "OBJECTID": 83,
+   "SaleDate": 1759982400000,
+   "SalePrice": 233450.0,
+   "TMS": "001923-07-007"
+  },
+  {
+   "CAMA_DeedBook": "21183",
+   "CAMA_DeedPage": "0503",
+   "OBJECTID": 91,
+   "SaleDate": 1758859200000,
+   "SalePrice": 39500.0,
+   "TMS": "000918-03-008"
+  },
+  {
+   "CAMA_DeedBook": "21189",
+   "CAMA_DeedPage": "4873",
+   "OBJECTID": 134,
+   "SaleDate": 1762146000000,
+   "SalePrice": 5.0,
+   "TMS": "001947-01-003"
+  },
+  {
+   "CAMA_DeedBook": "21173",
+   "CAMA_DeedPage": "4420",
+   "OBJECTID": 142,
+   "SaleDate": 1753416000000,
+   "SalePrice": 10.0,
+   "TMS": "000700-05-014"
+  },
+  {
+   "CAMA_DeedBook": "21173",
+   "CAMA_DeedPage": "5501",
+   "OBJECTID": 144,
+   "SaleDate": 1753761600000,
+   "SalePrice": 273500.0,
+   "TMS": "003640-09-013"
+  },
+  {
+   "CAMA_DeedBook": "21144",
+   "CAMA_DeedPage": "5194",
+   "OBJECTID": 154,
+   "SaleDate": 1738558800000,
+   "SalePrice": 459000.0,
+   "TMS": "000918-03-009"
+  },
+  {
+   "CAMA_DeedBook": "21183",
+   "CAMA_DeedPage": "4183",
+   "OBJECTID": 155,
+   "SaleDate": 1756267200000,
+   "SalePrice": 5.0,
+   "TMS": "001120-01-018"
+  },
+  {
+   "CAMA_DeedBook": "21191",
+   "CAMA_DeedPage": "4966",
+   "OBJECTID": 165,
+   "SaleDate": 1763355600000,
+   "SalePrice": 1.0,
+   "TMS": "001627-02-017"
+  },
+  {
+   "CAMA_DeedBook": "21173",
+   "CAMA_DeedPage": "3956",
+   "OBJECTID": 167,
+   "SaleDate": 1749787200000,
+   "SalePrice": 1.0,
+   "TMS": "001627-02-018"
+  },
+  {
+   "CAMA_DeedBook": "21151",
+   "CAMA_DeedPage": "5855",
+   "OBJECTID": 194,
+   "SaleDate": 1741924800000,
+   "SalePrice": 5.0,
+   "TMS": "003629-02-001"
+  },
+  {
+   "CAMA_DeedBook": "21150",
+   "CAMA_DeedPage": "1916",
+   "OBJECTID": 207,
+   "SaleDate": 1741665600000,
+   "SalePrice": 5.0,
+   "TMS": "003640-07-003"
+  },
+  {
+   "CAMA_DeedBook": "21180",
+   "CAMA_DeedPage": "3434",
+   "OBJECTID": 235,
+   "SaleDate": 1757563200000,
+   "SalePrice": 1.0,
+   "TMS": "004541-07-011"
+  },
+  {
+   "CAMA_DeedBook": "21155",
+   "CAMA_DeedPage": "3504",
+   "OBJECTID": 257,
+   "SaleDate": 1744344000000,
+   "SalePrice": 1.0,
+   "TMS": "004220-04-001"
+  },
+  {
+   "CAMA_DeedBook": "21166",
+   "CAMA_DeedPage": "1188",
+   "OBJECTID": 261,
+   "SaleDate": 1750046400000,
+   "SalePrice": 5.0,
+   "TMS": "004541-07-006"
+  },
+  {
+   "CAMA_DeedBook": "21173",
+   "CAMA_DeedPage": "4813",
+   "OBJECTID": 270,
+   "SaleDate": 1753934400000,
+   "SalePrice": 5.0,
+   "TMS": "003640-07-006"
+  },
+  {
+   "CAMA_DeedBook": "21186",
+   "CAMA_DeedPage": "4180",
+   "OBJECTID": 279,
+   "SaleDate": 1760587200000,
+   "SalePrice": 150000.0,
+   "TMS": "004541-05-006"
+  },
+  {
+   "CAMA_DeedBook": "21160",
+   "CAMA_DeedPage": "4971",
+   "OBJECTID": 290,
+   "SaleDate": 1747108800000,
+   "SalePrice": 5.0,
+   "TMS": "004541-03-004"
+  },
+  {
+   "CAMA_DeedBook": "21169",
+   "CAMA_DeedPage": "0269",
+   "OBJECTID": 299,
+   "SaleDate": 1750737600000,
+   "SalePrice": 169000.0,
+   "TMS": "003719-04-007"
+  },
+  {
+   "CAMA_DeedBook": "21186",
+   "CAMA_DeedPage": "2624",
+   "OBJECTID": 321,
+   "SaleDate": 1755662400000,
+   "SalePrice": 1.0,
+   "TMS": "003628-02-021"
+  },
+  {
+   "CAMA_DeedBook": "21168",
+   "CAMA_DeedPage": "3557",
+   "OBJECTID": 337,
+   "SaleDate": 1750996800000,
+   "SalePrice": 320000.0,
+   "TMS": "004222-02-006"
+  },
+  {
+   "CAMA_DeedBook": "21157",
+   "CAMA_DeedPage": "2832",
+   "OBJECTID": 346,
+   "SaleDate": 1745467200000,
+   "SalePrice": 342000.0,
+   "TMS": "003628-02-016"
+  },
+  {
+   "CAMA_DeedBook": "21151",
+   "CAMA_DeedPage": "5466",
+   "OBJECTID": 347,
+   "SaleDate": 1742529600000,
+   "SalePrice": 10.0,
+   "TMS": "003640-08-010"
+  },
+  {
+   "CAMA_DeedBook": "21203",
+   "CAMA_DeedPage": "1152",
+   "OBJECTID": 351,
+   "SaleDate": 1763960400000,
+   "SalePrice": 5.0,
+   "TMS": "003640-08-004"
+  }
+ ],
+ "where": "SaleDate >= DATE '2025-01-01' AND SaleDate < DATE '2026-01-01'"
+}

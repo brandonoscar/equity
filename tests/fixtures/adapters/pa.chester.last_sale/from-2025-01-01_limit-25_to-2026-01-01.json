@@ -1,0 +1,206 @@
+{
+ "layer": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11",
+ "rows": [
+  {
+   "BOOK": "11483",
+   "DEED_REC_D": "2025-11-18T05:00:00Z",
+   "LAST_SALE_": 512500,
+   "OBJECTID_1": 13,
+   "PAGE": "1342",
+   "UPI": "29-4-66.1"
+  },
+  {
+   "BOOK": "11395",
+   "DEED_REC_D": "2025-06-12T04:00:00Z",
+   "LAST_SALE_": 1,
+   "OBJECTID_1": 63,
+   "PAGE": "81",
+   "UPI": "29-4-96.20"
+  },
+  {
+   "BOOK": "11480",
+   "DEED_REC_D": "2025-11-12T05:00:00Z",
+   "LAST_SALE_": 440000,
+   "OBJECTID_1": 73,
+   "PAGE": "79",
+   "UPI": "29-4-96.1"
+  },
+  {
+   "BOOK": "11423",
+   "DEED_REC_D": "2025-08-01T04:00:00Z",
+   "LAST_SALE_": 482000,
+   "OBJECTID_1": 76,
+   "PAGE": "503",
+   "UPI": "29-4-96.12B"
+  },
+  {
+   "BOOK": "11339",
+   "DEED_REC_D": "2025-02-18T05:00:00Z",
+   "LAST_SALE_": 415000,
+   "OBJECTID_1": 77,
+   "PAGE": "2299",
+   "UPI": "29-4-96.26"
+  },
+  {
+   "BOOK": "11384",
+   "DEED_REC_D": "2025-05-23T04:00:00Z",
+   "LAST_SALE_": 955000,
+   "OBJECTID_1": 107,
+   "PAGE": "1721",
+   "UPI": "1-5-115"
+  },
+  {
+   "BOOK": "11483",
+   "DEED_REC_D": "2025-11-17T05:00:00Z",
+   "LAST_SALE_": 800000,
+   "OBJECTID_1": 110,
+   "PAGE": "214",
+   "UPI": "1-5-117"
+  },
+  {
+   "BOOK": "11342",
+   "DEED_REC_D": "2025-02-25T05:00:00Z",
+   "LAST_SALE_": 750000,
+   "OBJECTID_1": 122,
+   "PAGE": "932",
+   "UPI": "1-5-132"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 136,
+   "PAGE": "2063",
+   "UPI": "41-5-86.1"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 137,
+   "PAGE": "2063",
+   "UPI": "41-5-84"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 164,
+   "PAGE": "2063",
+   "UPI": "41-5-86"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 172,
+   "PAGE": "2063",
+   "UPI": "41-5-85.10"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 183,
+   "PAGE": "2063",
+   "UPI": "41-5-85.11"
+  },
+  {
+   "BOOK": "11410",
+   "DEED_REC_D": "2025-07-10T04:00:00Z",
+   "LAST_SALE_": 1,
+   "OBJECTID_1": 193,
+   "PAGE": "212",
+   "UPI": "41-5C-111"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 203,
+   "PAGE": "2063",
+   "UPI": "41-5-85.5"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 229,
+   "PAGE": "2063",
+   "UPI": "41-5-85.8"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 247,
+   "PAGE": "2063",
+   "UPI": "41-5-58"
+  },
+  {
+   "BOOK": "11352",
+   "DEED_REC_D": "2025-03-20T04:00:00Z",
+   "LAST_SALE_": 34250000,
+   "OBJECTID_1": 253,
+   "PAGE": "2063",
+   "UPI": "41-5-85.9"
+  },
+  {
+   "BOOK": "11345",
+   "DEED_REC_D": "2025-03-04T05:00:00Z",
+   "LAST_SALE_": 1,
+   "OBJECTID_1": 260,
+   "PAGE": "1732",
+   "UPI": "41-5C-71"
+  },
+  {
+   "BOOK": "11359",
+   "DEED_REC_D": "2025-04-04T04:00:00Z",
+   "LAST_SALE_": 464000,
+   "OBJECTID_1": 274,
+   "PAGE": "1592",
+   "UPI": "41-5C-105"
+  },
+  {
+   "BOOK": "11358",
+   "DEED_REC_D": "2025-04-02T04:00:00Z",
+   "LAST_SALE_": 325000,
+   "OBJECTID_1": 289,
+   "PAGE": "1828",
+   "UPI": "41-5D-7"
+  },
+  {
+   "BOOK": "11347",
+   "DEED_REC_D": "2025-03-06T05:00:00Z",
+   "LAST_SALE_": 1,
+   "OBJECTID_1": 334,
+   "PAGE": "64",
+   "UPI": "41-5C-22"
+  },
+  {
+   "BOOK": "11348",
+   "DEED_REC_D": "2025-03-10T04:00:00Z",
+   "LAST_SALE_": 1,
+   "OBJECTID_1": 339,
+   "PAGE": "546",
+   "UPI": "41-5C-34"
+  },
+  {
+   "BOOK": "11454",
+   "DEED_REC_D": "2025-09-26T04:00:00Z",
+   "LAST_SALE_": 1,
+   "OBJECTID_1": 343,
+   "PAGE": "1199",
+   "UPI": "41-5C-14"
+  },
+  {
+   "BOOK": "11350",
+   "DEED_REC_D": "2025-03-17T04:00:00Z",
+   "LAST_SALE_": 550000,
+   "OBJECTID_1": 348,
+   "PAGE": "2240",
+   "UPI": "41-5-70.5"
+  }
+ ],
+ "where": "DEED_REC_D >= '2025-01-01' AND DEED_REC_D < '2026-01-01'"
+}

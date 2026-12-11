@@ -1,0 +1,30 @@
+source_id: ky.boone.last_sale
+state: KY
+county_fips: "21015"
+# Boone County KY parcel layer (the layer ky.boone.parcels reads; 55,364 rows, 50,454 with
+# SALEDATE1 on 2026-12-10): each parcel's latest sale as the layer carries it. The layer keeps
+# three sales per parcel (SALEDATE1-3, SALEPRICE1-3, DEEDBKPG1-3); the first is the latest
+# (sampled 2026-12-10) and is the one read. SALEDATE1 is MM/DD/YYYY text; DEEDBKPG1 the deed
+# book/page ('1233/978'). No seller or buyer is published. One DEED instrument per parcel and
+# sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 21015-<PIDN>: the ky.boone.parcels key.
+api: arcgis
+layer_url: https://services1.arcgis.com/kleO5B3qko1eLO4Z/ArcGIS/rest/services/Tax_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PIDN, SALEDATE1, SALEPRICE1, DEEDBKPG1]
+date_field: SALEDATE1
+date_format: {SALEDATE1: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIDN, SALEDATE1]
+doc_type: DEED
+doc_type_raw: Boone County KY assessor last sale
+consideration: SALEPRICE1
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIDN, county_fips: "21015"}   # = ky.boone.parcels parcel_id
+terms:
+  url: https://services1.arcgis.com/kleO5B3qko1eLO4Z/ArcGIS/rest/services/Tax_Parcels/FeatureServer
+  summary: "Boone County KY Planning Commission, GIS Services Division (item 'Tax Parcels', owner sgay_BCPC), public hosted FeatureServer, no token. Free, no login, 55,348 rows on 2026-11-18 (52 with no owner). No license or use-constraint text in the item. services1.arcgis.com /robots.txt answers 403 (RFC 9309: allowed)."
+  checked_on: 2026-11-18
+  robots_checked_on: 2026-11-18
+  cost_model: free

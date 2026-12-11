@@ -1,0 +1,29 @@
+source_id: oh.tuscarawas.last_sale
+state: OH
+county_fips: "39157"
+# Tuscarawas County OH parcel layer (the layer oh.tuscarawas.parcels reads; 60,765 rows, 60,765
+# with Date_Conve on 2026-12-10): each parcel's latest sale as the layer carries it. Date_Conve
+# is the conveyance date as 'M/D/YYYY 12:00:00 AM' text, Considerat the consideration,
+# Deed_Volum / Deed_Page the deed volume and page. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 39157-<Parcel_Num>: the oh.tuscarawas.parcels key.
+api: arcgis
+layer_url: https://services9.arcgis.com/9TS9JAXFNg3gQQuK/arcgis/rest/services/Tuscarawas_County_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_Num, Date_Conve, Considerat, Deed_Volum, Deed_Page]
+date_field: Date_Conve
+date_format: {Date_Conve: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [Parcel_Num, Date_Conve]
+doc_type: DEED
+doc_type_raw: Tuscarawas County OH assessor last sale
+consideration: Considerat
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_Num, county_fips: "39157"}   # = oh.tuscarawas.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c2417a26236c4f73ae7be468f2ded753
+  summary: "Tuscarawas County GIS ArcGIS Online item 'Tuscarawas_County_Parcels' (owner TuscGIS, the county GIS account behind tuscgis.maps.arcgis.com and the 'Tuscarawas County GIS' web experience), public hosted feature service, no login, token or fee; data last edited 2026-08-07. The item has no licenseInfo, accessInformation or description (read 2026-11-24); no use restriction found. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

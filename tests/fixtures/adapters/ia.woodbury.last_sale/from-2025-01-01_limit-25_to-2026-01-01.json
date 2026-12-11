@@ -1,0 +1,231 @@
+{
+ "layer": "https://services.arcgis.com/kd1jFI4TM5bZHeP8/arcgis/rest/services/Woodbury_County_IA_Parcel_Data_Feature/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 28,
+   "PIN": "864231300003",
+   "deed_filed_date": "2025-05-16",
+   "deed_image": "04801",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-05-14"
+  },
+  {
+   "OBJECTID": 117,
+   "PIN": "864431400004",
+   "deed_filed_date": "2025-04-14",
+   "deed_image": "03515",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-04-12"
+  },
+  {
+   "OBJECTID": 131,
+   "PIN": "864333300006",
+   "deed_filed_date": "2026-01-02",
+   "deed_image": "00031",
+   "deed_roll": "2026",
+   "sale_price": 0,
+   "sales_date": "2025-12-31"
+  },
+  {
+   "OBJECTID": 207,
+   "PIN": "864431400002",
+   "deed_filed_date": "2025-04-14",
+   "deed_image": "03515",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-04-12"
+  },
+  {
+   "OBJECTID": 218,
+   "PIN": "864334100004",
+   "deed_filed_date": "2025-08-20",
+   "deed_image": "08575",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-08-19"
+  },
+  {
+   "OBJECTID": 222,
+   "PIN": "864334100003",
+   "deed_filed_date": "2025-08-20",
+   "deed_image": "08575",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-08-19"
+  },
+  {
+   "OBJECTID": 319,
+   "PIN": "864332200002",
+   "deed_filed_date": "2025-06-09",
+   "deed_image": "05688",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-06-06"
+  },
+  {
+   "OBJECTID": 346,
+   "PIN": "864334100002",
+   "deed_filed_date": "2025-08-20",
+   "deed_image": "08575",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-08-19"
+  },
+  {
+   "OBJECTID": 351,
+   "PIN": "864334100001",
+   "deed_filed_date": "2025-08-20",
+   "deed_image": "08575",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-08-19"
+  },
+  {
+   "OBJECTID": 352,
+   "PIN": "864333100007",
+   "deed_filed_date": "2026-01-02",
+   "deed_image": "00031",
+   "deed_roll": "2026",
+   "sale_price": 0,
+   "sales_date": "2025-12-31"
+  },
+  {
+   "OBJECTID": 429,
+   "PIN": "864435201001",
+   "deed_filed_date": "2025-12-05",
+   "deed_image": "12894",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-11-21"
+  },
+  {
+   "OBJECTID": 430,
+   "PIN": "864435100003",
+   "deed_filed_date": "2025-12-05",
+   "deed_image": "12894",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-11-21"
+  },
+  {
+   "OBJECTID": 443,
+   "PIN": "864426462005",
+   "deed_filed_date": "2025-09-08",
+   "deed_image": "09278",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-09-08"
+  },
+  {
+   "OBJECTID": 452,
+   "PIN": "864426462004",
+   "deed_filed_date": "2025-09-08",
+   "deed_image": "09278",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-09-08"
+  },
+  {
+   "OBJECTID": 467,
+   "PIN": "864426460020",
+   "deed_filed_date": "2025-12-05",
+   "deed_image": "12894",
+   "deed_roll": "2025",
+   "sale_price": 200000,
+   "sales_date": "2025-11-21"
+  },
+  {
+   "OBJECTID": 470,
+   "PIN": "864426383005",
+   "deed_filed_date": "2025-12-05",
+   "deed_image": "12894",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-11-21"
+  },
+  {
+   "OBJECTID": 478,
+   "PIN": "864426462003",
+   "deed_filed_date": "2025-11-19",
+   "deed_image": "12336",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-06-10"
+  },
+  {
+   "OBJECTID": 479,
+   "PIN": "864426462002",
+   "deed_filed_date": "2025-09-08",
+   "deed_image": "09278",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-09-08"
+  },
+  {
+   "OBJECTID": 480,
+   "PIN": "864426462001",
+   "deed_filed_date": "2025-09-08",
+   "deed_image": "09278",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-09-08"
+  },
+  {
+   "OBJECTID": 525,
+   "PIN": "864327400004",
+   "deed_filed_date": "2025-06-09",
+   "deed_image": "05688",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-06-06"
+  },
+  {
+   "OBJECTID": 529,
+   "PIN": "864327400003",
+   "deed_filed_date": "2025-06-09",
+   "deed_image": "05688",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-06-06"
+  },
+  {
+   "OBJECTID": 540,
+   "PIN": "864426376007",
+   "deed_filed_date": "2025-04-14",
+   "deed_image": "03516",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-04-04"
+  },
+  {
+   "OBJECTID": 544,
+   "PIN": "864327300005",
+   "deed_filed_date": "2025-06-09",
+   "deed_image": "05688",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-06-06"
+  },
+  {
+   "OBJECTID": 548,
+   "PIN": "864327300004",
+   "deed_filed_date": "2025-06-09",
+   "deed_image": "05688",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-06-06"
+  },
+  {
+   "OBJECTID": 555,
+   "PIN": "864426379002",
+   "deed_filed_date": "2025-04-14",
+   "deed_image": "03516",
+   "deed_roll": "2025",
+   "sale_price": 0,
+   "sales_date": "2025-04-04"
+  }
+ ],
+ "where": "sales_date >= '2025-01-01' AND sales_date < '2026-01-01'"
+}
