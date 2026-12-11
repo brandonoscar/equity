@@ -39,7 +39,9 @@ INSTRUMENT_SOURCES = ("ny.nyc.acris.", "pa.philadelphia.rtt", "fl.hillsborough.o
                       "fl.hernando.or", "fl.putnam.or", "il.ptax.", "il.cook.sales",
                       "il.cook.recorder_", "ut.utah.recorder_index",
                       "md.sdat.", "in.dlgf.sales_disclosures", "tx.harris.clerk.rp",
-                      "oh.hamilton.recorder_index")  # fmt: skip
+                      "oh.hamilton.recorder_index", "sc.horry.recorder_index",
+                      "ms.desoto.recorder_index", "fl.santa_rosa.recorder_index",
+                      "fl.duval.recorder_index")  # fmt: skip
 ENTITY_SUFFIX = ".business"  # *.sos.business, pa.dos.business, dc.dlcp.business
 ORDINANCE_SUFFIX = ".code_links"
 FIELD_FLAGS = (

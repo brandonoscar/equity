@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from equity.adapters.acclaim import all_acclaim_adapters
 from equity.adapters.al_dor_transcripts import AlabamaStateHeldTaxLand
 from equity.adapters.ar.cosl_unsold import ArkansasUnsoldTaxParcels
 from equity.adapters.assessment_ratios import (
@@ -206,7 +207,8 @@ _ALL: tuple[type[Adapter], ...] = (
     HernandoCivilFilings,
     PutnamOfficialRecords,
     UtahRecorderIndex,
-    HamiltonRecorderIndex,
+    # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
+    *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,

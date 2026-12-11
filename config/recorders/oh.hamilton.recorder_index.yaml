@@ -1,5 +1,6 @@
 # Hamilton County (OH) Recorder, Acclaim "Record Date" search
-# (acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive/Search/SearchTypeRecordDate). Read by
+# (acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive/Search/SearchTypeRecordDate). Read by the
+# AcclaimWeb platform adapter src/equity/adapters/acclaim.py through its Hamilton class
 # src/equity/adapters/oh/hamilton_recorder_index.py. Notes: reports/Nationwide recorder and
 # judgment sweep.md and research_notes/Nationwide recorder and judgment sweep/midwest.md,
 # "Hamilton County Recorder (Acclaim)".
@@ -91,6 +92,51 @@
 #    ON FINANCING STATEMENT" types are FIXTURE_FILING.
 #  - Status "C" on registered-land rows (cancelled memorial?) is not read as a release.
 
+platform: acclaim
+source_id: oh.hamilton.recorder_index
+county_fips: "39061"
+base_url: https://acclaim-web.hamiltoncountyohio.gov/AcclaimWebLive/
+# No disclaimer on this host; the form is the Record Date search itself.
+disclaimer: null
+form: Search/SearchTypeRecordDate
+form_marker: null
+search:
+  path: Search/SearchTypeRecordDate
+  fields: {Date: "{mm}/{dd}/{yyyy}", IsRegisteredLand: "false"}
+  results_marker: SearchResultGrid
+grid:
+  path: Search/GetSearchResults
+  fields: {sort: InstrumentNumber-asc, page: "{page}", pageSize: "{size}", group: "",
+           filter: "", isFromDocDetail: "false"}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  parcel: ParcelNumber
+  legal: DocLegalDescription
+  series8: Series8Data
+  unverified: U
+  status: Comments2
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: instrument
+# 2026-0096446 since about 2007; 05-0086920 (two-digit year) on older days: the sequence runs
+# in recording order within a year (recorded_seq = year * 10^7 + sequence).
+recorded_seq_pattern: "^(?:\\d{2}|\\d{4})-(\\d+)$"
+# Registered-land documents carry this after the type: looked up with and without it.
+type_suffixes: ["(RL)"]
+# Party names that are index markers, not parties ("VOID" on a voided second entry).
+placeholder_names: [VOID]
+consideration_doc_types: []
+# Sample day used by health(): a weekday with every common type (363 documents).
+health: {day: 2026-12-01, min_total: 100}
 # First recording day to load. Acclaim answers back to at least 1996 (the Recorder says its
 # indexes run from 1789). The adapter refuses to plan while this is null; chosen days can
 # always be built with params day=YYYY-MM-DD.
@@ -112,8 +158,11 @@ min_interval_s: 1.0
 index_lag_days: 7
 page_size: 500
 # The Auditor number shapes that name one CAGIS parcel: book, page (a letter can stand in a
-# page: 039-0A06-0132-00 = PARCELID 00390A060132), parcel, suffix 00; dashed or not.
-parcel_pattern: "^(\\d{3})-?([0-9A-Z]{4})-?(\\d{4})-?00$"
+# page: 039-0A06-0132-00 = PARCELID 00390A060132), parcel, suffix 00; dashed or not. The
+# parcel_uid is 39061-0BBBPPPPNNNN (template: the pattern's groups).
+parcel:
+  pattern: "^(\\d{3})-?([0-9A-Z]{4})-?(\\d{4})-?00$"
+  template: "0{}{}{}"
 # Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
 exclude_types:
   - CHILD SUPPORT LIEN
