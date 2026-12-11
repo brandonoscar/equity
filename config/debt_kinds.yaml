@@ -76,6 +76,11 @@ sources:
   fl.hernando.or: recorded_judgment_or_lien
   fl.putnam.or: recorded_judgment_or_lien
   ut.utah.recorder_index: recorded_judgment_or_lien
+  oh.hamilton.recorder_index: recorded_judgment_or_lien  # federal tax, BWC, OBE, mechanics liens
+  sc.horry.recorder_index: recorded_judgment_or_lien  # federal, state tax, mechanics, condo liens
+  ms.desoto.recorder_index: recorded_judgment_or_lien  # federal tax, construction liens
+  fl.santa_rosa.recorder_index: recorded_judgment_or_lien
+  fl.duval.recorder_index: recorded_judgment_or_lien
   tx.harris.clerk.rp: recorded_judgment_or_lien
   ky.fayette.recorder_daily_notebook: recorded_judgment_or_lien
   ky.fayette.recorder_index: recorded_judgment_or_lien

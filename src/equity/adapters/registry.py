@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from equity.adapters.acclaim import all_acclaim_adapters
 from equity.adapters.ak.courts_civil_filed import AlaskaGeneralCivilFiled
 from equity.adapters.al_dor_transcripts import AlabamaStateHeldTaxLand
 from equity.adapters.ar.cosl_unsold import ArkansasUnsoldTaxParcels
@@ -94,6 +95,7 @@ from equity.adapters.ny.acris import AcrisPersonalProperty, AcrisRealProperty
 from equity.adapters.ny.condo_units import NycCondoUnits
 from equity.adapters.ny.dof_charges import NYCPastDueCharges
 from equity.adapters.ny.name_history import NYNameHistory
+from equity.adapters.oh.hamilton_recorder_index import HamiltonRecorderIndex
 from equity.adapters.pa.allegheny_assessments import AlleghenyAssessments
 from equity.adapters.pa.philadelphia_rtt import PhiladelphiaRTT
 from equity.adapters.person_lists import all_person_list_adapters
@@ -225,6 +227,8 @@ _ALL: tuple[type[Adapter], ...] = (
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
     *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
+    # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
+    *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files
     FJCCivilJudgments,
     FJCDirectCivilJudgments,
