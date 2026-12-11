@@ -1,6 +1,6 @@
 state: MO
 checked_on: 2026-12-11
-note: "Missouri has 114 counties plus the independent City of St. Louis (115 recording jurisdictions), each with an elected Recorder of Deeds (in some small counties the circuit clerk is ex officio recorder) who records deeds, deeds of trust (the usual mortgage instrument), releases and liens; there is no statewide land-records index. Most counties sell online access through a vendor: 67 counties run an iCounty iRecord portal (<county>mo.icounty.com; 60 give a free account with index search and charge for images, 7 require a paid subscription to search), 23 have a Fidlar county host (15 confirmed on Tapestry pay-per-search / Laredo subscription, St. Louis City with a free Fidlar Direct Search, 7 not confirmed), about fifteen use Software Finesse SFFlexSuite or Tyler iDoc Market (paid; gap fill 2026-12-11 confirmed SFFlexSuite for Atchison, Gentry, Harrison, Mercer, Oregon, Reynolds, Ripley, Shelby, Sullivan and Wayne and iDoc Market for Ralls from the recorders' own pages, and found St. Louis County listed as subscription-only by NETR Online), and Jackson County runs its own free Aumentum search. Vendor membership was found by checking each county's iCounty and Fidlar host names on 2026-12-10 plus county recorder pages; counties with no portal found and an unreachable county site are noted per county. No free bulk download of recorded documents was found for any county (several SFFlexSuite counties sell a paid 'batch document download' subscription by application) (Greene County sells a 'Subscribers' Download' of raw data; price unknown). Civil judgments: all circuit courts are on Missouri Case.net (statewide below). Under RSMo 511.350 a circuit-court judgment is a lien on the debtor's real estate in the county where the court sits (associate-division judgments only once filed with the circuit clerk; small-claims and municipal judgments are not liens); under RSMo 511.440 it becomes a lien in another county when a transcript is filed with that county's circuit clerk. Judgment liens are therefore in the circuit clerks' records (Case.net), not the recorders' indexes."
+note: "Missouri has 114 counties plus the independent City of St. Louis (115 recording jurisdictions), each with an elected Recorder of Deeds (in some small counties the circuit clerk is ex officio recorder) who records deeds, deeds of trust (the usual mortgage instrument), releases and liens; there is no statewide land-records index. Most counties sell online access through a vendor: 67 counties run an iCounty iRecord portal (<county>mo.icounty.com; 60 give a free account with index search and charge for images, 7 require a paid subscription to search), 23 have a Fidlar county host (15 confirmed on Tapestry pay-per-search / Laredo subscription, St. Louis City with a free Fidlar Direct Search, 7 not confirmed), about fifteen use Software Finesse SFFlexSuite or Tyler iDoc Market (paid; gap fill 2026-12-11 confirmed SFFlexSuite for Atchison, Gentry, Harrison, Madison, Mercer, Oregon, Reynolds, Ripley, Shelby, Sullivan and Wayne and iDoc Market for Ralls from the recorders' own pages, and found St. Louis County listed as subscription-only by NETR Online), and Jackson County runs its own free Aumentum search. Vendor membership was found by checking each county's iCounty and Fidlar host names on 2026-12-10 plus county recorder pages; counties with no portal found and an unreachable county site are noted per county. No free bulk download of recorded documents was found for any county (several SFFlexSuite counties sell a paid 'batch document download' subscription by application) (Greene County sells a 'Subscribers' Download' of raw data; price unknown). Civil judgments: all circuit courts are on Missouri Case.net (statewide below). Under RSMo 511.350 a circuit-court judgment is a lien on the debtor's real estate in the county where the court sits (associate-division judgments only once filed with the circuit clerk; small-claims and municipal judgments are not liens); under RSMo 511.440 it becomes a lien in another county when a transcript is filed with that county's circuit clerk. Judgment liens are therefore in the circuit clerks' records (Case.net), not the recorders' indexes. A second gap fill (2026-12-11) added deeds/mortgages entries for the 12 counties that had none: the 7 Fidlar-host counties without confirmation (Adair, Cape Girardeau, Gasconade, Linn, Marion, Monroe, Taney) are entered as Fidlar Tapestry/Laredo (paid) on the strength of NETR Online's 'Recorder - Tapestry, By Subscription Only' listings, not county pages (Marion's own page links a different 'Official Records Online' hub); Madison is on SFFlexSuite; Grundy, Montgomery, Pemiscot and Worth have no online source found."
 statewide:
   judgments:
     name: "Missouri Case.net (Missouri Judiciary, all circuit courts)"
@@ -10,7 +10,17 @@ statewide:
 counties:
   "29001":
     name: Adair County
-    note: "A Fidlar county host exists (https://moadair.fidlar.com/MOAdair/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder site showed only a 'request is being verified' page to automated fetching. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Adair County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/adair, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). NETR also links the Recorder's own page (http://adaircountymissouri.com/adair-county-recorder-of-deeds/), which showed a bot-verification page to automated fetching on 2026-12-10 and was not tried again. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Adair County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://moadair.fidlar.com/MOAdair/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder site showed only a 'request is being verified' page to automated fetching. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR Online lists the Recorder on Fidlar Tapestry (subscription); entries added on that basis."
   "29003":
     name: Andrew County
     deeds:
@@ -183,7 +193,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29031":
     name: Cape Girardeau County
-    note: "A Fidlar county host exists (https://mocapegirardeau.fidlar.com/MOCapeGirardeau/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned no content to automated fetching. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Cape Girardeau County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/cape_girardeau, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). The county Recorder page (https://www.capecounty.us/recorder-of-deeds/) returned no readable content to automated fetching again on 2026-12-11 (curl connection failure; WebFetch got an empty page); a newspaper article on deed index books going online (semissourian.com) returned HTTP 403 and was not tried another way; one web search found no county text naming Tapestry or Laredo. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Cape Girardeau County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://mocapegirardeau.fidlar.com/MOCapeGirardeau/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned no content to automated fetching. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR Online lists the Recorder on Fidlar Tapestry (subscription); entries added on that basis, county confirmation still missing."
   "29033":
     name: Carroll County
     deeds:
@@ -429,7 +449,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29073":
     name: Gasconade County
-    note: "A Fidlar county host exists (https://mogasconade.fidlar.com/MOGasconade/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county page fetched returned no content. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Gasconade County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/gasconade, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). NETR lists no county website for the Recorder. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Gasconade County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://mogasconade.fidlar.com/MOGasconade/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county page fetched returned no content. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR Online lists the Recorder on Fidlar Tapestry (subscription); entries added on that basis."
   "29075":
     name: Gentry County
     deeds:
@@ -458,7 +488,15 @@ counties:
     note: "Real estate search sits behind a human-verification (captcha) gate."
   "29079":
     name: Grundy County
-    note: "County recorder page listed by the Missouri Recorders' Association returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Grundy County Recorder of Deeds"
+      access: none_found
+      note: "No online index of recorded deeds or deeds of trust found (2026-12-11). The Recorder's page on the county site (https://grundycountymo.com/wordpress/recorder/, read 2026-12-11; the older grundycountymo.com/recorder.php link listed by NETR Online and the Recorders' Association returns HTTP 404) gives office hours and copy fees ($1/page plain, $2/page certified; records back to 1841) and offers no online search. NETR Online's county page ({NETR}grundy) lists the Recorder as 'Website Only'. One web search found only third-party directories. Searches are done at the Recorder's office."
+    mortgages:
+      name: "Grundy County Recorder of Deeds"
+      access: none_found
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County recorder page listed by the Missouri Recorders' Association returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget. Gap fill 2026-12-11: county recorder page read (no online search); no iCounty, Fidlar, SFFlexSuite or iDoc Market source found."
   "29081":
     name: Harrison County
     deeds:
@@ -667,7 +705,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29115":
     name: Linn County
-    note: "A Fidlar county host exists (https://molinn.fidlar.com/MOLinn/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the guessed county site did not resolve. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Linn County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/linn, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). NETR lists no county website for the Recorder. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Linn County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://molinn.fidlar.com/MOLinn/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the guessed county site did not resolve. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR Online lists the Recorder on Fidlar Tapestry (subscription); entries added on that basis."
   "29117":
     name: Livingston County
     deeds:
@@ -706,7 +754,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29123":
     name: Madison County
-    note: "County office index page returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Madison County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Software Finesse SFFlexSuite Web county records portal (one account covers all participating counties; new users sign up and join the county's credit-card or subscriber group). The Recorder of Deeds' 'Online Record Search' page (http://madisoncountyrecorderofdeeds.com/OnLineRecords.aspx, read 2026-12-11; site found via a web search, the NETR and Recorders' Association links for the county returned HTTP 404) sends users to SFFlexSuite Web. Credit-card passes for document images ('Madison County Public' group): 1 hour $30.00 plus $1.50, or 3 hours $70.00 plus $1.75; subscriptions ('Subscribers (Print Images)' and 'Subscribers (Batch Download Images)' groups) by application to the Recorder, price not published. Real estate document images online from 1997 to present; images from the early 1800s by book and page, indexing of those in progress. No free search or free bulk download found (batch download is a paid subscriber option)."
+    mortgages:
+      name: "Madison County Recorder of Deeds - SFFlexSuite Web (Software Finesse)"
+      url: "https://www.sfflexsuiteweb.com/sfcounty.aspx"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County office index page returned HTTP 404; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget. Gap fill 2026-12-11: SFFlexSuite use confirmed on the Recorder's own site (madisoncountyrecorderofdeeds.com). Judgments: circuit court on Case.net (statewide)."
   "29125":
     name: Maries County
     deeds:
@@ -721,7 +779,17 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29127":
     name: Marion County
-    note: "A Fidlar county host exists (https://momarion.fidlar.com/MOMarion/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned HTTP 503. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Marion County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/marion, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). The Recorder's own page (https://marioncounty-mo.gov/departments/recorder-of-deeds/, read 2026-12-11; the older marioncountymo.com address redirects there) does not name Tapestry: its 'Online Records - View official records online' link goes to https://www.officialrecordsonline.com/ (an 'Official Records Online' JavaScript hub whose web API answered automated requests with a 'Request Rejected' block page on 2026-12-11; not tried another way, vendor and terms not read). Which system is current, and its access terms, are therefore not confirmed. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Marion County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://momarion.fidlar.com/MOMarion/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county recorder page returned HTTP 503. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR lists Fidlar Tapestry; the county's own page links Official Records Online (terms not read)."
   "29129":
     name: Mercer County
     deeds:
@@ -773,10 +841,28 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29137":
     name: Monroe County
-    note: "A Fidlar county host exists (https://momonroe.fidlar.com/MOMonroe/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Monroe County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/monroe, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). NETR also lists the Recorder's own page (http://monroecountymo.org/departments2/recorder.php) as 'By Subscription Only'; the county site returned HTTP 403 on 2026-12-10 and was not tried again. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Monroe County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://momonroe.fidlar.com/MOMonroe/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR Online lists the Recorder on Fidlar Tapestry (subscription); entries added on that basis."
   "29139":
     name: Montgomery County
-    note: "The guessed county domain (montgomerycountymo.org) serves an unrelated blog; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Montgomery County Recorder of Deeds"
+      access: none_found
+      note: "not checked: search budget. No online index of recorded deeds or deeds of trust found (2026-12-11): NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/montgomery) lists the Recorder as 'Website Only' (link to http://mcmo.us/departments/county-clerk/); mcmo.us returned HTTP 503 (upstream connection timeout) on 2026-12-11; one web search found only third-party directories, one of which says deed records are not in a public online portal (not confirmed from the county)."
+    mortgages:
+      name: "Montgomery County Recorder of Deeds"
+      access: none_found
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "The guessed county domain (montgomerycountymo.org) serves an unrelated blog; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget. Gap fill 2026-12-11: county site (mcmo.us, per the Recorders' Association e-mail domain and NETR) unreachable; no vendor portal found."
   "29141":
     name: Morgan County
     deeds:
@@ -865,7 +951,15 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29155":
     name: Pemiscot County
-    note: "County recorder page returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Pemiscot County Recorder of Deeds"
+      access: none_found
+      note: "not checked: search budget. No online index confirmed (2026-12-11): NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/pemiscot) lists the Recorder as 'Website Only' (https://www.pemiscotcounty.org/recorder.php); a third-party directory seen in a web search points to a 'deed search' at https://www.pemiscotcounty.org/recorder-2/, but pemiscotcounty.org returned HTTP 503 or no connection on 2026-12-11, so whether that page is a search and on what terms is unknown."
+    mortgages:
+      name: "Pemiscot County Recorder of Deeds"
+      access: none_found
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "County recorder page returned HTTP 503 on 2026-12-10; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget. Gap fill 2026-12-11: county site still unreachable; no vendor portal found."
   "29157":
     name: Perry County
     deeds:
@@ -1200,7 +1294,17 @@ counties:
     note: "No iCounty or Fidlar county portal found by URL check on 2026-12-10; SFFlexSuite use confirmed on the recorder's own page on 2026-12-11. Judgments: circuit court on Case.net (statewide)."
   "29213":
     name: Taney County
-    note: "A Fidlar county host exists (https://motaney.fidlar.com/MOTaney/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching; a third-party directory lists Taney as a pay-site county. Land-records access not confirmed, so no kind entry."
+    deeds:
+      name: "Taney County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Fidlar Tapestry is a pay-as-you-go, credit-card search across participating counties; Laredo is Fidlar's subscription client enrolled through the Recorder. Not confirmed from the county itself: NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/taney, read 2026-12-11; a third-party directory) lists 'Recorder - Tapestry' (https://tapestry.fidlar.com) as 'By Subscription Only', and a Fidlar county host exists (checked 2026-12-10). NETR also lists the Recorder's own page (http://www.taneycounty.org/index.php?section=departments&department=18) as 'By Subscription Only'; the county site returned HTTP 403 on 2026-12-10 and was not tried again. Price, coverage dates and whether any free index exists were not read. No free search or bulk download found."
+    mortgages:
+      name: "Taney County Recorder of Deeds land records via Fidlar Tapestry (pay per search) / Laredo (subscription)"
+      url: "https://tapestry.fidlar.com/Tapestry2/"
+      access: paid
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "A Fidlar county host exists (https://motaney.fidlar.com/MOTaney/Apex.WebPortal/, Fidlar's vital-records/marriage portal, checked 2026-12-10), which suggests Fidlar recording software and probably Tapestry/Laredo for land records as in other Fidlar counties; the county site returned HTTP 403 to automated fetching; a third-party directory lists Taney as a pay-site county. Land-records access not confirmed, so no kind entry. Gap fill 2026-12-11: NETR Online lists the Recorder on Fidlar Tapestry (subscription); entries added on that basis."
   "29215":
     name: Texas County
     deeds:
@@ -1276,7 +1380,15 @@ counties:
       note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
   "29227":
     name: Worth County
-    note: "The domain listed by the Missouri Recorders' Association (worthcounty.us) now serves unrelated spam content; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget."
+    deeds:
+      name: "Worth County Recorder of Deeds"
+      access: none_found
+      note: "No online index of recorded deeds or deeds of trust found (2026-12-11): NETR Online's county page (https://publicrecords.netronline.com/state/MO/county/worth) lists the Recorder with only a Missouri Association of Counties directory link (https://www.mocounties.com/worth-county), which links a county site (https://liwake.wixsite.com/worthcountymo) with no recorder search in its page; one web search found only third-party directories, which say no online recorder search is verified. Searches are done at the Recorder's office."
+    mortgages:
+      name: "Worth County Recorder of Deeds"
+      access: none_found
+      note: "Same recorder index as deeds (deeds of trust, assignments and releases are recorded with the Recorder of Deeds)."
+    note: "The domain listed by the Missouri Recorders' Association (worthcounty.us) now serves unrelated spam content; no iCounty or Fidlar county portal found by URL check. Not checked further: search budget. Gap fill 2026-12-11: no online recorder source found."
   "29229":
     name: Wright County
     deeds:
