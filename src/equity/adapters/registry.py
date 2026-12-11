@@ -76,6 +76,7 @@ from equity.adapters.ia.polk_parcels import PolkCountyParcels
 from equity.adapters.ia.polk_sheriff import PolkSheriffWrits
 from equity.adapters.il.cook_parcels import CookCountyParcels
 from equity.adapters.in_dlgf_parcels import IndianaDLGFParcels
+from equity.adapters.in_hamilton_judgments import HamiltonJudgmentDockets
 from equity.adapters.indiana_sdf import IndianaSalesDisclosures
 from equity.adapters.ky.fayette_index import FayetteRecorderIndex
 from equity.adapters.ky.fayette_notebook import FayetteDailyNotebook
@@ -258,6 +259,7 @@ _ALL: tuple[type[Adapter], ...] = (
     HarrisJPCivilJudgments,
     HarrisClerkRealProperty,
     HarrisDistrictCivilJudgments,
+    HamiltonJudgmentDockets,
     # Sheriff / constable sales under a writ of execution (court judgments being enforced)
     DuvalSheriffWritSales,
     PalmBeachSheriffWritSales,

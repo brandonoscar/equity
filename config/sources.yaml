@@ -54,3 +54,10 @@ ky.fayette.recorder_daily_notebook:
 # (about 0.5 MB each), first_day through yesterday, more on a day over the 1,000-record cap.
 ky.fayette.recorder_index:
   min_interval_s: 3.0
+# Hamilton County (IN) Clerk's weekly Judgment Books and Indexes (src/equity/adapters/
+# in_hamilton_judgments.py): one PDF download per spaced request. poll_days: how far back a
+# refresh poll (append mode) looks for files uploaded or changed in this and last year's
+# folders; five weeks covers a missed weekly poll and a late upload.
+in.hamilton.judgment_dockets:
+  min_interval_s: 2.0
+  poll_days: 35

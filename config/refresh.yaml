@@ -58,6 +58,12 @@ rules:
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
     every_hours: 168
     mode: append
+  # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
+  # the last poll_days days (config/sources.yaml); a rebuild would download every week since
+  # July 2015 again.
+  - match: [in.hamilton.judgment_dockets]
+    every_hours: 168
+    mode: append
   # Erie County in rem lists and Wayne County forfeited-property lists: each page links the
   # current proceeding's or year's list and drops or archives older ones, so they are polled
   # weekly in append mode (one file per proceeding or year, rows already stored dropped).

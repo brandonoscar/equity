@@ -61,6 +61,7 @@ sources:
   fl.hillsborough.civil.cases: court_judgment
   fl.hillsborough.garnishment: court_judgment        # judgments under a writ of garnishment
   fl.citrus.civil: court_judgment
+  in.hamilton.judgment_dockets: court_judgment   # Hamilton County IN weekly judgment books
   # sheriff / constable sales under a writ of execution or order of sale (the judgment
   # creditor levying on the debtor's property)
   fl.duval.sheriff_writ_sales: court_judgment
