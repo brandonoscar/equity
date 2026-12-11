@@ -2,6 +2,7 @@ source_id: la.orleans.parcels
 state: LA
 layer_url: https://gis.nola.gov/arcgis/rest/services/LGIM/TaxParcelQuery/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "071"}

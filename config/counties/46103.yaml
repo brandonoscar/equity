@@ -6,6 +6,7 @@ state: SD
 # (grantee), owner mailing address, property street, land use.
 layer_url: https://gis.rcgov.org/server/rest/services/OpenData/TaxParcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "103"}

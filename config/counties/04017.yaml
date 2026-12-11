@@ -6,6 +6,7 @@ state: AZ
 # SITE_CITY holds the jurisdiction ('City of Holbrook', 'Navajo County'), not a postal city, so it is not mapped; SITE_ZIP is blank on every row. Navajo County's own nightly 'Parcels TGI' view (services.arcgis.com/cghC2lEIpJ2TRrs5) carries mailing addresses but its licenseInfo limits it to the county's mapping vendor, so it is not used.
 layer_url: https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/Parcels/FeatureServer/9
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "017"}

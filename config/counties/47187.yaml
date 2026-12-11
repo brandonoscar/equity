@@ -9,6 +9,7 @@ state: TN
 # land-use layer (tn.statewide.parcels), so this is the only Williamson source.
 layer_url: https://publicmaps.franklintn.gov/arcgis/rest/services/Maps/COFBase/MapServer/11
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 100000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "187"}

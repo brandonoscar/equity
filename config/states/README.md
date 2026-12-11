@@ -28,6 +28,17 @@ terms:
   cost_model: free
 ```
 
+Parcel location (optional, one `parcel_geometry` row per parcel; see
+`docs/sources/parcel-geometry.md`):
+
+```yaml
+location: server_centroid   # polygon FeatureServer with returnCentroid: one point, no polygon
+location: rings             # polygon layer without it (MapServers): centroid computed here
+keep_polygon: true          # with rings only: also store the polygon (WKB)
+location: point             # point layer: the feature's point
+fields: {lat: LATFIELD, lon: LONFIELD}   # or {point: POINTFIELD}: coordinates in columns
+```
+
 Rules: free sources only. Record what the value fields mean in `value_basis` (source semantics,
 not legal conclusions). Owner-name and mailing-address fields are pseudonymized automatically
 in recorded fixtures.

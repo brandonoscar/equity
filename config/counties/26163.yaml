@@ -2,6 +2,7 @@ source_id: mi.wayne.parcels
 state: MI
 layer_url: https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/parcel_file_current/FeatureServer/0
 order_by: ObjectId
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "163"}

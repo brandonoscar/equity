@@ -2,6 +2,7 @@ source_id: ar.statewide.parcels
 state: AR
 layer_url: https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6
 order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 200
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

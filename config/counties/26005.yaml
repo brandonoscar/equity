@@ -8,6 +8,7 @@ state: MI
 # May 2024, owners only) or answer HTTP 500 (Hosted/Parcels).
 layer_url: https://gis.allegancounty.org/server/rest/services/Hosted/ParcelLayer_November2026_3/FeatureServer/0
 order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "005"}

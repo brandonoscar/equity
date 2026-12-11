@@ -44,7 +44,8 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("business", ("sos_id", "valid_from"), interval=True),
         FactTable("business_role", ("sos_id", "party_id", "role", "valid_from"), interval=True),
         FactTable("parcel", ("parcel_uid",)),
-        FactTable("parcel_geometry", ("parcel_uid", "valid_from"), interval=True),
+        # One current location per (source, parcel); valid_from = first observed (V0037).
+        FactTable("parcel_geometry", ("parcel_uid",), interval=True, unhashed=("valid_from",)),
         FactTable("zoning_district", ("zone_uid",)),
         FactTable("code_link", ("jurisdiction_uid",)),
         FactTable("parcel_link", ("from_parcel_uid", "link_type")),

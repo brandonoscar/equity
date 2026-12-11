@@ -6,6 +6,7 @@ state: CO
 # 18,403 rows on 2026-11-25 (1,289 polygons have no assessor join: blank PARCELNO, skipped).
 layer_url: https://services8.arcgis.com/fRzYA77NIM7odeAM/arcgis/rest/services/CHAFFEE_PARCELS_20260803/FeatureServer/0
 order_by: FID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "015"}

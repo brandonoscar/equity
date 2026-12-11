@@ -4,6 +4,7 @@ state: OK
 # 85,668 rows, 85,172 distinct parcel_id. situs / situs_city / situs_zip = situs (not mapped).
 layer_url: https://services2.arcgis.com/0NjdXxmJp53hZWPd/ArcGIS/rest/services/ParcelDataService_2_view/FeatureServer/3
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "017"}

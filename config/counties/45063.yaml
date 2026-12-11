@@ -8,6 +8,7 @@ state: SC
 # server layer is used here.
 layer_url: https://maps.lex-co.com/agstserver/rest/services/Property/MapServer/4
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 10000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "063"}

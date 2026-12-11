@@ -9,6 +9,7 @@ state: MD
 # SDAT account id. The republish cadence is not stated (the data lagged the edit date by ~8 months).
 layer_url: https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/Parcels1/FeatureServer/12
 order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "045"}

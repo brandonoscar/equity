@@ -4,6 +4,7 @@ state: IA
 # Deed holders, deed and tax-mailing addresses, assessed values, last sale.
 layer_url: https://services.arcgis.com/ovln19YRWV44nBqV/arcgis/rest/services/Cadastral/FeatureServer/3
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "163"}
