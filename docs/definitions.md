@@ -98,7 +98,7 @@ coverage: `docs/sources/area-facts.md`.
 | `parent_geoid` | the area a row is published under when the publisher lists the same geoid under several (a Small Area FMR ZIP under each FMR area it is listed in: `hud_fmr_area` code); empty otherwise |
 | `value`, `moe` | the estimate and its margin of error as published (ACS margins are 90 percent); empty when the publisher prints a code instead (`value_code`, `moe_code`). A count, dollar amount or year is never negative, so a negative number in an ACS Summary File cell is a code |
 | `value_code`, `moe_code` | the ACS code printed in place of a number, as the Census Bureau defines it: `-666666666` the estimate could not be computed (too few sample observations, or for a median, the median of an open-ended distribution's interval); `-999999999` too few sample cases to display; `-888888888` not applicable or not available; `-222222222` the margin could not be computed (too few sample observations); `-333333333` the median falls in the lowest or upper interval of an open-ended distribution (no margin); `-555555555` the estimate is controlled (no sampling margin). With `-333333333` the `value` is the interval bound the Summary File prints (e.g. `2000001` for a median home value of $2,000,000 or more, `9999` for less than $10,000; `3501` for a median gross rent of $3,500 or more), stored as given |
-| `unit` | `count`, `usd` (dollars), `usd_per_month`, `usd_per_year`, `year` (a calendar year) |
+| `unit` | `count`, `usd` (dollars), `usd_per_month`, `usd_per_year`, `year` (a calendar year), `flag` (1 = the publisher lists the area under the measure, 0 = it lists the area but not under it; a `flag` value is always 0 or 1) |
 | `period_start`, `period_end` | the period the statistic describes: an ACS 5-year span (`acs5_2024` = 2020-01-01 to 2024-12-31), a federal fiscal year (FY2026 = 2025-10-01 to 2026-09-30), a calendar month (LSC) |
 | `vintage`, `dataset`, `publisher_variable` | the release (`acs5_2024`, `fy2026`, `lsc_<tracker update date>`), the dataset (`acs5`, `hud_fmr`, `hud_safmr`, `lsc_eviction_tracker`) and the publisher's own variable (`B25064_001`, `FMR_2BDR`, `SAFMR_2BR`, `filings_count`) |
 | `area_boundary.*` | a published polygon of an area: `tract` from Census TIGER/Line (full resolution, NAD83; `land_m2` / `water_m2` = TIGER `ALAND` / `AWATER`, `intpt_lon` / `intpt_lat` = TIGER's internal point, a point the Bureau places inside the tract), `hud_fmr_area` as HUD's ArcGIS layer serves it (WGS84). `geom_rings` = `[[[lon, lat], ...], ...]`, 6 decimals, with `vertex_count` and bounding box; `vintage` `tiger2024` / `fy2026` |
@@ -128,12 +128,121 @@ universe, and the Bureau's definition, in brief):
 | `poverty_status_determined` | B17001_001 | Population for whom poverty status is determined (excludes people in institutional group quarters, college dormitories, military barracks, and unrelated children under 15) |
 | `below_poverty_level` | B17001_002 | Of those, people whose family's (or own) income in the past 12 months is below the poverty threshold for their family size and composition |
 
+**Opportunity Zone measures** (V0040, `us.cdfi.qoz_2018`: the CDFI Fund's list of designated
+Qualified Opportunity Zones, `designated-qozs.12.14.18.xlsx`, `dataset cdfi_qoz_2018`,
+`vintage qoz_2018`; `geo_type tract`, 2010-vintage tract GEOIDs as published; three rows per
+listed tract; a tract not on the list has no row, which is not a stored 0):
+| Measure | Source column | Definition |
+|---|---|---|
+| `qoz_designated` | Census Tract Number | `1` (`flag`): the tract is on the list of census tracts designated as Qualified Opportunity Zones under IRC section 1400Z-1. `period_start` = `period_end` = the date of the IRS notice that published the designation: 2018-07-09 (Notice 2018-48, Internal Revenue Bulletin 2018-28; 8,762 tracts) or 2019-07-15 (Notice 2019-42, IRB 2019-29; tracts `72119130102` and `72137122002`, Puerto Rico) |
+| `qoz_contiguous_tract` | Tract Type | `1` when the list's Tract Type is `Non-LIC Contiguous` (designated under section 1400Z-1(e) as a tract contiguous to a low-income community), `0` when it is `Low-Income Community` (section 1400Z-1(c)(1), the section 45D(e) new markets definition) |
+| `qoz_eligibility_acs_end_year` | ACS Data Source | the last year of the ACS 5-year estimates the CDFI Fund used for the tract's eligibility (`2015` for `2011-2015`, `2016` for `2012-2016`; `unit year`) |
+
+The 2018 designations use **2010 census tracts**. The 2020 census redrew tracts, so a 2010
+GEOID may not exist in 2020 files or may cover a different area. The official crosswalk is the
+Census Bureau's 2020-to-2010 tract relationship file (`tract_relationship`, below), which
+states shared land and water area and nothing else; no 2020-tract designation is inferred
+from it. A parcel's 2010 tract comes from `point_in_area` over `area_boundary` rows of vintage
+`tiger2010` (`us.census.tiger_tracts_2010`, TIGER/Line 2010 `tl_2010_<state>_tract10`).
+
 **HUD and LSC measures:**
 | Measure | Source | Definition |
 |---|---|---|
 | `fmr_0br`, `fmr_1br`, `fmr_2br`, `fmr_3br`, `fmr_4br` | HUD FMR (`FMR_0BDR` ... `FMR_4BDR`) | Fair Market Rent for a unit with 0 (efficiency) to 4 bedrooms in the FMR area, for the fiscal year: HUD's estimate of the 40th percentile gross rent (shelter rent plus all tenant-paid utilities except telephone, cable or satellite television and internet) of standard-quality rental units (24 CFR 888.113), `usd_per_month` |
 | `safmr_0br`, `safmr_1br`, `safmr_2br`, `safmr_3br`, `safmr_4br` | HUD Small Area FMR (`SAFMR_0BR` ... `SAFMR_4BR`) | the same, calculated by HUD for a ZIP code within a metropolitan FMR area (`geo_type zip`, `parent_geoid` the FMR area), `usd_per_month` |
 | `eviction_filings` | LSC Eviction Tracker (`filings_count`) | residential eviction cases filed in the county's courts in the month, as LSC's Civil Court Data Initiative counts them from court records; a filing is a case filed, not an eviction carried out or a judgment |
+
+### Tract relationships (`tract_relationship`; V0040)
+The Census Bureau's 2020 Census Tract to 2010 Census Tract Relationship File
+(`tab20_tract20_tract10_natl.txt`, `us.census.tract_rel_2020`), one row per pair of a 2020 tract
+and a 2010 tract that share land or water, copied as published. It states areas only; no share,
+weight or allocation is computed or stored.
+
+| Column | Definition |
+|---|---|
+| `tract_2020`, `tract_2010` | the 11-digit tract GEOIDs (`GEOID_TRACT_20`, `GEOID_TRACT_10`) |
+| `name_2020`, `name_2010` | the tracts' names as published (`NAMELSAD_TRACT_20`, `NAMELSAD_TRACT_10`, e.g. `Census Tract 201`) |
+| `arealand_2020`, `areawater_2020`, `arealand_2010`, `areawater_2010` | each whole tract's land and water area in square meters (`AREALAND_TRACT_20` ...) |
+| `arealand_part`, `areawater_part` | the land and water area, in square meters, that the two tracts share (`AREALAND_PART`, `AREAWATER_PART`); 0 when they touch only on water or only on land |
+| `relationship_vintage` | `rel2020` |
+
+### Environmental sites and designations (`env_site`, `env_site_boundary`, `wetland_area`, `point_in_env_area`; V0040)
+Facts EPA and the U.S. Fish and Wildlife Service publish about places: what a site or facility
+is, where, its status and dates, and the counts EPA states. Nothing is reclassified, weighted
+or turned into a risk label; no buffer or "near" distance is stored. A distance from a parcel to
+a site is a search computing it from the stored coordinates (in meters). Sources, coverage
+and sizes: `docs/sources/environment-designations.md`.
+
+**`env_site`**: one row per site or facility per program.
+| Column | Definition |
+|---|---|
+| `program` | which EPA list the row is from: `superfund_npl` (the Superfund National Priorities List, sites proposed, final and deleted, `us.epa.npl_sites`), `brownfield_acres` (brownfield properties in EPA's ACRES grant-tracking system as published in the Cleanups in My Community Sites layer, `us.epa.cimc_brownfields`), `echo_facility` (facilities in EPA's ECHO Exporter, `us.epa.echo.facilities`) |
+| `program_site_id`, `site_uid` | the program's id (NPL: the 12-character EPA site id; brownfields: `BF_PROPERTY_ID`; ECHO: the FRS registry id, or for a row with none, its first program id as `<column>:<id>`, e.g. `NPDES_IDS:HI0000000`); `site_uid` = `program:program_site_id` |
+| `registry_id` | EPA's Facility Registry Service id as published (brownfields, ECHO); the FRS id links program records for the same place, so two rows with one `registry_id` are one facility as EPA links it |
+| `epa_id` | the 12-character EPA (SEMS/CERCLIS) site id (NPL) |
+| `site_name` | the name as published (NPL `Site_Name`, brownfields `PRIMARY_NAME`, ECHO `FAC_NAME`); facilities and sites, not people |
+| `street`, `city`, `state_code`, `zip5` | the location address as published (`state_code` the USPS code; NPL publishes the full state name, mapped to its code; `zip5` the first five digits) |
+| `county_fips`, `county_name` | the 5-digit county FIPS (ECHO: `FAC_FIPS_CODE`; NPL and brownfields: the published county name matched to the Census county list for the state, empty when it does not match one exactly) and the county name as published |
+| `lon`, `lat`, `coord_datum` | the published point in decimal degrees (NPL `Longitude`/`Latitude`, brownfields `LONGITUDE`/`LATITUDE`, ECHO `FAC_LONG`/`FAC_LAT`: NAD83 per ECHO's column guide); a 0,0 or out-of-range pair is empty |
+| `coord_method`, `coord_reference_point`, `coord_accuracy_m` | ECHO's description of how the point was determined (`FAC_COLLECTION_METHOD`), what it marks (`FAC_REFERENCE_POINT`, e.g. a plant entrance or the center of a facility) and EPA's estimate of its accuracy in meters (`FAC_ACCURACY_METERS`) |
+| `status` | the program's status as published: NPL `Status` (`NPL Site`, `Proposed NPL Site`, `Deleted NPL Site`); ECHO `FAC_COMPLIANCE_STATUS` (below); empty for brownfields |
+| `npl_hrs_score` | the site's Hazard Ranking System score as published (`Site_Score`; EPA proposes a site with a score of 28.50 or more, 40 CFR 300 App. A) |
+| `npl_proposed_on`, `npl_listed_on`, `npl_construction_completed_on`, `npl_noid_on`, `npl_deleted_on` | the dates EPA publishes for the site: proposed to the NPL (Federal Register), listed final, construction completion, Notice of Intent to Delete, deleted from the NPL |
+| `npl_partial_deletion` | `Yes` when EPA lists the site as having had part of it deleted from the NPL, else `No` (EPA's link markup removed) |
+| `bf_property_name` | the property name in ACRES (`BF_PROPERTY_NAME`) |
+| `bf_assess_ind`, `bf_cleanup_ind`, `bf_rlf_ind` | `Y` when EPA's layer marks that a brownfield assessment, a cleanup, or a Revolving Loan Fund cleanup was funded at the property; empty otherwise (as published; empty is not a stated "no") |
+| `bf_ic_code` | institutional controls at the property as published: `Y` in place, `N` none, `U` unknown |
+| `bf_ready_for_reuse_ind` | `Y` when ACRES reports the property ready for anticipated use, `N` otherwise, as published |
+| `cimc_refreshed_on` | the layer's own data refresh date (`DATA_REFRESH_DT`) |
+| `echo_active_flag`, `echo_major_flag`, `echo_federal_flag` | ECHO's Y/N flags: an associated CAA, CWA, RCRA or SDWA permit is active (`FAC_ACTIVE_FLAG`); the facility is designated major under a program (`FAC_MAJOR_FLAG`); it is a federal facility (`FAC_FEDERAL_FLG`) |
+| `echo_programs`, `echo_program_ids` | the programs ECHO flags for the facility (`CAA` air, `CWA` NPDES water permits, `SDWA` drinking water, `RCRA` hazardous waste, `TRI` Toxics Release Inventory, `GHG` greenhouse gas reporting; from the `*_FLAG` columns) and the program ids published, each as `<column>:<id>` (e.g. `NPDES_IDS:OH0000000`) |
+| `inspection_count`, `last_inspection_on` | inspections and compliance evaluations under CAA, CWA and RCRA in the last five years (20 completed quarters plus the current one), and the date of the most recent one (`FAC_INSPECTION_COUNT`, `FAC_DATE_LAST_INSPECTION`) |
+| `informal_action_count`, `last_informal_action_on` | informal enforcement actions and notices of violation in the last five years, and the most recent one's date (`FAC_INFORMAL_COUNT`, `FAC_DATE_LAST_INFORMAL_ACTION`) |
+| `formal_action_count`, `last_formal_action_on` | formal enforcement actions addressing the facility in ICIS-Air, ICIS-NPDES, SDWIS and RCRAInfo, and the most recent one's effective date (`FAC_FORMAL_ACTION_COUNT`, `FAC_DATE_LAST_FORMAL_ACTION`; ECHO counts the last five years) |
+| `penalty_count`, `total_penalties_usd`, `last_penalty_on`, `last_penalty_usd` | penalties assessed in the last five years, their total in dollars, and the most recent penalty's date and amount, as ECHO counts them (`FAC_PENALTY_COUNT`, `FAC_TOTAL_PENALTIES`, `FAC_DATE_LAST_PENALTY`, `FAC_LAST_PENALTY_AMT`; ECHO's column guide says which program systems each includes) |
+| `qtrs_with_nc` | of the last 12 calendar quarters, how many the facility was in noncompliance, significant noncompliance or high-priority-violation status in any program (`FAC_QTRS_WITH_NC`) |
+| `programs_with_snc` | how many of CAA, CWA, SDWA and RCRA have the facility in serious violation status (`FAC_PROGRAMS_WITH_SNC`) |
+| `compliance_status` | ECHO's overall compliance status as published (`FAC_COMPLIANCE_STATUS`: `No Violation Identified`, `Violation Identified`, `Violation`, `Significant Violation`, `Inactive`, `Unknown`, or empty when ECHO has no current status) |
+| `snc_flag` | ECHO's Y/N flag (`FAC_SNC_FLG`): a CAA high priority violator, CWA significant noncomplier, RCRA significant noncomplier or SDWA serious violator in the most recent data |
+| `fec_case_ids`, `fec_case_count`, `fec_last_case_on`, `fec_total_penalties_usd` | federal enforcement cases in EPA's ICIS for the facility: every case number listed (`FEC_CASE_IDS`), and the number, latest date and total assessed penalties of those in the last five years (`FEC_NUMBER_OF_CASES`, `FEC_LAST_CASE_DATE`, `FEC_TOTAL_PENALTIES`). The judicial cases themselves are `us.epa.echo.judicial_cases` |
+| `naics_codes`, `sic_codes` | the industry codes ECHO lists for the facility |
+
+**`env_site_boundary`**: one row per published Superfund site polygon (`us.epa.npl_boundaries`,
+EPA's National NPL Superfund Site Boundaries layer); a site can have several (the whole site,
+an operable unit, the extent of contamination...). `boundary_uid` = `EPA_ID:OBJECTID`;
+`site_uid` = `superfund_npl:<EPA id>` (joins `env_site`). `feature_class`, `feature_type`
+(e.g. `Comprehensive Site Area`, `Current Ground Boundary`, `Extent of Contamination`, `OU
+Boundary Aggregation`), `feature_name` and `feature_source` (who drew it) are EPA's
+`SITE_FEATURE_*` columns; `npl_status_code` EPA's NPL status code as given (`F` final, `D`
+deleted, `P` proposed, `N` not on the NPL, and other codes EPA uses); `federal_facility_code`
+EPA's Y/N federal facility determination; `last_changed_on` and `created_on` the polygon's
+change and creation dates; `gis_area` and `gis_area_units` the area EPA states, in its units.
+`geom_rings` = `[[[lon, lat], ...], ...]` in WGS84 as the service returns it with 6 decimals,
+with `vertex_count` and bounding box (`xmin`, `ymin`, `xmax`, `ymax`). EPA's contact name,
+telephone and email columns are not loaded.
+
+**`wetland_area`**: one row per USFWS National Wetlands Inventory polygon (`us.fws.nwi`, the
+Wetlands MapServer layer). `wetland_uid` = the layer's GlobalID (upper case, no braces);
+`attribute` = the Cowardin classification code as published (e.g. `PFO1A`: system `P`
+palustrine, class `FO` forested, subclass `1`, water regime `A`; FWS's code table decodes it);
+`wetland_type` = FWS's grouping as published (`Freshwater Emergent Wetland`, `Freshwater
+Forested/Shrub Wetland`, `Freshwater Pond`, `Estuarine and Marine Wetland`, `Estuarine and
+Marine Deepwater`, `Lake`, `Riverine`, `Other`); `qaqc_code` and `acres` as published;
+`fetch_county_fips` = the county whose bounding box the polygon was fetched for (a polygon
+in several counties' boxes can be fetched for each; readers keep one row per `wetland_uid`). Geometry as in
+`env_site_boundary`. An NWI polygon is a mapped wetland or deepwater habitat from imagery;
+FWS states it is not a jurisdictional (regulatory) wetland determination.
+
+**`point_in_env_area`** (derived, rule `env.point_in_polygon` v1, `equity.env_points`): the
+`env_site_boundary` polygon (`layer` `npl_site_boundary`) and the `wetland_area` polygon
+(`layer` `nwi_wetland`) containing each parcel's `parcel_geometry` point, by the even-odd rule
+of `flood_zone_point` (holes subtract; half-open edges), coordinates compared as stored with
+no datum shift. One row per containing polygon (`feature_uid`, `feature_row_id`,
+`feature_source_id`; `site_uid` for NPL, `attribute` and `wetland_type` for NWI, copied from
+it); one row with `feature_uid` empty when the point lies inside the extent of the polygons
+read for the county (`features_loaded` of them) but in none; no row when it lies outside
+that extent (not checked). `point_method` is the parcel point's `location_method`. No
+distance, buffer or nearness is computed.
 
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.

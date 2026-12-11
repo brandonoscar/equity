@@ -135,6 +135,14 @@ rules:
   - match: [us.hud.fmr, us.hud.safmr, us.lsc.evictions]
     every_hours: 720
     mode: rebuild
+  # Environmental sites (docs/sources/environment-designations.md): the ECHO Exporter is
+  # rebuilt weekly by EPA; the NPL, NPL boundary and brownfield layers change a few times a
+  # month; checked weekly. NWI (per county, slow) and the fixed 2018 QOZ list, the 2020-2010
+  # tract relationship file and TIGER 2010 tracts are loaded once.
+  - match: [us.epa.echo.facilities, us.epa.npl_sites, us.epa.npl_boundaries,
+            us.epa.cimc_brownfields]
+    every_hours: 168
+    mode: rebuild
   # Federal Register realty / surplus / lease-sale notices: new ones most business days.
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]
     every_hours: 24
