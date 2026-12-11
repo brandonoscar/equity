@@ -99,7 +99,7 @@ BFE); 9 inside the package's extent in no polygon; every building on one of 99 p
 | `flood_map_panel` | under 0.1 GB | about 100 bytes a panel |
 | `flood_zone_point` | about 8.5-11 GB for 150 million parcels; as much again for 160 million building centroids | 56 bytes a row (Baxter), 74 (Putnam) |
 | Assignment | about 2-4 h for every parcel on one process | 27,000 points a second in Baxter, 11,000 in Putnam; large packages spend most of it building the index (24 s for 7.9 million vertices) |
-| Memory | about 3.5 GB peak for a 218 MB package (fetch + normalize); the largest (776 MB) needs several times that | fetch keeps the package's features in memory |
+| Memory | about 3.5 GB peak for a 218 MB package (fetch + normalize); the largest (`38103C`, 776 MB) took 10.4 GB and 23 minutes for fetch alone (a 1.16 GB JSON body), so it does not fit a 15 GB host through normalize | fetch keeps the package's features in memory; the few packages over about 300 MB need the streaming fetch below or a bigger host |
 
 The polygons are most of the cost. Keeping them in the lake (like `zoning_district`) lets a new
 parcel load be joined without refetching; if the lake must stay small, they could live only in
@@ -111,7 +111,8 @@ the raw responses (like the Overture footprints) and the join read them from the
   addresses, offices not people) are in the same packages and not loaded yet.
 - Distance from a point to the nearest zone boundary (a derived number) would let a search
   set aside points within the 1-2 m NAD83/WGS84 difference or the parcel-centroid uncertainty.
-- Stream large packages feature by feature in fetch to cut the memory of the biggest ones.
+- Stream large packages feature by feature in fetch to cut the memory of the biggest ones
+  (`38103C` peaked at 10.4 GB in fetch alone).
 - Not added to the hosted loader's list (`lake.EXTRA_SOURCES`): the 28 GB is the owner's call.
 - A refresh: the inventory's file names change when FEMA republishes a package (the date in the
   name); a rebuild of a changed package supersedes its polygons by `area_uid`, then
