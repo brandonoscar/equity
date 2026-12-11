@@ -19,11 +19,8 @@ status, and the parcel link stores meters and counts, never a near / far label.
 
 Source kind `oil_gas_regulator` is added to `source.kind`.
 
-**Migration numbering.** V0040 is reserved for the open branch `data/env-designations` (EPA
-sites, opportunity zones, wetlands). This branch carries `V0040__reserved.sql`, a no-op
-(`SELECT 1;`) so versions stay contiguous. When `data/env-designations` merges, delete the
-placeholder in favour of its V0040; if that migration also rebuilds `source`, V0041's rebuild
-must carry its new kinds too (or the reverse, whichever merges second).
+**Migration numbering.** V0041 follows V0040 (EPA sites, opportunity zones, wetlands), which
+also rebuilt `source`; V0041's rebuild keeps V0040's kinds (`environmental`, `designation`).
 
 ## Sources (config/wells/, one adapter, `equity.adapters.wells`)
 Every source is an ArcGIS REST layer read in object-id windows (one `returnIdsOnly` query,

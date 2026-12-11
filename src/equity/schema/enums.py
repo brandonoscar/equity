@@ -32,7 +32,7 @@ FLOOD_POINT_METHODS: tuple[str, ...] = (*LOCATION_METHODS, "building_centroid")
 # area_fact, area_boundary, point_in_area (V0039); docs/definitions.md defines each.
 AREA_GEO_TYPES: tuple[str, ...] = ("state", "county", "tract", "zcta", "zip", "hud_fmr_area")
 BOUNDARY_GEO_TYPES: tuple[str, ...] = ("tract", "hud_fmr_area")
-AREA_UNITS: tuple[str, ...] = ("count", "usd", "usd_per_month", "usd_per_year", "year")
+AREA_UNITS: tuple[str, ...] = ("count", "usd", "usd_per_month", "usd_per_year", "year", "flag")
 AREA_MEASURES: tuple[str, ...] = (
     "population", "median_household_income", "median_gross_rent", "median_home_value",
     "median_year_built", "housing_units", "occupied_units", "vacant_units",
@@ -43,8 +43,12 @@ AREA_MEASURES: tuple[str, ...] = (
     "fmr_0br", "fmr_1br", "fmr_2br", "fmr_3br", "fmr_4br",
     "safmr_0br", "safmr_1br", "safmr_2br", "safmr_3br", "safmr_4br",
     "eviction_filings",
+    "qoz_designated", "qoz_contiguous_tract", "qoz_eligibility_acs_end_year",
 )  # fmt: skip
 
+# V0040: environmental sites, site boundaries, wetlands, and the polygon a parcel point lies in.
+ENV_PROGRAMS: tuple[str, ...] = ("superfund_npl", "brownfield_acres", "echo_facility")
+ENV_LAYERS: tuple[str, ...] = ("npl_site_boundary", "nwi_wetland")
 # oil_gas_well, parcel_well_distance (V0041); docs/definitions.md defines each.
 WELL_ORPHAN_LISTS: tuple[str, ...] = ("orphaned", "abandoned")
 WELL_LOCATION_METHODS: tuple[str, ...] = ("service_point",)
@@ -444,6 +448,14 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
     ("point_in_area", "subject_kind"): ("parcel",),
     ("point_in_area", "point_method"): LOCATION_METHODS,
     ("point_in_area", "geo_type"): BOUNDARY_GEO_TYPES,
+    # V0040: EPA sites, NPL boundaries, NWI wetlands, and point_in_env_area.
+    ("env_site", "program"): ENV_PROGRAMS,
+    ("env_site", "coord_datum"): ("NAD83", "WGS84"),
+    ("env_site_boundary", "coord_datum"): ("NAD83", "WGS84"),
+    ("wetland_area", "coord_datum"): ("NAD83", "WGS84"),
+    ("point_in_env_area", "subject_kind"): ("parcel",),
+    ("point_in_env_area", "point_method"): LOCATION_METHODS,
+    ("point_in_env_area", "layer"): ENV_LAYERS,
     # V0041: oil and gas wells and the parcel-to-well distance.
     ("oil_gas_well", "orphan_list"): WELL_ORPHAN_LISTS,
     ("oil_gas_well", "location_method"): WELL_LOCATION_METHODS,

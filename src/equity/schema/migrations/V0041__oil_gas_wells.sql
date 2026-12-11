@@ -3,8 +3,8 @@
 -- (equity.well_distance). docs/definitions.md defines every column; docs/sources/
 -- wells-minerals.md says where the rows come from and what is not loaded.
 --
--- V0040 is reserved for another open branch (data/env-designations). If that migration also
--- rebuilds `source`, whichever of the two merges second must carry the other's kinds.
+-- V0040 (environmental sites and designations) also rebuilt `source`; this rebuild keeps its
+-- kinds (environmental, designation) and adds one.
 --
 -- Nothing here is a judgment: a well's type, status and dates are copied as published;
 -- orphan_list is set only where the publisher's own status or list names the well orphaned
@@ -19,7 +19,8 @@ CREATE TABLE source_v41 (
                           'recorder', 'assessor', 'parcel_statewide', 'court', 'bankruptcy',
                           'sos', 'tax', 'fixture', 'zoning', 'flood', 'aircraft', 'vessel',
                           'government_sale', 'federal_loan', 'price_index', 'vital_record',
-                          'building', 'area_statistics', 'boundary', 'oil_gas_regulator')),
+                          'building', 'area_statistics', 'boundary', 'environmental',
+                          'designation', 'oil_gas_regulator')),
     jurisdiction      VARCHAR NOT NULL CHECK (jurisdiction <> ''),
     access_method     VARCHAR NOT NULL CHECK (access_method IN (
                           'bulk', 'api', 'arcgis', 'feed', 'html', 'manual', 'fixture')),

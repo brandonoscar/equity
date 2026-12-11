@@ -135,6 +135,13 @@ rules:
   - match: [us.hud.fmr, us.hud.safmr, us.lsc.evictions]
     every_hours: 720
     mode: rebuild
+  # Environmental sites (docs/sources/environment-designations.md): the ECHO Exporter is
+  # rebuilt weekly by EPA; the NPL, NPL boundary and brownfield layers change a few times a
+  # month; checked weekly. NWI (per county, slow) and the fixed 2018 QOZ list, the 2020-2010
+  # tract relationship file and TIGER 2010 tracts are loaded once.
+  - match: [us.epa.echo.facilities, us.epa.npl_sites, us.epa.npl_boundaries,
+            us.epa.cimc_brownfields]
+    every_hours: 168
   # Oil and gas wells (config/wells/, docs/sources/wells-minerals.md): regulators edit
   # statuses daily, but a well's plugging or orphan listing changes slowly; checked monthly
   # (a rebuild supersedes changed rows, so status history is kept). The USGS orphaned well

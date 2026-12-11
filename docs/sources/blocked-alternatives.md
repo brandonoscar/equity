@@ -371,3 +371,22 @@ Chickasaw, Des Moines, Iowa, Jones, Keokuk, Poweshiek, Woodbury) and `ia.johnson
   Miami-Dade are behind Cloudflare challenges and Citrus OR terms forbid automation. Details,
   phase-2 and paid options: `recorder-sources.md`, "Mortgage and release coverage, priority
   counties".
+
+### Environmental sites and designations (2026-12-11)
+
+- **EPA hosts closed to scripts by robots.txt:** `semspub.epa.gov` (Superfund site documents)
+  and `enviro.epa.gov` (Envirofacts pages) `Disallow: /`; `geopub.epa.gov` disallows
+  `/arcgis/`. Used instead: EPA's layers on ArcGIS Online (`services.arcgis.com`, no
+  robots restriction) and the ECHO Exporter (`echo.epa.gov/files/echodownloads/`, allowed,
+  Crawl-delay 10). Built: `us.epa.npl_sites`, `us.epa.npl_boundaries`,
+  `us.epa.cimc_brownfields`, `us.epa.echo.facilities`.
+- **ACRES cleanup dates:** not in any current bulk file. The CIMC Sites layer gives only
+  indicators; EPA's `ACRES_cleanups_10_19_21` layer has completion dates but is a 2021
+  snapshot; Envirofacts (`data.epa.gov/efservice`) has no ACRES table. Not loaded.
+- **`tigerweb.geo.census.gov`:** robots.txt answers with a "Request Rejected" page; not used
+  (TIGER/Line files on `www2.census.gov` instead).
+- **NWI state shapefiles:** the shapefile download names return 403 (not published); the
+  state geopackages exist (Albers, 45 MB to 3.3 GB) but need a reprojection step. Built
+  instead: `us.fws.nwi` from the FWS Wetlands MapServer, per county box. Details:
+  `environment-designations.md`.
+
