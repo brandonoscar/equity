@@ -38,6 +38,7 @@ from equity.adapters.federal.fcc_uls import FCC_ULS_ADAPTERS
 from equity.adapters.federal.fda import FDADrugEstablishments
 from equity.adapters.federal.fdic import FDICInstitutions, FDICLocations
 from equity.adapters.federal.federal_register import FederalRegisterLoanSales, FederalRegisterRealty
+from equity.adapters.federal.fema_nfhl import FemaNfhl
 from equity.adapters.federal.fhfa_hpi import FhfaHpiTract, FhfaHpiZip5
 from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
@@ -220,6 +221,7 @@ _ALL: tuple[type[Adapter], ...] = (
     FhfaHpiZip5,
     FhfaHpiTract,
     OvertureBuildings,
+    FemaNfhl,
     SBAChargeOffs,
     SBAPPPChargeOffs,
     SBAPPPLoans,
