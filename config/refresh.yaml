@@ -142,6 +142,15 @@ rules:
   - match: [us.epa.echo.facilities, us.epa.npl_sites, us.epa.npl_boundaries,
             us.epa.cimc_brownfields]
     every_hours: 168
+  # Oil and gas wells (config/wells/, docs/sources/wells-minerals.md): regulators edit
+  # statuses daily, but a well's plugging or orphan listing changes slowly; checked monthly
+  # (a rebuild supersedes changed rows, so status history is kept). The USGS orphaned well
+  # database is a yearly release.
+  - match: [pa.dep.oil_gas_wells, oh.odnr.oil_gas_wells, ok.occ.rbdms_wells,
+            tx.rrc.well_locations, tx.rrc.orphan_wells, nd.dmr.wells, ks.kgs.wells,
+            ca.calgem.wells, mi.egle.wells, ky.kgs.wells, mt.bogc.wells, ut.dogm.wells,
+            us.usgs.orphan_wells]
+    every_hours: 720
     mode: rebuild
   # Federal Register realty / surplus / lease-sale notices: new ones most business days.
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]

@@ -65,6 +65,8 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("env_site", ("site_uid",)),
         FactTable("env_site_boundary", ("boundary_uid",)),
         FactTable("wetland_area", ("wetland_uid",)),
+        # V0041: oil and gas wells as each regulator publishes them (config/wells/).
+        FactTable("oil_gas_well", ("well_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),
@@ -215,6 +217,8 @@ OTHER_TABLES: dict[str, str] = {
     "point_in_area": "row_id",
     # V0040: the NPL site boundary or NWI wetland a parcel point lies in (equity.env_points).
     "point_in_env_area": "row_id",
+    # V0041: distance from a parcel point to the nearest well in its county (equity.well_distance).
+    "parcel_well_distance": "row_id",
 }
 
 

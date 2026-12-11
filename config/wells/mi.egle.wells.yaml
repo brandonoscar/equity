@@ -1,0 +1,36 @@
+source_id: mi.egle.wells
+state: MI
+title: EGLE GrmdOpenData map service, layer 10 'Oil, Gas, and Mineral Well Surface Locations'
+publisher: Michigan Department of Environment, Great Lakes, and Energy (EGLE), Oil, Gas, and Minerals Division
+# 92,588 wells on 2026-12-11 (oil, gas, brine and mineral wells), keyed by EGLE's PKey.
+layers:
+  - {key: surface_locations, url: "https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/GrmdOpenData/MapServer/10"}
+oid_field: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+window: 25000
+min_interval_s: 1.0
+uid: PKey
+fields:
+  api: api_num
+  permit_number: PermitNumber
+  well_name: WellName
+  well_number: WellNumber
+  operator_name: CompanyName
+  operator_id: CompanyNo
+  well_type: WellType
+  well_type_code: well_type
+  status: WellStatus
+  field_name: FieldName
+  permit_date: PermitDate
+  plug_date: PluggingDate
+  total_depth_ft: DTD
+  well_config: Slant
+county: {name: CountyName}
+pii: [WellName]
+operator_fields: [CompanyName]
+terms:
+  url: https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/GrmdOpenData/MapServer
+  summary: "Michigan EGLE public open-data map service (GrmdOpenData, the source of EGLE's open data portal layers), no login, free; EGLE's open data terms: data provided as is, no warranty. gisagoegle.state.mi.us/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

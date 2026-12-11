@@ -1,0 +1,100 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 1,
+    "county": "Baldwin",
+    "other_notes": "StatusDate:2025-07-29",
+    "primary_identifier": 1003010050000,
+    "primary_identifier_type": "API",
+    "record_key": 1000001,
+    "secondary_identifier": "Permit:B-304",
+    "state": "Alabama",
+    "status": "Abandoned",
+    "subsurface_fed_rights": null,
+    "subsurface_owner_fed": null,
+    "surface_owner_fed_dept": "undetermined",
+    "type": "Undesignated",
+    "well_name": "TESTOWNER 1EB83F",
+    "well_number": null
+   },
+   "geometry": {
+    "x": -88.0163822,
+    "y": 30.2291354
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 2,
+    "county": "Choctaw",
+    "other_notes": "StatusDate:2025-07-29",
+    "primary_identifier": 1023010050000,
+    "primary_identifier_type": "API",
+    "record_key": 1000002,
+    "secondary_identifier": "Permit:B-325",
+    "state": "Alabama",
+    "status": "Abandoned",
+    "subsurface_fed_rights": null,
+    "subsurface_owner_fed": null,
+    "surface_owner_fed_dept": "undetermined",
+    "type": "Undesignated",
+    "well_name": "TESTOWNER 1B2A72",
+    "well_number": null
+   },
+   "geometry": {
+    "x": -88.2071261,
+    "y": 31.7279621
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "county": "Choctaw",
+    "other_notes": "StatusDate:1974-01-01",
+    "primary_identifier": 1023198330000,
+    "primary_identifier_type": "API",
+    "record_key": 1000003,
+    "secondary_identifier": "Permit:212",
+    "state": "Alabama",
+    "status": "Abandoned",
+    "subsurface_fed_rights": null,
+    "subsurface_owner_fed": null,
+    "surface_owner_fed_dept": "undetermined",
+    "type": "Oil",
+    "well_name": "TESTOWNER E809D2",
+    "well_number": null
+   },
+   "geometry": {
+    "x": -88.2624014,
+    "y": 31.8706272
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "county": "Choctaw",
+    "other_notes": "StatusDate:1967-04-17",
+    "primary_identifier": 1023199110000,
+    "primary_identifier_type": "API",
+    "record_key": 1000004,
+    "secondary_identifier": "Permit:531",
+    "state": "Alabama",
+    "status": "Abandoned",
+    "subsurface_fed_rights": null,
+    "subsurface_owner_fed": null,
+    "surface_owner_fed_dept": "undetermined",
+    "type": "Undesignated",
+    "well_name": "TESTOWNER A94220",
+    "well_number": null
+   },
+   "geometry": {
+    "x": -88.3056853,
+    "y": 31.9265655
+   }
+  }
+ ],
+ "layer": "dowdb_2026",
+ "layer_srid": 4326,
+ "layer_url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Documented_Unplugged_Orphaned_Oil_and_Gas_Well_Dataset/FeatureServer/0",
+ "where": "1=1"
+}

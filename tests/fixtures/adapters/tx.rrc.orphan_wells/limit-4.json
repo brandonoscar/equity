@@ -1,0 +1,48 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API": "42130937",
+    "OBJECTID": 11
+   },
+   "geometry": {
+    "x": -102.1005289,
+    "y": 36.4283244
+   }
+  },
+  {
+   "attributes": {
+    "API": "42130941",
+    "OBJECTID": 94
+   },
+   "geometry": {
+    "x": -102.0975006,
+    "y": 36.455631
+   }
+  },
+  {
+   "attributes": {
+    "API": "19531099",
+    "OBJECTID": 255
+   },
+   "geometry": {
+    "x": -101.5292204,
+    "y": 36.4900244
+   }
+  },
+  {
+   "attributes": {
+    "API": "19530976",
+    "OBJECTID": 343
+   },
+   "geometry": {
+    "x": -101.5094773,
+    "y": 36.4126051
+   }
+  }
+ ],
+ "layer": "orphan_wells",
+ "layer_srid": 4326,
+ "layer_url": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/2",
+ "where": "1=1"
+}

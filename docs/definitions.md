@@ -244,6 +244,35 @@ read for the county (`features_loaded` of them) but in none; no row when it lies
 that extent (not checked). `point_method` is the parcel point's `location_method`. No
 distance, buffer or nearness is computed.
 
+### Oil and gas wells (`oil_gas_well`, `parcel_well_distance`; V0041)
+Wells as each state regulator (and the USGS orphaned well database) publishes them, one row per
+record of one layer; nothing is inferred about a well or a parcel. A well's type and status are
+the publisher's own words (they differ by state; `status_code` keeps the code beside the text).
+No near / far, risk or nuisance label is stored: a search chooses its own distance. Sources,
+coverage and what is not loaded: `docs/sources/wells-minerals.md`.
+
+| Column | Definition |
+|---|---|
+| `well_uid` | `publisher_layer` + `:` + the publisher's own key for the record (API number, permit number, KGS or USGS record id, per `config/wells/<source>.yaml` `uid`); a second record under one key in one fetch gets `#<object id>` |
+| `publisher_layer` | the config's name for the layer or list the row comes from (`conventional`, `unconventional`, `orphan_wells`, `dowdb_2026`, ...) |
+| `state`, `county_fips`, `county_name` | the well's state (postal code; for the USGS rows, the state the row names); the county's 5-digit FIPS code read from the published county name, a county code, or the API number's county digits (Texas, Montana: API county codes are FIPS county codes), empty when it cannot be read; `county_name` as published |
+| `api_raw`, `api10` | the identifier the publisher prints, and the 10-digit API well number in it (2-digit state code of API Bulletin D12A, 3-digit county, 5-digit sequence; directional and event suffixes dropped). Read as: the first 10 digits of a 10-14 digit number; an 8-digit county-and-sequence number prefixed with the state code where the config says the publisher drops it (PA, TX); an integer that lost its leading zero padded back to 14 digits (USGS). Empty when the result's state code is not the well's state's, or the USGS row's identifier is a state permit or reference number (`primary_identifier_type` other than `API`) |
+| `permit_number`, `well_name`, `well_number`, `lease_name`, `field_name` | as published; well and lease names are often a landowner's or lessor's name (pseudonymized in fixtures) |
+| `operator_name`, `operator_id` | the operator (or, where the publisher keeps only that, the original operator) and the publisher's operator number, as published |
+| `well_type`, `well_type_code` | the publisher's well type text and code (oil, gas, injection, dry hole, storage, ... in that state's words) |
+| `status`, `status_code`, `status_date` | the publisher's status text and code (active, plugged, inactive, permitted location, orphan, ... in that state's words) and the date the publisher gives for it (USGS: `StatusDate` in its notes, printed for few rows) |
+| `orphan_list` | `orphaned`: the publisher lists the well on its orphan list or as orphaned (a layer that is only orphan wells, or the exact status values in the config's `orphan_values`: PA `DEP Orphan List`, OH `Orphan Well - Ready` / `Orphan Well - Pending`, OK `OR`, every USGS row and every Texas RRC 'Orphan Wells' row). `abandoned`: the publisher's status says abandoned in the state's orphan sense (PA `DEP Abandoned List`, `Abandoned`: an unplugged well with no responsible operator found). Empty otherwise, including plugged-and-abandoned wells, whose status is kept in `status` |
+| `orphan_program_status` | Ohio's Orphan Well Program status for the well as ODNR publishes it (e.g. `Referred`), empty elsewhere |
+| `permit_date`, `spud_date`, `completion_date`, `plug_date` | dates as published (permit issued, drilling began, completed, plugged; Utah `plug_date` = DOGM's abandonment date); the placeholder dates a config names (`null_dates`, e.g. PA `1800-01-01`) are stored empty |
+| `last_production_date`, `last_production_year` | the last date or year the publisher reports production for the well (Ohio: `Last_Nonzero_Production_Year`, the last year with non-zero reported oil or gas) |
+| `cum_oil_bbl`, `cum_gas_mcf`, `cum_water_bbl` | cumulative production as the publisher totals it (barrels of oil, thousand cubic feet of gas, barrels of water; Utah) |
+| `total_depth_ft` | total (drilled) depth in feet as published |
+| `well_config`, `unconventional` | well configuration as published (vertical, horizontal, directional, or its code), and Pennsylvania's unconventional-well indicator (a well in a shale formation completed with hydraulic fracturing, 58 Pa.C.S. 3203) |
+| `mineral_lease_type` | the kind of mineral lease the publisher says the well is on, as published (Utah `LeaseType`: Federal, Indian, State, Fee) |
+| `mineral_owner_type`, `federal_mineral_rights`, `surface_owner_type` | ownership USGS attached to orphaned wells, as published: the kind of subsurface (mineral) owner (`federal`, `state`, `fee`, `private`; empty for most rows), the federal mineral rights held (`all`, `none`, ...), and the surface managing agency or `undetermined`; Utah `SurfaceOwner` (Federal, State, Fee, Indian) likewise. Kinds only: no owner is named |
+| `lon`, `lat`, `location_method`, `source_srid` | the publisher's point as its map service returns it in WGS84 (`service_point`), rounded to 7 decimals; `source_srid` the layer's own spatial reference; empty when the publisher has no point (or 0, 0) |
+| `parcel_well_distance.*` | derived (rule `well.nearest_in_county` v1, `equity.well_distance`): for each parcel's `parcel_geometry` point and each well source with a point in the parcel's county, `nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m to the nearest of the source's wells whose `county_fips` is the parcel's county (`wells_searched` of them; ties to the lower well row_id), citing that well (`nearest_well_row_id`, `nearest_well_uid`, `nearest_api10`); the same for the nearest well with an `orphan_list` value (`nearest_listed_*`, empty when `listed_wells_searched` is 0). Wells across the county line are not searched. Coordinates compared as stored, no datum shift. `wells_in_parcel` counts the wells searched lying inside the parcel's polygon by the even-odd rule, only where `parcel_geometry` keeps the polygon (`polygon_kept`), empty otherwise. `point_method` is the parcel point's `location_method`. A parcel in a county where the source has no well point gets no row |
+
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.
 

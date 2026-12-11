@@ -1,0 +1,84 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "County": "KIDDER",
+    "OBJECTID": 1,
+    "api_no": "33-043-00002-00-00",
+    "field_name": "WILDCAT",
+    "fileno": 8,
+    "operator": "TESTOWNER 5F3E9B",
+    "spud_date": -1312743600000,
+    "status": "DRY",
+    "td": 3884,
+    "well_name": "TESTOWNER 636F27",
+    "well_type": "OG"
+   },
+   "geometry": {
+    "x": -99.866414,
+    "y": 46.9671176
+   }
+  },
+  {
+   "attributes": {
+    "County": "WILLIAMS",
+    "OBJECTID": 2,
+    "api_no": "33-105-00002-00-00",
+    "field_name": "WILDCAT",
+    "fileno": 12,
+    "operator": "TESTOWNER 1BA54E CO",
+    "spud_date": -1311361200000,
+    "status": "DRY",
+    "td": 4642,
+    "well_name": "TESTOWNER 0E1922",
+    "well_type": "OG"
+   },
+   "geometry": {
+    "x": -103.0085884,
+    "y": 48.192081
+   }
+  },
+  {
+   "attributes": {
+    "County": "WILLIAMS",
+    "OBJECTID": 3,
+    "api_no": "33-105-00003-00-00",
+    "field_name": "WILDCAT",
+    "fileno": 13,
+    "operator": "TESTOWNER 6B9143 INC",
+    "spud_date": -1017774000000,
+    "status": "DRY",
+    "td": 10281,
+    "well_name": "TESTOWNER 817B4A",
+    "well_type": "OG"
+   },
+   "geometry": {
+    "x": -103.008588,
+    "y": 48.1956995
+   }
+  },
+  {
+   "attributes": {
+    "County": "MORTON",
+    "OBJECTID": 4,
+    "api_no": "33-059-00001-00-00",
+    "field_name": "WILDCAT",
+    "fileno": 14,
+    "operator": "TESTOWNER F24D69 CO",
+    "spud_date": -921178800000,
+    "status": "DRY",
+    "td": 4930,
+    "well_name": "TESTOWNER F8E371",
+    "well_type": "OG"
+   },
+   "geometry": {
+    "x": -101.1023285,
+    "y": 46.5879031
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 3857,
+ "layer_url": "https://gis.dmr.nd.gov/dmrpublicservices/rest/services/All_Wells/MapServer/0",
+ "where": "1=1"
+}

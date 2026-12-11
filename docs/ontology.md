@@ -26,6 +26,7 @@ namespaced by FIPS code and court id, and every source is an adapter.
 | parcel —located at→ point | `parcel_geometry` | WGS84 lon/lat per source, `location_method`, polygon WKB where kept |
 | point —lies in→ flood hazard area | `flood_zone_point` | derived: FEMA zone, subtype, SFHA flag, BFE and FIRM panel of the NFHL polygon containing a parcel point or building centroid (rule `flood_zone.point_in_polygon`) |
 | point —lies in→ census tract / HUD FMR area | `point_in_area` | derived: the `area_boundary` polygon (TIGER tract, HUD FMR area) containing a parcel point (rule `area.point_in_polygon`); join `area_fact` on (`geo_type`, `geoid`) |
+| point —is near→ oil or gas well | `parcel_well_distance` | derived: meters from a parcel point to the nearest published well (and nearest orphaned or abandoned well) of one source in the parcel's county, and the wells inside the parcel polygon where one is kept (rule `well.nearest_in_county`) |
 | party —role→ instrument | `instrument_party` | grantor, grantee, borrower, lender, creditor, debtor… |
 | instrument —encumbers→ parcel | `instrument_parcel` | with linkage method + evidence |
 | instrument —releases/assigns/modifies→ instrument | `instrument_ref` | a release points at exactly one instrument |
@@ -64,6 +65,8 @@ Facts (loaded from sources, with provenance and both clocks):
 | `flood_hazard_area`, `flood_map_panel` | FEMA National Flood Hazard Layer polygons (V0038, `us.fema.nfhl`): flood zone, subtype, SFHA flag, base flood elevation as FEMA gives them, and the FIRM panels with their effective dates (docs/sources/flood-zones.md) |
 | `area_fact`, `area_boundary` | area-level statistics as published, one measure per area and period (V0039): ACS 5-year estimates with margins by state, county, tract and ZCTA (`us.census.acs5`), HUD Fair Market Rents by FMR area and Small Area FMRs by ZIP (`us.hud.fmr`, `us.hud.safmr`), LSC eviction filings by county and month (`us.lsc.evictions`); and area polygons (TIGER tracts `us.census.tiger_tracts`, HUD FMR areas). A parcel reaches them by its county (parcel_uid prefix), its situs ZIP, or `point_in_area` (docs/sources/area-facts.md) |
 | `env_site`, `env_site_boundary`, `wetland_area`, `tract_relationship` | places federal agencies publish facts about (V0040, `docs/sources/environment-designations.md`): EPA Superfund NPL sites (status, HRS score, proposal, listing, construction completion and deletion dates) and their boundary polygons, ACRES brownfield properties (CIMC indicators), ECHO regulated facilities (programs, program ids, and EPA's inspection, violation, enforcement and penalty counts as published), USFWS National Wetlands Inventory polygons (Cowardin `attribute`, `wetland_type`), and the Census 2020-to-2010 tract relationship file. 2018 Qualified Opportunity Zone tracts are `area_fact` rows (`qoz_designated`, 2010 tracts). No risk label, buffer or distance is stored |
+
+| `oil_gas_well` | oil and gas wells as state regulators and the USGS orphaned well database publish them (V0041): API number, operator, type, status and dates, orphan or abandoned list, published production totals, the mineral lease and federal mineral/surface ownership where published, and the publisher's point (docs/sources/wells-minerals.md) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
 | `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
 
@@ -76,6 +79,8 @@ Derived (rows of a rule run, each citing its evidence):
 | `flood_zone_point` | the NFHL flood hazard area (and FIRM panel) containing each parcel point or building centroid, by plain point-in-polygon, citing both rows (V0038, `equity.flood_zones`) |
 | `point_in_area` | the census tract and HUD FMR area polygon containing each parcel point, by plain point-in-polygon, citing the boundary row (V0039, `equity.area_points`) |
 | `point_in_env_area` | the NPL site boundary and the NWI wetland polygon containing each parcel point, by plain point-in-polygon, citing the polygon row; a row with no feature when the point was checked and is in none (V0040, `equity.env_points`) |
+
+| `parcel_well_distance` | meters from each parcel point to the nearest published well of each well source in its county, and to the nearest orphaned or abandoned one, citing the well row (V0041, `equity.well_distance`) |
 | `match_decision` | append-only match log: confirmed, likely, possible, rejected, by rule or person, with reason |
 
 Record class and restricted kinds per debt kind live in `config/debt_kinds.yaml` (`classes`, `restricted_kinds`).
