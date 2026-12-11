@@ -50,6 +50,7 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("code_link", ("jurisdiction_uid",)),
         FactTable("parcel_link", ("from_parcel_uid", "link_type")),
         FactTable("house_price_index", ("geo_level", "geo_id", "year", "period")),
+        FactTable("building_footprint", ("building_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),

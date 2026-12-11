@@ -79,6 +79,9 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `claim_holder.holder_type` | as the record shows the holder: `original_creditor` (the plaintiff), `bankruptcy_trustee`, `receiver`, `estate`, `trust`, `government`, `bank` (a registry or FDIC record says so), `individual` / `business` (party kind); `debt_buyer` and `law_firm` only from a published registry or license list; otherwise `unknown` |
 | `forced_sale.status`, `surplus_status`, `surplus_claim.result` | as the sale record or court order states them |
 | `parcel_geometry.location_method` | where the parcel's point (`lon`, `lat`, WGS84, 7 decimals) came from: `server_centroid` = the point the source's ArcGIS layer returns for `returnCentroid`; `ring_centroid` = the area-weighted centroid of the parcel's polygon rings, computed by the adapter (holes subtract; for a concave or multi-part parcel it can lie off the parcel); `source_point` = a point the source publishes (a point layer, a point column, or latitude/longitude columns), whatever the publisher made it mark. `geom_wkb` holds the polygon only where a config keeps it (docs/sources/parcel-geometry.md) |
+| `building_footprint.subtype`, `class` | as the footprint publisher gives them (Overture: `residential`, `commercial`, `outbuilding`...; `house`, `garage`, `church`...); empty when not given |
+| `building_footprint.datasets`, `height_dataset` | the datasets the publisher names for the footprint and for its height (`OpenStreetMap`, `Microsoft ML Buildings`, ...); the height's is the one named for `/properties/height`, else the footprint's |
+| `building_footprint.footprint_m2`, `centroid_lon/lat` | computed from the published polygon: area on the WGS84 ellipsoid (local tangent-plane projection at the polygon's mid-latitude, shoelace, holes subtracted), area-weighted centroid; `county_fips` is the TIGERweb county containing the centroid |
 
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.
@@ -163,6 +166,9 @@ each computation in full). Points the one-line definitions above leave open:
   (the debtor's deed into the parcel: the Florida indexes that record Citrus judgments carry no
   parcel id), the four sale and surplus facts (no forced
   sales or surplus claims loaded) and `index_document_mismatch` (no document images).
+- **Not defined yet:** per-parcel building facts (building count, total and largest footprint,
+  height). They need parcel polygons to join `building_footprint` centroids to, and no adapter
+  loads `parcel_geometry` (docs/sources/building-footprints.md).
 
 ## Searches (where opinion lives)
 Saved searches are files in `config/searches/` (one per search: its parameters and one
