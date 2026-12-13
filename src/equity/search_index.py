@@ -1038,14 +1038,7 @@ def index_matcher(
                 con.execute(f"DELETE FROM {table} WHERE state = ?", [state])  # noqa: S608
                 if stem not in files:
                     continue
-                have = {r[0] for r in con.execute(
-                    "SELECT column_name FROM information_schema.columns WHERE table_name = ?",
-                    [table]).fetchall()}  # fmt: skip
-                desc = con.execute("DESCRIBE SELECT * FROM read_parquet(?)", [files[stem]]
-                                   ).fetchall()  # fmt: skip
-                for name, typ, *_ in desc:
-                    if name not in have:
-                        con.execute(f'ALTER TABLE {table} ADD COLUMN "{name}" {typ}')
+                add_missing_columns(con, table, files[stem])
                 con.execute(f"INSERT INTO {table} BY NAME SELECT ? AS state, * "  # noqa: S608
                             "FROM read_parquet(?)", [state, files[stem]])  # fmt: skip
                 counts[stem] = int(con.execute(
@@ -2027,6 +2020,23 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
     return sent + 1
 
 
+def add_missing_columns(con: duckdb.DuckDBPyConnection, table: str,
+                        parquet: str | list[str]) -> list[str]:  # fmt: skip
+    """Add to table every column the Parquet file(s) have and it lacks (matcher output and
+    exported tables can carry columns beyond SCHEMA's core ones), so an INSERT ... BY NAME
+    from them binds. Returns the names added."""
+    have = {r[0] for r in con.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name = ?",
+        [table]).fetchall()}  # fmt: skip
+    added = []
+    for name, typ, *_ in con.execute("DESCRIBE SELECT * FROM read_parquet(?)",
+                                     [parquet]).fetchall():  # fmt: skip
+        if name not in have:
+            con.execute(f'ALTER TABLE {table} ADD COLUMN "{name}" {typ}')
+            added.append(str(name))
+    return added
+
+
 def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     """Download an exported index and load it into a new local file at db (replacing it).
     Returns the number of sources in it."""
@@ -2045,8 +2055,10 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
             (work / t / name).write_bytes(store.download(f"{SHARE_PREFIX}/{t}/{name}"))
         con.execute(f"DELETE FROM {t}")  # noqa: S608
         if files:
+            paths = [str(work / t / f) for f in files]
+            add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
-                        [[str(work / t / f) for f in files]])  # fmt: skip
+                        [paths])  # fmt: skip
         shutil.rmtree(work / t)
         log(f"pulled {t}: {len(files)} parts")
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
@@ -2054,7 +2066,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     for table in STORED_VIEWS:
         store_view(con, table)
     store_recorder_coverage(con)
-    store_leads(con)
+    store_leads(con, log)
     store_judgments(con)
     _store_court_judgments(con)
     con.close()
