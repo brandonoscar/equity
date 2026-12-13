@@ -856,7 +856,7 @@ counties:
       name: Perry County Prothonotary - weekly Civil Judgments report (PDF)
       url: https://perryco.org/departments/clerk-of-courts/civil-judgements/
       access: free_bulk
-      note: 'FREE BULK: county page posts a weekly-prepared Civil Judgments report as a downloadable PDF on Google Drive, ''as a service to the public''; the Temple guide says it summarizes civil judgments from 1990. Report contents and fields were not opened. Civil dockets themselves are not online. Official record is at the Prothonotary.'
+      note: 'FREE BULK: county page posts a weekly-prepared Civil Judgments report as a downloadable PDF on Google Drive, ''as a service to the public''; the Temple guide says it summarizes civil judgments from 1990. Report contents and fields were not opened. Civil dockets themselves are not online. Official record is at the Prothonotary. Checked 2026-12-13: the page links one fixed Google Drive file, ''perry county civil judgments.pdf'' (4.3 MB, public, no login or captcha). Its download hosts disallow automated fetching (drive.usercontent.google.com robots.txt ''Disallow: /''; drive.google.com disallows /uc), so it was not downloaded or loaded and was not tried another way: a manual browser download only.'
   '42101':
     name: Philadelphia County
     deeds:
