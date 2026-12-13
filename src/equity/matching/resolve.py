@@ -1765,7 +1765,7 @@ STATES: dict[str, dict[str, Any]] = {
                                  "md.baltimore_city.tax_sale_2026"],
                      "owners": ["md.baltimore_city.parcels"], "parcel_on_lien": True,
                      "deeds": ["md.sdat.transfers_1", "md.sdat.transfers_2",
-                               "md.sdat.transfers_3"],
+                               "md.sdat.transfers_3", "md.baltimore_city.sales"],
                      "courts": FEDERAL_COURTS},
     # Travis: delinquent property tax accounts and tax-suit judgments, by owner name.
     # Dallas County Tax Office TRW roll: delinquent accounts by Dallas CAD account, the key of
@@ -2133,7 +2133,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "wa.snohomish.sheriff_sales"], "courts": FEDERAL_COURTS,
            "owners": ["wa.snohomish.parcels", "wa.spokane.parcels", "wa.thurston.parcels",
                       "wa.whatcom.parcels", "wa.grant.parcels", "wa.island.parcels",
-                      "wa.kitsap.parcels", "wa.pierce.parcels"]},
+                      "wa.kitsap.parcels", "wa.pierce.parcels"],
+           "deeds": ["wa.king.rp_sales"]},
     "VA-COUNTIES": {"debtors": ["va.norfolk.tax_delinquent", "va.virginia_beach.delinquent_taxes",
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
@@ -2216,6 +2217,7 @@ STATES: dict[str, dict[str, Any]] = {
     # Its Foreclosed Property Registry names no one: each filing links to the parcel's owner.
     "MD-PRINCE-GEORGES": {"debtors": ["md.prince_georges.foreclosures"],
                           "owners": ["md.prince_georges.parcels"],
+                          "deeds": ["md.prince_georges.sales"],
                           "courts": FEDERAL_COURTS, "parcel_on_lien": True},
     # Kent County DE owners against Delaware's top delinquent taxpayer lists.
     "DE": {"debtors": ["de.new_castle.sheriff_sales", "de.sussex.sheriff_sales",

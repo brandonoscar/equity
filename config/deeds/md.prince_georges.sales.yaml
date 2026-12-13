@@ -1,0 +1,45 @@
+source_id: md.prince_georges.sales
+state: MD
+# Prince George's County 'Property' file (data.princegeorgescountymd.gov qzrv-2tnv, the dataset
+# md.prince_georges.parcels loads; 353,474 rows for 314,490 accounts on 2026-12-13, a few
+# accounts repeated row for row): each account's last transfer, with its date (transfer_date,
+# yyyymmdd text), price (sales_price), deed reference (liber, folio) and the current owner
+# (owner_name, mailing address). One DEED instrument per account and transfer date, grantee =
+# the current owner; no grantor is published. sales_price_ind (MA, NC, TS, IO, UN, SB) is not
+# explained on the dataset page and is not mapped.
+# Same sale as md.sdat.transfers_1: on the accounts checked on 2026-12-13 the date, price and
+# liber/folio equal SDAT's sales segment 1 and DEED REFERENCE 1. What this file adds is the
+# grantee's name and mailing address (SDAT withholds the owner); the same sale is therefore in
+# the lake twice, once from each source (same parcel, date and price). Built 2026-12-13:
+# 310,817 deeds (1888-2026), 308,961 (99.4%) with the parcel and date of an md.sdat.transfers_1
+# deed of the 2026-11 build, 323 newer than that parcel's SDAT transfer 1.
+# Parcel: the md.statewide.parcels id (SDAT ACCTID: county 17 + district + account) is '17' +
+# property_id (district + seven-digit account, '010000026') -> 24033-17010000026.
+portal: https://data.princegeorgescountymd.gov
+dataset: qzrv-2tnv
+where: "transfer_date IS NOT NULL AND account IS NOT NULL"
+single_partition: true
+order_by: [account, ":id"]
+select: [account, property_id, transfer_date, sales_price, liber, folio, owner_name,
+         mail_street, mail_city, mail_state, mail_zip5]
+date_field: transfer_date
+date_format: {transfer_date: ymd}
+uid: [account, transfer_date]
+doc_type: DEED
+doc_type_raw: Prince George's County property file last transfer
+consideration: sales_price
+book: liber
+page: folio
+book_type: DEED
+county_fips: "24033"
+parties:
+  - role: grantee
+    name: owner_name
+    address: {line1: mail_street, city: mail_city, state: mail_state, zip: mail_zip5}
+parcel: {kind: pin, field: property_id, county_fips: "24033", rewrite: {pattern: '^', replace: '17'}}
+terms:
+  url: https://data.princegeorgescountymd.gov/d/qzrv-2tnv
+  summary: "Prince George's County open data portal (Socrata), free, no login; the same dataset and terms as md.prince_georges.parcels. The dataset sets no license field (2026-12-13). robots.txt (2026-12-13): Crawl-delay 1, /resource/ not disallowed."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

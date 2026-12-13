@@ -4,6 +4,8 @@
   {
    "account_id_mdp_field_acctid": "0101094580",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0292",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01163",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 898138",
    "sales_segment_3_consideration_sdat_field_130": "80000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 5C2EDE",
@@ -14,6 +16,8 @@
   {
    "account_id_mdp_field_acctid": "0101094602",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0332",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01163",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 898138",
    "sales_segment_3_consideration_sdat_field_130": "130000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 3EE5A9",
@@ -24,6 +28,8 @@
   {
    "account_id_mdp_field_acctid": "0101098721",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0284",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01170",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER D2E970",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER DEA8C5",
@@ -34,6 +40,8 @@
   {
    "account_id_mdp_field_acctid": "0101099094",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0395",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01179",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER DE7004",
    "sales_segment_3_consideration_sdat_field_130": "9300",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 9689CC INC",
@@ -44,6 +52,8 @@
   {
    "account_id_mdp_field_acctid": "0101099442",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0284",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01170",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER D2E970",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER DEA8C5",
@@ -54,6 +64,8 @@
   {
    "account_id_mdp_field_acctid": "0101099663",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0086",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01128",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER C11133",
    "sales_segment_3_consideration_sdat_field_130": "70000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 220F27",
@@ -64,6 +76,8 @@
   {
    "account_id_mdp_field_acctid": "0101102516",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0317",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01216",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 0C8A0C",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 3557A6",
@@ -74,6 +88,8 @@
   {
    "account_id_mdp_field_acctid": "0101103474",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0557",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01122",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 35A9B0",
    "sales_segment_3_consideration_sdat_field_130": "35000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER C5038E",
@@ -84,6 +100,8 @@
   {
    "account_id_mdp_field_acctid": "0102008297",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0590",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01113",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER E08D70",
    "sales_segment_3_consideration_sdat_field_130": "25000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 0F6779",
@@ -94,6 +112,8 @@
   {
    "account_id_mdp_field_acctid": "0102009536",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0436",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01176",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 10487B",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER E6FE7A",
@@ -104,6 +124,8 @@
   {
    "account_id_mdp_field_acctid": "0102009560",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0268",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01166",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER D12372",
    "sales_segment_3_consideration_sdat_field_130": "11000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 6A78F9",
@@ -114,6 +136,8 @@
   {
    "account_id_mdp_field_acctid": "0102009943",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0047",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01140",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 907611",
    "sales_segment_3_consideration_sdat_field_130": "4000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER D3DAAA",
@@ -124,6 +148,8 @@
   {
    "account_id_mdp_field_acctid": "0102009986",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0569",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01196",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 1AD4DF",
    "sales_segment_3_consideration_sdat_field_130": "134000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 5DA488",
@@ -134,6 +160,8 @@
   {
    "account_id_mdp_field_acctid": "0102010852",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0287",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01125",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 17D182",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 7EB8BE",
@@ -144,6 +172,8 @@
   {
    "account_id_mdp_field_acctid": "0102010925",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0176",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01181",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER A320E2",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 59AD7C",
@@ -154,6 +184,8 @@
   {
    "account_id_mdp_field_acctid": "0102011395",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0268",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01166",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER D12372",
    "sales_segment_3_consideration_sdat_field_130": "11000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 6A78F9",
@@ -164,6 +196,8 @@
   {
    "account_id_mdp_field_acctid": "0102015048",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0434",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01178",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 3BEBE9",
    "sales_segment_3_consideration_sdat_field_130": "21000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 7851E8",
@@ -174,6 +208,8 @@
   {
    "account_id_mdp_field_acctid": "0102015862",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0378",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01128",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER C77305",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 9F72AD",
@@ -184,6 +220,8 @@
   {
    "account_id_mdp_field_acctid": "0102017083",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0224",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01148",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER F2078D",
    "sales_segment_3_consideration_sdat_field_130": "99500",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 7C9396",
@@ -194,6 +232,8 @@
   {
    "account_id_mdp_field_acctid": "0102018632",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0474",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01202",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER C29A27",
    "sales_segment_3_consideration_sdat_field_130": "200000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER DBFA1F",
@@ -204,6 +244,8 @@
   {
    "account_id_mdp_field_acctid": "0102018845",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0378",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01128",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER C77305",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER 9F72AD",
@@ -214,6 +256,8 @@
   {
    "account_id_mdp_field_acctid": "0102024012",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0461",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01167",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 1279A8",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER A1ECDF",
@@ -224,6 +268,8 @@
   {
    "account_id_mdp_field_acctid": "0102025752",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0201",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01112",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER 43DF6B",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER CD7E00",
@@ -234,6 +280,8 @@
   {
    "account_id_mdp_field_acctid": "0102025833",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0357",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01149",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER CB425C",
    "sales_segment_3_consideration_sdat_field_130": "0",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER EE263B",
@@ -244,6 +292,8 @@
   {
    "account_id_mdp_field_acctid": "0103001903",
    "county_name_mdp_field_cntyname": "Allegany",
+   "sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103": "0112",
+   "sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102": "01113",
    "sales_segment_2_grantor_name_sdat_field_100": "TESTOWNER A5FC52",
    "sales_segment_3_consideration_sdat_field_130": "19000",
    "sales_segment_3_grantor_name_sdat_field_120": "TESTOWNER FE9C99 CO",

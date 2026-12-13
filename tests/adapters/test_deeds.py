@@ -10,7 +10,7 @@ from typing import Any
 import pytest
 import yaml
 
-from equity.adapters.base import Fetched
+from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.deeds import (
     all_deed_adapters,
     deed_adapter_for,
@@ -63,6 +63,7 @@ def test_date_formats() -> None:
         ({"date_format": {"rec": "dmy"}}, "date_format"),
         ({"date_format": {"rec": "mdy"}}, "mdy date windows"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
+        ({"year_windows": True}, "year_windows needs api csv"),
     ],
 )
 def test_config_validation(tmp_path: Path, over: dict[str, Any], message: str) -> None:
@@ -184,3 +185,129 @@ def test_wv_pending_transfers_link_to_the_wv_parcel_ids() -> None:
     zips = {r["zip5"] for t, r in out if t == "address"}
     assert zips == {"26201"}  # 'CITY ST 12345 6789' is cut to the ZIP
     assert {r["city"] for t, r in out if t == "address"} == {"TESTTOWN"}
+
+
+def _deeds(source_id: str) -> Any:
+    from equity.adapters.registry import by_source_id
+
+    return by_source_id(source_id)
+
+
+def test_md_county_sales_link_to_the_statewide_sdat_account_ids() -> None:
+    """Baltimore City and Prince George's last sales become DEEDs on the md.statewide.parcels
+    id (SDAT ACCTID), grantee = the current owner, book/page = the deed liber/folio."""
+    city = _facts(_deeds("md.baltimore_city.sales"), [
+        {"BLOCKLOT": "1833 012", "WARD": "01", "SECTION": "040", "SALEDATE": "01112019",
+         "SALEPRIC": 315000, "DEEDBOOK": "MB 20791", "DEEDPAGE": "0358",
+         "OWNER_1": "TESTOWNER BUYER LLC", "OWNER_2": "   "},
+        {"BLOCKLOT": "1739 027A", "WARD": "01", "SECTION": "010", "SALEDATE": "10171975",
+         "SALEPRIC": 0, "DEEDBOOK": "RHB03281", "DEEDPAGE": "0600", "OWNER_1": "TESTOWNER B"},
+        {"BLOCKLOT": "1739 028", "WARD": "01", "SECTION": "010", "SALEDATE": "00000000",
+         "SALEPRIC": 0, "DEEDBOOK": "", "DEEDPAGE": "", "OWNER_1": "TESTOWNER C"},
+    ])  # fmt: skip
+    insts = sorted((r for t, r in city if t == "instrument"), key=lambda r: r["recorded_on"])
+    assert [(i["recorded_on"], i["book"], i["page"], i["consideration"]) for i in insts] == [
+        (date(1975, 10, 17), "RHB 03281", "0600", None),
+        (date(2019, 1, 11), "MB 20791", "0358", 315000),
+    ]  # an all-zero sale date is no sale
+    assert {r["parcel_uid"] for t, r in city if t == "instrument_parcel"} == {
+        "24510-0301041833012", "24510-0301011739027A"}  # fmt: skip
+    assert sorted(r["role"] for t, r in city if t == "instrument_party") == ["grantee"] * 2
+
+    pg = _facts(_deeds("md.prince_georges.sales"), [
+        {"account": "0000026", "property_id": "010000026", "transfer_date": "20030501",
+         "sales_price": "2600000", "liber": "17296", "folio": "069",
+         "owner_name": "TESTOWNER BUYER LLC", "mail_street": "1 TEST ST",
+         "mail_city": "TESTTOWN", "mail_state": "MD", "mail_zip5": "20782"},
+        {"account": "0000026", "property_id": "010000026", "transfer_date": "20030501",
+         "sales_price": "2600000", "liber": "17296", "folio": "069",
+         "owner_name": "TESTOWNER BUYER LLC", "mail_street": "1 TEST ST",
+         "mail_city": "TESTTOWN", "mail_state": "MD", "mail_zip5": "20782"},
+        {"account": "0000027", "property_id": "010000027", "transfer_date": "ZZZZZZZZ"},
+    ])  # fmt: skip
+    (inst,) = [r for t, r in pg if t == "instrument"]  # repeated rows are one deed
+    assert (inst["recorded_on"], inst["book"], inst["page"]) == (date(2003, 5, 1), "17296", "069")
+    assert [r["parcel_uid"] for t, r in pg if t == "instrument_parcel"] == ["24033-17010000026"]
+    assert [r["zip5"] for t, r in pg if t == "address"] == ["20782"]
+
+
+def test_md_sdat_transfers_carry_the_deed_reference_with_the_clerks_initials() -> None:
+    """Transfer 1's deed is DEED REFERENCE 1, transfer 2's is segment 1's grantor deed
+    reference; the clerk's initials prefix the liber and a '00000' liber is no reference."""
+    t1 = _deeds("md.sdat.transfers_1")
+    acct, county = "account_id_mdp_field_acctid", "county_name_mdp_field_cntyname"
+    date_1 = "sales_segment_1_transfer_date_yyyy_mm_dd_mdp_field_tradate_sdat_field_89"
+    ref = "deed_reference_1_{}_mdp_field_dr1{}_sdat_field_{}"
+    rows = [{acct: f"0301041833 01{n}", county: "Baltimore City", date_1: "2019.01.11",
+             ref.format("clerk_initials", "clerk", 29): clerk,
+             ref.format("liber", "liber", 30): liber, ref.format("folio", "folio", 31): folio}
+            for n, clerk, liber, folio in ((1, "FMC", "05685", "0038"), (2, "", "20791", "358"),
+                                           (3, "", "00000", "0000"))]  # fmt: skip
+    insts = {r["instrument_number"]: r for t, r in _facts(t1, rows) if t == "instrument"}
+    got = {k[:14]: (r["book_type"], r["book"], r["page"]) for k, r in insts.items()}
+    assert got == {"0301041833 011": ("DEED", "FMC 05685", "0038"),
+                   "0301041833 012": ("DEED", "20791", "358"),
+                   "0301041833 013": (None, None, None)}  # fmt: skip
+    seg1_grantor_liber = "sales_segment_1_grantor_deed_reference_1_liber_mdp_field_gr1libr1"
+    assert _deeds("md.sdat.transfers_2").config["book"][1].startswith(seg1_grantor_liber)
+
+
+class _FileClient:
+    """A PoliteClient stand-in serving one file; counts the downloads."""
+
+    def __init__(self, content: bytes) -> None:
+        self.content, self.calls = content, 0
+
+    def get(self, url: str, *args: Any, **kwargs: Any) -> Any:
+        from types import SimpleNamespace
+
+        self.calls += 1
+        return SimpleNamespace(status=200, content=self.content, url=url, retrieved_at=AT)
+
+
+def test_king_sales_read_in_year_windows_from_one_download() -> None:
+    """wa.king.rp_sales: a zipped csv read once and split into year partitions; Major + Minor
+    make the 10-digit King parcel, RecordingNbr the instrument number (the uid when blank),
+    SaleInstrument codes the doc_type_raw label, contracts LAND_CONTRACT."""
+    import io
+    import zipfile
+
+    (cls,) = [a for a in all_deed_adapters() if a.source_id == "wa.king.rp_sales"]
+    head = ("ExciseTaxNbr,Major,Minor,DocumentDate,SalePrice,RecordingNbr,SellerName,BuyerName,"
+            "SaleInstrument\n")  # fmt: skip
+    lines = [
+        '1,"012345","0010","06/30/1985","0","198507010001","TESTOWNER A","TESTOWNER B","3"\n',
+        '2,"012345","0010","05/08/2003","250000","20030606003335","TESTOWNER B","TESTOWNER C",'
+        '"10"\n',
+        '3,"000000","0000","12/31/2003","0","","TESTOWNER C","TESTOWNER D LLC","0"\n',
+        '4,"543210","0020","01/02/2026","100","","TESTOWNER D LLC","TESTOWNER E","15"\n',
+    ]  # fmt: skip
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("EXTR_RPSale.csv", head + "".join(lines))
+    client = _FileClient(buf.getvalue())
+    adapter = cls(client=client)  # type: ignore[arg-type]
+    parts = list(adapter.partitions())
+    assert parts[0] == {"from": "0001-01-01", "to": "1991-01-01"}
+    assert parts[-1]["to"] == "9999-01-01" and {"from": "2003-01-01", "to": "2004-01-01"} in parts
+    insts: dict[str, dict[str, Any]] = {}
+    links: dict[str, str] = {}
+    for p in (parts[0], {"from": "2003-01-01", "to": "2004-01-01"}, parts[-1]):
+        fetched = adapter.fetch(FetchRequest(p))
+        for r in cls().normalize(fetched):
+            if r.table == "instrument":
+                insts[str(r.row["instrument_number"])] = dict(r.row)
+            if r.table == "instrument_parcel":
+                links[str(r.row["instrument_uid"])] = str(r.row["parcel_uid"])
+    assert client.calls == 1  # every window read from the one download
+    assert sorted(insts) == ["198507010001", "20030606003335", "3-000000-0000", "4-543210-0020"]
+    old, contract = insts["198507010001"], insts["20030606003335"]
+    assert old["recorded_on"] == date(1985, 6, 30) and old["doc_type"] == "DEED"
+    assert old["doc_type_raw"] == "Statutory Warranty Deed" and old["consideration"] is None
+    assert contract["doc_type"] == "LAND_CONTRACT"
+    assert contract["doc_type_raw"] == "Real Estate Contract"
+    assert str(contract["consideration"]) == "250000"
+    assert insts["3-000000-0000"]["doc_type_raw"] == "0"  # not in the lookup: as published
+    assert links[old["instrument_uid"]] == "53033-0123450010"
+    assert insts["3-000000-0000"]["instrument_uid"] not in links  # all zeros: no parcel
+    assert links[insts["4-543210-0020"]["instrument_uid"]] == "53033-5432100020"

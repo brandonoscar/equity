@@ -5,10 +5,19 @@ state: MD
 # with the grantor, date, consideration and how it was conveyed. One DEED instrument per
 # account and transfer on parcel 24<county>-<account id> (the md.statewide.parcels key).
 # SDAT hides the current owner, so transfer 1 has no grantee; this older transfer's grantee is the grantor of the next newer one.
+# Book/page: segment 2's GRANTOR DEED REFERENCE 1, the deed by which transfer 2's grantor took
+# title, which is this transfer's deed.
+# In a 3,000-account Baltimore City sample (2026-12-13) the reference is filled for 97% of the
+# transfers it belongs to, and libers fall in date order (DEED REFERENCE 1 >= segment 1's
+# >= segment 2's) for 96-99% of accounts; ~0.4% repeat the next older transfer's reference (a
+# transfer with no new deed). The clerk's initials are kept with the liber ('FMC 05685'):
+# Baltimore City's liber numbers restart between clerks' series (SEB, FMC). '00000' = none.
 portal: https://opendata.maryland.gov
 dataset: ed4q-f8tm
 order_by: [account_id_mdp_field_acctid]
-select: [account_id_mdp_field_acctid, county_name_mdp_field_cntyname, sales_segment_3_grantor_name_sdat_field_120, sales_segment_3_transfer_number_sdat_field_119, sales_segment_3_how_conveyed_ind_sdat_field_127, sales_segment_3_transfer_date_yyyy_mm_dd_sdat_field_129, sales_segment_3_consideration_sdat_field_130, sales_segment_2_grantor_name_sdat_field_100]
+select: [account_id_mdp_field_acctid, county_name_mdp_field_cntyname, sales_segment_3_grantor_name_sdat_field_120, sales_segment_3_transfer_number_sdat_field_119, sales_segment_3_how_conveyed_ind_sdat_field_127, sales_segment_3_transfer_date_yyyy_mm_dd_sdat_field_129, sales_segment_3_consideration_sdat_field_130, sales_segment_2_grantor_name_sdat_field_100,
+         sales_segment_2_grantor_deed_reference_1_clerk_initials_sdat_field_101,
+         sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102, sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103]
 where: "sales_segment_3_transfer_date_yyyy_mm_dd_sdat_field_129 > '1900' AND sales_segment_3_transfer_date_yyyy_mm_dd_sdat_field_129 <> '0000.00.00'"
 date_field: sales_segment_3_transfer_date_yyyy_mm_dd_sdat_field_129
 partition: year
@@ -17,6 +26,9 @@ uid: [account_id_mdp_field_acctid, sales_segment_3_transfer_date_yyyy_mm_dd_sdat
 doc_type: DEED
 doc_type_raw: {field: sales_segment_3_how_conveyed_ind_sdat_field_127}
 consideration: sales_segment_3_consideration_sdat_field_130
+book: [sales_segment_2_grantor_deed_reference_1_clerk_initials_sdat_field_101, sales_segment_2_grantor_deed_reference_1_liber_sdat_field_102]
+page: sales_segment_2_grantor_deed_reference_1_folio_sdat_field_103
+book_type: DEED
 county_name_field: county_name_mdp_field_cntyname
 parties:
   - role: grantor
@@ -26,6 +38,7 @@ parties:
 parcel: {kind: pin, field: account_id_mdp_field_acctid}
 terms:
   url: https://opendata.maryland.gov/d/ed4q-f8tm
-  summary: "Maryland Department of Assessments and Taxation file on opendata.maryland.gov (Socrata), license field 'Public Domain', free, no login; the State's owner names are withheld in this file."
-  checked_on: 2026-11-23
+  summary: "Maryland Department of Assessments and Taxation file on opendata.maryland.gov (Socrata), license field 'Public Domain', free, no login; the State's owner names are withheld in this file. robots.txt (2026-12-13): Crawl-delay 1, /resource/ not disallowed."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
   cost_model: free

@@ -105,6 +105,10 @@ Config keys:
   list_date           with listed_on: the list's own as-of date (YYYY-MM-DD) instead of the
                       fetch date, for an annual list whose file carries no date
   single_partition    true: one fetch of the whole (filtered) dataset, no date windows
+  year_windows        csv: true reads a file too large to load at once in year partitions on
+                      date_field from first_year (the first and last windows open-ended): the
+                      file is downloaded once per adapter and each partition keeps only its
+                      window's rows
   past_due_days       N: keep only rows whose date_field is at least N days before the fetch
                       date (a list of open balances that also carries current bills not yet
                       delinquent, e.g. a weekly lender list issued around the due date)
@@ -128,13 +132,20 @@ Config keys:
   uid                 field (or list of fields joined with '-') unique within the dataset
   doc_type            instrument doc_type (JUDGMENT_LIEN, TAX_LIEN_STATE, ...), or
                       {field, map: {VALUE: DOC_TYPE}, default} to map a row's value
-  doc_type_raw        constant label, or {field: name}
+  doc_type_raw        constant label, or {field: name}, or {field, map: {VALUE: label}}: a
+                      code looked up in map (a code not in map is kept as published)
   amount              field holding the amount owed (principal_amount), or a list summed
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
-  book, page          deeds: fields holding the recorded book and page (instrument book, page)
+  book, page          deeds: fields holding the recorded book and page (instrument book, page);
+                      book may be a list joined with spaces, blanks skipped (a clerk's
+                      initials and the liber number: 'FMC 05685'). A book or page whose last
+                      field is only zeros ('00000', a placeholder) is no book: book and page
+                      are then both left empty
   book_type           with book: a constant label for the book series (e.g. DEED)
+  instrument_number   deeds: field holding the recording number (instrument_number;
+                      default the uid; a row with it blank keeps the uid)
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
@@ -198,7 +209,7 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
@@ -308,6 +319,8 @@ def load_lien_config(path: Path) -> LienConfig:
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
     if not data.get("parcel") and not data.get("county_fips"):
         raise LienConfigError(f"{path.name}: needs parcel or county_fips")
+    if data.get("year_windows") and api != "csv":
+        raise LienConfigError(f"{path.name}: year_windows needs api csv")
     return LienConfig(data)
 
 
@@ -330,6 +343,21 @@ def _party_applies(party: Mapping[str, Any], row: Mapping[str, Any]) -> bool:
 def _join(row: Mapping[str, Any], spec: Any) -> str | None:
     parts = [_text(row.get(f)) for f in _fields(spec)]
     return " ".join(p for p in parts if p) or None
+
+
+def _book_page(row: Mapping[str, Any], book: Any, page: Any) -> tuple[str | None, str | None]:
+    """(book, page) from the config's book field (or fields, space-joined) and page field. A
+    zeros placeholder ('00000') in the book's last field or in the page names no record."""
+
+    def placeholder(value: str | None) -> bool:
+        return value is not None and not value.strip("0")
+
+    names = _fields(book)
+    if not names or placeholder(_text(row.get(names[-1]))):
+        return None, None
+    text = _join(row, names)
+    page_text = _text(row.get(page)) if page and text else None
+    return text, (None if placeholder(page_text) else page_text)
 
 
 def _date(value: Any) -> date | None:
@@ -463,10 +491,25 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
     return out
 
 
-def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
-    """A delimited text file as rows of cell text (a UTF-8 byte-order mark is dropped)."""
-    text = content.decode("utf-8-sig", errors="replace")
-    return [list(r) for r in csv.reader(io.StringIO(text), delimiter=delimiter)]
+def csv_table(
+    content: bytes,
+    delimiter: str = ",",
+    keep: Callable[[list[str], list[str]], bool] | None = None,
+    head: int = 0,
+) -> list[list[str]]:
+    """A delimited text file as rows of cell text (a UTF-8 byte-order mark is dropped), read
+    as a stream. With keep(header, row), a row below the header row (index head) is kept only
+    when keep is true, so a large file's unwanted rows are never held."""
+    text = io.TextIOWrapper(io.BytesIO(content), encoding="utf-8-sig", errors="replace",
+                            newline="")  # fmt: skip
+    header: list[str] = []
+    out: list[list[str]] = []
+    for i, r in enumerate(csv.reader(text, delimiter=delimiter)):
+        if i == head:
+            header = r
+        if keep is None or i <= head or keep(header, r):
+            out.append(r)
+    return out
 
 
 class _TableParser(HTMLParser):
@@ -837,6 +880,7 @@ class LienAdapter(Adapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         ua = str(self.config.get("user_agent") or USER_AGENT)
         self.client = client or PoliteClient(min_interval_s=1.0, user_agent=ua)
+        self._downloads: dict[str, tuple[bytes, datetime]] = {}  # year_windows: url -> file
 
     def source_row(self) -> Mapping[str, Any]:
         t = self.config["terms"]
@@ -890,6 +934,12 @@ class LienAdapter(Adapter):
         if self.api in FILE_APIS and (self.config.get("link_from") or {}).get("all"):
             for key in dict(self.file_links()):
                 yield {"file": key}  # one file per period, each replaced in full
+            return
+        if self.api == "csv" and self.config.get("year_windows"):
+            first, last = int(self.config.get("first_year", 1990)), datetime.now(UTC).year
+            for y in range(first, last + 1):  # the first and last windows are open-ended
+                yield {"from": f"{y}-01-01" if y > first else "0001-01-01",
+                       "to": f"{y + 1}-01-01" if y < last else "9999-01-01"}  # fmt: skip
             return
         if self.api in FILE_APIS or self.config.get("single_partition"):
             yield {"file": "all"}  # one file or dataset, replaced in full each update
@@ -1136,7 +1186,42 @@ class LienAdapter(Adapter):
         rows: list[dict[str, Any]] = json.loads(resp.content).get("rows") or []
         return rows
 
-    def _file_rows(self, content: bytes) -> list[dict[str, Any]]:
+    def _download(self, url: str) -> tuple[bytes, datetime]:
+        """A file api's file; with year_windows it is fetched once per adapter and every
+        window is read from that copy."""
+        if url in self._downloads:
+            return self._downloads[url]
+        resp = self.client.get(url)
+        if resp.status != 200:
+            raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
+        got = (resp.content, resp.retrieved_at)
+        if self.config.get("year_windows"):
+            self._downloads[url] = got
+        return got
+
+    def _in_window_row(self, row: Mapping[str, Any], params: Mapping[str, str]) -> bool:
+        """True when the row's date_field (after _derive) is in [from, to)."""
+        day = _date(self._derive(row).get(self.config["date_field"]))
+        return day is not None and params["from"] <= day.isoformat() < params["to"]
+
+    def _in_window(
+        self, params: Mapping[str, str]
+    ) -> Callable[[list[str], list[str]], bool] | None:
+        """year_windows: a csv_table filter dropping rows dated outside the partition's window
+        (a row whose date cannot be read yet is kept for the exact test after reading)."""
+        if not (self.config.get("year_windows") and "from" in params and "to" in params):
+            return None
+
+        def keep(header: list[str], cells: list[str]) -> bool:
+            row = {_header(h): c.strip() for h, c in zip(header, cells, strict=False)}
+            day = _date(self._derive(row).get(self.config["date_field"]))
+            return day is None or params["from"] <= day.isoformat() < params["to"]
+
+        return keep
+
+    def _file_rows(
+        self, content: bytes, keep: Callable[[list[str], list[str]], bool] | None = None
+    ) -> list[dict[str, Any]]:
         """Rows of a downloaded workbook, text file or page with Excel and M/D/YYYY dates as
         ISO text, split addresses and the list's as-of date, so normalize reads them like any
         other source."""
@@ -1162,7 +1247,7 @@ class LienAdapter(Adapter):
             with pdf_engine(str(cfg.get("pdf_engine", "builtin"))):
                 table, banner = self._pdf_table(content)
         elif self.api == "csv":
-            table, banner = csv_table(content, str(cfg.get("delimiter", ","))), ""
+            table, banner = csv_table(content, str(cfg.get("delimiter", ",")), keep, head), ""
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
             banner = " ".join(c for r in table[:head] for c in r if c)
@@ -1277,14 +1362,16 @@ class LienAdapter(Adapter):
                            "application/json")  # fmt: skip
         if self.api in FILE_APIS:
             url = self.file_url(request.params.get("file"))
-            resp = self.client.get(url)
-            if resp.status != 200:
-                raise LienConfigError(f"{self.source_id}: HTTP {resp.status} from {resp.url}")
-            rows_x = self._file_rows(resp.content)
+            content, at = self._download(url)
+            keep = self._in_window(request.params)
+            rows_x = self._file_rows(content, keep)
+            if keep:  # the window's exact test, on the rows as read (dates converted)
+                rows_x = [r for r in rows_x if self._in_window_row(r, request.params)]
             rows_x = rows_x[: int(limit)] if limit else rows_x
             body_x = canonical_json({"url": url, "rows": rows_x})
-            return Fetched(self.source_id, url, resp.retrieved_at, 200, body_x,
-                           "application/json")  # fmt: skip
+            lo, hi = request.params.get("from"), request.params.get("to")
+            req = f"{url}#from={lo}&to={hi}" if keep else url  # one raw file per window
+            return Fetched(self.source_id, req, at, 200, body_x, "application/json")
         if self.api == "arcgis":
             q_a = self._arcgis_query(where, int(limit) if limit else 1000,
                                      request.params.get("layer"))  # fmt: skip
@@ -1440,6 +1527,8 @@ class LienAdapter(Adapter):
             raw_type = cfg["doc_type_raw"]
             doc_raw = (_text(first.get(raw_type["field"])) if isinstance(raw_type, dict)
                        else str(raw_type)) or self._doc_type(first)  # fmt: skip
+            if isinstance(raw_type, dict) and raw_type.get("map"):
+                doc_raw = str({str(k): v for k, v in raw_type["map"].items()}.get(doc_raw, doc_raw))
             flag = cfg.get("satisfied_flag")
             done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
             if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
@@ -1450,12 +1539,13 @@ class LienAdapter(Adapter):
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
                 price = None
-            book = _text(first.get(cfg["book"])) if cfg.get("book") else None
-            page = _text(first.get(cfg["page"])) if cfg.get("page") else None
+            book, page = _book_page(first, cfg.get("book"), cfg.get("page"))
             book_type = _text(cfg.get("book_type")) if book else None
+            number_field = cfg.get("instrument_number")
+            number = (_text(first.get(number_field)) if number_field else None) or uid_raw
             yield ctx.source_record()
             yield ctx.fact(
-                "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=book_type,
+                "instrument", instrument_uid=uid, instrument_number=number, book_type=book_type,
                 book=book, page=page, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=None,

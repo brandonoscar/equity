@@ -1,0 +1,64 @@
+source_id: wa.king.rp_sales
+state: WA
+county_fips: "53033"
+# King County Department of Assessments "Real Property Sales" bulk extract (Assessments Data
+# Download, file 'Real Property Sales.zip', member EXTR_RPSale.csv: 2,453,461 rows, file dated
+# 2026-12-04, read 2026-12-13; document dates 1900 to 2026, 98% from 1990 on): one row per
+# excise tax affidavit and parcel, with the document date, sale price (0 on 35% of rows: gifts,
+# transfers between relatives and other no-value conveyances), the County Recorder's recording
+# number (blank on 54,082 rows; 14 digits from 2000, 12 before, both beginning with the
+# recording date yyyymmdd), seller and buyer names, and the Assessor's sale instrument, reason,
+# property type and sale warning codes. Loaded as one DEED instrument per ExciseTaxNbr, Major
+# and Minor (the uid is unique in the file), grantor = SellerName, grantee = BuyerName (joint
+# names such as 'LAST FIRST+FIRST' are kept whole; equity.matching.names splits them),
+# instrument_number = RecordingNbr (the uid where it is blank), on 53033-<Major><Minor> (the
+# 10-digit King parcel number: Major is always 6 digits and Minor 4 in the file, zero-padded,
+# the same ids wa.statewide.parcels and wa.king.rp_tax_receivables use). The 9,684 rows with
+# Major and Minor all zeros name no parcel. recorded_on is the DocumentDate (the date on the
+# affidavit), not the recording date, which is the first 8 digits of RecordingNbr.
+# The file is read in year partitions (year_windows; document dates before 1991 in the first,
+# 2026 and later in the last): loaded whole, its facts do not fit in memory.
+# SaleInstrument codes (EXTR_LookUp.csv LUType 6, read 2026-12-13) give doc_type_raw;
+# contracts (8, 9, 10) are LAND_CONTRACT, a forfeiture of a contract (28) OTHER, the rest DEED.
+# Code 0 (11,104 rows) is not in the lookup and is kept as published. The file is Latin-1: its
+# 50 non-ASCII bytes are read as U+FFFD (csv files are decoded as UTF-8).
+api: csv
+url: https://aqua.kingcounty.gov/extranet/assessor/Real%20Property%20Sales.zip
+zip_member: EXTR_RPSale.csv
+year_windows: true
+first_year: 1990
+date_field: documentdate
+date_format: {documentdate: mdy}
+uid: [excisetaxnbr, major, minor]
+doc_type:
+  field: saleinstrument
+  map: {"8": LAND_CONTRACT, "9": LAND_CONTRACT, "10": LAND_CONTRACT, "28": OTHER}
+  default: DEED
+doc_type_raw:
+  field: saleinstrument
+  map: {"1": None, "2": Warranty Deed, "3": Statutory Warranty Deed,
+        "4": Special Warranty Deed, "5": Corporate Warranty Deed,
+        "6": Assumption Warranty Deed, "7": Grant Deed, "8": Contract (equity),
+        "9": Contract (installment), "10": Real Estate Contract,
+        "11": Purchaser's Assignment, "13": Seller's Assignment, "15": Quit Claim Deed,
+        "18": Trustees' Deed, "19": Executor's Deed, "20": Fiduciary Deed,
+        "21": Sheriff's Deed, "22": Bargain and Sales Deed, "23": Receivers Deed,
+        "24": Deed of Personal Rep, "25": Judgment Per Stipulation,
+        "26": Other - See Affidavit, "27": DEED, "28": Forfeiture Real Estate Contract}
+consideration: saleprice
+instrument_number: recordingnbr
+join_fields:
+  parcel_id: {fields: [major, minor], sep: ""}
+parties:
+  - role: grantor
+    name: sellername
+  - role: grantee
+    name: buyername
+parcel: {kind: pin, field: parcel_id, county_fips: "53033"}
+use_restrictions: [internal_use_only, no_commercial_name_address_lists, no_redistribution]
+terms:
+  url: https://info.kingcounty.gov/assessor/datadownload/
+  summary: "King County Department of Assessments, Assessments Data Download (file on aqua.kingcounty.gov), free, no login, fee or captcha. Downloading requires ticking the page's disclaimer: the requester acknowledges that RCW 42.56.070(9) prohibits the use of lists of individuals for 'commercial purposes', that commercial use may violate the rights of the individuals named and subject the requester to liability, including when others use the records or copies of them for commercial purposes, and that 'commercial purposes' means the list will be used for general business purposes, including communicating with the individuals named to facilitate profit-expecting activity; and agrees to the prohibitions in RCW 42.56.070(9) against releasing and/or using lists of individuals for commercial purposes (read 2026-12-13). Acknowledgment accepted by the owner on 2026-12-13; internal locate/link use only, no solicitation, resale or redistribution. aqua.kingcounty.gov/robots.txt answers 404 (RFC 9309: no rules, allowed); info.kingcounty.gov/robots.txt disallows only /about/contact."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

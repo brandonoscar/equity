@@ -1,0 +1,55 @@
+source_id: md.baltimore_city.sales
+state: MD
+# Baltimore City 'Real Property Information' (Open Baltimore, the CityView RealProperty_OB
+# FeatureServer layer 0 that md.baltimore_city.parcels loads; 237,515 rows on 2026-12-10, updated
+# weekly): each account's last sale, with its date (SALEDATE, MMDDYYYY text), price (SALEPRIC),
+# deed reference (DEEDBOOK = clerk initials + liber, e.g. 'FMC14168'; DEEDPAGE = folio) and the
+# current owners (OWNER_1, OWNER_2). One DEED instrument per account and sale date, grantee =
+# the current owners; no grantor is published.
+# Same sale as md.sdat.transfers_1: on the accounts checked on 2026-12-13 the date, price and
+# liber/folio equal SDAT's sales segment 1 and DEED REFERENCE 1. What this file adds is the
+# grantee's name (SDAT withholds the owner); the same sale is therefore in the lake twice, once
+# from each source (same parcel, date and price). The city file is refreshed weekly, SDAT's
+# monthly, so a sale of the last weeks can be here only. Built 2026-12-13: 233,222 deeds
+# (1802-2026), 196,235 (84%) with the parcel and date of an md.sdat.transfers_1 deed of the
+# 2026-11 build, 11,271 newer than that parcel's SDAT transfer 1; 23,377 parcels have no SDAT
+# transfer 1 in that build.
+# Parcel: the md.statewide.parcels id (SDAT ACCTID '03' + ward + section + block + lot):
+# WARD gets the city's county code 03, SECTION ('040') its first two digits, then BLOCKLOT
+# ('1833 012', spaces dropped by the parcel id normalization) -> 24510-0301041833012.
+api: arcgis
+layer_url: https://baltegis.baltimorecity.gov/mapping/rest/services/CityView/RealProperty_OB/FeatureServer/0
+# SALEDATE '01011797' (3,866 rows on 2026-12-13, none with a price) is a placeholder, not a sale.
+where: "SALEDATE IS NOT NULL AND SALEDATE <> '' AND SALEDATE <> '00000000' AND SALEDATE <> '01011797'"
+single_partition: true
+order_by: [OBJECTID]
+select: [OBJECTID, BLOCKLOT, WARD, SECTION, SALEDATE, SALEPRIC, DEEDBOOK, DEEDPAGE, OWNER_1,
+         OWNER_2]
+date_field: SALEDATE
+rewrite:
+  SALEDATE: {pattern: '^(\d{2})(\d{2})(\d{4})$', replace: '\3-\1-\2'}
+  WARD: {pattern: '^\s*(\d{2})\s*$', replace: '03\1'}
+  SECTION: {pattern: '^\s*(\d{2})\d?\s*$', replace: '\1'}
+  DEEDBOOK: {pattern: '^([A-Z]+)\s*(\d+)$', replace: '\1 \2'}   # 'FMC14168' -> 'FMC 14168'
+join_fields:
+  sdat_acct: {fields: [WARD, SECTION, BLOCKLOT], sep: ''}
+uid: [BLOCKLOT, SALEDATE]
+doc_type: DEED
+doc_type_raw: Baltimore City real property last sale
+consideration: SALEPRIC
+book: DEEDBOOK
+page: DEEDPAGE
+book_type: DEED
+county_fips: "24510"
+parties:
+  - role: grantee
+    name: OWNER_1
+  - role: grantee
+    name: OWNER_2
+parcel: {kind: pin, field: sdat_acct, county_fips: "24510"}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=23047e9712f04e95abaa983320579e8e
+  summary: "Baltimore City 'Real Property Information' (item licenseInfo: Creative Commons Attribution 3.0 Unported; accessInformation: City of Baltimore; credit Baltimore City), public ArcGIS FeatureServer, no login, token or fee; the same layer and terms as md.baltimore_city.parcels. baltegis.baltimorecity.gov/robots.txt answers 404 on 2026-12-13 (RFC 9309: no rules, allowed)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free
