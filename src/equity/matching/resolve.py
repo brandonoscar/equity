@@ -1977,7 +1977,7 @@ STATES: dict[str, dict[str, Any]] = {
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales"]},
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
-           "courts": FEDERAL_COURTS},
+           "courts": FEDERAL_COURTS, "deeds": ["ma.statewide.last_sales"]},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
     # Clark: the City of Las Vegas copy of the assessor roll (Las Vegas Valley only).
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",

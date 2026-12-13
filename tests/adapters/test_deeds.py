@@ -317,3 +317,59 @@ def test_king_sales_read_in_year_windows_from_one_download() -> None:
     assert links[old["instrument_uid"]] == "53033-0123450010"
     assert insts["3-000000-0000"]["instrument_uid"] not in links  # all zeros: no parcel
     assert links[insts["4-543210-0020"]["instrument_uid"]] == "53033-5432100020"
+
+
+def test_ma_last_sales_link_to_the_statewide_parcel_ids() -> None:
+    """ma.statewide.last_sales: one DEED per parcel id and last sale (LS_DATE yyyymmdd text,
+    LS_PRICE, LS_BOOK/LS_PAGE), no parties, on exactly the parcel_uid ma.statewide.parcels
+    writes for the same layer row ('<county from TOWN_ID>-<TOWN_ID>-<PROP_ID>')."""
+    deeds = _deeds("ma.statewide.last_sales")
+    assert deeds.pii_fields == ()  # no names or addresses are read
+    rows: list[dict[str, Any]] = [
+        {"OBJECTID": 7, "TOWN_ID": 35, "PROP_ID": "0100001000", "LOC_ID": "L1",
+         "LS_DATE": "20211203", "LS_PRICE": 250000, "LS_BOOK": "14374", "LS_PAGE": "15"},
+        {"OBJECTID": 3, "TOWN_ID": 35, "PROP_ID": "0100001000", "LOC_ID": "L2",
+         "LS_DATE": "20211203", "LS_PRICE": 250000, "LS_BOOK": "14374", "LS_PAGE": "15"},
+        {"OBJECTID": 9, "TOWN_ID": 20, "PROP_ID": "005 017", "LOC_ID": "L3",
+         "LS_DATE": "19500101", "LS_PRICE": 0, "LS_BOOK": "NONE", "LS_PAGE": "0"},
+        {"OBJECTID": 11, "TOWN_ID": 309, "PROP_ID": "10_0_5", "LOC_ID": "L4",
+         "LS_DATE": "20210729", "LS_PRICE": 1, "LS_BOOK": "CTF", "LS_PAGE": "4RL"},
+        {"OBJECTID": 12, "TOWN_ID": 309, "PROP_ID": "10_0_6", "LOC_ID": "L5",
+         "LS_DATE": None, "LS_PRICE": None, "LS_BOOK": None, "LS_PAGE": None},
+        {"OBJECTID": 13, "TOWN_ID": 309, "PROP_ID": None, "LOC_ID": "L6",
+         "LS_DATE": "20210101", "LS_PRICE": 5, "LS_BOOK": "2", "LS_PAGE": "2"},
+    ]  # fmt: skip
+    out = _facts(deeds, rows)
+    insts = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["recorded_on"])
+    got = [(i["recorded_on"], i["book_type"], i["book"], i["page"], i["consideration"],
+            i["doc_type"]) for i in insts]  # fmt: skip
+    assert got == [
+        (date(1950, 1, 1), None, None, None, None, "DEED"),  # 'NONE' book, price 0: no ref
+        (date(2021, 1, 1), "DEED", "2", "2", 5, "DEED"),  # no PROP_ID: no parcel
+        (date(2021, 7, 29), "DEED", "CTF", "4RL", 1, "DEED"),  # kept as published
+        (date(2021, 12, 3), "DEED", "14374", "15", 250000, "DEED"),  # two rows, one deed
+    ]  # no LS_DATE: no deed
+    assert not [r for t, r in out if t in ("instrument_party", "party")]
+    links = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert links == {"25025-35-0100001000", "25001-20-005017", "25015-309-10_0_5"}
+
+    # The same rows through the parcel adapter give the same parcel_uids.
+    parcels = _deeds("ma.statewide.parcels")
+    body = json.dumps({"layer": "x", "where": "1=1", "attributes": rows}).encode()
+    fetched = Fetched(parcels.source_id, "fixture://ma", AT, 200, body, "application/json")
+    uids = {r.row["parcel_uid"] for r in parcels().normalize(fetched) if r.table == "parcel"}
+    assert links < uids and uids - links == {"25015-309-10_0_6"}  # its sale has no date
+
+
+def test_ma_last_sales_towns_map_to_the_parcel_layer_counties() -> None:
+    """county_aliases (TOWN_ID -> county name) must give every town the county FIPS that
+    config/states/ma.yaml's code_map gives it, or the deeds would miss their parcels."""
+    from equity.adapters.liens import _county_by_name
+    from equity.config import CONFIG_DIR
+    from equity.geo import norm_county_name
+
+    code_map = yaml.safe_load((CONFIG_DIR / "states" / "ma.yaml").read_text())["county"]
+    aliases = _deeds("ma.statewide.last_sales").config["county_aliases"]
+    by_name = _county_by_name("MA")
+    got = {str(k): by_name[norm_county_name(str(v))] for k, v in aliases.items()}
+    assert got == {str(k): "25" + str(v) for k, v in code_map["code_map"].items()}

@@ -1,0 +1,428 @@
+source_id: ma.statewide.last_sales
+state: MA
+# MassGIS 'Massachusetts Property Tax Parcels' (the ArcGIS Online layer ma.statewide.parcels
+# loads, config/states/ma.yaml; 2,560,119 rows on 2026-12-13): each assessor record carries
+# the town assessor's last sale: LS_DATE (8-character text, yyyymmdd), LS_PRICE (integer
+# dollars), LS_BOOK and LS_PAGE (text: the registry of deeds book and page). One DEED
+# instrument per parcel and last sale, on the parcel ma.statewide.parcels writes.
+# What the fields are: the layer publishes no field descriptions (each alias is the field
+# name); the MassGIS Level 3 parcel standard that defines them is on mass.gov, which answered
+# HTTP 403 ('Not allowed') to this project's client on 2026-12-13, so its wording is not quoted
+# here. recorded_on is therefore LS_DATE as the assessor published it: the date of the last
+# sale on the assessor's roll, NOT confirmed to be the registry's recording date (it may be the
+# deed's date). The book and page are the registry's reference and can be looked up there.
+# LS_PRICE: 0 or blank is no price (346,059 rows are 0, 30,080 blank); 1 is kept as published
+# (406,035 rows, 0-45% of each town's rows, median 18%: the $1 consideration the assessor
+# recorded, not a value set by this project).
+# Parties: none. The layer names the current owner (OWNER1, on the assessor's roll for fiscal
+# year FY) but not the last sale's buyer or seller; the owner can differ from the buyer (a
+# later transfer the assessor did not record as a sale, or a roll older than the sale), so
+# naming OWNER1 as grantee would be an inference, not a published fact. The owner is already
+# loaded by ma.statewide.parcels on the same parcel.
+# Parcel: '<county>-<TOWN_ID>-<PROP_ID>', exactly as ma.statewide.parcels builds it
+# (fields.parcel_id [TOWN_ID, PROP_ID] joined with '-'; county from TOWN_ID through
+# county_aliases below, the same towns and counties as ma.yaml's code_map; a test keeps the
+# two in step). E.g. Boston (TOWN_ID 35) PROP_ID '0100001000' -> 25025-35-0100001000.
+# One instrument per parcel id and sale (uid TOWN_ID, PROP_ID, LS_DATE, LS_BOOK, LS_PAGE). A
+# parcel id can be on several rows (in a 20,000-row sample of 2026-12-13: 14 ids on 30 rows,
+# e.g. an assessor record linked to several polygons); rows with the same sale are one deed
+# (same LS_DATE, so the same year window). ma.statewide.parcels keeps only the lowest
+# OBJECTID's row of an id; this source keeps each distinct sale the layer publishes for the id
+# (1 of the 14 ids had two: a 1901 and a 1950 sale), all linked to that one parcel. Keeping
+# only the lowest OBJECTID here would need every row of an id in one fetch, which year
+# windows on LS_DATE cannot give.
+# LS_BOOK / LS_PAGE are kept as published: mostly digits, but also Land Court references
+# ('CTF', 'LC', 'C241', 'L1643' books; '4RL' pages), 'DOC#' and ranges ('385-6'). A book or
+# page of zeros is no reference (equity.adapters.liens), and the book 'NONE' is rewritten to
+# blank (no reference).
+# Windows: years 1900 to the current year on LS_DATE (text, so the windows compare text).
+# Left out by the windows: 2,302 rows dated 1600-1899 and 2,529 rows whose year is not a year
+# that has happened (0001, 2027-9999; mostly '9999', a placeholder), as counted 2026-12-13.
+# 2,493,968 rows are in the windows (counted 2026-12-13; 2021 the largest, 161,253). LS_DATE
+# is not indexed on the server: each window is a scan (about 20-45 s) and pages get slower
+# with the offset (2.4 s at 0, 37 s at 100,000 in the 2021 window), so a full fetch is
+# estimated at about 7 hours (2000-row pages, min_interval_s 1.0).
+# A deed conveying several parcels is on each parcel's row, so it is one instrument per parcel
+# here (same book and page), as the layer publishes it.
+api: arcgis
+layer_url: https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, TOWN_ID, PROP_ID, LOC_ID, LS_DATE, LS_PRICE, LS_BOOK, LS_PAGE, USE_CODE]
+date_field: LS_DATE
+date_format: {LS_DATE: ymd}
+date_is_text: true
+rewrite:
+  LS_BOOK: {pattern: '^NONE$', replace: ''}
+partition: year
+first_year: 1900
+uid: [TOWN_ID, PROP_ID, LS_DATE, LS_BOOK, LS_PAGE]
+join_fields:
+  parcel_id: {fields: [TOWN_ID, PROP_ID], sep: "-"}   # = ma.statewide.parcels fields.parcel_id
+doc_type: DEED
+doc_type_raw: MassGIS assessor last sale (LS_DATE, LS_PRICE, LS_BOOK, LS_PAGE)
+consideration: LS_PRICE
+book: LS_BOOK
+page: LS_PAGE
+book_type: DEED
+parties: []
+county_name_field: TOWN_ID
+# TOWN_ID (MassGIS town id 1-351) -> county; the same map as config/states/ma.yaml code_map.
+county_aliases:
+  "1":   Plymouth   # Abington
+  "2":   Middlesex  # Acton
+  "3":   Bristol    # Acushnet
+  "4":   Berkshire  # Adams
+  "5":   Hampden    # Agawam
+  "6":   Berkshire  # Alford
+  "7":   Essex      # Amesbury
+  "8":   Hampshire  # Amherst
+  "9":   Essex      # Andover
+  "10":  Middlesex  # Arlington
+  "11":  Worcester  # Ashburnham
+  "12":  Middlesex  # Ashby
+  "13":  Franklin   # Ashfield
+  "14":  Middlesex  # Ashland
+  "15":  Worcester  # Athol
+  "16":  Bristol    # Attleboro
+  "17":  Worcester  # Auburn
+  "18":  Norfolk    # Avon
+  "19":  Middlesex  # Ayer
+  "20":  Barnstable # Barnstable
+  "21":  Worcester  # Barre
+  "22":  Berkshire  # Becket
+  "23":  Middlesex  # Bedford
+  "24":  Hampshire  # Belchertown
+  "25":  Norfolk    # Bellingham
+  "26":  Middlesex  # Belmont
+  "27":  Bristol    # Berkley
+  "28":  Worcester  # Berlin
+  "29":  Franklin   # Bernardston
+  "30":  Essex      # Beverly
+  "31":  Middlesex  # Billerica
+  "32":  Worcester  # Blackstone
+  "33":  Hampden    # Blandford
+  "34":  Worcester  # Bolton
+  "35":  Suffolk    # Boston
+  "36":  Barnstable # Bourne
+  "37":  Middlesex  # Boxborough
+  "38":  Essex      # Boxford
+  "39":  Worcester  # Boylston
+  "40":  Norfolk    # Braintree
+  "41":  Barnstable # Brewster
+  "42":  Plymouth   # Bridgewater
+  "43":  Hampden    # Brimfield
+  "44":  Plymouth   # Brockton
+  "45":  Worcester  # Brookfield
+  "46":  Norfolk    # Brookline
+  "47":  Franklin   # Buckland
+  "48":  Middlesex  # Burlington
+  "49":  Middlesex  # Cambridge
+  "50":  Norfolk    # Canton
+  "51":  Middlesex  # Carlisle
+  "52":  Plymouth   # Carver
+  "53":  Franklin   # Charlemont
+  "54":  Worcester  # Charlton
+  "55":  Barnstable # Chatham
+  "56":  Middlesex  # Chelmsford
+  "57":  Suffolk    # Chelsea
+  "58":  Berkshire  # Cheshire
+  "59":  Hampden    # Chester
+  "60":  Hampshire  # Chesterfield
+  "61":  Hampden    # Chicopee
+  "62":  Dukes      # Chilmark
+  "63":  Berkshire  # Clarksburg
+  "64":  Worcester  # Clinton
+  "65":  Norfolk    # Cohasset
+  "66":  Franklin   # Colrain
+  "67":  Middlesex  # Concord
+  "68":  Franklin   # Conway
+  "69":  Hampshire  # Cummington
+  "70":  Berkshire  # Dalton
+  "71":  Essex      # Danvers
+  "72":  Bristol    # Dartmouth
+  "73":  Norfolk    # Dedham
+  "74":  Franklin   # Deerfield
+  "75":  Barnstable # Dennis
+  "76":  Bristol    # Dighton
+  "77":  Worcester  # Douglas
+  "78":  Norfolk    # Dover
+  "79":  Middlesex  # Dracut
+  "80":  Worcester  # Dudley
+  "81":  Middlesex  # Dunstable
+  "82":  Plymouth   # Duxbury
+  "83":  Plymouth   # East Bridgewater
+  "84":  Worcester  # East Brookfield
+  "85":  Hampden    # East Longmeadow
+  "86":  Barnstable # Eastham
+  "87":  Hampshire  # Easthampton
+  "88":  Bristol    # Easton
+  "89":  Dukes      # Edgartown
+  "90":  Berkshire  # Egremont
+  "91":  Franklin   # Erving
+  "92":  Essex      # Essex
+  "93":  Middlesex  # Everett
+  "94":  Bristol    # Fairhaven
+  "95":  Bristol    # Fall River
+  "96":  Barnstable # Falmouth
+  "97":  Worcester  # Fitchburg
+  "98":  Berkshire  # Florida
+  "99":  Norfolk    # Foxborough
+  "100": Middlesex  # Framingham
+  "101": Norfolk    # Franklin
+  "102": Bristol    # Freetown
+  "103": Worcester  # Gardner
+  "104": Dukes      # Aquinnah
+  "105": Essex      # Georgetown
+  "106": Franklin   # Gill
+  "107": Essex      # Gloucester
+  "108": Hampshire  # Goshen
+  "109": Dukes      # Gosnold
+  "110": Worcester  # Grafton
+  "111": Hampshire  # Granby
+  "112": Hampden    # Granville
+  "113": Berkshire  # Great Barrington
+  "114": Franklin   # Greenfield
+  "115": Middlesex  # Groton
+  "116": Essex      # Groveland
+  "117": Hampshire  # Hadley
+  "118": Plymouth   # Halifax
+  "119": Essex      # Hamilton
+  "120": Hampden    # Hampden
+  "121": Berkshire  # Hancock
+  "122": Plymouth   # Hanover
+  "123": Plymouth   # Hanson
+  "124": Worcester  # Hardwick
+  "125": Worcester  # Harvard
+  "126": Barnstable # Harwich
+  "127": Hampshire  # Hatfield
+  "128": Essex      # Haverhill
+  "129": Franklin   # Hawley
+  "130": Franklin   # Heath
+  "131": Plymouth   # Hingham
+  "132": Berkshire  # Hinsdale
+  "133": Norfolk    # Holbrook
+  "134": Worcester  # Holden
+  "135": Hampden    # Holland
+  "136": Middlesex  # Holliston
+  "137": Hampden    # Holyoke
+  "138": Worcester  # Hopedale
+  "139": Middlesex  # Hopkinton
+  "140": Worcester  # Hubbardston
+  "141": Middlesex  # Hudson
+  "142": Plymouth   # Hull
+  "143": Hampshire  # Huntington
+  "144": Essex      # Ipswich
+  "145": Plymouth   # Kingston
+  "146": Plymouth   # Lakeville
+  "147": Worcester  # Lancaster
+  "148": Berkshire  # Lanesborough
+  "149": Essex      # Lawrence
+  "150": Berkshire  # Lee
+  "151": Worcester  # Leicester
+  "152": Berkshire  # Lenox
+  "153": Worcester  # Leominster
+  "154": Franklin   # Leverett
+  "155": Middlesex  # Lexington
+  "156": Franklin   # Leyden
+  "157": Middlesex  # Lincoln
+  "158": Middlesex  # Littleton
+  "159": Hampden    # Longmeadow
+  "160": Middlesex  # Lowell
+  "161": Hampden    # Ludlow
+  "162": Worcester  # Lunenburg
+  "163": Essex      # Lynn
+  "164": Essex      # Lynnfield
+  "165": Middlesex  # Malden
+  "166": Essex      # Manchester-By-The-Sea
+  "167": Bristol    # Mansfield
+  "168": Essex      # Marblehead
+  "169": Plymouth   # Marion
+  "170": Middlesex  # Marlborough
+  "171": Plymouth   # Marshfield
+  "172": Barnstable # Mashpee
+  "173": Plymouth   # Mattapoisett
+  "174": Middlesex  # Maynard
+  "175": Norfolk    # Medfield
+  "176": Middlesex  # Medford
+  "177": Norfolk    # Medway
+  "178": Middlesex  # Melrose
+  "179": Worcester  # Mendon
+  "180": Essex      # Merrimac
+  "181": Essex      # Methuen
+  "182": Plymouth   # Middleborough
+  "183": Hampshire  # Middlefield
+  "184": Essex      # Middleton
+  "185": Worcester  # Milford
+  "186": Worcester  # Millbury
+  "187": Norfolk    # Millis
+  "188": Worcester  # Millville
+  "189": Norfolk    # Milton
+  "190": Franklin   # Monroe
+  "191": Hampden    # Monson
+  "192": Franklin   # Montague
+  "193": Berkshire  # Monterey
+  "194": Hampden    # Montgomery
+  "195": Berkshire  # Mount Washington
+  "196": Essex      # Nahant
+  "197": Nantucket  # Nantucket
+  "198": Middlesex  # Natick
+  "199": Norfolk    # Needham
+  "200": Berkshire  # New Ashford
+  "201": Bristol    # New Bedford
+  "202": Worcester  # New Braintree
+  "203": Berkshire  # New Marlborough
+  "204": Franklin   # New Salem
+  "205": Essex      # Newbury
+  "206": Essex      # Newburyport
+  "207": Middlesex  # Newton
+  "208": Norfolk    # Norfolk
+  "209": Berkshire  # North Adams
+  "210": Essex      # North Andover
+  "211": Bristol    # North Attleborough
+  "212": Worcester  # North Brookfield
+  "213": Middlesex  # North Reading
+  "214": Hampshire  # Northampton
+  "215": Worcester  # Northborough
+  "216": Worcester  # Northbridge
+  "217": Franklin   # Northfield
+  "218": Bristol    # Norton
+  "219": Plymouth   # Norwell
+  "220": Norfolk    # Norwood
+  "221": Dukes      # Oak Bluffs
+  "222": Worcester  # Oakham
+  "223": Franklin   # Orange
+  "224": Barnstable # Orleans
+  "225": Berkshire  # Otis
+  "226": Worcester  # Oxford
+  "227": Hampden    # Palmer
+  "228": Worcester  # Paxton
+  "229": Essex      # Peabody
+  "230": Hampshire  # Pelham
+  "231": Plymouth   # Pembroke
+  "232": Middlesex  # Pepperell
+  "233": Berkshire  # Peru
+  "234": Worcester  # Petersham
+  "235": Worcester  # Phillipston
+  "236": Berkshire  # Pittsfield
+  "237": Hampshire  # Plainfield
+  "238": Norfolk    # Plainville
+  "239": Plymouth   # Plymouth
+  "240": Plymouth   # Plympton
+  "241": Worcester  # Princeton
+  "242": Barnstable # Provincetown
+  "243": Norfolk    # Quincy
+  "244": Norfolk    # Randolph
+  "245": Bristol    # Raynham
+  "246": Middlesex  # Reading
+  "247": Bristol    # Rehoboth
+  "248": Suffolk    # Revere
+  "249": Berkshire  # Richmond
+  "250": Plymouth   # Rochester
+  "251": Plymouth   # Rockland
+  "252": Essex      # Rockport
+  "253": Franklin   # Rowe
+  "254": Essex      # Rowley
+  "255": Worcester  # Royalston
+  "256": Hampden    # Russell
+  "257": Worcester  # Rutland
+  "258": Essex      # Salem
+  "259": Essex      # Salisbury
+  "260": Berkshire  # Sandisfield
+  "261": Barnstable # Sandwich
+  "262": Essex      # Saugus
+  "263": Berkshire  # Savoy
+  "264": Plymouth   # Scituate
+  "265": Bristol    # Seekonk
+  "266": Norfolk    # Sharon
+  "267": Berkshire  # Sheffield
+  "268": Franklin   # Shelburne
+  "269": Middlesex  # Sherborn
+  "270": Middlesex  # Shirley
+  "271": Worcester  # Shrewsbury
+  "272": Franklin   # Shutesbury
+  "273": Bristol    # Somerset
+  "274": Middlesex  # Somerville
+  "275": Hampshire  # South Hadley
+  "276": Hampshire  # Southampton
+  "277": Worcester  # Southborough
+  "278": Worcester  # Southbridge
+  "279": Hampden    # Southwick
+  "280": Worcester  # Spencer
+  "281": Hampden    # Springfield
+  "282": Worcester  # Sterling
+  "283": Berkshire  # Stockbridge
+  "284": Middlesex  # Stoneham
+  "285": Norfolk    # Stoughton
+  "286": Middlesex  # Stow
+  "287": Worcester  # Sturbridge
+  "288": Middlesex  # Sudbury
+  "289": Franklin   # Sunderland
+  "290": Worcester  # Sutton
+  "291": Essex      # Swampscott
+  "292": Bristol    # Swansea
+  "293": Bristol    # Taunton
+  "294": Worcester  # Templeton
+  "295": Middlesex  # Tewksbury
+  "296": Dukes      # Tisbury
+  "297": Hampden    # Tolland
+  "298": Essex      # Topsfield
+  "299": Middlesex  # Townsend
+  "300": Barnstable # Truro
+  "301": Middlesex  # Tyngsborough
+  "302": Berkshire  # Tyringham
+  "303": Worcester  # Upton
+  "304": Worcester  # Uxbridge
+  "305": Middlesex  # Wakefield
+  "306": Hampden    # Wales
+  "307": Norfolk    # Walpole
+  "308": Middlesex  # Waltham
+  "309": Hampshire  # Ware
+  "310": Plymouth   # Wareham
+  "311": Worcester  # Warren
+  "312": Franklin   # Warwick
+  "313": Berkshire  # Washington
+  "314": Middlesex  # Watertown
+  "315": Middlesex  # Wayland
+  "316": Worcester  # Webster
+  "317": Norfolk    # Wellesley
+  "318": Barnstable # Wellfleet
+  "319": Franklin   # Wendell
+  "320": Essex      # Wenham
+  "321": Worcester  # West Boylston
+  "322": Plymouth   # West Bridgewater
+  "323": Worcester  # West Brookfield
+  "324": Essex      # West Newbury
+  "325": Hampden    # West Springfield
+  "326": Berkshire  # West Stockbridge
+  "327": Dukes      # West Tisbury
+  "328": Worcester  # Westborough
+  "329": Hampden    # Westfield
+  "330": Middlesex  # Westford
+  "331": Hampshire  # Westhampton
+  "332": Worcester  # Westminster
+  "333": Middlesex  # Weston
+  "334": Bristol    # Westport
+  "335": Norfolk    # Westwood
+  "336": Norfolk    # Weymouth
+  "337": Franklin   # Whately
+  "338": Plymouth   # Whitman
+  "339": Hampden    # Wilbraham
+  "340": Hampshire  # Williamsburg
+  "341": Berkshire  # Williamstown
+  "342": Middlesex  # Wilmington
+  "343": Worcester  # Winchendon
+  "344": Middlesex  # Winchester
+  "345": Berkshire  # Windsor
+  "346": Suffolk    # Winthrop
+  "347": Middlesex  # Woburn
+  "348": Worcester  # Worcester
+  "349": Hampshire  # Worthington
+  "350": Norfolk    # Wrentham
+  "351": Barnstable # Yarmouth
+parcel: {kind: pin, field: parcel_id}   # county from TOWN_ID (county_aliases)
+terms:
+  url: https://www.mass.gov/info-details/massgis-data-property-tax-parcels
+  summary: "MassGIS (EOTSS) standardized assessor parcels on ArcGIS Online, free, no login, token or fee; the same layer and terms as ma.statewide.parcels. ArcGIS Online item 73d4c766167848b795f1048cad3919c7 (owner MassGIS, read 2026-12-13) licenseInfo: 'Assessor's parcel mapping is a representation of property boundaries, not an authoritative source. The authoritative record of property boundaries is recorded at the registries of deeds ...'; layer copyrightText: 'Commonwealth of Massachusetts Bureau of Geographic Information (MassGIS)'. No license text, commercial-use or mailing-list restriction found. The mass.gov terms page answered HTTP 403 ('Not allowed') to this project's client on 2026-12-13 (read on 2026-11-15 for ma.statewide.parcels). services1.arcgis.com/robots.txt answers HTTP 403 on 2026-12-13 (RFC 9309: unavailable, no rules, allowed)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free
