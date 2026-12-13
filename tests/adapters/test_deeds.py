@@ -267,8 +267,10 @@ class _FileClient:
 
 def test_king_sales_read_in_year_windows_from_one_download() -> None:
     """wa.king.rp_sales: a zipped csv read once and split into year partitions; Major + Minor
-    make the 10-digit King parcel, RecordingNbr the instrument number (the uid when blank),
-    SaleInstrument codes the doc_type_raw label, contracts LAND_CONTRACT."""
+    make the 10-digit King parcel, RecordingNbr the instrument number (the uid when blank)
+    and, by its first 8 digits, the recording date (the DocumentDate when blank), the
+    DocumentDate executed_on, SaleInstrument codes the doc_type_raw label, contracts
+    LAND_CONTRACT."""
     import io
     import zipfile
 
@@ -302,8 +304,12 @@ def test_king_sales_read_in_year_windows_from_one_download() -> None:
     assert client.calls == 1  # every window read from the one download
     assert sorted(insts) == ["198507010001", "20030606003335", "3-000000-0000", "4-543210-0020"]
     old, contract = insts["198507010001"], insts["20030606003335"]
-    assert old["recorded_on"] == date(1985, 6, 30) and old["doc_type"] == "DEED"
+    assert old["recorded_on"] == date(1985, 7, 1) and old["executed_on"] == date(1985, 6, 30)
+    assert old["doc_type"] == "DEED"
     assert old["doc_type_raw"] == "Statutory Warranty Deed" and old["consideration"] is None
+    assert contract["recorded_on"] == date(2003, 6, 6)
+    assert contract["executed_on"] == date(2003, 5, 8)
+    assert insts["3-000000-0000"]["recorded_on"] == date(2003, 12, 31)  # no number: doc date
     assert contract["doc_type"] == "LAND_CONTRACT"
     assert contract["doc_type_raw"] == "Real Estate Contract"
     assert str(contract["consideration"]) == "250000"

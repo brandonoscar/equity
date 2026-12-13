@@ -13,6 +13,11 @@ equity.adapters.liens) plus:
   rewrite         {field: {pattern, replace}}: a regex substitution on the field's text
                   (re.sub, applied once), e.g. a SPAN published without its dashes
                   ('78625010932' -> '786-250-10932') so the id matches the owner layer
+  prefix_date     {name, field, fallback}: a derived date field `name` read from the first 8
+                  digits of `field` as yyyymmdd (a recording number that begins with the
+                  recording date: King County's 20150121001234); where `field` is blank or
+                  does not begin with a valid date, the (already formatted) `fallback` field.
+                  Use `name` as the date_field to date instruments by their recording
 
 Rows are otherwise exactly LienAdapter rows: one instrument per uid (grantor and grantee as
 parties, the price as consideration), linked to the parcel the row names.
@@ -73,6 +78,11 @@ def load_deed_config(path: Path) -> LienConfig:
         if not isinstance(spec, Mapping) or "pattern" not in spec or "replace" not in spec:
             raise LienConfigError(f"{path.name}: rewrite {field} needs pattern and replace")
         re.compile(str(spec["pattern"]))
+    prefix = cfg.get("prefix_date")
+    if prefix is not None and not (
+        isinstance(prefix, Mapping) and {"name", "field"} <= set(prefix)
+    ):
+        raise LienConfigError(f"{path.name}: prefix_date needs name and field")
     return cfg
 
 
@@ -104,6 +114,11 @@ class DeedAdapter(LienAdapter):
             if value is not None:
                 text = str(value).strip()
                 out[field] = re.sub(str(spec["pattern"]), str(spec["replace"]), text, count=1)
+        prefix = self.config.get("prefix_date")
+        if prefix:
+            digits = str(row.get(prefix["field"]) or "").strip()[:8]
+            fallback = out.get(prefix["fallback"]) if prefix.get("fallback") else None
+            out[prefix["name"]] = ymd_date(digits) or fallback
         return super()._derive(out)
 
 

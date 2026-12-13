@@ -14,9 +14,10 @@ county_fips: "53033"
 # instrument_number = RecordingNbr (the uid where it is blank), on 53033-<Major><Minor> (the
 # 10-digit King parcel number: Major is always 6 digits and Minor 4 in the file, zero-padded,
 # the same ids wa.statewide.parcels and wa.king.rp_tax_receivables use). The 9,684 rows with
-# Major and Minor all zeros name no parcel. recorded_on is the DocumentDate (the date on the
-# affidavit), not the recording date, which is the first 8 digits of RecordingNbr.
-# The file is read in year partitions (year_windows; document dates before 1991 in the first,
+# Major and Minor all zeros name no parcel. recorded_on is the recording date, the first 8
+# digits of RecordingNbr (prefix_date), and the DocumentDate (the date on the affidavit) where
+# RecordingNbr is blank or does not begin with a valid date; executed_on is the DocumentDate.
+# The file is read in year partitions (year_windows; recording dates before 1991 in the first,
 # 2026 and later in the last): loaded whole, its facts do not fit in memory.
 # SaleInstrument codes (EXTR_LookUp.csv LUType 6, read 2026-12-13) give doc_type_raw;
 # contracts (8, 9, 10) are LAND_CONTRACT, a forfeiture of a contract (28) OTHER, the rest DEED.
@@ -27,8 +28,10 @@ url: https://aqua.kingcounty.gov/extranet/assessor/Real%20Property%20Sales.zip
 zip_member: EXTR_RPSale.csv
 year_windows: true
 first_year: 1990
-date_field: documentdate
+date_field: recorded_date
 date_format: {documentdate: mdy}
+prefix_date: {name: recorded_date, field: recordingnbr, fallback: documentdate}
+executed_on: documentdate
 uid: [excisetaxnbr, major, minor]
 doc_type:
   field: saleinstrument

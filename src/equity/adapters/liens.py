@@ -146,6 +146,8 @@ Config keys:
   book_type           with book: a constant label for the book series (e.g. DEED)
   instrument_number   deeds: field holding the recording number (instrument_number;
                       default the uid; a row with it blank keeps the uid)
+  executed_on         deeds: field holding the date the document itself bears (instrument
+                      executed_on), when date_field is the recording date
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
@@ -1543,12 +1545,14 @@ class LienAdapter(Adapter):
             book_type = _text(cfg.get("book_type")) if book else None
             number_field = cfg.get("instrument_number")
             number = (_text(first.get(number_field)) if number_field else None) or uid_raw
+            executed = _date(first.get(cfg["executed_on"])) if cfg.get("executed_on") else None
             yield ctx.source_record()
             yield ctx.fact(
                 "instrument", instrument_uid=uid, instrument_number=number, book_type=book_type,
                 book=book, page=page, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
-                recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
-                principal_amount=amount, max_secured_amount=None, maturity_date=None,
+                recorded_on=recorded, recorded_seq=None, executed_on=executed,
+                consideration=price, principal_amount=amount, max_secured_amount=None,
+                maturity_date=None,
                 amount_source="index" if amount is not None or price is not None else None,
                 legal_desc_raw=None,
             )  # fmt: skip
