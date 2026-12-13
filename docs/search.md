@@ -213,9 +213,9 @@ only that table, and never re-indexes the core tables.
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
-| `house_prices` | FHFA house price index by ZIP and tract | `--parcel`: `house_price_index` scales the value from its tax year to the latest index year, labelled an estimate |
+| `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
-| `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | `--parcel` for NY and CT, matched on the situs town name (`matched_on` says so) |
+| `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
 
 ## Forensic tracing
 
@@ -254,10 +254,12 @@ or C (same name in the state). Each row carries the court, case number, case typ
 the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
 first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
-(`enforce_until`, `lien_until`, days left to each, the statute); rows past the last day to
-enforce, and court judgments with a recorded satisfaction or vacatur, are hidden unless
-`--include-expired` (MCP `include_expired`) or MCP `include_satisfied`. `--as-of DATE` moves
-the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+(`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
+dropped (the buyer's answers Q4, Q10, Q14): rows past the last day to enforce, in
+bankruptcy, assigned or on a homestead are shown with the flag (`--hide-expired`, MCP
+`hide_expired`, leaves out the expired on request). Court judgments with a recorded
+satisfaction or vacatur stay off the list unless MCP `include_satisfied`. `--as-of DATE`
+moves the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
 
 ### Collect grade (A-F, DRAFT)
 
@@ -286,9 +288,11 @@ read; unknown means the fact is not collected yet, never that it is fine.
 | licensing | the action gate allows it | the gate blocks it | licensing not set (`config/action_gate.yaml`) |
 
 Grade: **F** when any check fails; otherwise the worse of the identity cap and the number of
-unknown checks (A none, B up to 2, C up to 5, else D). `--judgments` keeps A-D by default
-(`--collect-grades ABCDF` shows the failures too) and prints each row's grade, its failed
-checks and what is missing; `--judgment <ref>` prints the whole checklist; the MCP tools
+unknown checks (A none, B up to 2, C up to 5, else D). `--judgments` keeps every grade by
+default, F included, so a failed check is a flag on the lead; it leaves out only rows the
+record says are not a live money judgment (the money_judgment check fails, or the case was
+dismissed). `--collect-grades ABCD` keeps only the grades named. It prints each row's grade,
+its failed checks and what is missing; `--judgment <ref>` prints the whole checklist; the MCP tools
 carry `collect_grade`, `collect_checks` and `collect_missing`. Filling the unknowns is the
 data session's work (official records, assignments, tax certificates, dockets).
 
