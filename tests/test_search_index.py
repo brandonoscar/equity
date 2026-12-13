@@ -744,7 +744,7 @@ def test_supplements_load_by_their_own_version(lake: Path, tmp_path: Path) -> No
 
 
 def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
-    from equity.search import house_price_adjustment, show_parcel, town_assessment_ratio
+    from equity.search import show_parcel
 
     cat.execute(
         "INSERT INTO house_prices VALUES ('us.fhfa.hpi_zip5', 'zip5', '43215', 2020, "
@@ -757,16 +757,10 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     cat.execute("INSERT INTO assessment_ratios VALUES ('ny.orpts.residential_assessment_ratios',"
                 " 'ny_swis', '010100', 'TESTTOWN', 2024, 'residential',"
                 " 'residential_assessment_ratio', 85.71)")  # fmt: skip
-    hpi = house_price_adjustment(cat, "43215", 2020, 100000)
-    assert hpi is not None and (hpi["to_year"], hpi["factor"], hpi["adjusted_value"]) == (
-        2025, 1.3, 130000)  # fmt: skip
-    assert house_price_adjustment(cat, "43215", 2019, 100000) is None  # no index for the year
-    assert house_price_adjustment(cat, None, 2020, 100000) is None
-    ratio = town_assessment_ratio(cat, "ny.albany.parcels", "testtown", 2024)
-    assert ratio is not None and (ratio["ratio_pct"], ratio["matched_on"]) == (
-        85.71, "situs town name")  # fmt: skip
-    assert town_assessment_ratio(cat, "oh.franklin.parcels", "testtown", 2024) is None
     p = show_parcel(cat, "39049-010-1")[0]
+    # the index and the ratio stay reference rows; neither is applied to the parcel's value
+    # (the buyer's answers Q16: show a value as the source gives it)
+    assert "house_price_index" not in p and "assessment_ratio" not in p
     assert [d["status_raw"] for d in p["tax_delinquency"]] == ["certified"]
     assert [(v["appraised_land"], v["appraised_bldg"]) for v in p["value_parts"]] == [
         (40000, 140000)]  # fmt: skip

@@ -347,12 +347,17 @@ def test_court_judgments(court: Any) -> None:
     assert nobody == [(None, "no_owner_match", None)]
     # the statute dates ride on every row; the court-only filter; the sheet reads it too
     assert "enforce_until" in a and "lien_until" in a
-    # past the last day to enforce (FL: 20 years) a judgment is hidden unless asked for
+    # past the last day to enforce (FL: 20 years) a judgment is still a lead: shown, flagged
+    # (answers Q4, Q10, Q14: flag, never drop); hide_expired leaves it out on request
     late = date(2100, 1, 1)
-    assert not search.judgments(court, "FL", grades=("A",), as_of=late)
-    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late, include_expired=True,
-                                 collect_grades="ABCDF")  # fmt: skip
+    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late)
     assert [r["collect_grade"] for r in late_rows] == ["F"]  # past the window: a failed check
+    assert late_rows[0]["enforce_days_left"] < 0
+    assert {c["check"]: c["status"] for c in late_rows[0]["collect_checks"]}[
+        "enforce_window"
+    ] == "fail"
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late, hide_expired=True)
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late, collect_grades="ABCD")
     only = search.judgments(court, "FL", grades=("A",), kinds=("court_judgment",))
     assert [r["judgment_ref"] for r in only] == [f"{CIV}:c1"]
     from equity import collect
