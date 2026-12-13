@@ -366,6 +366,44 @@ def test_export_and_pull_round_trip(cat: duckdb.DuckDBPyConnection, tmp_path: Pa
     assert other.execute("SELECT count(*) FROM v_debtor_owner_candidates").fetchone() == (1,)
 
 
+def test_pull_adds_columns_the_export_carries(cat: duckdb.DuckDBPyConnection,
+                                              tmp_path: Path) -> None:  # fmt: skip
+    """An exported table whose Parquet has a column the local SCHEMA lacks (matcher output
+    such as m_bankruptcy_flags.person_name) still pulls, with the column added."""
+    import json
+
+    from equity.search_index import SHARE_PREFIX, export, pull
+
+    class MemStore:
+        def __init__(self) -> None:
+            self.objects: dict[str, bytes] = {}
+
+        def upload(self, key: str, data: bytes) -> None:
+            self.objects[key] = data
+
+        def download(self, key: str) -> bytes:
+            return self.objects[key]
+
+    store = MemStore()
+    export(cat, store, tmp_path / "exp", log=lambda _m: None)
+    manifest = json.loads(store.objects[f"{SHARE_PREFIX}/manifest.json"])
+    part = manifest["tables"]["names"][0]
+    key = f"{SHARE_PREFIX}/names/{part}"
+    src, out = tmp_path / "in.parquet", tmp_path / "out.parquet"
+    src.write_bytes(store.objects[key])
+    duckdb.execute(f"COPY (SELECT *, 'extra' AS person_name FROM read_parquet('{src}')) "
+                   f"TO '{out}' (FORMAT parquet)")  # fmt: skip
+    store.objects[key] = out.read_bytes()
+    pull(store, tmp_path / "pulled.duckdb", tmp_path / "pull", log=lambda _m: None)
+    other = connect(tmp_path / "pulled.duckdb", read_only=True)
+    row = other.execute("SELECT count(*) FILTER (WHERE person_name = 'extra') FROM names"
+                        ).fetchone()  # fmt: skip
+    assert row is not None and row[0] > 0
+    assert [h.ref for h in search(other, "john a smith")] == [
+        h.ref for h in search(cat, "john a smith")
+    ]
+
+
 def test_parcel_view_and_document_edges(cat: duckdb.DuckDBPyConnection) -> None:
     from equity.search import network, show_parcel
 
