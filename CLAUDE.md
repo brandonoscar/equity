@@ -64,6 +64,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Find leads in <state> with <criteria>" | skill `lead-scan` (shortlist), then the saved workflow `verify-leads` for many leads at once |
 | "What's on parcel <id>?" | skill `parcel-dossier` |
 | "Title report on <parcel>" (optionally as of a date) | `uv run python -m equity.title_report <parcel> [--as-of YYYY-MM-DD]` (writes `data/derived/title_reports/`) |
+| "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited (writes `data/derived/claim_packages/`) |
 | "Write SQL for ..." | skill `ontology-sql` |
 | "Build / refresh / share the index" | skill `search-index-ops` |
 | "Score / rank <lead> for recovery" | `uv run python -m equity.facts <lead_id>` (fact sheet), then skill `score-rubric` |
