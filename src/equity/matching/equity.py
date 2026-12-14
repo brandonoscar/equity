@@ -5,7 +5,10 @@ on the same connection. Recorder sources (ACRIS) give mortgages, satisfactions a
 their lots and parties. Only a recorded release closes a mortgage (decision 2026-12-01,
 replacing the 2026-11-22 payoff and sale rules), matched to it in one of two ways:
 
-  released_ref      a release instrument cites it (instrument_ref 'releases')
+  released_ref      a release instrument cites it (instrument_ref 'releases', or a
+                    citation by recording number or book/page that equity.matching.citations
+                    resolves to it: ACRIS CRFN and reel/page references, Florida OR releases
+                    whose legal column names the mortgage's clerk number or book and page)
   released_parties  a release that cites nothing, recorded on the same lot on or after it,
                     names one of its borrowers (same name_key; a key needs at least two
                     words). Each such release closes one mortgage only: the latest one
@@ -40,6 +43,14 @@ from pathlib import Path
 import duckdb
 
 RELEASE_RULES = ("released_ref", "released_parties")
+# Lake columns equity.matching.citations reads (instrument numbers, books and pages, release
+# legal text, and the data issues holding unresolved references).
+CITE_INST = {"source_id": "VARCHAR", "instrument_uid": "VARCHAR", "source_record_id": "VARCHAR",
+             "doc_type": "VARCHAR", "instrument_number": "VARCHAR", "book": "VARCHAR",
+             "page": "VARCHAR", "jurisdiction": "VARCHAR", "recorded_on": "DATE",
+             "legal_desc_raw": "VARCHAR"}  # fmt: skip
+CITE_ISSUE = {"source_id": "VARCHAR", "source_record_id": "VARCHAR", "issue_code": "VARCHAR",
+              "detail": "VARCHAR"}  # fmt: skip
 
 
 def attach(
@@ -53,6 +64,8 @@ def attach(
     _view(con, "m_ip", lake, sources, "instrument_party")
     _view(con, "m_party", lake, sources, "party")
     _view(con, "m_ref", lake, sources, "instrument_ref")
+    _view(con, "m_cite_inst", lake, sources, "instrument", CITE_INST)
+    _view(con, "m_issue", lake, sources, "data_issue", CITE_ISSUE)
 
 
 SQL = """
@@ -77,7 +90,9 @@ WHERE ip.role IN ('borrower', 'grantee')
   AND name_words(name_key(p.raw_name)) >= 2;
 CREATE TEMP TABLE cited AS
 SELECT DISTINCT r.to_uid AS mortgage_uid, r.from_uid AS release_uid
-FROM m_ref r WHERE r.ref_type = 'releases';
+FROM m_ref r WHERE r.ref_type = 'releases'
+UNION
+SELECT to_uid, from_uid FROM citation_refs WHERE ref_type = 'releases';
 -- A release that cites nothing closes the latest earlier mortgage on its lot that shares a
 -- borrower name and that no release cites: one mortgage per release.
 CREATE TEMP TABLE party_release AS
@@ -148,7 +163,10 @@ LEFT JOIN debtor_checked c USING (debtor_party_id);
 def compute(
     con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str], link_sources: list[str]
 ) -> None:
+    from equity.matching import citations
+
     attach(con, lake, sources, link_sources)
+    citations.resolve(con, "m_cite_inst", "m_issue", "citation_refs")
     con.execute(SQL)
 
 
@@ -159,8 +177,11 @@ def summary(con: duckdb.DuckDBPyConnection) -> dict[str, object]:
         "SELECT count(*) FILTER (WHERE equity_est > 0), round(sum(equity_est) FILTER ("
         "WHERE equity_est > 0), 2) FROM debtor_summary WHERE has_auto"
     ).fetchone()
+    from equity.matching import citations
+
     return {
         "mortgage_lots_by_status": by_status,
+        "release_citations": citations.stats(con, "citation_refs"),
         "debtors_auto_with_positive_equity": row[0] if row else 0,
         "equity_est_auto_positive": row[1] if row else None,
     }

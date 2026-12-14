@@ -196,7 +196,12 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
   makes `equity_est` NULL (`principal_unknown`). Counties without recorder data get no row:
-  senior debt there is unknown, not zero.
+  senior debt there is unknown, not zero. `instrument_refs` also holds the releases a source
+  cites only by recording number or book/page, resolved at index time to exactly one
+  instrument of the same source (`equity.matching.citations`: ACRIS CRFN and reel/page
+  references, Florida OR releases whose legal column is a clerk number or OR book and page);
+  the matcher pairs them the same way. A changed rule needs those sources re-indexed
+  (`build --only <source ids> --force`).
 
 ## Supplements: lake tables beside the core
 

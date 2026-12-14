@@ -536,6 +536,76 @@ def test_net_equity_pairs_mortgages_with_releases(rich: duckdb.DuckDBPyConnectio
                         ).fetchone() == (0,)  # fmt: skip
 
 
+def test_releases_cited_by_number_or_book_page_join_instrument_refs(
+    lake: Path, tmp_path: Path
+) -> None:
+    """equity.matching.citations runs per source at index time: a release that cites its
+    mortgage only by clerk number, book/page or an ACRIS CRFN gets an instrument_refs row, so
+    parcel_equity and the lien stack read it as released (same rule as the matcher)."""
+    r = "oh.franklin.recorder"
+
+    def inst(uid: str, doc: str, on: str, amount: float | None, number: str,
+             book: str | None = None, page: str | None = None,
+             legal: str | None = None) -> dict[str, Any]:  # fmt: skip
+        return {"instrument_uid": uid, "doc_type": doc, "doc_type_raw": doc[:3],
+                "recorded_on": on, "principal_amount": amount, "instrument_number": number,
+                "book": book, "page": page, "jurisdiction": "39049", "legal_desc_raw": legal,
+                "source_record_id": f"rec_{uid}", "source_id": r,
+                "superseded_at": None}  # fmt: skip
+
+    docs = [
+        inst("m_clk", "MORTGAGE", "2010-01-01", 10000.0, "0004711"),
+        inst("m_bp", "MORTGAGE", "2011-01-01", 20000.0, "5001", "77", "12"),
+        inst("m_crfn", "MORTGAGE", "2012-01-01", 30000.0, "2012000000042"),
+        inst("m_open", "MORTGAGE", "2013-01-01", 40000.0, "700"),
+        inst("m_cited", "MORTGAGE", "2014-01-01", 50000.0, "800"),
+        inst("s_clk", "RELEASE", "2016-01-01", None, "6001", legal="CLERK # 4711"),
+        inst("s_bp", "RELEASE", "2016-01-01", None, "6002", legal="OR BK 077 PG 12-14"),
+        inst("s_words", "RELEASE", "2016-01-01", None, "6003",
+             legal="CLK# 700 L 1 B 2 TEST SUBDIVISION"),
+        inst("s_issue", "RELEASE", "2016-01-01", None, "6004"),
+        inst("s_ref", "RELEASE", "2016-01-01", None, "6005", legal="CLK# 800"),
+    ]  # fmt: skip
+    _write(lake, r, "instrument", docs)
+    _write(lake, r, "instrument_parcel", [
+        {"instrument_uid": d["instrument_uid"], "parcel_uid": "39049-010-1",
+         "method": "index_parcel_id", "source_id": r, "superseded_at": None} for d in docs
+    ])  # fmt: skip
+    _write(lake, r, "instrument_ref", [  # the adapter's own reference: not added twice
+        {"from_uid": "s_ref", "to_uid": "m_cited", "ref_type": "releases", "source_id": r,
+         "superseded_at": None},
+    ])  # fmt: skip
+    _write(lake, r, "data_issue", [
+        {"source_id": r, "source_record_id": "rec_s_issue", "issue_code": "unresolved_reference",
+         "detail": json.dumps({"ref_type": "releases", "crfns": ["2012000000042"],
+                               "reels": []}), "superseded_at": None},
+        {"source_id": r, "source_record_id": "rec_s_words", "issue_code": "unknown_doc_code",
+         "detail": json.dumps({"ref_type": "releases", "crfns": ["700"], "reels": []}),
+         "superseded_at": None},
+    ])  # fmt: skip
+    _finish(lake, r, {"instrument": len(docs)})
+    want = [(r, "s_clk", "m_clk", "releases"), (r, "s_bp", "m_bp", "releases"),
+            (r, "s_issue", "m_crfn", "releases"), (r, "s_ref", "m_cited", "releases")]  # fmt: skip
+    refs = f"SELECT * FROM instrument_refs WHERE source_id = '{r}' ORDER BY ALL"
+    serial = connect(tmp_path / "a.duckdb")
+    build(serial, FileSource(lake), log=lambda _m: None)
+    assert serial.execute(refs).fetchall() == sorted(want)
+    rows = json.loads(serial.execute("SELECT rows FROM sources WHERE source_id = ?", [r]
+                                     ).fetchone()[0])  # type: ignore[index]  # fmt: skip
+    assert (rows["release_citations"], rows["instrument_refs"]) == (3, 4)
+    # A rebuild replaces the source's rows: nothing is added twice.
+    build(serial, FileSource(lake), only=[r], force=True, log=lambda _m: None)
+    assert serial.execute(refs).fetchall() == sorted(want)
+    # The parallel build reads a fetched copy of the needed columns (extract): same rows.
+    par = connect(tmp_path / "b.duckdb")
+    build(par, FileSource(lake), log=lambda _m: None, workers=2,
+          scratch=tmp_path / "scratch")  # fmt: skip
+    assert par.execute(refs).fetchall() == sorted(want)
+    eq = serial.execute("SELECT mortgages, open_mortgages, open_principal FROM v_parcel_equity "
+                        "WHERE parcel_uid = '39049-010-1'").fetchone()  # fmt: skip
+    assert eq == (5, 1, 40000.0)  # only m_open: s_words' text is more than a citation
+
+
 def test_owners_as_of_a_date_and_value_history(rich: duckdb.DuckDBPyConnection) -> None:
     from datetime import date
 

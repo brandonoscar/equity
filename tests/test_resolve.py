@@ -309,6 +309,146 @@ def test_lien_status_prefers_record_coverage_and_flags_early_releases(
     assert result["lien_status_release_problems"] == 1
 
 
+def _cite_tables(con: duckdb.DuckDBPyConnection, inst: list[tuple[Any, ...]],
+                 issues: list[tuple[str, str, dict[str, Any]]]) -> None:  # fmt: skip
+    """ci (instruments) and cx (data issues) for equity.matching.citations."""
+    con.execute("CREATE TABLE ci (source_id VARCHAR, instrument_uid VARCHAR, "
+                "source_record_id VARCHAR, doc_type VARCHAR, instrument_number VARCHAR, "
+                "book VARCHAR, page VARCHAR, jurisdiction VARCHAR, recorded_on DATE, "
+                "legal_desc_raw VARCHAR)")  # fmt: skip
+    for row in inst:  # uid, doc_type, number, book, page, jurisdiction, recorded_on, legal
+        uid, *rest = row
+        con.execute("INSERT INTO ci VALUES ('zz.or', ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    [uid, f"rec_{uid}", *rest])  # fmt: skip
+    con.execute("CREATE TABLE cx (source_id VARCHAR, source_record_id VARCHAR, "
+                "issue_code VARCHAR, detail VARCHAR)")  # fmt: skip
+    for uid, code, detail in issues:
+        con.execute("INSERT INTO cx VALUES ('zz.or', ?, ?, ?)",
+                    [f"rec_{uid}", code, json.dumps(detail)])  # fmt: skip
+
+
+def test_release_citations_resolve_to_exactly_one_instrument() -> None:
+    from equity.matching import citations
+
+    con = duckdb.connect()
+    reel = {"year": 1998, "borough": 4, "reel": 4920, "page": 1063}
+    _cite_tables(con, [
+        # targets
+        ("m_num", "MORTGAGE", "0463119", None, None, "J1", "2010-01-01", None),
+        ("m_bp", "MORTGAGE", "5", "1077", "1424", "J1", "2011-01-01", None),
+        ("m_inst", "MORTGAGE", "2020438875", None, None, "J1", "2012-01-01", None),
+        ("m_twin_a", "MORTGAGE", "77", None, None, "J1", "2013-01-01", None),
+        ("m_twin_b", "MORTGAGE", "77", None, None, "J1", "2013-01-02", None),
+        ("m_elsewhere", "MORTGAGE", "88", "9", "9", "J2", "2013-01-01", None),
+        ("m_crfn", "MORTGAGE", "2013000000042", None, None, "J2", "2013-01-01", None),
+        ("m_reel", "MORTGAGE", "x1", "4920", "1063", "36081", "1998-03-01", None),
+        ("m_reel_90", "MORTGAGE", "x2", "4920", "1063", "36081", "1990-03-01", None),
+        ("m_lien", "STATUTORY_LIEN", "31", "40", "41", "J1", "2014-01-01", None),
+        # releases citing them
+        ("s_clerk", "RELEASE", "900001", None, None, "J1", "2020-01-01", "CLERK # 463119"),
+        ("s_bp", "RELEASE", "900002", None, None, "J1", "2020-01-01", "or  01077 pg 1424-1426"),
+        ("s_inst", "RELEASE", "900003", None, None, "J1", "2020-01-01",
+         "INSTRUMENT NO.: 2020438875"),
+        ("s_two", "RELEASE", "900004", None, None, "J1", "2020-01-01", "BK 40/PG 41 & CLK #9"),
+        ("s_twin", "RELEASE", "900005", None, None, "J1", "2020-01-01", "CLK# 77"),
+        ("s_other_county", "RELEASE", "900006", None, None, "J1", "2020-01-01", "OR 9 PG 9"),
+        ("s_words", "RELEASE", "900007", None, None, "J1", "2020-01-01", "OR BK 1077 PG 1424 ETC"),
+        ("s_lot", "RELEASE", "900008", None, None, "J1", "2020-01-01", "L 1 B 2 TEST SUBDIVISION"),
+        ("s_far", "RELEASE", "900009", None, None, "J1", "2020-01-01", "OR 5 PG 5"),
+        ("s_self", "RELEASE", "900010", None, None, "J1", "2020-01-01", "CLK# 900010"),
+        ("p_part", "PARTIAL_RELEASE", "900011", None, None, "J1", "2020-01-01", "CLK# 463119"),
+        ("s_acris", "RELEASE", "900012", None, None, "J9", "2020-01-01", None),
+        ("s_acris_bad", "RELEASE", "900013", None, None, "J9", "2020-01-01", None),
+        ("a_assign", "ASSIGNMENT", "900014", None, None, "J9", "2020-01-01", None),
+    ], [
+        ("s_acris", "unresolved_reference",
+         {"ref_type": "releases", "crfns": ["2013000000042", "0000000000000"], "reels": [reel]}),
+        ("s_acris_bad", "unresolved_reference", {"ref_type": "releases", "crfns": [], "reels": [
+            reel | {"year": 1999}, reel | {"year": 0}, reel | {"borough": 9}]}),
+        ("a_assign", "unresolved_reference", {"ref_type": "assigns", "crfns": ["2013000000042"],
+                                              "reels": []}),
+        ("s_acris", "unknown_doc_code", {"ref_type": "releases", "crfns": ["x1"], "reels": []}),
+    ])  # fmt: skip
+    citations.resolve(con, "ci", "cx", "refs")
+    got = sorted(con.execute("SELECT from_uid, to_uid, ref_type, method FROM refs").fetchall())
+    assert got == [
+        ("s_acris", "m_crfn", "releases", "reference_crfn"),  # a CRFN is unique city-wide
+        ("s_acris", "m_reel", "releases", "reference_reel_page"),  # the 1998 reel, not 1990's
+        ("s_bp", "m_bp", "releases", "legal_book_page"),  # zeros, case, spaces, page range
+        ("s_clerk", "m_num", "releases", "legal_instrument_number"),  # 0463119 = 463119
+        ("s_inst", "m_inst", "releases", "legal_instrument_number"),
+        ("s_two", "m_lien", "releases", "legal_book_page"),  # any cited instrument, not only
+    ]  # mortgages; CLK #9 matches nothing  # fmt: skip
+    # Not resolved: two instruments numbered 77 (ambiguous), a book/page in another
+    # jurisdiction, text that is more than citations (ETC, a lot and block), a citation outside
+    # the data, a release citing itself, a partial release, a reel of another year or with no
+    # year or an unknown borough, an assignment's reference, and an issue of another kind.
+    assert citations.stats(con, "refs") == {
+        "legal_book_page": {"citations": 4, "resolved": 2, "ambiguous": 0, "not_in_data": 2},
+        "legal_instrument_number": {"citations": 5, "resolved": 2, "ambiguous": 1,
+                                    "not_in_data": 2},
+        "reference_crfn": {"citations": 1, "resolved": 1, "ambiguous": 0, "not_in_data": 0},
+        "reference_reel_page": {"citations": 2, "resolved": 1, "ambiguous": 0, "not_in_data": 1},
+    }  # fmt: skip
+
+
+def test_releases_cited_by_number_or_book_page_close_mortgages(lake: Path, tmp_path: Path) -> None:
+    _recorder(lake)
+    r = lake / "zz.recorder"
+    docs = [  # uid, doc_type, recorded_on, amount, number, book, page, jurisdiction, legal
+        ("m_clk", "MORTGAGE", "2011-01-01", 10000.0, "0004711", None, None, "zz", None),
+        ("m_bp", "MORTGAGE", "2012-01-01", 20000.0, "5001", "77", "12", "zz", None),
+        ("m_crfn", "MORTGAGE", "2013-01-01", 30000.0, "2013000000042", None, None, "zz", None),
+        ("m_reel", "MORTGAGE", "1998-03-01", 40000.0, "5003", "4920", "1063", "36081", None),
+        ("m_stays", "MORTGAGE", "2014-01-01", 50000.0, "700", None, None, "zz", None),
+        ("s_clk", "RELEASE", "2016-01-01", None, "6001", None, None, "zz", "CLERK # 4711"),
+        ("s_bp", "RELEASE", "2016-01-01", None, "6002", None, None, "zz", "OR BK 077 PG 12-14"),
+        ("s_words", "RELEASE", "2016-01-01", None, "6003", None, None, "zz",
+         "CLK# 700 L 1 B 2 TEST SUBDIVISION"),
+        ("p_cites", "PARTIAL_RELEASE", "2016-01-01", None, "6004", None, None, "zz", "CLK# 700"),
+        ("s_issue", "RELEASE", "2016-01-01", None, "6005", None, None, "zz", None),
+    ]  # fmt: skip
+    _write(r / "instrument" / "1.parquet", [
+        {"instrument_uid": u, "source_id": "zz.recorder", "doc_type": t, "recorded_on": d,
+         "principal_amount": a, "instrument_number": n, "book": b, "page": pg,
+         "jurisdiction": j, "legal_desc_raw": legal, "source_record_id": f"rec_{u}"}
+        for u, t, d, a, n, b, pg, j, legal in docs])  # fmt: skip
+    _write(r / "instrument_parcel" / "1.parquet",
+           [{"instrument_uid": u, "parcel_uid": "p1"} for u, *_ in docs])  # fmt: skip
+    _write(r / "data_issue" / "0.parquet", [
+        {"source_id": "zz.recorder", "source_record_id": "rec_s_issue",
+         "issue_code": "unresolved_reference",
+         "detail": json.dumps({"ref_type": "releases", "crfns": ["2013000000042"],
+                               "reels": [{"year": 1998, "borough": 4, "reel": 4920,
+                                          "page": 1063}]})}])  # fmt: skip
+    out = tmp_path / "out"
+    result = run(lake, out, ["zz.debts"], ["zz.parcels"], ["zz.recorder"])
+    con = duckdb.connect()
+    status = dict(
+        con.execute(
+            f"SELECT instrument_uid, status FROM '{out.as_posix()}/mortgage_status.parquet' "
+            "WHERE instrument_uid IN ('m_clk', 'm_bp', 'm_crfn', 'm_reel', 'm_stays')"
+        ).fetchall()
+    )
+    assert status == {"m_clk": "released_ref", "m_bp": "released_ref", "m_crfn": "released_ref",
+                      "m_reel": "released_ref", "m_stays": "open"}  # fmt: skip
+    lien = _lien_status(out)
+    assert lien["m_clk"][2:4] == ("release_matched", "s_clk")
+    assert lien["m_reel"][2:5] == ("release_matched", "s_issue", False)
+    row = con.execute(
+        "SELECT open_mortgages, open_mortgage_amount, equity_est "
+        f"FROM '{out.as_posix()}/debtor_summary.parquet' WHERE debtor_party_id = 'd1'"
+    ).fetchone()
+    assert row == (5, 420000.0, 80000.0)  # the four before, and m_stays
+    assert result["release_citations"] == {
+        "legal_book_page": {"citations": 1, "resolved": 1, "ambiguous": 0, "not_in_data": 0},
+        "legal_instrument_number": {"citations": 1, "resolved": 1, "ambiguous": 0,
+                                    "not_in_data": 0},
+        "reference_crfn": {"citations": 1, "resolved": 1, "ambiguous": 0, "not_in_data": 0},
+        "reference_reel_page": {"citations": 1, "resolved": 1, "ambiguous": 0, "not_in_data": 0},
+    }  # fmt: skip
+
+
 def test_condo_unit_mortgages_count_only_for_their_borrower(lake: Path, tmp_path: Path) -> None:
     _recorder(lake)
     r = lake / "zz.recorder"

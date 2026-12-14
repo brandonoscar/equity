@@ -419,8 +419,9 @@ class AcrisAdapter(Adapter):
         issue: Any,
     ) -> Iterator[NormalizedRow]:
         """References that name the earlier document_id become instrument_ref rows. Ones that
-        cite only a CRFN or a reel/page are kept as an `unresolved_reference` data_issue, for a
-        later linking step that joins them to instrument.instrument_number / book / page."""
+        cite only a CRFN or a reel/page are kept as an `unresolved_reference` data_issue;
+        equity.matching.citations joins the 'releases' ones to instrument.instrument_number /
+        book / page when the matcher runs and when the search index is built."""
         if spec.ref_type is None:
             return
         field = self.family.ref_doc_field

@@ -53,6 +53,7 @@ import duckdb
 import yaml
 
 from equity import legal_desc
+from equity.matching import citations
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -494,7 +495,7 @@ LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "addres
                "instrument_party",
     "instrument_parcel",
     "instrument_ref", "court_case", "case_party", "judgment", "business",
-               "business_role")  # fmt: skip
+               "business_role", "data_issue")  # fmt: skip
 
 
 # Legal-form words org_key drops (with STOP), so a registry name and a deed party compare.
@@ -1175,6 +1176,11 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
         counts[table] = int(con.execute(
             f"SELECT count(*) FROM {table} WHERE source_id = ?", [source_id]  # noqa: S608
         ).fetchone()[0])  # type: ignore[index]  # fmt: skip
+    if n_cited := index_release_citations(con, source, source_id):
+        counts["release_citations"] = n_cited
+        counts["instrument_refs"] = int(con.execute(
+            "SELECT count(*) FROM instrument_refs WHERE source_id = ?", [source_id]
+        ).fetchone()[0])  # type: ignore[index]  # fmt: skip
     files = source.files(source_id, "parcel_assessment")
     if files:
         have = _columns(con, files)
@@ -1227,6 +1233,68 @@ def index_source(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) ->
     return counts
 
 
+# Instrument columns equity.matching.citations reads, beyond the ones indexed.
+CITE_COLUMNS = ("instrument_number", "book", "page", "jurisdiction", "source_record_id",
+                "legal_desc_raw")  # fmt: skip
+
+
+def index_release_citations(con: duckdb.DuckDBPyConnection, source: Any, source_id: str) -> int:
+    """Add to instrument_refs the releases this source cites by recording number or book/page
+    (equity.matching.citations: ACRIS CRFN and reel/page references, Florida OR legal-column
+    citations), so every reader of instrument_refs pairs them as the matcher does. Rows
+    already there are not repeated. Returns the rows added."""
+    files = source.files(source_id, "instrument")
+    if not files:
+        return 0
+    have = _columns(con, files)
+    if "doc_type" not in have or not {"instrument_number", "book", "legal_desc_raw"} & have:
+        return 0
+    issue_files = source.files(source_id, "data_issue")
+    issue_have = _columns(con, issue_files) if issue_files else set()
+    if {"source_id", "source_record_id", "issue_code", "detail"} <= issue_have:
+        current = " AND superseded_at IS NULL" if "superseded_at" in issue_have else ""
+        con.execute("CREATE OR REPLACE TEMP TABLE ci_issue AS "  # noqa: S608
+                    "SELECT source_id, source_record_id, issue_code, CAST(detail AS VARCHAR) "
+                    "AS detail FROM read_parquet(?, union_by_name = true) "
+                    f"WHERE issue_code = 'unresolved_reference'{current}",
+                    [issue_files])  # fmt: skip
+    else:
+        con.execute("CREATE OR REPLACE TEMP TABLE ci_issue (source_id VARCHAR, "
+                    "source_record_id VARCHAR, issue_code VARCHAR, detail VARCHAR)")  # fmt: skip
+    # Only a release cites (a legal-column citation) or holds an unresolved reference: a
+    # source with neither has nothing to resolve, and its instruments are not read again.
+    no_issue = not con.execute("SELECT 1 FROM ci_issue LIMIT 1").fetchone()
+    release = "SELECT 1 FROM read_parquet(?, union_by_name = true) WHERE doc_type = 'RELEASE'"
+    no_release = not con.execute(f"{release} LIMIT 1", [files]).fetchone()
+    if no_issue and no_release:
+        con.execute("DROP TABLE ci_issue")
+        return 0
+    cols = dict.fromkeys(("source_id", "instrument_uid", "source_record_id", "doc_type",
+                          "recorded_on", *CITE_COLUMNS))  # fmt: skip
+    select = ", ".join(
+        (RELEASE_LEGAL if c == "legal_desc_raw" else c)
+        if c in have
+        else f"NULL::{'DATE' if c == 'recorded_on' else 'VARCHAR'} AS {c}"
+        for c in cols
+    )
+    current = " WHERE superseded_at IS NULL" if "superseded_at" in have else ""
+    con.execute(f"CREATE OR REPLACE TEMP TABLE ci_inst AS SELECT {select} "  # noqa: S608
+                f"FROM read_parquet(?, union_by_name = true){current}", [files])  # fmt: skip
+    try:
+        citations.resolve(con, "ci_inst", "ci_issue", "ci_refs")
+        added = con.execute("""
+            INSERT INTO instrument_refs
+            SELECT c.source_id, c.from_uid, c.to_uid, c.ref_type FROM ci_refs c
+            ANTI JOIN (SELECT from_uid, to_uid, ref_type FROM instrument_refs
+                       WHERE source_id = $sid) r USING (from_uid, to_uid, ref_type)
+            WHERE c.source_id = $sid
+        """, {"sid": source_id}).fetchone()  # fmt: skip
+    finally:
+        for t in ("ci_inst", "ci_issue", "ci_refs", "ci_refs_stats"):
+            con.execute(f"DROP TABLE IF EXISTS {t}")
+    return int(added[0]) if added else 0
+
+
 # word_edits rows for a set of words: (the word, the word) and (word minus one letter, word),
 # alphabetic words of 4+ letters (shorter ones have too many one-edit neighbours to help).
 EDITS_SQL = """
@@ -1255,7 +1323,8 @@ NEEDED: dict[str, set[str]] = {
                           "assessed_value", "homestead", "valid_from", "superseded_at"},
     "address": {"address_id", "line1", "city", "state", "zip5"},
     "instrument": {"source_id", "instrument_uid", "doc_type", "doc_type_raw", "recorded_on",
-                   "principal_amount", "max_secured_amount", "consideration", "superseded_at"},
+                   "principal_amount", "max_secured_amount", "consideration", "superseded_at",
+                   *CITE_COLUMNS},
     "instrument_party": {"source_id", "instrument_uid", "party_id", "role", "superseded_at"},
     "instrument_parcel": {"source_id", "instrument_uid", "parcel_uid", "method", "superseded_at"},
     "instrument_ref": {"source_id", "from_uid", "to_uid", "ref_type", "superseded_at"},
@@ -1267,7 +1336,14 @@ NEEDED: dict[str, set[str]] = {
     "business": {"source_id", "sos_id", "name", "org_form", "status", "formed_on",
                  "superseded_at"},
     "business_role": {"source_id", "sos_id", "party_id", "role", "title", "superseded_at"},
+    "data_issue": {"source_id", "source_record_id", "issue_code", "detail", "superseded_at"},
 }  # fmt: skip
+# Column SQL and row filters extract() applies, so the fetched copy holds only what the index
+# reads: legal text of releases only (equity.matching.citations reads nothing else), and only
+# the data issues that hold an unresolved reference.
+RELEASE_LEGAL = "CASE WHEN doc_type = 'RELEASE' THEN legal_desc_raw END AS legal_desc_raw"
+EXTRACT_COLUMNS = {"instrument": {"legal_desc_raw": RELEASE_LEGAL}}
+EXTRACT_WHERE = {"data_issue": "issue_code = 'unresolved_reference'"}
 
 
 def extract(source: Any, source_id: str, out: Path, remote: bool = False) -> FileSource:
@@ -1281,10 +1357,14 @@ def extract(source: Any, source_id: str, out: Path, remote: bool = False) -> Fil
         files = source.files(source_id, table)
         if not files:
             continue
-        cols = sorted(NEEDED[table] & _columns(con, files))
+        have = _columns(con, files)
+        cols = sorted(NEEDED[table] & have)
+        exprs = EXTRACT_COLUMNS.get(table, {})
+        select = ", ".join(exprs[c] if c in exprs and "doc_type" in have else c for c in cols)
+        where = f" WHERE {EXTRACT_WHERE[table]}" if table in EXTRACT_WHERE else ""
         (dest / table).mkdir(parents=True, exist_ok=True)
         part = dest / table / "00000.parquet"
-        con.execute(f"COPY (SELECT {', '.join(cols)} FROM read_parquet(?, union_by_name = true)) "  # noqa: S608
+        con.execute(f"COPY (SELECT {select} FROM read_parquet(?, union_by_name = true){where}) "  # noqa: S608
                     f"TO '{part}' (FORMAT parquet, COMPRESSION zstd)", [files])  # fmt: skip
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "_counts.json").write_text("{}")
