@@ -1,0 +1,41 @@
+source_id: ut.iron.parcels
+state: UT
+# Iron County (UT) tax roll table 'FABRIC.Tyler_DB' (table 44 of the County's Plat_Map/
+# Gradient_Parcels map service; layer 42 'Tax Parcels' is the parcel fabric joined to it)
+# (53,215 rows on 2026-12-14, every row with a Name; Year 2026 on every row): owner name(s),
+# owner mailing address, situs street, market land / improvement values, taxable value and the
+# recorder book-page of the vesting document. One row per parcel (one Parcel repeats once):
+# the lowest OBJECTID wins.
+# Name lists every owner in one field, separated by ';;;' (27,230 rows hold more than one
+# owner); it is kept as given, as ut.salt_lake.parcels keeps 'A; B'. No Name holds a care-of.
+# InCareOf (2,708 rows, care-of names) is not mapped. PO (362 rows) is a second mailing line:
+# PO boxes, street lines and units, with 7 care-of lines in 362.
+layer_url: https://gis.ironcounty.net/server/rest/services/Plat_Map/Gradient_Parcels/MapServer/44
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5      # robots.txt answers 404 (no Crawl-delay)
+county: {constant: "021"}
+fields:
+  parcel_id: Parcel      # 'A-0002-0001-0000'; Account is the tax account number
+  owner1: Name
+  mail_line1: Mailing_Address
+  mail_line2: PO
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  situs_line1: Situs     # street line only (29,570 rows); no '0' house numbers seen
+  situs_state: {const: UT}
+  land_value: MV_Land
+  bldg_value: MV_Improvements
+  assessed_value: Taxable
+  tax_year: Year
+  deed_ref: Book_Page    # 'B: 1261 P: 1115' (38,617 rows)
+deed_ref_pattern: "^B:\\s*(?P<book>\\d+)\\s+P:\\s*(?P<page>\\d+)$"
+extra_pii: [InCareOf]
+value_basis: "MV_Land / MV_Improvements = County Assessor market value of land and improvements for Year (2026 on every row on 2026-12-14; min = max = 2026); the layer has no total market value field, so total_value is not mapped. assessed_value is Taxable: market value less Utah's 45% primary-residential exemption (Utah Code 59-2-103), never above MV_Land + MV_Improvements on sampled rows. Total_Taxes / Balance_Due and the per-account ';;;' lists (AC_Multi, AC_MV_Multi, AC_TV_Multi) are not mapped. Book_Page is the recorder book and page of the vesting document, written on the owner rows; Entry (its recorder entry number) has no recording date in the layer, so no instrument is written. No land use, zoning (ZONEDES is on layer 42) or homestead fields."
+terms:
+  url: https://gis.ironcounty.net/server/rest/services/Plat_Map/Gradient_Parcels/MapServer/44
+  summary: "Iron County, Utah public ArcGIS MapServer 'Plat_Map/Gradient_Parcels' (document title 'Online Parcels') on the County's own server, no login, token or fee. No copyright, license, resale, mailing-list or use-constraint text on the service, layer 42 or table 44 (read 2026-12-14). The County's AGOL 'PARCEL LOCATOR' app carries only a disclaimer: 'The data contained herein is for general display purposes only and may not be entirely accurate. No liability is assumed as to the accuracy of the data delineated hereon. Any corrections should be directed to the Iron County Information Systems Department or Iron County GIS.' gis.ironcounty.net/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

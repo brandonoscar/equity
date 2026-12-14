@@ -1,0 +1,42 @@
+source_id: ut.washington.parcels
+state: UT
+# Washington County (UT) 'ParcelOwners' map service, layer 0 'Parcels', on the County's own
+# ArcGIS server (131,293 rows on 2026-12-14; owner name on 120,668 and TAX_ID on 120,675, the
+# rest being road, water and other shapes with no tax account): owner name(s), owner mailing
+# address and situs address. No values, tax year, land use or zoning in the layer.
+# Many TAX_IDs repeat (at least 1,999 of them, up to 147 rows each: multipart, condo and
+# common-area shapes): the lowest OBJECTID wins.
+# The owner name is in FIELD5, not LABEL_NAME. Compared on sampled rows (names masked) on
+# 2026-12-14: both are filled on the same rows; they are identical on about 70%; on every row
+# where they differ (575 of 2,000), FIELD5 is longer and LABEL_NAME is the mailing-label form,
+# the first owner shortened and followed by 'ET AL' (same first word), while FIELD5 holds the
+# full owner text (all owners, trust names and dates; up to about 500 characters). So owner1 is
+# FIELD5 (all owners on one line, as ut.salt_lake.parcels own_name) and LABEL_NAME is not mapped.
+# FIELD6 / FIELD7 / FIELD8 / FIELD9 / FIELD10 are the mailing street, second line (861 rows:
+# PO boxes, units, a few words; 1 care-of in 861), city, state and ZIP; FIELD11 is a country
+# (58 rows, not mapped).
+layer_url: https://agisprodvm.washco.utah.gov/arcgis/rest/services/ParcelOwners/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5      # robots.txt answers 404 (no Crawl-delay)
+county: {constant: "053"}
+fields:
+  parcel_id: TAX_ID      # 'SG-SJP-13'; ACCOUNTFULL ('0386881') is the tax account
+  owner1: FIELD5
+  mail_line1: FIELD6
+  mail_line2: FIELD7
+  mail_city: FIELD8
+  mail_state: FIELD9
+  mail_zip: FIELD10      # '84770' or '84770-1234'
+  situs_line1: FULLADDR  # street line ('1234 E ST JAMES LN'); no '0' house numbers seen
+  situs_city: CITY
+  situs_state: STATE
+  situs_zip: ZIPCODE
+extra_pii: [LABEL_NAME]
+value_basis: "The layer has no value, tax-year, land-use, zoning or homestead fields; no assessment facts are emitted. OWNER_TYPE is a coded ownership class (domain: 5 = Privately Owned, 3 = State of Utah, 2 = Bureau of Land Management, ...) and is not mapped, since the code alone is not the text the other configs carry. DEDICATED holds the recorder entry number of the vesting document (e.g. 20070041684, year first) but the layer has no recording date, so no instrument is written. LABEL_NAME (first owner + 'ET AL'), FIELD11 (country) and DED_NAME / NOTES are not mapped."
+terms:
+  url: https://agisprodvm.washco.utah.gov/arcgis/rest/services/ParcelOwners/MapServer
+  summary: "Washington County, Utah public ArcGIS MapServer 'ParcelOwners' on the County's own server (agisprodvm.washco.utah.gov), no login, token or fee. No copyright, license, resale, mailing-list or use-constraint text on the service or layer (service description 'Parcels'; read 2026-12-14). agisprodvm.washco.utah.gov/robots.txt answers 404 (RFC 9309: no rules). The server's firewall answers 403 to some compound where clauses (e.g. 'A IS NOT NULL AND B IS NULL'); the plain 1=1 / object-id queries the adapter sends are answered."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

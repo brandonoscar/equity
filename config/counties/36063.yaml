@@ -1,0 +1,36 @@
+source_id: ny.niagara.parcels
+state: NY
+# Niagara County (NY) Real Property Services 'Public_Viewer' FeatureServer layer 4 'Parcel' on
+# the county's own ArcGIS Server (94,318 rows on 2026-12-14, owner name on every row): owner,
+# owner mailing address, property location, class, zoning and, for parcels sold since 2024,
+# the deed book-page. The layer description still reads '2016 Final Assessment Roll' (stale
+# wording): InvDate is '1/1/2026' on 93,323 rows and sales run 2024/01/03 to 2026/05/29.
+# NY is not in the statewide public parcel layer for Niagara (ny.statewide.parcels has 38
+# counties, not this one). Print keys and SBLs are unique only within a SWIS (municipality),
+# so the parcel id is SWIS + SBL. One key repeats: SWIS 291200 SBL 700.00-44-1 has 841 rows
+# (a utility / special franchise drawn on many shapes): the lowest OBJECTID_1 wins.
+# (The task's /arcgis/rest/services path answers 404; the service lives under /server/.)
+layer_url: https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "063"}
+fields:
+  parcel_id: [SwisCode, SBL]   # '291400' + '1010070004066000' -> '291400-1010070004066000'
+  owner1: OwnrName
+  mail_line1: own_street_address
+  mail_city_state_zip: own_city_state_zip   # 'Youngstown, NY 14174'; 244 rows foreign or other layout
+  situs_line1: [PrclNumb, PrclStreet]       # PrclNumb blank (never '0') on 5,196 rows
+  situs_state: {const: NY}
+  land_use_code: PropClsite                 # NYS property class, '210'
+  land_use_desc: PropertyClassDescription
+  zoning: ZoneCode                          # 63,737 rows
+  deed_book: Book                           # 8,921 rows: parcels sold 2024-01 to 2026-05
+  deed_page: Page
+value_basis: "No values are mapped: the layer has no roll-year or tax-year field (InvDate '1/1/2026' is an inventory date, and the description names the 2016 roll), so LandAssess / TotAssess / FullMktVal and the many modelling values (PriorTotal, FinalTotal, RevalTotal ...) are left out and no assessment facts are emitted. SaleDate is text 'YYYY/MM/DD' and the sale date, not the recording date of Book / Page, so no deed instrument is written; Book / Page go on the owner rows. PrclMuni is the municipality, not the postal city, so the site address has no city. No second-owner, care-of or homestead fields."
+terms:
+  url: https://gis.niagaracounty.gov/server/rest/services/PublicViewer/Public_Viewer/FeatureServer/4
+  summary: "Niagara County public ArcGIS Server FeatureServer (county GIS), free, no login, token or fee. Layer copyrightText (read 2026-12-14): 'County of Niagara Real Property Services, Tax Mapping Division: prepared for Tax purposes only and is NOT to be reproduced for surveying or conveyancing. See also the ESRI License Agreement for Disclaimer of Warranties and Liabilities.' No resale, redistribution, commercial-use or mailing-list clause. gis.niagaracounty.gov/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

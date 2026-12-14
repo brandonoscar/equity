@@ -1,0 +1,29 @@
+source_id: or.douglas.parcels
+state: OR
+# Douglas County (OR) 'Parcel/Parcels' map service, layer 0, on the County's own ArcGIS server
+# (found through the County's Geocortex viewer; this layer needs no token) (68,859 rows on
+# 2026-12-14; SaleDate up to 2026-12-08): owner name(s), owner mailing address, property class.
+# One row per shape: PROP_IDs repeat on multipart shapes (up to 13 rows in samples) and the
+# lowest OBJECTID wins; rows with no PROP_ID (about 0.2%) are skipped.
+# ADDR1 is sometimes an attention line marked with '>' (e.g. '>ATTN: ...', a few per thousand
+# rows), with the street then in ADDR2 / ADDR3, so all three lines are kept on the mailing line
+# (never as an owner). CSZ is 'City, ST  ZIP'.
+layer_url: https://gis.co.douglas.or.us/server/rest/services/Parcel/Parcels/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 50000; kept small to be polite
+min_interval_s: 2.5      # robots.txt answers 404 (no Crawl-delay)
+county: {constant: "019"}
+fields:
+  parcel_id: PROP_ID     # 'R10007' tax account; TAXID ('19080000100', map + taxlot) can hold several
+  owner1: NAME           # all owners on one line ('A & B')
+  mail_line1: ADDR1
+  mail_line2: {join: [ADDR2, ADDR3]}
+  mail_city_state_zip: CSZ
+  land_use_code: PROPCLASS   # Oregon property class ('101', '970')
+value_basis: "ASSD_VALUE (assessed), LAND_MKT_VALUE / IMPRV_VALUE / MARKET_VALUE (real market) are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. The situs address is not mapped: SitusAddress starts with house number '0' on about 40% of sampled rows (2,500 of 6,000). INST_NO (instrument number, '2000-3417') and SaleDate (text YYYY-MM-DD) are not mapped: on 5% of sampled rows the instrument's year is 1 to 32 years after SaleDate, so SaleDate is not reliably the recording date of INST_NO. No zoning (RoadDesign/DC_Zoning) or homestead fields."
+terms:
+  url: https://gis.co.douglas.or.us/server/rest/services/Parcel/Parcels/MapServer
+  summary: "Douglas County, Oregon public ArcGIS MapServer 'Parcel/Parcels' on the County's own server, no login, token or fee (the County's Geocortex site configuration contains tokens; none were used, and this layer answers without one). No copyright, license, resale, mailing-list or use-constraint text on the service or layer (read 2026-12-14). gis.co.douglas.or.us/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

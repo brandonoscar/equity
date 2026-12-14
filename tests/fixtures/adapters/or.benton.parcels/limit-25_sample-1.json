@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "Account_Num": "000012",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 1,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000012",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 2,
+   "Party_Name": "TESTOWNER A2D95A"
+  },
+  {
+   "Account_Num": "000012",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 3,
+   "Party_Name": "TESTOWNER C22C22"
+  },
+  {
+   "Account_Num": "000020",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 4,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000020",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 5,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000026",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER C9EB82",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 6,
+   "Party_Name": "TESTOWNER 639522"
+  },
+  {
+   "Account_Num": "000026",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER C9EB82",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 7,
+   "Party_Name": "TESTOWNER 639522"
+  },
+  {
+   "Account_Num": "000038",
+   "Mail_City": "CORVALLIS",
+   "Mail_Line1": "TESTOWNER CB882D",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97330",
+   "OBJECTID": 8,
+   "Party_Name": "TESTOWNER E48073"
+  },
+  {
+   "Account_Num": "000038",
+   "Mail_City": "CORVALLIS",
+   "Mail_Line1": "TESTOWNER CB882D",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97330",
+   "OBJECTID": 9,
+   "Party_Name": "TESTOWNER 9D27AA"
+  },
+  {
+   "Account_Num": "000038",
+   "Mail_City": "CORVALLIS",
+   "Mail_Line1": "TESTOWNER CB882D",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97330",
+   "OBJECTID": 10,
+   "Party_Name": "TESTOWNER 9D27AA"
+  },
+  {
+   "Account_Num": "000046",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER 29E492",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321-1530",
+   "OBJECTID": 11,
+   "Party_Name": "TESTOWNER 54233A"
+  },
+  {
+   "Account_Num": "000046",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER 29E492",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321-1530",
+   "OBJECTID": 12,
+   "Party_Name": "TESTOWNER A0B503"
+  },
+  {
+   "Account_Num": "000046",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER 29E492",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321-1530",
+   "OBJECTID": 13,
+   "Party_Name": "TESTOWNER 232466"
+  },
+  {
+   "Account_Num": "000053",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 14,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000053",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 15,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000061",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 16,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000061",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 17,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000075    ",
+   "Mail_City": "ALSEA",
+   "Mail_Line1": "TESTOWNER A104F9",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97324",
+   "OBJECTID": 18,
+   "Party_Name": "TESTOWNER B43982"
+  },
+  {
+   "Account_Num": "000075    ",
+   "Mail_City": "ALSEA",
+   "Mail_Line1": "TESTOWNER A104F9",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97324-9714",
+   "OBJECTID": 19,
+   "Party_Name": "TESTOWNER CA8F50"
+  },
+  {
+   "Account_Num": "000075    ",
+   "Mail_City": "ALSEA",
+   "Mail_Line1": "TESTOWNER A104F9",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97324-9714",
+   "OBJECTID": 20,
+   "Party_Name": "TESTOWNER BE6CB1"
+  },
+  {
+   "Account_Num": "000079",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 21,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000079",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER A3DF52",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 22,
+   "Party_Name": "TESTOWNER C7804D"
+  },
+  {
+   "Account_Num": "000087",
+   "Mail_City": "CORVALLIS",
+   "Mail_Line1": "TESTOWNER 12FFCE",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97339-0907",
+   "OBJECTID": 23,
+   "Party_Name": "TESTOWNER EA055C LLC"
+  },
+  {
+   "Account_Num": "000087",
+   "Mail_City": "CORVALLIS",
+   "Mail_Line1": "TESTOWNER 12FFCE",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97339-0907",
+   "OBJECTID": 24,
+   "Party_Name": "TESTOWNER EA055C LLC"
+  },
+  {
+   "Account_Num": "000095",
+   "Mail_City": "ALBANY",
+   "Mail_Line1": "TESTOWNER 8B0DD9",
+   "Mail_Line2": null,
+   "Mail_State": "OR",
+   "Mail_Zip": "97321",
+   "OBJECTID": 25,
+   "Party_Name": "TESTOWNER 1B23D4"
+  }
+ ],
+ "layer": "https://gis.co.benton.or.us/arcgis/rest/services/Public/TaxlotOwners/FeatureServer/0",
+ "where": "1=1"
+}

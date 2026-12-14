@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "MailingAddress": "1310 TEST ST",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 048E61",
+   "Parcel_Number": "0101100001",
+   "SiteAddress": "532 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1310 TEST ST",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 048E61",
+   "Parcel_Number": "0101100002",
+   "SiteAddress": "532 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1310 TEST ST",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 048E61",
+   "Parcel_Number": "0101100007",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "",
+   "OBJECTID": 4,
+   "Owner": "",
+   "Parcel_Number": null,
+   "SiteAddress": "",
+   "Zone_Code": null
+  },
+  {
+   "MailingAddress": "",
+   "OBJECTID": 5,
+   "Owner": "",
+   "Parcel_Number": null,
+   "SiteAddress": "",
+   "Zone_Code": null
+  },
+  {
+   "MailingAddress": "1310 TEST ST",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 048E61",
+   "Parcel_Number": "0101100004",
+   "SiteAddress": "5797 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "2904 TEST ST",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER B39C00",
+   "Parcel_Number": "0101100005",
+   "SiteAddress": "3190 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200002",
+   "SiteAddress": "4655 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "8358 TEST ST",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 7FA8C4",
+   "Parcel_Number": "0101200001",
+   "SiteAddress": "4655 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200007",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200008",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200003",
+   "SiteAddress": "4655 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "184 TEST ST",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER A7A32F",
+   "Parcel_Number": "0101200006",
+   "SiteAddress": "6503 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "6369 TEST ST",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 1E0E10",
+   "Parcel_Number": "0101200011",
+   "SiteAddress": "443 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200009",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "8842 TEST ST",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 976A93",
+   "Parcel_Number": "0101200018",
+   "SiteAddress": "2144 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "5735 TEST ST",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER 5CCFC4",
+   "Parcel_Number": "0101200019",
+   "SiteAddress": "281 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "8358 TEST ST",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 7FA8C4",
+   "Parcel_Number": "0101200012",
+   "SiteAddress": "2144 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 86BFD4",
+   "Parcel_Number": "0101200014",
+   "SiteAddress": "7561 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200017",
+   "SiteAddress": "2144 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1310 TEST ST",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 048E61",
+   "Parcel_Number": "0101300003",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "8739 TEST ST",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 27B2E6",
+   "Parcel_Number": "0101300015",
+   "SiteAddress": "532 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "952 TEST ST",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER 7ABBF5 LLC",
+   "Parcel_Number": "0101300016",
+   "SiteAddress": "532 TEST ST",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101200020",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  },
+  {
+   "MailingAddress": "1847 TEST ST",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 8C3E98 LLC",
+   "Parcel_Number": "0101300008",
+   "SiteAddress": "",
+   "Zone_Code": "A-1"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/hEXJrPwm89CLXBYe/arcgis/rest/services/DeKalbIL_Parcels/FeatureServer/0",
+ "where": "1=1"
+}

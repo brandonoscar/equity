@@ -1,0 +1,48 @@
+source_id: ny.saratoga.parcels
+state: NY
+# Saratoga County (NY) Planning's ArcGIS Online layer 'parcels2026' (layer 790, data last edited
+# 2026-12-08; 102,623 rows on 2026-12-14): the county's 2026 assessment roll (ROLL_YEAR 2026 on
+# 102,051 rows) joined to the tax-map polygons. Owner, second owner, owner mailing address,
+# property address, property class, zoning, assessed and full market values and the deed
+# book-page. Owner filled on every row with a parcel id but 27; the 572 rows without an owner
+# are shapes with no roll record (545 with a blank SWIS_SBL, 4 'road', garage / common-area
+# polygons), left out by the filter. NY is not in the statewide public parcel layer for
+# Saratoga (ny.statewide.parcels has 38 counties, not this one).
+# Chosen over the org's 'Parcels' layer 57 (same 102,623 rows, same 2026 roll, identical owner
+# text: OWNER here equals OWNER1 on every row): 790 adds OWNER2, ZONING, FULL_MARKE (full
+# market value) and SALE_DATE, and was republished more recently (2026-12-08 vs layer 57's
+# 2026-07-06 data edit). Its service name carries the roll year, so expect a 'parcels2027'
+# next year; layer 57 (OID OBJECTID, OWNER, no zoning or full market value) is the fallback.
+# SWIS_SBL repeats on a few parcels (at most 3 rows, condo / multipart shapes): the lowest FID
+# wins.
+layer_url: https://services8.arcgis.com/L31p4Kvi5t2HjDqc/arcgis/rest/services/parcels2026/FeatureServer/790
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+filter: "SWIS_SBL LIKE '41%'"   # Saratoga SWIS codes start 41; drops blank, 'road' and placeholder shapes
+county: {constant: "091"}
+fields:
+  parcel_id: SWIS_SBL    # 6-digit SWIS + 20-char SBL, '41150116606900050330000000' (as NYS SWIS_SBL_ID)
+  owner1: OWNER1
+  mail_line1: MAIL_1ADDR
+  mail_line2: MAIL_2ADDR # 3,658 rows: PO box or unit line (2 start 'C/O')
+  mail_city: MAIL_CITY
+  mail_state: MAIL_STATE
+  mail_zip: MAIL_ZIP
+  situs_line1: PROP_ADDR # street line only; no number on 11,987 rows (kept as the street name)
+  situs_state: {const: NY}
+  land_use_code: PRP_CLS_CO   # NYS property class, '210'
+  land_use_desc: PROP_CLASS   # '1 Family Res'
+  zoning: ZONING              # town / village code ('R1', '02', 'CONF'); blank on 10,952 rows
+  total_value: FULL_MARKE
+  assessed_value: TOTAL_AV
+  tax_year: ROLL_YEAR
+  deed_book: DEED_BOOK
+  deed_page: DEED_PAGE
+value_basis: "FULL_MARKE = full market value and TOTAL_AV = total assessed value (each municipality's level of assessment differs) from the 2026 assessment roll; tax_year = ROLL_YEAR (the assessment roll year, '2026'), as ny.statewide.parcels maps FULL_MARKET_VAL / TOTAL_AV / ROLL_YR. LAND_AV (assessed land) and the CNTY/TOWN/VLG/SCH taxable values are not mapped, to keep one basis per field. OWNER2 (50,602 rows) is not mapped: it is mostly a second owner, but 8 rows hold care-of lines ('C/O', 'ATTN'), which are never owner2. SALE_DATE / SALE_PRICE (last sale, latest 2026-06-02) are not mapped as the deed date: the roll's deed book-page is not documented as the deed of that sale. MUNI is the town or city, not the postal city, so the site address has no city."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=31605974f53d45bdbd32e07208f84976
+  summary: "Saratoga County Planning's ArcGIS Online organization (services8, org L31p4Kvi5t2HjDqc; the org's public viewer is spatial.vhb.com/SaratogaMapViewer), public hosted feature service 'parcels2026', free, no login, token or fee. The item (created 2026-12-08) and the twin 'Parcels' item have no description, licenseInfo, accessInformation or use-constraint text, and the layers have no copyright text (read 2026-12-14). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

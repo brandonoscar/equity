@@ -1,0 +1,42 @@
+source_id: in.allen.parcels
+state: IN
+# Allen County (IN) Auditor's current-owner table ('CurrentOwner', layer 1 of the
+# AC_AUD_Parcels/Parcel_Owner feature service on gis.acimap.us, the Allen County / Fort Wayne
+# GIS server; a table with no shapes, the parcel polygons are layer 0; 166,728 rows on
+# 2026-12-14, OwnerofRecord filled on all): owner of record, owner mailing address and the
+# property address. TransferDate (last transfer, latest 2026-12-02; 1801-01-01 is a
+# placeholder) shows the table is current. UnformattedStateKey (the 18-digit state parcel
+# number) is unique on 2026-12-14 (166,728 distinct); were one to repeat, the lowest OBJECTID
+# would win.
+# OwnerofRecord is the whole owner line as published: co-owners joined with '&' and, on 4-9% of
+# sampled rows, a second text line (trustee wording or a co-owner) that the adapter runs into the
+# same name; 32 rows carry 'C/O', 'ATTN' or 'CARE OF' inside that line (kept as published;
+# there is no separate second-owner or care-of field). MailingAddress1 starts 'C/O', 'ATTN' or
+# 'CARE OF' on 2,416 rows (the street is then in MailingAddress2, filled on 6,346 rows).
+layer_url: https://gis.acimap.us/ACServices/rest/services/AC_AUD_Parcels/Parcel_Owner/FeatureServer/1
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "003"}
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: UnformattedStateKey   # '020101100001000044' (state parcel number, no punctuation)
+  owner1: OwnerofRecord
+  mail_line1: MailingAddress1
+  mail_line2: MailingAddress2
+  mail_city: MailingCity
+  mail_state: MailingState
+  mail_zip: MailingZip
+  # PropertyAddress1 is the street line ('1234 HAND RD'); no row starts with a 0 house number.
+  # PropertyAddress2 is blank on almost every row and not mapped.
+  situs_line1: PropertyAddress1
+  situs_city: PropertyCity
+  situs_state: PropertyState
+  situs_zip: PropertyZip
+value_basis: "No value, tax-year, land-use, zoning, homestead or deed book/page fields in this table, so no assessment facts and no instruments are emitted. TransferDate (last transfer date) is not mapped: the table has no deed book, page or instrument number to go with it. LegalDesc is not mapped."
+terms:
+  url: https://gis.acimap.us/ACServices/rest/services/AC_AUD_Parcels/Parcel_Owner/FeatureServer
+  summary: "Allen County, Indiana Auditor's parcel owner table on the public ArcGIS Server gis.acimap.us (Allen County / City of Fort Wayne GIS), free, no login, token or fee. The service and layer carry no copyright, description, license or use-constraint text, and the portal item has no license text (read 2026-12-14). The county website (www.allencounty.in.gov) answered with a bot challenge (403), so no county-published use wording could be read; it was not worked around. Indiana APRA IC 5-14-3-3(f) limits disclosing or using lists of names and addresses from public records for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other Indiana county configs). gis.acimap.us/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

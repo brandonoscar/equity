@@ -1,0 +1,44 @@
+source_id: ut.tooele.parcels
+state: UT
+# Tooele County (UT) 'Parcels' map service, layer 3 'Parcels (All Levels)' (current parcels;
+# historic parcels are layer 4), joined to the Eagle tax roll (37,024 rows on 2026-12-14;
+# 35,609 with an account, owner and TAXYEAR 2026): primary owner, owner mailing address, situs
+# address, property codes, total market and taxable values. 380 Parcel_IDs repeat (1,079 rows,
+# up to 23 each, stacked shapes): the lowest OBJECTID wins.
+# 22 rows carry the County's CONFIDENTIAL = 1 flag (with a Confid_Reason); the filter leaves
+# them out, so 35,587 rows are loaded.
+# AllOwners is the primary owner followed by any co-owners, comma-joined in one field, so it
+# cannot be split into owner2; it is not mapped. MailToName is the mailing name (care-of lines
+# on about 1% of sampled rows) and is not mapped. MailToAdd1 holds a care-of line on about 0.3%
+# of sampled rows (the street is then in MailToAdd2); it stays on the mailing line, never as an
+# owner.
+layer_url: https://tcgisws.tooeleco.gov/server/rest/services/Parcels/MapServer/3
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5      # robots.txt answers 404 (no Crawl-delay)
+county: {constant: "045"}
+filter: "CONFIDENTIAL = 0"
+fields:
+  parcel_id: Parcel_ID   # '12-105-0-0423' (Formated_PID is the same); ACCOUNTNUMBER 'R016056'
+  owner1: PrimaryOwnerName
+  mail_line1: MailToAdd1
+  mail_line2: MailToAdd2
+  mail_city: MailToCity
+  mail_state: MailToState
+  mail_zip: MailToZip
+  situs_line1: SitusAddress  # street line; no '0' house numbers seen
+  situs_city: CITY
+  situs_state: {const: UT}
+  situs_zip: ZIP             # filled on few rows
+  land_use_code: PropertyCodes   # Utah property-type codes, comma-joined ('BR01, LR01')
+  total_value: TotalMarket
+  assessed_value: TotalTaxable
+  tax_year: TAXYEAR
+extra_pii: [AllOwners, MailToName, MailToAddress]
+value_basis: "TotalMarket = County Assessor total market value and TotalTaxable = taxable value (market less Utah's 45% primary-residential exemption, Utah Code 59-2-103) for TAXYEAR (2026 on every account row on 2026-12-14; min = max = 2026). No land / improvement split in the layer. BookPage / AltBookPage are plat map book-page references, not deeds, and are not mapped; the layer has no deed or sale fields. No zoning or homestead fields. Rows flagged CONFIDENTIAL = 1 by the County are excluded by the filter."
+terms:
+  url: https://tcgisws.tooeleco.gov/server/rest/services/Parcels/MapServer
+  summary: "Tooele County, Utah public ArcGIS MapServer 'Parcels' on the County's own server (tcgisws.tooeleco.gov), no login, token or fee. Service copyright 'Tooele County GIS, Tooele County Recorder's'; the service description explains the multi-level parcel display only. No license, resale, mailing-list or use-constraint text on the service or layer (read 2026-12-14). The County marks some records CONFIDENTIAL; those rows are not loaded. The related Map_with_Taxroll_Data service needs a token and is not used. tcgisws.tooeleco.gov/robots.txt answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

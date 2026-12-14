@@ -1,0 +1,39 @@
+source_id: ga.effingham.parcels
+state: GA
+# Effingham County (GA) parcels ('Parcels2024' hosted feature layer 0 on ArcGIS Online, account
+# Effingham_GIS; the 'Parcels' layer of the county's Interactive GIS Map linked from
+# effinghamcounty.org; 34,349 rows on 2026-12-14, LASTNAME filled on all but 245): owner, owner
+# mailing address, digest class, zoning and the last deed book/page, from the Tax Assessors'
+# roll joined to the parcel shapes. Despite '2024' in the service name the owner data is
+# current: data last edited 2026-12-10, every row but 147 edited 2026-10-09 to 2026-12-10, and
+# 3,325 sales are dated 2026 (1,489 since 2026-07-01; one 2027 date is a data error).
+# PARCEL_NO is the tax parcel number (the one in the county's qPublic record-card links); the
+# 245 rows without it have no owner and are skipped. It repeats (34,094 distinct values;
+# multipart shapes): the lowest FID wins. PIN (the GIS map key) is blank on 5,245 rows.
+# LASTNAME is the full owner name (one field; 1 row holds 'C/O' inside it, kept as published).
+# address1 starts 'C/O', 'ATTN' or 'CARE OF' on 362 rows (the street is then in address2);
+# address3 (71 rows, 32 of them care-of lines) is not mapped.
+layer_url: https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Parcels2024/FeatureServer/0
+order_by: FID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "103"}
+fields:
+  parcel_id: PARCEL_NO   # '0377A014F00'
+  owner1: LASTNAME
+  mail_line1: address1
+  mail_line2: address2
+  mail_city: city
+  mail_state: state
+  mail_zip: zip
+  land_use_code: DIGCLASS    # tax digest class: 'R', 'C', 'E', 'V', 'A', 'I' ...
+  zoning: ZCODE              # 'AR-1', 'R-1', 'B-2' ...
+  deed_ref: DEEDPAGE         # ' 3059  492' = book, page (fixed-width; 120 of 3,000 sampled blank)
+deed_ref_pattern: '^\s*(?P<book>\d+)\s+(?P<page>\d+)\s*$'
+value_basis: "The layer has no appraised or assessed values and no tax-year field (esttax is an estimated tax amount; CCY holds mixed years 2017-2027 on a few rows and is not a roll year), so no values or tax_year are mapped and no assessment facts are emitted. HOMEEXEMPT (homestead exemption code, 'S0' on most rows) is not mapped since there are no assessment facts to carry it. The site address is not mapped: HOUSE_NO is 0 on 5,220 rows and StreetAdd starts with a 0 house number on 4,946, and the layer has no site city or ZIP. SalesDate and REASON (last sale date and sale-qualification code) are not mapped: DEEDPAGE is written on owner rows as the deed book/page, with no recording date."
+terms:
+  url: https://services.arcgis.com/9scQWTgPOi3GxJRr/arcgis/rest/services/Parcels2024/FeatureServer
+  summary: "Effingham County, Georgia GIS hosted feature layer on ArcGIS Online (account Effingham_GIS; the parcels layer of the county's official Interactive GIS Map, linked from effinghamcounty.org), public, free, no login, token or fee. No description, copyright, license or use-constraint text on the service, layer or item (read 2026-12-14). services.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); www.effinghamcounty.org/robots.txt allows the pages read."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
