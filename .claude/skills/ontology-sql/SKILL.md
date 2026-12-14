@@ -31,7 +31,7 @@ source record (never merged); identity between parties comes only from evidenced
 | `owner_history` | superseded owner snapshots: party_id, parcel_uid, observed_on, superseded_at | parcel_uid |
 | `value_history` | every assessment year per parcel | parcel_uid |
 | `instrument_refs` | from_uid -> to_uid, ref_type (releases, satisfies_judgment, assigns...) | to_uid |
-| `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (recorder counties only) | parcel_uid |
+| `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est, blanket_open_mortgages, blanket_open_principal (recorder counties only; a blanket mortgage counts in full on each parcel, so never sum open_principal or equity_est across parcels) | parcel_uid |
 | `m_matches`, `m_debtor_summary`, `m_people`, `m_person_of`, `m_bankruptcy_flags`, `m_transfer_flags`, `m_mortgage_status` | the matcher's output per state (`state` column) | (none) |
 | `nicknames` | word -> alt (equivalent given names) | (none) |
 | `debtor_owner_candidates` | one row per name and state: debts, debt_amount, parcels, parcel_value, refs | state, name_key |

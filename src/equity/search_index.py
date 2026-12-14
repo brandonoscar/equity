@@ -268,16 +268,22 @@ LEFT JOIN mm USING (name_key, state);
 -- Net equity per parcel where recorder data exists: the latest value minus mortgages and
 -- deeds of trust recorded against the parcel that no recorded release points at. Only
 -- counties with recorded mortgages or releases in the index get a row: elsewhere senior
--- debt is unknown, not zero.
+-- debt is unknown, not zero. A blanket mortgage (recorded against more than one parcel)
+-- counts at its full principal on each parcel it covers, since each parcel secures the whole
+-- debt; blanket_open_mortgages and blanket_open_principal say how much of a parcel's open
+-- principal is such a mortgage. Never add open_principal or equity_est across parcels: the
+-- leads table counts each mortgage once per debtor.
 CREATE OR REPLACE VIEW v_parcel_equity AS
 WITH covered AS (
     SELECT DISTINCT left(x.parcel_uid, 5) AS fips
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
     WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', 'RELEASE')
-), mort AS (
-    SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
+), mort0 AS (  -- each (parcel, mortgage) once, however many methods linked them
+    SELECT DISTINCT x.parcel_uid, i.source_id, i.instrument_uid, i.amount, i.recorded_on
     FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
     WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
+), mort AS (
+    SELECT *, count(*) OVER (PARTITION BY source_id, instrument_uid) AS n_parcels FROM mort0
 ), released AS (
     SELECT DISTINCT source_id, to_uid FROM instrument_refs
     WHERE ref_type IN ('releases', 'satisfies_judgment')
@@ -294,8 +300,11 @@ WITH covered AS (
            sum(o.amount) AS open_principal,
            count(*) FILTER (WHERE o.instrument_uid IS NOT NULL AND o.amount IS NULL)
              AS open_without_amount,
-           min(o.recorded_on) AS oldest_open_on
-    FROM mort m LEFT JOIN open o USING (source_id, instrument_uid)
+           min(o.recorded_on) AS oldest_open_on,
+           count(*) FILTER (WHERE o.instrument_uid IS NOT NULL AND m.n_parcels > 1)
+             AS blanket_open_mortgages,
+           sum(o.amount) FILTER (WHERE m.n_parcels > 1) AS blanket_open_principal
+    FROM mort m LEFT JOIN open o USING (parcel_uid, source_id, instrument_uid)
     GROUP BY m.parcel_uid
 )
 SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
@@ -303,7 +312,9 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
          AS open_principal, s.oldest_open_on,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
-       coalesce(s.open_without_amount, 0) > 0 AS principal_unknown
+       coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
+       coalesce(s.blanket_open_mortgages, 0) AS blanket_open_mortgages,
+       coalesce(s.blanket_open_principal, 0) AS blanket_open_principal
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 LEFT JOIN mstat s USING (parcel_uid);
 """
@@ -1601,12 +1612,32 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     WHERE dn.sfx IS NULL OR ozip.sfx IS NULL OR dn.sfx = ozip.sfx
 ), lp AS (  -- each owned parcel once per lead, however many owner records list it
     SELECT DISTINCT lead_id, parcel_uid FROM owned
-), eq AS (
+), lm AS (  -- each open mortgage on an owned, covered parcel once per lead, however many of
+            -- its parcels it covers (a blanket mortgage is one debt, not one per parcel)
+    SELECT lp.lead_id, i.source_id, i.instrument_uid, any_value(i.amount) AS amount,
+           bool_or(pe.equity_est IS NOT NULL) AS on_known
+    FROM lp JOIN parcel_equity pe USING (parcel_uid)
+    JOIN instrument_parcels x ON x.parcel_uid = lp.parcel_uid
+    JOIN instruments i ON i.source_id = x.source_id AND i.instrument_uid = x.instrument_uid
+    WHERE i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST')
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs r WHERE r.source_id = i.source_id
+                      AND r.to_uid = i.instrument_uid
+                      AND r.ref_type IN ('releases', 'satisfies_judgment'))
+    GROUP BY lp.lead_id, i.source_id, i.instrument_uid
+), lmt AS (
+    SELECT lead_id, sum(amount) AS open_principal,
+           sum(amount) FILTER (WHERE on_known) AS known_principal
+    FROM lm GROUP BY lead_id
+), eq AS (  -- value of the parcels whose senior debt is known, less each open mortgage once
     SELECT lp.lead_id, count(*) AS owned_parcels,
            count(pe.equity_est) AS equity_known,
-           sum(pe.equity_est) AS net_equity_known,
-           sum(pe.open_principal) AS open_mortgage_principal
+           CASE WHEN count(pe.equity_est) > 0
+                THEN sum(pe.value) FILTER (WHERE pe.equity_est IS NOT NULL)
+                     - coalesce(any_value(t.known_principal), 0) END AS net_equity_known,
+           CASE WHEN count(pe.parcel_uid) > 0
+                THEN coalesce(any_value(t.open_principal), 0) END AS open_mortgage_principal
     FROM lp LEFT JOIN parcel_equity pe USING (parcel_uid)
+    LEFT JOIN lmt t USING (lead_id)
     GROUP BY lp.lead_id
 ), hv AS (
     SELECT owned.lead_id, bool_or(v.homestead) AS homestead_any,

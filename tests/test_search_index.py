@@ -1094,6 +1094,31 @@ def test_leads_carry_equity_behind_the_lien(forensic: duckdb.DuckDBPyConnection)
     assert forensic.execute("SELECT owner_occupied_any FROM leads").fetchone() == (True,)
 
 
+def test_blanket_mortgage_counts_once_per_lead(forensic: duckdb.DuckDBPyConnection) -> None:
+    """m0 ($100k) is recorded against both of the debtor's parcels. Each parcel keeps the full
+    principal (each secures the whole debt) and says it is a blanket; the lead subtracts it
+    once: (180k + 50k) - (100k + 30k), not (180k - 130k) + (50k - 100k)."""
+    d, p = "oh.cuyahoga.liens", "oh.franklin.parcels"
+    forensic.execute(
+        "INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid) "
+        "VALUES (?, 'm0', '39049-010-3'), (?, 'm0', '39049-010-3')",
+        [d, d],
+    )
+    forensic.execute("INSERT INTO owners VALUES (?, 'o1', '39049-010-3', DATE '2026-11-01')", [p])
+    forensic.execute("INSERT INTO parcel_values VALUES (?, '39049-010-3', 2025, 50000, NULL, "
+                     "false)", [p])  # fmt: skip
+    compact(forensic)
+    eq = dict(forensic.execute(
+        "SELECT parcel_uid, (mortgages, open_principal, equity_est, blanket_open_mortgages, "
+        "blanket_open_principal) FROM parcel_equity").fetchall())  # fmt: skip
+    # the duplicate link row does not count m0 twice on 010-3
+    assert eq["39049-010-3"] == (1, 100000.0, -50000.0, 1, 100000.0)
+    assert eq["39049-010-1"] == (2, 130000.0, 50000.0, 1, 100000.0)
+    row = forensic.execute("SELECT owned_parcels, parcels_with_net_equity, net_equity_known, "
+                           "open_mortgage_principal FROM leads").fetchone()  # fmt: skip
+    assert row == (2, 2, 100000.0, 130000.0)
+
+
 def test_refresh_builds_compacts_and_exports_only_when_changed(lake: Path, tmp_path: Path) -> None:
     from equity.search_index import refresh
 
