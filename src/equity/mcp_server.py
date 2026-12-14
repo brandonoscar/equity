@@ -91,7 +91,9 @@ TOOLS: list[dict[str, Any]] = [
      "inputSchema": {"type": "object", "required": ["address"], "properties": {
          "address": _STR, "zip": _STR, "city": _STR, "limit": _INT}}},
     {"name": "lien_stack", "description": "Every encumbrance on a parcel by recording date, "
-     "released or open; with lien (an instrument_uid), its rank, what is senior and junior, "
+     "released or open; each open one's rank, amount ahead and equity behind it "
+     "(delinquent property tax ahead at an unknown amount, owner share an equal split "
+     "assumed); with lien (an instrument_uid), its rank, what is senior and junior, "
      "and the equity behind it net of only senior debt.",
      "inputSchema": {"type": "object", "required": ["parcel"], "properties": {
          "parcel": _STR, "lien": _STR}}},
