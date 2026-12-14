@@ -940,6 +940,40 @@ def test_priority_stack_ranks_the_lien(forensic: duckdb.DuckDBPyConnection) -> N
     assert "error" in priority_stack(forensic, "39049-010-1", "nope")["position"]
 
 
+def test_priority_stack_positions_tax_delinquency_share_and_csv(
+    forensic: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    from equity.forensic import priority_stack, write_stack_csv
+
+    s = priority_stack(forensic, "39049-010-1")
+    assert (s["owners_of_record"], s["owner_share"], s["owner_share_basis"]) == (
+        1, 1.0, "equal_split_assumed")  # fmt: skip
+    got = [(p["instrument_uid"], p["rank"], p["amount_ahead_known"], p["equity_behind"])
+           for p in s["positions"]]  # fmt: skip
+    assert got == [("m0", 1, 0.0, 180000.0), ("i1", 2, 100000.0, 80000.0),
+                   ("m2", 3, 112500.0, 67500.0)]  # fmt: skip
+    # A second owner of record halves the share behind the lien.
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES ('oh.franklin.parcels', 'o9', 'DOE JANE', 'unknown', "
+                     "name_key('DOE JANE'))")  # fmt: skip
+    forensic.execute("INSERT INTO owners VALUES ('oh.franklin.parcels', 'o9', '39049-010-1', "
+                     "DATE '2026-11-01')")  # fmt: skip
+    assert priority_stack(forensic, "39049-010-1", "i1")["position"][
+        "equity_share_behind_lien"] == 40000.0  # fmt: skip
+    # Delinquent property tax: ahead of every lien at an unknown amount, so no equity figure.
+    forensic.execute("INSERT INTO tax_delinquencies VALUES ('oh.franklin.delinquent', "
+                     "'39049-010-1', 'C-7', 'DELINQUENT', 2, DATE '2026-10-01')")  # fmt: skip
+    s = priority_stack(forensic, "39049-010-1", "i1")
+    assert s["position"]["rank"] == 3
+    assert s["position"]["senior_amount_unknown"] == ["oh.franklin.delinquent:C-7"]
+    assert s["position"]["equity_behind_lien"] is None
+    out = tmp_path / "stack.csv"
+    assert write_stack_csv(s, out) == 3
+    rows = out.read_text().splitlines()
+    assert rows[0].startswith("parcel_uid,value,value_tax_year,owners_of_record,owner_share")
+    assert rows[2].split(",")[6:9] == ["3", "i1", "JUDGMENT_LIEN"]
+
+
 def test_transfer_badges_and_entity_ring(
     forensic: duckdb.DuckDBPyConnection, tmp_path: Path
 ) -> None:

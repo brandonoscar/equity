@@ -234,44 +234,106 @@ def priority_stack(
     value = con.execute("""
         SELECT max(coalesce(appraised_total, assessed_value)), max(tax_year)
         FROM parcel_values WHERE parcel_uid = ?""", [parcel]).fetchone()  # fmt: skip
+    # Property tax listed delinquent on the parcel: ahead of every lien whatever its date, at
+    # an amount the delinquency lists do not state.
+    tax = _rows(con, """
+        SELECT source_id, certificate_no, status_raw, times_listed, observed_on
+        FROM tax_delinquencies WHERE parcel_uid = ?
+        ORDER BY observed_on DESC NULLS LAST, source_id, certificate_no""", [parcel])  # fmt: skip
+    # Owners of record by distinct name: with no stated shares, an equal split (assumed).
+    owners = con.execute("""
+        SELECT count(DISTINCT coalesce(n.name_key, o.party_id)) FROM owners o
+        LEFT JOIN names n USING (source_id, party_id) WHERE o.parcel_uid = ?""",
+                         [parcel]).fetchone()  # fmt: skip
+    n_owners = int(owners[0]) if owners and owners[0] else 0
+    share = round(1 / n_owners, 6) if n_owners else None
     out: dict[str, Any] = {
         "parcel_uid": parcel, "value": value[0] if value else None,
         "value_tax_year": value[1] if value else None, "encumbrances": docs,
+        "tax_delinquencies": tax,
+        "owners_of_record": n_owners, "owner_share": share,
+        "owner_share_basis": "equal_split_assumed" if share is not None else None,
         "note": "priority here is recording order; state and property tax liens count as "
                 "senior whatever their date, federal tax liens by their filing date (26 U.S.C. "
                 "6323(a)), same-day recordings as senior (their order is unknown), and a "
                 "purchase-money mortgage can outrank an earlier judgment lien: confirm the "
-                "order with a title search",
+                "order with a title search. Delinquent property tax counts as senior at an "
+                "unknown amount; the owner share is an equal split unless a deed states one",
     }  # fmt: skip
+    out["positions"] = [_position(d, docs, tax, out["value"], share) for d in docs
+                        if not d["released"]]  # fmt: skip
     if lien is None:
         return out
     mine = next((d for d in docs if d["instrument_uid"] == lien), None)
     if mine is None:
         out["position"] = {"error": f"{lien} is not recorded against {parcel}"}
         return out
-    when = mine["recorded_on"]
-    open_docs = [d for d in docs if not d["released"] and d["instrument_uid"] != lien]
-    # Same-day recordings: their order is unknown, so they count as senior (conservative).
-    senior = [d for d in open_docs if d["doc_type"] in TAX_LIENS
-              or (when and d["recorded_on"] and d["recorded_on"] <= when)]  # fmt: skip
-    same_day = [d["instrument_uid"] for d in senior if d["recorded_on"] == when]
-    junior = [d for d in open_docs if d not in senior]
-    senior_known = sum(float(d["amount"]) for d in senior if d["amount"] is not None)
-    unknown = [d["instrument_uid"] for d in senior if d["amount"] is None]
-    equity = None
-    if out["value"] is not None and not unknown:
-        equity = round(float(out["value"]) - senior_known, 2)
+    pos = _position(mine, docs, tax, out["value"], share)
+    junior = [d for d in docs if not d["released"] and d["instrument_uid"] != lien
+              and d["instrument_uid"] not in pos["senior"]]  # fmt: skip
     out["position"] = {
-        "lien": lien, "recorded_on": when, "rank": 1 + len(senior),
-        "senior": [d["instrument_uid"] for d in senior],
-        "junior": [d["instrument_uid"] for d in junior],
-        "senior_amount_known": senior_known, "senior_amount_unknown": unknown,
-        "same_day_as_lien": same_day,
-        "equity_behind_lien": equity,
+        "lien": lien, "recorded_on": mine["recorded_on"], "rank": pos["rank"],
+        "senior": pos["senior"], "junior": [d["instrument_uid"] for d in junior],
+        "senior_amount_known": pos["amount_ahead_known"],
+        "senior_amount_unknown": pos["amount_ahead_unknown"],
+        "same_day_as_lien": pos["same_day"],
+        "equity_behind_lien": pos["equity_behind"],
+        "equity_share_behind_lien": pos["equity_share_behind"],
         "junior_mortgages_after_lien": [d["instrument_uid"] for d in junior
                                         if d["doc_type"] in MORTGAGES],
     }  # fmt: skip
     return out
+
+
+def _position(d: dict[str, Any], docs: list[dict[str, Any]], tax: list[dict[str, Any]],
+              value: Any, share: float | None) -> dict[str, Any]:  # fmt: skip
+    """One encumbrance's place in the stack: the open documents ahead of it (tax liens, and
+    anything recorded the same day or before, same-day as senior), delinquent tax listings
+    (unknown amounts), the known amount ahead, and the equity behind it when every amount
+    ahead is known."""
+    when = d["recorded_on"]
+    senior = [s for s in docs if not s["released"] and s["instrument_uid"] != d["instrument_uid"]
+              and (s["doc_type"] in TAX_LIENS
+                   or (when and s["recorded_on"] and s["recorded_on"] <= when))]  # fmt: skip
+    known = sum(float(s["amount"]) for s in senior if s["amount"] is not None)
+    unknown = [s["instrument_uid"] for s in senior if s["amount"] is None]
+    unknown += [f"{t['source_id']}:{t['certificate_no'] or 'delinquent'}" for t in tax]
+    equity = None
+    if value is not None and not unknown:
+        equity = round(float(value) - known, 2)
+    return {
+        "instrument_uid": d["instrument_uid"], "doc_type": d["doc_type"], "recorded_on": when,
+        "amount": d["amount"], "rank": 1 + len(senior) + len(tax),
+        "senior": [s["instrument_uid"] for s in senior],
+        "same_day": [s["instrument_uid"] for s in senior if s["recorded_on"] == when],
+        "amount_ahead_known": known, "amount_ahead_unknown": unknown,
+        "equity_behind": equity,
+        "equity_share_behind": round(equity * share, 2)
+        if equity is not None and share is not None else None,
+    }  # fmt: skip
+
+
+POSITION_COLUMNS = ("rank", "instrument_uid", "doc_type", "recorded_on", "amount",
+                    "amount_ahead_known", "amount_ahead_unknown", "equity_behind",
+                    "equity_share_behind", "same_day", "senior")  # fmt: skip
+
+
+def write_stack_csv(stack: dict[str, Any], path: Path) -> int:
+    """The stack's positions as CSV (lists joined with '; '), with the parcel's value, owner
+    share and its basis on every row; returns the row count."""
+    import csv
+
+    head = ("parcel_uid", "value", "value_tax_year", "owners_of_record", "owner_share",
+            "owner_share_basis")  # fmt: skip
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow([*head, *POSITION_COLUMNS])
+        for p in stack["positions"]:
+            w.writerow([*(stack[k] for k in head),
+                        *("; ".join(map(str, p[c])) if isinstance(p[c], list) else p[c]
+                          for c in POSITION_COLUMNS)])  # fmt: skip
+    return len(stack["positions"])
 
 
 # -- (2) badges on deeds out -------------------------------------------------------------------
@@ -639,12 +701,15 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     g.add_argument("--household", metavar="REF")
     g.add_argument("--portfolios", metavar="STATE")
     ap.add_argument("--lien", help="with --stack: the lien's instrument_uid")
+    ap.add_argument("--csv", type=Path, help="with --stack: also write the positions as CSV")
     ap.add_argument("--min-leads", type=int, default=3)
     args = ap.parse_args(argv)
     con = connect(args.db, read_only=True)
     out: Any
     if args.stack:
         out = priority_stack(con, args.stack, args.lien)
+        if args.csv:
+            write_stack_csv(out, args.csv)
     elif args.badges:
         out = transfer_badges(con, args.badges)
     elif args.ring:
