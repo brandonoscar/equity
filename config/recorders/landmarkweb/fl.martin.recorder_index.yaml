@@ -1,0 +1,82 @@
+# Martin County (FL) Clerk of the Circuit Court, LandmarkWeb Official Records search
+# (or.martinclerk.com/LandmarkWeb, LandmarkWeb 1.5.103.0). Read by
+# src/equity/adapters/landmarkweb.py.
+#
+# Read live on 2026-12-11: the 2026-12-01 record-date search returned 191 documents (up to
+# 2000 offered). No reCAPTCHA on the search page.
+#
+# The grid's Doc Type column holds the description ("CERTIFIED COPY OF COURT JUDGMENT"). Only
+# descriptions seen on 2026-12-01 and in 2026-11-16..12-01 searches for judgments, liens, lis
+# pendens and releases are mapped (with roles), plus a few whose name says what they are
+# (roles other); any other loads as OTHER with the description in doc_type_raw (and an
+# unknown_doc_code data_issue).
+#
+# Directions, read from the rows: deeds direct = grantor; mortgages direct = borrower, reverse
+# = lender; court judgments and certified copies direct = creditor, reverse = debtor; liens
+# direct = lienor (e.g. the Department of Revenue), reverse = debtor; satisfactions and
+# releases direct = the releasing creditor, with DocLinks naming the record released
+# ("O 3239 / 2343"); assignments direct = assignor. TERMINATION here is a notice of
+# commencement's termination, not a UCC termination. FINANCING STATEMENT/UCC holds original
+# statements (debtor first) and their terminations (secured party first) alike, so its roles
+# are other.
+#
+# The grid carries no parcel id (the legal column holds lot / subdivision text or a case
+# number), so documents link to parcels only through a later legal-description or owner-name
+# step, and partial releases carry no instrument_ref (their scope cannot be stated).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - COURT JUDGMENT and CERTIFIED COPY OF COURT JUDGMENT are JUDGMENT_LIEN. In Florida a
+#    recorded certified copy of a judgment is a lien on the debtor's real property in the
+#    county (Fla. Stat. 55.10) only if it meets that statute's requirements (e.g. the
+#    creditor's address). We do not check that here. About half the COURT JUDGMENT rows of
+#    2026-11-16..12-01 were person v. person; Martin has no separate family-judgment type.
+#  - LIEN is STATUTORY_LIEN: it holds Department of Revenue warrants, construction liens and
+#    others, which the index does not tell apart.
+#  - exclude: criminal judgments and court costs/fines judgments (the State's), vital records
+#    and marriage licenses are not loaded at all (data minimization).
+source_id: fl.martin.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-11 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "12085"
+base_url: https://or.martinclerk.com/LandmarkWeb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+record_count: 2000
+page_size: 500
+parcel_pattern: null
+exclude: [CERTIFICATE OF DEATH, JUDGMENT - CRIMINAL, JUDGMENT - COSTS/FINES, MARRIAGE RECORD,
+          MARRIAGE BOOK HISTORICAL, MARRIAGE LICENSE OUT OF STATE, MARRIAGE LICENSE WITH COURSE,
+          MARRIAGE LICENSE WITH COURSE (CT), MARRIAGE LICENSE WITHOUT COURSE,
+          MARRIAGE LICENSE WITHOUT COURSE (CT), REMOTE ML WITH COURSE, REMOTE ML WITHOUT COURSE,
+          MILITARY DISCHARGE/SEPARATION]
+doc_types:
+  DEED: {doc_type: DEED, direct: grantor, reverse: grantee}
+  MORTGAGE: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  COURT JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor, reverse: debtor}
+  CERTIFIED COPY OF COURT JUDGMENT: {doc_type: JUDGMENT_LIEN, direct: creditor,
+                                     reverse: debtor}
+  LIEN: {doc_type: STATUTORY_LIEN, direct: creditor, reverse: debtor}
+  LIS PENDENS: {doc_type: LIS_PENDENS, direct: other, reverse: other}
+  SATISFACTION: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  PARTIAL RELEASE: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor}
+  ASSIGNMENT: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  MODIFICATION: {doc_type: MODIFICATION, direct: other, reverse: other, ref: modifies}
+  FINANCING STATEMENT/UCC: {doc_type: FIXTURE_FILING, direct: other, reverse: other}
+  ORDER: {doc_type: COURT_ORDER, direct: other, reverse: other}
+  AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
+  POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
+  EASEMENT: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE OF COMMENCEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  NOTICE: {doc_type: OTHER, direct: other, reverse: other}
+  PROBATE DOCUMENTS: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT: {doc_type: OTHER, direct: other, reverse: other}
+  CERTIFICATE: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://or.martinclerk.com/LandmarkWeb
+  summary: "Martin County Clerk LandmarkWeb Official Records search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): '... this index is not official ... Users should remember that the index is merely a guide to the information contained within the records referenced and should not be relied on in making any decision or determination regarding the underlying document. ... Any person or entity using this information hereby releases the Clerk and its officers, agents and employees from any and all claims arising from the use of this site ... The Clerk maintains all immunities provided by law including ... Section 768.28, Florida Statutes. ... Unauthorized attempts to upload information or change information on this web site is prohibited.' Nothing forbids automated access, data mining or bulk download. Access to public records is governed by Fla. Stat. ch. 119. or.martinclerk.com/robots.txt: redirects to the search's HTML landing page (no robots rules), re-read 2026-12-11. One request every 3 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

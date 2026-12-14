@@ -1,0 +1,35 @@
+source_id: md.montgomery.housing_code_violations
+state: MD
+county_fips: "24031"   # Montgomery County
+# Montgomery County DHCA "Housing Code Violations" (data.montgomerycountymd.gov k9nj-z35d,
+# 973,724 inspection items on 2026-12-11): one row per item inspected on a housing code case,
+# with the case number, filed, assigned and closed dates, disposition, violation id, the
+# code reference, condition, item, location in the unit, action required and corrected
+# date, and the address. Items recorded as 'No Violations Observed' are not read. No owner,
+# parcel or amount (the reason the dataset was left out earlier): like
+# il.chicago.building_violations, OTHER instruments naming the building by address, in no
+# match run.
+portal: https://data.montgomerycountymd.gov
+dataset: k9nj-z35d
+where: "item != 'No Violations Observed'"
+order_by: [violation_id]
+select: [case_number, date_filed, date_assigned, date_closed, disposition, street_address,
+         city, zip_code, violation_id, inspection_date, corrected, location_description,
+         action, code_reference, condition, item]
+date_field: date_filed
+partition: year
+first_year: 2000
+uid: violation_id
+doc_type: OTHER
+doc_type_raw: {field: condition}
+parties:
+  - role: other                 # the cited building; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: street_address, city: city, state_const: MD, zip: zip_code}
+extra_pii: [street_address]
+terms:
+  url: https://data.montgomerycountymd.gov/d/k9nj-z35d
+  summary: "dataMontgomery (Socrata), Department of Housing and Community Affairs, dataset license Public Domain (views API read 2026-12-11), free, no login. data.montgomerycountymd.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

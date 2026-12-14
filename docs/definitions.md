@@ -38,6 +38,14 @@ Each source has one kind; each kind has three attributes. Claim totals (`people.
 | `creditor` | `private` / `government` / `any` | who the source's creditors are: only private parties, only government bodies, or either (then read the creditor party) |
 | `attaches_to` | `person` / `property` / `both` | whether the debt is stated against a person, a parcel, or either |
 
+Debt kind `eviction` (legal form `court_case`, attaches to the property): a landlord-tenant
+eviction record, either a case filing, a notice filed with a rent board, a warrant or writ of
+possession, or an executed eviction; the source config and `doc_type_raw` say which. It is
+property context (which parcels have landlord-tenant cases, when, who brought them), never a
+claim against the tenant: eviction sources store no tenant names and read no match run except
+NYC's marshal evictions, which name no party. Never used for tenant screening or any housing
+decision (FCRA; CLAUDE.md "Scoring").
+
 `restricted_kinds`: kinds in a privacy category (child support, medical); now
 `child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
 searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
@@ -72,7 +80,8 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `title_vesting.share_stated` | the deed or owner string states the owner's share ("1/2 INT", "UND 1/3", "25%"); `share_pct` is empty otherwise (never an assumed equal split) |
 | `debtor_summary.equity_share_est` | `equity_est` times `stated_share_pct`: the share every parcel the debtor is matched to states for the matched owner (latest roll); empty when any parcel states none or the shares differ (never an assumed split) |
 | `instrument_terms.amount_basis` | `actual`: the amount is printed in the record; `estimated`: computed from printed numbers, method in `amount_method`; `unknown`: no amount printed |
-| `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge) |
+| `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge); on eviction sources (debt kind `eviction`) `hearing_status` is the court case status, `hearing_result` the judgment-for party or the disposition, and `compliance_status` the Sheriff's status of the warrant or writ (Received, Executed, Cancelled - Paid, Served...), each as published |
+| `instrument.legal_desc_raw` (eviction sources) | the premises the case or notice is about, as printed (`property_address` in the source config: street, city, state and ZIP joined); a block-level address ('700 Block Of ...') is kept as text only, with no address row. The tenant living there is never stored |
 | `value_estimate.basis` | `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, as the source labels it; never converted or adjusted |
 | `judgment_detail.entry_method` | as the docket states it: `default`, `consent`, `agreed`, `summary`, `trial`, `arbitration_award`, `confession`, `other`, `unknown` |
 | `judgment_detail.court_level` | the court's level from its name: `small_claims`, `justice`, `municipal`, `county`, `district`, `circuit`, `superior`, `federal_district`, `federal_bankruptcy`, `administrative`, `other` |

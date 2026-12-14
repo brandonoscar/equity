@@ -1,0 +1,32 @@
+source_id: nc.durham.code_violations
+state: NC
+county_fips: "37063"   # Durham County
+# City of Durham Neighborhood Improvement Services "Open Landuse Code Violation Cases"
+# (ArcGIS Online NIS_Violations/0, 997 open cases on 2026-12-11): open minimum housing, repair or
+# demolish, weedy lot and other cases with the case number, topic, status (Open - Judicial,
+# Open - Assigned...), property type and address. The layer has no case date, so each row is
+# dated the day it was read (listed_on) and the open list is polled in append mode. OTHER
+# instruments naming the cited building by address, in no match run.
+api: arcgis
+layer_url: https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/arcgis/rest/services/NIS_Violations/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, CaseNum, PropertyStatus, Status, Topic, AddressNum, Street, AptSuite,
+         PropertyCity, PropertyState, PropertyZip]
+listed_on: listed_on
+date_field: listed_on
+partition: none
+append_polls: true
+uid: CaseNum
+doc_type: OTHER
+doc_type_raw: {field: Topic}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: [AddressNum, Street], city: PropertyCity, state: PropertyState, zip: PropertyZip}
+extra_pii: [Street, AptSuite]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=79199478126a4d45822e4830c07fb877
+  summary: "City of Durham open data (ArcGIS Online, Open.Data_DurhamNC), public hosted layer, free, no login; no licenseInfo on the item (read 2026-12-11). services2.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

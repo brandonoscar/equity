@@ -1,0 +1,535 @@
+"""Tyler Technologies Self-Service recorder search: one generic adapter, a config per county.
+Offline: a fake site answers the disclaimer, search and result requests."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+from collections.abc import Mapping
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qsl, urlsplit
+
+import pytest
+import yaml
+
+from equity.adapters.base import Fetched, FetchRequest, NormalizedRow
+from equity.adapters.registry import REGISTRY, by_source_id
+from equity.adapters.tyler_selfservice import (
+    CREDITOR_NAMES,
+    MIN_INTERVAL_FLOOR_S,
+    ROLES,
+    CaptchaRequired,
+    CodeSpec,
+    ConfigError,
+    SearchRefused,
+    SessionTransport,
+    TylerClient,
+    TylerSelfService,
+    all_tyler_selfservice_adapters,
+    book_page,
+    check_challenge,
+    load_config,
+    parse_related,
+    parse_rows,
+    side_roles,
+    us_date,
+)
+from equity.config import CONFIG_DIR, source_params
+from equity.gaps import INSTRUMENT_SOURCES
+from equity.schema.enums import DOC_TYPES, REF_TYPES
+
+AT = datetime(2026, 12, 11, 12, tzinfo=UTC)
+FIXTURES = Path(__file__).parents[1] / "fixtures" / "adapters"
+SID = "tx.mclennan.recorder_index"
+COUNTIES = sorted(c.source_id for c in all_tyler_selfservice_adapters())
+
+
+# --- a fake Self-Service site ------------------------------------------------------------
+
+
+def _col(label: str, values: list[str], count: int | None = None) -> str:
+    head = f"{label} ({count})" if count is not None else f"{label} "
+    items = "".join(f'<li class="selfServiceSearchResultCollapsed"><b>{v}</b></li>' for v in values)
+    return (
+        '<div class="searchResultFourColumn"><ul class="selfServiceSearchResultColumn '
+        f'five-line-block-with-text"><li>{head}</li>{items}</ul></div>'
+    )
+
+
+def _row(docid: str, heading: list[str], cols: str) -> str:
+    h1 = "&nbsp;&#149;&nbsp;".join(heading)
+    return (
+        f'<li class="ss-search-row" data-href="/web/document/{docid}?search=DOCSEARCH402S1" '
+        f'id="searchRow{docid}" data-documentid="{docid}"><div class="selfServiceSearchRowRight">'
+        f"<h1>\n {h1} \n</h1>{cols}"
+        f'<div class="selfServiceSearchFullResult ss-search-related" '
+        f'id="x-relatedData-{docid}" data-function="showRelatedDocuments(\'{docid}\')"></div>'
+        "</div></li>"
+    )
+
+
+ROWS = [
+    _row("DOC1", ["2025000101", "ABSTRACT OF JUDGMENT"],
+         _col("Recording Date", ["06/02/2025 09:00 AM"]) + _col("Grantor", ["TESTOWNER AA LLC"])
+         + _col("Grantee", ["TESTOWNER BB", "TESTOWNER CC"], 2) + _col("Legal Description", [])),
+    _row("DOC2", ["2025000102", "REL ABSTRACT JUDGMENT"],
+         _col("Recording Date", ["06/02/2025 09:05 AM"]) + _col("Grantor", ["TESTOWNER AA LLC"])
+         + _col("Grantee", ["TESTOWNER BB"])),
+    _row("DOC3", ["2025000103", "FEDERAL TAX LIEN"],
+         _col("Recording Date", ["06/02/2025 09:10 AM"]) + _col("Grantor", ["TESTOWNER DD"])
+         + _col("Grantee", ["INTERNAL REVENUE SERVICE"])),
+    _row("DOC4", ["2025000104", "DEED OF TRUST"],
+         _col("Recording Date", ["06/02/2025 09:15 AM"])
+         + _col("Grantor", [f"TESTOWNER E{i}" for i in range(5)], 7)
+         + _col("Grantee", ["TESTOWNER BANK NA"])
+         + _col("Legal Description", ["LOT 1 TEST SUBDIVISION", "NO LEGAL DESCRIPTION"], 2)),
+    _row("DOC5", ["2025000105", "CERTIFIED COPY DIVORCE"],
+         _col("Recording Date", ["06/02/2025 09:20 AM"]) + _col("Grantor", ["TESTOWNER FF"])),
+    _row("DOC6", ["2025000106", "A TYPE NOBODY MAPPED"],
+         _col("Recording Date", ["06/02/2025 09:25 AM"]) + _col("Grantor", ["TESTOWNER GG"])),
+]  # fmt: skip
+RESULTS = (
+    "<div>Recording Date is between Jun 2, 2025 and Jun 2, 2025</div>"
+    '<ul class="selfServiceSearchResultList">' + "".join(ROWS) + "</ul>"
+    "<span>Showing page 1\n of 1\n for 6\n Total Results</span>"
+    '<script>var x = \'<ul class="selfServiceSearchResultColumn five-line-block-with-text">'
+    "</ul>';</script>"
+)
+RELATED = (
+    '<h2>Related Documents(1) </h2><div class="searchResultFourColumn">'
+    '<ul class="selfServiceSearchResultColumn "><li class="truncate">Document Number</li>'
+    '<li class="selfServiceSearchResultExpanded truncate"><b>2017000999 &nbsp;</b></li></ul>'
+    '</div><div class="searchResultFourColumn"><ul class="selfServiceSearchResultColumn">'
+    '<li class="truncate">Document Type</li><li class="selfServiceSearchResultExpanded '
+    'truncate"><b>ABSTRACT OF JUDGMENT &nbsp;</b></li></ul></div>'
+    '<div class="searchResultFourColumn"><ul class="selfServiceSearchResultColumn">'
+    '<li class="truncate">Recording Date</li><li class="selfServiceSearchResultExpanded '
+    'truncate"><b>04/05/2017 &nbsp;</b></li></ul></div>'
+)
+DISCLAIMER = "<html><body>Disclaimer Content ... I Accept</body></html>"
+FORM = (
+    '<form><input name="field_RecDateID_DOT_StartDate"><input name="field_RecDateID_DOT_EndDate">'
+)
+
+
+class FakeSite(SessionTransport):
+    def __init__(self, routes: Mapping[str, Any] | None = None) -> None:
+        super().__init__()
+        self.calls: list[tuple[str, str, Mapping[str, str], bytes | None]] = []
+        self.routes: dict[str, Any] = {
+            "/robots.txt": (404, "not found"),
+            "/web/user/disclaimer GET": (200, DISCLAIMER),
+            "/web/user/disclaimer POST": (200, "true"),
+            "/web/search/DOCSEARCH402S1 GET": (200, FORM),
+            "/web/searchPost/DOCSEARCH402S1 POST": (
+                200, '{"validationMessages":{},"totalPages":1,"currentPage":1}'),
+            "/web/searchResults/DOCSEARCH402S1 GET": (200, RESULTS),
+            "/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST": (200, RELATED),
+        }  # fmt: skip
+        self.routes.update(routes or {})
+
+    def _open(
+        self, url: str, headers: Mapping[str, str], data: bytes | None, timeout: float
+    ) -> tuple[int, bytes, str]:
+        method = "GET" if data is None else "POST"
+        path = urlsplit(url).path
+        self.calls.append((method, url, dict(headers), data))
+        answer = self.routes.get(f"{path} {method}", self.routes.get(path))
+        if answer is None:
+            raise AssertionError(f"unexpected {method} {url}")
+        if isinstance(answer, list):  # answers in turn
+            answer = answer.pop(0) if len(answer) > 1 else answer[0]
+        status, body, *hdrs = answer
+        self.last_headers = {k.lower(): v for k, v in (hdrs[0] if hdrs else {}).items()}
+        return status, body.encode(), "text/html"
+
+    def requests(self) -> list[str]:
+        return [f"{m} {urlsplit(u).path}" for m, u, _, _ in self.calls if "robots" not in u]
+
+
+def _adapter(site: FakeSite | None = None, sid: str = SID) -> tuple[TylerSelfService, FakeSite]:
+    site = site or FakeSite()
+    client = TylerClient(min_interval_s=0, retries=0, sleep=lambda _s: None, now=lambda: AT,
+                         session=site)  # fmt: skip
+    adapter = by_source_id(sid)(client=client)
+    assert isinstance(adapter, TylerSelfService)
+    return adapter, site
+
+
+def _rows(adapter: TylerSelfService, content: bytes) -> list[NormalizedRow]:
+    fetched = Fetched(adapter.source_id, "test", AT, 200, content, "application/json")
+    return list(adapter.normalize(fetched))
+
+
+def _of(rows: list[NormalizedRow], table: str) -> list[Mapping[str, Any]]:
+    return [r.row for r in rows if r.table == table]
+
+
+# --- configs -----------------------------------------------------------------------------
+
+
+def test_every_county_is_registered_once_with_its_config() -> None:
+    assert len(COUNTIES) == 12
+    registered = [c.source_id for c in REGISTRY if issubclass(c, TylerSelfService)]
+    assert sorted(registered) == COUNTIES
+    for sid in COUNTIES:
+        cfg = by_source_id(sid).config  # type: ignore[attr-defined]
+        assert cfg.source_id == sid and cfg.state == "TX" and len(cfg.fips) == 5
+        assert cfg.fips.startswith("48")
+
+
+@pytest.mark.parametrize("sid", COUNTIES)
+def test_config_maps_to_known_vocabularies(sid: str) -> None:
+    cfg = by_source_id(sid).config  # type: ignore[attr-defined]
+    raw = yaml.safe_load((CONFIG_DIR / "recorders" / f"{sid}.yaml").read_text())
+    assert raw["first_day"] == date(2016, 12, 11)  # owner decision 2026-12-11
+    assert cfg.codes, sid
+    for spec in cfg.codes.values():
+        assert spec.doc_type in DOC_TYPES, spec
+        assert {spec.grantors, spec.grantees} <= ROLES, spec
+        assert spec.ref is None or (spec.ref in REF_TYPES and spec.ref != "partial_release")
+        assert spec.creditor_side is None or spec.creditor_side in CREDITOR_NAMES
+    # Excluded types are not also mapped, and they are what data minimization says.
+    assert not set(cfg.excluded) & set(cfg.codes)
+    for desc in cfg.excluded.values():
+        assert any(
+            w in desc.upper()
+            for w in (
+                "DIVORCE",
+                "MARRIAGE",
+                "DEATH",
+                "ADOPTION",
+                "GUARDIAN",
+                "MEDICAL",
+                "MILITARY",
+                "DD214",
+            )
+        ), desc
+    # Abstracts of judgment: the creditor is the grantor in every Tyler county sampled.
+    ajs = [s for s in cfg.codes.values() if s.doc_type == "ABSTRACT_OF_JUDGMENT"]
+    assert ajs and all((s.grantors, s.grantees) == ("creditor", "debtor") for s in ajs)
+    feds = [s for s in cfg.codes.values() if s.doc_type == "TAX_LIEN_FEDERAL"]
+    assert feds and all(s.creditor_side == "us_government" for s in feds)
+    t = cfg.terms
+    assert t["url"] == cfg.base_url + "user/disclaimer" and t["cost_model"] == "free"
+    assert "owner allowed search-form postbacks" in t["owner_decision"]
+    assert str(t["checked_on"]) and str(t["robots_checked_on"])
+
+
+@pytest.mark.parametrize("sid", COUNTIES)
+def test_county_is_wired_into_sources_debt_kinds_and_gaps(sid: str) -> None:
+    assert float(source_params(sid)["min_interval_s"]) >= MIN_INTERVAL_FLOOR_S
+    kinds = yaml.safe_load((CONFIG_DIR / "debt_kinds.yaml").read_text())
+    flat = json.dumps(kinds)
+    assert f'"{sid}": "recorded_judgment_or_lien"' in flat
+    assert sid.startswith(INSTRUMENT_SOURCES)
+
+
+def test_config_rejects_unknown_values(tmp_path: Path) -> None:
+    src = (CONFIG_DIR / "recorders" / f"{SID}.yaml").read_text()
+    bad = tmp_path / f"{SID}.yaml"
+    bad.write_text(src.replace("doc_type: ABSTRACT_OF_JUDGMENT", "doc_type: JUDGEMENT", 1))
+    with pytest.raises(ConfigError, match="unknown value"):
+        load_config(bad)
+    bad.write_text(src.replace("ref: releases", "ref: partial_release", 1))
+    with pytest.raises(ConfigError, match="unknown value"):
+        load_config(bad)
+
+
+def test_partitions_need_the_owner_first_day() -> None:
+    a, _ = _adapter()
+    a.cfg = dataclasses.replace(a.cfg, first_day=None)
+    with pytest.raises(RuntimeError, match="first_day is not set"):
+        list(a.partitions())
+    a.cfg = dataclasses.replace(a.cfg, first_day=date(2026, 11, 25))
+    # through 2026-11-27: index_lag_days (14) before AT
+    assert list(a.partitions()) == [
+        {"day": "2026-11-25"},
+        {"day": "2026-11-26"},
+        {"day": "2026-11-27"},
+    ]
+
+
+def test_default_client_refuses_a_fast_interval(monkeypatch: pytest.MonkeyPatch) -> None:
+    from equity.adapters import tyler_selfservice as m
+
+    monkeypatch.setattr(m, "source_params", lambda _sid: {"min_interval_s": 1.0})
+    with pytest.raises(ConfigError, match="min_interval_s"):
+        by_source_id(SID)()
+
+
+# --- the disclaimer and search flow -------------------------------------------------------
+
+
+def test_fetch_accepts_the_disclaimer_then_searches_one_day() -> None:
+    a, site = _adapter()
+    fetched = a.fetch(FetchRequest({"day": "2025-06-02"}))
+    assert site.requests() == [
+        "GET /web/user/disclaimer",
+        "POST /web/user/disclaimer",
+        "GET /web/search/DOCSEARCH402S1",
+        "POST /web/searchPost/DOCSEARCH402S1",
+        "GET /web/searchResults/DOCSEARCH402S1",
+        # only the release asks for its related documents
+        "POST /web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2",
+    ]
+    accept = site.calls[2]
+    assert accept[3] == b"" and accept[2]["X-Requested-With"] == "XMLHttpRequest"
+    post = next(c for c in site.calls if "searchPost" in c[1])
+    assert dict(parse_qsl((post[3] or b"").decode())) == {
+        "field_RecDateID_DOT_StartDate": "6/2/2025",
+        "field_RecDateID_DOT_EndDate": "6/2/2025",
+    }
+    assert "application/json" in post[2]["Accept"]
+    body = json.loads(fetched.content)
+    assert body["total"] == 6 and body["listed"] == 6 and body["pages"] == 1
+    # the divorce decree is dropped before anything is stored
+    assert [r["number"] for r in body["rows"]] == [
+        "2025000101", "2025000102", "2025000103", "2025000104", "2025000106"]  # fmt: skip
+    assert "TESTOWNER FF" not in fetched.content.decode()
+    # a second fetch reuses the session: no second disclaimer
+    a.fetch(FetchRequest({"day": "2025-06-02"}))
+    assert site.requests().count("POST /web/user/disclaimer") == 1
+
+
+def test_an_expired_session_accepts_the_disclaimer_again() -> None:
+    site = FakeSite({"/web/searchPost/DOCSEARCH402S1 POST": [
+        (200, "<html>Disclaimer Content</html>"),
+        (200, '{"validationMessages":{},"totalPages":0,"currentPage":1}'),
+    ]})  # fmt: skip
+    a, _ = _adapter(site)
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert body["rows"] == [] and body["pages"] == 0
+    assert site.requests().count("POST /web/user/disclaimer") == 2
+
+
+def test_a_refused_disclaimer_raises() -> None:
+    a, _ = _adapter(FakeSite({"/web/user/disclaimer POST": (200, "false")}))
+    with pytest.raises(SearchRefused, match="disclaimer accept"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_a_captcha_on_the_disclaimer_raises_before_anything_is_posted() -> None:
+    page = (
+        '<script src="https://www.google.com/recaptcha/api.js" async defer></script>'
+        '<div class="g-recaptcha center" data-sitekey="test-key"></div>'
+    )
+    a, site = _adapter(FakeSite({"/web/user/disclaimer GET": (200, page)}))
+    with pytest.raises(CaptchaRequired):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+    assert site.requests() == ["GET /web/user/disclaimer"]
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        '<div class="h-captcha" data-sitekey="k"></div>',
+        '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>',
+        '<div class="cf-turnstile"></div>',
+        "<title>Just a moment...</title><script src='/cdn-cgi/challenge-platform/x.js'></script>",
+    ],
+)
+def test_captcha_and_bot_challenges_are_detected(page: str) -> None:
+    with pytest.raises(CaptchaRequired):
+        check_challenge(page, "test")
+
+
+def test_a_script_naming_the_recaptcha_class_is_not_a_captcha() -> None:
+    # Tyler's 2026 template ships an accessibility helper that names .g-recaptcha.
+    check_challenge("<script>$('.g-recaptcha').each(function() {});</script>", "test")
+
+
+def test_a_captcha_on_the_result_page_raises() -> None:
+    page = RESULTS + '<div class="g-recaptcha" data-sitekey="k"></div>'
+    a, _ = _adapter(FakeSite({"/web/searchResults/DOCSEARCH402S1 GET": (200, page)}))
+    with pytest.raises(CaptchaRequired):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_the_threshold_header_stops_the_fetch() -> None:
+    site = FakeSite({"/web/searchResults/DOCSEARCH402S1 GET": (
+        200, RESULTS, {"isThresholdReached": "true"})})  # fmt: skip
+    a, _ = _adapter(site)
+    with pytest.raises(SearchRefused, match="threshold"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_a_validation_message_stops_the_fetch() -> None:
+    reply = '{"validationMessages":{"x":"5 years is the maximum date range"},"totalPages":0}'
+    a, _ = _adapter(FakeSite({"/web/searchPost/DOCSEARCH402S1 POST": (200, reply)}))
+    with pytest.raises(SearchRefused, match="5 years"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_results_for_another_day_stop_the_fetch() -> None:
+    page = RESULTS.replace("Jun 2, 2025 and Jun 2, 2025", "Jun 3, 2025 and Jun 3, 2025")
+    a, _ = _adapter(FakeSite({"/web/searchResults/DOCSEARCH402S1 GET": (200, page)}))
+    with pytest.raises(SearchRefused, match="results are for"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_a_form_without_the_date_field_stops_the_fetch() -> None:
+    a, _ = _adapter(FakeSite({"/web/search/DOCSEARCH402S1 GET": (200, "<form></form>")}))
+    with pytest.raises(SearchRefused, match="date field"):
+        a.fetch(FetchRequest({"day": "2025-06-02"}))
+
+
+def test_limit_keeps_n_rows_of_each_type() -> None:
+    a, _ = _adapter()
+    body = json.loads(a.fetch(FetchRequest({"day": "2025-06-02", "limit": "1"})).content)
+    assert body["limited"] is True and len(body["rows"]) == 5
+
+
+# --- normalize ----------------------------------------------------------------------------
+
+
+def test_normalize_roles_refs_and_issues() -> None:
+    a, _ = _adapter()
+    rows = _rows(a, a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    inst = {r["instrument_number"]: r for r in _of(rows, "instrument")}
+    assert set(inst) == {"2025000101", "2025000102", "2025000103", "2025000104", "2025000106"}
+    aj = inst["2025000101"]
+    assert aj["instrument_uid"] == f"{SID}:2025000101" and aj["doc_type"] == "ABSTRACT_OF_JUDGMENT"
+    assert aj["recorded_on"] == date(2025, 6, 2) and aj["recorded_seq"] == 2025000101
+    parties = {p["party_id"]: p["raw_name"] for p in _of(rows, "party")}
+    roles = {(ip["instrument_uid"], parties[ip["party_id"]]): ip["role"]
+             for ip in _of(rows, "instrument_party")}  # fmt: skip
+    assert roles[(f"{SID}:2025000101", "TESTOWNER AA LLC")] == "creditor"
+    assert roles[(f"{SID}:2025000101", "TESTOWNER BB")] == "debtor"
+    # McLennan files federal tax liens debtor -> United States; the IRS on the grantee side
+    # makes that side the creditor either way.
+    assert roles[(f"{SID}:2025000103", "INTERNAL REVENUE SERVICE")] == "creditor"
+    assert roles[(f"{SID}:2025000103", "TESTOWNER DD")] == "debtor"
+    assert roles[(f"{SID}:2025000104", "TESTOWNER BANK NA")] == "lender"
+    refs = [(r["from_uid"], r["to_uid"], r["ref_type"], r["scope_parcel_uid"], r["method"])
+            for r in _of(rows, "instrument_ref")]  # fmt: skip
+    assert refs == [
+        (f"{SID}:2025000102", f"{SID}:2017000999", "releases", None, "index_xref")]  # fmt: skip
+    dot = inst["2025000104"]
+    assert dot["legal_desc_raw"] == "LOT 1 TEST SUBDIVISION"
+    issues = {(i["issue_code"], i["detail"]["document"]) for i in _of(rows, "data_issue")}
+    assert ("index_list_truncated", "2025000104") in issues  # 7 grantors, 5 listed
+    assert ("unknown_doc_code", "2025000106") in issues
+    assert inst["2025000106"]["doc_type"] == "OTHER"
+    assert inst["2025000106"]["doc_type_raw"] == "A TYPE NOBODY MAPPED"
+    assert _rows(a, a.fetch(FetchRequest({"day": "2025-06-02"})).content) == _rows(
+        a, a.fetch(FetchRequest({"day": "2025-06-02"})).content
+    )
+
+
+def test_a_release_without_a_linked_lien_is_reported() -> None:
+    site = FakeSite({"/web/search/loadRelatedDocuments/DOCSEARCH402S1/DOC2 POST": (200, "")})
+    a, _ = _adapter(site)
+    rows = _rows(a, a.fetch(FetchRequest({"day": "2025-06-02"})).content)
+    assert _of(rows, "instrument_ref") == []
+    assert "ref_target_not_found" in {i["issue_code"] for i in _of(rows, "data_issue")}
+
+
+def test_side_roles_follow_the_government_party() -> None:
+    spec = CodeSpec("FTL", "FEDERAL TAX LIEN", "TAX_LIEN_FEDERAL", "creditor", "debtor", None,
+                    "us_government")  # fmt: skip
+    assert side_roles(spec, ["INTERNAL REVENUE SERVICE"], ["TESTOWNER A"]) == ("creditor", "debtor")
+    assert side_roles(spec, ["TESTOWNER A"], ["UNITED STATES"]) == ("debtor", "creditor")
+    assert side_roles(spec, ["TESTOWNER A"], ["TESTOWNER B"]) == ("creditor", "debtor")
+    state = dataclasses.replace(spec, creditor_side="texas_state", grantors="debtor",
+                                grantees="creditor")  # fmt: skip
+    assert side_roles(state, ["COMPTROLLER OF PUBLIC ACCOUNTS"], ["TESTOWNER A"]) == (
+        "creditor", "debtor")  # fmt: skip
+    ag = dataclasses.replace(spec, creditor_side="attorney_general")
+    assert side_roles(ag, ["TESTOWNER A"], ["TESTOWNER B", "OFFICE OF THE ATTORNEY GENERAL"]) == (
+        "debtor", "creditor")  # fmt: skip
+
+
+def test_heading_and_book_page_shapes() -> None:
+    rows = parse_rows(
+        _row("D1", ["25-2234", "B: OPR V: 1095 P: 518", "DEED"], _col("Grantor", ["X"]))
+        + _row("D2", ["26-1216", "V: 426 P: 442", "WARRANTY DEED"], "")
+        + _row("D3", ["00000182331", "B: OPR", "AFFIDAVIT"], _col("Document Date", ["05/28/2025"]))
+        + _row("D4", ["2026098470", "DEED", "12/01/2026 08:07 AM"], _col("Book/Page", []))
+    )
+    assert [(r["number"], r["desc"], r["stamp"]) for r in rows] == [
+        ("25-2234", "DEED", None),
+        ("26-1216", "WARRANTY DEED", None),
+        ("00000182331", "AFFIDAVIT", None),
+        ("2026098470", "DEED", "12/01/2026 08:07 AM"),
+    ]
+    assert [book_page(r) for r in rows] == [
+        ("OPR", "1095", "518"),
+        (None, "426", "442"),
+        (None, None, None),
+        (None, None, None),
+    ]
+    assert book_page({"volref": "V: 0 P: 0"}) == (None, None, None)
+    assert us_date("12/01/2026 08:07 AM") == date(2026, 12, 1) and us_date("x") is None
+
+
+def test_parse_related_documents() -> None:
+    assert parse_related(RELATED) == [
+        {
+            "number": "2017000999",
+            "desc": "ABSTRACT OF JUDGMENT",
+            "recorded": "04/05/2017",
+            "book_page": "",
+        }
+    ]
+    assert parse_related("") == []
+
+
+def test_scrub_fixture_pseudonymizes_names_and_legal() -> None:
+    a, _ = _adapter()
+    raw = a.fetch(FetchRequest({"day": "2025-06-02"})).content
+    data = json.loads(TylerSelfService.scrub_fixture(raw))
+    for r in data["rows"]:
+        for label, col in r["cols"].items():
+            if label.startswith(("Grantor", "Grantee")):
+                assert all(v.startswith("TESTOWNER ") for v in col["values"])
+    dot = next(r for r in data["rows"] if r["number"] == "2025000104")
+    assert dot["cols"]["Legal Description"]["values"] == [
+        "LOT 1 TEST SUBDIVISION", "NO LEGAL DESCRIPTION"]  # fmt: skip
+
+
+# --- recorded fixtures ---------------------------------------------------------------------
+
+
+def _fixture(sid: str) -> bytes:
+    (path,) = sorted((FIXTURES / sid).glob("*.json"))
+    return path.read_bytes()
+
+
+@pytest.mark.parametrize("sid", COUNTIES)
+def test_recorded_fixture_is_pseudonymized_and_parses(sid: str) -> None:
+    content = _fixture(sid)
+    data = json.loads(content)
+    assert data["day"] == "2025-06-02" and data["rows"]
+    for r in data["rows"]:
+        for label, col in r["cols"].items():
+            if label.startswith(("Grantor", "Grantee")):
+                assert all(v.startswith("TESTOWNER ") for v in col["values"]), (sid, label)
+            if label.startswith("Legal"):
+                assert set(col["values"]) <= {"LOT 1 TEST SUBDIVISION"} | {
+                    v for v in col["values"] if v.upper().startswith("NO LEGAL")}  # fmt: skip
+    a, _ = _adapter(sid=sid)
+    rows = _rows(a, content)
+    inst = _of(rows, "instrument")
+    assert len(inst) == len(data["rows"])
+    assert all(i["instrument_uid"].startswith(sid + ":") for i in inst)
+    assert all(i["recorded_on"] == date(2025, 6, 2) for i in inst)
+    assert "unknown_doc_code" not in {i["issue_code"] for i in _of(rows, "data_issue")}
+
+
+def test_recorded_fixtures_cover_dates_books_and_refs() -> None:
+    dallam = _of(_rows(_adapter(sid="tx.dallam.recorder_index")[0],
+                       _fixture("tx.dallam.recorder_index")), "instrument")  # fmt: skip
+    # Dallam lists the instrument date, not the recording date
+    assert all(i["recorded_on"] == date(2025, 6, 2) for i in dallam)
+    assert any(i["executed_on"] and i["executed_on"] < date(2025, 6, 2) for i in dallam)
+    colorado = _of(_rows(_adapter(sid="tx.colorado.recorder_index")[0],
+                         _fixture("tx.colorado.recorder_index")), "instrument")  # fmt: skip
+    assert any(i["book_type"] == "OPR" and i["book"] and i["page"] for i in colorado)
+    mclennan = _rows(_adapter()[0], _fixture(SID))
+    refs = _of(mclennan, "instrument_ref")
+    assert refs and {r["ref_type"] for r in refs} <= {"releases", "modifies", "extends", "assigns"}
+    aj = [i for i in _of(mclennan, "instrument") if i["doc_type"] == "ABSTRACT_OF_JUDGMENT"]
+    assert aj

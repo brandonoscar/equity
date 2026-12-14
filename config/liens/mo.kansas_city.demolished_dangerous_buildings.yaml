@@ -1,0 +1,31 @@
+source_id: mo.kansas_city.demolished_dangerous_buildings
+state: MO
+county_fips: "29095"   # Jackson County
+# City of Kansas City, Missouri "Demolished Dangerous Buildings" (data.kcmo.org u8q5-qug6,
+# 1,912 demolitions on 2026-12-11): dangerous buildings demolished on a City service order, with
+# the service order number and date, status (e.g. Closed (City Demolition)), completion date
+# and address. The KIVA pin is the City's own address id, not a county parcel id. OTHER
+# instruments naming the building by address, in no match run (the open list is
+# mo.kansas_city.dangerous_buildings).
+portal: https://data.kcmo.org
+dataset: u8q5-qug6
+order_by: [service_order]
+select: [service_order, service_order_date, status, completion_date, address, city, state,
+         zip_code, kiva_pin, county]
+date_field: service_order_date
+single_partition: true
+uid: service_order
+doc_type: OTHER
+doc_type_raw: {field: status}
+parties:
+  - role: other                 # the demolished building; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city: city, state: state, zip: zip_code}
+extra_pii: [address]
+terms:
+  url: https://data.kcmo.org/d/u8q5-qug6
+  summary: "City of Kansas City, Missouri Open Data (Socrata, data.kcmo.org), public, no login; dataset license Open Data Commons Open Database License (ODbL) (views API read 2026-12-11): attribute the City; a shared derived database must be offered under the ODbL (internal use only here). data.kcmo.org/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  use_restrictions: [attribution_required]
+  cost_model: free

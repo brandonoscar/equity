@@ -139,8 +139,7 @@ def fact_sheet(
                                                      rec["situs_zip"]) if x),
                 "tax_year": rec["tax_year"], "appraised_total": rec["appraised_total"],
                 "assessed_value": rec["assessed_value"], "homestead": rec["homestead"],
-                "equity": eq, "house_price_index": rec["house_price_index"],
-                "assessment_ratio": rec["assessment_ratio"],
+                "equity": eq,
                 "tax_delinquency": rec["tax_delinquency"], "value_parts": rec["value_parts"],
                 "owner_types": rec["owner_types"],
                 "deeds_after_first_debt": [

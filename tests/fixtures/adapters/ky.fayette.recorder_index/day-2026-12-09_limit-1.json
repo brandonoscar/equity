@@ -1,0 +1,512 @@
+{
+ "day": "2026-12-09",
+ "rows": [
+  {
+   "book": "849",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090001",
+   "page": "212",
+   "parties": [
+    {
+     "name": "TESTOWNER 9239CF",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "849/212",
+   "recorded_date": "2026/12/09",
+   "type": "JUDGEMENT LIEN",
+   "xrefs": []
+  },
+  {
+   "book": "11337",
+   "consideration": "$200000.00",
+   "description": "228 TEST ST",
+   "image": true,
+   "inst_num": "202612090003",
+   "page": "703",
+   "parties": [
+    {
+     "name": "TESTOWNER 34DF9C",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER A2F54F",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 6FE73B INC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "11337/703",
+   "recorded_date": "2026/12/09",
+   "type": "MORTGAGE",
+   "xrefs": [
+    {
+     "inst_num": "201611070057",
+     "label": "3444/167-020"
+    }
+   ]
+  },
+  {
+   "book": "2373",
+   "consideration": "",
+   "description": "7591 TEST ST",
+   "image": true,
+   "inst_num": "202612090004",
+   "page": "403",
+   "parties": [
+    {
+     "name": "TESTOWNER 7898D8",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER D06661",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 509528 INC",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "2373/403",
+   "recorded_date": "2026/12/09",
+   "type": "ENC RELEASE",
+   "xrefs": [
+    {
+     "inst_num": "202606120087",
+     "label": "842/142-033"
+    }
+   ]
+  },
+  {
+   "book": "2373",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090006",
+   "page": "407",
+   "parties": [
+    {
+     "name": "TESTOWNER 548806 CO",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 0784A3",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "2373/407",
+   "recorded_date": "2026/12/09",
+   "type": "RELEASE",
+   "xrefs": [
+    {
+     "inst_num": "202408300111",
+     "label": "295/298-022"
+    }
+   ]
+  },
+  {
+   "book": "11337",
+   "consideration": "$25001.00",
+   "description": "1427 TEST ST",
+   "image": true,
+   "inst_num": "202612090007",
+   "page": "731",
+   "parties": [
+    {
+     "name": "TESTOWNER EA8991",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 47F13C",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 47386F LLC",
+     "side": "grantee"
+    },
+    {
+     "name": "TESTOWNER 0BD0FF INC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "11337/731",
+   "recorded_date": "2026/12/09",
+   "type": "MORT W/ASSIGNMT",
+   "xrefs": [
+    {
+     "inst_num": "202006050252",
+     "label": "3757/123-023"
+    }
+   ]
+  },
+  {
+   "book": "4233",
+   "consideration": "$210000.00",
+   "description": "270 TEST ST",
+   "image": true,
+   "inst_num": "202612090009",
+   "page": "341",
+   "parties": [
+    {
+     "name": "TESTOWNER 7BF947",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER AA7E14",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 8ACF76",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "4233/341",
+   "recorded_date": "2026/12/09",
+   "type": "DEED",
+   "xrefs": [
+    {
+     "inst_num": "202612090010",
+     "label": "11338/1-001"
+    },
+    {
+     "inst_num": "199705300119",
+     "label": "1913/718-001"
+    }
+   ]
+  },
+  {
+   "book": "443",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090014",
+   "page": "604",
+   "parties": [
+    {
+     "name": "TESTOWNER 7C6E29",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "443/604",
+   "recorded_date": "2026/12/09",
+   "type": "WILL",
+   "xrefs": []
+  },
+  {
+   "book": "11338",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090015",
+   "page": "39",
+   "parties": [
+    {
+     "name": "TESTOWNER 6DDB53 LLC",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 2CBD6A INC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "11338/39",
+   "recorded_date": "2026/12/09",
+   "type": "AGREEMENT TO MTG",
+   "xrefs": [
+    {
+     "inst_num": "202110070137",
+     "label": "10239/390-054"
+    }
+   ]
+  },
+  {
+   "book": "4233",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090016",
+   "page": "344",
+   "parties": [
+    {
+     "name": "TESTOWNER 6DDB53 LLC",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 2CBD6A INC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "4233/344",
+   "recorded_date": "2026/12/09",
+   "type": "MOD ASSIGNMENT OF LEASES/RENTS",
+   "xrefs": [
+    {
+     "inst_num": "202110070138",
+     "label": "3885/69-079"
+    }
+   ]
+  },
+  {
+   "book": "4233",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090023",
+   "page": "353",
+   "parties": [
+    {
+     "name": "TESTOWNER 8D56B3",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 9059A6",
+     "side": "grantee"
+    },
+    {
+     "name": "TESTOWNER 396B7E",
+     "side": "grantee"
+    },
+    {
+     "name": "TESTOWNER 5C5F8F PLLC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "4233/353",
+   "recorded_date": "2026/12/09",
+   "type": "POWER OF ATTY",
+   "xrefs": []
+  },
+  {
+   "book": "4233",
+   "consideration": "$668300.00",
+   "description": "7867 TEST ST",
+   "image": true,
+   "inst_num": "202612090027",
+   "page": "383",
+   "parties": [
+    {
+     "name": "TESTOWNER 4ED50C",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 8F6983",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "4233/383",
+   "recorded_date": "2026/12/09",
+   "type": "DEED OF CORR",
+   "xrefs": [
+    {
+     "inst_num": "202008130015",
+     "label": "3773/328-016"
+    },
+    {
+     "inst_num": "202612090028",
+     "label": "4233/387-016"
+    },
+    {
+     "inst_num": "202612090029",
+     "label": "4233/391-016"
+    },
+    {
+     "inst_num": "202609010127",
+     "label": "4215/464-016"
+    }
+   ]
+  },
+  {
+   "book": "2373",
+   "consideration": "",
+   "description": "840 TEST ST",
+   "image": true,
+   "inst_num": "202612090034",
+   "page": "413",
+   "parties": [
+    {
+     "name": "TESTOWNER 642F47 LLC",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 35DDE9 LLC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "2373/413",
+   "recorded_date": "2026/12/09",
+   "type": "DEL TAX RELEASE",
+   "xrefs": [
+    {
+     "inst_num": "202607270243",
+     "label": "843/678-072"
+    }
+   ]
+  },
+  {
+   "book": "438",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090036",
+   "page": "685",
+   "parties": [
+    {
+     "name": "TESTOWNER 35959E LLC",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "438/685",
+   "recorded_date": "2026/12/09",
+   "type": "CORP RECORD FOR INC/ORG",
+   "xrefs": []
+  },
+  {
+   "book": "438",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090059",
+   "page": "686",
+   "parties": [
+    {
+     "name": "TESTOWNER 3CD630",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 87C37D INC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "438/686",
+   "recorded_date": "2026/12/09",
+   "type": "ASSUMED NAME",
+   "xrefs": []
+  },
+  {
+   "book": "567",
+   "consideration": "",
+   "description": "3246 TEST ST",
+   "image": true,
+   "inst_num": "202612090060",
+   "page": "315",
+   "parties": [
+    {
+     "name": "TESTOWNER 0BD0FF INC",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER E06783 LLC",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER E06783 LLC",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "567/315",
+   "recorded_date": "2026/12/09",
+   "type": "ASSIGNMENT/MORT",
+   "xrefs": [
+    {
+     "inst_num": "201806130212",
+     "label": "9113/195-021"
+    }
+   ]
+  },
+  {
+   "book": "115",
+   "consideration": "",
+   "description": "",
+   "image": true,
+   "inst_num": "202612090092",
+   "page": "349",
+   "parties": [
+    {
+     "name": "TESTOWNER 4A577B",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "115/349",
+   "recorded_date": "2026/12/09",
+   "type": "ORDER",
+   "xrefs": []
+  },
+  {
+   "book": "4233",
+   "consideration": "",
+   "description": "2705 TEST ST",
+   "image": true,
+   "inst_num": "202612090099",
+   "page": "430",
+   "parties": [
+    {
+     "name": "TESTOWNER ACF1EB LLC",
+     "side": "grantor"
+    },
+    {
+     "name": "TESTOWNER 253CF2 CO",
+     "side": "grantee"
+    }
+   ],
+   "record_info": "4233/430",
+   "recorded_date": "2026/12/09",
+   "type": "ASSIGNMENT RENTS",
+   "xrefs": [
+    {
+     "inst_num": "202612090097",
+     "label": "4233/427-051"
+    }
+   ]
+  },
+  {
+   "book": "23",
+   "consideration": "",
+   "description": "3523 TEST ST",
+   "image": true,
+   "inst_num": "202612090107",
+   "page": "447",
+   "parties": [
+    {
+     "name": "TESTOWNER FF6837 LLC",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "23/447",
+   "recorded_date": "2026/12/09",
+   "type": "LAND USE",
+   "xrefs": []
+  },
+  {
+   "book": "S",
+   "consideration": "",
+   "description": "6805 TEST ST",
+   "image": true,
+   "inst_num": "202612090134",
+   "page": "756",
+   "parties": [
+    {
+     "name": "TESTOWNER CBA136",
+     "side": "grantor"
+    }
+   ],
+   "record_info": "S/756",
+   "recorded_date": "2026/12/09",
+   "type": "PLAT",
+   "xrefs": []
+  }
+ ],
+ "searches": [
+  {
+   "capped": false,
+   "count": 120,
+   "group": "all",
+   "rows": 120,
+   "types": 85,
+   "unparsed_rows": 0
+  }
+ ]
+}
