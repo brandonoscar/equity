@@ -1145,3 +1145,31 @@ def test_judgment_creditor_government_pattern() -> None:
 
     assert gov("Harris County taxing units") and gov("COUNTY OF TESTVILLE")
     assert not gov("TESTOWNER CREDIT LLC") and not gov("STATE FARM TESTOWNER")
+
+
+def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
+    from datetime import date
+
+    from equity import title_report
+
+    r = title_report.report(forensic, "39049-010-1", date(2026, 12, 1))
+    assert r is not None
+    assert [(d["ref"], d["grantors"], d["grantees"], d["held_to"]) for d in r["chain"]] == [
+        ("oh.cuyahoga.liens:dd1", ["SMITH, JOHN A"], ["ACME HOLDINGS LLC"], None)
+    ]
+    assert r["vesting"]["on_as_of"]["last_deed"]["instrument_uid"] == "dd1"
+    assert [e["instrument_uid"] for e in r["encumbrances"]] == ["m0", "i1", "m2"]
+    # SMITH, JOHN A granted the parcel away on 2025-09-01; i1 (2025-06-01) is before that.
+    # As owner of record (snapshot) the holding's dates are not in the records.
+    assert {(j["holder"], j["via"], j["judgment_ref"], j["period"])
+            for j in r["judgments_by_holder"]} == {
+        ("SMITH, JOHN A", "oh.cuyahoga.liens:dd1", "oh.cuyahoga.liens:i1",
+         "before the holding ended (start unknown)"),
+        ("SMITH, JOHN A", "oh.franklin.parcels:o1", "oh.cuyahoga.liens:i1",
+         "holding dates unknown")}  # fmt: skip
+    assert r["gaps"] == ["documents recorded after each source's last load, and in sources "
+                         "not loaded, are not in this report"]  # fmt: skip
+    md = title_report.write(r, tmp_path).read_text()
+    assert md.startswith("# Title report: 39049-010-1")
+    assert "| 2025-09-01 | `oh.cuyahoga.liens:dd1` QUIT CLAIM DEED |" in md
+    assert title_report.report(forensic, "no-such-parcel") is None
