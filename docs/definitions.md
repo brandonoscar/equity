@@ -169,7 +169,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `deed_out_days_after_lien` | lien × parcel | number | days from the lien's recording to the deed conveying the parcel out of the debtor |
 | `release_after_deed_out` | lien × parcel | yes/no | a release of the lien was recorded after that deed |
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
-| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written only for counties whose land-record filings the judgment's source loads (elsewhere: unknown, no row) |
+| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written for counties whose land-record filings the judgment's source loads; elsewhere yes only where a recorded judgment names the judgment's case by case number and the case has that one judgment (`instrument_case`), otherwise unknown, no row |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
 | `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
 | `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
@@ -182,7 +182,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
-| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings) |
+| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
 | `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, satisfied, released or vacated by the docket or a recorded document |
 | `judgments_assigned` / `judgments_renewed` | entity | number | of those judgments, the ones a record says were assigned to a new holder, or renewed or revived; zero means none is loaded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
@@ -203,6 +203,12 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
+
+### Recorded judgment ↔ court case (`instrument_case`; V0040)
+
+| Column | Definition |
+|---|---|
+| `instrument_case.*` | derived (rule `case_link.exact_case_number` v1, `equity.case_links`): a recorded judgment (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed) matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded judgment with no link is not evidence that it has no case |
 
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):

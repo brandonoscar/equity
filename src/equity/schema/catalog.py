@@ -208,6 +208,8 @@ OTHER_TABLES: dict[str, str] = {
     "flood_zone_point": "row_id",
     # V0039: the area (census tract, HUD FMR area) a parcel point lies in (equity.area_points).
     "point_in_area": "row_id",
+    # V0040: a recorded document's court case, by its printed case number (equity.case_links).
+    "instrument_case": "row_id",
 }
 
 

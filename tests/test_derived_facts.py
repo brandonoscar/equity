@@ -1422,3 +1422,28 @@ def test_filings_from_a_recorder_source_the_run_reads_count(
         f"SELECT value_num FROM '{(out / 'derived_fact.parquet').as_posix()}' "
         "WHERE fact = 'counties_with_judgment_recorded'").fetchall()  # fmt: skip
     assert got == [(2.0,)]
+
+
+def test_a_case_link_records_the_court_judgment_where_the_document_is(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # A recorder the run reads (zz.debts) holds a recorded judgment r9 in Kings (36047) whose
+    # index text names c1, j1's case (equity.case_links). The court loads no Kings filings, so
+    # without the link 36047-3 has no row; with it, yes (a link never gives a "no").
+    _write(lake / "zz.debts" / "judgment_lien_filing" / "0.parquet", [
+        {"judgment_uid": "r9", "county_fips": "36047", "venue": "land_records",
+         "filing_kind": "certified_copy", "filed_on": "2020-07-01", "instrument_uid": "r9",
+         "source_id": "zz.debts"}])  # fmt: skip
+    _write(lake / "zz.debts" / "instrument_case" / "0.parquet",
+           [{"instrument_uid": "r9", "case_uid": "c1"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT related_id, value_bool FROM "
+        f"'{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE fact = 'judgment_recorded_in_parcel_county' ORDER BY 1").fetchall()  # fmt: skip
+    assert rows == [("36047-3", True), ("36061-1", True), ("36061-2", True)]
+    got = duckdb.connect().execute(
+        f"SELECT value_num FROM '{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE fact = 'counties_with_judgment_recorded'").fetchall()  # fmt: skip
+    assert got == [(2.0,)]
