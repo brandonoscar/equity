@@ -59,6 +59,12 @@ kinds").
 | `no_release_found` | no release matched, and releases are loaded for the lien's county for its whole life (`record_coverage`; interim rule in `matching/lien_status.py`) |
 | `releases_not_loaded` | no release matched, and releases are not loaded for that county and period, so nothing can be said |
 
+Rows: each recorded mortgage per lot it names, and (version 3) each claim whose legal form is
+`court_judgment` per parcel its debtor is auto-matched to. For a judgment, `release_matched`
+means the claim is released or a statement of release is stored for it (`claim_events`), and
+`no_release_found` means its source states a release of some claim on or before this one's
+date (coverage by source, not county); otherwise `releases_not_loaded`.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.

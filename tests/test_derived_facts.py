@@ -1723,3 +1723,44 @@ def test_deeds_and_debts_timed_against_judgment_recordings_and_a_petition(
     # i1 is open on JOHN A SMITH's three parcels (j1 is satisfied, so released: not listed).
     assert got["rows"] == len(rows) == 3
     assert rows == [("i1", "zzb:1", p, 456.0) for p in ("36047-3", "36061-1", "36061-2")]
+
+
+def test_recorded_judgment_liens_get_a_lien_status(
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.matching import resolve
+
+    monkeypatch.setattr(resolve, "debt_kinds", derived_facts.debt_kinds)
+    # j1 is satisfied (2021-03-15); j2, entered later in the same case, has no release, and
+    # the court states releases from before it, so "no release found" means something.
+    _write(lake / "zz.court" / "judgment" / "1.parquet", [
+        {"judgment_uid": "j2", "case_uid": "c1", "source_id": "zz.court",
+         "entered_on": "2021-05-01", "principal": 8000.0, "jurisdiction": "36061",
+         "judgment_type": "default"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT lien_uid, lien_kind, parcel_uid, status, release_uid, release_problem, "
+        "legal_form, CAST(amount AS DOUBLE), CAST(citations AS VARCHAR) "
+        f"FROM '{(out / 'lien_status.parquet').as_posix()}' "
+        "WHERE legal_form = 'court_judgment' ORDER BY ALL").fetchall()  # fmt: skip
+    lots = ("36047-3", "36061-1", "36061-2")
+    assert rows == [
+        ("j1", "judgment", p, "release_matched", None, False, "court_judgment", 5000.0, '["j1"]')
+        for p in lots
+    ] + [
+        ("j2", "judgment", p, "no_release_found", None, False, "court_judgment", 8000.0,
+         '["j2"]') for p in lots
+    ]  # fmt: skip
+    # A run without mortgage sources still states its judgment liens.
+    bare = tmp_path / "bare"
+    run(lake, bare, ["zz.debts"], ["zz.parcels"], court_sources=["zz.court"])
+    got = (
+        duckdb.connect()
+        .execute(
+            "SELECT lien_uid, status, count(*) FROM "
+            f"'{(bare / 'lien_status.parquet').as_posix()}' GROUP BY ALL ORDER BY ALL"
+        )
+        .fetchall()
+    )
+    assert got == [("j1", "release_matched", 3), ("j2", "no_release_found", 3)]
