@@ -1,0 +1,18 @@
+# The unmatched list ordered by amount (buyer: work the largest unmatched debts first): debts
+# no matching rule tied to a parcel, with their amount, kind and date, largest first. The same
+# rows as unmatched_instruments, which orders by age; every build rechecks them.
+name: unmatched_by_amount
+description: Debts tied to no parcel after every matching rule, largest amount first
+requires: [derived_fact, claims]
+params:
+  min_amount: 0
+sql: |
+  WITH u AS (
+      SELECT DISTINCT subject_id AS claim_uid FROM derived_fact
+      WHERE fact = 'instrument_unmatched' AND value_bool
+  )
+  SELECT u.claim_uid, c.claim_kind, c.source_id, c.debt_kind, CAST(c.amount AS DOUBLE) AS amount,
+         c.claim_on, c.released, c.person_ids, c.creditor_names
+  FROM u JOIN claims c USING (claim_uid)
+  WHERE coalesce(c.amount, 0) >= $min_amount
+  ORDER BY c.amount DESC NULLS LAST, c.claim_on NULLS LAST, u.claim_uid
