@@ -109,10 +109,12 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              judgment's source loads land-record filings for the parcel's
                              county: whether a docketing, certified copy, abstract,
                              certificate, transcript, renewal, revival or registration of it
-                             is recorded there (RECORDING_KINDS); other counties: no row
+                             is recorded there (RECORDING_KINDS); other counties: yes where
+                             a recorded judgment names its case (the case's only judgment,
+                             instrument_case), else no row
   counties_with_judgment_recorded  per person with a judgment from a source that loads
-                             land-record filings: distinct counties where one of their
-                             judgments is recorded
+                             land-record filings, or with a judgment recorded through a case
+                             link: distinct counties where one of their judgments is recorded
   holder_registry_status     per claim and registry entity: when its creditor of record's
                              organization name key names exactly one entity of the run's
                              registries, that entity's status as printed, lower case
@@ -1112,7 +1114,7 @@ FROM df_person_judg_sum WHERE last_on IS NOT NULL;
 RECORDING_KINDS = ("docketed", "certified_copy", "abstract", "certificate", "transcript",
                    "renewal", "revival", "foreign_registration")  # fmt: skip
 JLF_COLS = {"judgment_uid": V, "county_fips": V, "venue": V, "filing_kind": V,
-            "filed_on": "DATE", "source_id": V}  # fmt: skip
+            "filed_on": "DATE", "instrument_uid": V, "source_id": V}  # fmt: skip
 
 # Where a judgment is recorded in land records. A court source answers "not recorded here"
 # only for the counties whose land-record filings it loads (df_rec_cov): elsewhere the
@@ -1120,8 +1122,19 @@ JLF_COLS = {"judgment_uid": V, "county_fips": V, "venue": V, "filing_kind": V,
 JUDGMENT_RECORDING_SQL = """
 CREATE OR REPLACE TEMP TABLE df_rec AS
 SELECT judgment_uid, county_fips, min(filed_on) AS first_on
-FROM df_jlf
-WHERE venue = 'land_records' AND filing_kind IN ({kinds})
+FROM (
+    SELECT judgment_uid, county_fips, filed_on FROM df_jlf
+    WHERE venue = 'land_records' AND filing_kind IN ({kinds})
+    UNION ALL
+    -- A court judgment, the only one of its case, whose case a recorded judgment names by its
+    -- case number (instrument_case, equity.case_links): recorded where that document is.
+    SELECT j.judgment_uid, f.county_fips, f.filed_on
+    FROM df_ic ic
+    JOIN (SELECT case_uid, min(judgment_uid) AS judgment_uid FROM df_jcase
+          GROUP BY case_uid HAVING count(DISTINCT judgment_uid) = 1) j ON j.case_uid = ic.case_uid
+    JOIN df_jlf f ON f.instrument_uid = ic.instrument_uid
+    WHERE f.venue = 'land_records' AND f.filing_kind IN ({kinds})
+)
 GROUP BY judgment_uid, county_fips;
 CREATE OR REPLACE TEMP TABLE df_rec_cov AS
 SELECT DISTINCT source_id, county_fips FROM df_jlf WHERE venue = 'land_records';
@@ -1132,9 +1145,10 @@ SELECT DISTINCT 'derived_facts.judgment_recorded_in_parcel_county' AS rule_id,
        r.judgment_uid IS NOT NULL AS value_bool, [d.instrument_uid, m.parcel_uid] AS citations
 FROM matches m
 JOIN debtors d ON d.instrument_uid = m.instrument_uid AND d.party_id = m.debtor_party_id
-JOIN df_rec_cov c ON c.source_id = d.source_id AND c.county_fips = left(m.parcel_uid, 5)
-LEFT JOIN df_rec r ON r.judgment_uid = d.instrument_uid AND r.county_fips = c.county_fips
-WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL AND d.doc_type = 'COURT_JUDGMENT';
+LEFT JOIN df_rec_cov c ON c.source_id = d.source_id AND c.county_fips = left(m.parcel_uid, 5)
+LEFT JOIN df_rec r ON r.judgment_uid = d.instrument_uid AND r.county_fips = left(m.parcel_uid, 5)
+WHERE m.decision = 'auto' AND m.parcel_uid IS NOT NULL AND d.doc_type = 'COURT_JUDGMENT'
+  AND (c.county_fips IS NOT NULL OR r.judgment_uid IS NOT NULL);
 INSERT INTO df_rows BY NAME
 SELECT 'derived_facts.counties_with_judgment_recorded' AS rule_id, 'entity' AS subject_kind,
        pj.person_id AS subject_id, 'counties_with_judgment_recorded' AS fact,
@@ -1144,6 +1158,8 @@ FROM df_person_judg pj
 JOIN (SELECT DISTINCT instrument_uid, source_id FROM debtors) d ON d.instrument_uid = pj.debt_uid
 LEFT JOIN df_rec r ON r.judgment_uid = pj.debt_uid
 WHERE d.source_id IN (SELECT source_id FROM df_rec_cov)
+   OR pj.person_id IN (SELECT pj2.person_id FROM df_person_judg pj2
+                       JOIN df_rec r2 ON r2.judgment_uid = pj2.debt_uid)
 GROUP BY pj.person_id;
 """
 
@@ -1379,6 +1395,12 @@ def compute(
     # (equity.judgment_filings: judgment_uid = the recorded instrument).
     filing_sources = sorted(set(sources) | set(court_sources or []))
     _view(con, "df_jlf", lake, filing_sources, "judgment_lien_filing", JLF_COLS)
+    _view(
+        con, "df_ic", lake, filing_sources, "instrument_case", {"instrument_uid": V, "case_uid": V}
+    )
+    _view(
+        con, "df_jcase", lake, court_sources or [], "judgment", {"judgment_uid": V, "case_uid": V}
+    )
     recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)
     con.execute(JUDGMENT_RECORDING_SQL.format(kinds=recording))
     con.execute(CO_OWNER_SQL)

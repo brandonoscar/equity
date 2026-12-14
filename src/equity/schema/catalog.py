@@ -219,6 +219,8 @@ OTHER_TABLES: dict[str, str] = {
     "point_in_env_area": "row_id",
     # V0041: distance from a parcel point to the nearest well in its county (equity.well_distance).
     "parcel_well_distance": "row_id",
+    # V0042: a recorded document's court case, by its printed case number (equity.case_links).
+    "instrument_case": "row_id",
 }
 
 
