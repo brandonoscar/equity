@@ -1882,3 +1882,30 @@ def test_releases_matched_to_no_lien(lake: Path, tmp_path: Path, config: None) -
         duckdb.connect().execute(f"SELECT release_uid, cites, cited_uid FROM '{found}'").fetchall()
     )
     assert got == [("R3", "cites_unloaded", "GONE")]
+
+
+def test_a_mortgage_recorded_the_same_day_as_the_deed_to_its_borrower(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # k0 deeds 36061-2 to SMITH JOHN A on 2015-03-01. M6, recorded that day, has JOHN A SMITH
+    # as borrower; M7, the same day, has RICHARD ROE (the grantor), so it is not tied.
+    r = lake / "zz.recorder"
+    _write(r / "instrument" / "1.parquet", [
+        _inst(u, "zz.recorder", "MORTGAGE", "2015-03-01", amount=200000.0)
+        for u in ("M6", "M7")])  # fmt: skip
+    lots = [{"instrument_uid": u, "parcel_uid": "36061-2"} for u in ("M6", "M7")]
+    _write(r / "instrument_parcel" / "1.parquet", lots)
+    _write(r / "party" / "1.parquet", [_party("B6", "JOHN A SMITH"), _party("B7", "RICHARD ROE"),
+                                       _party("L6", "HOME BANK", "org", "HOME BANK")])  # fmt: skip
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "M6", "party_id": "B6", "role": "borrower"},
+        {"instrument_uid": "M7", "party_id": "B7", "role": "borrower"},
+        {"instrument_uid": "M6", "party_id": "L6", "role": "lender"},
+        {"instrument_uid": "M7", "party_id": "L6", "role": "lender"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rule = "mortgage_same_day_as_deed_to_borrower"
+    assert {f for f in _facts(out) if f[0] == rule} == {
+        F(rule, ("instrument", "M6"), ("instrument", "k0"), rule, yes=True,
+          cites=("M6", "k0", "36061-2")),
+    }  # fmt: skip
