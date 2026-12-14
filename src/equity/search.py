@@ -642,7 +642,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
         ORDER BY i.recorded_on DESC NULLS LAST, i.instrument_uid
     """, [source_id, party_id])  # fmt: skip
     e.cases = _rows(con, """
-        SELECT c.case_uid, c.court_id, c.case_number, c.nature_of_suit, c.filed_on,
+        SELECT c.case_uid, c.court_id, c.case_number, c.case_type, c.nature_of_suit, c.filed_on,
                c.closed_on, c.status, cp.role, j.entered_on AS judgment_on,
                coalesce(j.principal, t.principal) AS judgment_principal,
                t.interest AS judgment_interest, t.costs AS judgment_costs,
@@ -1254,7 +1254,8 @@ def _print_judgments(rows: list[dict[str, Any]]) -> None:
         )
         if r.get("case_number"):
             print(
-                f"     case {r['court_id']} {r['case_number']} ({r.get('nature_of_suit') or ''}"
+                f"     case {r['court_id']} {r['case_number']} ("
+                f"{' / '.join(str(r[k]) for k in ('case_type', 'nature_of_suit') if r.get(k))}"
                 f"; {r.get('case_status') or ''}); amount from {r.get('amount_basis')}"
             )
         print(
@@ -1299,7 +1300,8 @@ def docket_search(
     """, [query, *([state.upper()] if state else []), limit])  # noqa: S608  # fmt: skip
     cases = {r["case_uid"] for r in rows}
     meta = {(r["source_id"], r["case_uid"]): r for r in _rows(con, f"""
-        SELECT source_id, case_uid, case_number, court_id, nature_of_suit, filed_on, status
+        SELECT source_id, case_uid, case_number, court_id, case_type, nature_of_suit, filed_on,
+               status
         FROM cases WHERE case_uid IN {_in(cases)}""", [])} if cases else {}  # noqa: S608  # fmt: skip
     parties = _rows(con, f"""
         SELECT source_id, case_uid, party_id, role FROM case_parties
