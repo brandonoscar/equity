@@ -1405,3 +1405,20 @@ def test_ucc_filings_past_their_lapse_date(lake: Path, tmp_path: Path, config: N
     ).fetchall()
     # counted: the same debtor's open u2 is an open claim (u3 is released, u4 names no one)
     assert found == [("u1", True, 1 if counted else 0)]
+
+
+def test_filings_from_a_recorder_source_the_run_reads_count(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # A recorder source the run reads (zz.debts here) also writes land-record filings
+    # (equity.judgment_filings); j1's filing there adds Kings (36047) to its counties.
+    _write(lake / "zz.debts" / "judgment_lien_filing" / "0.parquet", [
+        {"judgment_uid": "j1", "county_fips": "36047", "venue": "land_records",
+         "filing_kind": "abstract", "filed_on": "2020-07-01",
+         "source_id": "zz.debts"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    got = duckdb.connect().execute(
+        f"SELECT value_num FROM '{(out / 'derived_fact.parquet').as_posix()}' "
+        "WHERE fact = 'counties_with_judgment_recorded'").fetchall()  # fmt: skip
+    assert got == [(2.0,)]

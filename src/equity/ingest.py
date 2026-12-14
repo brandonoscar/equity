@@ -21,6 +21,7 @@ from typing import Any
 
 import duckdb
 
+from equity import judgment_filings
 from equity.adapters.base import Adapter, Fetched, FetchRequest
 from equity.adapters.rows import fetch_id, fetch_log_row
 from equity.schema.bulk import load_bulk
@@ -57,6 +58,9 @@ def load_fetched(
     vesting = list(title_vesting(by_table))
     if vesting:
         by_table.setdefault("title_vesting", []).extend(vesting)
+    recorded = judgment_filings.from_fetch(by_table)
+    if recorded:
+        by_table.setdefault("judgment_lien_filing", []).extend(recorded)
     ordered = [t for t in LOAD_ORDER if t in by_table] + sorted(
         t for t in by_table if t not in LOAD_ORDER
     )
