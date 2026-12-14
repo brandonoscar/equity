@@ -353,6 +353,9 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044) |
 | `lien_recorded_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the debt's date; negative when the debt came later (V0044) |
 | `deed_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the recording date of a deed the debtor granted (V0044) |
+| `mers_named` | instrument | text | roles in which MERS (MORTGAGE ELECTRONIC REGISTRATION ...) is named on a mortgage or an assignment citing it (V0045) |
+| `assignment_names_assignee` | instrument × instrument | yes/no | whether an assignment citing the mortgage names a party as assignee (V0045) |
+| `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 

@@ -1764,3 +1764,40 @@ def test_recorded_judgment_liens_get_a_lien_status(
         .fetchall()
     )
     assert got == [("j1", "release_matched", 3), ("j2", "no_release_found", 3)]
+
+
+def test_a_mortgages_assignment_chain(lake: Path, tmp_path: Path, config: None) -> None:
+    # FIRST BANK assigns M1 to MERS (A1); MERS records an assignment naming no assignee (A2).
+    # FIRST BANK, M1's own lender, signs its release (R1): inside the chain.
+    r = lake / "zz.recorder"
+    _write(r / "instrument" / "1.parquet", [
+        _inst("A1", "zz.recorder", "ASSIGNMENT", "2021-02-01"),
+        _inst("A2", "zz.recorder", "ASSIGNMENT", "2021-03-01")])  # fmt: skip
+    _write(
+        r / "instrument_ref" / "1.parquet",
+        [{"from_uid": a, "to_uid": "M1", "ref_type": "assigns"} for a in ("A1", "A2")],
+    )
+    _write(r / "party" / "1.parquet", [
+        _party("AM", "MORTGAGE ELECTRONIC REGISTRATION SYSTEMS INC", "org",
+               "MORTGAGE ELECTRONIC REGISTRATION SYSTEMS")])  # fmt: skip
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "A1", "party_id": "LM1", "role": "assignor"},
+        {"instrument_uid": "A1", "party_id": "AM", "role": "assignee"},
+        {"instrument_uid": "A2", "party_id": "AM", "role": "assignor"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    facts = {
+        r
+        for r in _facts(out)
+        if r[0] in ("mers_named", "assignment_names_assignee", "release_party_in_assignment_chain")
+    }
+    assert facts == {
+        F("mers_named", ("instrument", "M1"), None, "mers_named", text="assignee; assignor",
+          cites=("M1", "A1", "A2")),
+        F("assignment_names_assignee", ("instrument", "M1"), ("instrument", "A1"),
+          "assignment_names_assignee", yes=True, cites=("M1", "A1")),
+        F("assignment_names_assignee", ("instrument", "M1"), ("instrument", "A2"),
+          "assignment_names_assignee", yes=False, cites=("M1", "A2")),
+        F("release_party_in_assignment_chain", ("instrument", "M1"), ("instrument", "R1"),
+          "release_party_in_assignment_chain", yes=True, cites=("M1", "R1")),
+    }  # fmt: skip
