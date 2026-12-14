@@ -1235,10 +1235,12 @@ def compute(
         con.executemany("INSERT INTO df_res VALUES (?, ?)", sorted(residential.items()))
     company = COMPANY_LOTS_SQL if _table_exists(con, "debtor_company_parcels") else ""
     con.execute(PEOPLE_SQL.format(company_lots=company, as_of=on))
-    if court_sources:
-        _view(con, "df_jlf", lake, court_sources, "judgment_lien_filing", JLF_COLS)
-        recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)
-        con.execute(JUDGMENT_RECORDING_SQL.format(kinds=recording))
+    # Court sources' filings, and the recorded judgments of the recorder sources the run reads
+    # (equity.judgment_filings: judgment_uid = the recorded instrument).
+    filing_sources = sorted(set(sources) | set(court_sources or []))
+    _view(con, "df_jlf", lake, filing_sources, "judgment_lien_filing", JLF_COLS)
+    recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)
+    con.execute(JUDGMENT_RECORDING_SQL.format(kinds=recording))
     con.execute(CO_OWNER_SQL)
     if "owner_tenancy" in {c[0] for c in con.execute("DESCRIBE matches").fetchall()}:
         con.execute(OWNER_TENANCY_SQL)
