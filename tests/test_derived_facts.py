@@ -1201,7 +1201,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     _run(lake, derived / "zz")
     assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
-    assert {x["search"]: x["rows"] for x in lines} == {
+    assert {x["search"]: x.get("rows", x.get("skipped")) for x in lines} == {
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "commercial_judgments": 0,  # j1 is satisfied and under $30K
         "debtor_holds_receivable": 0,  # no debtor is named as the one owed
@@ -1221,6 +1221,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "open_claims": 2,
         "owner_sources_disagree": 1,
         "possible_successor_company": 3,
+        "prepetition_lien_after_discharge": "missing bankruptcy_flags",  # no bk feed
         "review_by_value": 0,  # every match in this run is auto
         "same_lender_refinance": 1,
         "transfer_then_resale": 1,
@@ -1657,3 +1658,68 @@ def test_a_case_link_records_the_court_judgment_where_the_document_is(
         f"SELECT value_num FROM '{(out / 'derived_fact.parquet').as_posix()}' "
         "WHERE fact = 'counties_with_judgment_recorded'").fetchall()  # fmt: skip
     assert got == [(2.0,)]
+
+
+def test_deeds_and_debts_timed_against_judgment_recordings_and_a_petition(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # j1 (recorded in 36061 on 2020-06-10) is recorded again on 2021-01-01; JOHN A SMITH's
+    # deed out k1 (2020-09-01) falls between. He buys 36061-1 (k6) after the first recording,
+    # and files a chapter 7 petition on 2021-04-01 that is discharged.
+    _write(lake / "zz.court" / "judgment_lien_filing" / "1.parquet", [
+        {"judgment_uid": "j1", "county_fips": "36061", "venue": "land_records",
+         "filing_kind": "renewal", "filed_on": "2021-01-01", "instrument_uid": "jr2",
+         "source_id": "zz.court"}])  # fmt: skip
+    k = lake / "zz.deeds"
+    _write(k / "instrument" / "1.parquet",
+           [_inst("k6", "zz.deeds", "DEED", "2021-02-01", price=90000.0)])  # fmt: skip
+    _write(k / "instrument_parcel" / "1.parquet",
+           [{"instrument_uid": "k6", "parcel_uid": "36061-1"}])  # fmt: skip
+    _write(k / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "k6", "party_id": "g3", "role": "grantor"},
+        {"instrument_uid": "k6", "party_id": "g1", "role": "grantee"}])  # fmt: skip
+    bk = lake / "us.zzb.rss"
+    _write(bk / "court_case" / "0.parquet", [
+        {"case_uid": "zzb:1", "court_id": "zzb", "case_type": "bk",
+         "nature_of_suit": "chapter 7", "filed_on": "2021-04-01"}])  # fmt: skip
+    _write(bk / "party" / "0.parquet", [
+        {"party_id": "b1", "raw_name": "Smith John A", "party_kind": "person",
+         "org_name_norm": None}])  # fmt: skip
+    _write(bk / "case_party" / "0.parquet",
+           [{"case_uid": "zzb:1", "party_id": "b1", "role": "debtor"}])  # fmt: skip
+    _write(bk / "docket_entry" / "0.parquet", [
+        {"case_uid": "zzb:1", "entry_date": "2021-07-20",
+         "text": "[BNC Certificate of Mailing - Order of Discharge]"}])  # fmt: skip
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels", "zz.parcels2"], mortgage_sources=["zz.recorder"],
+        court_sources=["zz.court"], registry_sources=["zz.sos"], deed_sources=["zz.deeds"],
+        bankruptcy_sources=["us.zzb.rss"])  # fmt: skip
+    facts = {r for r in _facts(out) if r[0] in (
+        "parcel_acquired_days_after_judgment_recorded", "deed_between_judgment_filings",
+        "lien_recorded_days_before_petition", "deed_days_before_petition")}  # fmt: skip
+    assert facts == {
+        F("deed_between_judgment_filings", ("instrument", "k1"), ("judgment", "j1"),
+          "deed_between_judgment_filings.matched_parcel", num=_days("2020-06-10", "2020-09-01"),
+          cites=("k1", "j1", "jr2")),
+        F("deed_days_before_petition", ("instrument", "k1"), ("case", "zzb:1"),
+          "deed_days_before_petition.matched_parcel", num=_days("2020-09-01", "2021-04-01"),
+          cites=("k1", "zzb:1")),
+        F("lien_recorded_days_before_petition", ("instrument", "i1"), ("case", "zzb:1"),
+          "lien_recorded_days_before_petition.person_name",
+          num=_days("2020-01-01", "2021-04-01"), cites=("i1", "zzb:1")),
+        F("lien_recorded_days_before_petition", ("judgment", "j1"), ("case", "zzb:1"),
+          "lien_recorded_days_before_petition.person_name",
+          num=_days("2020-06-01", "2021-04-01"), cites=("j1", "zzb:1")),
+        F("parcel_acquired_days_after_judgment_recorded", ("judgment", "j1"),
+          ("parcel", "36061-1"), "parcel_acquired_days_after_judgment_recorded.matched_parcel",
+          num=_days("2020-06-10", "2021-02-01"), cites=("j1", "36061-1", "k6")),
+    }  # fmt: skip
+    spec = _search("prepetition_lien_after_discharge")
+    got = searches.run_search(spec, "out", tmp_path)
+    found = (out / "searches" / "prepetition_lien_after_discharge.parquet").as_posix()
+    rows = duckdb.connect().execute(
+        f"SELECT debt_uid, case_uid, parcel_uid, days_before_petition FROM '{found}' "
+        "ORDER BY ALL").fetchall()  # fmt: skip
+    # i1 is open on JOHN A SMITH's three parcels (j1 is satisfied, so released: not listed).
+    assert got["rows"] == len(rows) == 3
+    assert rows == [("i1", "zzb:1", p, 456.0) for p in ("36047-3", "36061-1", "36061-2")]
