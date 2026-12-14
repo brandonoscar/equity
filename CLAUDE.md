@@ -83,7 +83,10 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 Three sessions share this repo: **data** (sources, lake builds), **cross-linking** (the
 matcher, entity links) and **search** (this tooling). Use separate branches; the lake bucket
 is shared. Get the index with `uv run python -m equity.search_index pull` instead of
-rebuilding it.
+rebuilding it, and only when the task needs it (search, leads, dossiers, scoring): each pull
+downloads about 34 GB of billed bucket egress. Source, adapter, schema and test work does not
+need it. A second pull of the same export downloads nothing; on a machine that keeps its disk,
+add `--cache data/search_index_parts` so later exports download only the parts that changed.
 
 ## Checks
 

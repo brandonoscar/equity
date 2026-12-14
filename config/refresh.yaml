@@ -18,7 +18,8 @@
 #
 # Every refresh writes _snapshots/<date>.json (row counts per table): the source's history.
 rules:
-  # Court RSS: the feeds hold about a day of entries, so they are polled every 2 hours.
+  # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
+  # refresh workflow (every 6 hours; it was every 2 until bucket egress went over the plan).
   - match: ["us.*.rss"]
     every_hours: 2
     mode: append

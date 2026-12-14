@@ -19,6 +19,8 @@ uv run python -m equity.search_index compact --only addresses # re-sort one tabl
 uv run python -m equity.search_index status
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index pull              # another machine: load the shared index
+                                                       # (skipped if already current; --cache DIR
+                                                       # reuses unchanged parts; ~34 GB billed)
 uv run python -m equity.search_index refresh           # all of it, unattended: pull if missing,
                                                        # build, compact and export when changed
 ```
