@@ -344,6 +344,9 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
 | `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
 | `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
+| `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044) |
+| `lien_recorded_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the debt's date; negative when the debt came later (V0044) |
+| `deed_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the recording date of a deed the debtor granted (V0044) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 
@@ -370,9 +373,10 @@ each computation in full). Points the one-line definitions above leave open:
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.
 - **as_of** is the latest recording or entry date among the run's debts, deeds and mortgages.
-- **Not computed yet**, for want of data: `parcel_acquired_days_after_judgment_recorded`
-  (the debtor's deed into the parcel: the Florida indexes that record Citrus judgments carry no
-  parcel id), the four sale and surplus facts (no forced
+- `parcel_acquired_days_after_judgment_recorded` needs a deed source and a judgment recording
+  in the same county (judgment_lien_filing); the Florida indexes that record Citrus judgments
+  carry no parcel id, so those runs give no rows.
+- **Not computed yet**, for want of data: the four sale and surplus facts (no forced
   sales or surplus claims loaded) and `index_document_mismatch` (no document images).
 - **Not defined yet:** per-parcel building facts (building count, total and largest footprint,
   height). They need parcel polygons to join `building_footprint` centroids to, and no adapter

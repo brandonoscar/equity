@@ -112,6 +112,19 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              is recorded there (RECORDING_KINDS); other counties: yes where
                              a recorded judgment names its case (the case's only judgment,
                              instrument_case), else no row
+  parcel_acquired_days_after_judgment_recorded  per judgment and parcel: days from the
+                             judgment's first recording in the parcel's county (as in
+                             judgment_recorded_in_parcel_county) to the earliest deed on or
+                             after it with the judgment's debtor as grantee
+  deed_between_judgment_filings  per deed the judgment's debtor granted in a county where the
+                             judgment is recorded more than once: days from the recording before
+                             the deed to the deed, when the deed falls strictly between two
+                             successive recordings (no lapse period is applied)
+  lien_recorded_days_before_petition  per debt and bankruptcy case of its debtor
+                             (bankruptcy_flags, a name match): petition filed_on minus the debt's
+                             date (negative when the debt came after the petition)
+  deed_days_before_petition  per deed the debtor granted and bankruptcy case: petition filed_on
+                             minus the deed's recording date
   counties_with_judgment_recorded  per person with a judgment from a source that loads
                              land-record filings, or with a judgment recorded through a case
                              link: distinct counties where one of their judgments is recorded
@@ -205,8 +218,6 @@ CONFIG = "derived_facts.yaml"
 
 # Facts in docs/definitions.md this module cannot compute yet, and the data each needs.
 NOT_YET = {
-    "parcel_acquired_days_after_judgment_recorded": "the debtor's deed into the parcel: the "
-    "Florida Official Records indexes that record Citrus judgments carry no parcel id",
     "surplus_minus_junior_liens": "forced_sale and surplus_claim are not loaded",
     "junior_liens_without_surplus_claim": "forced_sale and surplus_claim are not loaded",
     "days_to_surplus_deadline": "forced_sale is not loaded",
@@ -1163,6 +1174,68 @@ WHERE d.source_id IN (SELECT source_id FROM df_rec_cov)
 GROUP BY pj.person_id;
 """
 
+# A bankruptcy petition of a debt's debtor (equity.matching.bankruptcy: name matches, decision
+# review): days from a deed the debtor granted, and from each debt, to the petition's filing.
+PETITION_DEBT_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.lien_recorded_days_before_petition.' || b.rule_id AS rule_id,
+       d.debt_kind AS subject_kind, d.debt_uid AS subject_id, 'case' AS related_kind,
+       b.case_uid AS related_id, 'lien_recorded_days_before_petition' AS fact,
+       date_diff('day', d.debt_on, b.filed_on) AS value_num, [d.debt_uid, b.case_uid] AS citations
+FROM df_debt d JOIN df_debtor o ON o.debt_uid = d.debt_uid
+JOIN bankruptcy_flags b ON b.debtor_party_id = o.party_id
+WHERE d.debt_on IS NOT NULL AND b.filed_on IS NOT NULL;
+"""
+PETITION_DEED_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.deed_days_before_petition.' || min(k.link) AS rule_id,
+       'instrument' AS subject_kind, k.deed_uid AS subject_id, 'case' AS related_kind,
+       b.case_uid AS related_id, 'deed_days_before_petition' AS fact,
+       date_diff('day', e.deed_on, b.filed_on) AS value_num, [k.deed_uid, b.case_uid] AS citations
+FROM df_link k JOIN df_debtor o ON o.debt_uid = k.debt_uid
+JOIN bankruptcy_flags b ON b.debtor_party_id = o.party_id
+JOIN df_deed e ON e.deed_uid = k.deed_uid
+WHERE k.role = 'grantor' AND b.filed_on IS NOT NULL AND e.deed_on IS NOT NULL
+GROUP BY k.deed_uid, b.case_uid, e.deed_on, b.filed_on;
+"""
+
+# The judgment's recordings in a county (df_rec, df_jlf) against the debtor's deeds there: a
+# deed into a parcel of the county after the first recording, and a deed out recorded between
+# two successive recordings of the same judgment (no lapse period applied).
+JUDGMENT_DEED_SQL = """
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.parcel_acquired_days_after_judgment_recorded.' || min(k.link) AS rule_id,
+       'judgment' AS subject_kind, r.judgment_uid AS subject_id, 'parcel' AS related_kind,
+       k.parcel_uid AS related_id, 'parcel_acquired_days_after_judgment_recorded' AS fact,
+       min(date_diff('day', r.first_on, e.deed_on)) AS value_num,
+       [r.judgment_uid, k.parcel_uid, min(k.deed_uid)] AS citations
+FROM df_rec r JOIN df_link k ON k.debt_uid = r.judgment_uid
+                            AND left(k.parcel_uid, 5) = r.county_fips
+JOIN df_deed e ON e.deed_uid = k.deed_uid
+WHERE k.role = 'grantee' AND e.deed_on >= r.first_on
+GROUP BY r.judgment_uid, k.parcel_uid;
+CREATE OR REPLACE TEMP TABLE df_rec_gap AS
+SELECT * FROM (
+    SELECT judgment_uid, county_fips, filed_on, instrument_uid,
+           lead(filed_on) OVER w AS next_on, lead(instrument_uid) OVER w AS next_uid
+    FROM (SELECT DISTINCT judgment_uid, county_fips, filed_on, instrument_uid FROM df_jlf
+          WHERE venue = 'land_records' AND filing_kind IN ({kinds}) AND filed_on IS NOT NULL)
+    WINDOW w AS (PARTITION BY judgment_uid, county_fips ORDER BY filed_on, instrument_uid))
+WHERE next_on > filed_on;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.deed_between_judgment_filings.' || min(k.link) AS rule_id,
+       'instrument' AS subject_kind, k.deed_uid AS subject_id, 'judgment' AS related_kind,
+       g.judgment_uid AS related_id, 'deed_between_judgment_filings' AS fact,
+       date_diff('day', g.filed_on, e.deed_on) AS value_num,
+       list_filter([k.deed_uid, g.judgment_uid, g.instrument_uid, g.next_uid],
+                   lambda c: c IS NOT NULL) AS citations
+FROM df_rec_gap g JOIN df_link k ON k.debt_uid = g.judgment_uid
+                                AND left(k.parcel_uid, 5) = g.county_fips
+JOIN df_deed e ON e.deed_uid = k.deed_uid
+WHERE k.role = 'grantor' AND e.deed_on > g.filed_on AND e.deed_on < g.next_on
+GROUP BY k.deed_uid, g.judgment_uid, g.instrument_uid, g.next_uid, g.filed_on, e.deed_on;
+"""
+
 COMPANY_LOTS_SQL = """
 INSERT INTO df_person_lot
 SELECT DISTINCT po.person_id, c.parcel_uid
@@ -1403,6 +1476,12 @@ def compute(
     )
     recording = ", ".join(f"'{k}'" for k in RECORDING_KINDS)
     con.execute(JUDGMENT_RECORDING_SQL.format(kinds=recording))
+    if deeds:
+        con.execute(JUDGMENT_DEED_SQL.format(kinds=recording))
+    if _table_exists(con, "bankruptcy_flags"):
+        con.execute(PETITION_DEBT_SQL)
+        if deeds:
+            con.execute(PETITION_DEED_SQL)
     con.execute(CO_OWNER_SQL)
     if "owner_tenancy" in {c[0] for c in con.execute("DESCRIBE matches").fetchall()}:
         con.execute(OWNER_TENANCY_SQL)
