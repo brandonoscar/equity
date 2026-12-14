@@ -65,14 +65,16 @@ TOOLS: list[dict[str, Any]] = [
      "Grade A by default. Each row has its collect grade (A-F, DRAFT) and checklist: pass, "
      "fail or unknown per check (amount, standing, enforce window, lien recorded, holder, "
      "senior debt, title, homestead, transfers, bankruptcy, deceased, licensing) with the "
-     "fact it read; F (a failed check: dismissed, satisfied, expired, ...) is left out "
-     "unless collect_grades includes it.",
+     "fact it read. Leads are flagged, never dropped: expired, bankrupt, assigned, homestead "
+     "and other failed checks (grade F) are kept; only rows that are not a live money "
+     "judgment (satisfied or vacated unless include_satisfied, dismissed, not a money "
+     "judgment) are left out. hide_expired and collect_grades narrow it on request.",
      "inputSchema": {"type": "object", "properties": {
          "state": _STR, "min_amount": {"type": "number"}, "min_value": {"type": "number"},
          "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
-         "include_expired": {"type": "boolean"},
+         "hide_expired": {"type": "boolean"},
          "collect_grades": {"type": "array", "items": _STR}, "limit": _INT}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
@@ -175,8 +177,8 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                min(int(a.get("limit") or 25), 200),
                                ("court_judgment",) if a.get("court_only") else None,
                                bool(a.get("include_satisfied")),
-                               bool(a.get("include_expired")),
-                               collect_grades=a.get("collect_grades") or "ABCD",
+                               bool(a.get("hide_expired")),
+                               collect_grades=a.get("collect_grades") or None,
                                min_value=a.get("min_value"))  # fmt: skip
         if name == "judgment":
             from equity.collect import judgment_sheet
