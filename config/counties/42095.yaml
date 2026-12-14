@@ -1,0 +1,35 @@
+source_id: pa.northampton.parcels
+state: PA
+# Northampton County PA Assessment 'Land_Records_LGM' layer 0 (the county GIS Division's
+# ArcGIS Server; 123,457 rows on 2026-12-13): owners, owner mailing address, location, land use
+# and the homestead approval year.
+layer_url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "095"}
+# OWNERS_HIDENAME = 'Y' marks an owner whose name the county suppresses (171 rows flagged N or
+# Y on 2026-12-13): those rows are left out, as with Jackson County MO's HIDENAME.
+filter: "OWNERS_HIDENAME IS NULL OR OWNERS_HIDENAME <> 'Y'"
+fields:
+  parcel_id: PARCEL_ID   # 'R7     23 6U' (spaces removed in the key)
+  owner1: OWNERS_NAME_1
+  owner2: OWNERS_NAME_2
+  mail_line1: MAIL_ADDRESS_1
+  mail_line2: MAIL_ADDRESS_2
+  mail_city_state_zip: MAIL_ADDRESS_3   # 'HELLERTOWN PA 18055-2623'
+  situs_line1: LOCATION
+  land_use_code: LUC
+  homestead: FLAG_3_HMSTD               # the year the homestead exclusion was approved; blank = none
+  # DEED is the Recorder's instrument of the last transfer ('2023-1 200008': year, book type,
+  # instrument number); SALE_DATE (epoch ms) dates it. Written as an instrument on the parcel.
+  deed_number: DEED
+  deed_date: {date_of: SALE_DATE}
+deed_label: "last deed of record (Recorder instrument; dated by SALE_DATE, the last sale date)"
+value_basis: "TOTAL_VALUE / LAND_VALUE / BLDG_VALUE and TOTAL_ASSESSED_VALUE are present, but the layer has no tax-year field, so no values are mapped. DEED (the Recorder's instrument of the last transfer) is written as an instrument dated by SALE_DATE; SALE_PRICE is not mapped."
+terms:
+  url: https://gis.northamptoncounty.org/arcgisweb/rest/services/Assessment_Services/Land_Records_LGM/MapServer
+  summary: "Northampton County (PA) GIS Division public ArcGIS Server, free, no login, token or fee. The portal item's licenseInfo is empty; accessInformation 'Northampton County GIS Division' (read 2026-12-13). gis.northamptoncounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

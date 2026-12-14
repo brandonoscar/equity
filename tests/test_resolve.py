@@ -2725,6 +2725,63 @@ def test_title_report_leaves_out_restricted_kinds(
     assert duckdb.connect().execute(q).fetchall() == []
 
 
+def _lookup_lake(lake: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """p1 (situs 300 PARK AVE 10001, owner SMITH JOHN A) carries a deed and its release."""
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "3.parquet", [
+        {"instrument_uid": u, "source_id": "zz.debts", "doc_type": t, "recorded_on": on,
+         "instrument_number": n, "source_uri": "https://x.test/" + n}
+        for u, t, on, n in (("k1", "DEED", "2019-05-01", "2019001"),
+                            ("k2", "RELEASE", "2024-02-01", "2024002"),
+                            ("k9", "DEED", "2020-01-01", "2020009"))])  # fmt: skip
+    _write(d / "instrument_parcel" / "3.parquet", [
+        {"instrument_uid": "k1", "parcel_uid": "p1", "method": "index_parcel_id"},
+        {"instrument_uid": "k9", "parcel_uid": "p9", "method": "index_parcel_id"}])  # fmt: skip
+    _write(
+        d / "instrument_ref" / "3.parquet",
+        [{"from_uid": "k2", "to_uid": "k1", "ref_type": "releases", "method": "index_xref"}],
+    )
+    monkeypatch.setitem(resolve.STATES, "XX", {"debtors": ["zz.debts"], "owners": ["zz.parcels"]})
+
+
+def test_lookup_finds_a_parcel_by_address_uid_or_apn(
+    lake: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.matching.title_report import lookup
+
+    _lookup_lake(lake, monkeypatch)
+    by_address = lookup(lake, "XX", line1="300 park ave", zip5="10001")
+    (parcel,) = by_address["parcels"]
+    assert parcel["parcel_uid"] == "p1" and parcel["owners"] == ["SMITH JOHN A"]
+    assert parcel["situs"] == ["300 PARK AVE, 10001"]
+    docs = [(r["instrument_uid"], r["link"], r["refers_to"]) for r in parcel["documents"]]
+    # Debts the run reads are among them (i1, the lien on p1 in the lake fixture).
+    assert ("k1", "parcel", None) in docs and ("k2", "releases", "k1") in docs
+    assert "k9" not in {u for u, _, _ in docs}
+    assert by_address["note"].startswith("A record summary")
+    assert lookup(lake, "XX", parcel_uid="p1")["parcels"] == by_address["parcels"]
+    assert lookup(lake, "XX", apn="P-1")["parcels"] == by_address["parcels"]
+    # Exact keys only: another street or ZIP finds nothing, not the nearest parcel.
+    assert lookup(lake, "XX", line1="302 PARK AVE", zip5="10001")["parcels"] == []
+    assert lookup(lake, "XX", line1="300 PARK AVE", zip5="10002")["parcels"] == []
+    with pytest.raises(ValueError, match="exactly one"):
+        lookup(lake, "XX", parcel_uid="p1", apn="p1")
+    with pytest.raises(ValueError, match="zip5 or city"):
+        lookup(lake, "XX", line1="300 PARK AVE")
+
+
+def test_lookup_cli(lake: Path, monkeypatch: pytest.MonkeyPatch,
+                    capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
+    from equity.matching.title_report import main
+
+    _lookup_lake(lake, monkeypatch)
+    assert main(["--state", "XX", "--parcel", "p1", "--lake", str(lake)]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert [p["parcel_uid"] for p in out["parcels"]] == ["p1"]
+    assert main(["--state", "XX", "--address", "1 NOWHERE RD", "--zip", "10001",
+                 "--lake", str(lake)]) == 1  # fmt: skip
+
+
 def _site(uid: str, registry: str | None, address_id: str, program_id: str) -> dict[str, Any]:
     return {
         "site_uid": uid,

@@ -1,0 +1,28 @@
+source_id: ga.columbia.parcels
+state: GA
+# Columbia County GA 'Parcels with Tax' (PublicAccess/LandData layer 1003 on the county's
+# ArcGIS Server; item 4c2aaa828e5344f7bdad9b723ad6bfa5; 68,720 rows on 2026-12-13, Tax_Last_Updated
+# within the week): owner, owner mailing address, site address, the last deed's book and page.
+layer_url: https://gis.columbiacountyga.gov/host/rest/services/PublicAccess/LandData/MapServer/1003
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "073"}
+fields:
+  parcel_id: ParcelNum   # '051 2462', '074C060J'
+  owner1: Tax_OwnerName1
+  owner2: Tax_OwnerName2
+  mail_line1: Tax_Mailing_Address1
+  mail_city: Tax_Mailing_City
+  mail_state: Tax_Mailing_State
+  mail_zip: Tax_Mailing_Zipcode
+  situs_line1: Tax_Physical_Address
+  deed_book: Tax_Deed_Book
+  deed_page: Tax_Deed_Page
+value_basis: "Tax_Land_Value / Tax_Improvement_Value / Tax_Total_Value are present, but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. Tax_Last_Sale_Date and Tax_SaleAmount (0 on sampled rows) are not mapped."
+terms:
+  url: https://gis.columbiacountyga.gov/host/rest/services/PublicAccess/LandData/MapServer
+  summary: "Columbia County, Georgia public ArcGIS Server ('PublicAccess' folder), free, no login, token or fee. Item licenseInfo and accessInformation are empty; the service description says it 'can be used to configure content with public access' (read 2026-12-13). gis.columbiacountyga.gov/robots.txt redirects to the portal home page (no robots file: no rules)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

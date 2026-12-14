@@ -1,0 +1,30 @@
+source_id: nv.carson_city.parcels
+state: NV
+# Carson City NV Landbase parcels (the consolidated city-county's public ArcGIS Server, layer 0;
+# 21,806 rows on 2026-12-13; portal item modified 2026-08-17): owner, owner mailing address,
+# physical address, land use and zoning. Legal_Owner and Assessed_Owner are equal on every row
+# (count of rows where they differ: 0), so only Legal_Owner is read. MCity holds 'CITY, ST' and
+# MZip a ZIP+4, read together as one city/state/ZIP string. Phy_Addr holds a section/township
+# legal description on unaddressed rows (' SEC 09 14/20 SW4 SE4'); it is kept as given.
+# Land_Value, Improv_Val and NetAssedVal are not mapped: the layer has no tax or roll year.
+layer_url: https://portal.carsoncity.gov/server/rest/services/Landbase/Landbase/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 6000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "510"}
+fields:
+  parcel_id: APN         # '01051204'
+  owner1: Legal_Owner
+  mail_line1: Mail_Addr
+  mail_line2: Mail2_Addr
+  mail_city_state_zip: {join: [MCity, MZip]}
+  situs_line1: Phy_Addr
+  land_use_code: LU
+  zoning: ZoneCode
+value_basis: "no values mapped (no tax year in the layer)"
+terms:
+  url: https://portal.carsoncity.gov/server/rest/services/Landbase/Landbase/FeatureServer
+  summary: "Carson City, Nevada public ArcGIS Server feature service, free, no login, token or fee; copyrightText, description and item licenseInfo are empty (read 2026-12-13), no use restriction found. portal.carsoncity.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-13
+  robots_checked_on: 2026-12-13
+  cost_model: free

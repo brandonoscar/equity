@@ -2200,7 +2200,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["co.statewide.parcels"], "registries": ["co.sos.business"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS,
            "deeds": ["co.adams.property_sales", "co.denver.property_sales",
-                     "co.douglas.property_sales"]},
+                     "co.douglas.property_sales", "co.weld.property_sales"]},
     # Detroit blight judgments name both the owner and the ticketed parcel (same parcel_id as
     # the Detroit assessor layer), as does Wayne County's forfeited-property list (its named
     # parties are interested parties, not debtors, so each parcel's owner stands in for the
@@ -2241,7 +2241,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "fl.duval.sheriff_writ_sales", "fl.palm_beach.sheriff_writ_sales",
                       *FEDERAL_COURTS],
            "writs": ["fl.hillsborough.garnishment"], "parcel_on_lien": True,
-           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or"],
+           "deeds": ["fl.hillsborough.or", "fl.hernando.or", "fl.putnam.or", "fl.dor.sdf"],
            "record_owners": ["fl.cape_coral.building_permits", "fl.miami_dade.building_permits",
                              "fl.orlando.permit_applications"]},
     # PA L&I lists name employers statewide; county parcel layers with owner names.
@@ -2259,7 +2259,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.erie.parcels", "pa.franklin.parcels", "pa.lancaster.parcels",
                       "pa.mercer.parcels", "pa.montgomery.parcels", "pa.philadelphia.parcels",
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
-                      "pa.luzerne.parcels"],
+                      "pa.luzerne.parcels", "pa.northampton.parcels"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2355,7 +2355,10 @@ STATES: dict[str, dict[str, Any]] = {
                        "mn.mille_lacs.tax_forfeited_land", "mn.wright.tax_forfeited_land"],
            "owners": ["mn.statewide.parcels", "mn.metro.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
-           "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales"]},
+           "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
+                     "mn.minneapolis.property_sales", "mn.minneapolis.property_sales_2002_2016",
+                     "mn.minneapolis.property_sales_2014_2015",
+                     "mn.minneapolis.property_sales_2017"]},
     "MA": {"debtors": ["ma.boston.tax_takings"], "owners": ["ma.statewide.parcels"],
            "courts": FEDERAL_COURTS},
     "NV-WASHOE": {"debtors": [], "owners": ["nv.washoe.parcels"], "courts": FEDERAL_COURTS},
@@ -2363,7 +2366,7 @@ STATES: dict[str, dict[str, Any]] = {
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
                     "nv.clark.delinquent_taxes_fy2026"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
-                    "owners": ["nv.clark.parcels", "nv.lyon.parcels"],
+                    "owners": ["nv.clark.parcels", "nv.lyon.parcels", "nv.carson_city.parcels"],
                     "deeds": ["nv.clark.property_sales"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list
@@ -2401,7 +2404,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.dekalb.parcels", "ga.dougherty.parcels", "ga.fulton.parcels",
                       "ga.gwinnett.parcels", "ga.forsyth.parcels", "ga.cherokee.parcels",
                       "ga.clarke.parcels", "ga.bibb.parcels", "ga.richmond.parcels",
-                      "ga.bartow.parcels", "ga.lowndes.parcels"]},
+                      "ga.bartow.parcels", "ga.lowndes.parcels",
+                      "ga.columbia.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
@@ -2418,7 +2422,8 @@ STATES: dict[str, dict[str, Any]] = {
                              "il.mchenry.parcels"]},
     "IL-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
                     "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
-                               "il.whiteside.parcels", "il.winnebago.parcels"]},
+                               "il.sangamon.parcels", "il.whiteside.parcels",
+                               "il.winnebago.parcels"]},
     "KS": {"debtors": ["ks.linn.tax_sale", "ks.wyandotte.tax_sale",
                     "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
                     "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
@@ -2467,7 +2472,8 @@ STATES: dict[str, dict[str, Any]] = {
     "MO": {"debtors": ["mo.st_louis_county.post_third_sale"], "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
-                      "mo.jefferson.parcels", "mo.st_charles.parcels"]},
+                      "mo.jefferson.parcels", "mo.st_charles.parcels",
+                      "mo.st_louis_city.parcels", "mo.clay.parcels"]},
     "NH": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["nh.nrpc.parcels"]},
     # The PTD auction notices cover Valencia (the same notice as nm.valencia.tax_auction,
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
@@ -2557,7 +2563,8 @@ STATES: dict[str, dict[str, Any]] = {
                                "oh.union.parcels"],
                     "deeds": ["oh.cuyahoga.last_transfer", "oh.cuyahoga.parcel_sales",
                               "oh.franklin.transfers_010", "oh.franklin.transfers_020_277",
-                              "oh.franklin.transfers_410_610"],
+                              "oh.franklin.transfers_410_610", "oh.clermont.property_sales",
+                              "oh.stark.property_sales"],
                     "record_owners": ["oh.franklin.rental_contacts"]},
     "TX-COUNTIES": {"debtors": ["tx.guadalupe.constable_sales", "tx.tabc.credit_law_delinquent"],
                     "courts": FEDERAL_COURTS,
@@ -2596,9 +2603,11 @@ STATES: dict[str, dict[str, Any]] = {
                        "nj.morris.sheriff_sales", "nj.passaic.sheriff_sales",
                        "nj.salem.sheriff_sales", "nj.union.sheriff_sales",
                    "nj.dol.wage_watchlist", "nj.dol.wall", "nj.north_bergen.tax_sale"],
-           "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS},
+           "owners": ["nj.statewide.parcels"], "courts": FEDERAL_COURTS,
+           # SR-1A sale statements (price, deed book and page; names blank) on the lots.
+           "deeds": ["nj.treasury.sr1a_sales"]},
     "NJ-MONMOUTH": {"debtors": ["nj.dol.wage_watchlist", "nj.dol.wall"], "courts": FEDERAL_COURTS,
-                    "owners": ["nj.monmouth.parcels"]},
+                    "owners": ["nj.monmouth.parcels"], "deeds": ["nj.treasury.sr1a_sales"]},
     # Prince George's County MD owners (the county's property file; MD's statewide layer has no
     # owner names) against the national lists and the MD bankruptcy feeds.
     # Its Foreclosed Property Registry names no one: each filing links to the parcel's owner.
