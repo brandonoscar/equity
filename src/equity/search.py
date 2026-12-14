@@ -1448,8 +1448,18 @@ def pair_names(con: duckdb.DuckDBPyConnection, refs: Iterable[str]
     rows = _named(con, pairs, cols)
     addr = addresses_by_id(con, (r["address_id"] for r in rows))
     for r in rows:
-        r["zip5"] = addr.get(r["address_id"], {}).get("zip5")
+        a = addr.get(r["address_id"], {})
+        r["zip5"] = a.get("zip5")
+        r["addr_key"] = addr_key(a)
     return {(r["source_id"], r["party_id"]): r for r in rows}
+
+
+def addr_key(a: dict[str, Any]) -> str | None:
+    """The matcher's address key (equity.matching.resolve addr_key): the standardized street
+    line and ZIP 5, so 16 JULIEANN COURT and 16 JULIEANN CT in one ZIP are one address
+    although two sources gave them different address ids. None without both parts."""
+    street, zip5 = a.get("street"), a.get("zip5")
+    return f"{street}|{zip5}" if street and zip5 else None
 
 
 def grade_pair(
@@ -1465,7 +1475,8 @@ def grade_pair(
                            owner record owns
       A matcher_auto       the matcher linked the two automatically
       A name_address       same name_key and the debtor's address is the owner's mailing
-                           address or the owned parcel's property address
+                           address or the owned parcel's property address (same address id,
+                           or the same street_norm street line and ZIP: the matcher's addr_key)
       B matcher_review     the matcher linked them for review
       B name_zip           same name_key and ZIP
       C name_only          same name_key only
@@ -1513,11 +1524,24 @@ def grade_pair(
     situs = {str(r[0]) for r in con.execute(f"""
         SELECT situs_address_id FROM parcels WHERE source_id = ? AND parcel_uid IN {_in(owned)}
           AND situs_address_id IS NOT NULL""", [o_src]).fetchall()} if owned else set()  # noqa: S608  # fmt: skip
-    if d["address_id"] and (d["address_id"] == o["address_id"] or d["address_id"] in situs):
-        where = "mailing" if d["address_id"] == o["address_id"] else "property"
+    # Same address as the matcher compares it: the same address id, or the same standardized
+    # street line and ZIP (addr_key) when two sources spelled it differently.
+    situs_keys = {k for a in addresses_by_id(con, situs).values() if (k := addr_key(a))}
+    where = None
+    if d["address_id"] and d["address_id"] == o["address_id"]:
+        where = "mailing"
+    elif d["address_id"] and d["address_id"] in situs:
+        where = "property"
+    elif d["addr_key"] and d["addr_key"] == o["addr_key"]:
+        where = "mailing"
+    elif d["addr_key"] and d["addr_key"] in situs_keys:
+        where = "property"
+    if where:
+        same = (f"({d['address_id']})" if d["address_id"] in ({o["address_id"]} | situs)
+                else f"(street and ZIP {d['addr_key']})")  # fmt: skip
         return {"grade": "A", "rule": "name_address",
                 "evidence": [f"same name_key and the debtor's address is the owner's {where} "
-                             f"address ({d['address_id']})"]}  # fmt: skip
+                             f"address {same}"]}  # fmt: skip
     if links:
         return {"grade": "B", "rule": "matcher_review", "evidence": [f"matcher {links[0][1]}"]}
     if d["zip5"] and d["zip5"] == o["zip5"]:

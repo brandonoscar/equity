@@ -1588,10 +1588,12 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     JOIN op ON op.lead_id = dp.lead_id AND op.pid = m.owner_party_id
     GROUP BY dp.lead_id
 ), dn AS (
-    SELECT dp.lead_id, n.address_id, a.zip5, name_suffix(n.raw_name) AS sfx
+    SELECT dp.lead_id, n.address_id, a.zip5, name_suffix(n.raw_name) AS sfx,
+           CASE WHEN a.street_key <> '' AND a.zip5 IS NOT NULL
+                THEN a.street_key || '|' || a.zip5 END AS akey
     FROM dp JOIN names n ON n.source_id = dp.src AND n.party_id = dp.pid
     LEFT JOIN addresses a ON a.address_id = n.address_id
-), oaddr AS (  -- owners' mailing addresses and owned parcels' property addresses
+), oaddr0 AS (  -- owners' mailing addresses and owned parcels' property addresses
     SELECT op.lead_id, n.address_id, name_suffix(n.raw_name) AS sfx
     FROM op JOIN names n ON n.source_id = op.src AND n.party_id = op.pid
     WHERE n.address_id IS NOT NULL
@@ -1600,8 +1602,16 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     JOIN parcels p ON p.source_id = owned.src AND p.parcel_uid = owned.parcel_uid
     JOIN names n ON n.source_id = owned.src AND n.party_id = owned.pid
     WHERE p.situs_address_id IS NOT NULL
-), addr AS (  -- a JR and a SR at one address are two people: conflicting suffixes never pair
-    SELECT DISTINCT dn.lead_id FROM dn JOIN oaddr USING (lead_id, address_id)
+), oaddr AS (
+    SELECT o.*, CASE WHEN a.street_key <> '' AND a.zip5 IS NOT NULL
+                     THEN a.street_key || '|' || a.zip5 END AS akey
+    FROM oaddr0 o LEFT JOIN addresses a USING (address_id)
+), addr AS (  -- same address id, or the same street and ZIP as the matcher's addr_key (two
+              -- sources' spellings of one address); a JR and a SR at one address are two
+              -- people: conflicting suffixes never pair
+    SELECT DISTINCT dn.lead_id FROM dn JOIN oaddr
+      ON oaddr.lead_id = dn.lead_id
+     AND (oaddr.address_id = dn.address_id OR oaddr.akey = dn.akey)
     WHERE dn.sfx IS NULL OR oaddr.sfx IS NULL OR dn.sfx = oaddr.sfx
 ), ozip AS (
     SELECT DISTINCT oaddr.lead_id, a.zip5, oaddr.sfx

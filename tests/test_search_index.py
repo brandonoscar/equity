@@ -661,6 +661,31 @@ def test_grade_pair_name_rules(cat: duckdb.DuckDBPyConnection) -> None:
     assert grade_pair(cat, "oh.sos.business:m1", "oh.franklin.parcels:o1")["rule"] == "name_only"
 
 
+def test_same_address_spelled_two_ways_grades_like_the_matcher(
+    cat: duckdb.DuckDBPyConnection,
+) -> None:
+    """A warrant gives 123 MAIN ST (its own address id) for the owner's 123 MAIN STREET in the
+    same ZIP: one address by the matcher's addr_key (street_norm + ZIP), so name_address, A,
+    in grade_pair and in the leads table, not name_zip."""
+    from equity.search import grade_pair
+
+    cat.execute("INSERT INTO addresses VALUES ('a9', '123 Main St.', 'COLUMBUS', 'OH', '43215', "
+                "street_norm('123 Main St.'))")  # fmt: skip
+    cat.execute("INSERT INTO addresses VALUES ('a8', '123 MAIN ST', 'COLUMBUS', 'OH', '43017', "
+                "street_norm('123 MAIN ST'))")  # fmt: skip
+    cat.execute("DELETE FROM instrument_parcels")  # no lien on the parcel: the address decides
+    d = "oh.cuyahoga.liens"
+    # the same street in another ZIP is not the same address
+    cat.execute("UPDATE names SET address_id = 'a8' WHERE source_id = ? AND party_id = 'd1'", [d])
+    assert grade_pair(cat, f"{d}:d1", "oh.franklin.parcels:o1")["grade"] == "C"
+    cat.execute("UPDATE names SET address_id = 'a9' WHERE source_id = ? AND party_id = 'd1'", [d])
+    g = grade_pair(cat, f"{d}:d1", "oh.franklin.parcels:o1")
+    assert (g["grade"], g["rule"]) == ("A", "name_address")
+    assert "street and ZIP 123 MAIN ST|43215" in g["evidence"][0]
+    compact(cat)
+    assert cat.execute("SELECT grade, grade_rule FROM leads").fetchall() == [("A", "name_address")]
+
+
 def test_golden_harness_scores_cases(rich: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from equity.search_golden import load_cases, report, run
 
