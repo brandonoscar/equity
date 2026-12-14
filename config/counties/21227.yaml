@@ -1,0 +1,31 @@
+source_id: ky.warren.parcels
+state: KY
+# Warren County KY PVA data (City-County Planning Commission of Warren County, table
+# SDECCPC.PVA_Data, layer 3 of the public CCPC_Parcels feature service; 56,588 rows; reloaded
+# 2026-12-08): owner, owner mailing address, property address, class and the last
+# deed book-page. A table, not a map layer: the parcel shapes are layer 0, joined on
+# map_no = PVA_PARCEL, and no shape is needed here. sale_price / sale_code / year_purchase are
+# not mapped (no sale date on the row). care_of is a care-of line, not a second owner, so it is
+# not mapped.
+layer_url: https://webgis.bgky.org/server/rest/services/CCPC/CCPC_Parcels/FeatureServer/3
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "227"}
+fields:
+  parcel_id: map_no      # '042A-06A-178' (property_id is the PVA account number)
+  owner1: Name
+  mail_line1: mail_address
+  mail_city_state_zip: city_st_zip   # 'BOWLING GREEN KY 42103-1392'
+  situs_line1: full_property_add
+  situs_state: {const: KY}
+  land_use_code: class
+  deed_ref: deed_book_page           # '1316-478' = book-page
+deed_ref_pattern: "^(?P<book>\\d+)-(?P<page>\\d+)$"
+value_basis: "The table has no value or tax-year fields; no assessment facts are emitted."
+terms:
+  url: https://webgis.bgky.org/server/rest/services/CCPC/CCPC_Parcels/FeatureServer
+  summary: "City-County Planning Commission of Warren County, Kentucky public ArcGIS Server feature service, free, no login, token or fee; no description, copyright, license or use-constraint text on the service or table (read 2026-12-14). webgis.bgky.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

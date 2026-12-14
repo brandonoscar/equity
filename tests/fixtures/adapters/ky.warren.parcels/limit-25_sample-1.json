@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "Name": "TESTOWNER 749388 INC",
+   "OBJECTID": 1,
+   "city_st_zip": "MURFREESBORO TN 37133-1822",
+   "class": 1,
+   "deed_book_page": "1316-478",
+   "full_property_add": "TESTOWNER 526A55",
+   "mail_address": "837 TEST ST",
+   "map_no": "042A-06A-178"
+  },
+  {
+   "Name": "TESTOWNER 114075",
+   "OBJECTID": 2,
+   "city_st_zip": "BOWLING GREEN KY 42103-1392",
+   "class": 2,
+   "deed_book_page": "1251-271",
+   "full_property_add": "TESTOWNER C9510F",
+   "mail_address": "7422 TEST ST",
+   "map_no": "068A-31"
+  },
+  {
+   "Name": "TESTOWNER 8A45CE",
+   "OBJECTID": 3,
+   "city_st_zip": "OAKLAND KY 42159-9781",
+   "class": 1,
+   "deed_book_page": "1253-422",
+   "full_property_add": "TESTOWNER F53C1A",
+   "mail_address": "3197 TEST ST",
+   "map_no": "074A-55"
+  },
+  {
+   "Name": "TESTOWNER 89FE7A",
+   "OBJECTID": 4,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 2,
+   "deed_book_page": "897-834",
+   "full_property_add": "TESTOWNER CE4C66",
+   "mail_address": "666 TEST ST",
+   "map_no": "003A-02"
+  },
+  {
+   "Name": "TESTOWNER 775B9E",
+   "OBJECTID": 5,
+   "city_st_zip": "BOWLING GREEN KY 42103-1331",
+   "class": 2,
+   "deed_book_page": "1310-225",
+   "full_property_add": "TESTOWNER BE77D4",
+   "mail_address": "5683 TEST ST",
+   "map_no": "003A-03"
+  },
+  {
+   "Name": "TESTOWNER 60B0A2",
+   "OBJECTID": 6,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 2,
+   "deed_book_page": "885-339",
+   "full_property_add": "TESTOWNER BFDF75",
+   "mail_address": "7266 TEST ST",
+   "map_no": "003A-04"
+  },
+  {
+   "Name": "TESTOWNER E6E5C9",
+   "OBJECTID": 7,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 2,
+   "deed_book_page": "1240-145",
+   "full_property_add": "TESTOWNER E05B83",
+   "mail_address": "665 TEST ST",
+   "map_no": "003A-05"
+  },
+  {
+   "Name": "TESTOWNER 24D975",
+   "OBJECTID": 8,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 1,
+   "deed_book_page": "479-13",
+   "full_property_add": "TESTOWNER 509C39",
+   "mail_address": "2527 TEST ST",
+   "map_no": "003A-05-001"
+  },
+  {
+   "Name": "TESTOWNER CD528C LLC",
+   "OBJECTID": 9,
+   "city_st_zip": "BOWLING GREEN KY 42102-2724",
+   "class": 1,
+   "deed_book_page": "1169-446",
+   "full_property_add": "TESTOWNER F96DAC",
+   "mail_address": "4043 TEST ST",
+   "map_no": "003A-06-001"
+  },
+  {
+   "Name": "TESTOWNER FAB2A0",
+   "OBJECTID": 10,
+   "city_st_zip": "MURFREESBORO TN 37129-1229",
+   "class": 1,
+   "deed_book_page": "874-590",
+   "full_property_add": "TESTOWNER 1B776F",
+   "mail_address": "5767 TEST ST",
+   "map_no": "003A-06-002"
+  },
+  {
+   "Name": "TESTOWNER 5D028E",
+   "OBJECTID": 11,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 1,
+   "deed_book_page": "1075-253",
+   "full_property_add": "TESTOWNER 4FEDAC",
+   "mail_address": "5309 TEST ST",
+   "map_no": "003A-06-003"
+  },
+  {
+   "Name": "TESTOWNER AB48C2",
+   "OBJECTID": 12,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 1,
+   "deed_book_page": "1347-346",
+   "full_property_add": "TESTOWNER B20C3B",
+   "mail_address": "3532 TEST ST",
+   "map_no": "003A-06-004"
+  },
+  {
+   "Name": "TESTOWNER 941B81",
+   "OBJECTID": 13,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 1,
+   "deed_book_page": "1170-375",
+   "full_property_add": "TESTOWNER 38178E",
+   "mail_address": "7468 TEST ST",
+   "map_no": "003A-06-005"
+  },
+  {
+   "Name": "TESTOWNER B9E277",
+   "OBJECTID": 14,
+   "city_st_zip": "BOWLING GREEN KY 42101-9224",
+   "class": 1,
+   "deed_book_page": "1238-382",
+   "full_property_add": "TESTOWNER 9F45E7",
+   "mail_address": "8233 TEST ST",
+   "map_no": "003A-06-006"
+  },
+  {
+   "Name": "TESTOWNER B9E277",
+   "OBJECTID": 15,
+   "city_st_zip": "BOWLING GREEN KY 42101-9224",
+   "class": 1,
+   "deed_book_page": "1238-382",
+   "full_property_add": "TESTOWNER BA7350",
+   "mail_address": "8233 TEST ST",
+   "map_no": "003A-06-007"
+  },
+  {
+   "Name": "TESTOWNER 6ED3DC",
+   "OBJECTID": 16,
+   "city_st_zip": "BOWLING GREEN KY 42101-4216",
+   "class": 1,
+   "deed_book_page": "758-461",
+   "full_property_add": "TESTOWNER 753081",
+   "mail_address": "7348 TEST ST",
+   "map_no": "003A-06-008"
+  },
+  {
+   "Name": "TESTOWNER 0B44B9 LLC",
+   "OBJECTID": 17,
+   "city_st_zip": "BOWLING GREEN KY 42101-1851",
+   "class": 1,
+   "deed_book_page": "1205-598",
+   "full_property_add": "TESTOWNER 99F053",
+   "mail_address": "3768 TEST ST",
+   "map_no": "003A-06-009"
+  },
+  {
+   "Name": "TESTOWNER 0F3B31",
+   "OBJECTID": 18,
+   "city_st_zip": "MORGANTOWN KY 42261-7603",
+   "class": 1,
+   "deed_book_page": "977-184",
+   "full_property_add": "TESTOWNER A169F8",
+   "mail_address": "3384 TEST ST",
+   "map_no": "003A-06-010"
+  },
+  {
+   "Name": "TESTOWNER 0F3B31",
+   "OBJECTID": 19,
+   "city_st_zip": "MORGANTOWN KY 42261-7603",
+   "class": 1,
+   "deed_book_page": "1065-440",
+   "full_property_add": "TESTOWNER 1B776F",
+   "mail_address": "3384 TEST ST",
+   "map_no": "003A-06-011"
+  },
+  {
+   "Name": "TESTOWNER 0F3B31",
+   "OBJECTID": 20,
+   "city_st_zip": "MORGANTOWN KY 42261-7603",
+   "class": 1,
+   "deed_book_page": "1016-475",
+   "full_property_add": "TESTOWNER 96E438",
+   "mail_address": "3384 TEST ST",
+   "map_no": "003A-06-012"
+  },
+  {
+   "Name": "TESTOWNER 0F3B31",
+   "OBJECTID": 21,
+   "city_st_zip": "MORGANTOWN KY 42261-7603",
+   "class": 1,
+   "deed_book_page": "975-689",
+   "full_property_add": "TESTOWNER 356CA9",
+   "mail_address": "3384 TEST ST",
+   "map_no": "003A-06-013"
+  },
+  {
+   "Name": "TESTOWNER 0A307F",
+   "OBJECTID": 22,
+   "city_st_zip": "BOWLING GREEN KY 42103-1475",
+   "class": 1,
+   "deed_book_page": "1221-543",
+   "full_property_add": "TESTOWNER 883F1C",
+   "mail_address": "6855 TEST ST",
+   "map_no": "003A-06-014"
+  },
+  {
+   "Name": "TESTOWNER 913A98",
+   "OBJECTID": 23,
+   "city_st_zip": "BOWLING GREEN KY 42104-8502",
+   "class": 2,
+   "deed_book_page": "1282-888",
+   "full_property_add": "TESTOWNER D36E9A",
+   "mail_address": "5939 TEST ST",
+   "map_no": "003A-07"
+  },
+  {
+   "Name": "TESTOWNER 54573D",
+   "OBJECTID": 24,
+   "city_st_zip": "MORGANTOWN KY 42261-7624",
+   "class": 2,
+   "deed_book_page": "1345-485",
+   "full_property_add": "TESTOWNER 1B776F",
+   "mail_address": "2308 TEST ST",
+   "map_no": "003A-08"
+  },
+  {
+   "Name": "TESTOWNER 8F9113",
+   "OBJECTID": 25,
+   "city_st_zip": "ROCKFIELD KY 42274-9805",
+   "class": 2,
+   "deed_book_page": "1316-466",
+   "full_property_add": "TESTOWNER 1B776F",
+   "mail_address": "3055 TEST ST",
+   "map_no": "003A-09"
+  }
+ ],
+ "layer": "https://webgis.bgky.org/server/rest/services/CCPC/CCPC_Parcels/FeatureServer/3",
+ "where": "1=1"
+}

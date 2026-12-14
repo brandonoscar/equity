@@ -2437,7 +2437,7 @@ STATES: dict[str, dict[str, Any]] = {
                        "ky.jefferson.commissioner_sale_results",
                        "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",
-                      "ky.pendleton.parcels"]},
+                      "ky.pendleton.parcels", "ky.warren.parcels"]},
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
                "owners": ["la.eastbatonrouge.parcels"]},
     "LA-LAFAYETTE": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.lafayette.parcels"]},
