@@ -1,0 +1,31 @@
+# A debtor who paid one debt of record and still owes others (buyer's screen: "paid one, still
+# owes"): a person or company with at least min_paid released or satisfied claims and at least
+# min_open unpaid ones. A release shows the debtor (or someone) paid or settled once; it says
+# nothing about the open claims. Thresholds are settings; compiled lists, loan records and
+# court-case filings are signals, not claims, and are left out (is_claim).
+name: paid_once_still_owes
+description: Debtors with a released or satisfied claim and other unpaid claims, largest open total first
+requires: [claims]
+params:
+  min_paid: 1
+  min_open: 1
+  min_open_amount: 0
+sql: |
+  WITH c AS (
+      SELECT unnest(person_ids) AS person_id, claim_uid, released,
+             CAST(amount AS DOUBLE) AS amount, claim_on
+      FROM claims WHERE is_claim AND person_ids IS NOT NULL
+  )
+  SELECT person_id,
+         count(DISTINCT claim_uid) FILTER (WHERE released) AS paid_claims,
+         max(claim_on) FILTER (WHERE released) AS latest_paid_claim_on,
+         count(DISTINCT claim_uid) FILTER (WHERE NOT released) AS open_claims,
+         sum(amount) FILTER (WHERE NOT released) AS open_amount,
+         list(DISTINCT claim_uid ORDER BY claim_uid) FILTER (WHERE NOT released) AS open_claim_uids,
+         list(DISTINCT claim_uid ORDER BY claim_uid) FILTER (WHERE released) AS paid_claim_uids
+  FROM c
+  GROUP BY person_id
+  HAVING count(DISTINCT claim_uid) FILTER (WHERE released) >= $min_paid
+     AND count(DISTINCT claim_uid) FILTER (WHERE NOT released) >= $min_open
+     AND coalesce(sum(amount) FILTER (WHERE NOT released), 0) >= $min_open_amount
+  ORDER BY open_amount DESC NULLS LAST, open_claims DESC, person_id

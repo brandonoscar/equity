@@ -1,0 +1,25 @@
+# Open claims against a debtor whose bankruptcy case a docket entry says was dismissed (buyer's
+# screen: a dismissal ends the stay without a discharge). The bankruptcy match is on the name
+# alone (bankruptcy_flags, every row 'review'), so each row is a lead to check, not proof.
+# claim_before_petition says whether the claim's date is before the petition's filing date.
+name: bankruptcy_dismissed_open_claims
+description: Unpaid claims of debtors whose name matches a dismissed bankruptcy case
+requires: [claims, bankruptcy_flags]
+params:
+  statuses: [dismissed]
+  min_amount: 0
+sql: |
+  WITH c AS (
+      SELECT unnest(person_ids) AS person_id, claim_uid, claim_kind, source_id,
+             CAST(amount AS DOUBLE) AS amount, claim_on
+      FROM claims
+      WHERE is_claim AND NOT released AND person_ids IS NOT NULL
+        AND coalesce(amount, 0) >= $min_amount
+  )
+  SELECT c.claim_uid, c.claim_kind, c.source_id, c.amount, c.claim_on, c.person_id,
+         b.case_uid, b.court_id, b.chapter, b.filed_on AS petition_on, b.closed_on,
+         b.last_entry, b.status, b.rule_id AS bankruptcy_match_rule,
+         c.claim_on < b.filed_on AS claim_before_petition
+  FROM c JOIN bankruptcy_flags b USING (person_id)
+  WHERE list_contains($statuses, b.status)
+  ORDER BY c.amount DESC NULLS LAST, c.claim_uid, b.case_uid

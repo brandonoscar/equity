@@ -1,0 +1,22 @@
+# Parcels a debtor owns on a title the owner string says is split or limited (buyer's screens:
+# fractional interests and life estates), from the owner_tenancy fact as printed. Which forms
+# count is a setting; what the debtor's share can be reached for is Trey's call, not stored.
+name: split_title_debtor_parcels
+description: Auto-matched debtor parcels whose owner string states a life estate or a tenancy in common
+requires: [derived_fact, matches]
+params:
+  tenancy_forms: [life_estate, in_common]
+sql: |
+  WITH t AS (
+      SELECT DISTINCT subject_id AS parcel_uid, value_text AS tenancy
+      FROM derived_fact
+      WHERE fact = 'owner_tenancy' AND list_contains($tenancy_forms, value_text)
+  ), m AS (
+      SELECT DISTINCT parcel_uid, instrument_uid AS claim_uid FROM matches
+      WHERE decision = 'auto' AND parcel_uid IS NOT NULL
+  )
+  SELECT t.parcel_uid, t.tenancy, count(DISTINCT m.claim_uid) AS debts_matched,
+         list(DISTINCT m.claim_uid ORDER BY m.claim_uid) AS claim_uids
+  FROM t JOIN m USING (parcel_uid)
+  GROUP BY t.parcel_uid, t.tenancy
+  ORDER BY debts_matched DESC, t.parcel_uid

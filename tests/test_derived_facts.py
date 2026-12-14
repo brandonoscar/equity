@@ -1201,8 +1201,10 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     _run(lake, derived / "zz")
     assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
-    assert {x["search"]: x["rows"] for x in lines} == {
+    assert {x["search"]: x.get("rows", x.get("skipped")) for x in lines} == {
+        "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
+        "creditors_per_debtor": 0,  # one creditor of record per debtor
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
         "holder_not_active": 1,
@@ -1218,11 +1220,14 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "one_owner_owes_on_shared_title": 1,
         "open_claims": 2,
         "owner_sources_disagree": 1,
+        "paid_once_still_owes": 1,  # JOHN A SMITH: j1 satisfied, i1 unpaid
         "possible_successor_company": 3,
         "review_by_value": 0,  # every match in this run is auto
         "same_lender_refinance": 1,
+        "split_title_debtor_parcels": 0,  # no life estate or tenancy in common
         "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
+        "unmatched_by_amount": 1,
         "unmatched_instruments": 1,
     }
     with pytest.raises(SystemExit):
