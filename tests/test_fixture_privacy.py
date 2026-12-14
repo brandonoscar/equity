@@ -28,11 +28,15 @@ def _walk(obj: object, fields: tuple[str, ...], keep: frozenset[str] = frozenset
 
 
 def _placeholders(cls: type) -> frozenset[str]:
-    """A lien source's skip_names (e.g. a literal 'NULL' purchaser): they name nobody."""
-    get = getattr(getattr(cls, "config", None), "get", None)
-    return frozenset(
-        str(s).strip().upper() for s in (get("skip_names", []) if callable(get) else [])
-    )
+    """A source's declared placeholder names: a lien source's skip_names (e.g. a literal 'NULL'
+    purchaser), a recorder index's skip_names (Erie's 'SATISFACTION' row, read from a dict or a
+    dataclass config) and fixture_placeholders() (Acclaim's 'VOID' entry): they name nobody."""
+    config = getattr(cls, "config", None)
+    get = getattr(config, "get", None)
+    skip = get("skip_names", []) if callable(get) else getattr(config, "skip_names", ())
+    hook = getattr(cls, "fixture_placeholders", None)
+    names = list(skip or ()) + list(hook() if callable(hook) else [])
+    return frozenset(str(s).strip().upper() for s in names)
 
 
 def test_json_fixtures_have_only_pseudonyms_in_pii_fields() -> None:

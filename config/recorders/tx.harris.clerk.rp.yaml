@@ -36,8 +36,13 @@ types:
   MODIF: {doc_type: MODIFICATION, frm: borrower, to: lender}
   EXT: {doc_type: EXTENSION, frm: borrower, to: lender}
   SUBORD: {doc_type: SUBORDINATION, frm: other, to: other}
-  A/J: {doc_type: ABSTRACT_OF_JUDGMENT, frm: debtor, to: creditor}
+  # The clerk indexes an abstract with the judgment creditor as Grantor and the debtor as
+  # Grantee: on 2026-12-01, 224 of 249 A/J rows had an organisation only on the Grantor side
+  # and 2 only on the Grantee side (counts checked 2026-12-11; the 12 Tyler Self-Service TX
+  # counties index abstracts the same way).
+  A/J: {doc_type: ABSTRACT_OF_JUDGMENT, frm: creditor, to: debtor}
   L/P: {doc_type: LIS_PENDENS, frm: other, to: other}
+  # TODO(Brandon): T/L direction unverified (no T/L rows on 2026-12-01; Tyler TX counties differ).
   T/L: {doc_type: TAX_LIEN_FEDERAL, frm: debtor, to: creditor}
   W/D: {doc_type: DEED, frm: grantor, to: grantee}
   DEED: {doc_type: DEED, frm: grantor, to: grantee}

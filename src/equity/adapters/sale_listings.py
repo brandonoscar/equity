@@ -19,6 +19,19 @@ fetched bytes and returns one dict of text fields per sale, with dates as ISO te
                   one defendant per line, then 'Property Location', 'Attorney', 'Original Sale
                   Date', 'Judgment Amount', 'Redemption', 'Status', 'Sold To' and 'Price'.
   json            a JSON document: the list under `rows_key` (each item one sale).
+  clark_sales     the Clark County, NV Sheriff Civil Section's yearly sale pages
+                  (clarkcountynv.gov, an Adobe Edge Delivery 'table' block: a <div
+                  class="table ..."> whose child <div>s are rows of four <div> cells: sale date,
+                  case number and property, law firm, status). The property cell is 'CASE /
+                  ADDRESS' on one line (2013-2021 pages) or one line each for the case number,
+                  street, 'CITY, NV ZIP' and 'APN: 123-45-678-901' (2022 on).
+  accordion       a Drupal accordion of sale notices (the Thurston County, WA Sheriff's sale
+                  page): each sale is a <button class="accordion-title"> 'Month D, YYYY -
+                  ADDRESS, CITY (STATUS)' and a <div class="accordion-text"> of 'Label: value'
+                  lines (Cause No., Public Notice of Sale, Redemption, Opening Bid, Sold For,
+                  Sold To), under an <h2> section heading.
+  wp_listings     WordPress REST posts (wp-json/wp/v2/<post type>): each post's id, slug, link,
+                  post date, rendered title and the taxonomy terms in its class_list.
 
 No layout inference beyond these fixed markers: a page that changes its template yields no
 rows (the health check then reports 'no rows').
@@ -26,6 +39,8 @@ rows (the health check then reports 'no rows').
 
 from __future__ import annotations
 
+import hashlib
+import html
 import json
 import re
 from collections.abc import Callable
@@ -448,8 +463,325 @@ def json_rows(content: bytes, rows_key: str | None = None) -> list[dict[str, Any
     return [dict(r) for r in rows or [] if isinstance(r, dict)]
 
 
+# --- Clark County, NV Sheriff Civil Section (div table) ------------------------------------
+
+
+class _DivTable(HTMLParser):
+    """The first <div class="table ..."> block: its child <div>s are rows, their child <div>s
+    cells, each cell a list of its text lines (a line ends at <p>, <br> or <div>)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.rows: list[list[list[str]]] = []
+        self._depth = 0  # open <div>s from the table block down (1 = the block itself)
+        self._done = False
+        self._row: list[list[str]] | None = None
+        self._cell: list[str] | None = None
+        self._line: list[str] = []
+
+    def _flush(self) -> None:
+        text = _clean("".join(self._line))
+        self._line = []
+        if text and self._cell is not None:
+            self._cell.append(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if not self._depth:
+            classes = (dict(attrs).get("class") or "").split()
+            if tag == "div" and "table" in classes and not self._done:
+                self._depth = 1
+            return
+        if tag in BLOCK_TAGS:
+            self._flush()
+        if tag != "div":
+            return
+        self._depth += 1
+        if self._depth == 2:
+            self._row = []
+        elif self._depth == 3:
+            self._cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self._depth:
+            return
+        if tag in BLOCK_TAGS:
+            self._flush()
+        if tag != "div":
+            return
+        if self._depth == 3 and self._cell is not None and self._row is not None:
+            self._row.append(self._cell)
+            self._cell = None
+        elif self._depth == 2 and self._row is not None:
+            self.rows.append(self._row)
+            self._row = None
+        elif self._depth == 1:
+            self._done = True
+        self._depth -= 1
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self._depth and tag == "br":
+            self._flush()
+
+    def handle_data(self, data: str) -> None:
+        if self._cell is not None:
+            self._line.append(data)
+
+
+APN = re.compile(r"^APN\s*[:#]?\s*([0-9][0-9-]{7,})", re.IGNORECASE)
+# A Clark County case number as one token: district court 'A-24-000123-C', 'A600123',
+# '06-A500123'; justice court '25CN000123'; federal '2:18-CV-00123-ABC-DEF', '22-10123-ABC'.
+CLARK_CASE = re.compile(r"^[0-9A-Z][0-9A-Z:-]*$", re.IGNORECASE)
+MONEY = re.compile(r"\$\s*([0-9][0-9,]*(?:\.[0-9]{2})?)")
+
+
+def _clark_case(text: str) -> str | None:
+    """text as a case number when it is one token with at least five digits and a letter or a
+    dash ('A-24-000123-C', 'A-13-600123- C', '25CN000123'); not a street number or a ZIP."""
+    token = re.sub(r"\s*-\s*", "-", text.strip()).upper()
+    digits = sum(c.isdigit() for c in token)
+    return token if CLARK_CASE.match(token) and digits >= 5 and not token.isdigit() else None
+
+
+def _clark_property(lines: list[str]) -> tuple[str | None, str | None]:
+    """(case number, property text) of a 'Case Info/Property' cell: 'CASE / ADDRESS, LV, NV'
+    or 'CASE; ...' on one line, its <br> breaks only wrapping (2013-2021 pages), or the case
+    number on its own line (one of the first two) and the property one line each (2022 on)."""
+    if not lines:
+        return None, None
+    m = re.match(r"^([^/;]*?)\s*[/;]\s*(.*)$", lines[0])
+    head = re.split(r"[\s|]+", re.sub(r"\s*-\s*", "-", m.group(1)).strip())[0] if m else ""
+    case = _clark_case(head) if head else None
+    if m and case:
+        return case, _clean(" ".join([m.group(2), *lines[1:]]))
+    for i, line in enumerate(lines[:2]):
+        case = _clark_case(line)
+        if case:
+            return case, ", ".join(lines[:i] + lines[i + 1 :])
+    return None, ", ".join(lines)
+
+
+def clark_sales(content: bytes) -> list[dict[str, Any]]:
+    """One dict per sale row: sale_date (ISO), case_number, apn ('125-18-000-123', 2025 on),
+    property (the cell's text after the case number), address (the property when it starts
+    with a house number: 'street, City, NV ZIP'; None for a chose in action, personal
+    property or raw land), firm (law firm and phone), status ('[[CANCELLED]]' read as
+    'CANCELLED'; 'SOLD' for a result '$424,428.25 - PLTF/CREDITOR'S ATTY', whose bid and
+    buyer are price and buyer), and
+    sale_key: the case number and the APN, or a digest of the property text when there is no
+    APN (a case can sell several properties; a sale continued to a later date keeps its key)."""
+    p = _DivTable()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    out: list[dict[str, Any]] = []
+    for row in p.rows:
+        if len(row) < 2:
+            continue
+        sale_date = first_date(" ".join(row[0]).replace("//", "/"))
+        apn = next((m.group(1) for m in map(APN.match, row[1]) if m), None)
+        case, prop = _clark_property([x for x in row[1] if not APN.match(x)])
+        prop = _clean((prop or "").replace("*", "")).strip(" ,") or None
+        if sale_date is None and case is None and apn is None:
+            continue  # the header row ('Date', 'Case Info/Property', ...)
+        address = None
+        if prop and re.match(r"[0-9]", prop):
+            address = re.sub(r",?\s*\bNV\.?\s+([0-9]{5})", r", NV \1", prop.replace(";", ","))
+        status = _clean(" ".join(row[3]).replace("[[", "").replace("]]", "")) if len(row) > 3 \
+            else ""  # fmt: skip
+        money = MONEY.match(status)
+        digest = hashlib.sha256(prop.upper().encode()).hexdigest()[:10] if prop else None
+        key = [x for x in (case, apn or digest) if x]
+        out.append({
+            "sale_key": "-".join(key) if key else None,
+            "sale_date": sale_date,
+            "case_number": case,
+            "apn": apn,
+            "property": prop,
+            "address": address,
+            "firm": (_clean(" ".join(row[2])) or None) if len(row) > 2 else None,
+            "status": "SOLD" if money else (status or None),
+            "price": money.group(1).replace(",", "") if money else None,
+            "buyer": (_clean(status[money.end() :].lstrip(" -")) or None) if money else None,
+        })  # fmt: skip
+    return out
+
+
+# --- Thurston County, WA Sheriff (Drupal accordion) ----------------------------------------
+
+
+class _Accordion(HTMLParser):
+    """Each accordion item as (section, title, item id, body lines): the section is the last
+    <h2> above it, the title its <button class="accordion-title">, the body the lines of the
+    <div class="accordion-text"> after it (a line ends at <p>, <br> or <div>)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.items: list[dict[str, Any]] = []
+        self._section = ""
+        self._heading: list[str] | None = None
+        self._title: list[str] | None = None
+        self._last_title: str | None = None
+        self._item: dict[str, Any] | None = None
+        self._depth = 0  # open <div>s inside the current accordion-text
+        self._line: list[str] = []
+
+    def _flush(self) -> None:
+        text = _clean("".join(self._line))
+        self._line = []
+        if text and self._item is not None:
+            self._item["lines"].append(text)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        a = dict(attrs)
+        classes = (a.get("class") or "").split()
+        if self._item is not None:
+            if tag in BLOCK_TAGS:
+                self._flush()
+            if tag == "div":
+                self._depth += 1
+            return
+        if tag == "h2":
+            self._heading = []
+        elif tag == "button" and "accordion-title" in classes:
+            self._title = []
+        elif tag == "div" and "accordion-text" in classes:
+            self._item = {"section": self._section or None, "title": self._last_title,
+                          "item": a.get("id"), "lines": []}  # fmt: skip
+            self._last_title = None
+            self._depth = 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._item is not None:
+            if tag in BLOCK_TAGS:
+                self._flush()
+            if tag == "div":
+                self._depth -= 1
+                if self._depth == 0:
+                    self.items.append(self._item)
+                    self._item = None
+            return
+        if tag == "h2" and self._heading is not None:
+            self._section = _clean("".join(self._heading))
+            self._heading = None
+        elif tag == "button" and self._title is not None:
+            self._last_title = _clean("".join(self._title)) or None
+            self._title = None
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self._item is not None and tag == "br":
+            self._flush()
+
+    def handle_data(self, data: str) -> None:
+        if self._item is not None:
+            self._line.append(data)
+        elif self._title is not None:
+            self._title.append(data)
+        elif self._heading is not None:
+            self._heading.append(data)
+
+
+DASHES = "-\u2013\u2014"  # hyphen, en dash, em dash
+TITLE_DATE = re.compile(r"^\s*(?:" + "|".join(MONTHS) + r")\s+[0-9]{1,2},?\s+[0-9]{4}\s*["
+                        + DASHES + r"]+\s*",
+                        re.IGNORECASE)  # fmt: skip
+ACCORDION_LABELS = {"cause_no": "cause_no", "public_notice_of_sale": "notice_name",
+                    "redemption": "redemption", "opening_bid": "opening_bid",
+                    "sold_for": "sold_for", "sold_to": "sold_to"}  # fmt: skip
+
+
+def accordion(content: bytes) -> list[dict[str, Any]]:
+    """One dict per accordion item: item (the item's id on the page), section (the heading
+    above: 'REAL PROPERTY', 'PERSONAL PROPERTY SALES'), title, sale_date (ISO, from the title),
+    property (the title after its date, remarks removed), address (the property, or what
+    follows 'LOCATED AT' in it, when it starts with a house number: 'street, City'), status
+    (the title's remarks: '(CANCELLED)', '- CONTINUED TO 01/02/2026', '; '-joined), cause_no,
+    notice_name (the public notice's link text), redemption, opening_bid, sold_for, sold_to,
+    and price (what it sold for: a dollar figure, or the opening bid when it 'Sold For:
+    opening bid')."""
+    p = _Accordion()
+    p.feed(content.decode("utf-8", errors="replace"))
+    p.close()
+    out: list[dict[str, Any]] = []
+    for it in p.items:
+        title = it["title"] or ""
+        rest = TITLE_DATE.sub("", title, count=1)
+        pieces = re.split(r"\s+[" + DASHES + r"/]+\s+", rest)
+        remarks = [x for piece in pieces[1:] for x in [re.sub(r"\(([^)]*)\)", "", piece)]
+                   if x.strip()]  # fmt: skip
+        remarks = [_clean(x) for x in remarks]
+        remarks += [_clean(x) for x in re.findall(r"\(([^)]*)\)", rest)]
+        prop = _clean(re.sub(r"\(([^)]*)\)", "", pieces[0])).strip(" ,") or None
+        located = re.split(r"\bLOCATED AT\s+", prop or "", maxsplit=1, flags=re.IGNORECASE)
+        addr = located[-1].strip() if prop else None
+        fields: dict[str, str | None] = dict.fromkeys(ACCORDION_LABELS.values())
+        for line in it["lines"]:
+            label, sep, value = line.partition(":")
+            if not sep:  # 'Cause No. 25-2-00123-34' has no colon
+                m = re.match(r"^\s*(Cause No)\.?\s*(.*)$", line, re.IGNORECASE)
+                if not m:
+                    continue
+                label, value = m.group(1), m.group(2)
+            key = ACCORDION_LABELS.get(_key(label))
+            if key and fields[key] is None:
+                fields[key] = _clean(value) or None
+        sold, bid = fields["sold_for"] or "", fields["opening_bid"] or ""
+        price = MONEY.search(sold) or (MONEY.search(bid) if "opening bid" in sold.lower()
+                                       else None)  # fmt: skip
+        out.append({
+            "item": it["item"],
+            "section": it["section"],
+            "title": title or None,
+            "sale_date": first_date(title),
+            "property": prop,
+            "address": addr if addr and re.match(r"[0-9]", addr) else None,
+            "status": "; ".join(x for x in remarks if x) or None,
+            **fields,
+            "price": price.group(1).replace(",", "") if price else None,
+        })  # fmt: skip
+    return out
+
+
+# --- WordPress REST posts --------------------------------------------------------------------
+
+
+def wp_listings(content: bytes) -> list[dict[str, Any]]:
+    """One dict per post of a WordPress REST list (wp-json/wp/v2/<type>): id, slug, link,
+    posted (the post date, ISO), modified (ISO date), title (rendered, entities decoded), and
+    one field per taxonomy in its class_list ('county-hood-river' -> county 'Hood River';
+    'property_types-28-day-real-property-notice-sheriffs-sale' -> property_types '28 Day
+    Real Property Notice Sheriffs Sale'; the first term of each taxonomy)."""
+    data = json.loads(content)
+    out: list[dict[str, Any]] = []
+    for post in data if isinstance(data, list) else []:
+        if not isinstance(post, dict):
+            continue
+        title = post.get("title")
+        rendered = title.get("rendered") if isinstance(title, dict) else title
+        text = re.sub(r"\s+,", ",", re.sub(r"<[^>]+>", " ", html.unescape(str(rendered or ""))))
+        classes = post.get("class_list") or []
+        classes = list(classes.values()) if isinstance(classes, dict) else list(classes)
+        terms: dict[str, str] = {}
+        for c in classes:
+            tax, sep, slug = str(c).partition("-")
+            known = isinstance(post.get(tax), list)  # a taxonomy the post lists term ids for
+            if sep and known and slug and tax not in terms:
+                terms[tax] = " ".join(w.capitalize() for w in slug.split("-") if w)
+        out.append({
+            "id": str(post["id"]) if post.get("id") is not None else None,
+            "slug": post.get("slug") or None,
+            "link": post.get("link") or None,
+            "posted": str(post.get("date") or "")[:10] or None,
+            "modified": str(post.get("modified") or "")[:10] or None,
+            "title": _clean(text) or None,
+            **terms,
+        })  # fmt: skip
+    return out
+
+
 PARSERS: dict[str, Callable[[bytes], list[dict[str, Any]]]] = {
     "okcounties": okcounties,
     "county_sales": county_sales,
     "jcso_pdf": jcso_pdf,
+    "clark_sales": clark_sales,
+    "accordion": accordion,
+    "wp_listings": wp_listings,
 }

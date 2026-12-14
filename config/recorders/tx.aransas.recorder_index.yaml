@@ -1,0 +1,113 @@
+# Aransas County, Texas: County Clerk official public records index on Tyler Technologies
+# Self-Service (https://aransascountytx-web.tylerhost.net/web/, version 2025.1.22 on 2026-12-10).
+# Read by the generic adapter src/equity/adapters/tyler_selfservice.py (platform:
+# tyler_selfservice).
+#
+# One partition per recording day: accept the disclaimer (a POST that sets a disclaimerAccepted
+# cookie), post the document search with Recording Date = that day, read every result page (100
+# rows a page; 23 documents on 2026-12-01; no result cap seen: a two-month McLennan search
+# returned 61 pages), and for releases, assignments, modifications, extensions, subordinations and
+# trustee substitutions read the row's Related Documents (document number and type of the
+# instrument it acts on). Result rows give document number, volume/page, document type
+# description, recording date, grantors, grantees and legal description; a list longer than 5
+# names is cut to 5 by the site (an index_list_truncated data_issue says so). No parcel id, amount
+# or address is in the index.
+#
+# codes: every document type the search form publishes (POST search/documentTypes/DOCSEARCH144S1,
+# read 2026-12-10), mapped to config/doc_types.yaml. Rows carry the description, not the code; a
+# description not listed here loads as OTHER with the description kept in doc_type_raw (and an
+# unknown_doc_code data_issue).
+#
+# Party direction (grantors / grantees roles) was read from sampled result rows of the lien types
+# (recording dates 2026-01-01 to 2026-12-10, 2026-12-10/11):
+#  - abstracts of judgment: grantor = judgment creditor (often with its attorney), grantee =
+#    judgment debtor, in all 12 Tyler counties (the opposite of a grantor-debtor convention);
+#  - federal / state tax liens, child support liens and their releases name the IRS / the State
+#    (Comptroller, Workforce Commission) / the Attorney General on either side from county to
+#    county and row to row: creditor_side names the side holding the government party (it becomes
+#    the creditor, the other side the debtor); with no government name on exactly one side the
+#    grantors / grantees roles apply.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - hospital and EMS liens are OTHER (no DOC_TYPE fits) with the hospital as creditor: the
+#    grantor in sampled rows of every county but McLennan, where it is the grantee;
+#  - "LIEN", "NOTICE OF LIEN", "TAX LIEN", city liens and TRANSFER OF LIEN (Tax Code 32.06
+#    tax-lien transfers in some counties, mortgage assignments in others) are OTHER with
+#    other/other roles: the index does not say which statute or which side is the debtor;
+#  - mechanic's lien direction differs by county and by row (an owner's lien contract with a
+#    builder or bank, or a claimant's affidavit against an owner): roles follow the sampled rows,
+#    other/other where they disagreed;
+#  - JUDGMENT (a certified copy of a judgment) is COURT_ORDER, not a lien;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped before
+#    anything is stored (data minimization).
+platform: tyler_selfservice
+source_id: tx.aransas.recorder_index
+name: Aransas County Clerk official public records index (Tyler Self-Service)
+state: TX
+county_name: Aransas
+fips: "48007"
+base_url: https://aransascountytx-web.tylerhost.net/web/
+search_id: DOCSEARCH144S1
+date_field: RecordingDateID
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# A day is loaded once it is this many days old (names and related documents are indexed
+# after recording; a built day is not re-read).
+index_lag_days: 14
+terms:
+  url: https://aransascountytx-web.tylerhost.net/web/user/disclaimer
+  summary: "Aransas County Clerk Self-Service disclaimer (read in full 2026-12-10): 'provides this web site as a public service ... By using this service, in any form, the user agrees to indemnify and hold harmless the County ... the index is similar to a library card catalogue'; no clause on automated access, robots, scraping, data mining or bulk download. Index search is free and works without logging in; no CAPTCHA on the disclaimer, search or result pages. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart (config/sources.yaml)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+codes:
+  "ABND": {desc: "ABANDONMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AGR": {desc: "AGREEMENT / CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "AH": {desc: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AJ": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
+  "ASN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
+  "AST": {desc: "APPOINTMENT OF SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
+  "BOND": {desc: "BOND TO INDEMNIFY", doc_type: OTHER, grantors: other, grantees: other}
+  "CBS": {desc: "COASTAL BOUNDARY SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "CEM": {desc: "UNKNOWN/ ABANDONED CEMETERY", doc_type: OTHER, grantors: other, grantees: other}
+  "CFD": {desc: "CONTRACT FOR DEED", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "CON": {desc: "CONDOMINIUM GOVERNING DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CRT": {desc: "COURT RELATED DOCUMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "D": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEP": {desc: "DEPUTATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DR": {desc: "DEED RELATED DOCUMENT", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "EAS": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EST": {desc: "ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
+  "FRD": {desc: "FRADULENT DOCUMENT FILED", doc_type: OTHER, grantors: other, grantees: other}
+  "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
+  "GOV": {desc: "GOVERNMENT RELATED DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOA": {desc: "HOA/POA GOVERNING DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOSLIEN": {desc: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
+  "HistPlat": {desc: "HistPlat", doc_type: OTHER, grantors: other, grantees: other}
+  "HistoricalIndex": {desc: "Historical Index", doc_type: OTHER, grantors: other, grantees: other}
+  "L": {desc: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LP": {desc: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "MISC": {desc: "MISCELLANEOUS", doc_type: OTHER, grantors: other, grantees: other}
+  "NF": {desc: "NOTICE OF FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "O": {desc: "OTHER", doc_type: OTHER, grantors: other, grantees: other}
+  "OATH": {desc: "OATH & BONDS", doc_type: OTHER, grantors: other, grantees: other}
+  "OCC": {desc: "OCCUPATIONAL BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "OG": {desc: "OIL AND GAS", doc_type: OTHER, grantors: other, grantees: other}
+  "OSSF": {desc: "ON SITE SEWAGE FACILITIES", doc_type: OTHER, grantors: other, grantees: other}
+  "P": {desc: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PRS": {desc: "PERSONAL PROPERTY/CHATTAL", doc_type: OTHER, grantors: other, grantees: other}
+  "PUBNOTICE": {desc: "PUBLIC NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
+  "RES": {desc: "SUBDIVISION RESTRICTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RJL": {desc: "RELEASE OF JUDGMENT LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
+  "SDBA": {desc: "STATE DBA", doc_type: OTHER, grantors: other, grantees: other}
+  "SK": {desc: "SKIPPED OR FILED IN ERROR BY CLERK", doc_type: OTHER, grantors: other, grantees: other}
+  "SOO": {desc: "STATEMENT OF OWNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "STL": {desc: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
+  "UCC": {desc: "UCC FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
+  "WRT": {desc: "WRIT OF ATTACHMENT", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes: {}

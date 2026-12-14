@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
@@ -843,11 +844,8 @@ def show_parcel(
     tags = {u: parcel_categories(con, [u]) for u in uids}
     for r in found:
         r.update({k: v.get(r["parcel_uid"], []) for k, v in extra.items()})
-        r["house_price_index"] = house_price_adjustment(
-            con, r["situs_zip"], r["tax_year"], r["appraised_total"] or r["assessed_value"]
-        )
-        r["assessment_ratio"] = town_assessment_ratio(con, r["source_id"], r["situs_city"],
-                                                      r["tax_year"])  # fmt: skip
+        # values exactly as the source gives them: never scaled by a house price index or a
+        # town assessment ratio (the buyer's answers Q16)
         uid = r["parcel_uid"]
         r["owners"] = [o for o in owners if o["parcel_uid"] == uid]
         r["documents"] = [d for d in docs if d["parcel_uid"] == uid]
@@ -887,52 +885,6 @@ def _parcel_extras(
             by.setdefault(row["parcel_uid"], []).append(row)
         out[key] = by
     return out
-
-
-def house_price_adjustment(
-    con: duckdb.DuckDBPyConnection, zip5: str | None, year: int | None, value: Any
-) -> dict[str, Any] | None:
-    """The FHFA house price index for the parcel's ZIP from its value's tax year to the
-    latest year: factor = index(latest) / index(tax year). An estimate of today's value from
-    an old appraisal, labelled as such; None without a ZIP, a year or both index years."""
-    if not zip5 or not year:
-        return None
-    rows = con.execute("""
-        SELECT year, index_value FROM house_prices
-        WHERE geo_id = ? AND geo_level = 'zip5' AND index_value IS NOT NULL
-          AND (year = ? OR year = (SELECT max(year) FROM house_prices
-                                   WHERE geo_id = ? AND geo_level = 'zip5'))
-    """, [zip5, int(year), zip5]).fetchall()  # fmt: skip
-    idx = {int(y): float(v) for y, v in rows}
-    latest = max(idx) if idx else None
-    if latest is None or int(year) not in idx or not idx[int(year)]:
-        return None
-    factor = round(idx[latest] / idx[int(year)], 4)
-    return {"zip5": zip5, "from_year": int(year), "to_year": latest, "factor": factor,
-            "adjusted_value": round(float(value) * factor) if value is not None else None,
-            "basis": "FHFA ZIP5 house price index (estimate, not an appraisal)"}  # fmt: skip
-
-
-def town_assessment_ratio(
-    con: duckdb.DuckDBPyConnection, source_id: str, city: str | None, year: int | None
-) -> dict[str, Any] | None:
-    """For NY and CT parcels: the town's published assessment ratio (assessed / market, %) for
-    the value's year (else the latest), matched on the situs town name. Divide an assessed
-    value by ratio_pct / 100 for a market estimate. None elsewhere or with no match."""
-    state = source_id.split(".")[0]
-    if state not in ("ny", "ct") or not city:
-        return None
-    rows = _rows(con, """
-        SELECT source_id, geo_id, geo_name, year, property_class, ratio_kind, ratio_pct
-        FROM assessment_ratios
-        WHERE upper(geo_name) = upper(?) AND starts_with(source_id, ?)
-          AND ratio_kind IN ('residential_assessment_ratio', 'equalized_ratio')
-          AND property_class IN ('residential', 'all')
-        ORDER BY (year = ?) DESC, year DESC LIMIT 1
-    """, [city.strip(), state + ".", year or 0])  # fmt: skip
-    if not rows:
-        return None
-    return {**rows[0], "matched_on": "situs town name"}
 
 
 def _parcel_records(con: duckdb.DuckDBPyConnection, parcel: str) -> list[dict[str, Any]]:
@@ -1207,9 +1159,9 @@ def judgments(
     limit: int = 25,
     kinds: Iterable[str] | None = None,
     include_satisfied: bool = False,
-    include_expired: bool = False,
+    hide_expired: bool = False,
     as_of: date | None = None,
-    collect_grades: Iterable[str] = ("A", "B", "C", "D"),
+    collect_grades: Iterable[str] | None = None,
     min_value: float | None = None,
 ) -> list[dict[str, Any]]:
     """Open judgments backed by the debtor's property, best recoverable first, then largest:
@@ -1219,10 +1171,14 @@ def judgments(
     itemized, value basis and year, homestead, transfers, bankruptcy, gate and death flags,
     and refs. kinds filters debt_kind (court_judgment: court money judgments only). A court
     judgment whose docket records a satisfaction or a vacatur is left out unless
-    include_satisfied; one whose last day to enforce (add_clock, as of as_of or today) has
-    passed is left out unless include_expired (no confirmed rule: kept). Each row carries its
-    collect grade and checklist (equity.collect_grade, a DRAFT search setting); only rows whose
-    collect grade is in collect_grades are kept (F, a failed check, is left out by default).
+    include_satisfied (the answers: released or satisfied liens stay off the lead list). Leads
+    are flagged, never dropped (answers Q4, Q10, Q14): a judgment past its last day to enforce
+    (add_clock, as of as_of or today), in bankruptcy, assigned, on a homestead or failing any
+    other check is kept and carries the flag; hide_expired is an opt-in search setting. Each
+    row carries its collect grade and checklist (equity.collect_grade, a DRAFT search
+    setting). With collect_grades None (the default) every grade is kept, F included, and only
+    rows the record says are not a live money judgment are left out (not a money judgment at
+    all, or a dismissed case: _not_live); a given collect_grades keeps exactly those grades.
     Restricted kinds and
     names on a suppression list are left out. Raises
     LookupError when the index has no judgments table (compact builds it). min_amount and
@@ -1250,7 +1206,7 @@ def judgments(
         conds.append("satisfied_on IS NULL AND vacated_on IS NULL")
     where = " AND ".join(conds) + not_restricted("source_id")
     keys = suppression_keys()
-    wanted = {g.upper() for g in collect_grades}
+    wanted = {g.upper() for g in collect_grades} if collect_grades is not None else set()
     # its own cursor: the collect grade queries con between batches
     cur = con.cursor().execute(f"""
         SELECT * FROM {src} WHERE {where}
@@ -1261,9 +1217,25 @@ def judgments(
     while len(out) < limit and (rows := cur.fetchmany(500)):
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
-        batch = [r for r in batch if include_expired or (r.get("enforce_days_left") or 0) >= 0]
-        out += [r for r in add_collect_grade(con, batch) if r["collect_grade"] in wanted]
+        batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
+        out += [r for r in add_collect_grade(con, batch)
+                if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
     return out[:limit]
+
+
+def _not_live(r: dict[str, Any]) -> bool:
+    """The record itself says the row is not a live money judgment: its money_judgment check
+    fails (a tax suit, foreclosure, eviction, administrative fine ...) or its case was
+    dismissed (config/collect_grade.yaml dismissed_status). Satisfactions are handled by
+    include_satisfied; every other failed check is a flag on a lead, never a reason to drop
+    it."""
+    from equity.collect_grade import rubric
+
+    if any(c["check"] == "money_judgment" and c["status"] == "fail"
+           for c in r.get("collect_checks") or []):  # fmt: skip
+        return True
+    status = str(r.get("case_status") or "")
+    return bool(status) and re.search(rubric()["dismissed_status"], status, re.I) is not None
 
 
 def _print_judgments(rows: list[dict[str, Any]]) -> None:
@@ -1541,13 +1513,14 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     )
     ap.add_argument(
         "--collect-grades",
-        default="ABCD",
-        help="with --judgments: collect grades to keep (A-D, F for failed checks)",
+        help="with --judgments: keep only these collect grades (e.g. ABCD); default every "
+        "grade, failed checks shown as flags",
     )
     ap.add_argument(
-        "--include-expired",
+        "--hide-expired",
         action="store_true",
-        help="with --judgments: keep judgments past their last day to enforce",
+        help="with --judgments: leave out judgments past their last day to enforce "
+        "(shown, flagged, by default)",
     )
     ap.add_argument("--creditor-type", choices=("government", "private", "unknown"))
     ap.add_argument("--zip")
@@ -1632,9 +1605,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
                              args.min_amount, args.creditor_type, tuple(args.grades.upper()),
                              limit=args.limit,
                              kinds=("court_judgment",) if args.court_only else None,
-                             include_expired=args.include_expired, as_of=args.as_of,
+                             hide_expired=args.hide_expired, as_of=args.as_of,
                              min_value=args.min_value,
-                             collect_grades=tuple(args.collect_grades.upper()))  # fmt: skip
+                             collect_grades=(tuple(args.collect_grades.upper())
+                                             if args.collect_grades else None))  # fmt: skip
         except LookupError as e:
             print(e, file=sys.stderr)
             return 1

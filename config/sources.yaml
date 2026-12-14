@@ -43,3 +43,99 @@ us.uspto.trademark_assignments:
   min_interval_s: 5.0
   backfill_days: 30
   poll_days: 7
+
+# Fayette County (KY) Clerk (codes, roles and terms in config/recorders/ky.fayette.recorder.yaml).
+# Daily Notebook (src/equity/adapters/ky/fayette_notebook.py): one GET of a page that lists only
+# the current day's instruments; the first build loads today, then config/refresh.yaml polls it
+# daily (append mode).
+ky.fayette.recorder_daily_notebook:
+  min_interval_s: 2.0
+# Land-records search (src/equity/adapters/ky/fayette_index.py): one POST per recording day
+# (about 0.5 MB each), first_day through yesterday, more on a day over the 1,000-record cap.
+ky.fayette.recorder_index:
+  min_interval_s: 3.0
+# Hamilton County (IN) Clerk's weekly Judgment Books and Indexes (src/equity/adapters/
+# in_hamilton_judgments.py): one PDF download per spaced request. poll_days: how far back a
+# refresh poll (append mode) looks for files uploaded or changed in this and last year's
+# folders; five weeks covers a missed weekly poll and a late upload.
+in.hamilton.judgment_dockets:
+  min_interval_s: 2.0
+  poll_days: 35
+# Alaska Court System "General Civil Cases Filed" PDF (src/equity/adapters/ak/
+# courts_civil_filed.py): one small file, polled once a day (config/refresh.yaml, append).
+ak.courts.general_civil_filed:
+  min_interval_s: 2.0
+# Union County (NJ) Clerk land-records date search (src/equity/adapters/nj/
+# union_recorder_index.py; doc types and terms in config/recorders/nj.union.recorder_index.yaml).
+# The Terms of Use allow "up to 150 searches per hour and 500 searches per day"; exceeding
+# them gets the client denied. A search is any request to /UCPA/DateResults (each post, each
+# further results page, each retry). The adapter refuses a config above the terms.
+#   min_interval_s         seconds between any two requests to the site (>= 24 = 3600/150)
+#   max_searches_per_hour  in any 60 minutes (<= 150)
+#   max_searches_per_day   in any 24 hours, counted across runs in a ledger under data/work
+#                          (<= 500; 50 are left for searches made by hand in a browser)
+#   results_per_page       rpp posted with each search; the site returns at most 100 rows a
+#                          page (rpp=1000 gave 100 rows and a Next link, 2026-12-11), so a
+#                          busy type's day (deeds, mortgages, discharges) can take 2 searches
+#   max_pages_per_search   pages read per search before it is reported as cut short
+nj.union.recorder_index:
+  min_interval_s: 30.0
+  max_searches_per_hour: 120
+  max_searches_per_day: 450
+  results_per_page: 100
+  max_pages_per_search: 10
+# Texas county clerk official public records indexes on Tyler Technologies Self-Service
+# (src/equity/adapters/tyler_selfservice.py, one config per county in config/recorders/).
+# min_interval_s: seconds between requests to the county's tylerhost.net site (the adapter
+# refuses anything under 2). A day costs 3 requests to open the session (once), one search
+# post, one request per 100 results and one per release / assignment / modification.
+
+tx.aransas.recorder_index:
+  min_interval_s: 3.0
+
+tx.burnet.recorder_index:
+  min_interval_s: 3.0
+
+tx.calhoun.recorder_index:
+  min_interval_s: 3.0
+
+tx.carson.recorder_index:
+  min_interval_s: 3.0
+
+tx.colorado.recorder_index:
+  min_interval_s: 3.0
+
+tx.dallam.recorder_index:
+  min_interval_s: 3.0
+
+tx.delta.recorder_index:
+  min_interval_s: 3.0
+
+tx.donley.recorder_index:
+  min_interval_s: 3.0
+
+tx.mclennan.recorder_index:
+  min_interval_s: 3.0
+
+tx.somervell.recorder_index:
+  min_interval_s: 3.0
+
+tx.taylor.recorder_index:
+  min_interval_s: 3.0
+
+tx.williamson.recorder_index:
+  min_interval_s: 3.0
+
+# LandmarkWeb recorder searches (src/equity/adapters/landmarkweb.py, one county per config in
+# config/recorders/landmarkweb/). Small county servers: one request every 3 seconds.
+de.sussex.recorder_index:
+  min_interval_s: 3.0
+
+fl.indian_river.recorder_index:
+  min_interval_s: 3.0
+
+fl.martin.recorder_index:
+  min_interval_s: 3.0
+
+fl.wakulla.recorder_index:
+  min_interval_s: 3.0

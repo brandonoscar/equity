@@ -1,0 +1,62 @@
+# Hamilton County (IN) Clerk of the Circuit Court: weekly Judgment Books and Indexes
+# (secure2.hamiltoncounty.in.gov/judgmentdocuments, linked from the Clerk's page
+# www.hamiltoncounty.in.gov/1053/Judgment-Dockets-and-Small-Claims-Judgme: "Hamilton County
+# Judgment Dockets and Indexes are available starting 7/1/15"). Read by
+# src/equity/adapters/in_hamilton_judgments.py.
+#
+# A public file browser (Kendo FileManager): POST FileManagerData/Read with the form field
+# target=<folder> returns the folder's entries as JSON (Name, Path, Extension, IsDirectory,
+# Size, Created, Modified); files download from documents/<Path>. No login, CAPTCHA, cookie
+# or fee (checked 2026-12-11). One folder per collection and year; each week a "Judgment
+# Book" PDF and an "Index" PDF per court group, with a text layer (Helvetica). Layouts
+# checked: 2015-07-02 Circuit book and index, 2016-01-01 small claims book and index,
+# 2020-10-09 tax sale book, 2026-09-25 small claims book and index, 2026-12-04 Circuit and
+# D05 books and indexes, the 2025 annual small claims index (509 pages).
+#
+# Not used: the statewide Indiana judgment search (public.courts.in.gov/JB), whose terms
+# forbid robots and aggregation.
+source_id: in.hamilton.judgment_dockets
+base_url: https://secure2.hamiltoncounty.in.gov/JudgmentDocuments/
+# Root folders read, in this order. "Small Claim Judgments" also holds a few Circuit and
+# Superior 5 weeks filed there (the PDF's own header names the court group).
+collections: ["Judgment Dockets", "Small Claim Judgments"]
+# Case types kept (Indiana Administrative Rule 8 codes, the fifth part of a case number
+# 29D02-2610-CC-012326), with what each is (court_case.nature_of_suit). Evictions are kept,
+# as in tx.harris.jp.civil_judgments (court_case.case_type 'EV' tells them apart).
+# Seen in the samples and left out: criminal (F6, FD, CM: restitution, fines and costs),
+# family and juvenile (DC, DN, DR, RS, JP), tax sale (TS: in rem judgments against tracts
+# for delinquent taxes in favor of the County Auditor and Treasurer, the parcel number only
+# in the remarks) and court business (CB).
+# TODO(Brandon): confirm the case types left out, in particular TS (a parcel-level tax
+# claim rather than a debtor's money judgment) and criminal restitution judgments.
+case_types:
+  CC: civil collection
+  CT: civil tort
+  PL: civil plenary
+  MF: mortgage foreclosure
+  MI: civil miscellaneous
+  SC: small claims
+  EV: eviction
+# judgment.judgment_type by case type; any other kept type is 'money'.
+# TODO(Brandon): mortgage foreclosure judgments are 'other' (in rem with a personal
+# judgment for the debt, as in fl.citrus.civil); confirm.
+judgment_types:
+  MF: other
+# judgment_detail.court_level: by case type first, else by the court letter of the case
+# number (29C01: the Circuit Court; 29D01-29D07: the Superior Courts).
+court_levels:
+  case_types:
+    SC: small_claims
+  courts:
+    C: circuit
+    D: superior
+terms:
+  url: https://www.hamiltoncounty.in.gov/125/Terms-of-Use
+  summary: "Hamilton County IN Clerk's Judgment Dockets and Small Claims Judgments: weekly judgment books and indexes as PDFs in a public file browser on secure2.hamiltoncounty.in.gov, free, no login, CAPTCHA or account. The county Terms of Use say: 'By visiting the County's Website, you agree that you will not use the Website for any unlawful activity, or use it in a way that would violate the following terms and conditions. Any use of the Website shall comply with all Hamilton County, Indiana and State of Indiana laws and regulations as well as with all federal laws and regulations'; the rest is about off-site links, accuracy and security, with no bar on automated access or reuse. secure2.hamiltoncounty.in.gov/robots.txt answers HTTP 200 with an HTML 'Page Not Found' page (no rules); www.hamiltoncounty.in.gov/robots.txt disallows only admin, search and support paths for all agents. Indiana APRA IC 5-14-3-3(f) bars disclosing a list of names and addresses to a commercial entity for commercial purposes: the debtor names and addresses are not to be exported or used as a commercial or mailing list, only to match parcels to debts already in hand (tagged as in.dlgf.parcels). The statewide public.courts.in.gov judgment search is not used (its terms forbid robots and aggregation)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+# TODO(Brandon): the Indiana Rules on Access to Court Records (bulk distribution and
+# compiled information) and the 2026 HEA 1360 APRA amendments (data scraping) were not
+# reviewed against reading these published PDFs weekly.
+use_restrictions: [no_commercial_name_address_lists, no_mailing_list]
