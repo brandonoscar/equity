@@ -1,0 +1,57 @@
+source_id: or.ossa.sheriff_sales
+state: OR
+county_fips: "41"   # statewide; each row's county comes from its county term (county_name_field)
+# Oregon State Sheriffs' Association sheriff's sale notices (oregonsheriffssales.org, a
+# WordPress site): OSSA posts the notices of sheriff's sales of real property (writs of
+# execution and judicial foreclosure judgments, posted 28 days ahead) and of personal property
+# that the county sheriffs send it (ORS 18.924). Its REST API
+# (wp-json/wp/v2/property-listing) lists the posts still published: 34 on 2026-12-10, posted
+# 2026-10-21 to 2026-12-10; each post carries a scheduled move to the trash
+# (publishpress_future_action), so the list holds current notices only. Each post gives its
+# id, date, the case caption as its title ('LENDER, Plaintiff, vs. OWNER; OTHER OWNER;
+# OCCUPANTS OF THE PROPERTY, Defendants.'), the county and the notice type ('28 Day Real
+# Property Notice Sheriffs Sale', 'Sheriffs Sale Personal Property'). The property address,
+# sale date and notice PDFs are only on each post's page, which is not read (one request a
+# post); the posts' case numbers are not in the API either.
+# One EXECUTION instrument per post, dated the day it was posted; the caption's plaintiff is the
+# creditor and its defendants (split at '; ') the debtors, each cut before ', Plaintiff',
+# ', Defendants' and the descriptions ', an individual' / ', an Oregon corporation'. A caption
+# that separates defendants with commas only stays one name (no guessing where a name ends).
+# Debt kind: foreclosure. Held until the owner rules on the site's terms (terms_approved,
+# below): it refuses to plan, has no refresh schedule (config/refresh.yaml excludes it) and is
+# in no match run (the OR run would need it refreshed).
+api: listing
+parser: wp_listings
+# One page of up to 100 posts (34 on 2026-12-10); no '{page}' paging: WordPress answers HTTP
+# 400 past the last page, which would fail the read.
+url: https://oregonsheriffssales.org/wp-json/wp/v2/property-listing?per_page=100
+county_name_field: county
+date_field: posted
+uid: id
+doc_type: EXECUTION
+doc_type_raw: {field: property_types}
+caption_field: title
+parties:
+  - role: creditor
+    name: caption_plaintiff
+    cut_at: [", Plaintiff", ", plaintiff", ", PLAINTIFF", ", an ", ", a ", ", AN ", ", A "]
+  - role: debtor
+    name: caption_defendant
+    split: "; "
+    cut_at: [", Defendant", ", defendant", ", DEFENDANT", ", an ", ", a ", ", AN ", ", A "]
+skip_names: [OCCUPANTS OF THE PROPERTY, OCCUPANTS OF THE PREMISES, PARTIES IN POSSESSION,
+             ALL PARTIES IN POSSESSION, and PARTIES IN POSSESSION, ET AL]
+extra_pii: [title, slug, link]
+# TODO(Brandon): set true (or remove the source) once you rule on the terms question below.
+terms_approved: null
+terms:
+  url: https://oregonsheriffssales.org/
+  # TODO(Brandon): the site footer reads '(c) 2026 Oregon Sheriffs Sales. All Rights
+  # Reserved.' Is reading its public REST listing (post titles, dates, counties: the case
+  # captions of court-ordered sales) for internal research acceptable? Until you rule,
+  # terms_approved stays null: the source refuses to plan, has no refresh schedule
+  # (config/refresh.yaml excludes it) and is in no match run.
+  summary: "Oregon State Sheriffs' Association (OSSA) notice site oregonsheriffssales.org, public, no login, token, CAPTCHA or fee; the WordPress REST endpoint wp-json/wp/v2/property-listing answers without authentication. The home page says 'OSSA's sole function in relation to Sheriffs' Sales of real and personal property is to post legal notices as authorized by ORS 18.924. OSSA has no further information about the items offered for sale', 'Not all pending Sheriffs' Sales are posted on this site', and 'The Oregon State Sheriffs' Association is not responsible for the content of notices published on this website'. The footer reads '(c) 2026 Oregon Sheriffs Sales. All Rights Reserved.' (no terms of use or license page linked): an open owner question (TODO in this block). Internal use only, not redistributed. oregonsheriffssales.org/robots.txt (read 2026-12-10): 'User-agent: * Disallow: /wp-admin/ Allow: /wp-admin/admin-ajax.php' plus a sitemap; /wp-json/ is not disallowed."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

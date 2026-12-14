@@ -1,0 +1,1352 @@
+{
+ "files": [
+  {
+   "columns": {
+    "address": 262.0,
+    "against": 41.5,
+    "book": 523.0,
+    "entered": 446.5
+   },
+   "court_group": "Hamilton County Superior 4, 6 and 7",
+   "created": "2026-09-26T07:21:00+00:00",
+   "entries": [
+    {
+     "address": [
+      "8578 TEST ST FISHERS, IN 46037"
+     ],
+     "against": [
+      [
+       "TESTOWNER 15D71C",
+       41.5,
+       108.74,
+       72.07
+      ]
+     ],
+     "book": "2026",
+     "case": "29D06-2607-CC-009216",
+     "entered": "09/22/2026",
+     "favor": [
+      [
+       "TESTOWNER DF1C91",
+       262.0,
+       417.59,
+       314.78
+      ],
+      [
+       "TESTOWNER 9AC76A,",
+       262.0,
+       292.01,
+       292.01
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "address": [
+      "757 TEST ST Carmel, IN 46032"
+     ],
+     "against": [
+      [
+       "TESTOWNER 35AC23",
+       41.5,
+       163.22,
+       80.96
+      ]
+     ],
+     "book": "2026",
+     "case": "29D06-2609-SC-010789",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER BF1A27",
+       262.0,
+       310.89,
+       288.11
+      ],
+      [
+       "TESTOWNER 954502 CO",
+       262.0,
+       392.04,
+       284.78
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "address": [
+      "2312 TEST ST Indianapolis, IN 46220"
+     ],
+     "against": [
+      [
+       "TESTOWNER 482675",
+       41.5,
+       89.86,
+       65.4
+      ]
+     ],
+     "book": "2026",
+     "case": "29D07-2606-SC-006766",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER DF0967 LLC",
+       262.0,
+       382.59,
+       295.91
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "address": [
+      "3516 TEST ST Noblesville, IN 46060"
+     ],
+     "against": [
+      [
+       "TESTOWNER D57A85",
+       41.5,
+       87.63,
+       69.85
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-CC-010004",
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER CC16CB NA",
+       262.0,
+       387.61,
+       306.46
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/25/2026"
+    },
+    {
+     "address": [
+      "3516 TEST ST Noblesville, IN 46060"
+     ],
+     "against": [
+      [
+       "TESTOWNER D03CEF",
+       41.5,
+       98.75,
+       69.85
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-CC-010003",
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER CC16CB NA",
+       262.0,
+       387.61,
+       306.46
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/25/2026"
+    },
+    {
+     "address": [
+      "2761 TEST ST Fishers, IN 46038"
+     ],
+     "against": [
+      [
+       "TESTOWNER BF6322",
+       41.5,
+       99.85,
+       74.85
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-CC-009608",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER A30972",
+       262.0,
+       430.4,
+       305.9
+      ],
+      [
+       "TESTOWNER 9B014B LLC",
+       262.0,
+       354.25,
+       270.34
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "address": [
+      "2761 TEST ST Fishers, IN 46038"
+     ],
+     "against": [
+      [
+       "TESTOWNER BF6322",
+       41.5,
+       99.85,
+       74.85
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-CC-009608",
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER A30972",
+       262.0,
+       430.4,
+       305.9
+      ],
+      [
+       "TESTOWNER 9B014B LLC",
+       262.0,
+       354.25,
+       270.34
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "address": [
+      "5236 TEST ST FISHERS, IN 46038"
+     ],
+     "against": [
+      [
+       "TESTOWNER FE3C23",
+       41.5,
+       183.18,
+       91.51
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-SC-010251",
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER 93A948",
+       262.0,
+       405.92,
+       331.47
+      ],
+      [
+       "TESTOWNER 853EE0 LLC",
+       262.0,
+       337.57,
+       316.45
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "address": [
+      "3357 TEST ST Carmel, IN 46074"
+     ],
+     "against": [
+      [
+       "TESTOWNER 89C076",
+       41.5,
+       153.2,
+       82.62
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2607-F6-005862",
+     "entered": "09/21/2026",
+     "favor": [
+      [
+       "TESTOWNER F998D3",
+       262.0,
+       435.38,
+       284.22
+      ],
+      [
+       "TESTOWNER 74F321",
+       262.0,
+       395.38,
+       317.02
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/21/2026"
+    },
+    {
+     "address": [
+      "3348 TEST ST SHERIDAN, IN 46069"
+     ],
+     "against": [
+      [
+       "TESTOWNER 084EFD",
+       41.5,
+       145.95,
+       107.05
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-SC-010249",
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER 93A948",
+       262.0,
+       405.92,
+       331.47
+      ],
+      [
+       "TESTOWNER 853EE0 LLC",
+       262.0,
+       337.57,
+       316.45
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "address": [
+      "3162 TEST ST Carmel, IN 46033"
+     ],
+     "against": [
+      [
+       "TESTOWNER 21CD8A",
+       41.5,
+       107.07,
+       73.17
+      ]
+     ],
+     "book": "2026",
+     "case": "29D06-2602-CC-001495",
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER 4EE1D9 NA",
+       262.0,
+       353.14,
+       303.68
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "address": [
+      "6625 TEST ST FISHERS, IN 46037"
+     ],
+     "against": [
+      [
+       "TESTOWNER E8C6C3",
+       41.5,
+       142.08,
+       95.39
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2607-CC-008578",
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER DE7997",
+       262.0,
+       438.16,
+       303.68
+      ],
+      [
+       "TESTOWNER 434695",
+       262.0,
+       407.58,
+       305.89
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "address": [
+      "2518 TEST ST FISHERS, IN 46040"
+     ],
+     "against": [
+      [
+       "TESTOWNER 14F370",
+       41.5,
+       127.62,
+       80.94
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-SC-009869",
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER 93A948",
+       262.0,
+       405.92,
+       331.47
+      ],
+      [
+       "TESTOWNER 853EE0 LLC",
+       262.0,
+       337.57,
+       316.45
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "address": [
+      "207 TEST ST Cicero, IN 46034"
+     ],
+     "against": [
+      [
+       "TESTOWNER BBF3F4",
+       41.5,
+       137.64,
+       99.29
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2604-SC-004324",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER AF33EC",
+       262.0,
+       391.72,
+       312.25
+      ],
+      [
+       "TESTOWNER F532AB INC",
+       262.0,
+       329.25,
+       313.13
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "address": [
+      "207 TEST ST Cicero, IN 46034"
+     ],
+     "against": [
+      [
+       "TESTOWNER D014B1",
+       41.5,
+       127.08,
+       99.29
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2604-SC-004324",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER AF33EC",
+       262.0,
+       391.72,
+       312.25
+      ],
+      [
+       "TESTOWNER F532AB INC",
+       262.0,
+       329.25,
+       313.13
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "address": [
+      "4882 TEST ST Fishers, IN 46038"
+     ],
+     "against": [
+      [
+       "TESTOWNER A79E28",
+       41.5,
+       112.63,
+       75.95
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2606-EV-007358",
+     "entered": "09/21/2026",
+     "favor": [
+      [
+       "TESTOWNER 036AA2 LLC",
+       262.0,
+       405.38,
+       283.67
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/21/2026"
+    },
+    {
+     "address": [
+      "2761 TEST ST Fishers, IN 46038"
+     ],
+     "against": [
+      [
+       "TESTOWNER BFE073",
+       41.5,
+       115.41,
+       83.18
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-CC-009608",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER A30972",
+       262.0,
+       430.4,
+       305.9
+      ],
+      [
+       "TESTOWNER 9B014B LLC",
+       262.0,
+       354.25,
+       270.34
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "address": [
+      "2761 TEST ST Fishers, IN 46038"
+     ],
+     "against": [
+      [
+       "TESTOWNER BFE073",
+       41.5,
+       115.41,
+       83.18
+      ]
+     ],
+     "book": "2026",
+     "case": "29D04-2608-CC-009608",
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER A30972",
+       262.0,
+       430.4,
+       305.9
+      ],
+      [
+       "TESTOWNER 9B014B LLC",
+       262.0,
+       354.25,
+       270.34
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "address": [
+      "4851 TEST ST Carmel, IN 46032"
+     ],
+     "against": [
+      [
+       "TESTOWNER A97248",
+       41.5,
+       151.53,
+       68.18
+      ]
+     ],
+     "book": "2026",
+     "case": "29D06-2609-SC-010789",
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER BF1A27",
+       262.0,
+       310.89,
+       288.11
+      ],
+      [
+       "TESTOWNER 954502 CO",
+       262.0,
+       392.04,
+       284.78
+      ]
+     ],
+     "page": "0925",
+     "signed": "09/23/2026"
+    }
+   ],
+   "kind": "index",
+   "modified": "2026-09-26T07:21:00+00:00",
+   "name": "9-25-26 Index (Hamilton County Superior 4, 6 and 7)",
+   "pages": 8,
+   "path": "Small Claim Judgments/2026/9-25-26 Index (Hamilton County Superior 4, 6 and 7).pdf",
+   "printed_on": "09/26/2026",
+   "size": 18792
+  },
+  {
+   "columns": {
+    "against": 41.5,
+    "amended": 518.79,
+    "book": 356.82,
+    "details": 437.5,
+    "entered": 301.75,
+    "favor": 167.5,
+    "rjo": 395.85
+   },
+   "court_group": "Hamilton County Superior 4, 6 and 7",
+   "created": "2026-09-26T07:21:00+00:00",
+   "entries": [
+    {
+     "against": [
+      [
+       "TESTOWNER 15D71C",
+       37.0,
+       104.24,
+       67.57
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$11,660.66",
+     "book": "2026",
+     "case": "29D06-2607-CC-009216",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/22/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/22/2026",
+     "favor": [
+      [
+       "TESTOWNER CF1E03",
+       163.0,
+       265.8,
+       215.78
+      ],
+      [
+       "TESTOWNER 8BC656,",
+       163.0,
+       245.8,
+       213.01
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER C00AC1"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 35AC23",
+       37.0,
+       158.72,
+       76.46
+      ],
+      [
+       "TESTOWNER A97248",
+       37.0,
+       147.03,
+       63.68
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$4,500.00",
+     "book": "2026",
+     "case": "29D06-2609-SC-010789",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/23/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER BF1A27",
+       163.0,
+       211.89,
+       189.11
+      ],
+      [
+       "TESTOWNER C8986F",
+       163.0,
+       247.47,
+       185.78
+      ],
+      [
+       "TESTOWNER C051DE",
+       163.0,
+       205.79,
+       205.79
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER ED3AE1"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 482675",
+       37.0,
+       85.36,
+       60.9
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$3,044.00",
+     "book": "2026",
+     "case": "29D07-2606-SC-006766",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/22/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER DF0967 LLC",
+       163.0,
+       283.59,
+       196.91
+      ]
+     ],
+     "page": "0925",
+     "remarks": [],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER D57A85",
+       37.0,
+       83.13,
+       65.35
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$3,771.93",
+     "book": "2026",
+     "case": "29D04-2608-CC-010004",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/25/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER B8E1E7,",
+       163.0,
+       267.49,
+       207.46
+      ],
+      [
+       "TESTOWNER 9D6DF2",
+       163.0,
+       181.34,
+       181.34
+      ]
+     ],
+     "page": "0925",
+     "remarks": [],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/25/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER D03CEF",
+       37.0,
+       94.25,
+       65.35
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$11,021.63",
+     "book": "2026",
+     "case": "29D04-2608-CC-010003",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/25/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER B8E1E7,",
+       163.0,
+       267.49,
+       207.46
+      ],
+      [
+       "TESTOWNER 9D6DF2",
+       163.0,
+       181.34,
+       181.34
+      ]
+     ],
+     "page": "0925",
+     "remarks": [],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/25/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER BF6322",
+       37.0,
+       95.35,
+       70.35
+      ],
+      [
+       "TESTOWNER BFE073",
+       37.0,
+       110.91,
+       78.68
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$1,031.75",
+     "book": "2026",
+     "case": "29D04-2608-CC-009608",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/23/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER 14204E",
+       163.0,
+       267.48,
+       206.9
+      ],
+      [
+       "TESTOWNER 23808D",
+       163.0,
+       258.6,
+       181.34
+      ],
+      [
+       "TESTOWNER 52A6B2 LLC",
+       163.0,
+       220.79,
+       199.67
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER E3AB42"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER BF6322",
+       37.0,
+       95.35,
+       70.35
+      ],
+      [
+       "TESTOWNER BFE073",
+       37.0,
+       110.91,
+       78.68
+      ]
+     ],
+     "amended": "AMND",
+     "amount": "$1,031.75",
+     "book": "2026",
+     "case": "29D04-2608-CC-009608",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/23/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER 14204E",
+       163.0,
+       267.48,
+       206.9
+      ],
+      [
+       "TESTOWNER 23808D",
+       163.0,
+       258.6,
+       181.34
+      ],
+      [
+       "TESTOWNER 52A6B2 LLC",
+       163.0,
+       220.79,
+       199.67
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER E3AB42"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/23/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 4AF72B",
+       37.0,
+       131.46,
+       87.01
+      ],
+      [
+       "TESTOWNER D509BC",
+       37.0,
+       81.44,
+       81.44
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$9,614.53",
+     "book": "2026",
+     "case": "29D04-2608-SC-010251",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/24/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER 0A88EF",
+       163.0,
+       232.47,
+       232.47
+      ],
+      [
+       "TESTOWNER 70B9C1",
+       163.0,
+       234.67,
+       234.67
+      ],
+      [
+       "TESTOWNER 853EE0 LLC",
+       163.0,
+       238.57,
+       217.45
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER 23496B"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 89C076",
+       37.0,
+       148.7,
+       78.12
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$5,153.88",
+     "book": "2026",
+     "case": "29D04-2607-F6-005862",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins:",
+      "Interest Period:",
+      "Interest Rate: 0.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/21/2026",
+     "favor": [
+      [
+       "TESTOWNER ABFEBE",
+       163.0,
+       259.69,
+       185.22
+      ],
+      [
+       "TESTOWNER 7E8B6D",
+       163.0,
+       236.91,
+       202.45
+      ],
+      [
+       "TESTOWNER 6EB37E",
+       163.0,
+       263.59,
+       218.02
+      ],
+      [
+       "TESTOWNER 7D2013",
+       163.0,
+       193.01,
+       193.01
+      ]
+     ],
+     "page": "0925",
+     "remarks": [],
+     "rjo_book": "2026",
+     "rjo_page": "0921",
+     "signed": "09/21/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 084EFD",
+       37.0,
+       141.45,
+       102.55
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$5,127.95",
+     "book": "2026",
+     "case": "29D04-2608-SC-010249",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/24/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER 0A88EF",
+       163.0,
+       232.47,
+       232.47
+      ],
+      [
+       "TESTOWNER 70B9C1",
+       163.0,
+       234.67,
+       234.67
+      ],
+      [
+       "TESTOWNER 853EE0 LLC",
+       163.0,
+       238.57,
+       217.45
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER 23496B"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 21CD8A",
+       37.0,
+       102.57,
+       68.67
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$3,964.45",
+     "book": "2026",
+     "case": "29D06-2602-CC-001495",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/24/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER 4EE1D9 NA",
+       163.0,
+       254.14,
+       204.68
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER D525C1"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER E8C6C3",
+       37.0,
+       137.58,
+       90.89
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$28,384.04",
+     "book": "2026",
+     "case": "29D04-2607-CC-008578",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/24/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/24/2026",
+     "favor": [
+      [
+       "TESTOWNER 4EE1D9 NA,",
+       163.0,
+       256.92,
+       204.68
+      ],
+      [
+       "TESTOWNER D7943F",
+       163.0,
+       242.46,
+       226.34
+      ],
+      [
+       "TESTOWNER D05CE0",
+       163.0,
+       278.57,
+       206.89
+      ],
+      [
+       "TESTOWNER 9AC76A",
+       163.0,
+       190.23,
+       190.23
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER D525C1"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER 14F370",
+       37.0,
+       123.12,
+       76.44
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$1,385.37",
+     "book": "2026",
+     "case": "29D04-2608-SC-009869",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/24/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/25/2026",
+     "favor": [
+      [
+       "TESTOWNER 0A88EF",
+       163.0,
+       232.47,
+       232.47
+      ],
+      [
+       "TESTOWNER 70B9C1",
+       163.0,
+       234.67,
+       234.67
+      ],
+      [
+       "TESTOWNER 853EE0 LLC",
+       163.0,
+       238.57,
+       217.45
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER 23496B"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/24/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER BBF3F4",
+       37.0,
+       133.14,
+       94.79
+      ],
+      [
+       "TESTOWNER D014B1",
+       37.0,
+       122.58,
+       94.79
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$0.00",
+     "book": "2026",
+     "case": "29D04-2604-SC-004324",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/22/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 250.00"
+     ],
+     "entered": "09/23/2026",
+     "favor": [
+      [
+       "TESTOWNER CB6DEE",
+       163.0,
+       239.38,
+       213.25
+      ],
+      [
+       "TESTOWNER 1D40B7 INC",
+       163.0,
+       283.59,
+       213.56
+      ]
+     ],
+     "page": "0925",
+     "remarks": [],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/22/2026"
+    },
+    {
+     "against": [
+      [
+       "TESTOWNER A79E28",
+       37.0,
+       108.13,
+       71.45
+      ]
+     ],
+     "amended": "ORIG",
+     "amount": "$8,644.62",
+     "book": "2026",
+     "case": "29D04-2606-EV-007358",
+     "details": [
+      "Include Court Costs?: No",
+      "Interest Begins: 9/21/2026",
+      "Interest Period: A",
+      "Interest Rate: 8.00",
+      "PreJudgment Interest: 0.00",
+      "Attorney Fees: 0.00"
+     ],
+     "entered": "09/21/2026",
+     "favor": [
+      [
+       "TESTOWNER 6367F7",
+       163.0,
+       285.26,
+       184.67
+      ],
+      [
+       "TESTOWNER 2EF5FD",
+       163.0,
+       181.34,
+       181.34
+      ]
+     ],
+     "page": "0925",
+     "remarks": [
+      "TESTOWNER 23496B"
+     ],
+     "rjo_book": "2026",
+     "rjo_page": "0925",
+     "signed": "09/21/2026"
+    }
+   ],
+   "kind": "book",
+   "modified": "2026-09-26T07:21:00+00:00",
+   "name": "9-25-26 Judgment Book(Hamilton County Superior 4, 6 and 7)",
+   "pages": 14,
+   "path": "Small Claim Judgments/2026/9-25-26 Judgment Book(Hamilton County Superior 4, 6 and 7).pdf",
+   "printed_on": "09/26/2026",
+   "size": 30518
+  }
+ ],
+ "folder": "Small Claim Judgments/2026"
+}

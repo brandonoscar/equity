@@ -1,0 +1,463 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 18,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E81485 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 326687"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "DEED",
+   "docid": "DOCCLND369191",
+   "number": "25-2234",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 518"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C842FC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C842FC"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "CERTIFIED COPY",
+   "docid": "DOCCLND369192",
+   "number": "25-2235",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 521"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 24EA78",
+      "TESTOWNER A23908"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 977641 INC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOCCLND369190",
+   "number": "25-2233",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 513"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER EB0F0E"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2C57DA",
+      "TESTOWNER CB6902"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "AGREEMENT",
+   "docid": "DOCCLND369195",
+   "number": "25-2238",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 554"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 184B7C"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2E4306",
+      "TESTOWNER 796936"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOCCLND369196",
+   "number": "25-2239",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 560"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER EB0F0E"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 2C57DA",
+      "TESTOWNER CB6902"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "INSTRUMENT",
+   "docid": "DOCCLND369194",
+   "number": "25-2237",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 536"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER E1500B LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AEB961"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "EASEMENT",
+   "docid": "DOCCLND369197",
+   "number": "25-2240",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 574"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 09DBB1 LP"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER AD0432 LLC"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "PARTIAL RELEASE",
+   "docid": "DOCCLND369181",
+   "number": "25-2224",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 473"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C8504C"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 748166",
+      "TESTOWNER A85E72"
+     ]
+    },
+    "Legal Description": {
+     "count": 0,
+     "values": []
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "NOTICE",
+   "docid": "DOCCLND369184",
+   "number": "25-2227",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 483"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER C71073 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER BDF5AB",
+      "TESTOWNER 54F6E6"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE",
+   "docid": "DOCCLND369185",
+   "number": "25-2228",
+   "related": [],
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 487"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 611505",
+      "TESTOWNER 0FBE4A LLC",
+      "TESTOWNER B7D40C",
+      "TESTOWNER 6031E3"
+     ]
+    },
+    "Grantor": {
+     "count": 4,
+     "values": [
+      "TESTOWNER 611505",
+      "TESTOWNER 0FBE4A LLC",
+      "TESTOWNER B7D40C",
+      "TESTOWNER 6031E3"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "MODIFICATION",
+   "docid": "DOCCLND369188",
+   "number": "25-2231",
+   "related": [],
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 499"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 31A99A",
+      "TESTOWNER CA6256"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 078EDF"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "STATEMENT",
+   "docid": "DOCCLND369189",
+   "number": "25-2232",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 509"
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER FA3E6A LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER E43528 NA",
+      "TESTOWNER 792EE2",
+      "TESTOWNER 2F7053"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 12:00 AM"
+     ]
+    }
+   },
+   "desc": "ASSIGNMENT",
+   "docid": "DOCCLND369187",
+   "number": "25-2230",
+   "related": [],
+   "stamp": null,
+   "volref": "B: OPR V: 1095 P: 495"
+  }
+ ],
+ "search_id": "DOCSEARCH144S1",
+ "total": 18
+}

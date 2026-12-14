@@ -1,0 +1,43 @@
+source_id: wa.thurston.sheriff_sales
+state: WA
+county_fips: "53067"   # Thurston County (Olympia)
+# Thurston County, WA Sheriff's Office 'Sheriff Sales' page (thurstoncountywa.gov): every sale
+# the Sheriff holds under a writ of execution or an order of sale (RCW 6.21), in two accordion
+# sections, 'REAL PROPERTY' and 'PERSONAL PROPERTY SALES' (e.g. a mobile home). Each sale is
+# titled 'Month D, YYYY - STREET, City (CANCELLED)' (date, property, remarks such as
+# '- CONTINUED TO 01/02/2026') and lists the superior court cause number ('25-2-00123-34'), the
+# public notice of sale (a PDF under /media, which robots.txt disallows: only its link text, a
+# surname, is kept, and not as a party), the redemption period, the opening bid, what it sold
+# for and to whom ('Judgment Creditor', 'Third Party'). Sales stay on the page after they are
+# held (35 items back to 2025-02 on 2026-12-10). NO NAMES of the judgment debtors: the property
+# is found by its address (CITED PROPERTY: the one parcel whose situs has the same street line
+# and city); the page gives no parcel number.
+# One EXECUTION instrument per sale item (the cause number and the page's item id: a cause
+# can sell several properties), dated by the sale date. What it sold for is the
+# consideration ('opening bid' reads the opening bid); the opening bid alone is not the debt
+# and stays in the source record. Refreshed whole and snapshotted daily ("*.sheriff_sales").
+# Debt kind: foreclosure. Not in a match run yet: the WA run has no parcel_on_lien, which the
+# CITED PROPERTY address lookup needs. A WA-THURSTON run (like TX-BEXAR) with
+# wa.thurston.parcels would do it, but that layer's terms bar using it for sales leads with
+# mailing addresses (use_restrictions no_commercial_name_address_lists), so the run is left to
+# the matcher session and the owner.
+api: listing
+parser: accordion
+url: https://www.thurstoncountywa.gov/departments/sheriff/support-services-bureau/sheriff-sales
+address_split: {field: address, prefix: prop_, form: street_city}   # 'STREET, City'
+date_field: sale_date
+uid: [cause_no, item]   # '25-2-00123-34-14001'
+doc_type: EXECUTION
+doc_type_raw: {field: section}   # 'REAL PROPERTY' or 'PERSONAL PROPERTY SALES'
+consideration: price
+parties:
+  - role: other                 # the property for sale; the debtors are not named on the page
+    const: CITED PROPERTY
+    address: {line1: prop_line1, city: prop_city, state_const: WA}
+extra_pii: [title, property, address, notice_name, sold_to]   # sold_to can name a buyer
+terms:
+  url: https://www.thurstoncountywa.gov/departments/sheriff/support-services-bureau/sheriff-sales
+  summary: "Thurston County, WA Sheriff's Office sale page on the county website (thurstoncountywa.gov), public, no login, token, CAPTCHA or fee. The page states: 'The data contained herein is offered for informational purposes only. Neither Thurston County nor the Sheriff's Department warrants the accuracy, reliability or timeliness of any information regarding the sales listed on this page ... The opening bid amounts are tentative and may change up until sale time. Any person or entity who relies on the information obtained from this page does so at their own risk.' The footer reads '(c)2026 Thurston County, Washington' and links no terms of use or license page. Internal use only, not redistributed. www.thurstoncountywa.gov/robots.txt (read 2026-12-10): for User-agent * it disallows /search, /media, /media-info and Drupal admin paths (the sale notices are PDFs under /media, so they are not fetched; only the page is read); it blocks named crawlers (GPTBot, Bytespider, DotBot and others), not this client."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

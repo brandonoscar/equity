@@ -19,8 +19,7 @@ AS_OF = dt.date(2026, 12, 1)
 SEEN = dt.datetime(2026, 11, 20, tzinfo=dt.UTC)
 # Every input decided and every check passed: the row is eligible.
 RULES_OK = Rules(min_identifiers=2, max_age_days=30, licensing="licensed", judgment_years=10,
-                 homestead_blocks_lien=False, exemption_kind="capped",
-                 exemption_cap_usd=50_000.0)  # fmt: skip
+                 homestead_blocks_lien=False)  # fmt: skip
 CLEAN = Candidate(
     rule_ids=("person_name_address",),
     decision="auto",
@@ -29,7 +28,7 @@ CLEAN = Candidate(
     last_verified_at=SEEN,
     bankruptcy_checked=True,
     equity_est=200_000.0,
-    homestead=True,
+    homestead=False,
     death_checked=True,
     suppression_checked=True,
     terminators_covered=True,
@@ -78,11 +77,10 @@ GOLDEN: list[tuple[str, dict[str, object], dict[str, object]]] = [
     ("assigned", {"assigned_basis": "recorded"}, {}),
     ("equity_unknown", {"equity_est": None}, {}),
     ("homestead_unknown", {"homestead": None}, {}),
-    ("homestead_blocks_lien", {}, {"homestead_blocks_lien": True}),
-    ("homestead_blocks_lien", {}, {"exemption_kind": "unlimited", "exemption_cap_usd": None}),
-    ("exemption_unconfirmed", {}, {"exemption_kind": None, "exemption_cap_usd": None}),
-    ("no_equity", {"equity_est": 50_000.0}, {}),
-    ("no_equity", {"equity_est": -1.0, "homestead": False}, {}),
+    ("homestead_on_parcel", {"homestead": True}, {}),
+    ("homestead_blocks_lien", {"homestead": True}, {"homestead_blocks_lien": True}),
+    ("no_equity", {"equity_est": 0.0}, {}),
+    ("no_equity", {"equity_est": -1.0}, {}),
     ("death_not_checked", {"death_checked": False}, {}),
     ("deceased_flag", {"deceased": True}, {}),
     ("suppression_not_checked", {"suppression_checked": False}, {}),
@@ -121,16 +119,18 @@ def test_boundaries() -> None:
     assert check(undated, _rules(renewal_years=10), AS_OF) == ("renewal_seen",)
     # No judgment limit: the renewal cannot be weighed either.
     assert check(old, _rules(judgment_years=None), AS_OF) == ("expiry_rule_missing",)
-    # A dismissed case does not block; a non-homestead parcel needs no exemption.
+    # A dismissed case does not block.
     assert check(_with(bankruptcy_statuses=("dismissed",)), RULES_OK, AS_OF) == ()
-    assert check(_with(homestead=False), _rules(exemption_kind=None), AS_OF) == ()
     # A current delinquency list: being on it means unpaid, no terminator search needed.
     assert check(_with(terminators_covered=False, debt_kind="tax_delinquency"),
                  _rules(), AS_OF) == ("expiry_rule_missing",)  # fmt: skip
     # Redistribution and attribution tags concern sharing, not acting: they do not block.
     assert check(_with(tags=("attribution_required", "no_redistribution")), RULES_OK, AS_OF) == ()
-    # A state with no homestead exemption against judgment creditors nets nothing off.
-    assert check(_with(equity_est=10.0), _rules(exemption_kind="none"), AS_OF) == ()
+    # A homestead is flagged, never netted out of equity (answers Q29): $10 of equity on a
+    # homestead parcel is still equity, so no_equity does not fire.
+    assert check(_with(equity_est=10.0, homestead=True), RULES_OK, AS_OF) == (
+        "homestead_on_parcel",
+    )
 
 
 def test_identifiers_union_across_rules_and_corroboration() -> None:
@@ -159,8 +159,7 @@ def test_unknowns_never_pass() -> None:
     """A row with nothing known is blocked by every check that can fire on unknowns."""
     bare = Candidate(rule_ids=("person_name_address",), decision="auto")
     undecided = Rules(min_identifiers=2, max_age_days=None, licensing=None, judgment_years=None,
-                      homestead_blocks_lien=None, exemption_kind=None,
-                      exemption_cap_usd=None)  # fmt: skip
+                      homestead_blocks_lien=None)  # fmt: skip
     assert check(bare, undecided, AS_OF) == (
         "never_verified", "freshness_rule_missing", "bankruptcy_not_checked",
         "expiry_rule_missing", "release_unknown", "equity_unknown", "homestead_unknown",
@@ -185,13 +184,11 @@ def test_shipped_config_is_undecided_and_unverified_values_are_ignored() -> None
     """The repo's config leaves the gate's own owner decisions null, so nothing is eligible;
     a state's judgment limit feeds the gate only where sol.yaml cites the statute and names
     who confirmed it (the owner promoted some states' research that way), and the research
-    drafts (sol_proposed, unverified exemptions) never feed it."""
+    drafts (sol_proposed, exemption amounts) never feed it."""
     data = yaml.safe_load((CONFIG_DIR / "action_gate.yaml").read_text())
     assert data["freshness"]["max_age_days"] is None
     sol = yaml.safe_load((CONFIG_DIR / "sol.yaml").read_text())["states"]
     assert set(data["licensing"]) == set(sol)
-    exemptions = yaml.safe_load(
-        (CONFIG_DIR / "exemptions_proposed.yaml").read_text()).get("states") or {}  # fmt: skip
     for st, entry in sol.items():
         entry = entry or {}
         confirmed = bool(entry.get("statute") and entry.get("confirmed_by"))
@@ -200,8 +197,6 @@ def test_shipped_config_is_undecided_and_unverified_values_are_ignored() -> None
         assert r.judgment_years == (entry.get("judgment_enforceable_years") if confirmed else None)
         assert r.homestead_blocks_lien == (entry.get("homestead_blocks_lien") if confirmed
                                            else None)  # fmt: skip
-        if (exemptions.get(st) or {}).get("verified") is not True:
-            assert r.exemption_kind is None and r.exemption_cap_usd is None
 
 
 def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:
@@ -230,21 +225,11 @@ def test_load_rules_reads_only_confirmed_values(tmp_path: Path) -> None:
             }
         )
     )
-    (tmp_path / "exemptions_proposed.yaml").write_text(
-        yaml.safe_dump(
-            {
-                "states": {
-                    "NY": {"kind": "capped", "cap_usd": 1000, "verified": True},
-                    "TX": {"kind": "unlimited", "cap_usd": None, "verified": False},
-                }
-            }
-        )
-    )
-    ny = gate.load_rules("NY", tmp_path)
-    assert (ny.judgment_years, ny.exemption_kind, ny.exemption_cap_usd) == (20, "capped", 1000)
+    ny = gate.load_rules("NY", tmp_path)  # no exemptions file: amounts are never read
+    assert ny.judgment_years == 20
     assert (ny.max_age_days, ny.licensing) == (45, "licensed")
     tx = gate.load_rules("TX", tmp_path)  # no citation, unverified: ignored
-    assert (tx.judgment_years, tx.exemption_kind, tx.licensing) == (None, None, None)
+    assert (tx.judgment_years, tx.licensing) == (None, None)
     assert (ny.renewal_years, tx.renewal_years) == (10, None)
     (tmp_path / "action_gate.yaml").write_text("min_identifiers: 2\nlicensing: {NY: maybe}\n")
     with pytest.raises(ValueError, match="licensing"):
