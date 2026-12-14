@@ -356,6 +356,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `mers_named` | instrument | text | roles in which MERS (MORTGAGE ELECTRONIC REGISTRATION ...) is named on a mortgage or an assignment citing it (V0045) |
 | `assignment_names_assignee` | instrument × instrument | yes/no | whether an assignment citing the mortgage names a party as assignee (V0045) |
 | `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
+| `lis_pendens_names_prior_holder` | instrument × instrument | number | days from an earlier lien or mortgage on the same parcel to a lis pendens naming its creditor, lender or assignee (other than the debtor it was matched through); rule_id ends with the earlier instrument's doc type (V0046) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 

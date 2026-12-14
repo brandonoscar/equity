@@ -1,13 +1,15 @@
-"""Recorded judgments linked to their court case by the case number the recorder's index
-prints: instrument_case rows (V0042), written beside each recorder source's instruments.
+"""Recorded judgments and lis pendens linked to their court case by the case number the
+recorder's index prints: instrument_case rows (V0042), written beside each recorder source's
+instruments.
 
     uv run python -m equity.case_links run                         # every source configured
     uv run python -m equity.case_links run --source fl.hillsborough.or
     uv run python -m equity.case_links counts
 
-Rule case_link.exact_case_number, version 1 (config/case_links.yaml):
+Rule case_link.exact_case_number, version 2 (config/case_links.yaml):
   * Read: the source's recorded judgments (an instrument whose doc_type_raw
-    config/judgment_filings.yaml lists for the source), current rows only, with a 5-digit
+    config/judgment_filings.yaml lists for the source) and its lis pendens (doc_type
+    LIS_PENDENS, version 2), current rows only, with a 5-digit
     jurisdiction (the county), a recording date and index text (legal_desc_raw).
   * The index text, upper-cased and trimmed, must match the source's `pattern` whole; the
     groups give the court's form of the number (`format`). Text that does not match: no link.
@@ -46,9 +48,9 @@ CONFIG = "case_links.yaml"
 LAKE = Path("data/lake")
 TABLE = "instrument_case"
 RULE_ID = "case_link.exact_case_number"
-RULE_VERSION = "1"
-INSTRUMENT_COLS = ("row_id", "instrument_uid", "doc_type_raw", "recorded_on", "legal_desc_raw",
-                   "source_id", "jurisdiction")  # fmt: skip
+RULE_VERSION = "2"
+INSTRUMENT_COLS = ("row_id", "instrument_uid", "doc_type", "doc_type_raw", "recorded_on",
+                   "legal_desc_raw", "source_id", "jurisdiction")  # fmt: skip
 CASE_COLS = ("row_id", "case_uid", "court_id", "case_number_norm", "filed_on", "source_id")
 _FIPS = re.compile(r"\d{5}")
 
@@ -121,7 +123,8 @@ def links(
         if c.get("court_id") in spec.court_ids and c.get("case_number_norm"):
             by_number[str(c["case_number_norm"])].append(c)
     for i in instruments:
-        if judgment_filings.kind_for(i.get("doc_type_raw"), codes) is None:
+        if (judgment_filings.kind_for(i.get("doc_type_raw"), codes) is None
+                and i.get("doc_type") != "LIS_PENDENS"):  # fmt: skip
             continue
         county, on = str(i.get("jurisdiction") or ""), i.get("recorded_on")
         number = case_number(i.get("legal_desc_raw"), spec)

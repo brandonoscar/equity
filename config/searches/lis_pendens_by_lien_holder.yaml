@@ -1,0 +1,18 @@
+# A suit noticed on a parcel (lis pendens) that names the holder of an earlier lien on the same
+# parcel other than a mortgage (a claim of lien, tax lien, judgment lien): the lienholder may be
+# foreclosing its lien, and juniors may be joined. The fact only says the name is on both
+# records; which claim the suit enforces is read from the case.
+name: lis_pendens_by_lien_holder
+description: Lis pendens naming the holder of an earlier non-mortgage lien on the parcel
+requires: [derived_fact, claims]
+params:
+  max_days_after_lien: 3650
+sql: |
+  SELECT f.subject_id AS lis_pendens_uid, f.related_id AS lien_uid,
+         regexp_extract(f.rule_id, '[^.]+$') AS lien_doc_type,
+         f.value_num AS days_after_lien, CAST(c.amount AS DOUBLE) AS lien_amount, c.claim_on,
+         c.released, c.creditor_names, c.person_ids
+  FROM derived_fact f JOIN claims c ON c.claim_uid = f.related_id
+  WHERE f.fact = 'lis_pendens_names_prior_holder' AND f.rule_id NOT LIKE '%.mortgage'
+    AND f.value_num <= $max_days_after_lien
+  ORDER BY c.released, lien_amount DESC NULLS LAST, lis_pendens_uid, lien_uid
