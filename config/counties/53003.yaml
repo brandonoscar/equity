@@ -1,0 +1,45 @@
+source_id: wa.asotin.parcels
+state: WA
+# Asotin County (WA) 'Parcels' hosted feature service (layer 0) in the ArcGIS Online org of
+# Asotin County Public Works, linked from the county Parcel Map page ('Uploaded 6/15/2026'; 13,651
+# rows on 2026-12-14, data last edited 2026-11-02): owner name, ownership category, mailing
+# address, site address and 2026 land / improvement values. PARCEL_ID is filled on every row and
+# repeats on 17 (13,634 distinct): the lowest OBJECTID wins. NAME is empty on 63 rows; 49 names
+# carry 'C/O' text inside the owner line (a trust or estate 'C/O' a person), kept as published.
+# OWNERSHIP is an ownership category, not a name ('PRIVATE' on 12,550 rows; 'COUNTY', 'STATE',
+# 'BLM', 'USFS', 'CITY OF CLARKSTON' ...), mapped as owner_type.
+# Mailing lines: BILLING1 is the street on rows with no BILLING2 (8,450); where BILLING2 is
+# filled (5,201 rows) BILLING1 is mostly a second name or a care-of line (1,058 rows start
+# 'C/O' / 'ATTN' / 'CARE OF') and the street is in BILLING2. No single column is always the
+# street, so both are mapped and the mailing line is BILLING1 + BILLING2: on about 5,100 rows
+# it starts with that name or care-of text. BILLING3 (14 rows) is not mapped.
+# The older 2023 service Asotin_County_Parcels is not used.
+layer_url: https://services6.arcgis.com/VsJGTl1jmCYBc0EX/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "003"}
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: PARCEL_ID   # '13710003300000000' (Parcel_ID_1 is the same; Prop_ID is the account)
+  owner1: NAME           # 'LAST, FIRST' or an entity name
+  owner_type: OWNERSHIP
+  mail_line1: BILLING1
+  mail_line2: BILLING2
+  mail_city: CITY
+  mail_state: ST
+  mail_zip: ZIP
+  situs_line1: FULL_ADD  # house number and street; blank on 4,207 rows, 1 reads '0 <street>' (kept); SITE_NUM / SITE_ST are blank
+  situs_city: SITE_CITY
+  situs_state: SITE_STA
+  situs_zip: SITE_ZIP
+  land_value: LAND_VAL
+  bldg_value: IMP_VAL
+  tax_year: Valuation_
+value_basis: "LAND_VAL / IMP_VAL = the Assessor's land and improvement values (Washington assesses at 100% of true and fair value, RCW 84.40.030) for Valuation_ (the valuation year: '2026' on all but 61 rows on 2026-12-14), mapped as tax_year; the layer does not say whether it is the assessment or the taxes-payable year. No total value is published. No land-use, zoning, homestead or deed fields; DESCRIPTIO (legal) and Acres are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b5ddac242d594d54ae530cb819322821
+  summary: "Asotin County (WA) Public Works ArcGIS Online hosted feature service 'Parcels' ('Uploaded 6/15/2026'), public, Query and Extract, free, no login, token or fee; linked from the county Parcel Map page. Per the 2026-12-14 research notes the item states no license or use constraint and no resale, redistribution or mailing-list clause; the layer has no description or copyrightText (read 2026-12-14). Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other WA counties). www.asotincountywa.gov/robots.txt (200) allows access; services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

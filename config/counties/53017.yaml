@@ -1,0 +1,42 @@
+source_id: wa.douglas.parcels
+state: WA
+# Douglas County (WA) 'Parcels_view_(Joined)' hosted feature view (layer 0) on the county hub
+# explore-douglas-county-data (30,874 rows on 2026-12-14, data last edited 2026-10-21): parcels
+# joined to the Assessor's roll: owner name parts, owner mailing address, site address and the
+# DOR land-use code. ParcelNumber is filled on every row (ParcNo / ParcelNumb are the same) and
+# repeats on 62 rows (30,812 distinct): the lowest ObjectId wins.
+# Owner names come as LastName / FirstName parts (an entity's whole name is in LastName,
+# FirstName then empty), joined last-first as in other configs (53077, 32031). LastName is
+# filled on every row; 16 rows carry 'C/O' / 'ATTN' text inside a name part, kept.
+# Mailing lines: Address2 is the street on most rows; Address1 is filled on 10,548 rows, and
+# where Address2 is also filled (5,817 rows) Address1 is a care-of line or a name (1,009 rows
+# start 'C/O' / 'ATTN' / 'CARE OF'), while on the other 4,731 Address1 is the only line. No single
+# column is always the street, so both are mapped and the mailing line is Address1 + Address2,
+# starting with the care-of or name text on those 5,817 rows.
+layer_url: https://services2.arcgis.com/fjst9C4kBtvXuiLQ/arcgis/rest/services/Parcels_view_(Joined)/FeatureServer/0
+order_by: ObjectId
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "017"}
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: ParcelNumber    # '24242010000'
+  owner1: {join: [LastName, FirstName]}
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip
+  # Situs is the street line ('123 N MAIN AVE'), or on 3,390 rows 'STREET, CITY ZIP' with no
+  # state, which stays whole as the street line. Blank on 11,208 rows; 27 read '0 <street>'
+  # (kept as published).
+  situs_line1: Situs
+  situs_state: {const: WA}
+  land_use_code: DORCode     # code and label, '83 - Resource - Agriculture Current Use'
+value_basis: "No values are mapped: MarketValu / AssessedVa / Landvalu / BuildingVa are present but the layer has no tax-year or assessment-year field (Assessment is a link to the Assessor's page), so no assessment facts are emitted. No deed fields: AFN (auditor file number) is blank on many rows and AFN_DATE is text 'M/D/YY' (e.g. '2/20/04'), a date format the loader does not read, so neither is mapped. Legal, PlatName, Neighborhood, District and Remarks are not mapped. Annual parcel-sales views (2021-2026) on the same hub are not read."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1a678c795d074275b882c88b191587ce
+  summary: "Douglas County (WA) ArcGIS Online hosted feature view 'Parcels_view_(Joined)', published on the county hub 'explore-douglas-county-data', public, Query and Extract, free, no login, token or fee. Per the 2026-12-14 research notes no license or use constraint is stated and no resale, redistribution or mailing-list clause was found. Washington's Public Records Act, RCW 42.56.070(8), bars agencies from providing lists of individuals for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other WA counties). www.douglascountywa.gov/robots.txt (200) allows access; services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,40 @@
+source_id: va.appomattox.parcels
+state: VA
+# Appomattox County (VA) parcels: hosted feature layer 'Parcels' (layer 12 of Appomattox_WL_P,
+# a Web LoGIStics service built by Timmons Group) in the county's ArcGIS Online org ('County of
+# Appomattox', urlKey appomattoxva), used by the MapInsights viewer linked as 'GIS Maps' from
+# the county homepage. Data last edited 2026-11-24; conveyance dates (AMCDAT) run to
+# 2025-12-30 (944 dated 2025, none dated 2026, besides a few typo years). 14,181 rows on
+# 2026-12-14, Owner1 filled on 14,006: owner, owner mailing address, property street line and
+# land-use class.
+# AMACT_ (the real estate account number) is filled on exactly the 14,006 owner rows and
+# repeats (12,005 distinct; multipart shapes): the lowest OBJECTID row wins. 175 polygons with
+# no account are skipped.
+layer_url: https://services6.arcgis.com/wnL4os9xzGCi48td/arcgis/rest/services/Appomattox_WL_P/FeatureServer/12
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "011"}
+fields:
+  # GIS_ACCOUNT ('10 A 26') is space-separated, and parcel ids are compared with whitespace
+  # removed, which could merge two different map numbers; it has 12,147 distinct values (some
+  # accounts cover several), so it is not the key.
+  parcel_id: AMACT_
+  owner1: Owner1         # whole first owner line; no 'C/O', 'ATTN' or 'CARE OF' in it
+  # Owner2 (filled on 6,084 rows) is a second name line, but 12 hold care-of lines ('C/O',
+  # 'ATTN', '%', 'CARE OF'), so it is not mapped as owner2.
+  # OwnerAddress1 starts 'C/O', 'ATTN', '%' or 'CARE OF' on 75 rows, kept as published.
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'CITY ST ZIP' (216 owner rows lack that layout; then no city/ZIP is split)
+  # ParcelAddress1 is the street line (blank on 4,583 owner rows; none starts with a 0 house
+  # number). ParcelAddress2 ('CITY, VA', no ZIP) has no canonical slot and is not mapped.
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_use_desc: AMCLAS    # 'SINGLE-FAM RES SUBURB', 'AGRIC/UNDEV (20-99.99 AC)' (descriptions)
+value_basis: "AMLDVL (land), MAINSTRUCTURESVALUE, OTHERSTRUCTURESVALUE and TOTALASSESSEDVALUE are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: the deed book/page (AMDBK / AMDPG) is filled on only 1,632 rows while most recent conveyances are recorded by instrument number (AMINTY 'IN', AMIN_, AMINYR; 5,641 rows), and on the book/page rows the instrument type is 'D' with AMIN_ equal to the page on 1,147 but 'IN' or 'WI' (will) on 18 and blank on 371, and 373 have no AMCDAT; AMCDAT (conveyance date) also holds typo dates (6 later than 2026-12-14, up to year 3202), and the instrument type codes (D, IN, W, WI, P) are not documented by the publisher. So book/page and AMCDAT are not consistently the same last deed. AMCAMT (consideration), plat and will book/page, AMDIST (magisterial district) and AMDSC1-4 (legal description) are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=f1a26e3f1b0045cbbad0456042964af7
+  summary: "County of Appomattox, Virginia ArcGIS Online organization (urlKey appomattoxva), hosted feature service Appomattox_WL_P (tagged 'Web LoGIStics Services', Timmons Group MapInsights), public, free, no login, token or fee; the county homepage 'GIS Maps' link opens the viewer that uses it. The item has no licenseInfo; the viewer disclaimer says the data are 'for representational purposes only', all warranties disclaimed, and 'Display of this property information on the internet is specifically authorized by the Code of Virginia 58.1-3122.2'; no redistribution or resale clause (read 2026-12-14). services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.appomattoxcountyva.gov/robots.txt allows these pages with Crawl-delay 10."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,36 @@
+source_id: il.bureau.parcels
+state: IL
+# Bureau County (IL) parcels: hosted feature layer 'BureauParcels_polygonsUpdated2' (layer 29 of
+# BureauParcels_polygons on ArcGIS Online), published for the county by its GIS vendor Sidwell
+# and used by the Sidwell Portico parcel viewer that the county's Supervisor of Assessments page
+# links. Data last edited 2026-12-10; newest Date_Sold 2026-11-25 (1,817 sales dated 2026).
+# 27,950 rows on 2026-12-14, PrimaryNam filled on 27,693: owner, site address, property class
+# and county zoning.
+# PIN repeats (27,089 distinct on 27,946 rows; split and multipart shapes): the lowest OBJECTID
+# row wins. 4 rows have no PIN and are skipped.
+# PrimaryAdd (the owner's mailing address) is NOT mapped: it is one string with '~' between
+# lines ('STREET~CITY, ST  ZIP'; 6,950 rows have a second '~' line, 2,652 hold a care-of or ATTN
+# line), which the adapter cannot split, and on 57 rows a comma inside a care-of line would make
+# the one-string parser cut it in the wrong place (city = 'NAME~STREET~CITY').
+layer_url: https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "011"}
+fields:
+  parcel_id: PIN         # 10-digit PIN; ParcelNumber is the same number dashed (99-99-999-999)
+  owner1: PrimaryNam     # whole owner line ('LAST, FIRST ...'); 2 rows contain 'C/O' or 'ATTN', kept as published
+  # Address_91 is street, city and ZIP in one string with no commas ('123 N. MAIN ST. CITY
+  # 61356'), so the adapter keeps it whole as the street line. Blank on 4,079 rows; 1 row
+  # starts with a 0 house number (kept).
+  situs_full: Address_91
+  situs_state: {const: IL}
+  land_use_code: UseCode   # Illinois property class without leading zeros: 40, 21, 11, 30 ...
+  zoning: Zoning           # county zoning ('AG - Agriculture', 'R-2 Single Family Residential'); blank on about half the rows
+value_basis: "Land, Farmland, Bulding [sic], Farm_Build and Taxable_Value are present but the layer has no tax-year field (YearBegin / YearRetired are empty), so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: Date_Sold is a sale date (not a recording date) and Document_Number mixes formats: 'YYYYR#####' for recent sales (its year matches Date_Sold on 1,796 of 1,817 rows dated 2026 but only 824 of 1,604 dated 2024), older 'XX NN-NNNN' style numbers, 766 with a trailing '*' of unstated meaning, and 2,880 rows have a sale date with no document; so the last deed is not unambiguous. Sale_Price, TaxCode (taxing district), LegalDescr and Acreage are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=0d193150393f40e18290468136f2e3f3
+  summary: "Bureau County, Illinois parcels published on ArcGIS Online by Sidwell, the county's GIS vendor (item 0d193150393f40e18290468136f2e3f3, snippet 'Bureau parcels October 2025 with updated fields from Bureau County'), public hosted feature service, query only, free, no login, token or fee. The county Supervisor of Assessments page (bureaucounty-il.gov) links the Sidwell Portico Experience on portico.sidwellco.com that uses this layer. The item has no licenseInfo or accessInformation and the layer no description or copyright text; the county Disclaimer and Supervisor of Assessments pages carry no data-sale, redistribution or bulk-use wording (read 2026-12-14). No /llms.txt on bureaucounty-il.gov or portico.sidwellco.com (404). services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); bureaucounty-il.gov/robots.txt (200) allows these pages; portico.sidwellco.com/robots.txt 404. Sidwell's other viewer host portico.mygisonline.com disallows ClaudeBot in robots.txt; it is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

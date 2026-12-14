@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 1,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 2,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 3,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 4,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": "8236 TEST ST"
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 5,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": "8347 TEST ST"
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 6,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 7,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 8,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 9,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": "8465 TEST ST"
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 10,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 11,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 12,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": "2254 TEST ST"
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 13,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 14,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 15,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 16,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": "4007 TEST ST"
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 17,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": null,
+   "AMCLAS": null,
+   "OBJECTID": 18,
+   "Owner1": null,
+   "OwnerAddress1": null,
+   "OwnerAddress2": " ",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": 6142,
+   "AMCLAS": "AGRIC/UNDEV (>99.99 AC)",
+   "OBJECTID": 19,
+   "Owner1": "TESTOWNER 6B1889",
+   "OwnerAddress1": "4695 TEST ST",
+   "OwnerAddress2": "LYNCHBURG  VA 24502",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": 8545,
+   "AMCLAS": "AGRIC/UNDEV (20-99.99 AC)",
+   "OBJECTID": 20,
+   "Owner1": "TESTOWNER 622719",
+   "OwnerAddress1": "4233 TEST ST",
+   "OwnerAddress2": "GLADSTONE VA 24553",
+   "ParcelAddress1": "4367 TEST ST"
+  },
+  {
+   "AMACT_": 8545,
+   "AMCLAS": "AGRIC/UNDEV (20-99.99 AC)",
+   "OBJECTID": 21,
+   "Owner1": "TESTOWNER 622719",
+   "OwnerAddress1": "4233 TEST ST",
+   "OwnerAddress2": "GLADSTONE VA 24553",
+   "ParcelAddress1": "922 TEST ST"
+  },
+  {
+   "AMACT_": 8466,
+   "AMCLAS": "SINGLE-FAM RES SUBURB",
+   "OBJECTID": 22,
+   "Owner1": "TESTOWNER EAA4E8",
+   "OwnerAddress1": "942 TEST ST",
+   "OwnerAddress2": "GLADSTONE VA 24553",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": 6730,
+   "AMCLAS": "AGRIC/UNDEV (20-99.99 AC)",
+   "OBJECTID": 23,
+   "Owner1": "TESTOWNER 337D36",
+   "OwnerAddress1": "6365 TEST ST",
+   "OwnerAddress2": "GLADSTONE VA 24553",
+   "ParcelAddress1": "2076 TEST ST"
+  },
+  {
+   "AMACT_": 9566,
+   "AMCLAS": "SINGLE-FAM RES SUBURB",
+   "OBJECTID": 24,
+   "Owner1": "TESTOWNER 337D36",
+   "OwnerAddress1": "6365 TEST ST",
+   "OwnerAddress2": "GLADSTONE VA 24553",
+   "ParcelAddress1": null
+  },
+  {
+   "AMACT_": 6716,
+   "AMCLAS": "SINGLE-FAM RES SUBURB",
+   "OBJECTID": 25,
+   "Owner1": "TESTOWNER ACE9C7",
+   "OwnerAddress1": "5742 TEST ST",
+   "OwnerAddress2": "GLADSTONE VA 24553",
+   "ParcelAddress1": "4970 TEST ST"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/wnL4os9xzGCi48td/arcgis/rest/services/Appomattox_WL_P/FeatureServer/12",
+ "where": "1=1"
+}

@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER C85EB0",
+   "geoidt": "2-009-38-013-1110"
+  },
+  {
+   "OBJECTID": 2,
+   "PrimaryUseCode": 54,
+   "Taxpayer": "TESTOWNER 5B98AF",
+   "geoidt": "1-030-31-012-0012"
+  },
+  {
+   "OBJECTID": 3,
+   "PrimaryUseCode": 12,
+   "Taxpayer": "TESTOWNER 8CA184",
+   "geoidt": "1-080-09-005-0010"
+  },
+  {
+   "OBJECTID": 4,
+   "PrimaryUseCode": 55,
+   "Taxpayer": "TESTOWNER B5BC6D",
+   "geoidt": "1-050-03-014-0000"
+  },
+  {
+   "OBJECTID": 5,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER DFD01F",
+   "geoidt": "1-040-74-014-0001"
+  },
+  {
+   "OBJECTID": 6,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 90CBA1",
+   "geoidt": "1-040-74-014-0000"
+  },
+  {
+   "OBJECTID": 7,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 6F60C9",
+   "geoidt": "2-310-00-041-0000"
+  },
+  {
+   "OBJECTID": 8,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER FB7DED",
+   "geoidt": "2-010-39-029-2322"
+  },
+  {
+   "OBJECTID": 9,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 97D71D",
+   "geoidt": "2-011-40-004-1500"
+  },
+  {
+   "OBJECTID": 10,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 80DF52 LLC",
+   "geoidt": "2-012-39-033-3001"
+  },
+  {
+   "OBJECTID": 11,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 35DFFA",
+   "geoidt": "2-012-37-025-6020"
+  },
+  {
+   "OBJECTID": 12,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 03F4A9 INC",
+   "geoidt": "2-010-38-016-5000"
+  },
+  {
+   "OBJECTID": 13,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 0534B8",
+   "geoidt": "2-530-00-053-0020"
+  },
+  {
+   "OBJECTID": 14,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER BADD86",
+   "geoidt": "2-010-40-013-9000"
+  },
+  {
+   "OBJECTID": 15,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 85704B",
+   "geoidt": "2-010-40-010-3600"
+  },
+  {
+   "OBJECTID": 16,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 8E380E",
+   "geoidt": "1-040-65-015-0000"
+  },
+  {
+   "OBJECTID": 17,
+   "PrimaryUseCode": 82,
+   "Taxpayer": "TESTOWNER 47E574 INC",
+   "geoidt": "2-012-39-020-2000"
+  },
+  {
+   "OBJECTID": 18,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 82071D",
+   "geoidt": "2-011-37-019-1115"
+  },
+  {
+   "OBJECTID": 19,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 612709",
+   "geoidt": "2-010-38-016-5010"
+  },
+  {
+   "OBJECTID": 21,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 7AFBDA",
+   "geoidt": "2-009-39-003-2430"
+  },
+  {
+   "OBJECTID": 22,
+   "PrimaryUseCode": 83,
+   "Taxpayer": "TESTOWNER 352ED0",
+   "geoidt": "2-011-40-030-2350"
+  },
+  {
+   "OBJECTID": 23,
+   "PrimaryUseCode": 9,
+   "Taxpayer": "TESTOWNER 8AFC34",
+   "geoidt": "2-530-00-019-0001"
+  },
+  {
+   "OBJECTID": 24,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 0CE245",
+   "geoidt": "2-510-00-027-0000"
+  },
+  {
+   "OBJECTID": 25,
+   "PrimaryUseCode": 53,
+   "Taxpayer": "TESTOWNER F94C78 LLC",
+   "geoidt": "2-310-00-046-0000"
+  },
+  {
+   "OBJECTID": 26,
+   "PrimaryUseCode": 11,
+   "Taxpayer": "TESTOWNER 47C23A",
+   "geoidt": "2-310-00-031-0000"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zq1Ay6bxXC1T1CBk/arcgis/rest/services/TaxParcels/FeatureServer/0",
+ "where": "(Taxpayer IS NOT NULL AND Taxpayer <> '' AND (PublicOwn IS NULL OR PublicOwn = '' OR UPPER(PublicOwn) = UPPER(Taxpayer))) AND (1=1)"
+}

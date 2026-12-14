@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "MailingAddress": "5932 TEST ST",
+   "OBJECTID": 1,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER A2D67B",
+   "TSC_Parcel_Number": "010132200014",
+   "TSC_Site_Address": "7572 TEST ST"
+  },
+  {
+   "MailingAddress": "1658 TEST ST",
+   "OBJECTID": 2,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER 97DB94",
+   "TSC_Parcel_Number": "050514400007",
+   "TSC_Site_Address": "2335 TEST ST"
+  },
+  {
+   "MailingAddress": "3704 TEST ST",
+   "OBJECTID": 3,
+   "StateCodeClass": 21,
+   "TSC_Owner1": "TESTOWNER 42226A",
+   "TSC_Parcel_Number": "050534400005",
+   "TSC_Site_Address": "6917 TEST ST"
+  },
+  {
+   "MailingAddress": "7260 TEST ST",
+   "OBJECTID": 4,
+   "StateCodeClass": 11,
+   "TSC_Owner1": "TESTOWNER EDF09B",
+   "TSC_Parcel_Number": "060634400004",
+   "TSC_Site_Address": "6353 TEST ST"
+  },
+  {
+   "MailingAddress": "189 TEST ST",
+   "OBJECTID": 5,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER E0B53D",
+   "TSC_Parcel_Number": "050514400030",
+   "TSC_Site_Address": "6231 TEST ST"
+  },
+  {
+   "MailingAddress": "8155 TEST ST",
+   "OBJECTID": 6,
+   "StateCodeClass": 11,
+   "TSC_Owner1": "TESTOWNER 479D39",
+   "TSC_Parcel_Number": "010132200011",
+   "TSC_Site_Address": "7552 TEST ST"
+  },
+  {
+   "MailingAddress": "390 TEST ST",
+   "OBJECTID": 7,
+   "StateCodeClass": 11,
+   "TSC_Owner1": "TESTOWNER 845951",
+   "TSC_Parcel_Number": "050536300014",
+   "TSC_Site_Address": "4429 TEST ST"
+  },
+  {
+   "MailingAddress": "7001 TEST ST",
+   "OBJECTID": 8,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER BB8CD4",
+   "TSC_Parcel_Number": "060615355008",
+   "TSC_Site_Address": "1104 TEST ST"
+  },
+  {
+   "MailingAddress": "6043 TEST ST",
+   "OBJECTID": 9,
+   "StateCodeClass": 11,
+   "TSC_Owner1": "TESTOWNER B2D7D8",
+   "TSC_Parcel_Number": "050531300002",
+   "TSC_Site_Address": "1063 TEST ST"
+  },
+  {
+   "MailingAddress": "3270 TEST ST",
+   "OBJECTID": 10,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER C5F8F0",
+   "TSC_Parcel_Number": "060615355011",
+   "TSC_Site_Address": "3972 TEST ST"
+  },
+  {
+   "MailingAddress": "7260 TEST ST",
+   "OBJECTID": 11,
+   "StateCodeClass": 21,
+   "TSC_Owner1": "TESTOWNER EDF09B",
+   "TSC_Parcel_Number": "060634300005",
+   "TSC_Site_Address": "8055 TEST ST"
+  },
+  {
+   "MailingAddress": "6896 TEST ST",
+   "OBJECTID": 12,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER 10ADB3",
+   "TSC_Parcel_Number": "060615355013",
+   "TSC_Site_Address": "5618 TEST ST"
+  },
+  {
+   "MailingAddress": "3114 TEST ST",
+   "OBJECTID": 13,
+   "StateCodeClass": 90,
+   "TSC_Owner1": "TESTOWNER 3EC34C",
+   "TSC_Parcel_Number": "050532000001",
+   "TSC_Site_Address": "3324 TEST ST"
+  },
+  {
+   "MailingAddress": "4723 TEST ST",
+   "OBJECTID": 14,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER F51A45",
+   "TSC_Parcel_Number": "010136300009",
+   "TSC_Site_Address": "1078 TEST ST"
+  },
+  {
+   "MailingAddress": "3586 TEST ST",
+   "OBJECTID": 15,
+   "StateCodeClass": 21,
+   "TSC_Owner1": "TESTOWNER 3FC9F7",
+   "TSC_Parcel_Number": "050532300004",
+   "TSC_Site_Address": "6917 TEST ST"
+  },
+  {
+   "MailingAddress": "1036 TEST ST",
+   "OBJECTID": 16,
+   "StateCodeClass": 21,
+   "TSC_Owner1": "TESTOWNER 7E59D6",
+   "TSC_Parcel_Number": "060635400003",
+   "TSC_Site_Address": "3297 TEST ST"
+  },
+  {
+   "MailingAddress": "8771 TEST ST",
+   "OBJECTID": 17,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER 1D7C7A",
+   "TSC_Parcel_Number": "060631200003",
+   "TSC_Site_Address": "4007 TEST ST"
+  },
+  {
+   "MailingAddress": "3568 TEST ST",
+   "OBJECTID": 18,
+   "StateCodeClass": 21,
+   "TSC_Owner1": "TESTOWNER 5690E6",
+   "TSC_Parcel_Number": "060631200001",
+   "TSC_Site_Address": "2335 TEST ST"
+  },
+  {
+   "MailingAddress": "2882 TEST ST",
+   "OBJECTID": 19,
+   "StateCodeClass": 0,
+   "TSC_Owner1": "",
+   "TSC_Parcel_Number": "",
+   "TSC_Site_Address": "7312 TEST ST"
+  },
+  {
+   "MailingAddress": "3670 TEST ST",
+   "OBJECTID": 20,
+   "StateCodeClass": 80,
+   "TSC_Owner1": "TESTOWNER BC1D41 CO",
+   "TSC_Parcel_Number": "050525300002",
+   "TSC_Site_Address": "2335 TEST ST"
+  },
+  {
+   "MailingAddress": "3568 TEST ST",
+   "OBJECTID": 21,
+   "StateCodeClass": 11,
+   "TSC_Owner1": "TESTOWNER 5690E6",
+   "TSC_Parcel_Number": "060631100002",
+   "TSC_Site_Address": "7686 TEST ST"
+  },
+  {
+   "MailingAddress": "5291 TEST ST",
+   "OBJECTID": 22,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER B20C27",
+   "TSC_Parcel_Number": "050536200005",
+   "TSC_Site_Address": "7807 TEST ST"
+  },
+  {
+   "MailingAddress": "7174 TEST ST",
+   "OBJECTID": 23,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER FF1C86",
+   "TSC_Parcel_Number": "050530300013",
+   "TSC_Site_Address": "4932 TEST ST"
+  },
+  {
+   "MailingAddress": "2882 TEST ST",
+   "OBJECTID": 24,
+   "StateCodeClass": 0,
+   "TSC_Owner1": "",
+   "TSC_Parcel_Number": "",
+   "TSC_Site_Address": "7312 TEST ST"
+  },
+  {
+   "MailingAddress": "1598 TEST ST",
+   "OBJECTID": 25,
+   "StateCodeClass": 40,
+   "TSC_Owner1": "TESTOWNER 738C59",
+   "TSC_Parcel_Number": "060625400008",
+   "TSC_Site_Address": "8386 TEST ST"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/gnvxvf9aoRBjW15Q/arcgis/rest/services/Parcel_Poly_ClintonIL/FeatureServer/0",
+ "where": "1=1"
+}

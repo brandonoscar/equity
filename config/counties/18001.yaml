@@ -1,0 +1,46 @@
+source_id: in.adams.parcels
+state: IN
+# Adams County (IN) tax parcels: 'Parcels' (layer 2 of the TaxParcels map service on the
+# county's own ArcGIS Server adamsingis.adams.in.us), used by the county GIS org's 'Adams County
+# Property/Tax Info' web map and public property viewer. 20,321 rows on 2026-12-14, OwnerName
+# filled on 19,963; DataEntryDate up to 2026-12-01, last edit 2026-11-24: owner, owner mailing
+# address, property address and property class.
+# StateNbr (the 18-digit state parcel number) repeats (19,775 distinct on 19,976 rows;
+# multipart shapes): the lowest OBJECTID row wins. 345 rows (roads and other polygons with no
+# tax record, no owner) have none and are skipped. The 2 rows flagged Confidential have no
+# owner name.
+layer_url: https://adamsingis.adams.in.us/acgarcgis/rest/services/TaxParcels/MapServer/2
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "001"}
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: StateNbr    # '01-05-35-200-001.000-020' (state parcel number, formatted)
+  owner1: OwnerName      # whole owner line ('LAST, FIRST & FIRST'); 1 row contains 'C/O' or 'ATTN', kept as published
+  # OwnerName2 (filled on 1,239 rows) mixes co-owners with care-of lines (174 start 'C/O', '%',
+  # 'ATTN' or 'CARE OF'), so it is not mapped as owner2. DeededOwnerName is the owner as written
+  # on the deed (the same owner in another form; differs from OwnerName on 6,908 rows) and
+  # MailingName1/2 is the tax-bill addressee: neither is a second owner, neither is mapped.
+  # OwnerAddress starts 'C/O', 'ATTN', '%' or 'CARE OF' on 19 rows; OwnerAddress2 (347 rows)
+  # then holds the street. Both lines are kept as published.
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZIP
+  # StreetAddress is the street line; no row starts with a 0 house number. City is space-padded
+  # (the adapter trims it).
+  situs_line1: StreetAddress
+  situs_city: City
+  situs_state: State
+  situs_zip: Zip
+  land_use_code: PropertyClassCode   # Indiana property class, '511', '510', '100' (blank on 1,343)
+  land_use_desc: PropertyClassDesc   # '1 Family Dwell - Platted Lot'
+value_basis: "The parcel layer has no assessed values (TIFBaseAV is a TIF base, not an assessment). Year is 2028 on every row and its meaning is not stated, so it is not a tax year; no values, tax_year or assessment facts are emitted. The Sales Table (MapServer/1: sale date, price and AV at sale) is not used, and the layer has no deed book, page or instrument number, so no deed is mapped. MailingAddress1/2, MailingCity/State/ZipCode (the tax-bill address; MortgageCompany = 1 on 3,947 rows) are not mapped: the owner's address fields are used. ZoningCode is blank on every row. Legal / LegalDesc are not mapped."
+terms:
+  url: https://adamsingis.adams.in.us/acgarcgis/rest/services/TaxParcels/MapServer
+  summary: "Adams County, Indiana public ArcGIS Server map service TaxParcels on the county's own server adamsingis.adams.in.us, free, no login, token or fee; the county website's GIS page (co.adams.in.us) redirects to the county's ArcGIS Online org, whose web maps use this service. The service and layer carry no copyright, description, license or use-constraint text (read 2026-12-14); the public viewer's disclaimer is an accuracy / 'as is' notice with no redistribution or resale clause. adamsingis.adams.in.us has no /llms.txt (404). Indiana APRA IC 5-14-3-3(f) limits disclosing or using lists of names and addresses from public records for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other Indiana county configs). adamsingis.adams.in.us/robots.txt answers HTTP 404 (no rules); www.co.adams.in.us/robots.txt allows these pages with Crawl-delay 10."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

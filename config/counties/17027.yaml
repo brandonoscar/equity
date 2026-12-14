@@ -1,0 +1,38 @@
+source_id: il.clinton.parcels
+state: IL
+# Clinton County (IL) parcels: hosted feature layer 'Parcel_Poly_ClintonIL_polygons' (layer 0
+# of Parcel_Poly_ClintonIL on ArcGIS Online), published for the county by its GIS vendor
+# Sidwell (weekly 'Sidwell Leviathan Sync', latest 2026-12-14) and used by the Portico parcel
+# viewer that the county GIS Office page links. 27,191 rows on 2026-12-14, TSC_Owner1 filled
+# on 26,428: owner, mailing address, site address and property class.
+# TSC_Parcel_Number (the tax system's 12-digit parcel number) repeats (26,304 distinct on
+# 26,420 rows; split and multipart shapes): the lowest OBJECTID row wins. It is blank on 771
+# rows (763 polygons with no tax record, whose owner and addresses are ', ,' too, and 8 with an
+# owner), which are skipped. GIS_Parcel_Number is the polygon's own number and differs from
+# TSC_Parcel_Number on 15 rows that have both.
+layer_url: https://services3.arcgis.com/gnvxvf9aoRBjW15Q/arcgis/rest/services/Parcel_Poly_ClintonIL/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "027"}
+fields:
+  parcel_id: TSC_Parcel_Number   # 12 digits; GIS_Alternate_Parcel_Number is the dashed form
+  owner1: TSC_Owner1     # whole owner line ('A & B'); no 'C/O', 'ATTN' or 'CARE OF' in it
+  # CareOf (filled on 2,385 rows, e.g. '% NAME') is a care-of line: never an owner, not mapped.
+  # MailingAddress is 'STREET, CITY, ST ZIP[-4]' on every owner row checked (25,797 match it
+  # with a 5- or 9-digit ZIP, 270 more have a 9-digit ZIP without the dash, the rest carry a
+  # trailing space); the adapter splits that layout. No row starts with a care-of line.
+  mail_full: MailingAddress
+  # TSC_Site_Address is 'STREET, CITY, IL ZIP' (split); on 5,428 rows it has no ZIP
+  # ('STREET, CITY, IL') and is kept whole as the street line. No row starts with a 0 house
+  # number.
+  situs_full: TSC_Site_Address
+  situs_state: {const: IL}
+  land_use_code: StateCodeClass   # Illinois property class without leading zeros: 40, 21, 30, 11 ...
+value_basis: "NonFarmLandAssessedValue, NonFarmImprovAssessedValue, FarmLandAssessedValue, FarmImprovAssessedValue, MineralAssessedValue and TotalAssessedValue are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. AssessmentLevelCode ('TA') is not a land-use code. The layer has no deed, sale, homestead or zoning fields. ShortLegal and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e74f3cc8e053481f8b09ace3667333f1
+  summary: "Clinton County, Illinois parcels published on ArcGIS Online by Sidwell, the county's GIS vendor (item e74f3cc8e053481f8b09ace3667333f1, tagged 'Clinton IL EPV'), public hosted feature service, free, no login, token or fee. The county GIS Office page (clintonco.illinois.gov, 'VIEW GIS MAP') links the Sidwell Portico Experience on portico.sidwellco.com whose web map uses this layer. No licenseInfo, accessInformation, description or copyright text on the item or layer, and no data-sale or redistribution wording on the county GIS page (read 2026-12-14). No /llms.txt on clintonco.illinois.gov (404). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); clintonco.illinois.gov/robots.txt (200) allows these pages; portico.sidwellco.com/robots.txt 404. Sidwell's other viewer host portico.mygisonline.com disallows ClaudeBot in robots.txt; it is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

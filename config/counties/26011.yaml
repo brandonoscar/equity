@@ -1,0 +1,34 @@
+source_id: mi.arenac.parcels
+state: MI
+# Arenac County (MI) 'ArenacParcels2026' (layer 37 of the hosted feature service
+# Arenac_Parcel_2026 in a county ArcGIS Online org; used by the 'Arenac County Tax Parcel
+# Viewer' linked from the county Equalization page; 18,348 rows on 2026-12-14, data last edited
+# 2026-12-01): owner name, owner mailing address, property address, property class.
+# Record_Sta 'Inactive' (26 rows: retired parcel numbers) is filtered out; 101 rows with no
+# Record_Sta (and no owner) are kept as parcels. PID repeats on 37 of the remaining rows
+# (18,322 rows, 18,285 distinct PIDs): the lowest OBJECTID wins.
+# OWNERNAME2 ('Second Owner Name', 1,044 rows) is not mapped as owner2: 10 of them are care-of
+# or attention lines ('C/O', 'ATTN', 'CARE OF'), and care-of lines never become owners.
+# OWNERNAME holds no 'C/O' text; it is empty on 105 rows.
+layer_url: https://services8.arcgis.com/SWvtgOskziun2bFF/arcgis/rest/services/Arenac_Parcel_2026/FeatureServer/37
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "011"}
+filter: "Record_Sta IS NULL OR Record_Sta <> 'Inactive'"
+fields:
+  parcel_id: PID         # '008-0-F51-000-475-00'
+  owner1: OWNERNAME
+  # One string 'STREET, CITY, ST ZIP' (all but 60 filled rows have that layout; those stay
+  # whole as the street line).
+  mail_full: OWNER_ADDR
+  situs_line1: PROPERTY_A    # street line only; blank on 863 rows; 1 row reads '0 <street>' (kept as published)
+  situs_state: {const: MI}
+  land_use_code: PROPCLASS   # Michigan property class ('401', '402')
+value_basis: "No values are mapped: SEV (alias 'Assessed Value') and TV (alias 'Taxable Value') are present but carry no tax or roll year (the layer has no year field; only the tax-bill columns name years in their aliases: '2026 Summer Tax Bill', '2025 Winter Tax Bill' ...), so no tax_year is mapped and no assessment facts are emitted. Taxable_St (TAXABLE / EXEMPT (<statute>)) and the summer/winter/village tax-bill amounts are not mapped. No homestead, zoning or deed fields; Legaldescr is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=54f1fce5189a48dd911b996d083a4732
+  summary: "Arenac County (MI) ArcGIS Online hosted feature service 'Arenac_Parcel_2026' (service note 'Updated 7/10/26'; item owned by a county account), public, query only, free, no login, token or fee. It backs the 'Arenac County Tax Parcel Viewer' experience linked from the county Equalization page. Per the 2026-12-14 research notes: no license, use-constraint or fee text on the item or the county page, and no resale, redistribution or mailing-list clause; the layer has no description or copyrightText (read 2026-12-14). arenaccountymi.gov/robots.txt (200) allows access; services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). An older sibling service, Arenac_Parcels_2026/FeatureServer/34 ('Updated 4/16/2026'), is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "Address_91": "8663 TEST ST",
+   "OBJECTID": 1,
+   "PIN": "1419356009",
+   "PrimaryNam": "TESTOWNER 1865BE",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "2261 TEST ST",
+   "OBJECTID": 2,
+   "PIN": "1616128015",
+   "PrimaryNam": "TESTOWNER CCC29C",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "1688 TEST ST",
+   "OBJECTID": 3,
+   "PIN": "0306300008",
+   "PrimaryNam": "TESTOWNER 250021",
+   "UseCode": 11,
+   "Zoning": "AG - Agriculture"
+  },
+  {
+   "Address_91": "8255 TEST ST",
+   "OBJECTID": 4,
+   "PIN": "1834435006",
+   "PrimaryNam": "TESTOWNER 6BE95D",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "7892 TEST ST",
+   "OBJECTID": 5,
+   "PIN": "1419356008",
+   "PrimaryNam": "TESTOWNER 3AB991",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "6136 TEST ST",
+   "OBJECTID": 6,
+   "PIN": "1616405009",
+   "PrimaryNam": "TESTOWNER 7E7B98 LLC",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "4452 TEST ST",
+   "OBJECTID": 7,
+   "PIN": "1616126005",
+   "PrimaryNam": "TESTOWNER B507F5",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "2447 TEST ST",
+   "OBJECTID": 8,
+   "PIN": "1826301007",
+   "PrimaryNam": "TESTOWNER C7CCB0",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "6819 TEST ST",
+   "OBJECTID": 9,
+   "PIN": "1636300041",
+   "PrimaryNam": "TESTOWNER 8DEFA4",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "3410 TEST ST",
+   "OBJECTID": 10,
+   "PIN": "1419356007",
+   "PrimaryNam": "TESTOWNER F47330",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "4832 TEST ST",
+   "OBJECTID": 11,
+   "PIN": "1616329010",
+   "PrimaryNam": "TESTOWNER 04D0E1",
+   "UseCode": 60,
+   "Zoning": null
+  },
+  {
+   "Address_91": "5604 TEST ST",
+   "OBJECTID": 12,
+   "PIN": "1617201017",
+   "PrimaryNam": "TESTOWNER 537E5A",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "6802 TEST ST",
+   "OBJECTID": 13,
+   "PIN": "0608200006",
+   "PrimaryNam": "TESTOWNER 4D968D",
+   "UseCode": 11,
+   "Zoning": "AG - Agriculture"
+  },
+  {
+   "Address_91": "4263 TEST ST",
+   "OBJECTID": 14,
+   "PIN": "1735312001",
+   "PrimaryNam": "TESTOWNER 74603B",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "6200 TEST ST",
+   "OBJECTID": 15,
+   "PIN": "1419355008",
+   "PrimaryNam": "TESTOWNER 79CC22",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "5912 TEST ST",
+   "OBJECTID": 16,
+   "PIN": "1635276005",
+   "PrimaryNam": "TESTOWNER 08CC9B",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "3223 TEST ST",
+   "OBJECTID": 17,
+   "PIN": "1736154003",
+   "PrimaryNam": "TESTOWNER 3B9194",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "    ",
+   "OBJECTID": 18,
+   "PIN": "2536300004",
+   "PrimaryNam": "TESTOWNER 8453EB",
+   "UseCode": 10,
+   "Zoning": "AG - Agriculture"
+  },
+  {
+   "Address_91": "7822 TEST ST",
+   "OBJECTID": 19,
+   "PIN": "1616306018",
+   "PrimaryNam": "TESTOWNER 680786",
+   "UseCode": 60,
+   "Zoning": null
+  },
+  {
+   "Address_91": "7779 TEST ST",
+   "OBJECTID": 20,
+   "PIN": "1616305023",
+   "PrimaryNam": "TESTOWNER 652653",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "2797 TEST ST",
+   "OBJECTID": 21,
+   "PIN": "1616305024",
+   "PrimaryNam": "TESTOWNER E5AE65",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "5107 TEST ST",
+   "OBJECTID": 22,
+   "PIN": "1616405010",
+   "PrimaryNam": "TESTOWNER 692318",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "4062 TEST ST",
+   "OBJECTID": 23,
+   "PIN": "1617431011",
+   "PrimaryNam": "TESTOWNER C81B45 LP",
+   "UseCode": 30,
+   "Zoning": null
+  },
+  {
+   "Address_91": "891 TEST ST",
+   "OBJECTID": 24,
+   "PIN": "1616329029",
+   "PrimaryNam": "TESTOWNER BA3F8D",
+   "UseCode": 40,
+   "Zoning": null
+  },
+  {
+   "Address_91": "4458 TEST ST",
+   "OBJECTID": 25,
+   "PIN": "1810351004",
+   "PrimaryNam": "TESTOWNER 9EA636",
+   "UseCode": 60,
+   "Zoning": null
+  }
+ ],
+ "layer": "https://services7.arcgis.com/LiP3SciiR8VBXvcO/arcgis/rest/services/BureauParcels_polygons/FeatureServer/29",
+ "where": "1=1"
+}
