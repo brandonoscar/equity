@@ -1205,6 +1205,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "creditors_per_debtor": 0,  # one creditor of record per debtor
+        "commercial_judgments": 0,  # j1 is satisfied and under $30K
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
         "holder_not_active": 1,
@@ -1306,6 +1307,62 @@ def test_an_unpaid_default_judgment_on_owned_land_is_listed(
     cols = "judgment_uid, amount, defendant_represented"
     got = duckdb.connect().execute(f"SELECT {cols} FROM '{found}'").fetchall()
     assert got == [("j1", 5000.0, False)]
+
+
+def test_commercial_judgments_reads_raw_case_facts_and_its_settings(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    c = lake / "zz.court"
+    # j1 unpaid (the only satisfaction names another judgment), a district-court debt case
+    # against a person.
+    _write(c / "judgment_event" / "0.parquet",
+           [{"judgment_uid": "j0", "event": "satisfied", "event_date": "2021-03-15"}])  # fmt: skip
+    _write(c / "judgment_detail" / "0.parquet", [
+        {"judgment_uid": "j1", "entry_method": "default", "court_level": "district",
+         "defendant_represented": False, "source_id": "zz.court"}])  # fmt: skip
+
+    def case(case_type: str, nos: str | None) -> None:
+        _write(c / "court_case" / "0.parquet", [
+            {"case_uid": "c1", "source_id": "zz.court", "court_id": "nysd",
+             "case_number_norm": "1:19-cv-1", "filed_on": "2019-01-15", "jurisdiction": "36061",
+             "case_type": case_type, "nature_of_suit": nos}])  # fmt: skip
+
+    path = Path(__file__).parents[1] / "config/searches" / "commercial_judgments.yaml"
+    found = (tmp_path / "out" / "searches" / "commercial_judgments.parquet").as_posix()
+
+    def run(**params: object) -> list[tuple[object, ...]]:
+        _run(lake, tmp_path / "out")
+        spec = searches.load(path)
+        spec["params"] = {**spec["params"], "min_amount": 1000, **params}
+        searches.run_search(spec, "out", tmp_path)
+        cols = (
+            "claim_uid, court_level, case_type, nature_of_suit, debtor_party_kinds, "
+            "business_debtor, commercial_case_text, commercial_nos, consumer_case_text"
+        )
+        return duckdb.connect().execute(f"SELECT {cols} FROM '{found}'").fetchall()
+
+    case("DEBT/CONTRACT - DEBT/CONTRACT", "DCD")
+    assert run() == [("j1", "district", "DEBT/CONTRACT - DEBT/CONTRACT", "DCD", ["person"],
+                      False, True, False, False)]  # fmt: skip
+    # The claims table carries the raw facts the search reads.
+    got = (
+        duckdb.connect()
+        .execute(
+            "SELECT court_level, case_type, nature_of_suit, debtor_party_kinds FROM "
+            f"'{(tmp_path / 'out' / 'claims.parquet').as_posix()}' WHERE claim_uid = 'j1'"
+        )
+        .fetchall()
+    )
+    assert got == [("district", "DEBT/CONTRACT - DEBT/CONTRACT", "DCD", ["person"])]
+    # A federal contract code counts; a consumer case does not, unless the owner sets a large
+    # consumer amount; the default minimum ($30K) leaves this $5,000 judgment out.
+    case("civil", "190")
+    assert [r[7] for r in run()] == [True]
+    case("DEBT/CONTRACT - CONSUMER/DTPA", "DCC")
+    assert run() == []
+    assert [r[0] for r in run(large_consumer_min=5000)] == ["j1"]
+    case("DEBT/CONTRACT - DEBT/CONTRACT", "DCD")
+    assert run(min_amount=30000) == []
 
 
 def test_a_claim_lists_the_creditors_attorney_where_the_court_names_one(
