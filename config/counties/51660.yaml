@@ -1,0 +1,40 @@
+source_id: va.harrisonburg.parcels
+state: VA
+# City of Harrisonburg (VA) 'Real Estate and Ownership' (CityServices map service layer 0 on
+# the city's own ArcGIS Server; item snippet: 'represents the Real Estate layer dissolved by
+# owner and is used as the basis for real estate tax billing'; the city's AGOL download of the
+# same layer is 'updated every month', last 2026-12-01). 13,613 rows on 2026-12-14, Owner filled
+# on 13,507: owner, owner mailing address, property address and ZIP, and the deed book and page.
+# REISParcelID is unique (13,509 rows, no repeats); 104 polygons without one (not joined to the
+# real estate roll) are skipped. An independent city: its own FIPS 51660, not Rockingham
+# County (51165).
+layer_url: https://gis.harrisonburgva.gov/arcgis/rest/services/CityServices/Real_Estate_and_Ownership/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 15000; kept small to be polite
+min_interval_s: 2.5
+county: {constant: "660"}
+fields:
+  # REISParcelID ('A12345' style) is the real estate parcel id. REISTaxNum (the tax map number)
+  # contains spaces on 13,605 rows ('012 A 3' style), and parcel ids are compared with
+  # whitespace removed, which could merge two different numbers, so it is not the key.
+  parcel_id: REISParcelID
+  owner1: Owner             # 17 rows contain 'C/O' and 1 'ATTN' inside the name, kept as published
+  mail_line1: OwnAddress    # 9 rows start 'C/O', 'ATTN', 'CARE OF' or '%', kept as published
+  # OwnCityState ('HARRISONBURG VA') and OwnZIPCODE joined read as 'CITY ST ZIP'.
+  mail_city_state_zip: {join: [OwnCityState, OwnZIPCODE]}
+  # SiteAddress filled on 13,588 rows; 7 start with a '0 ' house number, kept as published.
+  situs_line1: SiteAddress
+  situs_state: {const: VA}
+  situs_zip: SiteZIPCODE
+  # DEEDBOOK is 'BOOK/PAGE' (filled on 13,586 rows). '0/0' (2,765 rows), '/' (281), any zero
+  # book or page and the 491 three-part values do not match the pattern and stay empty.
+  # Written on owner rows only: the layer has no deed date.
+  deed_ref: DEEDBOOK
+deed_ref_pattern: '^\s*(?P<book>0*[1-9]\d*)\s*/\s*(?P<page>0*[1-9]\d*)\s*$'
+value_basis: "The layer has no value, tax-year, land-use, zoning, homestead or sale-date fields, so no assessment facts are emitted. DEEDBOOK is written on owner rows as book and page with no instrument (no deed date). REISWebLink, Acres_GIS and SqFeet_GIS are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=55c5e830a368415dbcb04da11bf2f689
+  summary: "City of Harrisonburg, Virginia public ArcGIS Server map service CityServices/Real_Estate_and_Ownership on the city's own server (copyrightText 'City of Harrisonburg'), query only, free, no login, token or fee; the city also offers the layer as a free AGOL download. Item licenseInfo (read 2026-12-14) is a liability disclaimer only: 'The City of Harrisonburg assumes no liability arising from use of these maps or data.' and a no-warranty clause; accessInformation 'City of Harrisonburg'. No resale, redistribution, mailing-list or commercial-use restriction found. No llms.txt or AI-access policy on the viewer (harrisonburg.maps.arcgis.com, experience.arcgis.com) or service hosts; not a CivQuest site. gis.harrisonburgva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

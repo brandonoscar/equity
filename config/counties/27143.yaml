@@ -1,0 +1,39 @@
+source_id: mn.sibley.parcels
+state: MN
+# Sibley County (MN) 'Parcel Data' (Parcel_Data hosted feature layer 0, 'Parcel_Tax_Data', in
+# the county's ArcGIS Online org, which also holds its ditch, zoning and road layers and the
+# Parcel Viewer; 12,748 rows on 2026-12-14, TAX_YEAR 2026 on 12,741, layer last edited
+# 2026-09-17): the taxpayer name, property address and property classification.
+# READ ONLY THIS ArcGIS ONLINE LAYER. The county-server copy
+# gis.sibleycounty.gov/arcgis/rest/services/AGOL/ParcelTaxData/FeatureServer reports
+# Create/Update/Delete/Editing capabilities to anonymous users: never send it any request.
+# Owner vs taxpayer: TAXPAYER_N (the taxpayer, filled on 12,741 rows) is on every row;
+# OWNER_NAME holds a separate owner only where the owner is not the taxpayer (711 rows, 10 of
+# them equal to TAXPAYER_N), as on a Minnesota tax statement. So owner1 is TAXPAYER_N, and only
+# rows with no separate owner (or the same name) are kept (the filter): there the taxpayer of
+# record is the owner. The 701 rows whose owner differs are skipped rather than credit the
+# taxpayer with ownership; 12,033 rows are kept. PID repeats on a few kept rows (multipart
+# shapes): the lowest FID wins.
+layer_url: https://services1.arcgis.com/ca9pZxSKQMiPIqAL/arcgis/rest/services/Parcel_Data/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "143"}
+filter: "TAXPAYER_N IS NOT NULL AND TAXPAYER_N <> '' AND (OWNER_NAME IS NULL OR OWNER_NAME = '' OR OWNER_NAME = TAXPAYER_N)"
+fields:
+  parcel_id: PID         # '08.0101.000'
+  owner1: TAXPAYER_N     # all taxpayers on one line ('LAST/FIRST & ...')
+  # PROPERTY_A is the street line (filled on 7,037 rows, none '0' or starting '0 ');
+  # PROPERTY_Z the ZIP; no property city field (CITY_TWP_1 is the city or township name,
+  # 'ALFSBORG TWP', not a postal city).
+  situs_line1: PROPERTY_A
+  situs_state: {const: MN}
+  situs_zip: PROPERTY_Z
+  land_use_desc: CLASSIFICA   # 'AGRICULTURE', 'RESIDENTIAL\SINGLE UNIT', 'AGRICULTURE,RESIDENTIAL\SINGLE UNIT'
+value_basis: "The layer has no value fields, so no assessment facts are emitted; TAX_YEAR (2026) and HOMESTEAD ('FULL HOMESTEAD' / 'NON HOMESTEAD') are not mapped since there are no assessment facts to carry them. The taxpayer mailing address is not mapped: TAXPAYER_A / TAXPAYER_1 / TAXPAYER_2 / TAXPAYER_3 are a free-form block whose city-state-ZIP line floats (in TAXPAYER_1 on most rows, but on 2,117 of the kept rows TAXPAYER_A is a second name or care-of line, TAXPAYER_1 the street and TAXPAYER_2 the city-state-ZIP; TAXPAYER_3 on 31), so no fixed field is the street or the city-state-ZIP line. OWNER_ADDR / OWNER_AD_1-3 belong to the skipped separate-owner rows. No deed fields on this layer (the county-server copy's DOC_INFO is not used); no zoning (separate Zoning_Information service)."
+terms:
+  url: https://services1.arcgis.com/ca9pZxSKQMiPIqAL/arcgis/rest/services/Parcel_Data/FeatureServer
+  summary: "Sibley County, Minnesota ArcGIS Online organization (which also holds the county's ditch, zoning and road layers and its Parcel Viewer), hosted feature service Parcel_Data (item 'Parcel Data'), public, query/extract, free, no login, token or fee. No description, copyrightText, licenseInfo or use-constraint text on the layer or item (read 2026-12-14). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.sibleycounty.gov/robots.txt (CivicPlus, Crawl-delay 10) blocks only admin paths for ClaudeBot. The county-server copy on gis.sibleycounty.gov allows anonymous edits and must not be queried."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -2355,7 +2355,8 @@ STATES: dict[str, dict[str, Any]] = {
     "MN": {"debtors": ["mn.stearns.sheriff_sales", "mn.st_louis.sheriff_sales",
                        "mn.carlton.tax_forfeited_land_sale", "mn.dakota.sheriff_sales",
                        "mn.mille_lacs.tax_forfeited_land", "mn.wright.tax_forfeited_land"],
-           "owners": ["mn.statewide.parcels", "mn.metro.parcels"],
+           "owners": ["mn.statewide.parcels", "mn.metro.parcels", "mn.nicollet.parcels",
+                      "mn.meeker.parcels", "mn.todd.parcels", "mn.sibley.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "deeds": ["mn.grant.parcel_sales", "mn.isanti.parcel_sales", "mn.polk.parcel_sales",
                      "mn.minneapolis.property_sales", "mn.minneapolis.property_sales_2002_2016",
@@ -2420,7 +2421,8 @@ STATES: dict[str, dict[str, Any]] = {
            "registries": ["ia.sos.business"],
            "owners": ["ia.blackhawk.parcels", "ia.dubuque.parcels", "ia.johnson.parcels",
                       "ia.linn.parcels", "ia.polk.parcels", "ia.pottawattamie.parcels",
-                      "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels"]},
+                      "ia.scott.parcels", "ia.story.parcels", "ia.woodbury.parcels",
+                      "ia.cerro_gordo.parcels", "ia.muscatine.parcels"]},
     "IL-COLLAR": {"debtors": ["il.lake.sheriff_sales"], "courts": FEDERAL_COURTS,
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},
@@ -2435,7 +2437,9 @@ STATES: dict[str, dict[str, Any]] = {
                     "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
                     "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",
-                      "ks.shawnee.parcels", "ks.wyandotte.parcels", "ks.leavenworth.parcels"]},
+                      "ks.shawnee.parcels", "ks.wyandotte.parcels", "ks.leavenworth.parcels",
+                      "ks.geary.parcels", "ks.mcpherson.parcels", "ks.pottawatomie.parcels",
+                      "ks.ford.parcels", "ks.crawford.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
     # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
@@ -2452,7 +2456,7 @@ STATES: dict[str, dict[str, Any]] = {
                     "la.ascension.sheriff_sales"], "courts": FEDERAL_COURTS,
                     "owners": ["la.ascension.parcels", "la.livingston.parcels",
                                "la.st_bernard.parcels", "la.tangipahoa.parcels",
-                               "la.calcasieu.parcels"]},
+                               "la.calcasieu.parcels", "la.acadia.parcels"]},
     # California: the state's top-500 delinquent taxpayer lists (FTB personal and corporate,
     # CDTFA) against the San Jose owner table and the Butte and Shasta county owner layers.
     # The other county rolls publish no owner names: their lots are found by property address
@@ -2491,7 +2495,8 @@ STATES: dict[str, dict[str, Any]] = {
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
-                      "nm.grant.parcels", "nm.san_juan.parcels", "nm.sandoval.parcels"]},
+                      "nm.grant.parcels", "nm.san_juan.parcels", "nm.sandoval.parcels",
+                      "nm.eddy.parcels", "nm.taos.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
@@ -2508,7 +2513,7 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["or.deschutes.parcels", "or.jackson.parcels", "or.lane.parcels",
                       "or.multnomah.parcels", "or.josephine.parcels", "or.yamhill.parcels",
                       "or.klamath.parcels", "or.umatilla.parcels", "or.benton.parcels",
-                      "or.douglas.parcels", "or.coos.parcels"],
+                      "or.douglas.parcels", "or.coos.parcels", "or.crook.parcels"],
            "deeds": ["or.jackson.latest_sales"]},
     "SC": {"debtors": ["sc.horry.delinquent_tax_sale", "sc.york.tax_sale",
                        "sc.beaufort.delinquent_taxes"],
@@ -2550,6 +2555,10 @@ STATES: dict[str, dict[str, Any]] = {
                                "va.franklin.parcels", "va.shenandoah.parcels",
                                "va.louisa.parcels", "va.orange.parcels",
                                "va.roanoke_city.parcels", "va.charlottesville.parcels",
+                               "va.amherst.parcels", "va.pulaski.parcels", "va.smyth.parcels",
+                               "va.botetourt.parcels", "va.harrisonburg.parcels",
+                               "va.winchester.parcels", "va.fredericksburg.parcels",
+                               "va.waynesboro.parcels",
                                "va.chesapeake_city.parcels", "va.chesterfield.parcels",
                                "va.fauquier.parcels", "va.franklin_city.parcels",
                                "va.gloucester.parcels", "va.isle_of_wight.parcels",
@@ -2653,7 +2662,8 @@ STATES: dict[str, dict[str, Any]] = {
                        "in.vanderburgh.tax_sale_2026", "in.grant.sheriff_sales",
                        "in.morgan.sheriff_sales"],
            "owners": ["in.statewide.parcels", "in.marion.parcels", "in.vanderburgh.parcels",
-                      "in.lake.parcels", "in.allen.parcels"],
+                      "in.lake.parcels", "in.allen.parcels", "in.monroe.parcels",
+                      "in.delaware.parcels"],
            "parcel_on_lien": True,
            "courts": FEDERAL_COURTS,
            "deeds": ["in.st_joseph.transfer_history"],

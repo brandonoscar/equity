@@ -1,0 +1,30 @@
+source_id: mn.meeker.parcels
+state: MN
+# Meeker County (MN) 'Meeker Parcels' ('Parcels for Hub Site', Parcels_hub hosted feature layer
+# 0 in the county's ArcGIS Online org; 18,405 rows on 2026-12-14, NAME filled on 17,607): owner
+# name and owner mailing address. Layer last edited 2026-10-20; Edit_Date (per row) runs to
+# 2026-10-06. Rows without NAME are filtered out. PID repeats on 9 owner rows (17,598 distinct):
+# the lowest FID wins.
+layer_url: https://services2.arcgis.com/pHb2Lre5eSy5plfE/arcgis/rest/services/Parcels_hub/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "093"}
+filter: "NAME IS NOT NULL AND NAME <> ''"
+fields:
+  parcel_id: PID         # '14-0096000' (ALT_PID is the same as an integer)
+  owner1: NAME           # all owners on one line ('A/B C & D'); no second owner field
+  mail_line1: MAILING    # 52 rows start 'C/O', 'ATTN' or 'CARE OF' (kept as published)
+  mail_city: MAIL_CITY
+  mail_state: STATE
+  # ZIP is an integer: 5 digits, or 9 digits (ZIP+4, the zip5 is taken); 0 on 5,153 of the
+  # 17,607 owner rows (no ZIP: left empty; street, city and state are kept). No 4- or 8-digit
+  # values (no lost leading zeros) on 2026-12-14.
+  mail_zip: ZIP
+value_basis: "The layer has no value, tax-year, homestead, land-use, zoning or deed fields, so no assessment facts are emitted (DEED_AC is deeded acres, not a deed). The site address is not mapped: HOUSENUM is the placeholder '0' on 6,139 of 18,405 rows and STREET is blank on most rows, which would put a false or bare house number on the line. SCHOOL_DIS, PLAT and LEGAL1-13 are not mapped."
+terms:
+  url: https://services2.arcgis.com/pHb2Lre5eSy5plfE/arcgis/rest/services/Parcels_hub/FeatureServer
+  summary: "Meeker County, Minnesota ArcGIS Online organization (which also holds the county's roads, address points and elected-officials layers), hosted feature service Parcels_hub (item 'Meeker Parcels', 'Parcels for Hub Site'), public, query only, free, no login, token or fee. No description, copyrightText, licenseInfo or use-constraint text on the layer or item (read 2026-12-14); no county data-sale page found (only a ReportAll resale and a 2018 MN Geospatial Commons download with access constraint 'None'). services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.meekercountymn.gov/robots.txt (CivicPlus, Crawl-delay 10) blocks only admin paths for ClaudeBot."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

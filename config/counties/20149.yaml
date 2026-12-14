@@ -1,0 +1,42 @@
+source_id: ks.pottawatomie.parcels
+state: KS
+# Pottawatomie County 'CoparcelO' hosted feature service on ArcGIS Online, layer 0 (county
+# parcels joined to the appraiser's owner table; used in the county web map linked from the
+# www.pottcounty.org home page; data last edited 2026-12-10; 17,481 rows on 2026-12-14, OWNER1
+# blank on 8): owner and second owner, mailing address, last deed book and page.
+# PARCEL_1 is the joined roll's parcel number, the 21-digit Kansas PIN ('075011020000000100001',
+# the 19-digit PIN plus a two-digit suffix). It is blank on the 7 shapes with no roll record
+# (their PARCEL holds placeholders such as a street name; they carry no owner and are skipped).
+# A parcel drawn as several shapes repeats once per shape (16,689 distinct PARCEL values, up to
+# 6 rows each): the lowest FID wins.
+# OWNER2 (1,060 rows) is a co-owner in the same form as OWNER1 (both often end in a decimal
+# fraction and a word, read as an interest share; kept as published). No OWNER2 holds 'C/O',
+# 'ATTN', 'CARE OF' or '%'. One OWNER1 carries '%' care-of text and 12 MAIL_ADD values carry
+# 'C/O' or 'ATTN' (kept as published).
+layer_url: https://services6.arcgis.com/Zt2LWLYlpbYKRPfg/arcgis/rest/services/CoparcelO/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "149"}
+use_restrictions: [no_mailing_list, no_resale]
+# Book and page are joined 'BOOK-PAGE' and read back only when both are plain numbers. Rows with
+# a book but no page (236 of them have book '1', a placeholder), a blank book (268), a page
+# range ('13-16') or an all-zero book or page get no deed reference rather than a partial one.
+# Book '1' with a page (42 rows) and other low book numbers are kept as published.
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PARCEL_1    # 21-digit Kansas PIN; PARCEL (shape), PID and OLDACCT not mapped
+  owner1: OWNER1
+  owner2: OWNER2
+  mail_line1: MAIL_ADD
+  mail_city: MAIL_CITY
+  mail_state: MAIL_ST
+  mail_zip: MAIL_ZIP
+  deed_ref: [DEED_BOOK, DEED_PAGE]   # '481' + '48' -> '481-48'
+value_basis: "The layer has no value, tax-year, land-use, zoning or homestead fields, so no assessment facts are emitted. DEED_BOOK / DEED_PAGE carry no date, so no instrument is written; they go on owner rows only. No site address field. School district, tax unit, subdivision, lots, block and section/township/range are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=53fa5501d01d4ec1babeb141c83b14cf
+  summary: "Pottawatomie County, Kansas hosted feature service on ArcGIS Online (item 'CoparcelO', public, in the county's own organization), free, no login, token or fee. The item's licenseInfo, accessInformation, snippet and description are empty and the layer has no description or copyright text (read 2026-12-14); no offer to sell the data was found. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed). www.pottcounty.org/robots.txt (CivicPlus) names ClaudeBot in an AI-crawler group that disallows only admin, search, map, calendar and RSS paths, not '/' (Crawl-delay 10 for '*'); www.pottcounty.org/llms.txt answers 404."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

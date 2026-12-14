@@ -1,0 +1,38 @@
+source_id: or.crook.parcels
+state: OR
+# Crook County (OR) 'Taxlots' (Clerks map service layer 3 on the County's own ArcGIS Server;
+# description: 'Data is extracted nightly from Assessor's A&T database'). 17,596 rows on
+# 2026-12-14, OWNER_NAME filled on 17,591: owner, owner mailing address, property street line,
+# property class and zoning. One row per taxlot: the layer 'contains simplified attribute data
+# ... Complex relationships have been forced to conform to a one-to-one relationship', so on
+# the 571 taxlots flagged ACCT_FLAG 'Multi' only one tax account (and its owner) is shown.
+# ACCOUNT repeats on 2 accounts (5 rows): the lowest OBJECTID row wins. 5 rows without an
+# ACCOUNT are skipped.
+layer_url: https://gis.crookcountyor.gov/server/rest/services/Clerks/MapServer/3
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5      # robots.txt answers 404 (no Crawl-delay)
+county: {constant: "013"}
+fields:
+  # ACCOUNT is the Assessor's tax account (integer). MAPTAXLOT (17,593 distinct) is the taxlot,
+  # which can hold several accounts.
+  parcel_id: ACCOUNT
+  owner1: OWNER_NAME       # all owners on one line ('A & B'); 2 rows contain 'ATTN', kept
+  mail_line1: M_ADDRESS    # no care-of lines on 2026-12-14
+  mail_city: M_CITY
+  mail_state: M_STATE
+  mail_zip: M_ZIP
+  # SITUS_ADDRESS is the street line only (no city or ZIP), filled on 11,609 rows, none
+  # starting with a '0 ' house number; SITUS_FLAG 'Multi' (712 rows) means one of several.
+  situs_line1: SITUS_ADDRESS
+  situs_state: {const: OR}
+  land_use_code: PROP_CLASS   # Oregon property class ('101', '550')
+  land_use_desc: PC_DESC      # 'Res Improved'
+  zoning: ZONE                # 'RRM5', 'R2', 'EFU2'
+value_basis: "The layer has no value, tax-year, deed, sale or homestead fields, so no assessment facts are emitted. TAX_CODE_AREA, SUB_NAME, the acreage fields and the PATS / tax card / tax map links are not mapped; M_COUNTRY (filled on a handful of foreign addresses) is not mapped."
+terms:
+  url: https://gis.crookcountyor.gov/server/rest/services/Clerks/MapServer
+  summary: "Crook County, Oregon public ArcGIS Server map service Clerks on the County's own server (copyrightText 'Crook County GIS'), query only, free, no login, token or fee. The County GIS Data page (read 2026-12-14): 'We provide a variety of County datasets at no cost to the public. We also can provide additional or custom data for a fee.' and '... free to reference what ever data we have made available in your web maps using these services, but we request you read the disclaimers associated with them.' The GIS Fees page lists printed maps and custom mapping / custom data requests at an hourly rate, not a sale of the parcel layer. No license, resale, redistribution or mailing-list restriction on the service or layer. No llms.txt or AI-access policy on gis.crookcountyor.gov (the County's portal viewer host); not a CivQuest site. gis.crookcountyor.gov/robots.txt answers 404 (no rules); www.crookcountyor.gov/robots.txt (200) allows these pages."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,41 @@
+source_id: va.pulaski.parcels
+state: VA
+# Pulaski County (VA) parcels, hosted feature layer 'parcels' (layer 2 of ParcelUpdate_2026,
+# 'Parcel Update Map') in the county's ArcGIS Online org (pulaskicounty.maps.arcgis.com), the
+# layer behind the county's own Parcel Viewer app linked from its GIS page; data last edited
+# 2026-09-29, newest transfer 2026-09-11. 26,954 rows on 2026-12-14, owner1 filled on 23,264:
+# owner, owner mailing address, property address and the property class description.
+# parcel_id is unique among filled rows (26,827 distinct); 127 rows with an empty parcel_id
+# (and no owner) are skipped. status is 'A' on 23,238 rows (every one with an owner) and 'T' on
+# 3,589 rows with their own parcel ids, almost all without an owner (26 have one): kept as
+# published, since the layer does not document the codes.
+layer_url: https://services5.arcgis.com/cnJiyVVCFyUslPPa/arcgis/rest/services/ParcelUpdate_2026/FeatureServer/2
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "155"}
+fields:
+  parcel_id: parcel_id   # '012-001-0000-0001' style; lrsn is 1:1 with it, Account can cover several
+  owner1: owner1
+  # owner2 (filled on 1,702 rows) is mostly care-of lines (1,222 contain 'C/O', 37 'ATTN',
+  # 2 start '%'), so it is not mapped as owner2.
+  # 73 own_street rows start 'C/O', 'ATTN' or '%', kept as published.
+  mail_line1: own_street
+  mail_city: own_city
+  mail_state: own_state
+  mail_zip: own_zip
+  # prop_stree filled on 18,766 rows, none starting with a '0 ' house number.
+  situs_line1: prop_stree
+  situs_city: prop_city
+  situs_state: {const: VA}
+  situs_zip: prop_zip
+  # property_1 is the property class label ('SF Residential Suburban', 'Commercial/Industrial');
+  # property_c is its numeric code and land_use (filled on 1,251 rows) is a sparse code.
+  land_use_desc: property_1
+value_basis: "current_la / current_im (County land and improvement values; no total field) are present but not mapped: their effective date current_ye is a YYYYMMDD number, 20210101 on 20,193 rows, 0 on 3,725 and later dates (2022 to 2026) on the rest, so the layer carries no single current tax or assessment year and no assessment facts are emitted. last_year / last_land / last_impro are prior values (20170101 on 21,639 rows). No zoning or homestead field. Deed fields are not mapped: deed_book and deed_page hold a letter prefix and a number ('D' on 20,312 rows, 'W' for will books on 1,838), deed_book equals deed_page on 19 rows, and deed_type is blank on 14,205 rows, so book and page are not unambiguous; pxfer_date, considerat (price) and grantor are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ae783025981e4f94a99652ca971c0bfc
+  summary: "Pulaski County, Virginia ArcGIS Online organization (pulaskicounty.maps.arcgis.com), hosted feature service ParcelUpdate_2026 (item snippet and description 'Parcel Update Map'), public, query only, free, no login, token or fee. The item and layer have no copyrightText, licenseInfo or accessInformation (read 2026-12-14), and the county GIS page links its public Parcel Viewer with no sale, resale or redistribution wording. No llms.txt or AI-access policy on the viewer or service hosts; not a CivQuest site. services5.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.pulaskicounty.org/robots.txt (200) disallows only admin and search paths (no content-signal line is set)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "ASSESSMENT_NO": "0200078260",
+   "ObjectId": 1,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER B73B20",
+   "taxpayer_addr2": "SUWANEE, GA 30024",
+   "taxpayer_name": "TESTOWNER 1C8597"
+  },
+  {
+   "ASSESSMENT_NO": "0200078260A",
+   "ObjectId": 2,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER B73B20",
+   "taxpayer_addr2": "SUWANEE, GA 30024",
+   "taxpayer_name": "TESTOWNER 1C8597"
+  },
+  {
+   "ASSESSMENT_NO": "0600008730B",
+   "ObjectId": 3,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 118D01",
+   "taxpayer_addr2": "BATON ROUGE, LA 70809",
+   "taxpayer_name": "TESTOWNER B47725 LLC"
+  },
+  {
+   "ASSESSMENT_NO": "8320000200",
+   "ObjectId": 4,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER C19B02",
+   "taxpayer_addr2": "CROWLEY, LA 70527",
+   "taxpayer_name": "TESTOWNER A1CC8B"
+  },
+  {
+   "ASSESSMENT_NO": "0500107200",
+   "ObjectId": 5,
+   "par_address": "5223 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 8A2005",
+   "taxpayer_addr2": "MIDLAND, LA 70559",
+   "taxpayer_name": "TESTOWNER B9491D"
+  },
+  {
+   "ASSESSMENT_NO": "0700112200",
+   "ObjectId": 6,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER B9C9B5",
+   "taxpayer_addr2": "COLD SPRINGS HARBOR, NY 11724-9801",
+   "taxpayer_name": "TESTOWNER 7E45E1"
+  },
+  {
+   "ASSESSMENT_NO": "0400046180",
+   "ObjectId": 7,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 0C5463",
+   "taxpayer_addr2": "NEW ORLEANS, LA 70118-9801",
+   "taxpayer_name": "TESTOWNER 077C52"
+  },
+  {
+   "ASSESSMENT_NO": "0600028245",
+   "ObjectId": 8,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 3114C3",
+   "taxpayer_addr2": "CROWLEY, LA 70526-9801",
+   "taxpayer_name": "TESTOWNER 777714"
+  },
+  {
+   "ASSESSMENT_NO": "8320035900A",
+   "ObjectId": 9,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 6BE06D",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525-9801",
+   "taxpayer_name": "TESTOWNER F78B9A"
+  },
+  {
+   "ASSESSMENT_NO": "0300195600A",
+   "ObjectId": 10,
+   "par_address": "4113 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 98D303",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525",
+   "taxpayer_name": "TESTOWNER EDF134"
+  },
+  {
+   "ASSESSMENT_NO": "0600140600",
+   "ObjectId": 11,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 9FFDD5",
+   "taxpayer_addr2": "CROWLEY, LA 70527-0285",
+   "taxpayer_name": "TESTOWNER 4AD0FD"
+  },
+  {
+   "ASSESSMENT_NO": "0400084721",
+   "ObjectId": 12,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 1890F9",
+   "taxpayer_addr2": "EUNICE, LA 70535",
+   "taxpayer_name": "TESTOWNER 5CB284"
+  },
+  {
+   "ASSESSMENT_NO": "8780150501",
+   "ObjectId": 13,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 0C0D2B INC",
+   "taxpayer_addr2": "1001 LSU DRIVE",
+   "taxpayer_name": "TESTOWNER C79B23"
+  },
+  {
+   "ASSESSMENT_NO": "0200050950",
+   "ObjectId": 14,
+   "par_address": "5944 TEST ST",
+   "taxpayer_addr1": "TESTOWNER EC722F",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525",
+   "taxpayer_name": "TESTOWNER 9945F6"
+  },
+  {
+   "ASSESSMENT_NO": "0200105550",
+   "ObjectId": 15,
+   "par_address": "4915 TEST ST",
+   "taxpayer_addr1": "TESTOWNER FD0600",
+   "taxpayer_addr2": "DACULA, GA 30019",
+   "taxpayer_name": "TESTOWNER 22608E"
+  },
+  {
+   "ASSESSMENT_NO": "0100172430A",
+   "ObjectId": 16,
+   "par_address": "8237 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 0F8CD8",
+   "taxpayer_addr2": "SCOTT, LA 70583",
+   "taxpayer_name": "TESTOWNER 1B1A14"
+  },
+  {
+   "ASSESSMENT_NO": "0400228700",
+   "ObjectId": 17,
+   "par_address": "5149 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 8657AC",
+   "taxpayer_addr2": "MIDLAND, TX 79707",
+   "taxpayer_name": "TESTOWNER B5C54B"
+  },
+  {
+   "ASSESSMENT_NO": "0200093400B",
+   "ObjectId": 18,
+   "par_address": "7845 TEST ST",
+   "taxpayer_addr1": "TESTOWNER EBC0CF",
+   "taxpayer_addr2": "CROWLEY, LA 70526",
+   "taxpayer_name": "TESTOWNER D8AC96"
+  },
+  {
+   "ASSESSMENT_NO": "0500050900",
+   "ObjectId": 19,
+   "par_address": "1825 TEST ST",
+   "taxpayer_addr1": "TESTOWNER AD8BB3",
+   "taxpayer_addr2": "MORSE, LA 70559",
+   "taxpayer_name": "TESTOWNER 18B1F2"
+  },
+  {
+   "ASSESSMENT_NO": "0400249900",
+   "ObjectId": 20,
+   "par_address": "8659 TEST ST",
+   "taxpayer_addr1": "TESTOWNER AE61D1",
+   "taxpayer_addr2": "IOTA, LA 70543",
+   "taxpayer_name": "TESTOWNER AEAC1E"
+  },
+  {
+   "ASSESSMENT_NO": "0100005200",
+   "ObjectId": 21,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 2701F6",
+   "taxpayer_addr2": "RAYNE, LA 70578",
+   "taxpayer_name": "TESTOWNER B6D6AB"
+  },
+  {
+   "ASSESSMENT_NO": "0400154100A",
+   "ObjectId": 22,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER BEFEF2",
+   "taxpayer_addr2": "IOTA, LA 70543",
+   "taxpayer_name": "TESTOWNER D3E3BE"
+  },
+  {
+   "ASSESSMENT_NO": "0700031400",
+   "ObjectId": 23,
+   "par_address": null,
+   "taxpayer_addr1": "TESTOWNER 0B84FB",
+   "taxpayer_addr2": "RICHMOND, UT 84333",
+   "taxpayer_name": "TESTOWNER 68BF00"
+  },
+  {
+   "ASSESSMENT_NO": "0440025400",
+   "ObjectId": 24,
+   "par_address": "4079 TEST ST",
+   "taxpayer_addr1": "TESTOWNER C44606",
+   "taxpayer_addr2": "IOTA, LA 70543",
+   "taxpayer_name": "TESTOWNER EE90B2"
+  },
+  {
+   "ASSESSMENT_NO": "0200047000",
+   "ObjectId": 25,
+   "par_address": "1661 TEST ST",
+   "taxpayer_addr1": "TESTOWNER 3BBD9E",
+   "taxpayer_addr2": "CHURCH POINT, LA 70525",
+   "taxpayer_name": "TESTOWNER 85EAF7"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0",
+ "where": "1=1"
+}

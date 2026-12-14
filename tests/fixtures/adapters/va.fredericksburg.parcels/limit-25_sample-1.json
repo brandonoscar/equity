@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 6135E3",
+   "OwnerAddress1": "1114 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774573",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER 677370",
+   "OwnerAddress1": "1620 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774620",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 4E6B59",
+   "OwnerAddress1": "7146 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774637",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER AAB6CF",
+   "OwnerAddress1": "8244 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774742",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 142CC4",
+   "OwnerAddress1": "3181 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774759",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER F42F4B",
+   "OwnerAddress1": "2027 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774864",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER F0E9BC",
+   "OwnerAddress1": "6619 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774879",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER 2599EE",
+   "OwnerAddress1": "7830 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768774985",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER A6C247",
+   "OwnerAddress1": "7463 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768775419",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER 3EF73C",
+   "OwnerAddress1": "8010 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768775430",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 55BE31 INC",
+   "OwnerAddress1": "6011 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768775678",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER 9B3E02",
+   "OwnerAddress1": "600 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768776405",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER 592462",
+   "OwnerAddress1": "1903 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768776551",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 933FE3",
+   "OwnerAddress1": "8495 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768776567",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 3E8DD3",
+   "OwnerAddress1": "2185 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768776825",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 0074DB LLC",
+   "OwnerAddress1": "333 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22408",
+   "PARID": "7768776942",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER CA70B4",
+   "OwnerAddress1": "5393 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22403",
+   "PARID": "7768776958",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER 55BE31 INC",
+   "OwnerAddress1": "6011 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768777243",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 259550",
+   "OwnerAddress1": "2634 TEST ST",
+   "OwnerAddress2": "SPRINGFIELD VA 22152",
+   "PARID": "7768777608",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER B9E45C",
+   "OwnerAddress1": "3297 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768777656",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER 790F78",
+   "OwnerAddress1": "1935 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768777810",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 2FA1AF",
+   "OwnerAddress1": "5397 TEST ST",
+   "OwnerAddress2": "CENTREVILLE VA 20120-1069",
+   "PARID": "7768777833",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER D0CB51",
+   "OwnerAddress1": "9050 TEST ST",
+   "OwnerAddress2": "ARLINGTON MA 02474",
+   "PARID": "7768777835",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER AF149D",
+   "OwnerAddress1": "7135 TEST ST",
+   "OwnerAddress2": "DUMFRIES VA 22026",
+   "PARID": "7768777847",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  },
+  {
+   "GICLASS": "Single Family Urban",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER 11DC2B",
+   "OwnerAddress1": "5726 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG VA 22401",
+   "PARID": "7768777940",
+   "Zoning": "PDR - PLANNED DEVELOP-RES"
+  }
+ ],
+ "layer": "https://maps.fredericksburgva.gov/arcgis/rest/services/Tax_Parcels/MapServer/0",
+ "where": "1=1"
+}

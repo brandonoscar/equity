@@ -1,0 +1,131 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "OWNER": "TESTOWNER CBAC2F LLC",
+   "PARCEL_ID": "029-011-01-0-00-00-001.00-0"
+  },
+  {
+   "FID": 2,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-002.00-0"
+  },
+  {
+   "FID": 3,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-003.00-0"
+  },
+  {
+   "FID": 4,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-004.00-0"
+  },
+  {
+   "FID": 5,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-004.01-0"
+  },
+  {
+   "FID": 6,
+   "OWNER": "TESTOWNER CD7B0B",
+   "PARCEL_ID": "029-011-01-0-00-00-005.00-0"
+  },
+  {
+   "FID": 7,
+   "OWNER": "TESTOWNER 4874C7",
+   "PARCEL_ID": "029-011-01-0-00-00-006.00-0"
+  },
+  {
+   "FID": 8,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-01-0-00-00-006.01-0"
+  },
+  {
+   "FID": 9,
+   "OWNER": "TESTOWNER 51A21F",
+   "PARCEL_ID": "029-011-02-0-00-00-001.00-0"
+  },
+  {
+   "FID": 10,
+   "OWNER": "TESTOWNER 4881F4",
+   "PARCEL_ID": "029-011-02-0-00-00-002.00-0"
+  },
+  {
+   "FID": 11,
+   "OWNER": "TESTOWNER 1762B0",
+   "PARCEL_ID": "029-011-02-0-00-00-003.01-0"
+  },
+  {
+   "FID": 12,
+   "OWNER": "TESTOWNER 8C9A7B",
+   "PARCEL_ID": "029-011-02-0-00-00-004.00-0"
+  },
+  {
+   "FID": 13,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-11-0-00-00-001.00-0"
+  },
+  {
+   "FID": 14,
+   "OWNER": "TESTOWNER 95743A",
+   "PARCEL_ID": "029-011-11-0-00-00-001.01-0"
+  },
+  {
+   "FID": 15,
+   "OWNER": "TESTOWNER 23E8B0",
+   "PARCEL_ID": "029-011-11-0-00-00-002.00-0"
+  },
+  {
+   "FID": 16,
+   "OWNER": "TESTOWNER 18D102",
+   "PARCEL_ID": "029-011-11-0-00-00-003.00-0"
+  },
+  {
+   "FID": 17,
+   "OWNER": "TESTOWNER 79AFE9",
+   "PARCEL_ID": "029-011-11-0-00-00-004.00-0"
+  },
+  {
+   "FID": 18,
+   "OWNER": "TESTOWNER 79AFE9",
+   "PARCEL_ID": "029-011-11-0-00-00-005.00-0"
+  },
+  {
+   "FID": 19,
+   "OWNER": "TESTOWNER 59D744 INC",
+   "PARCEL_ID": "029-011-11-0-00-00-006.00-0"
+  },
+  {
+   "FID": 20,
+   "OWNER": "TESTOWNER 1D4CAD",
+   "PARCEL_ID": "029-011-12-0-00-00-001.00-0"
+  },
+  {
+   "FID": 21,
+   "OWNER": "TESTOWNER 3E6C64",
+   "PARCEL_ID": "029-011-12-0-00-00-002.00-0"
+  },
+  {
+   "FID": 22,
+   "OWNER": "TESTOWNER EA438F",
+   "PARCEL_ID": "029-011-12-0-00-00-003.00-0"
+  },
+  {
+   "FID": 23,
+   "OWNER": "TESTOWNER 738942",
+   "PARCEL_ID": "029-011-12-0-00-00-003.01-0"
+  },
+  {
+   "FID": 24,
+   "OWNER": "TESTOWNER EA438F",
+   "PARCEL_ID": "029-011-12-0-00-00-004.00-0"
+  },
+  {
+   "FID": 25,
+   "OWNER": "TESTOWNER 1D4CAD",
+   "PARCEL_ID": "029-011-12-0-00-00-005.00-0"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/Parcel_Mosaic_Ford_County/FeatureServer/0",
+ "where": "1=1"
+}

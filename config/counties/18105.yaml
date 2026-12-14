@@ -1,0 +1,46 @@
+source_id: in.monroe.parcels
+state: IN
+# Monroe County (IN) 'Assessor_Parcels_Dashboard' MapServer layer 1 'Legal Lots of Record', on the
+# county's own ArcGIS Server gis.co.monroe.in.us (65,678 rows on 2026-12-14, every row edited
+# 2026-12-14; Owner filled on 62,875): owner, owner mailing street, property address, property
+# class, and Assessor land / improvement / total values with the assessment year (2026).
+# One row per legal lot, so a parcel made of several lots has several rows (56,591 distinct
+# PIN_18 values on 2026-12-14): the lowest OBJECTID wins; the lots of one parcel carry the same
+# parcel attributes. 1,748 rows are road, right-of-way, common-area and similar polygons whose
+# PIN_18 is a word ('ROW', 'RDWY', 'Common Area', 'NO DEED', ...) or blank, and 40 have none:
+# the filter keeps only state parcel numbers (63,890 rows; Owner filled on 62,717).
+# Owner is the whole owner line as published ('LAST, FIRST & FIRST LAST'); 32 rows carry 'C/O'
+# and 7 'ATTN' inside it (kept as published; there is no separate second-owner or care-of
+# field). Owner_Street is the only mailing street line and starts 'C/O' on 1,088 rows: there it
+# holds a care-of name instead of a street (kept as published).
+layer_url: https://gis.co.monroe.in.us/server/rest/services/Assessor_Parcels_Dashboard/MapServer/1
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "105"}
+filter: "PIN_18 LIKE '53-%'"
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: PIN_18      # '53-08-17-304-019.000-008' (18-digit state parcel number, formatted)
+  owner1: Owner
+  # Owner_City_ST_ZIP is 'CITY, ST, ZIP' (a comma after the state), which the city/state/ZIP
+  # parser does not read; it is not mapped, so mailing addresses carry the street line only.
+  mail_line1: Owner_Street
+  # Property_Street is the street line; no row starts with a 0 house number on 2026-12-14.
+  situs_line1: Property_Street
+  situs_city: PropCity
+  situs_state: PropertyState
+  situs_zip: PropertyZip
+  land_use_code: PROP_Class_Code   # 510
+  land_use_desc: PROP_Class_Desc   # '1 Family Dwell - Platted Lot'
+  land_value: landvalue
+  bldg_value: improvval
+  assessed_value: TotalValue
+  tax_year: assess_year
+value_basis: "landvalue / improvval / TotalValue = Monroe County Assessor gross assessed value (Indiana assesses at 'true tax value', 50 IAC 2.4), land, improvements and total (TotalValue = landvalue + improvval on every row, 2026-12-14). assess_year is the assessment year: 2026 on 61,998 rows, null on the rest (no assessment emitted there); mapped as tax_year. Latest_Sale_Date / Latest_Sale_Price are not mapped: there is no deed book, page or instrument number to go with them. No homestead, zoning or deed fields. Legal_Desc, SUBDIVISIO and NBHD_* are not mapped."
+terms:
+  url: https://gis.co.monroe.in.us/server/rest/services/Assessor_Parcels_Dashboard/MapServer
+  summary: "Monroe County, Indiana public ArcGIS Server MapServer 'Assessor_Parcels_Dashboard' on gis.co.monroe.in.us, free, no login, token or fee. The service and layer carry no copyright, description, license or use-constraint text (read 2026-12-14); no county offer to sell GIS extracts was found, and the county web pages could not be read (www.co.monroe.in.us/robots.txt did not answer, so no request was sent there). gis.co.monroe.in.us has no /llms.txt or /ai.txt (404). Indiana APRA IC 5-14-3-3(f) limits disclosing or using lists of names and addresses from public records for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other Indiana county configs). gis.co.monroe.in.us/robots.txt answers HTTP 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,131 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 69191,
+   "OwnerName": "TESTOWNER C4D0A7",
+   "PIN19": "0311493100000001000"
+  },
+  {
+   "OBJECTID": 69192,
+   "OwnerName": "TESTOWNER 4A31D4",
+   "PIN19": "0311493200000002000"
+  },
+  {
+   "OBJECTID": 69193,
+   "OwnerName": "TESTOWNER F9EF40",
+   "PIN19": "0311493200000002030"
+  },
+  {
+   "OBJECTID": 69194,
+   "OwnerName": "TESTOWNER 4560D4",
+   "PIN19": "0311493200000001000"
+  },
+  {
+   "OBJECTID": 69195,
+   "OwnerName": "TESTOWNER 8A09AC",
+   "PIN19": "0311382800000005000"
+  },
+  {
+   "OBJECTID": 69196,
+   "OwnerName": "TESTOWNER B25304",
+   "PIN19": "0311483300000001000"
+  },
+  {
+   "OBJECTID": 69197,
+   "OwnerName": "TESTOWNER 70061C",
+   "PIN19": "0311483400000001000"
+  },
+  {
+   "OBJECTID": 69198,
+   "OwnerName": "TESTOWNER E634FB",
+   "PIN19": "0311473500000003000"
+  },
+  {
+   "OBJECTID": 69199,
+   "OwnerName": "TESTOWNER D657FF",
+   "PIN19": "0311473500000002000"
+  },
+  {
+   "OBJECTID": 69200,
+   "OwnerName": "TESTOWNER 0E87D1",
+   "PIN19": "0311473500000001000"
+  },
+  {
+   "OBJECTID": 69201,
+   "OwnerName": "TESTOWNER BEE780",
+   "PIN19": "0311493000000004000"
+  },
+  {
+   "OBJECTID": 69202,
+   "OwnerName": "TESTOWNER C42F7C",
+   "PIN19": "0311473600000002000"
+  },
+  {
+   "OBJECTID": 69203,
+   "OwnerName": "TESTOWNER 9450AA INC",
+   "PIN19": "0311473600000001000"
+  },
+  {
+   "OBJECTID": 69204,
+   "OwnerName": "TESTOWNER 7FFB7F",
+   "PIN19": "0311593100000002000"
+  },
+  {
+   "OBJECTID": 69205,
+   "OwnerName": "TESTOWNER D657FF",
+   "PIN19": "0311593200000001000"
+  },
+  {
+   "OBJECTID": 69206,
+   "OwnerName": "TESTOWNER 9266EE",
+   "PIN19": "0311593200000002000"
+  },
+  {
+   "OBJECTID": 69207,
+   "OwnerName": "TESTOWNER 9266EE",
+   "PIN19": "0311593100000001000"
+  },
+  {
+   "OBJECTID": 69208,
+   "OwnerName": "TESTOWNER 7839AE",
+   "PIN19": "0311583300000002000"
+  },
+  {
+   "OBJECTID": 69209,
+   "OwnerName": "TESTOWNER A6CC77",
+   "PIN19": "031158330000000100A"
+  },
+  {
+   "OBJECTID": 69210,
+   "OwnerName": "TESTOWNER AA0B33",
+   "PIN19": "0311583300000001000"
+  },
+  {
+   "OBJECTID": 69211,
+   "OwnerName": "TESTOWNER FD93A7",
+   "PIN19": "0311583400000002000"
+  },
+  {
+   "OBJECTID": 69212,
+   "OwnerName": "TESTOWNER DADBF4",
+   "PIN19": "0311583400000001000"
+  },
+  {
+   "OBJECTID": 69213,
+   "OwnerName": "TESTOWNER 563CCE",
+   "PIN19": "0311573500000002000"
+  },
+  {
+   "OBJECTID": 69214,
+   "OwnerName": "TESTOWNER B1BEB3",
+   "PIN19": "0311582800000006000"
+  },
+  {
+   "OBJECTID": 69215,
+   "OwnerName": "TESTOWNER 537CAA",
+   "PIN19": "0311573500000001000"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/GearyCountyGIS/FeatureServer/0",
+ "where": "1=1"
+}

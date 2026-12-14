@@ -1,0 +1,41 @@
+source_id: in.delaware.parcels
+state: IN
+# Delaware County (IN) 'ParcelWebpublish' hosted feature layer 0 (ParcelExportLocal): parcel
+# polygons joined to the County Assessor's CAMA data, published by the county Office of
+# Information & GIS Services and Assessor's Office and updated weekly (59,919 rows on 2026-12-14,
+# last edit 2026-12-14; OwnerName filled on 58,878): owner, owner mailing address, property
+# address and property class. Num (the formatted state parcel number) is empty on the 1,041 rows
+# with no owner (skipped) and repeats on about 300 rows (58,581 distinct): the lowest OBJECTID
+# wins. Confidential (the assessor's confidentiality flag) is 0 on every row with an owner.
+# OwnerName2 (filled on 5,703 rows) mixes second owners with care-of lines ('C/O' on 543 rows,
+# 'C/O' / 'ATTN' / '%' on 621), so it is not mapped. OwnerAddress starts 'C/O', 'ATTN' or '%' on
+# 47 rows (the street is then usually in OwnerAddress2, filled on 2,010 rows); kept as published.
+# This is a different source from in.delaware.tax_sale / in.delaware.tax_sale_results.
+layer_url: https://services.arcgis.com/VyRjdyMziYNF5Bwe/arcgis/rest/services/ParcelWebpublish/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "035"}
+use_restrictions: [no_commercial_name_address_lists, no_resale]
+fields:
+  parcel_id: Num         # '18-15-12-200-002.000-012' (state parcel number, formatted); PIN is the local number
+  owner1: OwnerName
+  mail_line1: OwnerAddress
+  mail_line2: OwnerAddress2
+  mail_city: OwnerCity
+  mail_state: OwnerState
+  mail_zip: OwnerZip
+  # StreetAddress is the street line; 5 rows start with a 0 house number (kept), 1,105 are empty.
+  situs_line1: StreetAddress
+  situs_city: City
+  situs_state: State
+  situs_zip: Zip
+  land_use_code: PropertyClassNum   # '510'
+  land_use_desc: PropertyClassDesc  # '1 Family Dwell - Platted Lot'
+value_basis: "The layer has no value fields (the item text mentions current-year assessed values, but none are published in it), so no assessment facts are emitted. ReviewYear and ListerDate / ReviewerDate / DataEntryDate are assessor review dates, not a tax year; not mapped. ZoningCode is empty on every row (2026-12-14); not mapped. No homestead or deed fields. LegalDesc is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=d05f185c75d142fd961203304bc36de0
+  summary: "Delaware County, Indiana item 'ParcelWebpublish' (accessInformation 'Delaware County Office of Information & GIS Services, Delaware County Assessor's Office'), public hosted feature service, free, no login, token or fee; 'This Feature Layer is updated on a weekly basis' and is meant 'as an end point for external applications'. licenseInfo (read 2026-12-14) is a disclaimer only: 'The information provided on this site is for convenience only ... provided \"as is\" with no warranties of any kind', with no commercial, resale or redistribution limit. No /llms.txt or /ai.txt on delawarecounty.in.gov (404); its robots.txt (Crawl-delay 1) disallows only Google-Extended and Applebot-Extended site-wide. Indiana APRA IC 5-14-3-3(f) limits disclosing or using lists of names and addresses from public records for commercial purposes: recorded as no_commercial_name_address_lists and no_resale (as for the other Indiana county configs). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

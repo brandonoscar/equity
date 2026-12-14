@@ -1,0 +1,40 @@
+source_id: la.acadia.parcels
+state: LA
+# Acadia Parish (LA) Assessor 'Tax Parcel CAMA One to One View' hosted feature layer 0 (in the
+# Acadia Parish Assessor's ArcGIS Online organization; created 2026-05-12, data last edited
+# 2026-12-14; 46,677 rows, taxpayer_name filled on all): parish tax parcels joined to the
+# assessor's CAMA, 'a single parcel regardless of the number of owners listed': taxpayer (owner)
+# name, taxpayer mailing address and physical address. One row per polygon, so a parcel cut into
+# several polygons has several rows with the same assessment (38,252 distinct ASSESSMENT_NO on
+# 2026-12-14): the lowest ObjectId wins.
+# taxpayer_name is the CAMA taxpayer, an owner of record (it carries the owner's own_percent);
+# contact_name equals it on every row. primary_owner differs from it on 8,671 rows (another
+# name on the same assessment) but equals it on the rest, so it is not mapped as owner2 (it
+# would repeat the taxpayer on most rows). OWNERS is the parcel polygons' own owner text (it
+# differs from the CAMA taxpayer on 13,077 rows; the polygons' EDIT_DATE goes back to 2010); not
+# mapped. taxpayer_name carries 'C/O' or 'ATTN' on 8 rows (kept as published).
+# Mailing: taxpayer_addr1 is the street and taxpayer_addr2 the 'CITY, ST ZIP' line, except on the
+# 4,688 rows where taxpayer_addr3 is filled: there addr1 is a care-of or extra line, addr2 the
+# street and addr3 the city line, and the mailing address keeps only addr1 (as published) with
+# no city. addr1 starts 'C/O', 'ATTN' or '%' on 2,927 rows in all. MAILING_ADDRESS (all lines
+# run together, no commas) is not mapped.
+layer_url: https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0
+order_by: ObjectId
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "001"}
+fields:
+  parcel_id: ASSESSMENT_NO   # assessor's assessment number; PARCEL_NO differs on 32 rows
+  owner1: taxpayer_name
+  mail_line1: taxpayer_addr1
+  mail_city_state_zip: taxpayer_addr2   # 'CITY, ST 12345' layout
+  # par_address is the street line (filled on 30,350 rows); no row starts with a 0 house number.
+  situs_line1: par_address
+  situs_state: {const: LA}
+value_basis: "The layer has no value fields, so no assessment facts are emitted; tax_year reads 2027 and assess_date 2024-01-01 (the reassessment base) on every row, and neither is mapped. conv_book and conv_folio are 0 on every row (2026-12-14), so no deed book/page is mapped. transfer_date / instru_no / instr_type / purchase_price (last transfer) are not mapped: whether transfer_date is the recording date of instru_no is not stated, and 1999-05-05 with instr_type 'UNKNOWN' looks like a conversion placeholder. occupancy / vacant_lot (improvement type), subd_name, ward and tax-sale flags are not mapped. No homestead or zoning fields."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ce3593f9b00c45f58ba3a713098bee41
+  summary: "Acadia Parish Assessor item 'Tax Parcel CAMA One to One View' ('Polygon hosted feature layer displaying the tax parcels in Acadia Parish, Louisiana'), public hosted feature view, free, no login, token or fee; modified 2026-10-28. The item has no licenseInfo, accessInformation or description, and the service no copyright text (read 2026-12-14); no parish or assessor offer to sell lists or extracts was found. www.acadiaassessor.org/robots.txt allows all agents and it has no /llms.txt or /ai.txt (404). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "DEEDBOOK": "3127/106",
+   "OBJECTID": 1,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER E3E4DA LLC",
+   "REISParcelID": "P1000003",
+   "SiteAddress": "1855 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1448/378",
+   "OBJECTID": 2,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 251B4A LLC",
+   "REISParcelID": "P1000004",
+   "SiteAddress": "3419 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1448/378",
+   "OBJECTID": 3,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 0E43B9 LLC",
+   "REISParcelID": "P1000005",
+   "SiteAddress": "8356 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1278/126",
+   "OBJECTID": 4,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 0E43B9 LLC",
+   "REISParcelID": "P1000006",
+   "SiteAddress": "926 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 5,
+   "OwnAddress": "144 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISParcelID": "P1000007",
+   "SiteAddress": "5145 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 6,
+   "OwnAddress": "144 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISParcelID": "P1000008",
+   "SiteAddress": "5145 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 7,
+   "OwnAddress": "144 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISParcelID": "P1000009",
+   "SiteAddress": "5145 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "4584/177",
+   "OBJECTID": 8,
+   "OwnAddress": "7338 TEST ST",
+   "OwnCityState": "BRIDGEWATER VA",
+   "OwnZIPCODE": "22812",
+   "Owner": "TESTOWNER CF348D LLC",
+   "REISParcelID": "P1015522",
+   "SiteAddress": "2290 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 9,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000011",
+   "SiteAddress": "3190 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 10,
+   "OwnAddress": "3529 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 0E43B9 LLC",
+   "REISParcelID": "P1000012",
+   "SiteAddress": "5218 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "/",
+   "OBJECTID": 11,
+   "OwnAddress": null,
+   "OwnCityState": null,
+   "OwnZIPCODE": null,
+   "Owner": null,
+   "REISParcelID": null,
+   "SiteAddress": " ",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "938/184",
+   "OBJECTID": 12,
+   "OwnAddress": "2637 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISParcelID": "P1000014",
+   "SiteAddress": "5888 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "938/184",
+   "OBJECTID": 13,
+   "OwnAddress": "2637 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISParcelID": "P1000015",
+   "SiteAddress": "8745 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "0/0",
+   "OBJECTID": 14,
+   "OwnAddress": "2637 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 5540A2",
+   "REISParcelID": "P1000016",
+   "SiteAddress": "1117 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1491/317",
+   "OBJECTID": 15,
+   "OwnAddress": "7396 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER E22167",
+   "REISParcelID": "P1000017",
+   "SiteAddress": "7330 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1720/329",
+   "OBJECTID": 16,
+   "OwnAddress": "4538 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER 6EF0EA",
+   "REISParcelID": "P1000018",
+   "SiteAddress": "7211 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1547/128",
+   "OBJECTID": 17,
+   "OwnAddress": "3457 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22807",
+   "Owner": "TESTOWNER 483757",
+   "REISParcelID": "P1000019",
+   "SiteAddress": "6169 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 18,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000020",
+   "SiteAddress": "7409 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 19,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000021",
+   "SiteAddress": "3373 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 20,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000022",
+   "SiteAddress": "3801 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 21,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000023",
+   "SiteAddress": "7076 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 22,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000028",
+   "SiteAddress": "2956 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 23,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000029",
+   "SiteAddress": "994 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 24,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000030",
+   "SiteAddress": "3382 TEST ST",
+   "SiteZIPCODE": "22801"
+  },
+  {
+   "DEEDBOOK": "1546/768",
+   "OBJECTID": 25,
+   "OwnAddress": "2066 TEST ST",
+   "OwnCityState": "HARRISONBURG VA",
+   "OwnZIPCODE": "22801",
+   "Owner": "TESTOWNER F3C50C",
+   "REISParcelID": "P1000031",
+   "SiteAddress": "5554 TEST ST",
+   "SiteZIPCODE": "22801"
+  }
+ ],
+ "layer": "https://gis.harrisonburgva.gov/arcgis/rest/services/CityServices/Real_Estate_and_Ownership/MapServer/0",
+ "where": "1=1"
+}

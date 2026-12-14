@@ -1,0 +1,26 @@
+source_id: ks.ford.parcels
+state: KS
+# Ford County (Dodge City) 'Parcel_Mosaic_Ford_County' hosted feature service on ArcGIS Online,
+# layer 0 '260814 Public Mosaic' (the layer behind the county's Parcel Mosaic app linked from
+# fordcounty.net/176; data last edited 2026-11-09; 16,380 rows on 2026-12-14, OWNER blank on
+# 34): owner name only. The layer has no mailing address.
+# PARCEL_ID is the dashed Kansas PIN with the county number ('029-011-01-0-00-00-001.00-0'); it
+# repeats on 3 values: the lowest FID wins.
+# The site address is not mapped: PROP_ADD (house number) is 0 on 4,719 rows and siteaddres
+# repeats it zero-filled ('00000 ...'), so either form would put a false house number on the line.
+layer_url: https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/Parcel_Mosaic_Ford_County/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "057"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PARCEL_ID   # '029-011-01-0-00-00-001.00-0'; QuickRefID ('R1') not mapped
+  owner1: OWNER          # all owners in one string; 12 rows carry 'C/O', 'ATTN' or '%' text (kept as published)
+value_basis: "The layer has no value, tax-year, mailing-address, land-use, zoning, deed or homestead fields, so no assessment facts are emitted. The site address is not mapped (see the header). DESCRIPT (legal), SUBDIV, SCH_DIST, section/township/range and acres are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8147e9963dad4e9597487841fb5677f9
+  summary: "Ford County, Kansas hosted feature service on ArcGIS Online (item 'Parcel Mosaic Ford County', public), free, no login, token or fee. The item's licenseInfo, accessInformation and description are empty and the layer has no description or copyright text (read 2026-12-14). The county sells a $300/yr 'Real Estate Sales Data Search Service Agreement' limited to persons authorized by K.S.A. 79-1437f; that covers sales-validation data, not this owner layer, which is offered free. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services7.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed). www.fordcounty.net/robots.txt (CivicPlus) names ClaudeBot in an AI-crawler group that disallows only admin, search, map, calendar and RSS paths, not '/' (Crawl-delay 10 for '*'); www.fordcounty.net/llms.txt answers 404."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

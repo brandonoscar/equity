@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "ParcelNum": "059-011-01-0-00-00-001.02-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER D1EB42",
+   "ownerAdd_1": "TESTOWNER 3A5959",
+   "ownerCity": "DURHAM",
+   "ownerState": "KS",
+   "ownerZIP": "67438"
+  },
+  {
+   "FID": 2,
+   "ParcelNum": "059-011-01-0-00-00-003.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 19F9E2",
+   "ownerAdd_1": "TESTOWNER FD388C",
+   "ownerCity": "OVERLAND PARK",
+   "ownerState": "KS",
+   "ownerZIP": "66204"
+  },
+  {
+   "FID": 3,
+   "ParcelNum": "059-011-01-0-00-00-004.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 6B797F",
+   "ownerAdd_1": "TESTOWNER DB2026",
+   "ownerCity": "Salina",
+   "ownerState": "KS",
+   "ownerZIP": "67401"
+  },
+  {
+   "FID": 4,
+   "ParcelNum": "059-011-01-0-00-00-005.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 42DB2E",
+   "ownerAdd_1": "TESTOWNER 8DA1E3",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 5,
+   "ParcelNum": "059-011-02-0-00-00-001.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER E25A8F",
+   "ownerAdd_1": "TESTOWNER 60113E",
+   "ownerCity": "MCPHERSON",
+   "ownerState": "KS",
+   "ownerZIP": "67460"
+  },
+  {
+   "FID": 6,
+   "ParcelNum": "059-011-02-0-00-00-002.00-0",
+   "PropertyTy": "F",
+   "Property_1": "Farm Homesite",
+   "owner": "TESTOWNER A170D5",
+   "ownerAdd_1": "TESTOWNER 50874A",
+   "ownerCity": "Gypsum",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 7,
+   "ParcelNum": "059-011-02-0-00-00-002.01-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 447EB2",
+   "ownerAdd_1": "TESTOWNER 7A935C",
+   "ownerCity": "GALVA",
+   "ownerState": "KS",
+   "ownerZIP": "67443"
+  },
+  {
+   "FID": 8,
+   "ParcelNum": "059-011-02-0-00-00-003.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 42DB2E",
+   "ownerAdd_1": "TESTOWNER 8DA1E3",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 9,
+   "ParcelNum": "059-011-02-0-00-00-004.01-0",
+   "PropertyTy": "R",
+   "Property_1": "Residential",
+   "owner": "TESTOWNER D511F4",
+   "ownerAdd_1": "TESTOWNER D0FBD0",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 10,
+   "ParcelNum": "059-011-02-0-00-00-004.02-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 6C4A90",
+   "ownerAdd_1": "TESTOWNER F3D348",
+   "ownerCity": "Gypsum",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 11,
+   "ParcelNum": "059-011-02-0-00-00-005.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 42DB2E",
+   "ownerAdd_1": "TESTOWNER 8DA1E3",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 12,
+   "ParcelNum": "059-011-02-0-00-00-005.01-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 88BA6A",
+   "ownerAdd_1": "TESTOWNER FD910B",
+   "ownerCity": "CONCORDIA",
+   "ownerState": "KS",
+   "ownerZIP": "66901"
+  },
+  {
+   "FID": 13,
+   "ParcelNum": "059-011-11-0-00-00-001.00-0",
+   "PropertyTy": "F",
+   "Property_1": "Farm Homesite",
+   "owner": "TESTOWNER 42DB2E",
+   "ownerAdd_1": "TESTOWNER 8DA1E3",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 14,
+   "ParcelNum": "059-011-11-0-00-00-002.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 592E11",
+   "ownerAdd_1": "TESTOWNER 7B40E8",
+   "ownerCity": "Lindsborg",
+   "ownerState": "KS",
+   "ownerZIP": "67456"
+  },
+  {
+   "FID": 15,
+   "ParcelNum": "059-011-11-0-00-00-002.01-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 592E11",
+   "ownerAdd_1": "TESTOWNER 7B40E8",
+   "ownerCity": "Lindsborg",
+   "ownerState": "KS",
+   "ownerZIP": "67456"
+  },
+  {
+   "FID": 16,
+   "ParcelNum": "059-011-11-0-00-00-002.02-0",
+   "PropertyTy": "F",
+   "Property_1": "Farm Homesite",
+   "owner": "TESTOWNER 95A86D",
+   "ownerAdd_1": "TESTOWNER 8DA1E3",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 17,
+   "ParcelNum": "059-011-11-0-00-00-003.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER F70E33 LP",
+   "ownerAdd_1": "TESTOWNER 8A5041",
+   "ownerCity": "Branson West",
+   "ownerState": "MO",
+   "ownerZIP": "65737"
+  },
+  {
+   "FID": 18,
+   "ParcelNum": "059-011-12-0-00-00-001.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 42DB2E",
+   "ownerAdd_1": "TESTOWNER 8DA1E3",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 19,
+   "ParcelNum": "059-011-12-0-00-00-002.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 847199",
+   "ownerAdd_1": "TESTOWNER FB396A",
+   "ownerCity": "LEHIGH",
+   "ownerState": "KS",
+   "ownerZIP": "67073"
+  },
+  {
+   "FID": 20,
+   "ParcelNum": "059-011-12-0-00-00-003.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 592E11",
+   "ownerAdd_1": "TESTOWNER 7B40E8",
+   "ownerCity": "Lindsborg",
+   "ownerState": "KS",
+   "ownerZIP": "67456"
+  },
+  {
+   "FID": 21,
+   "ParcelNum": "059-011-12-0-00-00-004.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 892D2E",
+   "ownerAdd_1": "TESTOWNER B62A8F",
+   "ownerCity": "MCPHERSON",
+   "ownerState": "KS",
+   "ownerZIP": "67460"
+  },
+  {
+   "FID": 22,
+   "ParcelNum": "059-011-12-0-00-00-005.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER C6935E",
+   "ownerAdd_1": "TESTOWNER 387D11",
+   "ownerCity": "GYPSUM",
+   "ownerState": "KS",
+   "ownerZIP": "67448"
+  },
+  {
+   "FID": 23,
+   "ParcelNum": "059-012-03-0-00-00-001.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 88BA6A",
+   "ownerAdd_1": "TESTOWNER FD910B",
+   "ownerCity": "CONCORDIA",
+   "ownerState": "KS",
+   "ownerZIP": "66901"
+  },
+  {
+   "FID": 24,
+   "ParcelNum": "059-012-03-0-00-00-002.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 466B8F",
+   "ownerAdd_1": "TESTOWNER FD98FA",
+   "ownerCity": "INMAN",
+   "ownerState": "KS",
+   "ownerZIP": "67546"
+  },
+  {
+   "FID": 25,
+   "ParcelNum": "059-012-03-0-00-00-003.00-0",
+   "PropertyTy": "A",
+   "Property_1": "Agricultural Use",
+   "owner": "TESTOWNER 813040",
+   "ownerAdd_1": "TESTOWNER F1638C",
+   "ownerCity": "Longmont",
+   "ownerState": "CO",
+   "ownerZIP": "80503-7863"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/5ehLV5DLlzhyV3k5/arcgis/rest/services/Ownership_Online_Map/FeatureServer/1",
+ "where": "1=1"
+}

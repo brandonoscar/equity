@@ -1,0 +1,39 @@
+source_id: va.botetourt.parcels
+state: VA
+# Botetourt County (VA) parcels, hosted feature layer 'Parcels' (layer 3 of the Parcels feature
+# service) in the county's ArcGIS Online org (apps at botetourt.maps.arcgis.com; item modified
+# 2026-12-10), newest Sale1D 2026-11-24. 21,613 rows on 2026-12-14, Owner1 filled on 21,140:
+# owner, owner mailing address and the property address. RPC is filled on 21,150 rows with
+# 21,147 distinct values (3 repeat twice): the lowest OBJECTID row wins. 463 polygons without
+# an RPC are skipped.
+layer_url: https://services6.arcgis.com/6h5xc2eGkGuRiFia/arcgis/rest/services/Parcels/FeatureServer/3
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "023"}
+fields:
+  # RPC is the real property account number (digits, no spaces), 1:1 with TaxAcct / LINK, the
+  # tax map number ('107A(1)B1-2' style). TaxAcct is not the key: it contains spaces on 214
+  # rows, and parcel ids are compared with whitespace removed. LRSNum is 1:1 as well.
+  parcel_id: RPC
+  owner1: Owner1
+  # Owner2 (filled on 1,956 rows) carries the rest of a long owner line on some rows (Owner1
+  # ending '&') but care-of lines on others (621 contain 'C/O', 33 'ATTN'), so it is not mapped
+  # as owner2.
+  mail_line1: MailAddr      # no care-of lines; MailAddr2 is empty on every row
+  mail_city: MailCity
+  mail_state: MailStat
+  mail_zip: MailZip
+  # LocAddr filled on 20,119 rows, none starting with a '0 ' house number. LocState is filled
+  # on only 917 rows, so the state is the constant VA.
+  situs_line1: LocAddr
+  situs_city: LocCity
+  situs_state: {const: VA}
+  situs_zip: LocZip
+value_basis: "LandVal1 / DwlgVal1 / OthVal1 / TotVal1 (County land, dwelling, other and total values) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted. No land-use, zoning or homestead field. Deed fields are not mapped: Doc1Ref-Doc3Ref mix 'BOOK PAGE' pairs with bare numbers, instnum1-3 mix 'NN-NNN' and plain numbers, and nothing ties Sale1D to one of the six references, so no reference is unambiguously the last deed. Sale1Amt, Grantor1, Legal1 and the improvement counts are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c5f003d7cc0e4e209aa649ed2b11ce66
+  summary: "Botetourt County, Virginia ArcGIS Online organization (botetourt.maps.arcgis.com; open data hub botetourt-county-open-data-botetourt.hub.arcgis.com, linked from the county's GIS / Property Information page), hosted feature service 'Parcels', public, query only, free, no login, token or fee. The item and layer have no description, copyrightText, licenseInfo or accessInformation (read 2026-12-14); no resale, redistribution, mailing-list or commercial-use restriction found. No llms.txt or AI-access policy on the viewer or service hosts; not a CivQuest site. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.botetourtva.gov/robots.txt (200) allows these pages."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

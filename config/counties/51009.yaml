@@ -1,0 +1,48 @@
+source_id: va.amherst.parcels
+state: VA
+# Amherst County (VA) parcels, hosted feature layer 'Parcels' (layer 30 of Amherst_WL_P, a
+# Web LoGIStics service) in the county's ArcGIS Online org ('Amherst County', urlKey
+# AmherstCOVA), data last edited 2026-12-08; newest RecordedDate 2026-11-24. 26,323 rows on
+# 2026-12-14, MLNAM filled on 26,220: owner, owner mailing address, property street line, land
+# use and zoning descriptions, the 2026 land, improvement and total values, and the deed book
+# and page. MRECNO repeats (20,003 distinct on 26,315 rows: multipart shapes of one record):
+# the lowest OBJECTID row wins. 8 polygons without an MRECNO are skipped.
+layer_url: https://services8.arcgis.com/TvqqWejphpVuqRec/arcgis/rest/services/Amherst_WL_P/FeatureServer/30
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "009"}
+fields:
+  # MRECNO is the assessment record number (an integer). MAP_NO ('2 1 1') is space-separated,
+  # and parcel ids are compared with whitespace removed, which could merge two different map
+  # numbers ('2 11 1' and '2 1 11'), so it is not the key. About 120 records cover two or more
+  # MAP_NOs (20,126 MRECNO + MAP_NO pairs); GPIN is filled on 3 rows only.
+  parcel_id: MRECNO
+  # MLNAM holds the whole owner name line ('A & B'). MFNAM is a second name line (filled on
+  # 3,035 rows) that mixes second owners with care-of lines (975 contain 'C/O', 33 'ATTN'),
+  # so it is not mapped as owner2. 5 MLNAM rows contain 'C/O', kept as published.
+  owner1: MLNAM
+  # 44 OwnerAddress1 rows start 'C/O', 'ATTN', 'CARE OF' or '%', kept as published.
+  mail_line1: OwnerAddress1
+  mail_city_state_zip: OwnerAddress2   # 'CITY , VA 24521-1234' (blank on 103 rows)
+  # ParcelAddress1 is filled on 19,503 rows, none starting with a '0 ' house number.
+  # ParcelAddress2 ('CITY, VA ZIP') is not mapped: the adapter has no situs city/state/ZIP form.
+  situs_line1: ParcelAddress1
+  situs_state: {const: VA}
+  land_use_desc: MLUSE      # 'SINGLE FAMILY SUBURB', 'AGR/UNDEV 100 UP ACR' (descriptions)
+  zoning: MZONE             # 'AGRICULTURE/RESIDENT', 'GENERAL RESIDENTIAL' (blank on 344)
+  land_value: MTOTLD
+  bldg_value: MIMPRV
+  total_value: MTOTPR
+  tax_year: AssessedYear    # 2026 on all 26,220 rows with an owner
+  # DeedBookPage is 'BOOK/PAGE' (filled on 13,912 rows; 1 has three parts and is not split).
+  # Written on owner rows only: no deed date is mapped (see value_basis).
+  deed_ref: DeedBookPage
+deed_ref_pattern: '^\s*(?P<book>\d+)\s*/\s*(?P<page>\d+)\s*$'
+value_basis: "MTOTLD / MIMPRV / MTOTPR = County land, improvement and total assessed values (Virginia assesses at 100% of fair market value) for AssessedYear, 2026 on every row with an owner on 2026-12-14 (MTOTPR 0 on 3 rows). MASSLU is a land-use (deferral) value, not a code, and is not mapped. No homestead field. Deed: only DeedBookPage (a Circuit Court deed book/page) is mapped, on owner rows. InstrumentNumber (12,308 rows, never on the same row as DeedBookPage) and RecordedDate are not mapped: InstrumentNumber sits beside a WillBookPage on 454 rows, so it may name a will rather than a deed, and RecordedDate is the placeholder 1900-01-01 on 2,840 rows. MSELLP (sale price), PlatBookPage and the improvement detail fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c40c5e160d6645f98afaafc58a8c3dfc
+  summary: "County of Amherst, Virginia ArcGIS Online organization (urlKey AmherstCOVA), hosted feature service Amherst_WL_P (item snippet 'GIS Map', tagged Web LoGIStics Services), public, free, no login, token or fee. The item and layer have no description, copyrightText, licenseInfo or accessInformation (read 2026-12-14). The county Real Estate & Mapping page links its public GIS viewer (experience.arcgis.com) and has no data-sale, resale or redistribution wording; no fee schedule for parcel data found. No llms.txt or AI-access policy on the viewer or service hosts; not a CivQuest site. services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.countyofamherst.com/robots.txt (200) allows these pages."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

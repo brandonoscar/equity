@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "CITY": "EL PRADO",
+   "FID": 1,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER 94040B LLC",
+   "STATE": "NM",
+   "UPC": "1070151006324",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 2,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER DC0C27 LLC",
+   "STATE": "NM",
+   "UPC": "1070151030310",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 3,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER A0A6A8 LLC",
+   "STATE": "NM",
+   "UPC": "1070151040325",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "TAOS",
+   "FID": 4,
+   "MAIL_ADD": "TESTOWNER A54B63",
+   "NAME": "TESTOWNER 86115E LLC",
+   "STATE": "NM",
+   "UPC": "1070151050290",
+   "ZIP": 87571
+  },
+  {
+   "CITY": "CHAMISAL",
+   "FID": 5,
+   "MAIL_ADD": "TESTOWNER 683DA4",
+   "NAME": "TESTOWNER B93900",
+   "STATE": "NM",
+   "UPC": "1070151070310",
+   "ZIP": 87521
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 6,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER BD9953 LLC",
+   "STATE": "NM",
+   "UPC": "1070151055305",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 7,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER A842C1 LLC",
+   "STATE": "NM",
+   "UPC": "1070151066274",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 8,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER A842C1 LLC",
+   "STATE": "NM",
+   "UPC": "1070151090257",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 9,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER 86115E LLC",
+   "STATE": "NM",
+   "UPC": "1070151100236",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 10,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER 86115E LLC",
+   "STATE": "NM",
+   "UPC": "1070151093224",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 11,
+   "MAIL_ADD": "TESTOWNER 50640B",
+   "NAME": "TESTOWNER 86115E LLC",
+   "STATE": "NM",
+   "UPC": "1070151118216",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "EL PRADO",
+   "FID": 12,
+   "MAIL_ADD": "TESTOWNER 20EC67",
+   "NAME": "TESTOWNER 234A93",
+   "STATE": "NM",
+   "UPC": "1073146262207",
+   "ZIP": 87529
+  },
+  {
+   "CITY": "ALBUQUERQUE",
+   "FID": 13,
+   "MAIL_ADD": "TESTOWNER 796BBB",
+   "NAME": "TESTOWNER 7F3494 INC",
+   "STATE": "NM",
+   "UPC": "1062153011259",
+   "ZIP": 87108
+  },
+  {
+   "CITY": "ALBUQUERQUE",
+   "FID": 14,
+   "MAIL_ADD": "TESTOWNER 796BBB",
+   "NAME": "TESTOWNER 7F3494 INC",
+   "STATE": "NM",
+   "UPC": "1062153274258",
+   "ZIP": 87108
+  },
+  {
+   "CITY": "ALBUQUERQUE",
+   "FID": 15,
+   "MAIL_ADD": "TESTOWNER 796BBB",
+   "NAME": "TESTOWNER 7F3494 INC",
+   "STATE": "NM",
+   "UPC": "1062153274006",
+   "ZIP": 87108
+  },
+  {
+   "CITY": "ALTUS",
+   "FID": 16,
+   "MAIL_ADD": "TESTOWNER 2D9BE6",
+   "NAME": "TESTOWNER 1F7E11",
+   "STATE": "OK",
+   "UPC": "1084163346223",
+   "ZIP": 73521
+  },
+  {
+   "CITY": "CORSICANA",
+   "FID": 17,
+   "MAIL_ADD": "TESTOWNER F28505",
+   "NAME": "TESTOWNER 7DAECA",
+   "STATE": "TX",
+   "UPC": "1084163390329",
+   "ZIP": 75109
+  },
+  {
+   "CITY": "CORSICANA",
+   "FID": 18,
+   "MAIL_ADD": "TESTOWNER 9671B7",
+   "NAME": "TESTOWNER 8329E9",
+   "STATE": "TX",
+   "UPC": "1084163406226",
+   "ZIP": 75109
+  },
+  {
+   "CITY": "CORSICANA",
+   "FID": 19,
+   "MAIL_ADD": "TESTOWNER 9671B7",
+   "NAME": "TESTOWNER 8329E9",
+   "STATE": "TX",
+   "UPC": "1084163464221",
+   "ZIP": 75109
+  },
+  {
+   "CITY": "NORTH RICHLAND HILLS",
+   "FID": 20,
+   "MAIL_ADD": "TESTOWNER 06A934",
+   "NAME": "TESTOWNER 63C423",
+   "STATE": "TX",
+   "UPC": "1084163478242",
+   "ZIP": 76180
+  },
+  {
+   "CITY": "TULSA",
+   "FID": 21,
+   "MAIL_ADD": "TESTOWNER B6992D",
+   "NAME": "TESTOWNER 660571",
+   "STATE": "OK",
+   "UPC": "1084163459254",
+   "ZIP": 74114
+  },
+  {
+   "CITY": "CEDAR HILL",
+   "FID": 22,
+   "MAIL_ADD": "TESTOWNER A4076D",
+   "NAME": "TESTOWNER B7C34F",
+   "STATE": "TX",
+   "UPC": "1084163469267",
+   "ZIP": 75104
+  },
+  {
+   "CITY": "TULSA",
+   "FID": 23,
+   "MAIL_ADD": "TESTOWNER B6992D",
+   "NAME": "TESTOWNER 660571",
+   "STATE": "OK",
+   "UPC": "1084163465250",
+   "ZIP": 74114
+  },
+  {
+   "CITY": "ARLINGTON",
+   "FID": 24,
+   "MAIL_ADD": "TESTOWNER 5CEDAD",
+   "NAME": "TESTOWNER A400BC",
+   "STATE": "TX",
+   "UPC": "1084163465252",
+   "ZIP": 76001
+  },
+  {
+   "CITY": "ARLINGTON",
+   "FID": 25,
+   "MAIL_ADD": "TESTOWNER 5CEDAD",
+   "NAME": "TESTOWNER A400BC",
+   "STATE": "TX",
+   "UPC": "1084163453262",
+   "ZIP": 76001
+  }
+ ],
+ "layer": "https://services1.arcgis.com/XSUObhM9CdLiddkA/arcgis/rest/services/Taos_County_Interactive_Web_Map_WFL1/FeatureServer/1",
+ "where": "(NAME IS NOT NULL AND NAME <> '') AND (1=1)"
+}

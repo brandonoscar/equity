@@ -1,0 +1,31 @@
+source_id: ks.geary.parcels
+state: KS
+# Geary County (Junction City) 'GearyCountyGIS' hosted feature service on ArcGIS Online, layer 0
+# 'Parcels' (the layer behind the 'Property Ownership Map' web app linked from the county
+# website's QuickLinks; all rows reloaded 2026-01-15, 13,857 rows on 2026-12-14, OwnerName
+# blank on 2): owner name only.
+# PIN19 is the 19-digit Kansas PIN ('0311493100000001000'); PIN is the same digits plus a
+# two-digit suffix but is blank on 6 rows. PIN19 is blank on 1 row (skipped) and repeats on 8
+# values (2 rows each): the lowest OBJECTID wins.
+# OwnerAddr is not mapped: it is one string laid out 'LINE<newline>CITY, ST ZIP' (261 rows carry
+# care-of text, 'C/O' or 'ATTN'). Without the 'LINE, CITY, ST ZIP' commas the adapter keeps it
+# whole as the street line, and on care-of rows that line would start with the care-of name
+# (as in ks.leavenworth.parcels).
+# SitusAddr ('LINE, CITY, KS  ZIP') is not mapped: its house number is the placeholder '00000'
+# (or '0000', '000') on about 3,080 rows, and a one-string field cannot drop it.
+layer_url: https://services9.arcgis.com/zDY8zW24CdJKhVIw/arcgis/rest/services/GearyCountyGIS/FeatureServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "061"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PIN19       # Kansas PIN, 19 digits ('0311493100000001000'); QuickRefID ('R13243') not mapped
+  owner1: OwnerName      # all owners in one string: 'LAST, FIRST M & FIRST LAST'; 2 rows carry 'C/O' text (kept as published)
+value_basis: "The layer has no value, tax-year, land-use, zoning, deed or homestead fields, so no assessment facts are emitted. OwnerAddr and SitusAddr are not mapped (see the header). PRC_2018..PRC_2025 are links to yearly property record cards, not values; NeighborhoodCode, S_T_R, parceltype and acreage are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5e1ff8777cfb4ae3b0aa73e5e88aeda9
+  summary: "Geary County, Kansas hosted feature service on ArcGIS Online (item 'GearyCountyGIS', public), free, no login, token or fee. The item's licenseInfo, accessInformation and description are empty and the layer has no description or copyright text (read 2026-12-14); no offer to sell the data was found. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services9.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed). www.gearycounty.gov/robots.txt (CivicPlus) names ClaudeBot in an AI-crawler group that disallows only admin, search, map, calendar and RSS paths, not '/' (Crawl-delay 10 for '*'); www.gearycounty.gov/llms.txt answers 404."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

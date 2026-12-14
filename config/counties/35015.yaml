@@ -1,0 +1,43 @@
+source_id: nm.eddy.parcels
+state: NM
+# Eddy County (NM) parcels, hosted feature layer 'Parcel_Eddy_polygons' (Parcel_Eddy layer 0)
+# that Sidwell, the county's mapping vendor, hosts for the county: it is the parcel layer of the
+# county's 'Eddy County - Parcel Viewer - New' web map, and the county assessor page links to
+# Sidwell's Portico lookup. Item text 'Sidwell Leviathan Sync Last Updated: 2026-12-04'; 53,978
+# rows on 2026-12-14, OWNERNAME filled on 53,068: owner, owner mailing address, valuation model
+# type and the deed book/page. Rows without OWNERNAME are filtered out.
+# UPC (the New Mexico uniform parcel code) repeats where one parcel carries several accounts
+# (52,664 distinct on 53,068 owner rows; ACCOUNTNUMBER 52,952 distinct): the lowest OBJECTID
+# wins, as in nm.san_juan.parcels.
+# Do NOT use the City of Carlsbad's 'Parcel - Public' copy (services1.arcgis.com/4ii5mmz1d3LIlzwY):
+# its license forbids redistribution, display or export without the City's written consent.
+layer_url: https://services8.arcgis.com/jT60P9xoPbrtgXey/arcgis/rest/services/Parcel_Eddy/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "015"}
+filter: "OWNERNAME IS NOT NULL AND OWNERNAME <> ''"
+fields:
+  parcel_id: UPC         # '4-142-113-070-442'
+  owner1: OWNERNAME      # all owners on one line; no second owner field
+  # OWNERADDRESS is the first mailing line ('PO BOX ...'); 114 rows start 'C/O', 'ATTN' or
+  # 'CARE OF', and on some rows with OWNERADDRESS_ADDRESS2 it holds a name line with the street
+  # in ADDRESS2 (kept as published, as in ga.effingham.parcels). OWNERADDRESS_ADDRESS2 is filled
+  # on 3,293 rows; on many of them it is a code ('SP<n>-<n>-S<n>'), kept as published.
+  mail_line1: OWNERADDRESS
+  mail_line2: OWNERADDRESS_ADDRESS2
+  mail_city: OWNERADDRESS_CITY
+  mail_state: OWNERADDRESS_STATE
+  mail_zip: OWNERADDRESS_ZIP
+  land_use_desc: MODEL_TYPE   # 'RESIDENTIAL LAND', 'NON-RESIDENTIAL IMPROVEMENT', 'EXEMPT AGRICULTURAL LAND'
+  # Book and page of the deed of record, digits only on every one of 2,000 sampled filled rows;
+  # blank on 27,011 owner rows. No recording date, so no deed instrument is emitted.
+  deed_book: BOOKPAGE_BOOK
+  deed_page: BOOKPAGE_PAGE
+value_basis: "LANDACTUAL (land actual value) is present but the layer has no improvement or total value and no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. SITUS is not mapped: it is filled on the same 3,293 rows as OWNERADDRESS_ADDRESS2 and equal to it (a copy of the mailing second line, not the property address). LANDCODE is null on sampled rows; TAXAREA (tax district), ACTUALAREA, MAPNUMBER, PBA_NUM, ACCOUNTNUMBER and LEGALSUMMARY are not mapped. No homestead or zoning fields."
+terms:
+  url: https://services8.arcgis.com/jT60P9xoPbrtgXey/arcgis/rest/services/Parcel_Eddy/FeatureServer
+  summary: "Eddy County, New Mexico parcel layer hosted on ArcGIS Online by Sidwell, the county's mapping vendor, for the county (used by the county's 'Eddy County - Parcel Viewer - New' web map; item text 'Sidwell Leviathan Sync Last Updated: 2026-12-04 01:31:52'), public, query only, free, no login, token or fee. No description, copyrightText, licenseInfo or use-constraint text on the layer or item (read 2026-12-14). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.eddycountynm.gov/robots.txt (CivicPlus, Crawl-delay 10) blocks only admin paths for ClaudeBot; portico.sidwellco.com/robots.txt answers 404 (no rules) and www.sidwellco.com has no AI rules. The City of Carlsbad's separate copy is licensed against redistribution and is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,33 @@
+source_id: mn.nicollet.parcels
+state: MN
+# Nicollet County (MN) 'ParcelsTaxData' hosted feature layer 55 in the county's ArcGIS Online
+# org (layer description 'This layer is a combination of parcel boundaries with land owner
+# information.'; 18,123 rows on 2026-12-14, DISPLAYNAME filled on 16,533): owner and owner
+# mailing address. OLDEST OWNER DATA OF THIS BATCH: the layer and item were last edited
+# 2025-04-29, so owners and addresses are as of that date, not the fetch date. The older
+# NicPData/FeatureServer/0 (MnGeo registry link) now answers 'Token Required' and is not used.
+# Rows without DISPLAYNAME (polygons with no owner) are filtered out. PARCELID repeats on 26
+# owner rows (16,507 distinct on 16,533): the lowest OBJECTID_1 wins.
+layer_url: https://services3.arcgis.com/lW9hodRNvYTND4RK/arcgis/rest/services/ParcelsTaxData/FeatureServer/55
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "103"}
+filter: "DISPLAYNAME IS NOT NULL AND DISPLAYNAME <> ''"
+fields:
+  parcel_id: PARCELID    # '01.116.1900' (NIC_PIN is the map number, not mapped)
+  # DISPLAYNAME is the full owner line ('A B & C D'); FIRSTNAME / LASTNAME split the first
+  # owner and are not mapped or fetched. 28 rows carry 'C/O' or 'ATTN' inside the owner text
+  # (kept as published).
+  owner1: DISPLAYNAME
+  mail_line1: MAILINGADDR   # no row starts 'C/O', 'ATTN' or 'CARE OF'
+  mail_city: MAILINGCITY
+  mail_state: MAILINGSTATE
+  mail_zip: MAILINGZIP
+value_basis: "The layer has no value, tax-year, homestead, land-use, zoning or deed fields, so no assessment facts are emitted (DEEDEDAC is deeded acres, not a deed). The site address is not mapped: SITEADDRESS (filled on 12,579 rows) starts with the placeholder house number '0' on 42 of them, which would put a false house number on the line; SITEADDR_CITY / SITEADDR_ZIP alone are not an address. TAGDESCR (tax district), SCHOOLDISTRICT, TOWNSHIPNAME, LEGALDESCRIPTION and PLATLINK are not mapped."
+terms:
+  url: https://services3.arcgis.com/lW9hodRNvYTND4RK/arcgis/rest/services/ParcelsTaxData/FeatureServer
+  summary: "Nicollet County, Minnesota ArcGIS Online organization (which also holds the county's address-point layers), hosted feature service ParcelsTaxData, public, query only, free, no login, token or fee. Layer copyrightText and item accessInformation read 'No Credits Required'; no licenseInfo, resale, redistribution or mailing-list text on the layer or item (read 2026-12-14). Layer and item last edited 2025-04-29. No county sale of parcel data found (a ReportAll resale is not a county offer). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.nicolletcountymn.gov/robots.txt (CivicPlus, Crawl-delay 10) blocks only admin and search paths for ClaudeBot."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
