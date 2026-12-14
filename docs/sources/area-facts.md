@@ -26,6 +26,7 @@ Source kinds `area_statistics` and `boundary` are added to `source.kind`.
 | `us.hud.safmr` | HUD Small Area FMRs, same site (`HUD_PDR_Small_Area_Fair_Market_Rents/FeatureServer/1`, a table) | 51,895 (FMR area, ZIP) rows, 38,601 ZIPs | `safmr_0br` ... `safmr_4br` | same |
 | `us.lsc.evictions` | Legal Services Corporation, Civil Court Data Initiative Eviction Tracker, `civilcourtdata.lsc.gov/downloads/monthly_county_data_download.csv` | 1,464 counties in 34 states and territories, 2016-01 to 2025-09 | `eviction_filings` (cases filed per county-month) | CC0 1.0 (lsc.gov/terms-use: "data on the Site is available with a Creative Commons Public Domain Dedication CC0 1.0 Universal license"); LSC asks for credit; no robots.txt (404) |
 | `us.census.tiger_tracts` | Census TIGER/Line 2024 tract shapefiles, `www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_<SS>_tract.zip`, read with Range requests (.shp, .dbf, .prj only) | 85,000+ 2020 census tracts, one zip per state (56 files, 401 MB) | boundaries only | public domain |
+| `us.census.tiger_tracts_2010` | Census TIGER/Line 2010 tract shapefiles, `www2.census.gov/geo/tiger/TIGER2010/TRACT/2010/tl_2010_<SS>_tract10.zip` (V0040; `vintage tiger2010`), for the 2018 Opportunity Zone tracts, which are 2010 tracts (`docs/sources/environment-designations.md`) | 2010 census tracts, one zip per state | boundaries only | public domain |
 
 ### Vintages and fiscal years
 - **ACS:** 2020-2024 5-year (`acs5_2024`, released 2025-12; files dated 2026-01-29). The

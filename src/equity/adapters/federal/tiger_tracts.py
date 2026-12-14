@@ -47,11 +47,26 @@ def url_for(state: str, year: int = YEAR) -> str:
     return BASE.format(year=year) + FILE.format(year=year, state=state)
 
 
+# The 2010 census tracts (TIGER2010, the tracts the 2018 Opportunity Zones are listed by):
+# https://www2.census.gov/geo/tiger/TIGER2010/TRACT/2010/tl_2010_<SS>_tract10.zip, attributes
+# suffixed 10 (GEOID10, NAMELSAD10, ALAND10, AWATER10, INTPTLON10, INTPTLAT10, COUNTYFP10).
+BASE_2010 = "https://www2.census.gov/geo/tiger/TIGER2010/TRACT/2010/"
+FILE_2010 = "tl_2010_{state}_tract10.zip"
+
+
 class TigerTracts(Adapter):
     source_id: ClassVar[str] = "us.census.tiger_tracts"
     adapter_version: ClassVar[str] = "1"
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = ()  # tract polygons name nobody
+    fixed_year: ClassVar[int | None] = None  # a subclass for one TIGER vintage only
+    field_suffix: ClassVar[str] = ""  # "10" for the 2010 files (GEOID10 ...)
+
+    def file_name(self, state: str, year: int) -> str:
+        return FILE.format(year=year, state=state)
+
+    def file_url(self, state: str, year: int) -> str:
+        return url_for(state, year)
 
     def __init__(self, client: RangeClient | None = None) -> None:
         self.client = client or RangeClient(min_interval_s=1.0, timeout_s=600.0)
@@ -89,10 +104,10 @@ class TigerTracts(Adapter):
             raise ValueError(f"{self.source_id}: state must be a 2-digit FIPS code")
         if county is not None and not re.fullmatch(r"\d{3}", county):
             raise ValueError(f"{self.source_id}: county must be the 3-digit county code")
-        year = int(p.get("year") or YEAR)
+        year = self.fixed_year or int(p.get("year") or YEAR)
         limit = int(p["limit"]) if p.get("limit") else None
-        url = url_for(state, year)
-        stem = FILE.format(year=year, state=state)[: -len(".zip")]
+        url = self.file_url(state, year)
+        stem = self.file_name(state, year)[: -len(".zip")]
         names = [f"{stem}.{ext}" for ext in ("shp", "dbf", "prj")]
         retrieved_at = datetime.now(UTC)
         directory, members = read_members(Fetcher(self.client, url), names)
@@ -101,7 +116,8 @@ class TigerTracts(Adapter):
             raise TigerError(f"{self.source_id}: {url} has no {stem}.shp / .dbf")
         feats = layer_features(shp, dbf)
         if county is not None:
-            feats = [f for f in feats if (f["attributes"].get("COUNTYFP") or "") == county]
+            key = "COUNTYFP" + self.field_suffix
+            feats = [f for f in feats if (f["attributes"].get(key) or "") == county]
         if limit is not None:
             feats = feats[:limit]
         body = {
@@ -121,9 +137,11 @@ class TigerTracts(Adapter):
         if datum is None:
             return
         vintage = f"tiger{int(data['year'])}"
+        sfx = self.field_suffix
         seen: set[str] = set()
         for f in sorted(data.get("features") or [], key=lambda f: int(f["record"])):
-            a = f.get("attributes") or {}
+            a = {k[: -len(sfx)] if sfx and k.endswith(sfx) else k: v
+                 for k, v in (f.get("attributes") or {}).items()}  # fmt: skip
             geoid = str(a.get("GEOID") or "").strip()
             rings = [r for r in f.get("rings") or [] if len(r) >= 3]
             if not re.fullmatch(r"\d{11}", geoid) or geoid in seen or not rings:
@@ -140,8 +158,32 @@ class TigerTracts(Adapter):
             )  # fmt: skip
 
     def health(self) -> HealthReport:
-        url = url_for("11")  # the District of Columbia: the smallest file
+        url = self.file_url("11", self.fixed_year or YEAR)  # the District of Columbia
         resp = self.client.get_tail(url, 22)
         ok = resp.status in (200, 206) and resp.content[:4] == b"PK\x05\x06"
         return HealthReport(self.source_id, ok, datetime.now(UTC),
                             f"HTTP {resp.status} for {url}")  # fmt: skip
+
+
+class TigerTracts2010(TigerTracts):
+    """The 2010 census tracts (vintage tiger2010), so a parcel point can be placed in the 2010
+    tract the 2018 Opportunity Zone list names (equity.area_points does it for every loaded
+    vintage). Same reader; the 2010 files' attribute names end in 10."""
+
+    source_id: ClassVar[str] = "us.census.tiger_tracts_2010"
+    fixed_year: ClassVar[int | None] = 2010
+    field_suffix: ClassVar[str] = "10"
+
+    def file_name(self, state: str, year: int) -> str:
+        return FILE_2010.format(state=state)
+
+    def file_url(self, state: str, year: int) -> str:
+        return BASE_2010 + FILE_2010.format(state=state)
+
+    def source_row(self) -> Mapping[str, Any]:
+        return {**super().source_row(), "base_url": BASE_2010,
+                "terms_summary": (
+                    "U.S. Census Bureau TIGER/Line 2010 census tract shapefiles, one zip per "
+                    "state, free, no login or key. U.S. government work (17 U.S.C. 105, "
+                    "public domain). www2.census.gov robots.txt names only specific crawlers. "
+                    "Read with Range requests for the .shp, .dbf and .prj members.")}  # fmt: skip

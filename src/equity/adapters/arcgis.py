@@ -30,6 +30,9 @@ class ArcGISQuery:
     # Some servers reject resultOffset/resultRecordCount/orderByFields. Then each query must
     # be a window small enough to come back whole (e.g. an object-id range <= maxRecordCount).
     paginate: bool = True
+    # A spatial filter: features meeting this (xmin, ymin, xmax, ymax) box in WGS84 degrees
+    # (esriGeometryEnvelope, esriSpatialRelIntersects); None = no spatial filter.
+    envelope: tuple[float, float, float, float] | None = None
 
     def params(self, offset: int) -> dict[str, str]:
         p = {
@@ -39,6 +42,11 @@ class ArcGISQuery:
             "outSR": "4326",
             "f": "json",
         }
+        if self.envelope is not None:
+            p["geometry"] = ",".join(repr(float(v)) for v in self.envelope)
+            p["geometryType"] = "esriGeometryEnvelope"
+            p["inSR"] = "4326"
+            p["spatialRel"] = "esriSpatialRelIntersects"
         if self.return_centroid:
             p["returnCentroid"] = "true"
         if self.geometry_precision is not None and (self.return_geometry or self.return_centroid):

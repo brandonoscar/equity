@@ -1,0 +1,39 @@
+source_id: ut.dogm.wells
+state: UT
+title: Oil and Gas Wells (ArcGIS Online, owner OGMGIS_utahDNR), layer 0
+publisher: Utah Division of Oil, Gas and Mining (Department of Natural Resources)
+# 36,967 wells on 2026-12-11, a live view of DOGM's RBDMS (viewAGRC_WellData_Surf). LeaseType
+# (the mineral lease the well is on: Federal, State, Fee, Indian) and SurfaceOwner are kept
+# as published; cumulative oil (bbl), gas (mcf) and water (bbl) are DOGM's totals.
+# AbandonDate is DOGM's plugged-and-abandoned date.
+layers:
+  - {key: wells, url: "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Oil_and_Gas_Wells/FeatureServer/0"}
+oid_field: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+window: 25000
+min_interval_s: 1.0
+uid: API
+fields:
+  api: API
+  well_name: WellName
+  operator_name: Operator
+  operator_id: OperatorNo
+  field_name: FieldName
+  well_type_code: WellType
+  status_code: WellStatus
+  completion_date: OrigComplDate
+  plug_date: AbandonDate
+  cum_oil_bbl: TotCum_Oil
+  cum_gas_mcf: TotCum_Gas
+  cum_water_bbl: TotCum_Water
+  mineral_lease_type: LeaseType
+  surface_owner_type: SurfaceOwner
+county: {name: County}
+pii: [WellName]
+operator_fields: [Operator]
+terms:
+  url: https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Oil_and_Gas_Wells/FeatureServer
+  summary: "Utah DNR Division of Oil, Gas and Mining public hosted feature service 'Oil and Gas Wells' (owner OGMGIS_utahDNR), no login, free; no licence or use restriction stated. services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

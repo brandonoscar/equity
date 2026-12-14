@@ -76,3 +76,28 @@ def _polygon(data: bytes, at: int, end: int) -> list[Ring]:
             raise ShapefileError("polygon part offsets are out of order")
         rings.append([(flat[2 * j], flat[2 * j + 1]) for j in range(s, e)])
     return [r for r in rings if r]
+
+
+def record_boxes(data: bytes) -> Iterator[tuple[int, tuple[float, float, float, float] | None]]:
+    """Yield (0-based record index, (xmin, ymin, xmax, ymax) or None for a null shape) from
+    each polygon record's own bounding box, without reading its points."""
+    kind = shape_type(data)
+    if kind not in POLYGON_TYPES:
+        raise ShapefileError(f"shape type {kind} is not a polygon layer")
+    pos = 100
+    index = 0
+    while pos + 8 <= len(data):
+        _, words = struct.unpack_from(">ii", data, pos)
+        start, end = pos + 8, pos + 8 + 2 * words
+        if end > len(data) or words < 2:
+            raise ShapefileError(f"record {index} runs past the end of the file")
+        (rec_kind,) = struct.unpack_from("<i", data, start)
+        if rec_kind == 0:
+            yield index, None
+        elif rec_kind in POLYGON_TYPES and start + 36 <= end:
+            xmin, ymin, xmax, ymax = struct.unpack_from("<4d", data, start + 4)
+            yield index, (xmin, ymin, xmax, ymax)
+        else:
+            raise ShapefileError(f"record {index}: shape type {rec_kind} in a polygon layer")
+        pos = end
+        index += 1

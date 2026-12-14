@@ -148,7 +148,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
   person_of.parquet debtor party -> person (several rows for a party that names several people)
   claims.parquet    one row per debt (lis pendens aside): kind, source, legal form, claim or
                     signal, date, amount, released, debtor parties and people, and the
-                    creditor of record (see CREDITOR_SQL; assignments not read)
+                    creditor of record (see CREDITOR_SQL; assignments not read); for court
+                    judgments, the court level, case type and nature of suit as printed and
+                    the debtor parties' kinds (raw inputs of the commercial_judgments search)
   mortgage_status.parquet  each mortgage on a matched lot: open, or which release closed it,
                     and a signal (sold_since) that never closes it
   lien_status.parquet      each such mortgage: released, open or unknown (releases not
@@ -328,10 +330,12 @@ COLUMNS: dict[str, dict[str, str]] = {
     "owner_snapshot": {"parcel_uid": V, "party_id": V},
     "parcel": {"parcel_uid": V, "situs_address_id": V},
     "case_party": {"case_uid": V, "party_id": V, "role": V},
-    "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V},
+    "court_case": {"case_uid": V, "source_id": V, "court_id": V, "case_number_norm": V,
+                   "case_type": V, "nature_of_suit": V},
     "judgment": {"judgment_uid": V, "case_uid": V, "source_id": V, "entered_on": "DATE",
                  "principal": "DOUBLE", "jurisdiction": V, "judgment_type": V},
-    "judgment_detail": {"judgment_uid": V, "entry_method": V, "defendant_represented": "BOOLEAN"},
+    "judgment_detail": {"judgment_uid": V, "entry_method": V, "court_level": V,
+                        "defendant_represented": "BOOLEAN"},
     "claim_holder": {"claim_uid": V, "holder_party_id": V, "attorney_party_id": V},
     "judgment_event": {"judgment_uid": V, "event": V},
     "docket_entry": {"case_uid": V, "entry_date": "DATE", "source_id": V, "jurisdiction": V},
@@ -737,6 +741,7 @@ def _court_debtors(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str
     _view(con, "c_event", lake, sources, "judgment_event")
     _view(con, "c_jd", lake, sources, "judgment_detail")
     _view(con, "c_holder", lake, sources, "claim_holder")
+    _view(con, "c_case_raw", lake, sources, "court_case")
     con.execute("""
         INSERT INTO debtors
         SELECT DISTINCT p.party_id, p.raw_name, p.party_kind, p.org_name_norm,
@@ -1006,15 +1011,22 @@ SELECT d.instrument_uid AS claim_uid,
        any_value(cc.creditor_names) AS creditor_names,
        any_value(jd.entry_method) AS entry_method,
        any_value(jd.defendant_represented) AS defendant_represented,
+       any_value(jd.court_level) AS court_level,
+       any_value(cs.case_type) AS case_type, any_value(cs.nature_of_suit) AS nature_of_suit,
+       list(DISTINCT coalesce(d.party_kind, 'unknown') ORDER BY coalesce(d.party_kind, 'unknown'))
+           FILTER (WHERE NOT starts_with(d.party_id, 'owner-of:')) AS debtor_party_kinds,
+       any_value(cc.creditor_has_org) AS creditor_has_org,
        any_value(ca.attorney_names) AS attorney_names
 FROM debtors d LEFT JOIN debt_kind k ON k.source_id = d.source_id
 LEFT JOIN claim_detail jd ON jd.claim_uid = d.instrument_uid
+LEFT JOIN claim_case cs ON cs.claim_uid = d.instrument_uid
 LEFT JOIN claim_attorney ca ON ca.claim_uid = d.instrument_uid
 LEFT JOIN debt_form f ON f.source_id = d.source_id
 LEFT JOIN person_of po ON po.party_id = d.party_id
 LEFT JOIN (SELECT claim_uid, list(DISTINCT party_id ORDER BY party_id) AS creditor_party_ids,
                   list(DISTINCT raw_name ORDER BY raw_name)
-                      FILTER (WHERE raw_name IS NOT NULL) AS creditor_names
+                      FILTER (WHERE raw_name IS NOT NULL) AS creditor_names,
+                  bool_or(org IS NOT NULL) AS creditor_has_org
            FROM claim_creditor GROUP BY claim_uid) cc ON cc.claim_uid = d.instrument_uid
 WHERE coalesce(d.doc_type, '') <> 'LIS_PENDENS'
 GROUP BY d.instrument_uid;
@@ -1048,10 +1060,19 @@ WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors);
 # had a lawyer, where the court source loads judgment_detail.
 CLAIM_DETAIL_SQL = """
 INSERT INTO claim_detail
-SELECT judgment_uid, min(entry_method), bool_and(defendant_represented)
+SELECT judgment_uid, min(entry_method), bool_and(defendant_represented), min(court_level)
 FROM c_jd
 WHERE judgment_uid IN (SELECT instrument_uid FROM debtors)
 GROUP BY judgment_uid;
+"""
+# A court judgment's case type and nature of suit as the court source prints them (raw: the
+# commercial / consumer split is a saved search over these, never a stored label).
+CLAIM_CASE_SQL = """
+INSERT INTO claim_case
+SELECT j.judgment_uid, min(c.case_type), min(c.nature_of_suit)
+FROM c_judg j JOIN c_case_raw c ON c.case_uid = j.case_uid AND c.source_id = j.source_id
+WHERE j.judgment_uid IN (SELECT instrument_uid FROM debtors)
+GROUP BY j.judgment_uid;
 """
 # The creditor's attorney of record on a court judgment, where the court source names one
 # (claim_holder.attorney_party_id).
@@ -1718,10 +1739,16 @@ def match(
         con.execute(WRIT_CREDITOR_SQL)
     con.execute(
         "CREATE OR REPLACE TEMP TABLE claim_detail (claim_uid VARCHAR, entry_method VARCHAR,"
-        " defendant_represented BOOLEAN)"
+        " defendant_represented BOOLEAN, court_level VARCHAR)"
     )
     if _table_exists(con, "c_jd"):
         con.execute(CLAIM_DETAIL_SQL)
+    con.execute(
+        "CREATE OR REPLACE TEMP TABLE claim_case (claim_uid VARCHAR, case_type VARCHAR,"
+        " nature_of_suit VARCHAR)"
+    )
+    if _table_exists(con, "c_case_raw"):
+        con.execute(CLAIM_CASE_SQL)
     con.execute(
         "CREATE OR REPLACE TEMP TABLE claim_attorney (claim_uid VARCHAR, attorney_names VARCHAR[])"
     )
