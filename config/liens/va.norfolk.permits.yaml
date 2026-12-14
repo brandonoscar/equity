@@ -23,7 +23,7 @@ first_year: 2015
 uid: [permit_number, gpin, address]
 doc_type: OTHER
 doc_type_raw: {field: type}
-# what the source says about the work or the units, as instrument_fact rows (V0046)
+# what the source says about the work or the units, as instrument_fact rows (V0049)
 facts:
   permit_status: status
   work_class: work_type

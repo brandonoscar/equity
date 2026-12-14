@@ -19,7 +19,7 @@ uid: [transno, parid, saledt]
 doc_type: DEED
 doc_type_raw: {field: saletypedesc}
 consideration: price
-# what the source says about the sale, as instrument_fact rows (V0045)
+# what the source says about the sale, as instrument_fact rows (V0048)
 facts: {sale_validity: salevaldesc, parcels_in_sale: nopar}
 parties:
   - {role: grantor, name: oldown}

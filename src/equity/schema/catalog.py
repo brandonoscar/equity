@@ -67,7 +67,7 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("wetland_area", ("wetland_uid",)),
         # V0041: oil and gas wells as each regulator publishes them (config/wells/).
         FactTable("oil_gas_well", ("well_uid",)),
-        # V0047: HMDA loan records (FFIEC Data Browser, loan terms only).
+        # V0050: HMDA loan records (FFIEC Data Browser, loan terms only).
         FactTable("hmda_loan", ("loan_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
@@ -223,7 +223,7 @@ OTHER_TABLES: dict[str, str] = {
     "parcel_well_distance": "row_id",
     # V0042: a recorded document's court case, by its printed case number (equity.case_links).
     "instrument_case": "row_id",
-    # V0047: HMDA loans that could be a recorded mortgage (equity.hmda_candidates).
+    # V0050: HMDA loans that could be a recorded mortgage (equity.hmda_candidates).
     "mortgage_loan_candidate": "row_id",
 }
 

@@ -21,7 +21,7 @@ uid: declaration_id
 doc_type: DEED
 doc_type_raw: Illinois transfer declaration (PTAX-203)
 consideration: line_11_full_consideration
-# Lines 15 and 10b/10d/10e as instrument_fact rows (V0045), stored only when line 15 is above
+# Lines 15 and 10b/10d/10e as instrument_fact rows (V0048), stored only when line 15 is above
 # 0.00 or the box is checked: no row means the declaration left it at 0.00 or unchecked.
 facts:
   outstanding_mortgage: {field: line_15_outstanding_mortgage, omit: [0]}

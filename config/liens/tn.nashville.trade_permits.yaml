@@ -18,7 +18,7 @@ first_year: 2015
 uid: [PermitNumber, Parcel]
 doc_type: OTHER
 doc_type_raw: {field: Permit_Type_Description}
-# what the source says about the work or the units, as instrument_fact rows (V0046)
+# what the source says about the work or the units, as instrument_fact rows (V0049)
 facts:
   permit_status: Case_Status
 skip_names: ["None"]

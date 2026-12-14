@@ -24,7 +24,7 @@ first_year: 2001
 uid: Unique_ID   # 5 repeats of 1,626,021
 doc_type: OTHER
 doc_type_raw: {field: Permit_Type}
-# what the source says about the work or the units, as instrument_fact rows (V0046)
+# what the source says about the work or the units, as instrument_fact rows (V0049)
 facts:
   permit_status: Current_Status
   square_feet: SqFt

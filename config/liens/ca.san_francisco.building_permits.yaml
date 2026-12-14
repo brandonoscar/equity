@@ -24,7 +24,7 @@ uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: permit_type_definition}
 consideration: revised_cost
-# what the source says about the work or the units, as instrument_fact rows (V0046)
+# what the source says about the work or the units, as instrument_fact rows (V0049)
 facts:
   permit_status: status
   dwelling_units: proposed_units

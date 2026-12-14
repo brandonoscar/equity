@@ -18,7 +18,7 @@ single_partition: true
 uid: PERMIT_NUM
 doc_type: OTHER
 doc_type_raw: City of Sacramento short-term rental permit
-# what the source says about the work or the units, as instrument_fact rows (V0046)
+# what the source says about the work or the units, as instrument_fact rows (V0049)
 facts:
   permit_status: STATUS
 extra_pii: [PRPRTY_ADDR_ST_NAME, MGR_FIRST_NAME, MGR_LAST_NAME]

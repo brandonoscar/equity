@@ -25,7 +25,7 @@ uid: [OR_BK, OR_PG, PARCEL]
 doc_type: DEED
 doc_type_raw: Clark County assessor sale
 consideration: PRICE
-# what the source says about the sale, as instrument_fact rows (V0045)
+# what the source says about the sale, as instrument_fact rows (V0048)
 facts: {sale_validity: QSRC_CD}   # qualification source code, not decoded
 parties:
   - role: grantor

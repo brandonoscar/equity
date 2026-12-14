@@ -1,4 +1,4 @@
-# HMDA loan records and candidate loan terms (`hmda_loan`, `mortgage_loan_candidate`, V0047)
+# HMDA loan records and candidate loan terms (`hmda_loan`, `mortgage_loan_candidate`, V0050)
 
 Checked 2026-12-14. Cost: $0. No login, no key, no token. ffiec.cfpb.gov robots.txt:
 `User-agent: * / Disallow:` (everything allowed); the CSV is served from files.ffiec.cfpb.gov

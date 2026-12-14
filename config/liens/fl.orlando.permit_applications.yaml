@@ -22,7 +22,7 @@ first_year: 1907
 uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: application_type}
-# what the source says about the work or the units, as instrument_fact rows (V0046)
+# what the source says about the work or the units, as instrument_fact rows (V0049)
 facts:
   permit_status: application_status
   work_class: worktype

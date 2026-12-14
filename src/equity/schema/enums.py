@@ -53,7 +53,7 @@ ENV_LAYERS: tuple[str, ...] = ("npl_site_boundary", "nwi_wetland")
 # oil_gas_well, parcel_well_distance (V0041); docs/definitions.md defines each.
 WELL_ORPHAN_LISTS: tuple[str, ...] = ("orphaned", "abandoned")
 WELL_LOCATION_METHODS: tuple[str, ...] = ("service_point",)
-# hmda_loan, mortgage_loan_candidate (V0047); docs/definitions.md defines each.
+# hmda_loan, mortgage_loan_candidate (V0050); docs/definitions.md defines each.
 HMDA_TRACT_VINTAGES: tuple[str, ...] = ("2010", "2020")
 LOAN_CANDIDATE_TRACT_BASES: tuple[str, ...] = ("tract", "tract_2010_overlap", "county")
 
@@ -438,7 +438,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "paid_amount",
         "compliance_status",
         "charge_description",
-        # V0045: what a sales file or transfer declaration says about the sale.
+        # V0048: what a sales file or transfer declaration says about the sale.
         "sale_qualified",
         "sale_validity",
         "parcels_in_sale",
@@ -447,7 +447,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "related_party_sale",
         "court_ordered_sale",
         "sale_in_lieu_of_foreclosure",
-        # V0046: what a permit, licence or registration says about the work or the units.
+        # V0049: what a permit, licence or registration says about the work or the units.
         "permit_status",
         "work_class",
         "square_feet",
@@ -484,7 +484,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
     ("oil_gas_well", "location_method"): WELL_LOCATION_METHODS,
     ("parcel_well_distance", "point_method"): LOCATION_METHODS,
     ("parcel_well_distance", "nearest_listed_list"): WELL_ORPHAN_LISTS,
-    # V0047: HMDA loans and the candidate link from a recorded mortgage.
+    # V0050: HMDA loans and the candidate link from a recorded mortgage.
     ("hmda_loan", "tract_vintage"): HMDA_TRACT_VINTAGES,
     ("mortgage_loan_candidate", "doc_type"): ("MORTGAGE", "DEED_OF_TRUST"),
     ("mortgage_loan_candidate", "tract_basis"): LOAN_CANDIDATE_TRACT_BASES,

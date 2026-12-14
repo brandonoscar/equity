@@ -1,4 +1,4 @@
-"""V0045 sale facts: what a sales file or a transfer declaration says about a sale (qualified
+"""V0048 sale facts: what a sales file or a transfer declaration says about a sale (qualified
 flag, validity code, parcel count, PTAX lines 15 and 10b/10d/10e) kept as instrument_fact rows,
 copied as given."""
 
