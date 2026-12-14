@@ -7,6 +7,12 @@ name: refresh
 # builds unfinished sources and this one pushes a source only after its build, so the two do
 # not build the same source at once.
 # Needs the repository secret SUPABASE_SECRET_KEY; without it every run is a no-op.
+# Change gate (equity.change_gate): a due ArcGIS or Socrata source whose published edit markers
+# have not moved since its last build is carried (recorded as refreshed and unchanged), not
+# downloaded again. Alerts (equity.notify), each optional: EQUITY_NOTIFY_URL (an ntfy topic or a
+# JSON webhook) gets the sale lists whose listings appeared or dropped, as source ids and counts;
+# EQUITY_HEALTHCHECK_URL (Healthchecks) gets start / success / fail pings, so a stalled schedule
+# raises an alert. EQUITY_NOTIFY_TOKEN is an optional bearer token for the notify URL.
 
 on:
   schedule:
@@ -29,6 +35,9 @@ jobs:
     timeout-minutes: 110
     env:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      EQUITY_NOTIFY_URL: ${{ secrets.EQUITY_NOTIFY_URL }}
+      EQUITY_NOTIFY_TOKEN: ${{ secrets.EQUITY_NOTIFY_TOKEN }}
+      EQUITY_HEALTHCHECK_URL: ${{ secrets.EQUITY_HEALTHCHECK_URL }}
     steps:
       - id: key
         run: |
@@ -48,29 +57,39 @@ jobs:
       - id: due
         if: steps.key.outputs.ok == 'true'
         name: sources due
+        # The id lists are space-separated: word splitting is intended.
         run: |
+          uv run --locked python -m equity.notify ping start
           uv run --locked python -m equity.lake_sync pull-state
           polls=$(uv run --locked python -m equity.refresh due --mode append)
           lists=$(uv run --locked python -m equity.refresh due --mode listing)
           weekly=$(uv run --locked python -m equity.refresh due --mode rebuild --limit 6)
-          echo "polls=$polls lists=$lists weekly=$weekly"
+          echo "due: polls=$polls lists=$lists weekly=$weekly"
+          # A carried listing copies its latest earlier snapshot, so snapshots come first.
+          # shellcheck disable=SC2086
+          if [ -n "$lists" ]; then uv run --locked python -m equity.lake_sync pull-snapshots $lists; fi
+          # shellcheck disable=SC2086
+          build_polls=$(uv run --locked python -m equity.refresh gate $polls)
+          # shellcheck disable=SC2086
+          build_lists=$(uv run --locked python -m equity.refresh gate $lists)
+          # shellcheck disable=SC2086
+          build_weekly=$(uv run --locked python -m equity.refresh gate $weekly)
+          echo "build: polls=$build_polls lists=$build_lists weekly=$build_weekly"
           {
-            echo "polls=$polls"
+            echo "polls=$build_polls"
             echo "lists=$lists"
-            echo "all=$(echo "$polls $lists $weekly" | xargs)"
+            echo "all=$(echo "$build_polls $build_lists $build_weekly" | xargs)"
+            echo "due=$(echo "$polls $lists $weekly" | xargs)"
           } >> "$GITHUB_OUTPUT"
       - if: steps.due.outputs.all != ''
         name: refresh
         env:
           POLLS: ${{ steps.due.outputs.polls }}
-          LISTS: ${{ steps.due.outputs.lists }}
           ALL: ${{ steps.due.outputs.all }}
         # The id lists are space-separated: word splitting is intended.
         run: |
           # shellcheck disable=SC2086
           if [ -n "$POLLS" ]; then uv run --locked python -m equity.lake_sync pull-parts $POLLS; fi
-          # shellcheck disable=SC2086
-          if [ -n "$LISTS" ]; then uv run --locked python -m equity.lake_sync pull-snapshots $LISTS; fi
           # shellcheck disable=SC2086
           uv run --locked python -m equity.refresh start $ALL
           # shellcheck disable=SC2086
@@ -78,15 +97,27 @@ jobs:
             --min-free-gb 4 --only $ALL || true
           # shellcheck disable=SC2086
           uv run --locked python -m equity.refresh finish $ALL
-          if [ -n "$LISTS" ]; then
-            uv run --locked python -m equity.refresh listings
-            uv run --locked python -m equity.lake_sync push-dir data/derived/sale_listings \
-              derived/sale_listings
-          fi
-      - if: always() && steps.due.outputs.all != ''
+      # Built or carried, every due listing has today's snapshot: compare, store, alert.
+      - if: steps.due.outputs.lists != ''
+        name: sale listings
+        run: |
+          uv run --locked python -m equity.refresh listings
+          uv run --locked python -m equity.lake_sync push-dir data/derived/sale_listings \
+            derived/sale_listings
+          uv run --locked python -m equity.notify listings
+      # Carried sources are pushed too (their refresh record, markers and snapshot copies);
+      # --mirror only touches a source rebuilt whole here.
+      - if: always() && steps.due.outputs.due != ''
         name: push refreshed sources
         env:
-          ALL: ${{ steps.due.outputs.all }}
+          DUE: ${{ steps.due.outputs.due }}
         run: |
           # shellcheck disable=SC2086
-          uv run --locked python -m equity.lake_sync push --mirror --only $ALL
+          uv run --locked python -m equity.lake_sync push --mirror --only $DUE
+      - if: always() && steps.key.outputs.ok == 'true'
+        name: health check ping
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          if [ "$STATUS" = success ]; then state=success; else state=fail; fi
+          uv run --locked python -m equity.notify ping "$state" || true

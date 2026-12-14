@@ -74,6 +74,13 @@ class Adapter(ABC):
     def health(self) -> HealthReport:
         """Live check (nightly only): reachable, and response shape matches the fixture."""
 
+    @classmethod
+    def change_targets(cls) -> tuple[tuple[str, str], ...] | None:
+        """Every ArcGIS layer and Socrata dataset this source's rows come from, as (api, url),
+        when their metadata alone says whether the source changed (equity.change_gate). None
+        (the default): no such marker, so a due refresh always rebuilds."""
+        return None
+
 
 # Registered adapter classes. Contract tests and the nightly health job iterate this list.
 REGISTRY: list[type[Adapter]] = []
