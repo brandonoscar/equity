@@ -8,8 +8,8 @@ county_fips: "48029"   # Bexar County
 # address, city, ZIP and school district. YEAR / MONTH repeat the document number's year and
 # month (2026-07 to 2026-12 on 2026-12-01). NO NAMES and no parcel id: the property is found
 # by its address (CITED PROPERTY: the one tx.statewide.parcels lot whose situs has the same
-# street line and ZIP). A current list with no per-row date: each notice is one OTHER
-# instrument dated the day it was fetched (listed_on), the whole layer read at once.
+# street line and ZIP). A current list with no per-row date: each notice is one
+# NOTICE_OF_SALE instrument dated the day it was fetched (listed_on), the whole layer read at once.
 # Notices drop off after the sale, so history is kept only by snapshots (refresh listing
 # mode). The Clerk also prints the month's list as a PDF at www.bexar.org/foreclosure-notices.
 api: arcgis
@@ -20,7 +20,7 @@ listed_on: listed_on
 date_field: listed_on
 single_partition: true
 uid: DOC_NUMBER
-doc_type: OTHER
+doc_type: NOTICE_OF_SALE
 doc_type_raw: Bexar County Clerk notice of foreclosure sale (mortgage)
 parties:
   - role: other                 # the property for sale; the matcher finds its parcel by address

@@ -144,6 +144,24 @@ universe, and the Bureau's definition, in brief):
 | `safmr_0br`, `safmr_1br`, `safmr_2br`, `safmr_3br`, `safmr_4br` | HUD Small Area FMR (`SAFMR_0BR` ... `SAFMR_4BR`) | the same, calculated by HUD for a ZIP code within a metropolitan FMR area (`geo_type zip`, `parent_geoid` the FMR area), `usd_per_month` |
 | `eviction_filings` | LSC Eviction Tracker (`filings_count`) | residential eviction cases filed in the county's courts in the month, as LSC's Civil Court Data Initiative counts them from court records; a filing is a case filed, not an eviction carried out or a judgment |
 
+## Document types added in V0040
+
+What a recorded document is, as the recorder's index or the source names it. The type says
+nothing about whether the default is real, the sale went ahead or the easement burdens a given
+parcel. Each recorder code mapped to one of these is listed in its `config/recorders/` file;
+codes that only might be one (a release, amendment or correction of an easement, a bare `RE`)
+stay `OTHER`.
+
+| `doc_type` | Definition |
+|---|---|
+| `NOTICE_OF_DEFAULT` | a recorded notice that a deed of trust, mortgage or land contract is in default: a California or Nevada notice of default (breach and election to sell), a Utah notice of default, a Texas notice of default or of cancellation of a contract for deed |
+| `NOTICE_OF_SALE` | a recorded or posted notice of a trustee's or substitute trustee's sale under a power of sale (notice of trustee's sale, notice of foreclosure sale) |
+| `ASSIGNMENT_OF_RENTS` | an assignment of leases and/or rents given as security for a loan |
+| `EASEMENT` | a grant of an easement or right of way |
+
+These are not in `config/doc_types.yaml` `notice_doc_types`, so they are not encumbrances in
+the temporal views: a notice is rarely released of record and would read as open forever.
+
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.
 

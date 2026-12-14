@@ -6,8 +6,9 @@ county_fips: "32003"
 # Recorder index entries for foreclosure notices on City parcels: notice of breach and
 # election to sell (notice of default), notice of trustee sale, with the instrument number,
 # recording date, direct (grantor: trustee / beneficiary / filer) and indirect (grantee:
-# trustor / owner) names and the APN. OTHER instruments on 32003-<APN without dashes>
-# (as nv.clark.property_sales), in no match run.
+# trustor / owner) names and the APN. Instruments on 32003-<APN without dashes> (as
+# nv.clark.property_sales), in no match run: BREACH and BREACH & ELECTION TO SELL are
+# NOTICE_OF_DEFAULT, NOTICE OF TRUSTEE SALE is NOTICE_OF_SALE, any other description OTHER.
 api: arcgis
 layer_url: https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/Parcel_Foreclosures/FeatureServer/0
 order_by: [ObjectId]
@@ -17,7 +18,11 @@ date_field: RecordDate
 partition: year
 first_year: 2020
 uid: [InstrumentNumber, ParcelNumber]
-doc_type: OTHER
+doc_type:
+  field: DocTypeDescription
+  map: {BREACH: NOTICE_OF_DEFAULT, "BREACH & ELECTION TO SELL": NOTICE_OF_DEFAULT,
+        NOTICE OF TRUSTEE SALE: NOTICE_OF_SALE}
+  default: OTHER
 doc_type_raw: {field: DocTypeDescription}
 parties:
   - {role: grantor, name: DirectName}

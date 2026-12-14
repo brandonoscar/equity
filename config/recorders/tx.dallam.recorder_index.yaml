@@ -105,7 +105,7 @@ codes:
   "DRD": {desc: "DEED RESTRICTIONS", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DSHS": {desc: "DESIGNATION OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
   "DSTRI": {desc: "DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "EASE": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FED": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "FOCLS": {desc: "FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
@@ -125,7 +125,7 @@ codes:
   "MODIF": {desc: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "MRTG": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NOTI": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
-  "NTS": {desc: "NOTICE OF TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NTS": {desc: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "OGL": {desc: "OIL GAS LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "OPR": {desc: "OPR RECORDING", doc_type: OTHER, grantors: other, grantees: other}
   "ORDIN": {desc: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
@@ -147,7 +147,7 @@ codes:
   "RESO": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "REVOC": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "RTT": {desc: "RESIGNATION OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
-  "RWW": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "RWW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SATIS": {desc: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
   "SD": {desc: "SURVIVORSHIP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SEC": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}

@@ -105,7 +105,7 @@ codes:
   "DISC": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "EQL": {desc: "EQUITY LIEN", doc_type: OTHER, grantors: other, grantees: other}
-  "ESMT": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ESMT": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FILINGS_ASSUMED_NAME": {desc: "Filings - Assumed Name", doc_type: OTHER, grantors: other, grantees: other}
   "FILINGS_MARKS_AND_BRANDS": {desc: "Filings - Marks and Brands", doc_type: OTHER, grantors: other, grantees: other}

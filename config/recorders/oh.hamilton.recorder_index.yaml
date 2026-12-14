@@ -204,8 +204,8 @@ types:
   "SUNDRIES MORTGAGE": {doc_type: OTHER, party1: borrower, party2: lender}
   "NO CHARGE SUNDRIES MORTGAGE": {doc_type: OTHER, party1: borrower, party2: lender}
   "FUTURE ADVANCES (RL)": {doc_type: OTHER, party1: borrower, party2: lender}
-  "ASSIGNMENT OF RENTS": {doc_type: OTHER, party1: borrower, party2: lender}
-  "ASSIGNMENT OF RENTS & LEASE *REG/UNREG* DISPLAY": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT OF RENTS": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  "ASSIGNMENT OF RENTS & LEASE *REG/UNREG* DISPLAY": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
   "RELEASE": {doc_type: RELEASE, party1: borrower, party2: lender}
   "NO CHARGE RELEASE": {doc_type: RELEASE, party1: borrower, party2: lender}
   "RELEASES * REG/UNREG * DISPLAY ONLY": {doc_type: RELEASE, party1: borrower, party2: lender}
