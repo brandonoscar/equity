@@ -76,6 +76,7 @@ Derived (rows of a rule run, each citing its evidence):
 | `lien_status` | released, open, expired not released, or unknown, with reason, matching release, release problem, record class (claim, lien ahead, signal, pointer), restricted |
 | `judgment_clock` | judgment life, lien life per county, execution: deadline and status (current, approaching, looks expired: check tolling) |
 | `derived_fact` | numbers, dates, yes/no values and short text defined in `docs/definitions.md` (V0026 replaced `flag`), each with its rule, version and citations; screens are saved searches (`config/searches/`) |
+| `instrument_case` | a recorded judgment and the court case its index text names by case number, exact match within the county's listed courts, citing both rows (V0042, `equity.case_links`) |
 | `flood_zone_point` | the NFHL flood hazard area (and FIRM panel) containing each parcel point or building centroid, by plain point-in-polygon, citing both rows (V0038, `equity.flood_zones`) |
 | `point_in_area` | the census tract and HUD FMR area polygon containing each parcel point, by plain point-in-polygon, citing the boundary row (V0039, `equity.area_points`) |
 | `point_in_env_area` | the NPL site boundary and the NWI wetland polygon containing each parcel point, by plain point-in-polygon, citing the polygon row; a row with no feature when the point was checked and is in none (V0040, `equity.env_points`) |

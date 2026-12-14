@@ -1,0 +1,28 @@
+# Recorded judgments linked to their court case by the case number the recorder's index
+# prints (equity.case_links, rule case_link.exact_case_number, table instrument_case).
+#
+# sources: {recorder source_id: spec}. A spec reads the index text (instrument.legal_desc_raw)
+# of the source's recorded judgments (the doc types config/judgment_filings.yaml lists for it):
+#   pattern    a regex the whole text must match (upper-cased, trimmed), with named groups
+#   format     the court's case_number_norm built from the groups; {yy} is the last two digits
+#              of group `year`, {num:0>6} the group `num` padded with zeros
+#   court_ids  the courts of the recorder's county whose court_case rows are compared
+# A link is written only where the formatted number equals a court_case's case_number_norm
+# character for character, for one of court_ids, filed on or before the recording date.
+# Text that does not match the pattern gives no link; nothing is guessed.
+#
+# Hillsborough (Official Records index, the "legal" field of judgments): the clerk prints the
+# court case number in several spacings ("26CC034906", "25 CC 015613", "26-CA-008218-A"); the
+# 13th Circuit's civil cases are YY-CC-NNNNNN / YY-CA-NNNNNN. A trailing party letter (-A) is
+# not part of the case number. Only civil types are read: CF/CM/CT (felony, misdemeanor,
+# traffic) are criminal cases, and no criminal court source is loaded.
+#
+# TODO(Brandon): not listed, the number does not convert exactly:
+#  - Hernando prints CA-2024-0028; its court source numbers cases 26001374CAAXMX (the AXMX
+#    part is not in the index text).
+#  - Putnam prints numbers like 97-5058-CA-52 on a few judgments; no Putnam court source.
+sources:
+  fl.hillsborough.or:
+    pattern: '(?P<year>\d{2}|\d{4})\s*-?\s*(?P<type>CA|CC)\s*-?\s*(?P<num>\d{1,6})(?:\s*-?\s*[A-Z])?'
+    format: '{yy}-{type}-{num:0>6}'
+    court_ids: [fl.13th_circuit.hillsborough.civil]
