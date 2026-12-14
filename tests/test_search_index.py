@@ -992,6 +992,32 @@ def test_priority_stack_positions_tax_delinquency_share_and_csv(
     assert rows[2].split(",")[6:9] == ["3", "i1", "JUDGMENT_LIEN"]
 
 
+def test_priority_stack_lists_each_mortgages_assignment_chain(
+    forensic: duckdb.DuckDBPyConnection,
+) -> None:
+    from equity.forensic import priority_stack
+
+    d = "oh.cuyahoga.liens"
+    forensic.execute("""INSERT INTO instruments VALUES
+        (?, 'a1', 'ASSIGNMENT', 'ASGN', DATE '2021-01-10', NULL, NULL),
+        (?, 'a2', 'ASSIGNMENT', 'ASGN', DATE '2022-05-01', NULL, NULL)""", [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_refs VALUES (?, 'a2', 'm0', 'assigns'), "
+                     "(?, 'a1', 'm0', 'assigns')", [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES (?, 'b1', 'TESTBANK ONE NA', 'org', name_key('TESTBANK ONE NA')), "
+                     "(?, 'b2', 'TESTBANK TWO NA', 'org', name_key('TESTBANK TWO NA'))",
+                     [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_parties VALUES (?, 'a1', 'b1', 'assignor'), "
+                     "(?, 'a1', 'b2', 'assignee'), (?, 'a2', 'b2', 'assignor')",
+                     [d, d, d])  # fmt: skip
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, "39049-010-1")["encumbrances"]}
+    assert [(a["instrument_uid"], a["assignors"], a["assignees"])
+            for a in docs["m0"]["assignments"]] == [
+        ("a1", ["TESTBANK ONE NA"], ["TESTBANK TWO NA"]),
+        ("a2", ["TESTBANK TWO NA"], [])]  # fmt: skip
+    assert docs["m2"]["assignments"] == []
+
+
 def test_transfer_badges_and_entity_ring(
     forensic: duckdb.DuckDBPyConnection, tmp_path: Path
 ) -> None:

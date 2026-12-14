@@ -139,6 +139,15 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              a ref type that does not close it (LATER_REF_TYPES: partial
                              release, assignment, modification, extension, subordination,
                              correction, re-recording, substitute trustee): the ref type
+  mers_named                 per lien_status mortgage whose lender, or an assignor or assignee
+                             of an assignment citing it (instrument_ref assigns), is named
+                             MORTGAGE ELECTRONIC REGISTRATION... or MERS: those roles ('; ')
+  assignment_names_assignee  per mortgage and assignment citing it: whether the assignment has
+                             a party in role assignee
+  release_party_in_assignment_chain  per released mortgage that has assignments: whether the
+                             matched release's lender-role name (name key of two or more
+                             words) is the mortgage's lender or an assignee of one of them;
+                             no row when the release names no lender
   same_lender_mortgage_days_from_release  per released lien_status mortgage: the later
                              MORTGAGE or DEED_OF_TRUST on one of its lots whose lender has the
                              key of one of its lenders (organization name, or person name key
@@ -736,7 +745,7 @@ SELECT 'derived_facts.lien_age_days' AS rule_id, 'instrument' AS subject_kind,
        [instrument_uid] AS citations
 FROM mortgage_status
 WHERE recorded_on IS NOT NULL AND instrument_uid NOT IN (SELECT debt_uid FROM df_debt)
-  AND instrument_uid IN (SELECT lien_uid FROM lien_status)
+  AND instrument_uid IN (SELECT lien_uid FROM lien_status WHERE legal_form = 'recorded_mortgage')
 GROUP BY instrument_uid;
 INSERT INTO df_rows BY NAME
 SELECT 'derived_facts.days_past_maturity' AS rule_id, 'instrument' AS subject_kind,
@@ -745,7 +754,7 @@ SELECT 'derived_facts.days_past_maturity' AS rule_id, 'instrument' AS subject_ki
        [m.instrument_uid] AS citations
 FROM df_maturity m
 WHERE m.maturity_date IS NOT NULL
-  AND m.instrument_uid IN (SELECT lien_uid FROM lien_status WHERE lien_kind = 'instrument')
+  AND m.instrument_uid IN (SELECT lien_uid FROM lien_status WHERE legal_form = 'recorded_mortgage')
 GROUP BY m.instrument_uid;
 """
 
@@ -761,7 +770,58 @@ SELECT DISTINCT 'derived_facts.mortgage_later_instrument' AS rule_id,
        [r.to_uid, r.from_uid] AS citations
 FROM m_ref r
 WHERE r.ref_type IN ({ref_types}) AND r.from_uid IS NOT NULL
-  AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE lien_kind = 'instrument');
+  AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE legal_form = 'recorded_mortgage');
+"""
+
+# A lien_status mortgage's assignment chain: the assignments that cite it (instrument_ref
+# assigns), the names on them, MERS anywhere on it, an assignment that names no assignee, and
+# a matched release whose releasing (lender) name is none of the chain's names.
+CHAIN_SQL = """
+CREATE OR REPLACE TEMP TABLE df_chain_doc AS
+SELECT DISTINCT r.to_uid AS mortgage_uid, r.from_uid AS doc_uid
+FROM m_ref r
+WHERE r.ref_type = 'assigns' AND r.from_uid IS NOT NULL
+  AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE legal_form = 'recorded_mortgage');
+CREATE OR REPLACE TEMP TABLE df_chain_name AS
+SELECT DISTINCT d.mortgage_uid, d.doc_uid, ip.role, p.raw_name, name_key(p.raw_name) AS k
+FROM (SELECT mortgage_uid, doc_uid FROM df_chain_doc
+      UNION SELECT DISTINCT lien_uid, lien_uid FROM lien_status
+            WHERE legal_form = 'recorded_mortgage') d
+JOIN m_ip ip ON ip.instrument_uid = d.doc_uid JOIN m_party p ON p.party_id = ip.party_id
+WHERE ip.role IN ('lender', 'assignor', 'assignee');
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.mers_named' AS rule_id, 'instrument' AS subject_kind,
+       mortgage_uid AS subject_id, 'mers_named' AS fact,
+       string_agg(DISTINCT role, '; ' ORDER BY role) AS value_text,
+       list_concat([mortgage_uid], coalesce(list(DISTINCT doc_uid ORDER BY doc_uid)
+           FILTER (WHERE doc_uid <> mortgage_uid), [])) AS citations
+FROM df_chain_name
+WHERE regexp_matches(upper(raw_name), 'MORTGAGE ELECTRONIC REGISTRATION|(^|[^A-Z])MERS([^A-Z]|$)')
+GROUP BY mortgage_uid;
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.assignment_names_assignee' AS rule_id, 'instrument' AS subject_kind,
+       c.mortgage_uid AS subject_id, 'instrument' AS related_kind, c.doc_uid AS related_id,
+       'assignment_names_assignee' AS fact,
+       EXISTS (SELECT 1 FROM m_ip ip WHERE ip.instrument_uid = c.doc_uid
+                                       AND ip.role = 'assignee') AS value_bool,
+       [c.mortgage_uid, c.doc_uid] AS citations
+FROM df_chain_doc c
+WHERE c.doc_uid IN (SELECT instrument_uid FROM m_ip);
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.release_party_in_assignment_chain' AS rule_id,
+       'instrument' AS subject_kind, l.lien_uid AS subject_id, 'instrument' AS related_kind,
+       l.release_uid AS related_id, 'release_party_in_assignment_chain' AS fact,
+       EXISTS (SELECT 1 FROM m_names s JOIN df_chain_name c ON c.k = s.k
+               WHERE s.instrument_uid = l.release_uid AND s.role = 'lender'
+                 AND c.mortgage_uid = l.lien_uid
+                 AND c.role IN ('lender', 'assignee')) AS value_bool,
+       [l.lien_uid, l.release_uid] AS citations
+FROM lien_status l
+WHERE l.legal_form = 'recorded_mortgage' AND l.status = 'release_matched'
+  AND l.release_uid IS NOT NULL
+  AND l.lien_uid IN (SELECT mortgage_uid FROM df_chain_doc)
+  AND EXISTS (SELECT 1 FROM m_names s WHERE s.instrument_uid = l.release_uid
+                                        AND s.role = 'lender');
 """
 
 # Per released lien_status mortgage: the later MORTGAGE or DEED_OF_TRUST on one of its lots
@@ -777,7 +837,7 @@ WITH day AS (
     FROM lien_status l JOIN day r ON r.instrument_uid = l.release_uid
     JOIN day m ON m.instrument_uid = l.lien_uid
     WHERE l.status = 'release_matched' AND r.recorded_on IS NOT NULL
-      AND m.recorded_on IS NOT NULL
+      AND m.recorded_on IS NOT NULL AND l.legal_form = 'recorded_mortgage'
 ), lk AS (
     SELECT DISTINCT ip.instrument_uid,
            coalesce(nullif(p.org_name_norm, ''),
@@ -1399,6 +1459,7 @@ def compute(
         if _table_exists(con, "m_ref"):
             refs = ", ".join(f"'{t}'" for t in LATER_REF_TYPES)
             con.execute(LATER_INSTRUMENT_SQL.format(ref_types=refs))
+            con.execute(CHAIN_SQL)
         con.execute(SAME_LENDER_SQL)
         company = (
             INSIDER_COMPANY_SQL

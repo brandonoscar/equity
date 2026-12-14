@@ -428,6 +428,9 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "deed_between_judgment_filings",
         "lien_recorded_days_before_petition",
         "deed_days_before_petition",
+        "mers_named",
+        "assignment_names_assignee",
+        "release_party_in_assignment_chain",
     ),
     # V0029: published status facts about an instrument (NYC OATH judgments first).
     ("instrument_fact", "fact"): (

@@ -59,6 +59,12 @@ kinds").
 | `no_release_found` | no release matched, and releases are loaded for the lien's county for its whole life (`record_coverage`; interim rule in `matching/lien_status.py`) |
 | `releases_not_loaded` | no release matched, and releases are not loaded for that county and period, so nothing can be said |
 
+Rows: each recorded mortgage per lot it names, and (version 3) each claim whose legal form is
+`court_judgment` per parcel its debtor is auto-matched to. For a judgment, `release_matched`
+means the claim is released or a statement of release is stored for it (`claim_events`), and
+`no_release_found` means its source states a release of some claim on or before this one's
+date (coverage by source, not county); otherwise `releases_not_loaded`.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.
@@ -347,6 +353,9 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044) |
 | `lien_recorded_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the debt's date; negative when the debt came later (V0044) |
 | `deed_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the recording date of a deed the debtor granted (V0044) |
+| `mers_named` | instrument | text | roles in which MERS (MORTGAGE ELECTRONIC REGISTRATION ...) is named on a mortgage or an assignment citing it (V0045) |
+| `assignment_names_assignee` | instrument × instrument | yes/no | whether an assignment citing the mortgage names a party as assignee (V0045) |
+| `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 

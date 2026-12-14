@@ -1899,7 +1899,8 @@ def run(
         equity.compute(con, lake, mortgage_sources, link_sources or [])
         lien_status.compute(con, lake, mortgage_sources)
         tables.append("mortgage_status")
-        tables.extend(lien_status.TABLES)
+    lien_status.add_judgments(con, lake, sorted(set(debtor_sources) | set(court_sources or [])))
+    tables.extend(lien_status.TABLES)
     stated_share(con, lake, owner_sources, bool(mortgage_sources))
     # after every step whose tables it reads (transfers, entities, equity, lien_status)
     run_sources = sorted({
@@ -1931,7 +1932,7 @@ def run(
         result["transfers"] = transfers.summary(con)
     if mortgage_sources:
         result |= equity.summary(con)
-        result |= lien_status.summary(con)
+    result |= lien_status.summary(con)
     result["derived_facts"] = derived_facts.summary(con)
     result["graph"] = graph.summary(con)
     (out / "summary.json").write_text(json.dumps(result, indent=2, default=str))
