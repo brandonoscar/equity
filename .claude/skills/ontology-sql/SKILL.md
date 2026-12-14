@@ -33,6 +33,7 @@ source record (never merged); identity between parties comes only from evidenced
 | `instrument_refs` | from_uid -> to_uid, ref_type (releases, satisfies_judgment, assigns...) | to_uid |
 | `instrument_facts` | instrument_uid, fact, value_num, value_text, source_field (sale flags, PTAX lines, permit status, work class, square feet, units; `docs/definitions.md`) | instrument_uid |
 | `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (recorder counties only) | parcel_uid |
+| `parcel_facts` | owner_mailing_is_situs, owner_mailing_in_state, deeds_loaded, last_deed_on (stored by compact) | parcel_uid |
 | `m_matches`, `m_debtor_summary`, `m_people`, `m_person_of`, `m_bankruptcy_flags`, `m_transfer_flags`, `m_mortgage_status` | the matcher's output per state (`state` column) | (none) |
 | `nicknames` | word -> alt (equivalent given names) | (none) |
 | `debtor_owner_candidates` | one row per name and state: debts, debt_amount, parcels, parcel_value, refs | state, name_key |

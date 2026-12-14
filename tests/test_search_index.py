@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -572,6 +573,31 @@ def test_net_equity_pairs_mortgages_with_releases(rich: duckdb.DuckDBPyConnectio
     assert show_parcel(rich, "39049-010-2")[0]["equity"] is None
     assert rich.execute("SELECT count(*) FROM parcel_equity WHERE left(parcel_uid, 5) <> '39049'"
                         ).fetchone() == (0,)  # fmt: skip
+
+
+def test_parcel_facts_compare_owner_mailing_with_situs(rich: duckdb.DuckDBPyConnection) -> None:
+    from equity.search import show_parcel
+
+    (p,) = [r for r in show_parcel(rich, "39049-010-1") if r["source_id"] == "oh.franklin.parcels"]
+    assert p["parcel_facts"] == {"owner_mailing_is_situs": True, "owner_mailing_in_state": True,
+                                 "deeds_loaded": 1, "last_deed_on": date(2025, 6, 1)}  # fmt: skip
+    # an owner who mails to another state, on a parcel with a known situs: both facts say no
+    rich.execute("INSERT INTO addresses VALUES ('a-situs-9', '9 ELM ST', 'COLUMBUS', 'OH', "
+                 "'43215', '9 ELM ST'), ('a-mail-9', '1 BAY RD', 'MIAMI', 'FL', '33101', "
+                 "'1 BAY RD')")  # fmt: skip
+    rich.execute("INSERT INTO parcels VALUES ('oh.franklin.parcels', '39049-010-9', '39049', "
+                 "'010-9', 'a-situs-9', NULL, NULL)")  # fmt: skip
+    rich.execute(
+        "INSERT INTO names (source_id, party_id, raw_name, party_kind, address_id) "
+        "VALUES ('oh.franklin.parcels', 'o9', 'TESTOWNER NINE', 'person', 'a-mail-9')"
+    )
+    rich.execute("INSERT INTO owners VALUES ('oh.franklin.parcels', 'o9', '39049-010-9', NULL)")
+    rows = rich.execute("SELECT * FROM v_parcel_facts WHERE parcel_uid = '39049-010-9'").fetchall()
+    assert rows == [("39049-010-9", False, False, 0, None)]
+    # a parcel with no situs and an owner with no address: unknown, not no
+    assert show_parcel(rich, "39049-010-2")[0]["parcel_facts"] == {
+        "owner_mailing_is_situs": None, "owner_mailing_in_state": None, "deeds_loaded": 0,
+        "last_deed_on": None}  # fmt: skip
 
 
 def test_owners_as_of_a_date_and_value_history(rich: duckdb.DuckDBPyConnection) -> None:

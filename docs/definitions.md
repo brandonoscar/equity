@@ -222,6 +222,17 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
 
+### Parcel facts (search index `parcel_facts`)
+Stored by `compact` for every parcel in the index (view `v_parcel_facts`), shown by `--parcel`
+as `parcel_facts`. Each is recomputed from the index's own rows; none is a label: "absentee
+owner" or "long tenure" are saved searches over them.
+| Fact | Value | Definition |
+|---|---|---|
+| `owner_mailing_is_situs` | yes/no | yes when an owner of record (any source) has an address with the same street key and ZIP as one of the parcel's situs addresses; no when owner addresses and a situs are known and none is the same; empty when either is missing |
+| `owner_mailing_in_state` | yes/no | yes when an owner's address is in the state of the parcel's source; no when owner addresses with a state are known and none is; empty otherwise |
+| `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
+| `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
+
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
 `started_on`, `deadline` under the cited rule (`rule_ref`), and `days_to_deadline` = deadline

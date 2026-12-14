@@ -304,6 +304,55 @@ SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_without_amount, 0) > 0 AS principal_unknown
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
 LEFT JOIN mstat s USING (parcel_uid);
+-- Facts per parcel that anyone applying the written definition to the index gets
+-- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
+-- who bought before 2010") is a saved search over these columns.
+--   owner_mailing_is_situs   yes when an owner's address (owner of record in any source) has the
+--                            same street key and ZIP as one of the parcel's situs addresses; no
+--                            when owner addresses and a situs are known and none is the same;
+--                            NULL when either is missing
+--   owner_mailing_in_state   yes when an owner's address is in the parcel source's state; no
+--                            when owner addresses with a state are known and none is; else NULL
+--   deeds_loaded             DEED documents tied to the parcel in the index (the sources loaded,
+--                            not every deed ever recorded)
+--   last_deed_on             the latest recording date of those deeds
+CREATE OR REPLACE VIEW v_parcel_facts AS
+WITH base AS (
+    SELECT p.parcel_uid, first(s.state ORDER BY p.source_id) AS state
+    FROM parcels p JOIN sources s USING (source_id) GROUP BY p.parcel_uid
+), situs AS (
+    SELECT DISTINCT p.parcel_uid, a.street_key, a.zip5
+    FROM parcels p JOIN addresses a ON a.address_id = p.situs_address_id
+    WHERE a.street_key IS NOT NULL AND a.zip5 IS NOT NULL
+), mail AS (
+    SELECT DISTINCT o.parcel_uid, a.street_key, a.zip5, a.state
+    FROM owners o JOIN names n USING (source_id, party_id)
+    JOIN addresses a ON a.address_id = n.address_id
+), at_situs AS (
+    SELECT m.parcel_uid, bool_or(s.parcel_uid IS NOT NULL) AS same
+    FROM mail m LEFT JOIN situs s
+      ON s.parcel_uid = m.parcel_uid AND s.street_key = m.street_key AND s.zip5 = m.zip5
+    WHERE m.street_key IS NOT NULL AND m.zip5 IS NOT NULL
+    GROUP BY m.parcel_uid
+), in_state AS (
+    SELECT m.parcel_uid, bool_or(m.state = b.state) AS same
+    FROM mail m JOIN base b USING (parcel_uid)
+    WHERE m.state IS NOT NULL AND b.state IS NOT NULL
+    GROUP BY m.parcel_uid
+), deeds AS (
+    SELECT x.parcel_uid, count(DISTINCT (i.source_id, i.instrument_uid)) AS deeds_loaded,
+           max(i.recorded_on) AS last_deed_on
+    FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+    WHERE i.doc_type = 'DEED'
+    GROUP BY x.parcel_uid
+)
+SELECT b.parcel_uid,
+       CASE WHEN b.parcel_uid IN (SELECT parcel_uid FROM situs) THEN a.same END
+         AS owner_mailing_is_situs,
+       st.same AS owner_mailing_in_state,
+       coalesce(d.deeds_loaded, 0) AS deeds_loaded, d.last_deed_on
+FROM base b LEFT JOIN at_situs a USING (parcel_uid) LEFT JOIN in_state st USING (parcel_uid)
+LEFT JOIN deeds d USING (parcel_uid);
 """
 
 # Catalog table -> (lake table, {catalog column: SQL over the lake row}, current): current=True
@@ -1761,6 +1810,8 @@ STORED_VIEWS = {
                                 "SELECT DISTINCT state FROM sources"),
     "parcel_equity": ("v_parcel_equity", "left(parcel_uid, 2)", "parcel_uid",
                       "SELECT DISTINCT left(parcel_uid, 2) FROM parcel_values"),
+    "parcel_facts": ("v_parcel_facts", "left(parcel_uid, 2)", "parcel_uid",
+                     "SELECT DISTINCT left(parcel_uid, 2) FROM parcels"),
 }  # fmt: skip
 
 
@@ -2029,6 +2080,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     # The leads view, stored: computing it takes seconds, too slow for an MCP client.
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
+    store_view(con, "parcel_facts")
     store_recorder_coverage(con)
     store_leads(con)
     build_doc_parties(con)

@@ -692,6 +692,21 @@ def _equity_rows(con: duckdb.DuckDBPyConnection, uids: set[str]) -> dict[str, di
         con, f"SELECT * FROM {table} WHERE parcel_uid IN {_in(uids)}", [])}  # noqa: S608  # fmt: skip
 
 
+def _parcel_facts(con: duckdb.DuckDBPyConnection, uids: set[str]) -> dict[str, dict[str, Any]]:
+    """Parcel facts (parcel_facts, stored by compact; else the view, filtered to the parcels:
+    an index built before the view existed has neither)."""
+    if not uids:
+        return {}
+    have = {str(r[0]) for r in con.execute(
+        "SELECT table_name FROM duckdb_tables() UNION ALL SELECT view_name FROM duckdb_views()"
+    ).fetchall()}  # fmt: skip
+    table = next((t for t in ("parcel_facts", "v_parcel_facts") if t in have), None)
+    if table is None:
+        return {}
+    return {r.pop("parcel_uid"): r for r in _rows(
+        con, f"SELECT * FROM {table} WHERE parcel_uid IN {_in(uids)}", [])}  # noqa: S608  # fmt: skip
+
+
 def matcher_view(con: duckdb.DuckDBPyConnection, party_id: str) -> dict[str, Any]:
     """What the deterministic matcher concluded about one party: its links as debtor and as
     owner (rule and decision), the debtor summary (open amount, parcels, equity when the
@@ -848,6 +863,7 @@ def show_parcel(
         FROM value_history WHERE parcel_uid IN {_in(uids)} ORDER BY tax_year DESC, source_id
     """, []) if uids else []  # noqa: S608  # fmt: skip
     equity = _equity_rows(con, uids)
+    pfacts = _parcel_facts(con, uids)
     past = owners_as_of(con, uids, as_of) if as_of and uids else {}
     extra = _parcel_extras(con, uids)
     from equity.opportunities import parcel_categories
@@ -863,6 +879,7 @@ def show_parcel(
         r["value_history"] = [v for v in values if v["parcel_uid"] == uid
                               and v["source_id"] == r["source_id"]]  # fmt: skip
         r["equity"] = equity.get(uid)
+        r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])
         if as_of:
             r["as_of"] = {"date": as_of.isoformat(), **past.get(uid, {})}
