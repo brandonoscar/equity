@@ -17,7 +17,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | 9 | `mechanics_liens` Mechanic's liens | yes | 16 | 6 | 1 | — |
 | 10 | `bankruptcy_claims` Bankruptcy claims and payouts | yes | 76 | 48 | 2 | — |
 | 11 | `fraudulent_transfers` Fraudulent transfers | yes | 147 | 35 | 2 | — |
-| 12 | `abandoned_property` Abandoned or vacant property | yes | 59 | 20 | 3 | 1 |
+| 12 | `abandoned_property` Abandoned or vacant property | yes | 92 | 26 | 3 | 1 |
 | 13 | `inherited_property` Inherited property | yes | 5 | 2 | 4 | 2 |
 | 14 | `mineral_rights` Mineral and royalty rights | yes | 4 | 1 | 2 | 1 |
 | 15 | `revivable_liens` Expired liens that can be revived | yes | 0 | 51 | 2 | — |
@@ -155,7 +155,7 @@ A parcel the records show as vacant, condemned, under code enforcement, held by 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `vacant_or_code_source` | source_records | ok | `az.glendale.code_compliance`, `az.mesa.code_compliance`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.san_diego.code_enforcement`, `ca.san_francisco.dbi_violations`, `dc.otr.vacant_blighted`, `fl.lee.nuisance_liens`, `fl.miami_dade.building_liens`, `fl.miami_dade.building_violations` and 46 more | AZ, CA, DC, FL, IL, IN, KY, LA, MD, MI, MN, MO, NC, NV, NY, OH, PA, VA, WA |
+| `vacant_or_code_source` | source_records | ok | `al.montgomery.code_violations`, `az.glendale.code_compliance`, `az.maricopa.code_violations`, `az.mesa.code_compliance`, `az.scottsdale.code_violations`, `az.tucson.code_cases`, `az.tucson.code_liens`, `ca.los_angeles.code_cases_closed`, `ca.los_angeles.code_cases_open`, `ca.san_diego.code_enforcement`, `ca.san_francisco.dbi_violations`, `co.el_paso.code_violations` and 79 more | AL, AZ, CA, CO, DC, FL, GA, IL, IN, KY, LA, MD, MI, MN, MO, NC, NV, NY, OH, PA, TN, TX, VA, WA, WI |
 | `tax_delinquency_listing` | tax_delinquency_listed | ok | `wv.statewide.delinquent` | WV |
 | `owner_of_record_is_estate` | owner_name | ok | every parcel and owner roll | — |
 

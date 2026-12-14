@@ -1,0 +1,226 @@
+{
+ "layer": "https://gismaps.fayettevillenc.gov/cofopendatagis/rest/services/DevelopmentServices/CodeEnforcement/MapServer/0",
+ "rows": [
+  {
+   "CASE_NUMBER": "CE20251210-13394",
+   "CASE_TYPE": "CE-SUBBLDG",
+   "CASE_TYPE_DESC": "Code Enforcement - Substandard Building",
+   "DATE_INITIATED": 1765355821000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 3B5C63",
+   "OBJECTID": 1,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SUBSTANDARD BUILDING - EXTERIOR"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13395",
+   "CASE_TYPE": "CE-VEHICLE",
+   "CASE_TYPE_DESC": "Code Enforcement - Vehicle",
+   "DATE_INITIATED": 1765357732000,
+   "LIST_VALUE": "Citizen Complaint",
+   "LOCATION": "TESTOWNER 09CF6F",
+   "OBJECTID": 2,
+   "STATUS": "CLOSED",
+   "VIOLATION": "NOT SPECIFIED"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13396",
+   "CASE_TYPE": "CE-ZONING",
+   "CASE_TYPE_DESC": "Code Enforcement - Zoning",
+   "DATE_INITIATED": 1765358144000,
+   "LIST_VALUE": "Staff Referral",
+   "LOCATION": "TESTOWNER 774349",
+   "OBJECTID": 3,
+   "STATUS": "CLOSED",
+   "VIOLATION": "ZONING GENERAL WARNING NOTICE"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13397",
+   "CASE_TYPE": "CE-WASTE",
+   "CASE_TYPE_DESC": "Code Enforcement - Solid Waste",
+   "DATE_INITIATED": 1765359312000,
+   "LIST_VALUE": "Citizen Complaint",
+   "LOCATION": "TESTOWNER 914184",
+   "OBJECTID": 4,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SOLID WASTE - OVERGROWTH AND DEBRIS"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13398",
+   "CASE_TYPE": "CE-WASTE",
+   "CASE_TYPE_DESC": "Code Enforcement - Solid Waste",
+   "DATE_INITIATED": 1765359637000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 3B5C63",
+   "OBJECTID": 5,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SOLID WASTE - OVERGROWTH AND DEBRIS"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13399",
+   "CASE_TYPE": "CE-WASTE",
+   "CASE_TYPE_DESC": "Code Enforcement - Solid Waste",
+   "DATE_INITIATED": 1765359984000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 1D1404",
+   "OBJECTID": 6,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SOLID WASTE - OVERGROWTH AND DEBRIS"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13400",
+   "CASE_TYPE": "CE-SUBBLDG",
+   "CASE_TYPE_DESC": "Code Enforcement - Substandard Building",
+   "DATE_INITIATED": 1765361287000,
+   "LIST_VALUE": "Citizen Complaint",
+   "LOCATION": "TESTOWNER 74791D",
+   "OBJECTID": 7,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SUBSTANDARD BUILDING - EXTERIOR"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13401",
+   "CASE_TYPE": "CE-SIGNS",
+   "CASE_TYPE_DESC": "Code Enforcement - Signs",
+   "DATE_INITIATED": 1765362777000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 475542",
+   "OBJECTID": 8,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SIGN - RIGHT OF WAY"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13402",
+   "CASE_TYPE": "CE-STR-SDW",
+   "CASE_TYPE_DESC": "Code Enforcement - Street/Sidewalk",
+   "DATE_INITIATED": 1765364223000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER BF46D8",
+   "OBJECTID": 9,
+   "STATUS": "CLOSED",
+   "VIOLATION": "BASKETBALL GOALS IN ROW"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13403",
+   "CASE_TYPE": "CE-WASTE",
+   "CASE_TYPE_DESC": "Code Enforcement - Solid Waste",
+   "DATE_INITIATED": 1765364275000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 2F3740",
+   "OBJECTID": 10,
+   "STATUS": "CLOSED",
+   "VIOLATION": "SOLID WASTE - OVERGROWTH AND DEBRIS"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13404",
+   "CASE_TYPE": "CE-SIGNS",
+   "CASE_TYPE_DESC": "Code Enforcement - Signs",
+   "DATE_INITIATED": 1765364311000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER D20BE5",
+   "OBJECTID": 11,
+   "STATUS": "CLOSED",
+   "VIOLATION": "NOT SPECIFIED"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13405",
+   "CASE_TYPE": "CE-STR-SDW",
+   "CASE_TYPE_DESC": "Code Enforcement - Street/Sidewalk",
+   "DATE_INITIATED": 1765364327000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 2F3740",
+   "OBJECTID": 12,
+   "STATUS": "CLOSED",
+   "VIOLATION": "BASKETBALL GOALS IN ROW"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13406",
+   "CASE_TYPE": "CE-VEHICLE",
+   "CASE_TYPE_DESC": "Code Enforcement - Vehicle",
+   "DATE_INITIATED": 1765364363000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER E58F41",
+   "OBJECTID": 13,
+   "STATUS": "CLOSED",
+   "VIOLATION": "ABANBONED VEHICLE - STICKERED"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13407",
+   "CASE_TYPE": "CE-STR-SDW",
+   "CASE_TYPE_DESC": "Code Enforcement - Street/Sidewalk",
+   "DATE_INITIATED": 1765364428000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER CF2096",
+   "OBJECTID": 14,
+   "STATUS": "CLOSED",
+   "VIOLATION": "BASKETBALL GOALS IN ROW"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13408",
+   "CASE_TYPE": "CE-VEHICLE",
+   "CASE_TYPE_DESC": "Code Enforcement - Vehicle",
+   "DATE_INITIATED": 1765365124000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 127B97",
+   "OBJECTID": 15,
+   "STATUS": "CLOSED",
+   "VIOLATION": "VEHICLE NUISANCE - NON-STICKERED"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13409",
+   "CASE_TYPE": "CE-VEHICLE",
+   "CASE_TYPE_DESC": "Code Enforcement - Vehicle",
+   "DATE_INITIATED": 1765365149000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 127B97",
+   "OBJECTID": 16,
+   "STATUS": "CLOSED",
+   "VIOLATION": "VEHICLE NUISANCE - NON-STICKERED"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13410",
+   "CASE_TYPE": "CE-ZONING",
+   "CASE_TYPE_DESC": "Code Enforcement - Zoning",
+   "DATE_INITIATED": 1765365240000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 004D22",
+   "OBJECTID": 17,
+   "STATUS": "CLOSED",
+   "VIOLATION": "ZONING FENCE MAINTENANCE"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13411",
+   "CASE_TYPE": "CE-STR-SDW",
+   "CASE_TYPE_DESC": "Code Enforcement - Street/Sidewalk",
+   "DATE_INITIATED": 1765365346000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 37873C",
+   "OBJECTID": 18,
+   "STATUS": "CLOSED",
+   "VIOLATION": "BASKETBALL GOALS IN ROW"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13412",
+   "CASE_TYPE": "CE-VEHICLE",
+   "CASE_TYPE_DESC": "Code Enforcement - Vehicle",
+   "DATE_INITIATED": 1765365594000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER E56A44",
+   "OBJECTID": 19,
+   "STATUS": "CLOSED",
+   "VIOLATION": "VEHICLE NUISANCE - NON-STICKERED"
+  },
+  {
+   "CASE_NUMBER": "CE20251210-13413",
+   "CASE_TYPE": "CE-STR-SDW",
+   "CASE_TYPE_DESC": "Code Enforcement - Street/Sidewalk",
+   "DATE_INITIATED": 1765365712000,
+   "LIST_VALUE": "Officer Initiated",
+   "LOCATION": "TESTOWNER 8F72B7",
+   "OBJECTID": 20,
+   "STATUS": "CLOSED",
+   "VIOLATION": "BASKETBALL GOALS IN ROW"
+  }
+ ],
+ "where": "1=1"
+}

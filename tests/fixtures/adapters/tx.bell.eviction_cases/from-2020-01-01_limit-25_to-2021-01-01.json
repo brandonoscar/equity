@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/jjDKBbyoUNyhuTYf/arcgis/rest/services/Evictions_Prod_Data/FeatureServer/0",
+ "rows": [
+  {
+   "Address_Full": "5356 TEST ST",
+   "Case_Number": "112020S0010133",
+   "Date": 1577944800000,
+   "Node_Id": 3100,
+   "ObjectId": 1,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "5080 TEST ST",
+   "Case_Number": "112020S0010134",
+   "Date": 1577944800000,
+   "Node_Id": 3100,
+   "ObjectId": 2,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6218 TEST ST",
+   "Case_Number": "112020S0010161",
+   "Date": 1578463200000,
+   "Node_Id": 3100,
+   "ObjectId": 3,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "4969 TEST ST",
+   "Case_Number": "112020S0010169",
+   "Date": 1578636000000,
+   "Node_Id": 3100,
+   "ObjectId": 4,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6181 TEST ST",
+   "Case_Number": "112020S0010171",
+   "Date": 1578895200000,
+   "Node_Id": 3100,
+   "ObjectId": 5,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "8643 TEST ST",
+   "Case_Number": "112020S0010172",
+   "Date": 1578895200000,
+   "Node_Id": 3100,
+   "ObjectId": 6,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6205 TEST ST",
+   "Case_Number": "112020S0010173",
+   "Date": 1578895200000,
+   "Node_Id": 3100,
+   "ObjectId": 7,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "4455 TEST ST",
+   "Case_Number": "112020S0010187",
+   "Date": 1579240800000,
+   "Node_Id": 3100,
+   "ObjectId": 8,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6619 TEST ST",
+   "Case_Number": "112020S0010191",
+   "Date": 1579240800000,
+   "Node_Id": 3100,
+   "ObjectId": 9,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "573 TEST ST",
+   "Case_Number": "112020S0010192",
+   "Date": 1579586400000,
+   "Node_Id": 3100,
+   "ObjectId": 10,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "4944 TEST ST",
+   "Case_Number": "112020S0010193",
+   "Date": 1579586400000,
+   "Node_Id": 3100,
+   "ObjectId": 11,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "3867 TEST ST",
+   "Case_Number": "112020S0010195",
+   "Date": 1579586400000,
+   "Node_Id": 3100,
+   "ObjectId": 12,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6545 TEST ST",
+   "Case_Number": "112020S0010198",
+   "Date": 1579672800000,
+   "Node_Id": 3100,
+   "ObjectId": 13,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6197 TEST ST",
+   "Case_Number": "112020S0010211",
+   "Date": 1580191200000,
+   "Node_Id": 3100,
+   "ObjectId": 14,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "4664 TEST ST",
+   "Case_Number": "112020S0010212",
+   "Date": 1580191200000,
+   "Node_Id": 3100,
+   "ObjectId": 15,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "8122 TEST ST",
+   "Case_Number": "112020S0010213",
+   "Date": 1580191200000,
+   "Node_Id": 3100,
+   "ObjectId": 16,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "7974 TEST ST",
+   "Case_Number": "112020S0010216",
+   "Date": 1580450400000,
+   "Node_Id": 3100,
+   "ObjectId": 17,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "3169 TEST ST",
+   "Case_Number": "112020S0010229",
+   "Date": 1580968800000,
+   "Node_Id": 3100,
+   "ObjectId": 18,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "7041 TEST ST",
+   "Case_Number": "112020S0010231",
+   "Date": 1581055200000,
+   "Node_Id": 3100,
+   "ObjectId": 19,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "3122 TEST ST",
+   "Case_Number": "112020S0010232",
+   "Date": 1581055200000,
+   "Node_Id": 3100,
+   "ObjectId": 20,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "7884 TEST ST",
+   "Case_Number": "112020S0010237",
+   "Date": 1581400800000,
+   "Node_Id": 3100,
+   "ObjectId": 21,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "1317 TEST ST",
+   "Case_Number": "112020S0010239",
+   "Date": 1581400800000,
+   "Node_Id": 3100,
+   "ObjectId": 22,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "6910 TEST ST",
+   "Case_Number": "112020S0010244",
+   "Date": 1581487200000,
+   "Node_Id": 3100,
+   "ObjectId": 23,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "3751 TEST ST",
+   "Case_Number": "112020S0010250",
+   "Date": 1581573600000,
+   "Node_Id": 3100,
+   "ObjectId": 24,
+   "Precinct": 1
+  },
+  {
+   "Address_Full": "1604 TEST ST",
+   "Case_Number": "112020S0010257",
+   "Date": 1582092000000,
+   "Node_Id": 3100,
+   "ObjectId": 25,
+   "Precinct": 1
+  }
+ ],
+ "where": "Date >= DATE '2020-01-01' AND Date < DATE '2021-01-01'"
+}

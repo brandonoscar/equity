@@ -1,0 +1,206 @@
+{
+ "layer": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/city_demolition_pipeline/FeatureServer/0",
+ "rows": [
+  {
+   "ObjectId": 1,
+   "address": "6954 TEST ST",
+   "case_id": "500Ql00000zKk8PIAS",
+   "demolition_contract_group": "Emergency 6.10.2026 B",
+   "is_commercial_demolition": "True",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "22008443.",
+   "zip_code": "48227"
+  },
+  {
+   "ObjectId": 2,
+   "address": "2019 TEST ST",
+   "case_id": "500Ql00000vmAFZIA2",
+   "demolition_contract_group": "Emergency 4.27.2026 B",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "12005844.",
+   "zip_code": "48221"
+  },
+  {
+   "ObjectId": 3,
+   "address": "5708 TEST ST",
+   "case_id": "500iM00000CRLvyQAH",
+   "demolition_contract_group": "Emergency 10.15.2026 A",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "09014647-8",
+   "zip_code": "48234"
+  },
+  {
+   "ObjectId": 4,
+   "address": "4390 TEST ST",
+   "case_id": "500Ql0000150Ne3IAE",
+   "demolition_contract_group": "Emergency 8.11.2026 A",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "12002543.",
+   "zip_code": "48206"
+  },
+  {
+   "ObjectId": 5,
+   "address": "6764 TEST ST",
+   "case_id": "500Ql00000iRpMrIAK",
+   "demolition_contract_group": "Emergency 10.27.2025",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "21012571-2",
+   "zip_code": "48205"
+  },
+  {
+   "ObjectId": 6,
+   "address": "3597 TEST ST",
+   "case_id": "500Ql00000wA92EIAS",
+   "demolition_contract_group": "Emergency 5.4.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "16040227-8",
+   "zip_code": "48238"
+  },
+  {
+   "ObjectId": 7,
+   "address": "4279 TEST ST",
+   "case_id": "500iM00000KAiaZQAT",
+   "demolition_contract_group": "Emergency 11.20.2026 E",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "09011039.",
+   "zip_code": "48212"
+  },
+  {
+   "ObjectId": 8,
+   "address": "2556 TEST ST",
+   "case_id": "500iM0000068WIcQAM",
+   "demolition_contract_group": "Emergency 9.14.2026",
+   "is_commercial_demolition": "True",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "15010694.",
+   "zip_code": "48207"
+  },
+  {
+   "ObjectId": 9,
+   "address": "3646 TEST ST",
+   "case_id": "500Ql00000wEWGNIA4",
+   "demolition_contract_group": "Emergency 4.30.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "21068710.",
+   "zip_code": "48224"
+  },
+  {
+   "ObjectId": 10,
+   "address": "6380 TEST ST",
+   "case_id": "500j0000008KVsxAAG",
+   "demolition_contract_group": "Residential Group 2.25.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "09017772.",
+   "zip_code": "48203"
+  },
+  {
+   "ObjectId": 11,
+   "address": "5916 TEST ST",
+   "case_id": "500iM000007BgOEQA0",
+   "demolition_contract_group": "Emergency 9.22.2026 A",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "18015529.",
+   "zip_code": "48204"
+  },
+  {
+   "ObjectId": 12,
+   "address": "2675 TEST ST",
+   "case_id": "500j0000003eHzKAAU",
+   "demolition_contract_group": "Residential Group 2.12.2026 A",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "22117821.",
+   "zip_code": "48223"
+  },
+  {
+   "ObjectId": 13,
+   "address": "5573 TEST ST",
+   "case_id": "500iM00000Jfu6aQAB",
+   "demolition_contract_group": "Emergency 11.20.2026 D",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "09012199.",
+   "zip_code": "48212"
+  },
+  {
+   "ObjectId": 14,
+   "address": "5504 TEST ST",
+   "case_id": "500Ql00000JkMdjIAF",
+   "demolition_contract_group": "Residential Group 2.17.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "22074793.",
+   "zip_code": "48228"
+  },
+  {
+   "ObjectId": 15,
+   "address": "483 TEST ST",
+   "case_id": "500j0000008KWIyAAO",
+   "demolition_contract_group": "Residential Group 2.16.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "22121465.",
+   "zip_code": "48223"
+  },
+  {
+   "ObjectId": 16,
+   "address": "7716 TEST ST",
+   "case_id": "500iM0000066aNKQAY",
+   "demolition_contract_group": "Emergency 9.22.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "21077013.",
+   "zip_code": "48224"
+  },
+  {
+   "ObjectId": 17,
+   "address": "147 TEST ST",
+   "case_id": "500j000000MW6dhAAD",
+   "demolition_contract_group": "Residential Group 2.12.2026",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "21034960.",
+   "zip_code": "48205"
+  },
+  {
+   "ObjectId": 18,
+   "address": "5049 TEST ST",
+   "case_id": "500j0000002OyAVAA0",
+   "demolition_contract_group": "Residential Group 2.11.2026 C",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "12007487.",
+   "zip_code": "48208"
+  },
+  {
+   "ObjectId": 19,
+   "address": "6199 TEST ST",
+   "case_id": "5003a00001MgE3HAAV",
+   "demolition_contract_group": "Emergency 11.17.2026 D",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "Yes",
+   "parcel_id": "09018537.",
+   "zip_code": "48203"
+  },
+  {
+   "ObjectId": 20,
+   "address": "7269 TEST ST",
+   "case_id": "500Ql000006GErbIAG",
+   "demolition_contract_group": "Residential Group 3.4.2026 B",
+   "is_commercial_demolition": "False",
+   "is_emergency_demolition": "No",
+   "parcel_id": "22098527.",
+   "zip_code": "48228"
+  }
+ ],
+ "where": "1=1"
+}
