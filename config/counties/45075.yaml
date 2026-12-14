@@ -1,0 +1,34 @@
+source_id: sc.orangeburg.parcels
+state: SC
+# Orangeburg County (SC) 'Main Public Tax Parcel Map' (Main_Public_Tax_Parcel_Map_WFL1, layer 0
+# 'Tax Parcels', the county's hosted feature service on ArcGIS Online; item snippet 'Orangeburg
+# County main public tax parcel map'). The layer is reloaded whole: every row was created and
+# last edited on 2026-12-11. 62,624 rows on 2026-12-14; 61,902 carry the joined owner record
+# (parcel_id, owner1 and mailing address filled together), the other 722 are shapes with no owner
+# record and are left out by the filter. Owner name and owner mailing address only: no site
+# address, values, class or deed fields. MAPBLOLOT (the tax map number) and parcel_id (the
+# owner account number, equal to CMPLNN on most rows) are each unique on the owned rows, so no
+# parcel repeats (were one to, the lowest OBJECTID would win).
+# FIRST_RedactInfo is 'Yes' on 1 row; that row still carries an owner1, so no rows are dropped
+# for it. One owner1 contains 'CARE OF' inside the owner's own name line; there is no separate
+# second-owner or care-of field.
+layer_url: https://services2.arcgis.com/bUKn95BqgpYYTnx3/arcgis/rest/services/Main_Public_Tax_Parcel_Map_WFL1/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "075"}
+filter: "parcel_id IS NOT NULL"
+fields:
+  parcel_id: MAPBLOLOT   # tax map number '0123-45-67-890.000' (shape); parcel_id is the account no.
+  owner1: owner1         # blank-padded text (whitespace collapsed)
+  mail_line1: own_street
+  mail_city: own_city
+  mail_state: own_state
+  mail_zip: own_zip      # '29115-1234'
+value_basis: "No value, tax-year, class, site-address or deed fields in this layer (owner name and owner mailing address joined to the tax parcels only). PlatBk_txt / PlatPg_txt / PlatInstrument are the recorded plat, not the owner's deed, and are not mapped."
+terms:
+  url: https://services2.arcgis.com/bUKn95BqgpYYTnx3/arcgis/rest/services/Main_Public_Tax_Parcel_Map_WFL1/FeatureServer
+  summary: "Orangeburg County, South Carolina hosted feature service on ArcGIS Online (item 'Orangeburg County Public Tax Parcel Map_WFL1', public), free, no login, token or fee. The service description reads only 'Orangeburg County main public tax parcel map.'; item licenseInfo, accessInformation and description are empty and the layer has no copyright text (read 2026-12-14). services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

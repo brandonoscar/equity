@@ -1,0 +1,42 @@
+source_id: ok.wagoner.parcels
+state: OK
+# Wagoner County OK 'PARCELS' (layer 6 of the county's hosted ENERGOV_FS feature service on
+# ArcGIS Online; item 'ENERGOV FS', snippet 'EFS - ****DO NOT ALTER****'). This is the county
+# planning / permitting (EnerGov) copy of the County Assessor's parcel data, not the
+# Assessor's own publication: data last edited 2026-11-11 (item modified 2026-09-09).
+# 53,956 rows on 2026-12-14, OWNERS filled on 52,943: owners, owner mailing address, situs
+# street line, class and values.
+# ACCOUNT (the assessor account number; PARCEL_NUM is the same with an 'A' prefix on most
+# rows) repeats on 65 values (143 owned rows, at most 7, split shapes): the lowest OBJECTID_1
+# wins. PARCELID (the map number) is not used as the key: it repeats on 388 values, since
+# several accounts can share one parcel.
+# OWNERS holds every owner in one string, ':'-separated ('LAST, FIRST:LAST2, FIRST2' on 23,500
+# rows, a trailing ':' on 1,603), kept whole as owner1 (as in 02110.yaml); no second part is a
+# care-of line, but 10 OWNERS strings contain 'C/O' or 'ATTN' text.
+# MAILINFO (10,339 rows) is not mapped: an addressee line mixing care-of lines (1,458), other
+# names and notes, so it can be neither owner2 nor a mailing line. ADD1 / ADD2 are the mailing
+# lines: ADD1 is a street or PO box on most rows, a placeholder of asterisks on 240, a name on
+# about 290 and a care-of line on 92; they are kept as published.
+layer_url: https://services3.arcgis.com/isyssYY3DsxBggm1/arcgis/rest/services/ENERGOV_FS/FeatureServer/6
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "145"}
+fields:
+  parcel_id: ACCOUNT     # '000012345' (shape); PARCEL_NUM 'A000012345', PARCELID '730000-012345-000000'
+  owner1: OWNERS
+  mail_line1: ADD1
+  mail_line2: ADD2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE      # '74014-' (first five digits used)
+  situs_line1: SITUS     # street line only (blank on 18,898 owned rows; no house number is '0')
+  situs_state: {const: OK}
+  land_use_code: CLASS   # 'RR', 'UR', 'RA', 'UC', 'EXM', 'EX5' ...
+value_basis: "LANDV / IMPRV / MOBHV / TOTALV (land, improvement, mobile home and total market value) and TAXABLEV are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. No deed, zoning or homestead fields (exempt classes appear only as CLASS codes 'EX2' ... 'EXM'). LEGAL (legal description) and TAXAREA are not mapped."
+terms:
+  url: https://services3.arcgis.com/isyssYY3DsxBggm1/arcgis/rest/services/ENERGOV_FS/FeatureServer
+  summary: "Wagoner County, Oklahoma hosted feature service on ArcGIS Online (item 'ENERGOV FS', public), the county's planning / permitting (EnerGov) copy of the County Assessor's parcel data; free, no login, token or fee. Item licenseInfo, accessInformation and description are empty and the service and layer have no description or copyright text: no license, resale, mailing-list or use-constraint text (read 2026-12-14). services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

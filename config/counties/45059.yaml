@@ -1,0 +1,38 @@
+source_id: sc.laurens.parcels
+state: SC
+# Laurens County (SC) tax parcels with owner and sale data (layer 4 'Parcel' of the county's
+# public parcel-search map service Pebble/LaurensCountyDataAug2025; despite the 'Aug2025' in
+# the service name the rows are current: Test_Date 2026-12-11 on sampled rows, sale dates in
+# 2026; 45,127 rows on 2026-12-14, Name1 filled on 44,969): owner, owner mailing
+# address, property address and the deed book/page of the last sale. A few TMS numbers repeat
+# (45,121 distinct): the lowest OBJECTID wins.
+# Owner is Name1 + Name2 run together. Name2 (13,823 rows) is not mapped, and Owner is not
+# used: 191 Name2 values are care-of lines (C/O, ATTN, CARE OF, '%'), and a care-of line must
+# never become an owner party.
+layer_url: https://www.laurenscountygis.org/arcgis/rest/services/Pebble/LaurensCountyDataAug2025/MapServer/4
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 3.0
+county: {constant: "059"}
+fields:
+  parcel_id: TMS         # '148-00-00-006'
+  owner1: Name1
+  mail_line1: Mailing_Address
+  # 'CITY SC 29360': 38,737 of 44,798 values have a two-letter state; the rest spell the
+  # state out ('SOUTH CAROLINA') or write 'S.C.', which the adapter does not split, so those
+  # rows keep only the street line.
+  mail_city_state_zip: Mailing_City_State_ZIP
+  situs_line1: Property_Address   # 25,201 rows; 2 read '0 <street>' (kept as published)
+  situs_state: {const: SC}
+  # Deed_Book / Deed_Page (43,282 rows) are the deed of the last sale, listed with Sale_Date
+  # and Sale_Price (Plat_Book / Plat_Page are separate). Book '0' on 2 rows.
+  deed_book: Deed_Book
+  deed_page: Deed_Page
+extra_pii: [Name2, Owner]
+value_basis: "The layer has no value, tax-year, land-use or zoning fields; no assessment facts are emitted. Sale_Date is text 'YYYYMMDD' (43,116 rows; 13 lie after 2026-12-14), a form the adapter's deed_date does not read, so the deed is written only as book/page on the owner rows, with no dated instrument. Sale_Price, Plat_Book / Plat_Page, Neighborhood, District, Fire_Code, Town_Code, Lots and Acres are not mapped."
+terms:
+  url: https://www.laurenscountygis.org/arcgis/rest/services/Pebble/LaurensCountyDataAug2025/MapServer
+  summary: "Laurens County, South Carolina public ArcGIS Server map service (www.laurenscountygis.org; description 'For external web application to let general public users search for property parcels in Laurens County, SC.'; subject 'This map provides property tax information.'; keywords 'parcel,tax,laurens'), public, no login, token or fee. No copyright, license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-14); no resale, redistribution or mailing-list clause found. www.laurenscountygis.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

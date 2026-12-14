@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "Addr1": "TESTOWNER D9A3BB",
+   "Addr2": "",
+   "City": "LANSDALE",
+   "MAP_JOIN": "158.00-01-01.866-C",
+   "Name": "TESTOWNER B5DF34",
+   "OBJECTID": 1,
+   "State": "PA",
+   "Zipcode": "19446"
+  },
+  {
+   "Addr1": "TESTOWNER 9EFFA6",
+   "Addr2": "",
+   "City": "HATBORO",
+   "MAP_JOIN": "158.00-01-01.129-C",
+   "Name": "TESTOWNER FD4290",
+   "OBJECTID": 2,
+   "State": "PA",
+   "Zipcode": "19040"
+  },
+  {
+   "Addr1": "TESTOWNER 3AAF55",
+   "Addr2": "",
+   "City": "DINGMANS FERRY",
+   "MAP_JOIN": "158.00-01-01.832-C",
+   "Name": "TESTOWNER 0E8E45",
+   "OBJECTID": 3,
+   "State": "PA",
+   "Zipcode": "18328"
+  },
+  {
+   "Addr1": "TESTOWNER C8104A",
+   "Addr2": "",
+   "City": "EASTON",
+   "MAP_JOIN": "158.00-01-01.744-C",
+   "Name": "TESTOWNER 92ECD4",
+   "OBJECTID": 4,
+   "State": "PA",
+   "Zipcode": "18045"
+  },
+  {
+   "Addr1": "TESTOWNER 34F5FD",
+   "Addr2": "",
+   "City": "LACKAWAXEN",
+   "MAP_JOIN": "017.01-01-31.002",
+   "Name": "TESTOWNER 66A143 INC",
+   "OBJECTID": 5,
+   "State": "PA",
+   "Zipcode": "18435"
+  },
+  {
+   "Addr1": "TESTOWNER 4D0A93",
+   "Addr2": "TESTOWNER F9BCEE",
+   "City": "ST LOUIS",
+   "MAP_JOIN": "118.00-01-08.992-",
+   "Name": "TESTOWNER 760349",
+   "OBJECTID": 6,
+   "State": "MO",
+   "Zipcode": "63101"
+  },
+  {
+   "Addr1": "TESTOWNER A6DFD5",
+   "Addr2": "",
+   "City": "WARMINSTER",
+   "MAP_JOIN": "158.00-01-01.531-C",
+   "Name": "TESTOWNER 5D944B",
+   "OBJECTID": 7,
+   "State": "PA",
+   "Zipcode": "18974"
+  },
+  {
+   "Addr1": "TESTOWNER CC2B3F",
+   "Addr2": "TESTOWNER FD670D",
+   "City": "JESSUP",
+   "MAP_JOIN": "116.00-01-01.091-C",
+   "Name": "TESTOWNER 164306",
+   "OBJECTID": 8,
+   "State": "PA",
+   "Zipcode": "18434"
+  },
+  {
+   "Addr1": "TESTOWNER A26F6B",
+   "Addr2": "",
+   "City": "PHILADELPHIA",
+   "MAP_JOIN": "116.00-01-01.619-C",
+   "Name": "TESTOWNER D26F86",
+   "OBJECTID": 9,
+   "State": "PA",
+   "Zipcode": "19128"
+  },
+  {
+   "Addr1": "TESTOWNER 81BBDB",
+   "Addr2": "",
+   "City": "EASTON",
+   "MAP_JOIN": "116.00-01-01.394-C",
+   "Name": "TESTOWNER 9260B8",
+   "OBJECTID": 10,
+   "State": "PA",
+   "Zipcode": "18045"
+  },
+  {
+   "Addr1": "TESTOWNER B04648",
+   "Addr2": "",
+   "City": "WEST CHESTER",
+   "MAP_JOIN": "116.00-01-01.095-C",
+   "Name": "TESTOWNER D0C89C",
+   "OBJECTID": 11,
+   "State": "PA",
+   "Zipcode": "19380"
+  },
+  {
+   "Addr1": "TESTOWNER 68AB7A",
+   "Addr2": "",
+   "City": "STROUDSBURG",
+   "MAP_JOIN": "158.00-01-01.733-C",
+   "Name": "TESTOWNER 06EC55",
+   "OBJECTID": 12,
+   "State": "PA",
+   "Zipcode": "18360"
+  },
+  {
+   "Addr1": "TESTOWNER 415660",
+   "Addr2": "TESTOWNER BCCB07",
+   "City": "STROUDSBURG",
+   "MAP_JOIN": "158.00-01-01.941-C",
+   "Name": "TESTOWNER B89386",
+   "OBJECTID": 13,
+   "State": "PA",
+   "Zipcode": "18360"
+  },
+  {
+   "Addr1": "TESTOWNER D217CE",
+   "Addr2": "",
+   "City": "READING",
+   "MAP_JOIN": "158.00-01-01.793-C",
+   "Name": "TESTOWNER 4DA1E5",
+   "OBJECTID": 14,
+   "State": "PA",
+   "Zipcode": "19601"
+  },
+  {
+   "Addr1": "TESTOWNER A05DFF",
+   "Addr2": "",
+   "City": "EASTON",
+   "MAP_JOIN": "158.00-01-01.083-C",
+   "Name": "TESTOWNER F0614D",
+   "OBJECTID": 15,
+   "State": "PA",
+   "Zipcode": "18045"
+  },
+  {
+   "Addr1": "TESTOWNER 8025A7",
+   "Addr2": "",
+   "City": "CHURCHVILLE",
+   "MAP_JOIN": "158.00-01-01.346-C",
+   "Name": "TESTOWNER F2CDE4",
+   "OBJECTID": 16,
+   "State": "PA",
+   "Zipcode": "18966"
+  },
+  {
+   "Addr1": "TESTOWNER F5C5C0",
+   "Addr2": "",
+   "City": "TAMAQUA",
+   "MAP_JOIN": "158.00-01-01.897-C",
+   "Name": "TESTOWNER 3201CD",
+   "OBJECTID": 17,
+   "State": "PA",
+   "Zipcode": "18252"
+  },
+  {
+   "Addr1": "TESTOWNER 4D68ED",
+   "Addr2": "TESTOWNER 824E21",
+   "City": "BANGOR",
+   "MAP_JOIN": "158.00-01-01.074-C",
+   "Name": "TESTOWNER 5A59DD",
+   "OBJECTID": 18,
+   "State": "PA",
+   "Zipcode": "18013"
+  },
+  {
+   "Addr1": "TESTOWNER 0F68E4",
+   "Addr2": "",
+   "City": "WIND GAP",
+   "MAP_JOIN": "158.00-01-01.932-C",
+   "Name": "TESTOWNER C6F0FD",
+   "OBJECTID": 19,
+   "State": "PA",
+   "Zipcode": "18091"
+  },
+  {
+   "Addr1": "TESTOWNER 59BF30",
+   "Addr2": "TESTOWNER 6FFA04",
+   "City": "WHITEHALL",
+   "MAP_JOIN": "147.00-01-01.528-C",
+   "Name": "TESTOWNER 7C0643",
+   "OBJECTID": 20,
+   "State": "PA",
+   "Zipcode": "18052"
+  },
+  {
+   "Addr1": "TESTOWNER 199269",
+   "Addr2": "",
+   "City": "UPPER BLACK EDDY",
+   "MAP_JOIN": "147.00-01-01.016-C",
+   "Name": "TESTOWNER 7966AE",
+   "OBJECTID": 21,
+   "State": "PA",
+   "Zipcode": "18972"
+  },
+  {
+   "Addr1": "TESTOWNER 431E84",
+   "Addr2": "",
+   "City": "BETHLEHEM",
+   "MAP_JOIN": "147.00-01-01.011-C",
+   "Name": "TESTOWNER A71AED",
+   "OBJECTID": 22,
+   "State": "PA",
+   "Zipcode": "18017"
+  },
+  {
+   "Addr1": "TESTOWNER 2E95D7",
+   "Addr2": "",
+   "City": "NAZARETH",
+   "MAP_JOIN": "147.00-01-01.787-C",
+   "Name": "TESTOWNER D6B433",
+   "OBJECTID": 23,
+   "State": "PA",
+   "Zipcode": "18064"
+  },
+  {
+   "Addr1": "TESTOWNER 590F3D",
+   "Addr2": "TESTOWNER AA69E9",
+   "City": "EASTON",
+   "MAP_JOIN": "147.00-01-01.105-C",
+   "Name": "TESTOWNER D51C21",
+   "OBJECTID": 24,
+   "State": "PA",
+   "Zipcode": "18045"
+  },
+  {
+   "Addr1": "TESTOWNER 786C14",
+   "Addr2": "",
+   "City": "HATBORO",
+   "MAP_JOIN": "158.00-01-01.133-C",
+   "Name": "TESTOWNER 2583E5",
+   "OBJECTID": 25,
+   "State": "PA",
+   "Zipcode": "19040"
+  }
+ ],
+ "layer": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1",
+ "where": "1=1"
+}

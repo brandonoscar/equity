@@ -1,0 +1,36 @@
+source_id: ks.leavenworth.parcels
+state: KS
+# Leavenworth County KS 'Parcel_Boundaries' hosted feature service on ArcGIS Online, layer 0
+# 'Parcel_with_Survey' (tax parcels with the appraiser's owner, site and mailing columns, spatially
+# joined to the county's survey index; data last edited 2026-12-07; 33,605 rows on 2026-12-14,
+# OwnerName filled on 33,582): owner name and land use (LBCS).
+# The survey join repeats some parcels: PID repeats on 15 values (33 rows, at most 4; owner,
+# mailing and site address identical within each): the lowest OBJECTID wins.
+# Secured = 'True' marks 56 parcels whose owner the county withholds: OwnerName is the
+# placeholder 'UNKNOWN OWNER' and MailAddr 'UNKNOWN ADDRESS' on all of them. Those rows are left
+# out (as with Northampton's OWNERS_HIDENAME), so no placeholder becomes an owner.
+# MailAddr is not mapped: it is one string laid out 'LINE<newline>CITY, ST ZIP' (1,316 rows with
+# an extra addressee or unit line, 346 with care-of text such as 'ATTN: NAME, ...'). Without
+# the 'LINE, CITY, ST ZIP' commas the adapter keeps it whole as the street line, and on 168
+# care-of rows it would split at the comma after the care-of name and store that name as the
+# street line.
+# SiteAddr ('LINE, CITY, KS  ZIP') is not mapped: its house number is the placeholder '00000'
+# (or '0000', '000') on 4,609 rows, and a one-string field cannot drop it.
+layer_url: https://services9.arcgis.com/YvdlPN5z971EmeG3/arcgis/rest/services/Parcel_Boundaries/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "103"}
+filter: "Secured IS NULL OR Secured <> 'True'"
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PID         # Kansas PIN, 16 characters ('0520770000000100' shape; 100 end in a letter)
+  owner1: OwnerName      # all owners in one string: 'LAST,FIRST M & LAST,FIRST; TRUST'
+  land_use_desc: LBCS    # 'Residential / Single Family (...)', 163 distinct
+value_basis: "RP_AprTot (real property appraised total) is present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. No deed, zoning or homestead fields; the survey columns (SURV_CODE, TYPE, TRACT_NUM, DATE) describe the joined survey, not a deed. MailAddr and SiteAddr are not mapped (see the header). TaxUnit, SchDist, subdivision, lot and block are not mapped."
+terms:
+  url: https://services9.arcgis.com/YvdlPN5z971EmeG3/arcgis/rest/services/Parcel_Boundaries/FeatureServer
+  summary: "Leavenworth County, Kansas hosted feature service on ArcGIS Online (item 'Parcel_Boundaries', public), free, no login, token or fee. Item licenseInfo, accessInformation, snippet and description are empty and the service and layer have no description or copyright text (read 2026-12-14). Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services9.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

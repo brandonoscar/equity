@@ -1,0 +1,41 @@
+source_id: al.calhoun.parcels
+state: AL
+# Calhoun County (AL) 'Owner Parcels' layer 106 of the county's Desktop Parcel Viewer service
+# (Parcel_Viewer_IPV) on its own ArcGIS Server: the tax parcels joined to the Revenue
+# Commission roll; 75,698 rows on 2026-12-14, NAME filled on 74,855: owner, owner mailing
+# address, land use and the last deed book/page. Some parcel numbers repeat (74,783 distinct
+# numbers, 22 rows with none, which are skipped): the lowest OBJECTID wins.
+# The mailing block is ADDRESS_1 / ADDRESS_2 / ADDRESS_3 + CITY / STATE / ZIPCODE. ADDRESS_1
+# (8,590 rows) is the line above the street: 5,616 of them are care-of lines ('C/O', 'ATTN',
+# '%') and almost none hold a digit (52), the rest read as names. A care-of line is never an
+# owner, and it is not a street line either, so ADDRESS_1 is not mapped. ADDRESS_2 is the
+# street line (74,849 rows, 74,775 with a digit or 'BOX'), ADDRESS_3 a second street line
+# (1,437 rows). 14 NAME values carry 'C/O' or 'ATTN' inside the owner text (kept as published).
+layer_url: https://gis.calhouncounty.org/arcgis/rest/services/Parcel_Viewer_IPV/MapServer/106
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 10000; supportsPagination true
+min_interval_s: 3.0
+county: {constant: "015"}
+fields:
+  parcel_id: PARCEL_NUMBER   # '0708280000011000' (PPIN is the roll's internal number)
+  owner1: NAME
+  mail_line1: ADDRESS_2
+  mail_line2: ADDRESS_3
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  land_use_code: LAND_USE    # 'SINGLE FAMILY (111)', 'RESIDENTIAL LOT (913)'
+  # Last deed book / page ('3323' / '719'). Book '0' with page '0' (16,958 rows, nearly all
+  # with no SALE_DATE) is the county's blank; book '2026' / '2025' is the instrument year with
+  # the instrument number as page (1,210 of the 1,230 '2026' rows sold in 2026); 'DC' (1,459)
+  # and 'RED' (1,113) are other record books, kept as published.
+  deed_book: LAST_DEED_BOOK
+  deed_page: LAST_DEED_PAGE
+extra_pii: [ADDRESS_1]
+value_basis: "TOTAL_LAND_VALUE / TOTAL_IMPROVEMENT_VALUE / TOTAL_VALUE (appraised) and TOTAL_ASSD_VALUE (assessed) are present, but the layer has no tax-year or roll-year field (Alabama lien date is Oct 1), so no values or tax_year are mapped and no assessment facts are emitted. EXEMPTION_CODE1 (29,057 rows) holds only homestead codes (H1, H2, H3, H3D, H4, DVH3) but is not mapped since there is no assessment row to carry it. SALE_DATE / SALE_PRICE are not mapped: the last deed reference mixes deed books with 'DC' and 'RED' record books, so writing it as a dated DEED instrument would mislabel some documents. PREVIOUS_OWNER and ADDRESS_1 (care-of / name line) are not mapped. The site address (STREET_ADDRESS) is not mapped: it reads '0 <street>' on 16,997 rows, which would put a false house number on the line."
+terms:
+  url: https://gis.calhouncounty.org/arcgis/rest/services/Parcel_Viewer_IPV/MapServer
+  summary: "Calhoun County, Alabama 'Desktop Parcel Viewer' map service on the county's public ArcGIS Server (gis.calhouncounty.org; keywords 'Parcel,Cadastral,Calhoun County,Alabama'; copyrightText names the county mapping staff), public, no login, token or fee. Service description: 'This is a map that depicts the Calhoun County Cadastral Parcels and Land ownership. The information is considered reliable but is not guaranteed. This map or the data herein is not to be used for conveyance it is for reference only.' No license, resale, redistribution or mailing-list clause (read 2026-12-14). gis.calhouncounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

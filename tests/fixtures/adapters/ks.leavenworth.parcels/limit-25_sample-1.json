@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 1,
+   "OwnerName": "TESTOWNER 13E45B",
+   "PID": "0283302001002000"
+  },
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 2,
+   "OwnerName": "TESTOWNER 13E45B",
+   "PID": "0283302001001000"
+  },
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 3,
+   "OwnerName": "TESTOWNER 63EA90",
+   "PID": "0283302003002000"
+  },
+  {
+   "LBCS": "Farming / ranch operation (with improvements)",
+   "OBJECTID": 4,
+   "OwnerName": "TESTOWNER 63EA90",
+   "PID": "0283302004001000"
+  },
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 5,
+   "OwnerName": "TESTOWNER 8459B3",
+   "PID": "0283302002002000"
+  },
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 6,
+   "OwnerName": "TESTOWNER 8459B3",
+   "PID": "0283302002001000"
+  },
+  {
+   "LBCS": "Residential highest and best use",
+   "OBJECTID": 7,
+   "OwnerName": "TESTOWNER D4E6E2",
+   "PID": "0283302003012000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 8,
+   "OwnerName": "TESTOWNER D4E6E2",
+   "PID": "0283302003013000"
+  },
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 9,
+   "OwnerName": "TESTOWNER 359DD0",
+   "PID": "0283302003002010"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 10,
+   "OwnerName": "TESTOWNER A56D1C",
+   "PID": "0283302003003000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 11,
+   "OwnerName": "TESTOWNER F40E14",
+   "PID": "0283302003014000"
+  },
+  {
+   "LBCS": "Residential highest and best use",
+   "OBJECTID": 12,
+   "OwnerName": "TESTOWNER F40E14",
+   "PID": "0283302003015000"
+  },
+  {
+   "LBCS": "Farming / ranch land (with Ag improvements)",
+   "OBJECTID": 13,
+   "OwnerName": "TESTOWNER 63EA90",
+   "PID": "0283302004001010"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 14,
+   "OwnerName": "TESTOWNER EA13DF",
+   "PID": "0283302003004000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 15,
+   "OwnerName": "TESTOWNER 5F33CB",
+   "PID": "0283302003016000"
+  },
+  {
+   "LBCS": "Farming / ranch land (no improvements)",
+   "OBJECTID": 16,
+   "OwnerName": "TESTOWNER 26CC4B",
+   "PID": "0283302003022000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 17,
+   "OwnerName": "TESTOWNER 2A4AB0",
+   "PID": "0283302003017000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 18,
+   "OwnerName": "TESTOWNER 1D4704",
+   "PID": "0283302003005000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 19,
+   "OwnerName": "TESTOWNER F63567",
+   "PID": "0283302003018000"
+  },
+  {
+   "LBCS": "Farming / ranch operation (with improvements)",
+   "OBJECTID": 20,
+   "OwnerName": "TESTOWNER 8459B3",
+   "PID": "0283302002002010"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 21,
+   "OwnerName": "TESTOWNER 17293A",
+   "PID": "0283302003006000"
+  },
+  {
+   "LBCS": "Manufactured home site",
+   "OBJECTID": 22,
+   "OwnerName": "TESTOWNER D46E58",
+   "PID": "0283302004002000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 23,
+   "OwnerName": "TESTOWNER 8BFEDD",
+   "PID": "0283302003019000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 24,
+   "OwnerName": "TESTOWNER 2CC52F",
+   "PID": "0283302003011000"
+  },
+  {
+   "LBCS": "Single family residence (detached)",
+   "OBJECTID": 25,
+   "OwnerName": "TESTOWNER 812975",
+   "PID": "0283302003007000"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/YvdlPN5z971EmeG3/arcgis/rest/services/Parcel_Boundaries/FeatureServer/0",
+ "where": "(Secured IS NULL OR Secured <> 'True') AND (1=1)"
+}

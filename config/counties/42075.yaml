@@ -1,0 +1,43 @@
+source_id: pa.lebanon.parcels
+state: PA
+# Lebanon County PA tax parcels ('Property Lines', layer 0 of LandRecords/TaxParcels MapServer;
+# item snippet 'Lebanon County Property Lines', 'Data includes site address, school district
+# and assessed values'; 54,440 rows on 2026-12-14, OWNER filled on all but 23): owner, owner
+# mailing address, site address, property type and the last deed book-page.
+# The URL is an ArcGIS Online proxy (utility.arcgis.com/usrsvcs/servers/...) that the county
+# (Lebanon City Authority / County GIS Department) set up in front of its own ArcGIS Server, so
+# the data is the county server's; requests go to the proxy host.
+# MAP_NUMBER is blank on the 23 ownerless rows (skipped) and repeats on 6 others (14 rows, split
+# shapes): the lowest OBJECTID wins.
+# SECOND_LIS ('Owner - Second Listed', 32,696 rows) is not mapped as owner2: 533 of its rows are
+# care-of lines (498 start 'C/O', 35 'ATTN'), and a care-of line must never become an owner
+# party. THIRD_LIST (2,623 rows, 184 care-of) is not mapped for the same reason. MAILING_AD is
+# the mailing street line (4 rows start 'C/O' or 'ATTN'); there is no separate care-of field.
+layer_url: https://utility.arcgis.com/usrsvcs/servers/7072ca11c43c43feb1ab453851e847b9/rest/services/LandRecords/TaxParcels/MapServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "075"}
+fields:
+  parcel_id: MAP_NUMBER  # '12-3456789-012345-0000' (shape); GEO_PIN is the same without the prefix
+  owner1: OWNER          # 'LAST, FIRST M'
+  mail_line1: MAILING_AD
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP_CODE     # '17042-1234'
+  situs_line1: SITUS_ADDR  # street line; no house number is '0'
+  situs_city: SITUS_CITY
+  situs_state: SITUS_STAT
+  situs_zip: SITUS_ZIP   # a number (17042.0): the first five digits are used
+  land_use_code: PROPERTY_T  # 'R', 'A', 'RA', 'CX', 'V' ...
+  # DEED_BOOK_ ('Deed Book & Page'): '<book>-<page>' on 53,995 rows; 233 carry a letter prefix
+  # ('X-123-456'), 160 a bare number and a few other forms, which do not match and are skipped.
+  deed_ref: DEED_BOOK_
+deed_ref_pattern: "^(?P<book>\\d+)-(?P<page>\\d+)$"
+value_basis: "LAND_ASSES / BUILDING_A / TOTAL_ASSE (land, building and total assessment) are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. LU_CODE (a numeric land use code), TAX_STATUS ('T', 'X', 'H', 'U'; meaning not documented, so not read as homestead), Clean and Green and Ag Security flags are not mapped. SALE_DATE / SALE_PRICE (last sale) are not mapped: the sale date is not stated to be the recording date of DEED_BOOK_, so the deed book-page is written on the owner rows without an instrument."
+terms:
+  url: https://utility.arcgis.com/usrsvcs/servers/7072ca11c43c43feb1ab453851e847b9/rest/services/LandRecords/TaxParcels/MapServer
+  summary: "Lebanon County, Pennsylvania tax parcels served through an ArcGIS Online proxy item ('Property Lines', public; accessInformation 'Lebanon City Authority/GIS Department and Lebanon County Assessment Department'; service copyright 'LCCGIS') in front of the county's own ArcGIS Server; free, no login, token or fee. licenseInfo is a disclaimer only: 'All data, information, and maps are provided as is without warranty or any representation of accuracy, timeliness of completeness. The burden for determining accuracy, completeness, timeliness, merchantability and fitness for or the appropriateness for use rests solely on the user.' No resale, mailing-list or use restriction (read 2026-12-14). utility.arcgis.com/robots.txt answers 200 with an HTML page and no robots rules (nothing disallowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

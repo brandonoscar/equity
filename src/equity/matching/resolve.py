@@ -2259,7 +2259,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.erie.parcels", "pa.franklin.parcels", "pa.lancaster.parcels",
                       "pa.mercer.parcels", "pa.montgomery.parcels", "pa.philadelphia.parcels",
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
-                      "pa.luzerne.parcels", "pa.northampton.parcels"],
+                      "pa.luzerne.parcels", "pa.northampton.parcels",
+                      "pa.lebanon.parcels", "pa.pike.parcels"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2384,7 +2385,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "al.madison.parcels", "al.marshall.parcels", "al.mobile.parcels",
                       "al.montgomery.parcels", "al.morgan.parcels", "al.talladega.parcels",
                       "al.tuscaloosa.parcels", "al.baldwin.parcels", "al.elmore.parcels",
-                      "al.etowah.parcels"],
+                      "al.etowah.parcels", "al.calhoun.parcels", "al.limestone.parcels",
+                      "al.st_clair.parcels"],
            "deeds": ["al.houston.last_deed", "al.lauderdale.last_deed", "al.madison.last_deed"]},
     "AZ-COUNTIES": {"debtors": ["az.coconino.tax_liens", "az.navajo.back_tax_auction",
                                 "az.yavapai.tax_sale"],
@@ -2430,7 +2432,7 @@ STATES: dict[str, dict[str, Any]] = {
                     "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
                     "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",
-                      "ks.shawnee.parcels", "ks.wyandotte.parcels"]},
+                      "ks.shawnee.parcels", "ks.wyandotte.parcels", "ks.leavenworth.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
     # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
@@ -2491,7 +2493,8 @@ STATES: dict[str, dict[str, Any]] = {
     "OK": {"debtors": ["ok.bryan.sheriff_sales", "ok.okcounties.sheriff_sales",
                        "ok.otc.top100_delinquencies"],
            "courts": FEDERAL_COURTS,
-           "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels"],
+           "owners": ["ok.canadian.parcels", "ok.oklahoma.parcels", "ok.tulsa.parcels",
+                      "ok.wagoner.parcels"],
            "deeds": ["ok.oklahoma.deed_filings"]},
     "OR": {"debtor_doc_types": {"or.sos.ucc": ["TAX_LIEN_FEDERAL", "STATUTORY_LIEN"]},
            "debtors": ["or.sos.ucc",
@@ -2509,7 +2512,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.horry.parcels", "sc.lancaster.parcels", "sc.lexington.parcels",
                       "sc.spartanburg.parcels", "sc.york.parcels", "sc.beaufort.parcels",
                       "sc.berkeley.parcels", "sc.dorchester.parcels", "sc.pickens.parcels",
-                      "sc.sumter.parcels"],
+                      "sc.sumter.parcels", "sc.oconee.parcels", "sc.orangeburg.parcels",
+                      "sc.laurens.parcels"],
            "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,

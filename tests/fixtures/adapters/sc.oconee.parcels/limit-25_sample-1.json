@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "TMS_NUMBER": "036-00-04-031",
+   "current_owner": "TESTOWNER 2D1990",
+   "deed_book": " 2013",
+   "deed_page": "  326",
+   "owner_citystate": "WEST UNION SC",
+   "owner_street": "TESTOWNER 77313E",
+   "owner_zip": "29696     "
+  },
+  {
+   "OBJECTID": 2,
+   "TMS_NUMBER": "036-00-04-032",
+   "current_owner": "TESTOWNER 62A25D",
+   "deed_book": " 1945",
+   "deed_page": "  172",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER C2231C",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 3,
+   "TMS_NUMBER": "036-00-04-034",
+   "current_owner": "TESTOWNER C99C53",
+   "deed_book": "     ",
+   "deed_page": "     ",
+   "owner_citystate": "GREENVILLE SC",
+   "owner_street": "TESTOWNER EE0A38",
+   "owner_zip": "29609     "
+  },
+  {
+   "OBJECTID": 4,
+   "TMS_NUMBER": "037-00-01-001",
+   "current_owner": "TESTOWNER 3CADEA",
+   "deed_book": "     ",
+   "deed_page": "     ",
+   "owner_citystate": "MC DONOUGH GA",
+   "owner_street": "TESTOWNER F61A0E",
+   "owner_zip": "30252     "
+  },
+  {
+   "OBJECTID": 5,
+   "TMS_NUMBER": "037-00-01-003",
+   "current_owner": "TESTOWNER 7F4E9C LLC",
+   "deed_book": " 3058",
+   "deed_page": "  213",
+   "owner_citystate": "CHARLOTTE NC",
+   "owner_street": "TESTOWNER 80C9C7",
+   "owner_zip": "28237     "
+  },
+  {
+   "OBJECTID": 6,
+   "TMS_NUMBER": "037-00-01-004",
+   "current_owner": "TESTOWNER 7F4E9C LLC",
+   "deed_book": " 3058",
+   "deed_page": "  258",
+   "owner_citystate": "CHARLOTTE NC",
+   "owner_street": "TESTOWNER 80C9C7",
+   "owner_zip": "28237     "
+  },
+  {
+   "OBJECTID": 7,
+   "TMS_NUMBER": "038-00-01-002",
+   "current_owner": "TESTOWNER 65FB88",
+   "deed_book": " 2073",
+   "deed_page": "   24",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER A9A050",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 8,
+   "TMS_NUMBER": "038-00-01-003",
+   "current_owner": "TESTOWNER 454B93 INC",
+   "deed_book": " 1357",
+   "deed_page": "   70",
+   "owner_citystate": "SENECA SC",
+   "owner_street": "TESTOWNER 85758F",
+   "owner_zip": "29672     "
+  },
+  {
+   "OBJECTID": 9,
+   "TMS_NUMBER": "038-00-01-004",
+   "current_owner": "TESTOWNER C105C8 LLC",
+   "deed_book": " 3232",
+   "deed_page": "  100",
+   "owner_citystate": "TRAVELERS REST SC",
+   "owner_street": "TESTOWNER 8D6314",
+   "owner_zip": "29690     "
+  },
+  {
+   "OBJECTID": 10,
+   "TMS_NUMBER": "038-00-01-005",
+   "current_owner": "TESTOWNER 99FA5A",
+   "deed_book": " 1478",
+   "deed_page": "  114",
+   "owner_citystate": "CLEMSON SC",
+   "owner_street": "TESTOWNER 125C1F",
+   "owner_zip": "29631     "
+  },
+  {
+   "OBJECTID": 11,
+   "TMS_NUMBER": "038-00-01-007",
+   "current_owner": "TESTOWNER B53A50",
+   "deed_book": "     ",
+   "deed_page": "     ",
+   "owner_citystate": "ARDEN NC",
+   "owner_street": "TESTOWNER 425425",
+   "owner_zip": "28704     "
+  },
+  {
+   "OBJECTID": 12,
+   "TMS_NUMBER": "038-00-01-008",
+   "current_owner": "TESTOWNER C3E3EC",
+   "deed_book": " 1466",
+   "deed_page": "  107",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER 9F2E0B",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 13,
+   "TMS_NUMBER": "038-00-01-009",
+   "current_owner": "TESTOWNER D9EBF1",
+   "deed_book": "     ",
+   "deed_page": "     ",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER DFFBC5",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 14,
+   "TMS_NUMBER": "038-00-01-010",
+   "current_owner": "TESTOWNER 7F4E9C LLC",
+   "deed_book": " 3058",
+   "deed_page": "  258",
+   "owner_citystate": "CHARLOTTE NC",
+   "owner_street": "TESTOWNER 80C9C7",
+   "owner_zip": "28237     "
+  },
+  {
+   "OBJECTID": 15,
+   "TMS_NUMBER": "038-00-01-012",
+   "current_owner": "TESTOWNER A664CE",
+   "deed_book": " 1550",
+   "deed_page": "   41",
+   "owner_citystate": "FORT MILL SC",
+   "owner_street": "TESTOWNER 6753B6",
+   "owner_zip": "29708     "
+  },
+  {
+   "OBJECTID": 16,
+   "TMS_NUMBER": "038-00-01-013",
+   "current_owner": "TESTOWNER A664CE",
+   "deed_book": " 1550",
+   "deed_page": "   41",
+   "owner_citystate": "FORT MILL SC",
+   "owner_street": "TESTOWNER 6753B6",
+   "owner_zip": "29708     "
+  },
+  {
+   "OBJECTID": 17,
+   "TMS_NUMBER": "038-00-01-014",
+   "current_owner": "TESTOWNER A664CE",
+   "deed_book": " 1555",
+   "deed_page": "  237",
+   "owner_citystate": "FORT MILL SC",
+   "owner_street": "TESTOWNER 6753B6",
+   "owner_zip": "29708     "
+  },
+  {
+   "OBJECTID": 18,
+   "TMS_NUMBER": "038-00-01-017",
+   "current_owner": "TESTOWNER D3A779",
+   "deed_book": "  695",
+   "deed_page": "  221",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER A23288",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 19,
+   "TMS_NUMBER": "038-00-01-018",
+   "current_owner": "TESTOWNER D3A779",
+   "deed_book": " 2244",
+   "deed_page": "  254",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER A23288",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 20,
+   "TMS_NUMBER": "038-00-01-020",
+   "current_owner": "TESTOWNER 3784D8",
+   "deed_book": " 2225",
+   "deed_page": "  315",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER F6D10C",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 21,
+   "TMS_NUMBER": "038-00-01-021",
+   "current_owner": "TESTOWNER 91393B",
+   "deed_book": " 2858",
+   "deed_page": "   84",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER 4CB742",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 22,
+   "TMS_NUMBER": "038-00-01-022",
+   "current_owner": "TESTOWNER 4B476C",
+   "deed_book": " 3356",
+   "deed_page": "  316",
+   "owner_citystate": "SIX MILE SC",
+   "owner_street": "TESTOWNER 1D2B9C",
+   "owner_zip": "29682     "
+  },
+  {
+   "OBJECTID": 23,
+   "TMS_NUMBER": "038-00-01-023",
+   "current_owner": "TESTOWNER 91393B",
+   "deed_book": " 2860",
+   "deed_page": "   10",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER 4CB742",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 24,
+   "TMS_NUMBER": "038-00-01-025",
+   "current_owner": "TESTOWNER A488B8 LLC",
+   "deed_book": " 2828",
+   "deed_page": "   94",
+   "owner_citystate": "SALEM SC",
+   "owner_street": "TESTOWNER FEF792",
+   "owner_zip": "29676     "
+  },
+  {
+   "OBJECTID": 25,
+   "TMS_NUMBER": "038-00-01-026",
+   "current_owner": "TESTOWNER 537D34",
+   "deed_book": " 2521",
+   "deed_page": "  347",
+   "owner_citystate": "MONCKS CORNER SC",
+   "owner_street": "TESTOWNER 00ACE3",
+   "owner_zip": "29461     "
+  }
+ ],
+ "layer": "https://arcserver2.oconeesc.com/arcgis/rest/services/PARCELDATA_owner/MapServer/1",
+ "where": "1=1"
+}

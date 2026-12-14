@@ -1,0 +1,39 @@
+source_id: al.st_clair.parcels
+state: AL
+# St. Clair County (AL) 'OwnerParcel_Ingen' layer 16 on the county's own ArcGIS Server: the
+# parcel fabric joined to the Revenue Commission's CAMA system (service description 'Owner
+# Parcel data from our new CAMA system, Ingenuity'); 59,681 rows on 2026-12-14, NAME_1 filled
+# on 59,657: owner, owner mailing address and the last deed book/page. A few parcel ids repeat
+# (59,630 distinct; 9 rows have none and are skipped): the lowest OBJECTID wins.
+# The mailing block is ADDRESS_1 / ADDRESS_2 / ADDRESS_3 + CITY / STATE / ZIPCODE. ADDRESS_1
+# (4,442 rows) is the line above the street: 1,933 are care-of lines ('C/O', 'ATTN', '%'),
+# only 20 hold a digit, the rest read as names. A care-of line is never an owner, and it is
+# not a street line either, so ADDRESS_1 is not mapped. ADDRESS_2 is the street line (59,035
+# rows, 58,946 with a digit or 'BOX'), ADDRESS_3 a second street line (2,421 rows).
+# 31 NAME_1 values carry 'C/O' or 'ATTN' inside the owner text (kept as published).
+layer_url: https://map.stclairco.com/arcgis/rest/services/OwnerParcel_Ingen/MapServer/16
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 3.0
+county: {constant: "115"}
+fields:
+  parcel_id: PARCELID    # '2909314001032000' (PPIN is the CAMA's internal number)
+  owner1: NAME_1
+  mail_line1: ADDRESS_2
+  mail_line2: ADDRESS_3
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  # Last deed book / page. On most rows the book is the instrument year and the page the
+  # instrument number ('2025' / '8288'; books '2006' to '2026' are the 15 most common of 381);
+  # the rest are book-page. Book '0' (553 rows) is the county's blank.
+  deed_book: LAST_DEED_BOOK
+  deed_page: LAST_DEED_PAGE
+extra_pii: [ADDRESS_1]
+value_basis: "TOTAL_LAND_VALUE / TOTAL_IMPROVEMENT_VALUE / TOTAL_VALUE (appraised) and TOTAL_ASSD_VALUE (assessed) are present, but the layer has no tax-year or roll-year field (Alabama lien date is Oct 1), so no values or tax_year are mapped and no assessment facts are emitted (as in al.calhoun.parcels). EXEMPTION_CODE1 holds only homestead codes (H1, H2, H3, H3D, H4, DVH3) but is not mapped since there is no assessment row to carry it. The layer has no land-use code (ImportUseCode is a one-letter import flag), so none is mapped. SALE_DATE / SALE_PRICE, PREVIOUS_OWNER and ADDRESS_1 (care-of / name line) are not mapped. The site address (STREET_ADDRESS) is not mapped: it reads '0 <street>' on 4,249 rows, which would put a false house number on the line."
+terms:
+  url: https://map.stclairco.com/arcgis/rest/services/OwnerParcel_Ingen/MapServer
+  summary: "St. Clair County, Alabama public ArcGIS Server map service 'OwnerParcel_Ingen' (description 'Owner Parcel data from our new CAMA system, Ingenuity'; keywords 'Owner Parcel'), public, no login, token or fee. No copyright, license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-14); no resale, redistribution or mailing-list clause found. map.stclairco.com/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

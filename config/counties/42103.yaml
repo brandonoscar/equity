@@ -1,0 +1,39 @@
+source_id: pa.pike.parcels
+state: PA
+# Pike County PA 'PikeCo_Parcels' MapServer layer 1 'Parcels' (the county's own ArcGIS Server
+# behind its myIDV parcel viewer; 62,813 rows on 2026-12-14, Name filled on 62,731): tax
+# parcels joined to the assessment roll: owner name, owner mailing address, control number,
+# municipality, assessed land and improvement values. MAP_JOIN (the tax map number) is blank on 2
+# rows (skipped) and repeats on 4 owned values (12 rows, at most 6, condo and split shapes):
+# the lowest OBJECTID wins. 18,294 Name values end in ' *' (a roll marker, meaning not
+# documented); it is kept as published.
+# Addr1 / Addr2 are the roll's mailing lines. When Addr2 is blank (44,049 owned rows) Addr1 is
+# the street line. When Addr2 is filled (18,682 rows) Addr2 is the street and Addr1 is an
+# addressee line ahead of it: a second name or organisation (most), a care-of line (1,713
+# start 'C/O', 'ATTN', 'CARE OF' or '%') or, rarely, a street. That addressee line is not
+# mapped as owner2 (care-of lines must never become owner parties, and the rest cannot be told
+# apart from them); it is kept as the first mailing line, since the street is the last filled
+# line and the adapter has no per-row choice, so on those rows the mailing street line starts
+# with the addressee.
+layer_url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/1
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "103"}
+fields:
+  parcel_id: MAP_JOIN    # '123.45-67-89-' or '123.45-67-89.012-C' (shape); Control is the roll's control no.
+  owner1: Name           # 'LAST, FIRST'
+  mail_line1: Addr1
+  mail_line2: Addr2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zipcode      # five digits; Zipcode2 holds the +4
+  # Situs ('911 / Physical Address', one string, street line only) is not mapped: its house
+  # number is '0' on 5 rows and a one-string field cannot drop it (blank on 21,337 rows).
+value_basis: "AssLand / AssImpr (assessed land and improvement values) are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. DeedBook / DeedPage are not mapped: besides plain book-page numbers (46,811 owned rows) they hold 'R'-prefixed pages (11,189) and books (2,777) and two-letter codes (1,469), whose meaning is not documented. StebDate and ChangeDate (m/d/yyyy text) are roll change dates, not deed recording dates. Grantor, InfoCode, Desc1 / Desc2, District and Municipality are not mapped."
+terms:
+  url: https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer
+  summary: "Pike County, Pennsylvania public ArcGIS Server (gis.pikepa.org, the county's myIDV parcel viewer back end), free, no login, token or fee. The service and layer have empty description, copyright and document info: no license, resale, mailing-list or use-constraint text (read 2026-12-14). gis.pikepa.org/robots.txt answers 200 with the viewer's HTML page and no robots rules (nothing disallowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "Deed_Book": "1976",
+   "Deed_Page": "235",
+   "Mailing_Address": "7233 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 6C3F63",
+   "OBJECTID": 1,
+   "Property_Address": "8651 TEST ST",
+   "TMS": "148-00-00-006"
+  },
+  {
+   "Deed_Book": "1977",
+   "Deed_Page": "66",
+   "Mailing_Address": "7475 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE  SC 29680",
+   "Name1": "TESTOWNER E1A476",
+   "OBJECTID": 2,
+   "Property_Address": null,
+   "TMS": "148-00-00-098"
+  },
+  {
+   "Deed_Book": "1401",
+   "Deed_Page": "318",
+   "Mailing_Address": "590 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN S C 29644",
+   "Name1": "TESTOWNER 983299",
+   "OBJECTID": 3,
+   "Property_Address": "2134 TEST ST",
+   "TMS": "148-00-00-064"
+  },
+  {
+   "Deed_Book": "1491",
+   "Deed_Page": "34",
+   "Mailing_Address": "5236 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE SC 29680",
+   "Name1": "TESTOWNER 13243F",
+   "OBJECTID": 4,
+   "Property_Address": null,
+   "TMS": "148-00-00-103"
+  },
+  {
+   "Deed_Book": "1928",
+   "Deed_Page": "188",
+   "Mailing_Address": "3928 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE SC 29681",
+   "Name1": "TESTOWNER F2D847",
+   "OBJECTID": 5,
+   "Property_Address": null,
+   "TMS": "148-00-00-016"
+  },
+  {
+   "Deed_Book": "1153",
+   "Deed_Page": "88",
+   "Mailing_Address": "1136 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE SC 29681",
+   "Name1": "TESTOWNER C027F2",
+   "OBJECTID": 6,
+   "Property_Address": null,
+   "TMS": "148-00-00-009"
+  },
+  {
+   "Deed_Book": "1999",
+   "Deed_Page": "209",
+   "Mailing_Address": "2122 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE S C 29681",
+   "Name1": "TESTOWNER 08A861",
+   "OBJECTID": 7,
+   "Property_Address": "2592 TEST ST",
+   "TMS": "148-00-00-027"
+  },
+  {
+   "Deed_Book": "1639",
+   "Deed_Page": "88",
+   "Mailing_Address": "4242 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 59ADAC",
+   "OBJECTID": 8,
+   "Property_Address": "8765 TEST ST",
+   "TMS": "148-00-00-079"
+  },
+  {
+   "Deed_Book": "1992",
+   "Deed_Page": "235",
+   "Mailing_Address": "4242 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER D3CB63",
+   "OBJECTID": 9,
+   "Property_Address": null,
+   "TMS": "148-00-00-078"
+  },
+  {
+   "Deed_Book": "1648",
+   "Deed_Page": "42",
+   "Mailing_Address": "1672 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER CEA8C4",
+   "OBJECTID": 10,
+   "Property_Address": "2323 TEST ST",
+   "TMS": "181-00-00-147"
+  },
+  {
+   "Deed_Book": "1224",
+   "Deed_Page": "181",
+   "Mailing_Address": "4079 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER F7848C",
+   "OBJECTID": 11,
+   "Property_Address": null,
+   "TMS": "181-00-00-148"
+  },
+  {
+   "Deed_Book": "1583",
+   "Deed_Page": "56",
+   "Mailing_Address": "1388 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER D02D1D",
+   "OBJECTID": 12,
+   "Property_Address": "3204 TEST ST",
+   "TMS": "148-00-00-080"
+  },
+  {
+   "Deed_Book": "1697",
+   "Deed_Page": "224",
+   "Mailing_Address": "2885 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE SC 29681",
+   "Name1": "TESTOWNER F40994",
+   "OBJECTID": 13,
+   "Property_Address": "1485 TEST ST",
+   "TMS": "148-00-00-011"
+  },
+  {
+   "Deed_Book": "1484",
+   "Deed_Page": "208",
+   "Mailing_Address": "5132 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN S C 29644",
+   "Name1": "TESTOWNER 31CC80",
+   "OBJECTID": 14,
+   "Property_Address": "5050 TEST ST",
+   "TMS": "148-00-00-077"
+  },
+  {
+   "Deed_Book": "1819",
+   "Deed_Page": "148",
+   "Mailing_Address": "1593 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER D6D56B",
+   "OBJECTID": 15,
+   "Property_Address": "5276 TEST ST",
+   "TMS": "148-00-00-081"
+  },
+  {
+   "Deed_Book": "1702",
+   "Deed_Page": "160",
+   "Mailing_Address": "3674 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER ACF13A",
+   "OBJECTID": 18,
+   "Property_Address": "6018 TEST ST",
+   "TMS": "148-00-00-048"
+  },
+  {
+   "Deed_Book": "1228",
+   "Deed_Page": "291",
+   "Mailing_Address": "1023 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE S C 29681",
+   "Name1": "TESTOWNER ACDC79",
+   "OBJECTID": 19,
+   "Property_Address": "4296 TEST ST",
+   "TMS": "148-00-00-041"
+  },
+  {
+   "Deed_Book": "",
+   "Deed_Page": "",
+   "Mailing_Address": "7132 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 5CBAD8",
+   "OBJECTID": 21,
+   "Property_Address": "1292 TEST ST",
+   "TMS": "148-00-00-076"
+  },
+  {
+   "Deed_Book": "1104",
+   "Deed_Page": "71",
+   "Mailing_Address": "7849 TEST ST",
+   "Mailing_City_State_ZIP": "MAULDIN SC 29662",
+   "Name1": "TESTOWNER B5D9A5",
+   "OBJECTID": 22,
+   "Property_Address": null,
+   "TMS": "148-00-00-082"
+  },
+  {
+   "Deed_Book": "297",
+   "Deed_Page": "246",
+   "Mailing_Address": "528 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN S C 29644",
+   "Name1": "TESTOWNER AA91A8",
+   "OBJECTID": 23,
+   "Property_Address": "5674 TEST ST",
+   "TMS": "148-00-00-045"
+  },
+  {
+   "Deed_Book": "1906",
+   "Deed_Page": "72",
+   "Mailing_Address": "1603 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 4270A1",
+   "OBJECTID": 25,
+   "Property_Address": "3805 TEST ST",
+   "TMS": "148-00-00-084"
+  },
+  {
+   "Deed_Book": "1815",
+   "Deed_Page": "45",
+   "Mailing_Address": "5467 TEST ST",
+   "Mailing_City_State_ZIP": "SIMPSONVILLE SC 29681",
+   "Name1": "TESTOWNER 544201",
+   "OBJECTID": 26,
+   "Property_Address": "6841 TEST ST",
+   "TMS": "148-00-00-010"
+  },
+  {
+   "Deed_Book": "1702",
+   "Deed_Page": "29",
+   "Mailing_Address": "7511 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 6D9FE4",
+   "OBJECTID": 27,
+   "Property_Address": "1487 TEST ST",
+   "TMS": "148-00-00-031"
+  },
+  {
+   "Deed_Book": "1653",
+   "Deed_Page": "200",
+   "Mailing_Address": "2638 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 2EF074",
+   "OBJECTID": 28,
+   "Property_Address": "5166 TEST ST",
+   "TMS": "148-00-00-074"
+  },
+  {
+   "Deed_Book": "1966",
+   "Deed_Page": "176",
+   "Mailing_Address": "6053 TEST ST",
+   "Mailing_City_State_ZIP": "FOUNTAIN INN SC 29644",
+   "Name1": "TESTOWNER 8BA16C",
+   "OBJECTID": 29,
+   "Property_Address": "1204 TEST ST",
+   "TMS": "148-00-00-072"
+  }
+ ],
+ "layer": "https://www.laurenscountygis.org/arcgis/rest/services/Pebble/LaurensCountyDataAug2025/MapServer/4",
+ "where": "1=1"
+}
