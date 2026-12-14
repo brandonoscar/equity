@@ -23,7 +23,9 @@ under the eight questions:
   7 net             parcel value (basis, tax year), senior debt, equity behind the lien, the
                     DRAFT collect grade
   8 alternatives    other judgments against the same debtor record, other parcels by the
-                    debtor's name, business roles
+                    debtor's name, business roles, and the asset roll-up: every obligor's
+                    parcels by name (each counted once) and deeds out after the judgment with
+                    the value and open mortgages on the transfer date
 
 Output: data/derived/claim_packages/<ref>.json and .md, the .md with a file-note template
 (git-ignored: a package names real parties).
@@ -42,7 +44,17 @@ from typing import Any
 import duckdb
 
 from equity.collect import judgment_sheet
-from equity.search import _doc_table, _has, _rows, judgments_from, names_by_party, show
+from equity.forensic import _same_name
+from equity.search import (
+    _doc_table,
+    _equity_rows,
+    _has,
+    _in,
+    _rows,
+    judgments_from,
+    names_by_party,
+    show,
+)
 
 OUT = Path("data/derived/claim_packages")
 PACKAGE_VERSION = "1"
@@ -110,6 +122,146 @@ def _other_judgments(con: duckdb.DuckDBPyConnection, ref: str,
         FROM {judgments_from(con)} WHERE debtor_ref = ? AND judgment_ref <> ?
         GROUP BY ALL ORDER BY recorded_on NULLS LAST, judgment_ref"""  # noqa: S608
     return _rows(con, sql, [debtor_ref, ref])
+
+
+MORTGAGES = ("MORTGAGE", "DEED_OF_TRUST")
+
+
+def _value_on(con: duckdb.DuckDBPyConnection, uid: str, on: date) -> dict[str, Any] | None:
+    """The parcel's value for the latest tax year up to the date's year, from the current
+    values (parcel_values) or the superseded ones (value_history), current first on a tie;
+    None when no value is loaded for those years."""
+    rows = _rows(con, """
+        SELECT source_id, tax_year, appraised_total, assessed_value FROM (
+            SELECT source_id, tax_year, appraised_total, assessed_value, 0 AS ord
+            FROM parcel_values WHERE parcel_uid = ?
+            UNION ALL
+            SELECT source_id, tax_year, appraised_total, assessed_value, 1
+            FROM value_history WHERE parcel_uid = ?)
+        WHERE tax_year <= ? AND coalesce(appraised_total, assessed_value) IS NOT NULL
+        ORDER BY tax_year DESC, ord, source_id LIMIT 1""", [uid, uid, on.year])  # fmt: skip
+    if not rows:
+        return None
+    r = rows[0]
+    appraised = r["appraised_total"] is not None
+    value = r["appraised_total"] if appraised else r["assessed_value"]
+    return {"source_id": r["source_id"], "tax_year": r["tax_year"],
+            "basis": "appraised" if appraised else "assessed", "value": value}  # fmt: skip
+
+
+def _open_mortgages_on(con: duckdb.DuckDBPyConnection, uid: str, on: date) -> dict[str, Any]:
+    """Mortgages recorded against the parcel by a date with no release recorded by then;
+    covered is False when the parcel's county has no mortgage records loaded."""
+    covered = con.execute(f"""
+        SELECT 1 FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE left(x.parcel_uid, 5) = left(?, 5) AND i.doc_type IN {_in(MORTGAGES)}
+        LIMIT 1""", [uid]).fetchone() is not None  # noqa: S608  # fmt: skip
+    rows = _rows(con, f"""
+        SELECT i.source_id || ':' || i.instrument_uid AS ref, i.recorded_on, i.amount
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid = ? AND i.doc_type IN {_in(MORTGAGES)} AND i.recorded_on <= ?
+          AND NOT EXISTS (
+              SELECT 1 FROM instrument_refs r JOIN instruments ri
+                ON ri.source_id = r.source_id AND ri.instrument_uid = r.from_uid
+              WHERE r.source_id = i.source_id AND r.to_uid = i.instrument_uid
+                AND r.ref_type = 'releases' AND ri.recorded_on <= ?)
+        ORDER BY i.recorded_on, ref""", [uid, on, on])  # noqa: S608  # fmt: skip
+    known = sum(float(r["amount"]) for r in rows if r["amount"] is not None)
+    return {"covered": covered, "mortgages": rows, "principal_known": known,
+            "without_amount": sum(r["amount"] is None for r in rows)}  # fmt: skip
+
+
+def asset_rollup(
+    con: duckdb.DuckDBPyConnection,
+    obligors: list[dict[str, Any]],
+    state: str | None,
+    debt_on: date | None,
+) -> dict[str, Any]:
+    """Every obligor's assets by name, each parcel counted once: parcels owned now by records
+    with the obligor's exact name_key in the state, and deeds out by those records after the
+    judgment's date with the value in force and the mortgages open on the transfer date. Name
+    only: a lead, never a finding that the record is the obligor."""
+    owned: dict[str, dict[str, Any]] = {}
+    transfers: list[dict[str, Any]] = []
+    skipped: list[str] = []
+    for o in obligors:
+        row = con.execute("SELECT name_key(?)", [o.get("name") or ""]).fetchone()
+        key = str(row[0]) if row and row[0] else ""
+        if not state or len(key.split()) < 2:
+            skipped.append(o["ref"])
+            continue
+        records = set(_same_name(con, key, state))
+        ids = {p for _s, p in records}
+        if not ids:
+            continue
+        own = _rows(con, f"SELECT source_id, party_id, parcel_uid FROM owners "  # noqa: S608
+                         f"WHERE party_id IN {_in(ids)} ORDER BY parcel_uid", [])  # fmt: skip
+        for r in own:
+            if (r["source_id"], r["party_id"]) not in records:
+                continue
+            p = owned.setdefault(r["parcel_uid"], {"parcel_uid": r["parcel_uid"],
+                                                   "obligors": [], "owner_refs": []})  # fmt: skip
+            if o["ref"] not in p["obligors"]:
+                p["obligors"].append(o["ref"])
+            p["owner_refs"].append(f"{r['source_id']}:{r['party_id']}")
+        if debt_on is None:
+            continue
+        deeds = _rows(con, f"""
+            SELECT ip.source_id, ip.party_id, i.instrument_uid, i.recorded_on, i.consideration,
+                   (SELECT list(DISTINCT x.parcel_uid ORDER BY x.parcel_uid)
+                      FROM instrument_parcels x WHERE x.source_id = i.source_id
+                       AND x.instrument_uid = i.instrument_uid) AS parcels
+            FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
+            WHERE ip.party_id IN {_in(ids)} AND ip.role = 'grantor' AND i.doc_type = 'DEED'
+              AND i.recorded_on > ?
+            ORDER BY i.recorded_on, i.instrument_uid""", [debt_on])  # noqa: S608  # fmt: skip
+        for d in deeds:
+            if (d["source_id"], d["party_id"]) not in records:
+                continue
+            for uid in d["parcels"] or [None]:
+                v = _value_on(con, uid, d["recorded_on"]) if uid else None
+                m = _open_mortgages_on(con, uid, d["recorded_on"]) if uid else None
+                closed = v is None or m is None or not m["covered"] or m["without_amount"]
+                equity = None if closed else v["value"] - m["principal_known"]  # type: ignore[index]
+                transfers.append({
+                    "obligor": o["ref"], "deed": f"{d['source_id']}:{d['instrument_uid']}",
+                    "recorded_on": d["recorded_on"],
+                    "days_after_judgment": (d["recorded_on"] - debt_on).days,
+                    "consideration": d["consideration"], "parcel_uid": uid,
+                    "value_at_transfer": v, "open_mortgages_at_transfer": m,
+                    "equity_at_transfer": equity})  # fmt: skip
+    eq = _equity_rows(con, set(owned))
+    today = date(9999, 12, 31)
+    for uid, p in owned.items():
+        e = eq.get(uid)
+        v = _value_on(con, uid, today)
+        p["value"] = v["value"] if v else None
+        p["value_basis"] = v["basis"] if v else None
+        p["tax_year"] = v["tax_year"] if v else None
+        p["equity_est"] = e.get("equity_est") if e else None
+        p["owner_refs"] = sorted(set(p["owner_refs"]))
+    parcels = sorted(owned.values(), key=lambda p: p["parcel_uid"])
+    seen: set[tuple[str, str | None]] = set()
+    once = []
+    for t in transfers:  # one row per deed and parcel, whichever obligor it came through
+        if (t["deed"], t["parcel_uid"]) not in seen:
+            seen.add((t["deed"], t["parcel_uid"]))
+            once.append(t)
+    return {
+        "basis": "same name_key in the state as an obligor (lead, not identity)",
+        "owned": parcels,
+        "owned_count": len(parcels),
+        "owned_value_known": sum(float(p["value"]) for p in parcels if p["value"] is not None),
+        "owned_without_value": sum(p["value"] is None for p in parcels),
+        "owned_equity_known": sum(
+            float(p["equity_est"]) for p in parcels if p["equity_est"] is not None
+        ),
+        "owned_equity_unknown": sum(p["equity_est"] is None for p in parcels),
+        "transferred_after_judgment": once,
+        "obligors_not_searched": skipped,
+        "note": "each parcel and each deed is counted once across obligors; values are the "
+        "latest loaded (appraised, else assessed), not adjusted",
+    }
 
 
 def package(
@@ -270,6 +422,7 @@ def package(
             "other_judgments_same_debtor_record": others,
             "owned_parcels_by_name": flags.get("owned_parcels"),
             "business_roles": [] if entity is None else entity.businesses,
+            "asset_rollup": asset_rollup(con, obligors, r.get("state"), r["recorded_on"]),
         },
     }
     return {"package_version": PACKAGE_VERSION, "as_of": as_of.isoformat(),
@@ -350,6 +503,17 @@ def markdown(p: dict[str, Any]) -> str:
     lines.append(f"- Parcels owned by the debtor's name: {alt['owned_parcels_by_name']}")
     lines += [
         f"- Business role: {x.get('name') or x.get('ref') or x}" for x in alt["business_roles"]
+    ]
+    roll = alt["asset_rollup"]
+    lines += ["", f"Assets by obligor name ({roll['basis']}): {roll['owned_count']} parcels, "
+              f"{_money(roll['owned_value_known'])} value known, "
+              f"{_money(roll['owned_equity_known'])} equity known "
+              f"({roll['owned_equity_unknown']} parcels equity unknown)."]  # fmt: skip
+    lines += [
+        f"- Deed `{t['deed']}` {t['recorded_on']} ({t['days_after_judgment']} days after), "
+        f"{t['parcel_uid'] or 'no parcel'}: equity at transfer "
+        f"{_money(t['equity_at_transfer'])}"
+        for t in roll["transferred_after_judgment"]
     ]
     lines += ["", "## File note", "", "- Holder:", "- Obligors:", "- Collateral and priority:",
               "- Open explanations (from 6):", "- Next request:", ""]  # fmt: skip
