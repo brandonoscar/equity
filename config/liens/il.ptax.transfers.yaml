@@ -21,6 +21,13 @@ uid: declaration_id
 doc_type: DEED
 doc_type_raw: Illinois transfer declaration (PTAX-203)
 consideration: line_11_full_consideration
+# Lines 15 and 10b/10d/10e as instrument_fact rows (V0041), stored only when line 15 is above
+# 0.00 or the box is checked: no row means the declaration left it at 0.00 or unchecked.
+facts:
+  outstanding_mortgage: {field: line_15_outstanding_mortgage, omit: [0]}
+  related_party_sale: {field: line_10b_sale_between_related, omit: [false]}
+  court_ordered_sale: {field: line_10d_court_ordered_sale, omit: [false]}
+  sale_in_lieu_of_foreclosure: {field: line_10e_sale_in_lieu_of, omit: [false]}
 county_name_field: line_1_county
 # Declarations with two or more buyers or sellers list the others in two companion datasets
 # (data.illinois.gov dwt7-rycp 'PTAX-203 Additional Buyers', 1,274,547 rows; rzbz-mw8b

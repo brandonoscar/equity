@@ -164,8 +164,11 @@ Config keys:
   consideration       deeds and sales: field holding the price paid (instrument consideration)
   facts               {fact: field}: published status facts kept as instrument_fact rows (V0029),
                       one per fact the row fills (the first filled row of the lien in content
-                      order); fact is one of VOCABULARIES[instrument_fact.fact]. Money facts
-                      (FACT_MONEY) are stored as value_num, the rest as value_text, as given
+                      order); fact is one of VOCABULARIES[instrument_fact.fact]. Numeric facts
+                      (FACT_NUMBER) are stored as value_num, the rest as value_text, as given.
+                      {fact: {field, omit: [values]}} writes no row when the value is one of
+                      omit (text compared case-blind, numbers by value): an unchecked box or a
+                      0.00 line on a declaration, so no row means the source left it unset
   surplus             a list of money left over from forced sales and held for claimants:
                       {sale_type, holder, winning_bid (optional field)}: each row is also a
                       forced_sale (sale_uid = the instrument uid, status held, surplus_amount =
@@ -376,6 +379,9 @@ def load_lien_config(path: Path) -> LienConfig:
     unknown = set(data.get("facts") or {}) - set(VOCABULARIES[("instrument_fact", "fact")])
     if unknown:
         raise LienConfigError(f"{path.name}: unknown facts {sorted(unknown)}")
+    for fact, spec in (data.get("facts") or {}).items():
+        if isinstance(spec, dict) and (not spec.get("field") or set(spec) - {"field", "omit"}):
+            raise LienConfigError(f"{path.name}: fact {fact} needs a field (and only omit)")
     surplus = data.get("surplus")
     if surplus is not None and (
         surplus.get("sale_type") not in VOCABULARIES[("forced_sale", "sale_type")]
@@ -385,7 +391,10 @@ def load_lien_config(path: Path) -> LienConfig:
     return LienConfig(data)
 
 
-FACT_MONEY = frozenset({"penalty_imposed", "paid_amount"})  # instrument_fact.value_num
+# instrument_fact.value_num: dollars, and the parcel count of a sale
+FACT_NUMBER = frozenset(
+    {"penalty_imposed", "paid_amount", "outstanding_mortgage", "parcels_in_sale"}
+)
 
 
 def _text(value: Any) -> str | None:
@@ -1717,17 +1726,23 @@ class LienAdapter(Adapter):
         self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
     ) -> Iterator[NormalizedRow]:
         """instrument_fact rows for config `facts`, from the first row that fills each field."""
-        for fact, field in sorted((self.config.get("facts") or {}).items()):
+        for fact, spec in sorted((self.config.get("facts") or {}).items()):
+            field = spec["field"] if isinstance(spec, dict) else spec
+            omit = (spec.get("omit") or []) if isinstance(spec, dict) else []
             for r in rows:
-                if fact in FACT_MONEY:
+                if fact in FACT_NUMBER:
                     num = _amount(r.get(field)) if _text(r.get(field)) else None
                     if num is None:
                         continue
+                    if any(_amount(o) == num for o in omit):
+                        break
                     value: dict[str, Any] = {"value_num": num, "value_text": None}
                 else:
                     text = _text(r.get(field))
                     if text is None:
                         continue
+                    if text.casefold() in {str(o).casefold() for o in omit}:
+                        break
                     value = {"value_num": None, "value_text": text}
                 yield ctx.fact("instrument_fact", instrument_uid=uid, fact=fact,
                                value_date=None, source_field=field, **value)  # fmt: skip

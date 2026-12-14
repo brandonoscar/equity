@@ -11,7 +11,7 @@ county_fips: "32003"
 # the document. Loaded as DEED instruments (grantor = seller, grantee = buyer) on
 # 32003-<APN>. No Clark County owner layer is configured yet (config/counties/32003.yaml).
 # OR_BK '00000000' / '99999999' placeholders are not dates and those rows are skipped.
-# TODO(Brandon): QSRC_CD (sale qualification source code) is not decoded.
+# TODO(Brandon): QSRC_CD (sale qualification source code) is not decoded; kept as given.
 api: arcgis
 layer_url: https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/AOSales_New/FeatureServer/0
 order_by: [ObjectId2]
@@ -25,6 +25,8 @@ uid: [OR_BK, OR_PG, PARCEL]
 doc_type: DEED
 doc_type_raw: Clark County assessor sale
 consideration: PRICE
+# what the source says about the sale, as instrument_fact rows (V0041)
+facts: {sale_validity: QSRC_CD}   # qualification source code, not decoded
 parties:
   - role: grantor
     name: GRANTOR

@@ -424,6 +424,15 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "paid_amount",
         "compliance_status",
         "charge_description",
+        # V0041: what a sales file or transfer declaration says about the sale.
+        "sale_qualified",
+        "sale_validity",
+        "parcels_in_sale",
+        "multi_parcel_sale",
+        "outstanding_mortgage",
+        "related_party_sale",
+        "court_ordered_sale",
+        "sale_in_lieu_of_foreclosure",
     ),
     # V0037: where a parcel's point came from (adapters/parcel_location.py).
     ("parcel_geometry", "location_method"): LOCATION_METHODS,
