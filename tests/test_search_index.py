@@ -1033,6 +1033,32 @@ def test_priority_stack_positions_tax_delinquency_share_and_csv(
     assert rows[2].split(",")[6:9] == ["3", "i1", "JUDGMENT_LIEN"]
 
 
+def test_priority_stack_lists_each_mortgages_assignment_chain(
+    forensic: duckdb.DuckDBPyConnection,
+) -> None:
+    from equity.forensic import priority_stack
+
+    d = "oh.cuyahoga.liens"
+    forensic.execute("""INSERT INTO instruments VALUES
+        (?, 'a1', 'ASSIGNMENT', 'ASGN', DATE '2021-01-10', NULL, NULL),
+        (?, 'a2', 'ASSIGNMENT', 'ASGN', DATE '2022-05-01', NULL, NULL)""", [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_refs VALUES (?, 'a2', 'm0', 'assigns'), "
+                     "(?, 'a1', 'm0', 'assigns')", [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES (?, 'b1', 'TESTBANK ONE NA', 'org', name_key('TESTBANK ONE NA')), "
+                     "(?, 'b2', 'TESTBANK TWO NA', 'org', name_key('TESTBANK TWO NA'))",
+                     [d, d])  # fmt: skip
+    forensic.execute("INSERT INTO instrument_parties VALUES (?, 'a1', 'b1', 'assignor'), "
+                     "(?, 'a1', 'b2', 'assignee'), (?, 'a2', 'b2', 'assignor')",
+                     [d, d, d])  # fmt: skip
+    docs = {x["instrument_uid"]: x for x in priority_stack(forensic, "39049-010-1")["encumbrances"]}
+    assert [(a["instrument_uid"], a["assignors"], a["assignees"])
+            for a in docs["m0"]["assignments"]] == [
+        ("a1", ["TESTBANK ONE NA"], ["TESTBANK TWO NA"]),
+        ("a2", ["TESTBANK TWO NA"], [])]  # fmt: skip
+    assert docs["m2"]["assignments"] == []
+
+
 def test_transfer_badges_and_entity_ring(
     forensic: duckdb.DuckDBPyConnection, tmp_path: Path
 ) -> None:
@@ -1186,3 +1212,31 @@ def test_judgment_creditor_government_pattern() -> None:
 
     assert gov("Harris County taxing units") and gov("COUNTY OF TESTVILLE")
     assert not gov("TESTOWNER CREDIT LLC") and not gov("STATE FARM TESTOWNER")
+
+
+def test_title_report_of_a_parcel(forensic: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
+    from datetime import date
+
+    from equity import title_report
+
+    r = title_report.report(forensic, "39049-010-1", date(2026, 12, 1))
+    assert r is not None
+    assert [(d["ref"], d["grantors"], d["grantees"], d["held_to"]) for d in r["chain"]] == [
+        ("oh.cuyahoga.liens:dd1", ["SMITH, JOHN A"], ["ACME HOLDINGS LLC"], None)
+    ]
+    assert r["vesting"]["on_as_of"]["last_deed"]["instrument_uid"] == "dd1"
+    assert [e["instrument_uid"] for e in r["encumbrances"]] == ["m0", "i1", "m2"]
+    # SMITH, JOHN A granted the parcel away on 2025-09-01; i1 (2025-06-01) is before that.
+    # As owner of record (snapshot) the holding's dates are not in the records.
+    assert {(j["holder"], j["via"], j["judgment_ref"], j["period"])
+            for j in r["judgments_by_holder"]} == {
+        ("SMITH, JOHN A", "oh.cuyahoga.liens:dd1", "oh.cuyahoga.liens:i1",
+         "before the holding ended (start unknown)"),
+        ("SMITH, JOHN A", "oh.franklin.parcels:o1", "oh.cuyahoga.liens:i1",
+         "holding dates unknown")}  # fmt: skip
+    assert r["gaps"] == ["documents recorded after each source's last load, and in sources "
+                         "not loaded, are not in this report"]  # fmt: skip
+    md = title_report.write(r, tmp_path).read_text()
+    assert md.startswith("# Title report: 39049-010-1")
+    assert "| 2025-09-01 | `oh.cuyahoga.liens:dd1` QUIT CLAIM DEED |" in md
+    assert title_report.report(forensic, "no-such-parcel") is None

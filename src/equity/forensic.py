@@ -202,6 +202,36 @@ def org_records(
 # -- (1) lien priority stack ------------------------------------------------------------------
 
 
+def _assignment_chains(con: duckdb.DuckDBPyConnection, docs: list[dict[str, Any]]) -> None:
+    """Each document's assignments, oldest first: the recorded documents that cite it as
+    assigned (instrument_refs assigns), with their assignors and assignees as printed. An
+    assignment with no assignee of record lists none."""
+    refs = _rows(con, f"""
+        SELECT r.source_id, r.to_uid, r.from_uid, i.recorded_on FROM instrument_refs r
+        LEFT JOIN instruments i ON i.source_id = r.source_id AND i.instrument_uid = r.from_uid
+        WHERE r.ref_type = 'assigns' AND r.from_uid IS NOT NULL
+          AND r.to_uid IN {_in(d["instrument_uid"] for d in docs)}
+        ORDER BY i.recorded_on NULLS LAST, r.from_uid""", [])  # noqa: S608  # fmt: skip
+    roles = _rows(con, f"""
+        SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
+        WHERE role IN ('assignor', 'assignee')
+          AND instrument_uid IN {_in(r["from_uid"] for r in refs)}""", [])  # noqa: S608  # fmt: skip
+    who = names_by_party(con, {(r["source_id"], r["party_id"]) for r in roles})
+
+    def named(src: str, uid: str, role: str) -> list[str]:
+        return sorted({who[(r["source_id"], r["party_id"])] for r in roles
+                       if (r["source_id"], r["instrument_uid"], r["role"]) == (src, uid, role)
+                       and (r["source_id"], r["party_id"]) in who})  # fmt: skip
+
+    for d in docs:
+        d["assignments"] = [
+            {"instrument_uid": r["from_uid"], "recorded_on": r["recorded_on"],
+             "assignors": named(r["source_id"], r["from_uid"], "assignor"),
+             "assignees": named(r["source_id"], r["from_uid"], "assignee")}
+            for r in refs if (r["source_id"], r["to_uid"]) == (d["source_id"], d["instrument_uid"])
+        ]  # fmt: skip
+
+
 def priority_stack(
     con: duckdb.DuckDBPyConnection, parcel: str, lien: str | None = None
 ) -> dict[str, Any]:
@@ -231,6 +261,7 @@ def priority_stack(
             and (r["source_id"], r["party_id"]) in who
         )
         d["parties"] = [p for p, _role in sorted(d["parties"], key=lambda x: (x[1], x[0]))]
+    _assignment_chains(con, docs)
     value = con.execute("""
         SELECT max(coalesce(appraised_total, assessed_value)), max(tax_year)
         FROM parcel_values WHERE parcel_uid = ?""", [parcel]).fetchone()  # fmt: skip

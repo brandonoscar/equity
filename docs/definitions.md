@@ -59,6 +59,12 @@ kinds").
 | `no_release_found` | no release matched, and releases are loaded for the lien's county for its whole life (`record_coverage`; interim rule in `matching/lien_status.py`) |
 | `releases_not_loaded` | no release matched, and releases are not loaded for that county and period, so nothing can be said |
 
+Rows: each recorded mortgage per lot it names, and (version 3) each claim whose legal form is
+`court_judgment` per parcel its debtor is auto-matched to. For a judgment, `release_matched`
+means the claim is released or a statement of release is stored for it (`claim_events`), and
+`no_release_found` means its source states a release of some claim on or before this one's
+date (coverage by source, not county); otherwise `releases_not_loaded`.
+
 `release_problem` (yes/no): the matched release cites the lien but was recorded before it.
 `statutory_deadline` (date, may be empty) and `deadline_rule_ref`: the last day of the lien's
 life under the cited, owner-approved state rule. Empty when no rule is loaded.
@@ -387,9 +393,16 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
-| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0048) |
-| `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0048) |
-| `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0048) |
+| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
+| `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
+| `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
+| `deed_between_judgment_filings` | instrument × judgment | number | days from a judgment's recording in a county to a deed the debtor granted there before the judgment's next recording; no lapse period applied (V0044) |
+| `lien_recorded_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the debt's date; negative when the debt came later (V0044) |
+| `deed_days_before_petition` | instrument × case | number | a bankruptcy petition's filing date (name match, review) minus the recording date of a deed the debtor granted (V0044) |
+| `mers_named` | instrument | text | roles in which MERS (MORTGAGE ELECTRONIC REGISTRATION ...) is named on a mortgage or an assignment citing it (V0045) |
+| `assignment_names_assignee` | instrument × instrument | yes/no | whether an assignment citing the mortgage names a party as assignee (V0045) |
+| `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
+| `lis_pendens_names_prior_holder` | instrument × instrument | number | days from an earlier lien or mortgage on the same parcel to a lis pendens naming its creditor, lender or assignee (other than the debtor it was matched through); rule_id ends with the earlier instrument's doc type (V0046) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 
@@ -427,9 +440,10 @@ each computation in full). Points the one-line definitions above leave open:
 - **Residential** and **name order** (for surnames) come from written code tables per
   source, `config/derived_facts.yaml`; a source not listed gives no rows for those facts.
 - **as_of** is the latest recording or entry date among the run's debts, deeds and mortgages.
-- **Not computed yet**, for want of data: `parcel_acquired_days_after_judgment_recorded`
-  (the debtor's deed into the parcel: the Florida indexes that record Citrus judgments carry no
-  parcel id), the four sale and surplus facts (no forced
+- `parcel_acquired_days_after_judgment_recorded` needs a deed source and a judgment recording
+  in the same county (judgment_lien_filing); the Florida indexes that record Citrus judgments
+  carry no parcel id, so those runs give no rows.
+- **Not computed yet**, for want of data: the four sale and surplus facts (no forced
   sales or surplus claims loaded) and `index_document_mismatch` (no document images).
 - **Not defined yet:** per-parcel building facts (building count, total and largest footprint,
   height). They need parcel polygons to join `building_footprint` centroids to, and no adapter
