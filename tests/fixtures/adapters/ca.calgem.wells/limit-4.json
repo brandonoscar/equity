@@ -1,0 +1,88 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API": "0403300003",
+    "CountyName": "Lake",
+    "FieldName": null,
+    "LeaseName": "TESTOWNER 03EDC8",
+    "OBJECTID": 1,
+    "OperatorCode": "11838",
+    "OperatorName": "TESTOWNER 965CAC",
+    "SpudDate": null,
+    "WellNumber": "1",
+    "WellStatus": "Idle",
+    "WellType": "DG",
+    "WellTypeLabel": "Dry Gas"
+   },
+   "geometry": {
+    "x": -122.8331064,
+    "y": 38.976698
+   }
+  },
+  {
+   "attributes": {
+    "API": "0402120521",
+    "CountyName": "Glenn",
+    "FieldName": "Afton Gas",
+    "LeaseName": "TESTOWNER 34C4A5",
+    "OBJECTID": 2,
+    "OperatorCode": "C8720",
+    "OperatorName": "TESTOWNER B702BD INC",
+    "SpudDate": "02/17/1988",
+    "WellNumber": "2-1",
+    "WellStatus": "Idle",
+    "WellType": "DG",
+    "WellTypeLabel": "Dry Gas"
+   },
+   "geometry": {
+    "x": -121.9463024,
+    "y": 39.4491628
+   }
+  },
+  {
+   "attributes": {
+    "API": "0402120723",
+    "CountyName": "Glenn",
+    "FieldName": "Afton Gas",
+    "LeaseName": "TESTOWNER 760EB1",
+    "OBJECTID": 3,
+    "OperatorCode": "R4085",
+    "OperatorName": "TESTOWNER 564EB9 INC",
+    "SpudDate": "12/07/1999",
+    "WellNumber": "3-1",
+    "WellStatus": "Idle",
+    "WellType": "DG",
+    "WellTypeLabel": "Dry Gas"
+   },
+   "geometry": {
+    "x": -121.9519024,
+    "y": 39.4406446
+   }
+  },
+  {
+   "attributes": {
+    "API": "0402120734",
+    "CountyName": "Glenn",
+    "FieldName": "Afton Gas",
+    "LeaseName": "TESTOWNER 76537E",
+    "OBJECTID": 4,
+    "OperatorCode": "R4085",
+    "OperatorName": "TESTOWNER 564EB9 INC",
+    "SpudDate": "05/13/2000",
+    "WellNumber": "3-3",
+    "WellStatus": "Idle",
+    "WellType": "DG",
+    "WellTypeLabel": "Dry Gas"
+   },
+   "geometry": {
+    "x": -121.9612865,
+    "y": 39.4471792
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 3857,
+ "layer_url": "https://gis.conservation.ca.gov/server/rest/services/WellSTAR/Wells/MapServer/0",
+ "where": "1=1"
+}

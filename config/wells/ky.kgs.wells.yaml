@@ -1,0 +1,35 @@
+source_id: ky.kgs.wells
+state: KY
+title: Ky KGS Oil and Gas Wells (ArcGIS Online, owner Kentucky_DGI), layer 0
+publisher: Kentucky Geological Survey (University of Kentucky), hosted by the Commonwealth's Division of Geographic Information
+# 154,908 wells on 2026-12-11, keyed by the KGS record number. Org_Farm (the farm or lease
+# name, usually the landowner's) and Org_Oper (the original operator, often a person) are
+# pseudonymized in fixtures. kgs.uky.edu's own map server disallows query strings in
+# robots.txt and is not read.
+layers:
+  - {key: wells, url: "https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/KGS_Oil_Gas_Wells/FeatureServer/0"}
+oid_field: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+window: 25000
+min_interval_s: 1.0
+uid: KGS_Recno
+fields:
+  api: API
+  permit_number: KGS_Permit
+  lease_name: Org_Farm
+  well_number: Org_WellNo
+  operator_name: Org_Oper
+  well_type_code: Org_WClass
+  status: Org_Result
+  completion_date: Cmpl_Date
+  plug_date: Plug_Date
+  total_depth_ft: TD
+county: {name: County}
+pii: [Org_Farm]
+operator_fields: [Org_Oper]
+terms:
+  url: https://services3.arcgis.com/ghsX9CKghMvyYjBU/arcgis/rest/services/KGS_Oil_Gas_Wells/FeatureServer
+  summary: "Commonwealth of Kentucky Division of Geographic Information public hosted feature service 'Ky KGS Oil and Gas Wells' (owner Kentucky_DGI), no login, free. licenseInfo is a limitation of liability only; no use or redistribution restriction. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

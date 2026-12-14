@@ -37,6 +37,12 @@ from equity.adapters.federal.dol_whd import DOLWageHourCases
 from equity.adapters.federal.ecf_rss import NDWVBankruptcyRSS, NDWVDistrictRSS, court_adapters
 from equity.adapters.federal.eia import EIA860
 from equity.adapters.federal.epa_echo import EPAJudicialCases
+from equity.adapters.federal.epa_sites import (
+    EchoFacilities,
+    EpaCimcBrownfields,
+    EpaNplBoundaries,
+    EpaNplSites,
+)
 from equity.adapters.federal.fcc_uls import FCC_ULS_ADAPTERS
 from equity.adapters.federal.fda import FDADrugEstablishments
 from equity.adapters.federal.fdic import FDICInstitutions, FDICLocations
@@ -46,6 +52,7 @@ from equity.adapters.federal.fhfa_hpi import FhfaHpiTract, FhfaHpiZip5
 from equity.adapters.federal.fjc_idb import FJCCivilJudgments
 from equity.adapters.federal.fjc_idb_direct import FJCDirectCivilJudgments
 from equity.adapters.federal.fmcsa import FMCSACarrierCensus
+from equity.adapters.federal.fws_nwi import FwsNwi
 from equity.adapters.federal.hhs_oig import HHSOIGExclusions
 from equity.adapters.federal.hud_fmr import HudFmr, HudSafmr
 from equity.adapters.federal.hud_reo import HudFhaReo
@@ -56,6 +63,7 @@ from equity.adapters.federal.msha import MSHAAssessedPenalties, MSHAMines
 from equity.adapters.federal.ncua import NCUACreditUnions
 from equity.adapters.federal.ofac import OFACSDN, OFACConsolidated
 from equity.adapters.federal.overture_buildings import OvertureBuildings
+from equity.adapters.federal.qoz_2018 import Qoz2018
 from equity.adapters.federal.sba_chargeoffs import SBAChargeOffs
 from equity.adapters.federal.sba_loans import SBA7a504Loans, SBAPPPLoans
 from equity.adapters.federal.sba_ppp import SBAPPPChargeOffs
@@ -63,7 +71,8 @@ from equity.adapters.federal.sec_edgar import SECFormD, SECInsiders
 from equity.adapters.federal.sec_iapd import SECInvestmentAdvisers
 from equity.adapters.federal.sec_submissions import SECSubmissions
 from equity.adapters.federal.senate_lda import LDAClients, LDALobbyists, LDARegistrants
-from equity.adapters.federal.tiger_tracts import TigerTracts
+from equity.adapters.federal.tiger_tracts import TigerTracts, TigerTracts2010
+from equity.adapters.federal.tract_rel import TractRelationship2020
 from equity.adapters.federal.usaspending import USASpendingRecipients
 from equity.adapters.fl.citrus_civil import CitrusCivil
 from equity.adapters.fl.dor_rolls import FL_DOR_ROLLS
@@ -148,6 +157,7 @@ from equity.adapters.vendor_payments import all_vendor_payment_adapters
 from equity.adapters.voter_files import BoulderCountyVoterFile, NorthCarolinaVoterFile
 from equity.adapters.vt_probate_calendars import VermontProbateCalendars
 from equity.adapters.vt_pttr_archive import VermontTransferArchive
+from equity.adapters.wells import all_well_adapters
 from equity.adapters.wv.delinquent import WVDelinquentProperties
 from equity.adapters.wv.parcelweb import MonongaliaParcelWeb
 from equity.adapters.wv.statewide_parcels import WVStatewideParcels
@@ -166,6 +176,7 @@ _ALL: tuple[type[Adapter], ...] = (
     *all_csv_parcel_adapters(),
     *all_zoning_adapters(),
     *all_lien_adapters(),
+    *all_well_adapters(),
     *all_deed_adapters(),
     LocalZoningAdapter,
     NJMunicipalCodeLinks,
@@ -253,6 +264,14 @@ _ALL: tuple[type[Adapter], ...] = (
     HudSafmr,
     LscEvictions,
     TigerTracts,
+    TigerTracts2010,
+    TractRelationship2020,
+    Qoz2018,
+    EpaNplSites,
+    EpaNplBoundaries,
+    EpaCimcBrownfields,
+    EchoFacilities,
+    FwsNwi,
     SBAChargeOffs,
     SBAPPPChargeOffs,
     SBAPPPLoans,
