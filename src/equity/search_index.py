@@ -165,6 +165,11 @@ CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
 CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
     tax_year INTEGER, appraised_land DECIMAL(14,2), appraised_bldg DECIMAL(14,2),
     tax_class VARCHAR);
+-- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
+-- V0041): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
+-- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
+CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid VARCHAR,
+    fact VARCHAR, value_num DECIMAL(14,2), value_text VARCHAR, source_field VARCHAR);
 """
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
@@ -482,7 +487,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("docket_entries", "case_uid"), ("bankruptcies", "case_uid"),
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
-             ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"))  # fmt: skip
+             ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
+             ("instrument_facts", "instrument_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -933,6 +939,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                     ("appraised_land", "appraised_bldg", "tax_class")),
     "business_addresses": ("business", ("source_id", "sos_id", "principal_address_id",
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
+    "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
+                         "value_text", "source_field"), ()),
 }  # fmt: skip
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",

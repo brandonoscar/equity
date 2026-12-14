@@ -797,6 +797,14 @@ def show_parcel(
     roles = _rows(con, f"""
         SELECT source_id, instrument_uid, party_id, role FROM {_doc_table(con)}
         WHERE instrument_uid IN {_in(iids)}""", []) if iids else []  # noqa: S608  # fmt: skip
+    facts: dict[tuple[str, str], dict[str, Any]] = {}
+    if iids and _has(con, "instrument_facts"):  # a sale's flags, a declaration's lines
+        for f in _rows(con, f"""
+            SELECT source_id, instrument_uid, fact, value_num, value_text
+            FROM instrument_facts WHERE instrument_uid IN {_in(iids)}
+            ORDER BY fact""", []):  # noqa: S608  # fmt: skip
+            v = f["value_text"] if f["value_text"] is not None else f["value_num"]
+            facts.setdefault((f["source_id"], f["instrument_uid"]), {})[f["fact"]] = v
     who = names_by_party(con, [(r["source_id"], r["party_id"]) for r in owner_rows + roles])
     owners = sorted(({"parcel_uid": o["parcel_uid"], "source_id": o["source_id"],
                       "ref": f"{o['source_id']}:{o['party_id']}",
@@ -828,6 +836,9 @@ def show_parcel(
                 or str(d.get("doc_type_raw") or "").endswith("(satisfied)"),
                 "parties": [] if d["source_id"] in hidden else parties.get(key, []),
                 "restricted": d["source_id"] in hidden,
+                # as the source gives them; a declared outstanding mortgage is shown, never
+                # netted from equity (only recorded open mortgages are)
+                "facts": facts.get(key, {}),
             }
         )
     docs.sort(key=lambda d: (d["recorded_on"] is None, -(d["recorded_on"].toordinal())

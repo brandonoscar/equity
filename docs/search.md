@@ -213,6 +213,7 @@ only that table, and never re-indexes the core tables.
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
+| `instrument_facts` | what a source publishes about a document beyond its columns, as given: a sale's qualified flag, validity code and parcel count; an Illinois PTAX-203 declaration's outstanding mortgage and related-party, court-ordered and in-lieu-of-foreclosure boxes; an administrative judgment's status (`docs/definitions.md`) | `--parcel` (each document's `facts`); a declared mortgage is never netted from equity |
 | `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
 | `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |

@@ -31,6 +31,7 @@ source record (never merged); identity between parties comes only from evidenced
 | `owner_history` | superseded owner snapshots: party_id, parcel_uid, observed_on, superseded_at | parcel_uid |
 | `value_history` | every assessment year per parcel | parcel_uid |
 | `instrument_refs` | from_uid -> to_uid, ref_type (releases, satisfies_judgment, assigns...) | to_uid |
+| `instrument_facts` | instrument_uid, fact, value_num, value_text, source_field (sale flags, PTAX lines; `docs/definitions.md`) | instrument_uid |
 | `parcel_equity` | value, mortgages, open_mortgages, open_principal, equity_est (recorder counties only) | parcel_uid |
 | `m_matches`, `m_debtor_summary`, `m_people`, `m_person_of`, `m_bankruptcy_flags`, `m_transfer_flags`, `m_mortgage_status` | the matcher's output per state (`state` column) | (none) |
 | `nicknames` | word -> alt (equivalent given names) | (none) |
@@ -54,8 +55,9 @@ Street')` -> `'12 MAIN ST'`, `soundex('SMYTHE')` -> `'S530'`, `name_flag('CITY O
 - Two steps beat one big join: fetch the keys first, then look them up with a literal list.
 - Always `LIMIT` exploratory queries; aggregate before joining two big sides (a common name
   multiplies rows).
-- doc_type vocabulary: `src/equity/schema/migrations/V0004__instruments.sql`. Debts are
-  JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, LIS_PENDENS, MECHANICS_LIEN,
+- doc_type vocabulary: `DOC_TYPES` in `src/equity/schema/enums.py` (V0004, widened by later
+  migrations; V0040 added NOTICE_OF_DEFAULT, NOTICE_OF_SALE, ASSIGNMENT_OF_RENTS,
+  EASEMENT). Debts are JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, LIS_PENDENS, MECHANICS_LIEN,
   STATUTORY_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, COURT_ORDER; the owing side has role
   debtor, borrower or grantor.
 
