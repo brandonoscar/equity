@@ -1,0 +1,30 @@
+source_id: la.nola.code_abatements
+state: LA
+county_fips: "22071"   # Orleans Parish
+# City of New Orleans Code Enforcement "Code Enforcement - Abatements" (data.nola.gov
+# xv8z-gn8b, 7,240 cases on 2026-12-11): cases that entered the abatement stage (demolition or
+# lot clearing by the City after a guilty judgment) with the case number and id, address,
+# judgment, the latest event (e.g. Judgment Recordation), status, stage and the filed,
+# entered-abatement and closed dates. OTHER instruments naming the property by address, in
+# no match run; la.nola.code_hearing_judgments carries the judgment amounts.
+portal: https://data.nola.gov
+dataset: xv8z-gn8b
+order_by: [caseid]
+select: [caseno, address, o_c, judgment, eventname, status, exitreason, datefiled,
+         dateclosed, dateenteredabatement, stage, caseid]
+date_field: datefiled
+single_partition: true
+uid: caseid
+doc_type: OTHER
+doc_type_raw: {field: stage}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city_const: NEW ORLEANS, state_const: LA}
+extra_pii: [address]
+terms:
+  url: https://data.nola.gov/d/xv8z-gn8b
+  summary: "City of New Orleans open data (Socrata, data.nola.gov), Code Enforcement, free, no login; no license field on the dataset (views API read 2026-12-11). data.nola.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

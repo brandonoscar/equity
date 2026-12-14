@@ -278,6 +278,23 @@ categories:
           - '*.dbi_violations'
           - '*.npd_violations'
           - '*.building_scofflaws'
+          - '*.code_compliance_cases'
+          - '*.code_abatements'
+          - '*.lot_abatement_cases'
+          - '*.property_standards_violations'
+          - '*.property_maintenance_violations'
+          - '*.substandard_structure_violations'
+          - '*.housing_code_violations'
+          - '*.repeat_offender_violations'
+          - '*.dob_violations'
+          - '*_vacate_orders'
+          - '*_vacate_list'
+          - '*_relocation_charges'
+          - '*.hpd_aep_buildings'
+          - '*.demolition_orders'
+          - '*.demolition_pipeline'
+          - '*.completed_demolitions'
+          - '*.demolished_dangerous_buildings'
       - rule: tax_delinquency_listing
         kind: tax_delinquency_listed
         feeds: [wv.statewide.delinquent]

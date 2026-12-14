@@ -1,0 +1,30 @@
+source_id: tx.plano.property_standards_violations
+state: TX
+county_fips: "48085"   # Collin County (most of Plano; the Denton County part is matched by address)
+# City of Plano Neighborhood Services "Property Standards Violations" (ArcGIS Server table
+# OpenData/NeighborhoodServices_PropertyViolations/0, 238,399 violations observed 2000-10 to 2026-12 on 2026-12-11): one row per
+# violation with the site address, violation type, date observed, property type
+# (residential, multi-family, commercial) and status. The table has no case number, so a
+# violation is keyed by its address, type and date. OTHER instruments naming the cited
+# building by address, in no match run.
+api: arcgis
+layer_url: https://maps.planogis.org/arcgiswad/rest/services/OpenData/NeighborhoodServices_PropertyViolations/FeatureServer/0
+order_by: [ObjectID]
+select: [ObjectID, SITE_ADDR, VIOLATION_TYPE, DATE_OBSERVED, PROPERTY_TYPE, VIOLATION_STATUS]
+date_field: DATE_OBSERVED
+partition: year
+first_year: 2000
+uid: [SITE_ADDR, VIOLATION_TYPE, DATE_OBSERVED]
+doc_type: OTHER
+doc_type_raw: {field: VIOLATION_TYPE}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: SITE_ADDR, city_const: PLANO, state_const: TX}
+extra_pii: [SITE_ADDR]
+terms:
+  url: https://maps.planogis.org/arcgiswad/rest/services/OpenData/NeighborhoodServices_PropertyViolations/FeatureServer
+  summary: "City of Plano GIS open data (ArcGIS Server, OpenData folder), public, free, no login; no license or terms published on the service (read 2026-12-11). maps.planogis.org robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
