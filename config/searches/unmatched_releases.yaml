@@ -1,0 +1,18 @@
+# The buyer's "unmatched releases" list (docs/definitions.md "Searches"): recorded releases
+# that the run matched to no lien, with what each cites. A release citing an instrument that
+# is not loaded points at a lien outside the loaded records; one citing nothing could not be
+# tied by its parties. Nothing here says the release is good or bad.
+name: unmatched_releases
+description: Recorded releases matched to no lien, with the instrument each cites
+requires: [derived_fact]
+params:
+  cites: ''   # '' for all, or one of cites_none, cites_loaded, cites_unloaded
+sql: |
+  SELECT subject_id AS release_uid,
+         regexp_extract(rule_id, '[^.]+$') AS cites,
+         related_id AS cited_uid,
+         CAST(citations AS VARCHAR) AS citations, as_of
+  FROM derived_fact
+  WHERE fact = 'release_matches_no_lien' AND value_bool
+    AND ($cites = '' OR regexp_extract(rule_id, '[^.]+$') = $cites)
+  ORDER BY cites, release_uid, cited_uid

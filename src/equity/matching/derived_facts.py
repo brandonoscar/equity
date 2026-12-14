@@ -193,6 +193,12 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name, itself included
   instrument_unmatched       per debt instrument: yes when no instrument_parcel row and no
                              match (any rule, any decision) ties it to a parcel
+  release_matches_no_lien    per RELEASE instrument of the run's debt and mortgage sources
+                             that is the matched release of no lien_status row and of no debt
+                             (instrument_ref releases, claim events): yes, one row per
+                             instrument it cites (related, when it cites one); rule_id ends
+                             with cites_none, cites_loaded (the cited instrument is in the
+                             run's sources) or cites_unloaded. Matched releases get no row
 
 Not computed yet, for want of data (see NOT_YET).
 
@@ -776,6 +782,32 @@ SELECT DISTINCT 'derived_facts.mortgage_later_instrument' AS rule_id,
 FROM m_ref r
 WHERE r.ref_type IN ({ref_types}) AND r.from_uid IS NOT NULL
   AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE legal_form = 'recorded_mortgage');
+"""
+
+# Recorded releases that close nothing the run knows: no lien_status row (mortgage or judgment)
+# and no debt (df_release) names them as the matched release. What each cites, if anything,
+# says whether the lien it releases is outside the loaded records.
+RELEASE_UNMATCHED_SQL = """
+CREATE OR REPLACE TEMP TABLE df_rel AS
+SELECT DISTINCT instrument_uid AS release_uid FROM ({insts})
+WHERE doc_type = 'RELEASE' AND instrument_uid IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_rel_cites AS
+SELECT DISTINCT from_uid AS release_uid, to_uid FROM ({refs})
+WHERE ref_type = 'releases' AND to_uid IS NOT NULL
+  AND from_uid IN (SELECT release_uid FROM df_rel);
+INSERT INTO df_rows BY NAME
+SELECT 'derived_facts.release_matches_no_lien.'
+       || CASE WHEN c.to_uid IS NULL THEN 'cites_none'
+               WHEN c.to_uid IN (SELECT instrument_uid FROM ({insts})) THEN 'cites_loaded'
+               ELSE 'cites_unloaded' END AS rule_id,
+       'instrument' AS subject_kind, r.release_uid AS subject_id,
+       CASE WHEN c.to_uid IS NOT NULL THEN 'instrument' END AS related_kind,
+       c.to_uid AS related_id, 'release_matches_no_lien' AS fact, true AS value_bool,
+       CASE WHEN c.to_uid IS NULL THEN [r.release_uid]
+            ELSE [r.release_uid, c.to_uid] END AS citations
+FROM df_rel r LEFT JOIN df_rel_cites c USING (release_uid)
+WHERE r.release_uid NOT IN (SELECT release_uid FROM df_release WHERE release_uid IS NOT NULL)
+  AND r.release_uid NOT IN ({matched});
 """
 
 # A lis pendens on a parcel and the earlier lien or mortgage on the same parcel whose holder
@@ -1481,6 +1513,21 @@ def _max_date(con: duckdb.DuckDBPyConnection, tables: list[tuple[str, str]]) -> 
     return best
 
 
+def _release_unmatched(con: duckdb.DuckDBPyConnection, mortgages: bool) -> None:
+    insts = "SELECT instrument_uid, doc_type FROM d_inst"
+    refs = "SELECT from_uid, to_uid, ref_type FROM d_ref"
+    if mortgages:
+        insts += " UNION ALL SELECT instrument_uid, doc_type FROM m_inst"
+        if _table_exists(con, "m_ref"):
+            refs += " UNION ALL SELECT from_uid, to_uid, ref_type FROM m_ref"
+    matched = (
+        "SELECT release_uid FROM lien_status WHERE release_uid IS NOT NULL"
+        if _table_exists(con, "lien_status")
+        else "SELECT NULL::VARCHAR WHERE false"
+    )
+    con.execute(RELEASE_UNMATCHED_SQL.format(insts=insts, refs=refs, matched=matched))
+
+
 def compute(
     con: duckdb.DuckDBPyConnection,
     lake: Path,
@@ -1544,6 +1591,7 @@ def compute(
         con.execute(DEBTOR_AS_CREDITOR_SQL.format(lenders=lenders, restricted=restricted))
         lp_mortgages = LP_MORTGAGE_SQL if mortgages and _table_exists(con, "m_ref") else ""
         con.execute(LIS_PENDENS_HOLDER_SQL.format(mortgages=lp_mortgages))
+    _release_unmatched(con, mortgages)
     if deeds:
         stop = ", ".join(f"'{w}'" for w in STOP)
         con.execute(SURNAME_MACRO.format(stop=stop))
