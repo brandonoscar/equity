@@ -1,5 +1,5 @@
 """Recorded judgments linked to their court case by the case number the recorder's index
-prints: instrument_case rows (V0040), written beside each recorder source's instruments.
+prints: instrument_case rows (V0042), written beside each recorder source's instruments.
 
     uv run python -m equity.case_links run                         # every source configured
     uv run python -m equity.case_links run --source fl.hillsborough.or

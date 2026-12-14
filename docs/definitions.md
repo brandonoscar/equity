@@ -204,7 +204,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
 
-### Recorded judgment ↔ court case (`instrument_case`; V0040)
+### Recorded judgment ↔ court case (`instrument_case`; V0042)
 
 | Column | Definition |
 |---|---|
