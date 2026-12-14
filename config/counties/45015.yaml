@@ -6,6 +6,7 @@ state: SC
 # deed book/page.
 layer_url: https://gis.berkeleycountysc.gov/arcgis/rest/services/internet/MapServer/4
 order_by: OBJECTID_1
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "015"}

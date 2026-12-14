@@ -1,0 +1,35 @@
+source_id: co.statewide.last_sale
+state: CO
+# Colorado OIT "Colorado Public Parcels" (the layer co.statewide.parcels reads: the 44 of 64
+# counties that share their parcels publicly; 2,599,954 rows, 1,414,187 with a saleDate on
+# 2026-12-10): each parcel's last sale as its county assessor sends it to OIT: saleDate
+# ('M/D/YYYY' text) and salePrice (text, dollars). Colorado requires a real property transfer
+# declaration (TD-1000) with each deed over $500, so assessors hold the price. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration, linked to <county>-<parcel_id>: the co.statewide.parcels key, its county read
+# from countyFips through that layer's own code_map (county_from: some counties send '001',
+# others '37'). Year windows are LIKE '%/<year>' on the text date (config/deeds).
+# TODO(Brandon): salePrice is as each assessor sends it (some counties send 0 or blank for
+# non-qualified sales); loaded as printed, 0 or blank = no consideration.
+api: arcgis
+layer_url: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, countyFips, parcel_id, saleDate, salePrice]
+date_field: saleDate
+date_format: {saleDate: mdy}
+partition: year
+first_year: 1850
+uid: [countyFips, parcel_id, saleDate]
+doc_type: DEED
+doc_type_raw: Colorado assessor last sale (OIT public parcels)
+consideration: salePrice
+county_from: co.statewide.parcels
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_id}   # = co.statewide.parcels parcel_id
+use_restrictions: [attribution_required, no_resale]
+terms:
+  url: https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/info/iteminfo
+  summary: "Colorado OIT GIS composite of the counties that chose 'Public' sharing (the co.statewide.parcels layer), free, no login, token or fee. Published terms: 'Resale of this data is strictly forbidden. Commercial use of the data is allowed so long as the State of Colorado is attributed in relevant application documentation' (suggested statement: 'State of Colorado Public parcels were accessed on [DATE] from https://gis.colorado.gov/public/rest/services/Address_and_Parcel'); use at one's own risk, no warranty. gis.colorado.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

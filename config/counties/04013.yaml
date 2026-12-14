@@ -5,6 +5,7 @@ state: AZ
 # parcel gap in AZ (the ADWR county copies stop short of Maricopa owners with values).
 layer_url: https://gis.mcassessor.maricopa.gov/arcgis/rest/services/Parcels/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "013"}

@@ -1,0 +1,28 @@
+source_id: oh.holmes.last_sale
+state: OH
+county_fips: "39075"
+# Holmes County OH parcel layer (the layer oh.holmes.parcels reads; 28,902 rows, 28,548 with
+# Sales_Date on 2026-12-10): each parcel's latest sale as the layer carries it.
+# Conveyance_Number is the auditor's conveyance number (0, 999 and 9999 on some rows);
+# Is_Valid_Sale (Y/N) is kept as doc_type_raw. No seller or buyer is published. One DEED
+# instrument per parcel and sale date, no parties, the price as consideration (0 or blank =
+# none), linked to 39075-<Parcel_Number>: the oh.holmes.parcels key.
+api: arcgis
+layer_url: https://services6.arcgis.com/JuJ3otBHQoYlrmJI/arcgis/rest/services/parcels_cama/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Parcel_Number, Sales_Date, Sales_Amount, Conveyance_Number, Sales_Count, Is_Valid_Sale]
+date_field: Sales_Date
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [Parcel_Number, Sales_Date]
+doc_type: DEED
+doc_type_raw: {field: Is_Valid_Sale}
+consideration: Sales_Amount
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: Parcel_Number, county_fips: "39075"}   # = oh.holmes.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=77665034e8f8480b9bb34a0367fa3de6
+  summary: "Holmes County GIS ArcGIS Online org (urlKey HolmesGIS) item 'parcels_cama' (owner HCAdmin1; accessInformation 'Holmes County GIS'; 'Parcel layer joined with CAMA data'), public hosted feature service, no login, token or fee. Item licenseInfo (read 2026-11-24): visual display only, no warranty, no liability, 'please check with County staff for updated Information'; no resale, redistribution or mailing-list clause. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

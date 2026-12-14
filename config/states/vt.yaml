@@ -3,6 +3,7 @@ state: VT
 # VCGI statewide standardized parcels joined to the Vermont Tax Dept. Grand List (via SPAN).
 layer_url: https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_OPENDATA_Cadastral_VTPARCELS_poly_standardized_parcels_SP_v1/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

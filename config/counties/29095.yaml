@@ -6,6 +6,7 @@ state: MO
 # same CAMA table without geometry. PARCEL_ADDRESS = situs (not mapped).
 layer_url: https://services3.arcgis.com/4LOAHoFXfea6Y3Et/ArcGIS/rest/services/Parcel_Information/FeatureServer/1
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "095"}

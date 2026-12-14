@@ -1,0 +1,31 @@
+source_id: wa.thurston.last_sale
+state: WA
+county_fips: "53067"
+# Thurston County WA parcel layer (the layer wa.thurston.parcels reads; 131,382 rows, 82,564
+# with SALE_DATE on 2026-12-10): each parcel's latest sale as the layer carries it. SALE_DATE
+# is MM/DD/YYYY text (blank on the rest), SELLER_NAM the seller; SALE_VRFY (the sale
+# verification code) is kept as doc_type_raw. No deed reference. One DEED instrument per parcel
+# and sale date, the price as consideration (0 or blank = none), linked to 53067-<PARCEL_NO>:
+# the wa.thurston.parcels key.
+api: arcgis
+layer_url: https://tconline.co.thurston.wa.us/server/rest/services/Common_Layers/Parcels/FeatureServer/4
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_NO, SALE_DATE, SALE_PRICE, SALE_VRFY, SELLER_NAM]
+date_field: SALE_DATE
+date_format: {SALE_DATE: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCEL_NO, SALE_DATE]
+doc_type: DEED
+doc_type_raw: {field: SALE_VRFY}
+consideration: SALE_PRICE
+parties:
+  - {role: grantor, name: SELLER_NAM}
+parcel: {kind: pin, field: PARCEL_NO, county_fips: "53067"}   # = wa.thurston.parcels parcel_id
+use_restrictions: [no_commercial_name_address_lists, no_redistribution]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=4ca0091703b345f8a72f68a4d173d9be
+  summary: "Thurston GeoData Center item 'Thurston Parcels' (accessInformation 'Thurston County Assessors Office'), public FeatureServer, no login, token or fee. Item licenseInfo, the county Terms of Use (read 2026-11-24): 'limited, revocable license to use, reproduce and redistribute the Data', but 'Users are not authorized to license, re-license, assign, release publish, transfer, sell or otherwise make available any portion of these Data ... to a third party in any format revealing Thurston County as the source' (recorded as no_redistribution), and 'RCW 42.56.070(9) prohibits the release of lists of individuals for commercial purposes ... the Data may not be used to generate sales lead information ... of property owners which (i) include complete mailing address' (recorded as no_commercial_name_address_lists). tconline.co.thurston.wa.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

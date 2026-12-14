@@ -1,0 +1,31 @@
+source_id: ne.statewide.last_sale
+state: NE
+# Nebraska OCIO statewide parcels (the layer ne.statewide.parcels reads; 1,154,898 rows,
+# 824,607 with a Sales_Date and 559,414 with Sales_Value > 0 on 2026-12-10): each parcel's
+# latest sale from the county assessor's CAMA extract: Sales_Date (date), Sales_Value
+# (dollars; Nebraska requires a Real Estate Transfer Statement, Form 521, with each deed) and
+# Sale_Useability (the assessor's usability code, blank in most counties). No seller or buyer
+# is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration and the usability code in doc_type_raw, linked to <County_ID>-<Parcel_ID>:
+# the ne.statewide.parcels key (county_from reads County_ID, a 3-digit FIPS, as that layer
+# does).
+api: arcgis
+layer_url: https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, County_ID, Parcel_ID, Sales_Date, Sales_Value, Sale_Useability]
+date_field: Sales_Date
+partition: year
+first_year: 1900
+uid: [County_ID, Parcel_ID, Sales_Date]
+doc_type: DEED
+doc_type_raw: {field: Sale_Useability}
+consideration: Sales_Value
+county_from: ne.statewide.parcels
+parties: []   # the layer has no owner or party names
+parcel: {kind: pin, field: Parcel_ID}   # = ne.statewide.parcels parcel_id
+terms:
+  url: https://gis.ne.gov/portal/home/item.html?id=7075c70fd53449d58f26642852234b2d
+  summary: "Nebraska OCIO statewide parcel snapshot from county assessor shapefiles and CAMA data (the ne.statewide.parcels layer), free, no login, token or fee. Portal item licenseInfo: 'This information is for general use and analysis, but the authority of this information lies with the counties.' Credits: Nebraska County Assessors. No commercial-use, resale or mailing-list clause found. gis.ne.gov/robots.txt redirects to a 404 (no rules)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

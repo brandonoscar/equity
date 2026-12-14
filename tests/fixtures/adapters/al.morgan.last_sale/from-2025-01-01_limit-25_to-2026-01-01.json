@@ -1,0 +1,256 @@
+{
+ "layer": "https://al52portal.kcsgis.com/al52server/rest/services/Mapping/Morgan_Public_ISV/MapServer/132",
+ "rows": [
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-7919-1",
+   "LastSalesDate": 1756360800000,
+   "OBJECTID": 1,
+   "PID": "0308331014007000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 860000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-9731-1",
+   "LastSalesDate": 1760680800000,
+   "OBJECTID": 2,
+   "PID": "0207352002100000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 393000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-3260-1",
+   "LastSalesDate": 1744956000000,
+   "OBJECTID": 5,
+   "PID": "0207364001019000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 225000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-7866-1",
+   "LastSalesDate": 1755842400000,
+   "OBJECTID": 137,
+   "PID": "1203064000004078",
+   "Page1": "                   ",
+   "SoldTotalPrice": 177000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-9672-1",
+   "LastSalesDate": 1748844000000,
+   "OBJECTID": 176,
+   "PID": "0205220002054000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 234000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-6126-1",
+   "LastSalesDate": 1752040800000,
+   "OBJECTID": 177,
+   "PID": "0206244002010000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 88700.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-5316-1",
+   "LastSalesDate": 1749708000000,
+   "OBJECTID": 206,
+   "PID": "0308331010001000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 300000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-6086-1",
+   "LastSalesDate": 1752040800000,
+   "OBJECTID": 211,
+   "PID": "0207254005050000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 145000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-4827-1",
+   "LastSalesDate": 1749016800000,
+   "OBJECTID": 236,
+   "PID": "0305213004056000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 209900.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-2367-1",
+   "LastSalesDate": 1742277600000,
+   "OBJECTID": 253,
+   "PID": "0308284003021000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 259000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-8563-5",
+   "LastSalesDate": 1764050400000,
+   "OBJECTID": 264,
+   "PID": "0907260001022000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 250000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-8563-5",
+   "LastSalesDate": 1764050400000,
+   "OBJECTID": 265,
+   "PID": "0907260001022000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 250000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "706-940",
+   "LastSalesDate": 1757656800000,
+   "OBJECTID": 287,
+   "PID": "0207254002025000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 180000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-5075-1",
+   "LastSalesDate": 1749535200000,
+   "OBJECTID": 350,
+   "PID": "0309293002010000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 470250.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-8509-1",
+   "LastSalesDate": 1758002400000,
+   "OBJECTID": 360,
+   "PID": "0207253003048000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 375000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2026-7055-1",
+   "LastSalesDate": 1746079200000,
+   "OBJECTID": 378,
+   "PID": "1203061000063000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 187500.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-8693-1",
+   "LastSalesDate": 1758261600000,
+   "OBJECTID": 408,
+   "PID": "0207263001169000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 145000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-1973-1",
+   "LastSalesDate": 1741672800000,
+   "OBJECTID": 435,
+   "PID": "0309294001033002",
+   "Page1": "                   ",
+   "SoldTotalPrice": 445000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-1973-1",
+   "LastSalesDate": 1741672800000,
+   "OBJECTID": 436,
+   "PID": "0309294001033002",
+   "Page1": "                   ",
+   "SoldTotalPrice": 445000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "UNR-94276",
+   "LastSalesDate": 1752645600000,
+   "OBJECTID": 438,
+   "PID": "0207253003047000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 100000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-3764-1",
+   "LastSalesDate": 1746424800000,
+   "OBJECTID": 474,
+   "PID": "1301011003069001",
+   "Page1": "                   ",
+   "SoldTotalPrice": 430000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-5977-1",
+   "LastSalesDate": 1750917600000,
+   "OBJECTID": 476,
+   "PID": "0309303004036000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 193000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-8653-1",
+   "LastSalesDate": 1758261600000,
+   "OBJECTID": 521,
+   "PID": "0204200002026000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 5000.0,
+   "UseOnSales": 0
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-2474-1",
+   "LastSalesDate": 1743141600000,
+   "OBJECTID": 594,
+   "PID": "0207263004081000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 209000.0,
+   "UseOnSales": 1
+  },
+  {
+   "Book1": "                   ",
+   "LastDeed": "2025-8248-1",
+   "LastSalesDate": 1756360800000,
+   "OBJECTID": 623,
+   "PID": "0207254002009000",
+   "Page1": "                   ",
+   "SoldTotalPrice": 205000.0,
+   "UseOnSales": 1
+  }
+ ],
+ "where": "LastSalesDate >= DATE '2025-01-01' AND LastSalesDate < DATE '2026-01-01'"
+}

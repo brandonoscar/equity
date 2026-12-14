@@ -11,6 +11,7 @@ state: VA
 # docs/sources/blocked-alternatives.md lists.
 layer_url: https://portal.henrico.gov/mapping/rest/services/Layers/Tax_Parcels_and_CAMA_Data_External/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 5000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "087"}

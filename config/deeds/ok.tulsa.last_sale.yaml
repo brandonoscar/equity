@@ -1,0 +1,30 @@
+source_id: ok.tulsa.last_sale
+state: OK
+county_fips: "40143"
+# Tulsa County OK parcel layer (the layer ok.tulsa.parcels reads; 285,168 rows, 194,132 with
+# SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it. SaleDate and
+# DocumentDate are MM-DD-YYYY text, so the layer is read in object id windows; DeedType ('WD
+# S', 'GWD S', ...) is kept as doc_type_raw. No document number is published. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 40143-<ParcelNo>: the ok.tulsa.parcels key.
+api: arcgis
+layer_url: https://map11.incog.org/arcgis11wa/rest/services/Parcels_TulsaCo/FeatureServer/0
+where: "SaleDate > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNo, SaleDate, SalePrice, DocumentDate, SaleConfirmation, DeedType]
+date_field: SaleDate
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [ParcelNo, SaleDate]
+doc_type: DEED
+doc_type_raw: {field: DeedType}
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNo, county_fips: "40143"}   # = ok.tulsa.parcels parcel_id
+use_restrictions: [no_resale]
+terms:
+  url: https://map11.incog.org/arcgis11wa/rest/services/Parcels_TulsaCo/FeatureServer
+  summary: "INCOG regional GIS, 'Parcels_TulsaCo' FeatureServer (Query only), public, no token. Free, no login, 284,813 rows on 2026-11-18. Layer copyrightText: 'Tulsa County Assessor'; item licenseInfo and accessInformation empty; no use-constraint text found. Data originates with the Tulsa County Assessor, which also sells data, so no_resale is recorded conservatively. map11.incog.org /robots.txt answers 404 (allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-18
+  cost_model: free

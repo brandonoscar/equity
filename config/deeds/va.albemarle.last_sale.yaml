@@ -1,0 +1,27 @@
+source_id: va.albemarle.last_sale
+state: VA
+county_fips: "51003"
+# Albemarle County VA parcel layer (the layer va.albemarle.parcels reads; 51,036 rows, 51,034
+# with lastsaledate on 2026-12-10): each parcel's latest sale as the layer carries it. No deed
+# reference is published; 1899-12-30 marks no date (windows start in 1901). No seller or buyer
+# is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 51003-<parcelid>: the va.albemarle.parcels key.
+api: arcgis
+layer_url: https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer/0
+order_by: [u_id]
+select: [u_id, parcelid, lastsaledate, lastsaleprice]
+date_field: lastsaledate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [parcelid, lastsaledate]
+doc_type: DEED
+doc_type_raw: Albemarle County VA assessor last sale
+consideration: lastsaleprice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcelid, county_fips: "51003"}   # = va.albemarle.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=aa56c3e06a344f1c8a40b109dfbb4076
+  summary: "Albemarle County, VA ArcGIS org (urlKey albemarle, item owner AGOL_Data_Publisher) item 'Parcels', public hosted feature service, no login, token or fee; description: 'updated on a weekly basis', data last edited 2026-11-22. licenseInfo (read 2026-11-24): 'provided by Albemarle County for informational and general reference purposes. Users may view, download, and use the data for lawful purposes, subject to applicable laws, regulations, and County policies', no warranty; no resale, redistribution or mailing-list clause. services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

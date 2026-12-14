@@ -1,0 +1,206 @@
+{
+ "layer": "https://gis.berkeleycountysc.gov/arcgis/rest/services/internet/MapServer/4",
+ "rows": [
+  {
+   "DeedBook": "5130",
+   "DeedPage": "691",
+   "OBJECTID_1": 41,
+   "O_TMS": "0120000062",
+   "SaleDate": 1741305600000,
+   "SalePrice": 1.0
+  },
+  {
+   "DeedBook": "5250",
+   "DeedPage": "976",
+   "OBJECTID_1": 70,
+   "O_TMS": "0130001025",
+   "SaleDate": 1750723200000,
+   "SalePrice": 0.0
+  },
+  {
+   "DeedBook": "5102",
+   "DeedPage": "316",
+   "OBJECTID_1": 72,
+   "O_TMS": "0130001027",
+   "SaleDate": 1737936000000,
+   "SalePrice": 0.0
+  },
+  {
+   "DeedBook": "5102",
+   "DeedPage": "316",
+   "OBJECTID_1": 73,
+   "O_TMS": "0130001028",
+   "SaleDate": 1737936000000,
+   "SalePrice": 0.0
+  },
+  {
+   "DeedBook": "5129",
+   "DeedPage": "535",
+   "OBJECTID_1": 74,
+   "O_TMS": "0130001029",
+   "SaleDate": 1741219200000,
+   "SalePrice": 62155.0
+  },
+  {
+   "DeedBook": "5250",
+   "DeedPage": "976",
+   "OBJECTID_1": 75,
+   "O_TMS": "0130001030",
+   "SaleDate": 1750723200000,
+   "SalePrice": 0.0
+  },
+  {
+   "DeedBook": "5369",
+   "DeedPage": "424",
+   "OBJECTID_1": 101,
+   "O_TMS": "0130002026",
+   "SaleDate": 1758240000000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5107",
+   "DeedPage": "762",
+   "OBJECTID_1": 136,
+   "O_TMS": "0130002063",
+   "SaleDate": 1739318400000,
+   "SalePrice": 255000.0
+  },
+  {
+   "DeedBook": "5207",
+   "DeedPage": "103",
+   "OBJECTID_1": 137,
+   "O_TMS": "0130002064",
+   "SaleDate": 1747958400000,
+   "SalePrice": 0.0
+  },
+  {
+   "DeedBook": "5224",
+   "DeedPage": "432",
+   "OBJECTID_1": 142,
+   "O_TMS": "0130002069",
+   "SaleDate": 1749427200000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5224",
+   "DeedPage": "432",
+   "OBJECTID_1": 147,
+   "O_TMS": "0130002074",
+   "SaleDate": 1749427200000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5236",
+   "DeedPage": "276",
+   "OBJECTID_1": 156,
+   "O_TMS": "0130002082",
+   "SaleDate": 1750118400000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5369",
+   "DeedPage": "420",
+   "OBJECTID_1": 180,
+   "O_TMS": "0130002107",
+   "SaleDate": 1758240000000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5436",
+   "DeedPage": "951",
+   "OBJECTID_1": 193,
+   "O_TMS": "0130002123",
+   "SaleDate": 1761609600000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5115",
+   "DeedPage": "207",
+   "OBJECTID_1": 205,
+   "O_TMS": "0130002135",
+   "SaleDate": 1739836800000,
+   "SalePrice": 270000.0
+  },
+  {
+   "DeedBook": "5131",
+   "DeedPage": "843",
+   "OBJECTID_1": 222,
+   "O_TMS": "0130002153",
+   "SaleDate": 1741305600000,
+   "SalePrice": 5000.0
+  },
+  {
+   "DeedBook": "5385",
+   "DeedPage": "639",
+   "OBJECTID_1": 223,
+   "O_TMS": "0130002154",
+   "SaleDate": 1762905600000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5143",
+   "DeedPage": "314",
+   "OBJECTID_1": 247,
+   "O_TMS": "0130003024",
+   "SaleDate": 1742860800000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5143",
+   "DeedPage": "314",
+   "OBJECTID_1": 256,
+   "O_TMS": "0130003033",
+   "SaleDate": 1742860800000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5143",
+   "DeedPage": "314",
+   "OBJECTID_1": 279,
+   "O_TMS": "0130003057",
+   "SaleDate": 1742860800000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5143",
+   "DeedPage": "314",
+   "OBJECTID_1": 288,
+   "O_TMS": "0130003066",
+   "SaleDate": 1742860800000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5143",
+   "DeedPage": "314",
+   "OBJECTID_1": 289,
+   "O_TMS": "0130003067",
+   "SaleDate": 1742860800000,
+   "SalePrice": 5.0
+  },
+  {
+   "DeedBook": "5467",
+   "DeedPage": "732",
+   "OBJECTID_1": 308,
+   "O_TMS": "0130003086",
+   "SaleDate": 1764115200000,
+   "SalePrice": 10.0
+  },
+  {
+   "DeedBook": "5295",
+   "DeedPage": "531",
+   "OBJECTID_1": 310,
+   "O_TMS": "0130003088",
+   "SaleDate": 1755129600000,
+   "SalePrice": 10.0
+  },
+  {
+   "DeedBook": "5107",
+   "DeedPage": "827",
+   "OBJECTID_1": 341,
+   "O_TMS": "0140000007",
+   "SaleDate": 1739750400000,
+   "SalePrice": 16.0
+  }
+ ],
+ "where": "SaleDate >= DATE '2025-01-01' AND SaleDate < DATE '2026-01-01'"
+}

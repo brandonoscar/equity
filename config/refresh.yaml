@@ -4,7 +4,11 @@
 # registries: big, slow-changing, refreshed by hand). ut.utah.recorder_index is one of these:
 # one partition per recording day (a day list plus a detail page per kept entry, ~5 minutes a
 # day at one request a second), so a rebuild would fetch every day again; later days are added
-# by re-planning it by hand.
+# by re-planning it by hand. ky.fayette.recorder_index (one search POST per recording day) is
+# the same, and so is oh.hamilton.recorder_index (a form search and one or two grid pages a day,
+# about 4 seconds) with the other AcclaimWeb counties on the same platform adapter (sc.horry,
+# ms.desoto, fl.santa_rosa, fl.duval .recorder_index: about 10 seconds a day at one request
+# every 2 seconds).
 #
 # mode
 #   rebuild  re-plan from the adapter and rebuild every part (date windows pick up new years)
@@ -24,10 +28,23 @@ rules:
   - match: [or.sos.ucc]
     every_hours: 24
     mode: append
+  # Alaska Court System 'General Civil Cases Filed': the report holds the last seven days of
+  # filings and is overwritten nightly, so it is polled daily in append mode (each poll a new
+  # part, rows already stored dropped): no day is lost.
+  - match: [ak.courts.general_civil_filed]
+    every_hours: 24
+    mode: append
   # Polk County (IA) sheriff writs: the first load is the id-range backfill (~255k pages,
   # resumed part by part across runs); then a daily poll re-reads the sale lists and the
   # newest writs (ia/polk_sheriff.py), rows already stored dropped.
   - match: [ia.polk.sheriff_writs]
+    every_hours: 24
+    mode: append
+  # Fayette County (KY) Clerk Daily Notebook: the page lists only the current day's instruments,
+  # so it is polled daily in append mode (each poll a new part, rows already stored dropped).
+  # Poll after the clerk's afternoon update ("Last update: 02:56:30 PM" on 2026-12-10, unchanged
+  # at 7 pm ET). Past days are loaded by ky.fayette.recorder_index (the land-records search).
+  - match: [ky.fayette.recorder_daily_notebook]
     every_hours: 24
     mode: append
   # Sheriff and constable sales under a writ (court judgments being enforced): open notices
@@ -50,10 +67,23 @@ rules:
   - match: [in.grant.sheriff_sales, in.morgan.sheriff_sales, co.douglas.sheriff_sales]
     every_hours: 168
     mode: append
+  # Hamilton County (IN) judgment books: a weekly poll reads the PDFs uploaded or changed in
+  # the last poll_days days (config/sources.yaml); a rebuild would download every week since
+  # July 2015 again.
+  - match: [in.hamilton.judgment_dockets]
+    every_hours: 168
+    mode: append
+  # Phoenix eviction filings: the layer holds the courts' latest filing report and is
+  # replaced as it rolls forward, so it is polled weekly in append mode (rows already stored
+  # dropped) and no filing is lost.
+  - match: [az.phoenix.eviction_filings]
+    every_hours: 168
+    mode: append
   # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
-  # and Fresno County excess proceeds lists and King County WA excess funds lists: each page links the current proceeding's, year's or auction's list
-  # and drops or archives older ones, so they are polled weekly in append mode (one file per
-  # proceeding, year or auction, rows already stored dropped).
+  # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
+  # links the current proceeding's, year's or auction's list and drops or archives older ones,
+  # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
+  # already stored dropped).
   - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
             ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
             ca.fresno.excess_proceeds, wa.king.excess_proceeds]
@@ -108,6 +138,9 @@ rules:
             # sheriff and commissioner sale pages naming the judgment's parties
             ok.okcounties.sheriff_sales, ok.bryan.sheriff_sales, ky.jefferson.commissioner_sales,
             ia.county_sites.sheriff_sales, ia.johnson.sheriff_sales]
+    # Oregon State Sheriffs' Association notices: held until the owner rules on the site's
+    # terms (config/liens/or.ossa.sheriff_sales.yaml, terms_approved), so never scheduled.
+    exclude: [or.ossa.sheriff_sales]
     every_hours: 24
     mode: listing
     listing_table: instrument
@@ -134,6 +167,13 @@ rules:
     mode: rebuild
   # FHFA ZIP5 house price index: a new year is published once a year; check monthly.
   - match: [us.fhfa.hpi_zip5, us.fhfa.hpi_tract]
+    every_hours: 720
+    mode: rebuild
+  # Area-level facts (docs/sources/area-facts.md): HUD FMR / SAFMR change once a fiscal year
+  # (HUD's ArcGIS copy is updated around October), LSC's tracker about monthly; checked
+  # monthly. ACS 5-year: a new release each December (the adapter's YEAR is bumped by hand
+  # when it is out); TIGER tracts: a new vintage each year, tract lines change at a census.
+  - match: [us.hud.fmr, us.hud.safmr, us.lsc.evictions]
     every_hours: 720
     mode: rebuild
   # Federal Register realty / surplus / lease-sale notices: new ones most business days.
@@ -168,6 +208,33 @@ rules:
             pa.pittsburgh.pli_violation_citations, wa.clark.taxlot_sales]
     every_hours: 168
     mode: rebuild
+  # City and county code cases, vacancy registries, vacate and demolition orders (South,
+  # Southwest, Northeast and Midwest open data; data/code-violations-2), updated daily to
+  # monthly: read weekly. Current lists and rolling windows (Durham's open cases,
+  # Fayetteville's last 12 months, Louisville's last 30 days of site visits, Youngstown's open
+  # violations, Charlotte's orders to demolish, Detroit's demolition pipeline) are polled in
+  # append mode so a row that drops off the list stays in the lake.
+  - match: [nc.durham.code_violations, nc.fayetteville.code_enforcement,
+            ky.louisville.property_maintenance_violations, oh.youngstown.code_violations,
+            nc.charlotte.demolition_orders, mi.detroit.demolition_pipeline]
+    every_hours: 168
+    mode: append
+  - match: [nc.charlotte.code_enforcement_cases, nc.greensboro.code_compliance_cases,
+            az.scottsdale.code_violations, az.maricopa.code_violations,
+            ga.dekalb.code_enforcement, tn.nashville.property_standards_violations,
+            mi.detroit.completed_demolitions, md.baltimore_county.vacant_properties,
+            tx.plano.property_standards_violations,
+            tx.plano.substandard_structure_violations, al.montgomery.code_violations,
+            co.el_paso.code_violations, tx.fort_worth.code_violations,
+            wi.milwaukee.vacant_buildings, ny.nyc.hpd_vacate_orders,
+            ny.nyc.hpd_relocation_charges, ny.nyc.fdny_vacate_list, ny.nyc.hpd_aep_buildings,
+            ny.nyc.dob_violations, la.baton_rouge.condemnations, la.nola.code_abatements,
+            la.nola.lot_abatement_cases, tx.austin.code_cases,
+            tx.austin.repeat_offender_violations, md.montgomery.housing_code_violations,
+            mo.kansas_city.demolished_dangerous_buildings,
+            oh.cincinnati.vacant_foreclosed_registrations]
+    every_hours: 168
+    mode: rebuild
   # State licence lists republished whole on a schedule: Virginia DPOR regulant lists (every
   # 5 business days) and the California DRE licensee file (daily), read weekly.
   - match: ["va.dpor.*", ca.dre.licensees]
@@ -186,7 +253,10 @@ rules:
   # added each year): monthly.
   # Florida DOR rolls: preliminary in July, final in October and after the value adjustment
   # board; DOR keeps only the current version, so a monthly rebuild catches each one.
+  # New Jersey SR1A: the year-to-date file is replaced as counties report (the page said
+  # 'Last Updated 11/05/26' on 2026-12-10), so monthly.
   - match: [mo.kansas_city.npd_violations, il.cook.tax_exempt_parcels, fl.dor.nal, fl.dor.sdf,
+            nj.treasury.sr1a,
             fl.dor.nap, ca.alameda.latest_document, tx.dallas.cad_roll, tx.travis.cad_roll,
             tx.harris.cad_roll, ny.dtf.top100_individuals,
             ny.dtf.top100_businesses,
@@ -223,6 +293,7 @@ rules:
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
             "*_fines", "*lot_abatement", "*unpaid_bills", "*noncompliance", "*wage_watchlist",
             "*.wall", "*administrative_orders", "*hpd_litigation", "*evictions",
+            "ca.san_francisco.eviction_notices", "mo.st_louis_county.eviction_cases",
             "*foreclosures", "*.civil", "*.civil.cases", "*.garnishment", "*.ucc",
             "*final_orders", "il.cook.me_*", "ny.nyc.dof.past_due_charges"]
     exclude: ["*.parcels", "*.zoning", "*.business", "ny.nyc.acris.*", "us.fjc.*"]

@@ -4,6 +4,7 @@ state: PA
 # republished on PASDA ('Washington County Parcels 202611'). No value fields.
 layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/WashingtonCounty/MapServer/7
 order_by: OBJECTID       # the OID field (alias OBJECTID_1)
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "125"}

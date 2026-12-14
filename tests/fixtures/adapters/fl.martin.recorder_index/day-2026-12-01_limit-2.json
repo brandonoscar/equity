@@ -1,0 +1,922 @@
+{
+ "capped": false,
+ "columns": [
+  "number",
+  "eye",
+  "list",
+  "status",
+  "placeholder",
+  "directname",
+  "reversename",
+  "recorddate",
+  "documenttype",
+  "booktype",
+  "book",
+  "page",
+  "instrumentnumber",
+  "documentlinks",
+  "legal",
+  "lot",
+  "building",
+  "block",
+  "unit",
+  "subdivision",
+  "section",
+  "township",
+  "range",
+  "landlot",
+  "district",
+  "propertysection",
+  "docid",
+  "doclinks"
+ ],
+ "day": "2026-12-01",
+ "record_count": 2000,
+ "records_total": 191,
+ "rows": [
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587489",
+   "documenttype": "AFFIDAVIT",
+   "instrumentnumber": "3216290",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2972",
+   "parties": [
+    {
+     "name": "TESTOWNER 8BC534",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587490",
+   "documenttype": "NOTICE OF COMMENCEMENT",
+   "instrumentnumber": "3216291",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2973",
+   "parties": [
+    {
+     "name": "TESTOWNER F98D56",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER E9B14F",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 93DC40 LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587494",
+   "documenttype": "AFFIDAVIT",
+   "instrumentnumber": "3216292",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2974",
+   "parties": [
+    {
+     "name": "TESTOWNER 821C0B",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587502",
+   "documenttype": "DEED",
+   "instrumentnumber": "3216293",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2975",
+   "parties": [
+    {
+     "name": "TESTOWNER 80B93E LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C88EA3",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER A16A66",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587503",
+   "documenttype": "DEED",
+   "instrumentnumber": "3216294",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2977",
+   "parties": [
+    {
+     "name": "TESTOWNER 07F578 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER CE2835",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER EE4DCF",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587464",
+   "documenttype": "NOTICE OF COMMENCEMENT",
+   "instrumentnumber": "3216295",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2978",
+   "parties": [
+    {
+     "name": "TESTOWNER 599A51",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7B653D",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 3ED13F LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587453",
+   "documentlinks": [
+    "O 3239 / 2343"
+   ],
+   "documenttype": "SATISFACTION",
+   "instrumentnumber": "3216297",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2980",
+   "parties": [
+    {
+     "name": "TESTOWNER 794F87 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 65E5E0 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7694F6",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587575",
+   "documentlinks": [
+    "O 3073 / 1057",
+    "O 3083 / 352",
+    "O 3334 / 2651",
+    "O 3460 / 809"
+   ],
+   "documenttype": "SATISFACTION",
+   "instrumentnumber": "3216302",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2986",
+   "parties": [
+    {
+     "name": "TESTOWNER AF67F2 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER B36876 LLC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER A1A0E2 LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587459",
+   "documentlinks": [
+    "O 3565 / 1267"
+   ],
+   "documenttype": "PARTIAL RELEASE",
+   "instrumentnumber": "3216304",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2990",
+   "parties": [
+    {
+     "name": "TESTOWNER E56EE2 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BFACD4 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3603",
+   "booktype": "O",
+   "doc_id": "3587460",
+   "documentlinks": [
+    "O 3565 / 1250"
+   ],
+   "documenttype": "TERMINATION",
+   "instrumentnumber": "3216305",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "2992",
+   "parties": [
+    {
+     "name": "TESTOWNER BFACD4 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BFACD4 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587462",
+   "documenttype": "MORTGAGE",
+   "instrumentnumber": "3216307",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0001",
+   "parties": [
+    {
+     "name": "TESTOWNER FF86BF",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 6BF89C",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER B0C9BA LLC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 794F87 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587483",
+   "documenttype": "MORTGAGE",
+   "instrumentnumber": "3216311",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0032",
+   "parties": [
+    {
+     "name": "TESTOWNER 6D9786",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 011377",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587474",
+   "documentlinks": [
+    "O 3157 / 1010"
+   ],
+   "documenttype": "ASSIGNMENT",
+   "instrumentnumber": "3216317",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0068",
+   "parties": [
+    {
+     "name": "TESTOWNER 794F87 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER D640DA",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C0FD7F",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 665169",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 497D99",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587510",
+   "documentlinks": [
+    "O 3532 / 2154"
+   ],
+   "documenttype": "MODIFICATION",
+   "instrumentnumber": "3216319",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0070",
+   "parties": [
+    {
+     "name": "TESTOWNER 01A369 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BFFA39 LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587468",
+   "documentlinks": [
+    "O 3577 / 2012"
+   ],
+   "documenttype": "TERMINATION",
+   "instrumentnumber": "3216321",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0075",
+   "parties": [
+    {
+     "name": "TESTOWNER F2E23B INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 0AE4C3",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER F2E23B INC",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 0AE4C3",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587519",
+   "documentlinks": [
+    "O 3451 / 681"
+   ],
+   "documenttype": "FINANCING STATEMENT/UCC",
+   "instrumentnumber": "3216325",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0102",
+   "parties": [
+    {
+     "name": "TESTOWNER 096BAB",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 565502",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587513",
+   "documenttype": "POWER OF ATTORNEY",
+   "instrumentnumber": "3216329",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0112",
+   "parties": [
+    {
+     "name": "TESTOWNER 059EAC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER D4D759",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 7B5D5B",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587515",
+   "documenttype": "POWER OF ATTORNEY",
+   "instrumentnumber": "3216331",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0125",
+   "parties": [
+    {
+     "name": "TESTOWNER 9CEC64",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER D4D759",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 7B5D5B",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587534",
+   "documenttype": "FINANCING STATEMENT/UCC",
+   "instrumentnumber": "3216351",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0219",
+   "parties": [
+    {
+     "name": "TESTOWNER 9D0A63 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER B3A241 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 7B9E03 CO",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587535",
+   "documentlinks": [
+    "O 3510 / 1126"
+   ],
+   "documenttype": "PARTIAL RELEASE",
+   "instrumentnumber": "3216354",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0236",
+   "parties": [
+    {
+     "name": "TESTOWNER E56EE2 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BFACD4 INC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587567",
+   "documentlinks": [
+    "O 2664 / 1938"
+   ],
+   "documenttype": "NOTICE",
+   "instrumentnumber": "3216379",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0330",
+   "parties": [
+    {
+     "name": "TESTOWNER 05E5BD",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 6CA068",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER BE5FFE",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587601",
+   "documenttype": "PROBATE DOCUMENTS",
+   "instrumentnumber": "3216385",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0360",
+   "parties": [
+    {
+     "name": "TESTOWNER EDF06D",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 12E94C",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587602",
+   "documenttype": "PROBATE DOCUMENTS",
+   "instrumentnumber": "3216386",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0361",
+   "parties": [
+    {
+     "name": "TESTOWNER 879BF8",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 12E94C",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587565",
+   "documenttype": "RELEASE",
+   "instrumentnumber": "3216404",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0492",
+   "parties": [
+    {
+     "name": "TESTOWNER 31218B",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 1F0650",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 31218B",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 1F0650",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 82CCBB",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587286",
+   "documenttype": "ORDER",
+   "instrumentnumber": "3216409",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION",
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0515",
+   "parties": [
+    {
+     "name": "TESTOWNER B18A62",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER ADA488",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER B4A39E",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587444",
+   "documenttype": "AGREEMENT",
+   "instrumentnumber": "3216411",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0518",
+   "parties": [
+    {
+     "name": "TESTOWNER C6868A",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 56708C",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 3634C0",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587287",
+   "documenttype": "ORDER",
+   "instrumentnumber": "3216412",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION",
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0521",
+   "parties": [
+    {
+     "name": "TESTOWNER EECD74 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER D7C2C9",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 1BE904",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 3CA2EE",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587632",
+   "documentlinks": [
+    "O 3533 / 568"
+   ],
+   "documenttype": "MODIFICATION",
+   "instrumentnumber": "3216414",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0526",
+   "parties": [
+    {
+     "name": "TESTOWNER 01A369 LLC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER BFFA39 LLC",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587655",
+   "documentlinks": [
+    "O 3198 / 2741"
+   ],
+   "documenttype": "RELEASE",
+   "instrumentnumber": "3216428",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0583",
+   "parties": [
+    {
+     "name": "TESTOWNER 794F87 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C9F351",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 919BCB",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587642",
+   "documenttype": "CERTIFICATE",
+   "instrumentnumber": "3216429",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0584",
+   "parties": [
+    {
+     "name": "TESTOWNER 13FAFB",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 518A0C",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587672",
+   "documentlinks": [
+    "2910165"
+   ],
+   "documenttype": "ASSIGNMENT",
+   "instrumentnumber": "3216451",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0643",
+   "parties": [
+    {
+     "name": "TESTOWNER 794F87 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 9480E5 CORP",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER C19A4D",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER C31C31",
+     "side": "reverse"
+    },
+    {
+     "name": "TESTOWNER 4C0E53",
+     "side": "reverse"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  },
+  {
+   "book": "3604",
+   "booktype": "O",
+   "doc_id": "3587741",
+   "documenttype": "NOTICE",
+   "instrumentnumber": "3216480",
+   "legal": [
+    "Lot 1 - TEST SUBDIVISION"
+   ],
+   "page": "0729",
+   "parties": [
+    {
+     "name": "TESTOWNER 6D9546 INC",
+     "side": "direct"
+    },
+    {
+     "name": "TESTOWNER 8FAB11",
+     "side": "direct"
+    }
+   ],
+   "recorddate": "12/01/2026",
+   "status": "V"
+  }
+ ]
+}

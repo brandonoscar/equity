@@ -2,6 +2,7 @@ source_id: ga.cobb.parcels
 state: GA
 layer_url: https://gis.cobbcounty.org/gisserver/rest/services/tax/taxassessorsdaily/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "067"}

@@ -1,0 +1,231 @@
+{
+ "layer": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_TulsaCo/FeatureServer/0",
+ "rows": [
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "05-21-2013",
+   "OBJECTID": 3,
+   "ParcelNo": "99001900154410",
+   "SaleConfirmation": 1,
+   "SaleDate": "05-16-2013",
+   "SalePrice": 13000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "01-23-2019",
+   "OBJECTID": 10,
+   "ParcelNo": "99001900155010",
+   "SaleConfirmation": 1,
+   "SaleDate": "01-23-2019",
+   "SalePrice": 800000.0
+  },
+  {
+   "DeedType": "COR QCD N",
+   "DocumentDate": "08-05-2022",
+   "OBJECTID": 14,
+   "ParcelNo": "99001900153110",
+   "SaleConfirmation": 0,
+   "SaleDate": "08-05-2022",
+   "SalePrice": 0.0
+  },
+  {
+   "DeedType": "QCD N",
+   "DocumentDate": "10-14-2022",
+   "OBJECTID": 15,
+   "ParcelNo": "99001900153480",
+   "SaleConfirmation": 1,
+   "SaleDate": "10-07-2022",
+   "SalePrice": 0.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "05-17-2013",
+   "OBJECTID": 17,
+   "ParcelNo": "99001900139380",
+   "SaleConfirmation": 1,
+   "SaleDate": "05-16-2013",
+   "SalePrice": 57500.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "02-11-2014",
+   "OBJECTID": 18,
+   "ParcelNo": "99001900139902",
+   "SaleConfirmation": 1,
+   "SaleDate": "01-30-2014",
+   "SalePrice": 58000.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "01-08-2014",
+   "OBJECTID": 19,
+   "ParcelNo": "99001900140406",
+   "SaleConfirmation": 1,
+   "SaleDate": "12-16-2013",
+   "SalePrice": 33000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "10-10-2018",
+   "OBJECTID": 25,
+   "ParcelNo": "99001900156810",
+   "SaleConfirmation": 1,
+   "SaleDate": "09-26-2018",
+   "SalePrice": 152000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "06-29-2010",
+   "OBJECTID": 26,
+   "ParcelNo": "99001900154610",
+   "SaleConfirmation": 1,
+   "SaleDate": "06-25-2010",
+   "SalePrice": 183000.0
+  },
+  {
+   "DeedType": "QCD N",
+   "DocumentDate": "05-11-2023",
+   "OBJECTID": 28,
+   "ParcelNo": "99001900151506",
+   "SaleConfirmation": 0,
+   "SaleDate": "05-10-2023",
+   "SalePrice": 0.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "06-23-2021",
+   "OBJECTID": 30,
+   "ParcelNo": "99001900156110",
+   "SaleConfirmation": 1,
+   "SaleDate": "06-17-2021",
+   "SalePrice": 70000.0
+  },
+  {
+   "DeedType": "SWD S",
+   "DocumentDate": "06-09-2025",
+   "OBJECTID": 31,
+   "ParcelNo": "99001900156579",
+   "SaleConfirmation": 1,
+   "SaleDate": "03-31-2025",
+   "SalePrice": 135500.0
+  },
+  {
+   "DeedType": "CORR WD N",
+   "DocumentDate": "12-21-2022",
+   "OBJECTID": 32,
+   "ParcelNo": "99002900201910",
+   "SaleConfirmation": 0,
+   "SaleDate": "12-21-2022",
+   "SalePrice": 0.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "06-22-2011",
+   "OBJECTID": 38,
+   "ParcelNo": "61565900260340",
+   "SaleConfirmation": 1,
+   "SaleDate": "06-15-2011",
+   "SalePrice": 115500.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "09-12-2013",
+   "OBJECTID": 40,
+   "ParcelNo": "61565900260220",
+   "SaleConfirmation": 1,
+   "SaleDate": "09-09-2013",
+   "SalePrice": 130001.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "07-13-2026",
+   "OBJECTID": 41,
+   "ParcelNo": "61565900260120",
+   "SaleConfirmation": 1,
+   "SaleDate": "07-06-2026",
+   "SalePrice": 225000.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "06-05-2017",
+   "OBJECTID": 42,
+   "ParcelNo": "61565900260100",
+   "SaleConfirmation": 1,
+   "SaleDate": "05-31-2017",
+   "SalePrice": 142000.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "12-10-2020",
+   "OBJECTID": 44,
+   "ParcelNo": "61565900260400",
+   "SaleConfirmation": 1,
+   "SaleDate": "11-24-2020",
+   "SalePrice": 135000.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "08-02-2011",
+   "OBJECTID": 45,
+   "ParcelNo": "61565900260320",
+   "SaleConfirmation": 1,
+   "SaleDate": "08-01-2011",
+   "SalePrice": 85000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "03-14-2016",
+   "OBJECTID": 46,
+   "ParcelNo": "61565900260260",
+   "SaleConfirmation": 1,
+   "SaleDate": "03-14-2016",
+   "SalePrice": 94000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "04-30-2013",
+   "OBJECTID": 47,
+   "ParcelNo": "61565900260200",
+   "SaleConfirmation": 1,
+   "SaleDate": "04-25-2013",
+   "SalePrice": 112500.0
+  },
+  {
+   "DeedType": "WD S",
+   "DocumentDate": "02-27-2020",
+   "OBJECTID": 50,
+   "ParcelNo": "61565900260420",
+   "SaleConfirmation": 1,
+   "SaleDate": "02-21-2020",
+   "SalePrice": 125000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "05-15-2013",
+   "OBJECTID": 53,
+   "ParcelNo": "61565900260180",
+   "SaleConfirmation": 1,
+   "SaleDate": "05-15-2013",
+   "SalePrice": 130000.0
+  },
+  {
+   "DeedType": "GWD S",
+   "DocumentDate": "05-22-2015",
+   "OBJECTID": 55,
+   "ParcelNo": "61565900260160",
+   "SaleConfirmation": 1,
+   "SaleDate": "05-21-2015",
+   "SalePrice": 120000.0
+  },
+  {
+   "DeedType": "ATJT N",
+   "DocumentDate": "08-15-2022",
+   "OBJECTID": 56,
+   "ParcelNo": "61565900260060",
+   "SaleConfirmation": 0,
+   "SaleDate": "08-15-2022",
+   "SalePrice": 0.0
+  }
+ ],
+ "where": "(SaleDate > ' ') AND OBJECTID >= 0 AND OBJECTID < 2000"
+}

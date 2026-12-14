@@ -1,0 +1,29 @@
+source_id: sc.beaufort.last_sale
+state: SC
+county_fips: "45013"
+# Beaufort County SC parcel layer (the layer sc.beaufort.parcels reads; 141,584 rows, 138,522
+# with GisFile_SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it.
+# GisFile_SaleDate / GisFile_RecordDate are M/D/YYYY text, GisFile_SalePrice text; GisFile_Book
+# / GisFile_Page the deed book and page. No seller or buyer is published. One DEED instrument
+# per parcel and sale date, no parties, the price as consideration (0 or blank = none), linked
+# to 45013-<GisFile_PIN>: the sc.beaufort.parcels key.
+api: arcgis
+layer_url: https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer/1
+order_by: [OBJECTID]
+select: [OBJECTID, GisFile_PIN, GisFile_SaleDate, GisFile_SalePrice, GisFile_Book, GisFile_Page, GisFile_RecordDate, GisFile_SaleQualif]
+date_field: GisFile_SaleDate
+date_format: {GisFile_SaleDate: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [GisFile_PIN, GisFile_SaleDate]
+doc_type: DEED
+doc_type_raw: {field: GisFile_SaleQualif}
+consideration: GisFile_SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GisFile_PIN, county_fips: "45013"}   # = sc.beaufort.parcels parcel_id
+terms:
+  url: https://gis.beaufortcountysc.gov/server/rest/services/EnerGov/MapServer
+  summary: "Beaufort County (SC) ArcGIS Server, EnerGov map service layer 1 'Parcels' (the county's permitting map; the same server's Hosted folder needs a token, this service does not); public, no login, token or fee. No copyright, licence or use-restriction text on the service or its item info (read 2026-11-25). gis.beaufortcountysc.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

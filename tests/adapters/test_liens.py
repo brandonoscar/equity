@@ -16,6 +16,7 @@ from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.liens import (
     LienConfigError,
     all_lien_adapters,
+    csv_table,
     lien_adapter_for,
     load_lien_config,
     nyc_bbl,
@@ -1659,3 +1660,10 @@ def test_xlsx_table_negative_sheet_counts_from_the_last_tab() -> None:
     book = _xlsx([], sheets=[("OCT", [["first"]]), ("NOV", [["second"]]), ("DEC", [["third"]])])
     assert xlsx_table(book, -1) == [["third"]]
     assert xlsx_table(book, -3) == xlsx_table(book, 0) == [["first"]]
+
+
+def test_a_csv_with_carriage_return_line_ends_is_read_row_by_row() -> None:
+    # data.milwaukee.gov serves its Accela vacant building CSV with bare CR line ends.
+    rows = csv_table(b'"A","B"\r"1","x\ny"\r"2","z"\r')
+    assert rows == [["A", "B"], ["1", "x\ny"], ["2", "z"]]
+    assert csv_table(b"A,B\r\n1,2\r\n") == csv_table(b"A,B\n1,2\n") == [["A", "B"], ["1", "2"]]

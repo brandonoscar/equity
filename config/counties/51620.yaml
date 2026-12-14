@@ -7,6 +7,7 @@ state: VA
 # (LASTUPDATE); the item says it is refreshed from the localities' live services.
 layer_url: https://geo.hrsd.com/hrgeo/rest/services/regionalgis/HRGeo_Parcels_Public/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "620"}

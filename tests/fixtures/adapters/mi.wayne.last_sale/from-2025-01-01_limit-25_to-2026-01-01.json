@@ -1,0 +1,156 @@
+{
+ "layer": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/parcel_file_current/FeatureServer/0",
+ "rows": [
+  {
+   "ObjectId": 54,
+   "amt_sale_price": 9279,
+   "parcel_id": "11003891.",
+   "sale_date": "2025-04-08"
+  },
+  {
+   "ObjectId": 95,
+   "amt_sale_price": 1790000,
+   "parcel_id": "04002755.",
+   "sale_date": "2025-02-06"
+  },
+  {
+   "ObjectId": 108,
+   "amt_sale_price": 84900,
+   "parcel_id": "04002828.",
+   "sale_date": "2025-07-30"
+  },
+  {
+   "ObjectId": 109,
+   "amt_sale_price": 285000,
+   "parcel_id": "04002769.",
+   "sale_date": "2025-08-20"
+  },
+  {
+   "ObjectId": 126,
+   "amt_sale_price": 1,
+   "parcel_id": "12004084.",
+   "sale_date": "2025-12-01"
+  },
+  {
+   "ObjectId": 129,
+   "amt_sale_price": 1000,
+   "parcel_id": "12004200.",
+   "sale_date": "2025-11-14"
+  },
+  {
+   "ObjectId": 131,
+   "amt_sale_price": 0,
+   "parcel_id": "12004372.",
+   "sale_date": "2025-09-09"
+  },
+  {
+   "ObjectId": 133,
+   "amt_sale_price": 22600,
+   "parcel_id": "12004620.",
+   "sale_date": "2025-01-23"
+  },
+  {
+   "ObjectId": 173,
+   "amt_sale_price": 250,
+   "parcel_id": "13003431.",
+   "sale_date": "2025-07-10"
+  },
+  {
+   "ObjectId": 214,
+   "amt_sale_price": 1000,
+   "parcel_id": "13011820.",
+   "sale_date": "2025-01-28"
+  },
+  {
+   "ObjectId": 219,
+   "amt_sale_price": 15600,
+   "parcel_id": "13012424.",
+   "sale_date": "2025-03-06"
+  },
+  {
+   "ObjectId": 245,
+   "amt_sale_price": 192500,
+   "parcel_id": "13019820-3",
+   "sale_date": "2025-08-19"
+  },
+  {
+   "ObjectId": 251,
+   "amt_sale_price": 0,
+   "parcel_id": "13020591.",
+   "sale_date": "2025-11-04"
+  },
+  {
+   "ObjectId": 253,
+   "amt_sale_price": 16100,
+   "parcel_id": "13021127.",
+   "sale_date": "2025-08-29"
+  },
+  {
+   "ObjectId": 274,
+   "amt_sale_price": 90000,
+   "parcel_id": "13024309.005",
+   "sale_date": "2025-10-15"
+  },
+  {
+   "ObjectId": 290,
+   "amt_sale_price": 770,
+   "parcel_id": "14003105.",
+   "sale_date": "2025-11-07"
+  },
+  {
+   "ObjectId": 295,
+   "amt_sale_price": 10322,
+   "parcel_id": "14003844-5",
+   "sale_date": "2025-04-03"
+  },
+  {
+   "ObjectId": 300,
+   "amt_sale_price": 0,
+   "parcel_id": "14004189-90",
+   "sale_date": "2025-03-28"
+  },
+  {
+   "ObjectId": 302,
+   "amt_sale_price": 1000,
+   "parcel_id": "14004407.",
+   "sale_date": "2025-12-29"
+  },
+  {
+   "ObjectId": 315,
+   "amt_sale_price": 0,
+   "parcel_id": "14005888.",
+   "sale_date": "2025-08-21"
+  },
+  {
+   "ObjectId": 350,
+   "amt_sale_price": 95000,
+   "parcel_id": "16041569.",
+   "sale_date": "2025-05-30"
+  },
+  {
+   "ObjectId": 358,
+   "amt_sale_price": 29000,
+   "parcel_id": "16043433.",
+   "sale_date": "2025-04-24"
+  },
+  {
+   "ObjectId": 367,
+   "amt_sale_price": 37832,
+   "parcel_id": "16044276.",
+   "sale_date": "2025-03-07"
+  },
+  {
+   "ObjectId": 372,
+   "amt_sale_price": 93000,
+   "parcel_id": "16045508.",
+   "sale_date": "2025-08-27"
+  },
+  {
+   "ObjectId": 373,
+   "amt_sale_price": 0,
+   "parcel_id": "16045531.",
+   "sale_date": "2025-09-10"
+  }
+ ],
+ "where": "sale_date >= DATE '2025-01-01' AND sale_date < DATE '2026-01-01'"
+}

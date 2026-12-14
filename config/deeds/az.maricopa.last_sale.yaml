@@ -1,0 +1,30 @@
+source_id: az.maricopa.last_sale
+state: AZ
+county_fips: "04013"
+# Maricopa County Assessor parcels (the layer az.maricopa.parcels reads; 1,763,256 rows on
+# 2026-12-10): each parcel's last recorded deed, DEED_NUMBER (the Recorder's document number,
+# e.g. 20190382343) and DEED_DATE (its recording date; 1,760,318 rows), and the sale it
+# carries, SALE_PRICE (text, dollars, from the Affidavit of Property Value Arizona requires
+# with each deed; 871,170 rows) and SALE_DATE ('MM/01/YYYY', the sale month). No seller or
+# buyer is published here. One DEED instrument per parcel and recorded deed, no parties, the
+# price as consideration (none when SALE_PRICE is blank), recorded on DEED_DATE, linked to
+# 04013-<APN>: the az.maricopa.parcels key.
+api: arcgis
+layer_url: https://gis.mcassessor.maricopa.gov/arcgis/rest/services/Parcels/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, APN, DEED_NUMBER, DEED_DATE, SALE_DATE, SALE_PRICE]
+date_field: DEED_DATE
+partition: year
+first_year: 1900
+uid: [APN, DEED_NUMBER]
+doc_type: DEED
+doc_type_raw: Maricopa County Assessor last deed and sale
+consideration: SALE_PRICE
+parties: []   # the layer names the current owner, not the parties to the deed
+parcel: {kind: pin, field: APN, county_fips: "04013"}   # = az.maricopa.parcels parcel_id
+terms:
+  url: https://mcassessor.maricopa.gov/page/data_sales/
+  summary: "Maricopa County Assessor's public ArcGIS MapServer (the az.maricopa.parcels layer), no login, token or fee. The Assessor's Data Downloads page (read 2026-11-23) offers its datasets 'for free download ... at no cost' with a no-warranty disclaimer/indemnification. The Data Sharing page's 'NOT ... used or distributed for commercial gain' terms are addressed to government agencies receiving data; A.R.S. 39-121.03(D) concerns commercial use of public records (owner names and addresses), none of which this source reads. gis.mcassessor.maricopa.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

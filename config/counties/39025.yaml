@@ -6,6 +6,7 @@ state: OH
 # site street address, land use. Ohio's statewide layer has no owner names.
 layer_url: https://maps.clermontcountyohio.gov/server/rest/services/WMAS/Parcels/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 4000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "025"}

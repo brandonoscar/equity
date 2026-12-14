@@ -1,0 +1,198 @@
+# Duval County (FL) Clerk of the Circuit and County Courts, AcclaimWeb official records index
+# (or.duvalclerk.com). Read by the AcclaimWeb platform adapter src/equity/adapters/acclaim.py
+# (one generated class per config/recorders/*.yaml with platform: acclaim). Notes:
+# reports/Nationwide recorder and judgment sweep.md and research_notes/Nationwide recorder and
+# judgment sweep/florida.md and vendor_platforms.md.
+#
+# Harris Recording Solutions AcclaimWeb, Kendo grid generation (2023), served at the host's
+# root. A guest accepts the disclaimer (an optional login exists and is never used) and
+# searches by Record Date. One recording day is:
+#   POST search/Disclaimer                    Disclaimer=true (sets the session cookie)
+#   GET  search/SearchTypeRecordDate           the form (CAPTCHA check, "Released through
+#                                              date")
+#   POST search/SearchTypeRecordDate?Length=6  RecordDate=M/D/YYYY (the session holds the
+#                                              search)
+#   POST Search/GridResults                    Kendo JSON {"Data": [...], "Total": N}, sorted
+#                                              by instrument number, up to 500 rows a page
+# Grid row: InstrumentNumber (2026276884), RecordDate (2026/12/01), BookType (OR), BookPage
+# (21734/1203), DocTypeDescription, DirectName, IndirectName, DocLegalDescription, U
+# (unverified), TransactionItemId. No parcel id, no consideration, no case number.
+# Instrument numbers run in recording order (2026 + a sequence: recorded_seq = year * 10^7 +
+# sequence; the page notes that numbers of 2004-01-01 to 2004-01-20 lost an extra zero).
+#
+# Volume (live, 2026-12-11): 1,095 rows on 2026-12-01 (3 grid pages), released through
+# 12/08/2026. Every calendar day is one partition (about 5 requests a day at one every 2 s).
+#
+# The types are fl.hillsborough.or's (the Florida clerks' shared vocabulary), keyed here by
+# the grid's description; they map as Hillsborough maps its codes, except where noted below.
+#
+# Party direction (read on the 2026-12-01 rows): Direct is the creditor on JUDGMENT and CC
+# COURT JUDGMENT (debt buyers, banks), the lienor on LIEN (the Department of Revenue, a
+# contractor or an association) and WARRANT (the Department of Revenue's tax warrant), the
+# satisfying lienholder on SATISFACTION and RELEASE, the plaintiff on LIS PENDENS, the secured
+# party on FINANCE STATEMENT/UCC (as Hillsborough's FIN), the grantor on deeds, the borrower on
+# mortgages and MORTGAGE MOD, the owner on NOTICE COMMENCEMENT.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - JUDGMENT and CC COURT JUDGMENT are JUDGMENT_LIEN (Fla. Stat. 55.10 conditions are not
+#    checked). 31 of 121 JUDGMENTs on the sample day were one person against another: the
+#    index does not tell family-court judgments apart (there is no case number column).
+#    CERTIFIED COPY OF COURT ORDER (a debt buyer against a person) is OTHER with creditor,
+#    debtor roles (fl.putnam.or's CCP).
+#  - Not loaded at all (data minimization): criminal records (JUDGMENT/SENTENCE and
+#    JUDGMENT/RESTITUTION, State of Florida against a defendant; FINAL JDGMT PUBLIC DEFENDER;
+#    COURT PAPER, 10 of 11 against the State on the sample day), as fl.putnam.or drops its
+#    CJD/CS codes, although some of these are liens (Fla. Stat. 938.29, 960.29);
+#    DOMESTIC VIOLENCE JUDGMENT (both), RPO FINAL JUDGMENT and VA FINAL JUDGMENT (its meaning
+#    was not read: possibly a violence injunction); DEATH CERTIFICATE, MARRIAGE LICENSE (all
+#    four), MILITARY DISCHARGE.
+#  - WARRANT and WARRANT NO FEE (Department of Revenue tax warrants, Fla. Stat. 213.69) are
+#    TAX_LIEN_STATE. WITHDRAWAL is OTHER (what it withdraws was not read).
+#  - CERTIFICATE OF TITLE DEED (the clerk's certificate after a foreclosure sale), TAX DEED,
+#    TRANSFER and DEED DOC STAMP are DEED; TAX DEED (CITY REDEEMED) is OTHER.
+#  - TERMINATION is RELEASE with no direction (notices of commencement, mostly, as in
+#    fl.putnam.or). NOTICE OF HOMESTEAD (Fla. Stat. 222.01) is OTHER.
+
+platform: acclaim
+source_id: fl.duval.recorder_index
+county_fips: "12031"
+base_url: https://or.duvalclerk.com/
+disclaimer: search/Disclaimer
+form: search/SearchTypeRecordDate
+form_marker: 'id="schfrm"'
+search:
+  path: search/SearchTypeRecordDate?Length=6
+  fields: {RecordDate: "{m}/{d}/{yyyy}", X-Requested-With: XMLHttpRequest}
+  results_marker: RsltsGrid
+grid:
+  path: Search/GridResults
+  fields: {sort: InstrumentNumber-asc, page: "{page}", pageSize: "{size}", group: "",
+           filter: ""}
+  data: Data
+  total: Total
+# stored row key: the grid's field
+columns:
+  instrument: InstrumentNumber
+  recorded: RecordDate
+  book_type: BookType
+  book_page: BookPage
+  doc_type: DocTypeDescription
+  party1: DirectName
+  party2: IndirectName
+  legal: DocLegalDescription
+  unverified: U
+  item_id: TransactionItemId
+timezone: null
+name_separator: null
+doc_key: instrument
+recorded_seq_pattern: "^\\d{4}(\\d+)$"
+type_suffixes: []
+placeholder_names: []
+consideration_doc_types: []
+amount_doc_types: []
+# Sample day used by health(): a weekday with every common type (1,095 documents).
+health: {day: 2026-12-01, min_total: 300}
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+min_interval_s: 2.0
+# A day is planned only once it is this many days old (the form showed "Released through
+# date: 12/08/2026" on 2026-12-11); fetch() refuses a day after the released-through date.
+index_lag_days: 7
+page_size: 500
+# Not loaded at all, not even into the stored grid (privacy categories, see TODO above).
+exclude_types:
+  - JUDGMENT/SENTENCE
+  - JUDGMENT/RESTITUTION
+  - FINAL JDGMT PUBLIC DEFENDER
+  - COURT PAPER
+  - DOMESTIC VIOLENCE JUDGMENT
+  - DOMESTIC VIOLENCE JUDGMENT (MINOR VICTIM)
+  - RPO FINAL JUDGMENT
+  - VA FINAL JUDGMENT
+  - DEATH CERTIFICATE
+  - MARRIAGE LICENSE
+  - MARRIAGE LICENSE AMENDED
+  - MARRIAGE LICENSE COUNSELING
+  - MARRIAGE LICENSE DUPLICATE
+  - MILITARY DISCHARGE
+# description: {doc_type, party1: role, party2: role}
+types:
+  # judgments (JUD, CCJ) and orders (ORD)
+  "JUDGMENT": {doc_type: JUDGMENT_LIEN, party1: creditor, party2: debtor}
+  "CC COURT JUDGMENT": {doc_type: JUDGMENT_LIEN, party1: creditor, party2: debtor}
+  "CERTIFIED COPY OF COURT ORDER": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "ORDER": {doc_type: COURT_ORDER, party1: other, party2: other}
+  # conveyances (D, AGD)
+  "DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "DEED DOC STAMP": {doc_type: DEED, party1: grantor, party2: grantee}
+  "CERTIFICATE OF TITLE DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TAX DEED": {doc_type: DEED, party1: grantor, party2: grantee}
+  "TAX DEED (CITY REDEEMED)": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "TRANSFER": {doc_type: DEED, party1: grantor, party2: grantee}
+  "AGMT/CONT/DEED": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
+  "EASEMENT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  # mortgages (MTG), assignments (ASG), modifications (MOD)
+  "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "CREDIT UNION MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "ELECTRONIC MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "GOVERNMENT (EXEMPT FROM ALL TAX)": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE NO DOC STAMP/INTANGIBLE TAX ONLY": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "NO INTANGIBLE MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "TAX FREE MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
+  "MORTGAGE MOD": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "CREDIT UNION MODIFICATION": {doc_type: MODIFICATION, party1: borrower, party2: lender}
+  "MODIFICATION": {doc_type: MODIFICATION, party1: other, party2: other}
+  "ASSIGNMENT": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
+  # satisfactions and releases (SAT, REL, PR, TER)
+  "SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "SATISFACTION NO FEE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "RELEASE": {doc_type: RELEASE, party1: creditor, party2: debtor}
+  "PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
+  "TERMINATION": {doc_type: RELEASE, party1: other, party2: other}
+  # liens (LN), tax warrants, lis pendens (LP), financing statements (FIN)
+  "LIEN": {doc_type: STATUTORY_LIEN, party1: creditor, party2: debtor}
+  "WARRANT": {doc_type: TAX_LIEN_STATE, party1: creditor, party2: debtor}
+  "WARRANT NO FEE": {doc_type: TAX_LIEN_STATE, party1: creditor, party2: debtor}
+  "LIS PENDENS": {doc_type: LIS_PENDENS, party1: other, party2: other}
+  "FINANCE STATEMENT/UCC": {doc_type: FIXTURE_FILING, party1: creditor, party2: debtor}
+  # other documents with a known kind
+  "NOTICE COMMENCEMENT": {doc_type: OTHER, party1: owner, party2: other}
+  "AFFIDAVIT": {doc_type: AFFIDAVIT, party1: other, party2: other}
+  "POWER OF ATTORNEY": {doc_type: POWER_OF_ATTORNEY, party1: other, party2: other}
+# Types read as OTHER (parties role other) without a data_issue. Any type in neither list
+# loads as OTHER with an unknown_doc_code data_issue.
+other_types:
+  - ABPLAT
+  - AGREEMENT
+  - APPEAL
+  - ASSUMPTION
+  - BOND
+  - CANCELLATION
+  - CANCELLATION NO FEE
+  - CERTIFICATE
+  - CERTIFICATE OF COMPLIANCE
+  - CLERKS CERTIFICATE
+  - CONDOMINIUM DECLARATION
+  - GOVT RELATED
+  - JOINDER
+  - NON INDEXED IMAGE
+  - NOTICE
+  - NOTICE CONTEST OF LIEN
+  - NOTICE OF BOND
+  - NOTICE OF HOMESTEAD
+  - NOTICE OF TAX DEED SALE
+  - PLAT
+  - PLAT RELATED
+  - PROBATE
+  - REPORT SINKHOLE ACTIVITY
+  - RESTRICTIONS
+  - TRANS
+  - WITHDRAWAL
+  - WITHDRAWAL NO FEE
+terms:
+  url: https://or.duvalclerk.com/
+  summary: "Duval County Clerk of Courts AcclaimWeb official records (Harris Recording Solutions): guest search after a disclaimer click-through; an optional login exists and is never used. Disclaimer, read in full 2026-12-11: 'The County presents the information on this web site as a service to the public. We have tried to ensure that the information contained in this electronic search system is accurate. County makes no warranty or guarantee concerning the accuracy or reliability of the content ... The County shall not be liable for errors contained herein or for any damages in connection with the use of the information contained herein. If you choose not to accept the conditions stated above please exit this search application.' Its 'Important Message' is the clerk's ADA policy and a note on 2004 instrument numbers. No automation, robot, scraping, data-mining or bulk clause; no reCAPTCHA, Cloudflare or other challenge on the pages. or.duvalclerk.com/robots.txt: HTTP 200 with an empty body, no rules (re-read 2026-12-11). Florida official records are public (Fla. Stat. ch. 119, 28.222). The search is a form postback (one record date, then a JSON grid), fetched at most one request every 2 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"
+  first_day_decision: "2026-12-11: owner set 10 years for every new recorder source (first_day 2016-12-11)"

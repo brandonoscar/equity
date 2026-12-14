@@ -1,0 +1,32 @@
+source_id: la.nola.lot_abatement_cases
+state: LA
+county_fips: "22071"   # Orleans Parish
+# City of New Orleans "Grass Cutting (Lot Abatement/Chapter 66)" (data.nola.gov xhih-vxs6,
+# 23,535 cases on 2026-12-11): overgrown-lot cases under City Code chapter 66, with the case
+# number, status, filed and inspection dates, inspection result, whether the City issued a
+# work order and its cuts, and the address. The City bills the owner for its cuts, but the
+# table states no amount. OTHER instruments naming the lot by address, in no match run.
+portal: https://data.nola.gov
+dataset: xhih-vxs6
+order_by: [caseno]
+select: [o_c, caseno, casetype, address, currentstatus, currentstatusdate, casefiled,
+         initinspection, initinspresult, violationlettersent, hasworkorder,
+         workordercurrentstatus, initialworkordercomplete, initialcutcomplete,
+         countofmaintenancecuts, latestmaintenancecut, casesource]
+date_field: casefiled
+partition: year
+first_year: 2000
+uid: caseno
+doc_type: OTHER
+doc_type_raw: {field: currentstatus}
+parties:
+  - role: other                 # the cited lot; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: address, city_const: NEW ORLEANS, state_const: LA}
+extra_pii: [address]
+terms:
+  url: https://data.nola.gov/d/xhih-vxs6
+  summary: "City of New Orleans open data (Socrata, data.nola.gov), free, no login; no license field on the dataset (views API read 2026-12-11). data.nola.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

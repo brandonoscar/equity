@@ -1,0 +1,206 @@
+{
+ "layer": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Code_Enforcement_Violations/FeatureServer/0",
+ "rows": [
+  {
+   "Address": "3389 TEST ST",
+   "FILENum": "CE24249",
+   "OBJECTID": 5223,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Inoperable Vehicle;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "6617 TEST ST",
+   "FILENum": "CE241062",
+   "OBJECTID": 5224,
+   "OpenClosed": "Closed",
+   "Status": "Unfounded-not a violation",
+   "Violation": "Prohibited uses for applicable zoning district;",
+   "Year": 2024,
+   "ZipCode": "80925"
+  },
+  {
+   "Address": "9033 TEST ST",
+   "FILENum": "CE24874",
+   "OBJECTID": 5225,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "8223 TEST ST",
+   "FILENum": "CE24430",
+   "OBJECTID": 5226,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush; Accumulation of Rubbish;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "7381 TEST ST",
+   "FILENum": "CE24873",
+   "OBJECTID": 5227,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "1973 TEST ST",
+   "FILENum": "CE24866",
+   "OBJECTID": 5228,
+   "OpenClosed": "Closed",
+   "Status": "Unfounded-could not be verified",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "2575 TEST ST",
+   "FILENum": "CE241195",
+   "OBJECTID": 5229,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Animal keeping;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "6153 TEST ST",
+   "FILENum": "CE24889",
+   "OBJECTID": 5230,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "6153 TEST ST",
+   "FILENum": "CE24434",
+   "OBJECTID": 5231,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "4848 TEST ST",
+   "FILENum": "CE241103",
+   "OBJECTID": 5232,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush; Accumulation of Rubbish;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "3175 TEST ST",
+   "FILENum": "CE24574",
+   "OBJECTID": 5233,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "6097 TEST ST",
+   "FILENum": "CE241189",
+   "OBJECTID": 5234,
+   "OpenClosed": "Closed",
+   "Status": "Unfounded-could not be verified",
+   "Violation": "Prohibited uses for applicable zoning district; Other;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "5396 TEST ST",
+   "FILENum": "CE24869",
+   "OBJECTID": 5235,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "6768 TEST ST",
+   "FILENum": "CE24199",
+   "OBJECTID": 5236,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Accumulation of Rubbish; Unsafe Buildings; Additional dwelling unit;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "1793 TEST ST",
+   "FILENum": "CE24334",
+   "OBJECTID": 5237,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush; Prohibited uses for applicable zoning district;",
+   "Year": 2024,
+   "ZipCode": "80925"
+  },
+  {
+   "Address": "2772 TEST ST",
+   "FILENum": "CE24941",
+   "OBJECTID": 5238,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "6150 TEST ST",
+   "FILENum": "CE24652",
+   "OBJECTID": 5239,
+   "OpenClosed": "Closed",
+   "Status": "Unfounded-not a violation",
+   "Violation": "Inoperable Vehicle;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "6150 TEST ST",
+   "FILENum": "CE24496",
+   "OBJECTID": 5240,
+   "OpenClosed": "Closed",
+   "Status": "Unfounded-not a violation",
+   "Violation": "Inoperable Vehicle;",
+   "Year": 2024,
+   "ZipCode": "80911"
+  },
+  {
+   "Address": "6919 TEST ST",
+   "FILENum": "CE24803",
+   "OBJECTID": 5241,
+   "OpenClosed": "Closed",
+   "Status": "Closed",
+   "Violation": "Weeds and Brush; Inoperable Vehicle; Prohibited uses for applicable zoning district;",
+   "Year": 2024,
+   "ZipCode": "80831"
+  },
+  {
+   "Address": "5447 TEST ST",
+   "FILENum": "CE24345",
+   "OBJECTID": 5242,
+   "OpenClosed": "Closed",
+   "Status": "Unfounded-not a violation",
+   "Violation": "Weeds and Brush; Accumulation of Rubbish;",
+   "Year": 2024,
+   "ZipCode": "80925"
+  }
+ ],
+ "where": "1=1"
+}

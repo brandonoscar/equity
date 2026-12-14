@@ -7,6 +7,7 @@ state: MI
 # year's view when it appears.
 layer_url: https://gis.kalcounty.com/server/rest/services/Hosted/Parcels_2026_view/FeatureServer/0
 order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "077"}

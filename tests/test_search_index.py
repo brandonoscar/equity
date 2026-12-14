@@ -366,6 +366,44 @@ def test_export_and_pull_round_trip(cat: duckdb.DuckDBPyConnection, tmp_path: Pa
     assert other.execute("SELECT count(*) FROM v_debtor_owner_candidates").fetchone() == (1,)
 
 
+def test_pull_adds_columns_the_export_carries(cat: duckdb.DuckDBPyConnection,
+                                              tmp_path: Path) -> None:  # fmt: skip
+    """An exported table whose Parquet has a column the local SCHEMA lacks (matcher output
+    such as m_bankruptcy_flags.person_name) still pulls, with the column added."""
+    import json
+
+    from equity.search_index import SHARE_PREFIX, export, pull
+
+    class MemStore:
+        def __init__(self) -> None:
+            self.objects: dict[str, bytes] = {}
+
+        def upload(self, key: str, data: bytes) -> None:
+            self.objects[key] = data
+
+        def download(self, key: str) -> bytes:
+            return self.objects[key]
+
+    store = MemStore()
+    export(cat, store, tmp_path / "exp", log=lambda _m: None)
+    manifest = json.loads(store.objects[f"{SHARE_PREFIX}/manifest.json"])
+    part = manifest["tables"]["names"][0]
+    key = f"{SHARE_PREFIX}/names/{part}"
+    src, out = tmp_path / "in.parquet", tmp_path / "out.parquet"
+    src.write_bytes(store.objects[key])
+    duckdb.execute(f"COPY (SELECT *, 'extra' AS person_name FROM read_parquet('{src}')) "
+                   f"TO '{out}' (FORMAT parquet)")  # fmt: skip
+    store.objects[key] = out.read_bytes()
+    pull(store, tmp_path / "pulled.duckdb", tmp_path / "pull", log=lambda _m: None)
+    other = connect(tmp_path / "pulled.duckdb", read_only=True)
+    row = other.execute("SELECT count(*) FILTER (WHERE person_name = 'extra') FROM names"
+                        ).fetchone()  # fmt: skip
+    assert row is not None and row[0] > 0
+    assert [h.ref for h in search(other, "john a smith")] == [
+        h.ref for h in search(cat, "john a smith")
+    ]
+
+
 def test_parcel_view_and_document_edges(cat: duckdb.DuckDBPyConnection) -> None:
     from equity.search import network, show_parcel
 
@@ -706,7 +744,7 @@ def test_supplements_load_by_their_own_version(lake: Path, tmp_path: Path) -> No
 
 
 def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
-    from equity.search import house_price_adjustment, show_parcel, town_assessment_ratio
+    from equity.search import show_parcel
 
     cat.execute(
         "INSERT INTO house_prices VALUES ('us.fhfa.hpi_zip5', 'zip5', '43215', 2020, "
@@ -719,16 +757,10 @@ def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     cat.execute("INSERT INTO assessment_ratios VALUES ('ny.orpts.residential_assessment_ratios',"
                 " 'ny_swis', '010100', 'TESTTOWN', 2024, 'residential',"
                 " 'residential_assessment_ratio', 85.71)")  # fmt: skip
-    hpi = house_price_adjustment(cat, "43215", 2020, 100000)
-    assert hpi is not None and (hpi["to_year"], hpi["factor"], hpi["adjusted_value"]) == (
-        2025, 1.3, 130000)  # fmt: skip
-    assert house_price_adjustment(cat, "43215", 2019, 100000) is None  # no index for the year
-    assert house_price_adjustment(cat, None, 2020, 100000) is None
-    ratio = town_assessment_ratio(cat, "ny.albany.parcels", "testtown", 2024)
-    assert ratio is not None and (ratio["ratio_pct"], ratio["matched_on"]) == (
-        85.71, "situs town name")  # fmt: skip
-    assert town_assessment_ratio(cat, "oh.franklin.parcels", "testtown", 2024) is None
     p = show_parcel(cat, "39049-010-1")[0]
+    # the index and the ratio stay reference rows; neither is applied to the parcel's value
+    # (the buyer's answers Q16: show a value as the source gives it)
+    assert "house_price_index" not in p and "assessment_ratio" not in p
     assert [d["status_raw"] for d in p["tax_delinquency"]] == ["certified"]
     assert [(v["appraised_land"], v["appraised_bldg"]) for v in p["value_parts"]] == [
         (40000, 140000)]  # fmt: skip

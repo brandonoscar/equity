@@ -1,0 +1,32 @@
+source_id: md.montgomery.last_sale
+state: MD
+county_fips: "24031"
+# Montgomery County MD parcel layer (the layer md.montgomery.parcels reads; 282,537 rows,
+# 260,620 with TRANSFER_DATE on 2026-12-10): each parcel's latest sale as the layer carries it.
+# LIBER / FOLIO are the land records book and page. The parcel key is DISTRICT + ACCT, as
+# md.montgomery.parcels joins them ('03' + '00392081'); SDAT's account id adds the county code
+# ('16' ...), so md.sdat.transfers_* do not key Montgomery lots the same way. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 24031-<parcel_key>: the md.montgomery.parcels
+# key.
+api: arcgis
+layer_url: https://mcmaps.org/server11/rest/services/Cached_overlays/property_poly_with_data/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, DISTRICT, ACCT, TRANSFER_DATE, SALES_PRICE, LIBER, FOLIO]
+date_field: TRANSFER_DATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+join_fields:
+  parcel_key: {fields: [DISTRICT, ACCT], sep: ""}
+uid: [parcel_key, TRANSFER_DATE]
+doc_type: DEED
+doc_type_raw: Montgomery County MD assessor last sale
+consideration: SALES_PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: parcel_key, county_fips: "24031"}   # = md.montgomery.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a905b6f7b18a4fe4b232db378babd86e
+  summary: "Montgomery County Planning Department (M-NCPPC) ArcGIS Online item 'Parcels (uncached)' (owner cgmcgove, montgomeryplanning.org contact), public MapServer on mcmaps.org, no login, token or fee; 'Attribute data is fed from monthly updates from the State Department of Taxation (SDAT)'. The item has no licenseInfo or accessInformation (read 2026-11-24); no resale, redistribution or mailing-list clause found. mcmaps.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

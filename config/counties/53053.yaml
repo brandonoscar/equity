@@ -10,6 +10,7 @@ state: WA
 # number wa.statewide.parcels calls ORIG_PARCEL_ID, so both give 53053-<number>.
 layer_url: https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 filter: "RetiredDate IS NULL"

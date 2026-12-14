@@ -6,6 +6,7 @@ state: PA
 # county server gisdata.alleghenycounty.us, both blocked from this environment.
 layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/AlleghenyCounty/MapServer/25
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "003"}

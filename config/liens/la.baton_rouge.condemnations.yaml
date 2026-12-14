@@ -1,0 +1,33 @@
+source_id: la.baton_rouge.condemnations
+state: LA
+county_fips: "22033"   # East Baton Rouge Parish
+# City of Baton Rouge / Parish of East Baton Rouge "Condemnations" (data.brla.gov uu23-j77y,
+# 1,168 condemnations on 2026-12-11): structures condemned by the Metro Council (blight court),
+# with the condemnation, order and demolition dates, order and blight court numbers, status
+# (demolished by contractor, demolished by owner...), funding and the City's demolition
+# cost, and the address. The cost is the City's, not stated as owed by the owner: kept in
+# the raw row only. OTHER instruments naming the condemned building by address, in no match
+# run.
+portal: https://data.brla.gov
+dataset: uu23-j77y
+order_by: [id]
+select: [id, date_condemned, due_date, contractor, utilities_disconnected, city, zip,
+         asbestos_testing, funding, status, demolition_date, project, order_date,
+         date_introduced, order_number, demolition_cost, street_address, blight_court_number,
+         inactive]
+date_field: date_condemned
+single_partition: true
+uid: id
+doc_type: OTHER
+doc_type_raw: {field: status}
+parties:
+  - role: other                 # the condemned building; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: street_address, city: city, state_const: LA, zip: zip}
+extra_pii: [street_address]
+terms:
+  url: https://data.brla.gov/d/uu23-j77y
+  summary: "Open Data BR (Socrata), City of Baton Rouge-Parish of East Baton Rouge, dataset license Public Domain (views API read 2026-12-11), free, no login. data.brla.gov/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

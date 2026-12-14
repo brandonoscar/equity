@@ -4,6 +4,7 @@ state: PA
 # republished on PASDA ('Chester County Parcels 202611').
 layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/ChesterCounty/MapServer/11
 order_by: OBJECTID_1     # the OID field (alias FID); OBJECTID is a plain integer copy
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "029"}

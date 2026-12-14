@@ -1,0 +1,27 @@
+source_id: oh.mahoning.last_sale
+state: OH
+county_fips: "39099"
+# Mahoning County OH parcel layer (the layer oh.mahoning.parcels reads; 160,739 rows, 159,000
+# with SALEDATE on 2026-12-10): each parcel's latest sale as the layer carries it. DEEDNUMBER
+# is the deed number where filled. No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 39099-<PARCEL_ID>: the oh.mahoning.parcels key.
+api: arcgis
+layer_url: https://gisapp.mahoningcountyoh.gov/arcgis/rest/services/PUBLIC_WEBSITE_CADASTRAL/MapServer/2
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL_ID, SALEDATE, SALEAMOUNT, DEEDNUMBER]
+date_field: SALEDATE
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCEL_ID, SALEDATE]
+doc_type: DEED
+doc_type_raw: Mahoning County OH assessor last sale
+consideration: SALEAMOUNT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL_ID, county_fips: "39099"}   # = oh.mahoning.parcels parcel_id
+terms:
+  url: https://gisapp.mahoningcountyoh.gov/arcgis/rest/services/PUBLIC_WEBSITE_CADASTRAL/MapServer
+  summary: "Mahoning County, Ohio public MapServer 'PUBLIC_WEBSITE_CADASTRAL' (service description 'Cadastral Data', the county's public GIS website service) on gisapp.mahoningcountyoh.gov, no login, token or fee. No licence, copyright, resale, redistribution or mailing-list text on the service or layer (read 2026-11-24). gisapp.mahoningcountyoh.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free

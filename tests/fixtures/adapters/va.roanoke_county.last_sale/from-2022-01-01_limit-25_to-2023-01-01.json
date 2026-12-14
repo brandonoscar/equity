@@ -1,0 +1,231 @@
+{
+ "layer": "https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Parcels_Hosted/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 218,
+   "ParcelID": "003.00-01-08.00-0000",
+   "SaleDateYMD1": 1672358400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202212982",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "GIFT"
+  },
+  {
+   "OBJECTID": 260,
+   "ParcelID": "006.00-01-09.00-0000",
+   "SaleDateYMD1": 1670198400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202212223",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "CHANGE/DEED OF CORRECTION"
+  },
+  {
+   "OBJECTID": 305,
+   "ParcelID": "007.00-01-16.01-0000",
+   "SaleDateYMD1": 1662076800000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202209399",
+   "SalePrice1": 257000,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  },
+  {
+   "OBJECTID": 340,
+   "ParcelID": "007.00-01-55.00-0000",
+   "SaleDateYMD1": 1653609600000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202205829",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  },
+  {
+   "OBJECTID": 341,
+   "ParcelID": "007.00-01-57.00-0000",
+   "SaleDateYMD1": 1653609600000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202205829",
+   "SalePrice1": 75000,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  },
+  {
+   "OBJECTID": 342,
+   "ParcelID": "007.00-01-59.00-0000",
+   "SaleDateYMD1": 1642464000000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202200752",
+   "SalePrice1": 72000,
+   "SaleValidityDescription1": "DIRECT SALE (OWNER TO OWNER)"
+  },
+  {
+   "OBJECTID": 344,
+   "ParcelID": "007.00-01-61.00-0000",
+   "SaleDateYMD1": 1649808000000,
+   "SaleInstrumentType1": "WILL",
+   "SaleLegalReference1": "WB202200253",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "WILL"
+  },
+  {
+   "OBJECTID": 355,
+   "ParcelID": "007.00-01-72.00-0000",
+   "SaleDateYMD1": 1647561600000,
+   "SaleInstrumentType1": "WILL",
+   "SaleLegalReference1": "WB202200189",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "WILL"
+  },
+  {
+   "OBJECTID": 416,
+   "ParcelID": "007.00-02-13.00-0000",
+   "SaleDateYMD1": 1670976000000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202212517",
+   "SalePrice1": 208000,
+   "SaleValidityDescription1": "DIRECT SALE (OWNER TO OWNER)"
+  },
+  {
+   "OBJECTID": 447,
+   "ParcelID": "007.00-02-45.00-0000",
+   "SaleDateYMD1": 1667174400000,
+   "SaleInstrumentType1": "WILL",
+   "SaleLegalReference1": "WB202200710",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "WILL"
+  },
+  {
+   "OBJECTID": 453,
+   "ParcelID": "007.00-02-51.00-0000",
+   "SaleDateYMD1": 1659052800000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202208164",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "GIFT"
+  },
+  {
+   "OBJECTID": 454,
+   "ParcelID": "007.00-02-52.00-0000",
+   "SaleDateYMD1": 1659052800000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202208164",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "GIFT"
+  },
+  {
+   "OBJECTID": 456,
+   "ParcelID": "007.00-02-53.01-0000",
+   "SaleDateYMD1": 1667174400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202211209",
+   "SalePrice1": 55000,
+   "SaleValidityDescription1": "DIRECT SALE (OWNER TO OWNER)"
+  },
+  {
+   "OBJECTID": 582,
+   "ParcelID": "008.04-01-17.00-0000",
+   "SaleDateYMD1": 1645747200000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202202240",
+   "SalePrice1": 76000,
+   "SaleValidityDescription1": "DIRECT SALE (OWNER TO OWNER)"
+  },
+  {
+   "OBJECTID": 646,
+   "ParcelID": "012.00-01-02.00-0000",
+   "SaleDateYMD1": 1670198400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202212227",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "CHANGE/DEED OF CORRECTION"
+  },
+  {
+   "OBJECTID": 659,
+   "ParcelID": "012.00-01-10.00-0000",
+   "SaleDateYMD1": 1665446400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202210580",
+   "SalePrice1": 300000,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  },
+  {
+   "OBJECTID": 660,
+   "ParcelID": "012.00-01-11.00-0000",
+   "SaleDateYMD1": 1665446400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202210580",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  },
+  {
+   "OBJECTID": 661,
+   "ParcelID": "012.00-01-12.00-0000",
+   "SaleDateYMD1": 1665446400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202210580",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  },
+  {
+   "OBJECTID": 696,
+   "ParcelID": "012.00-01-34.00-0000",
+   "SaleDateYMD1": 1658880000000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202208029",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "GIFT"
+  },
+  {
+   "OBJECTID": 698,
+   "ParcelID": "013.00-01-01.00-0000",
+   "SaleDateYMD1": 1641945600000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202200523",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "SPLIT"
+  },
+  {
+   "OBJECTID": 726,
+   "ParcelID": "013.00-01-16.00-0000",
+   "SaleDateYMD1": 1644364800000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202201670",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "CHANGE/DEED OF CORRECTION"
+  },
+  {
+   "OBJECTID": 753,
+   "ParcelID": "013.00-01-22.01-0000",
+   "SaleDateYMD1": 1652054400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202205034",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "GIFT"
+  },
+  {
+   "OBJECTID": 757,
+   "ParcelID": "013.00-01-25.01-0000",
+   "SaleDateYMD1": 1658188800000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202207699",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "FAMILY / RELATED PARTIES / TRUST"
+  },
+  {
+   "OBJECTID": 766,
+   "ParcelID": "013.00-01-32.00-0000",
+   "SaleDateYMD1": 1666137600000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202210834",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "FAMILY / RELATED PARTIES / TRUST"
+  },
+  {
+   "OBJECTID": 780,
+   "ParcelID": "013.00-01-41.03-0000",
+   "SaleDateYMD1": 1645142400000,
+   "SaleInstrumentType1": "DEED",
+   "SaleLegalReference1": "DB202202022",
+   "SalePrice1": 0,
+   "SaleValidityDescription1": "MULTI PARCEL SALE"
+  }
+ ],
+ "where": "SaleDateYMD1 >= DATE '2022-01-01' AND SaleDateYMD1 < DATE '2023-01-01'"
+}

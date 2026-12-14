@@ -1,0 +1,454 @@
+"""RecorderWorks county recorder index (ASP.NET), one recording day per partition.
+
+One generic adapter for every county that runs RecorderWorks; each county is a YAML config in
+config/recorders/ with `platform: recorderworks` (one source_id per county, e.g.
+ca.san_mateo.recorder_index). No login; the site keeps a session cookie:
+
+    GET  <base>                          the search page (sets the session). Checked for a
+                                         CAPTCHA or bot wall: a fetch raises ChallengeError and
+                                         never attempts one.
+    POST Presentors/AjaxPresentor.aspx   setOptions=true&ItemPeerPage=100...: the site's own
+                                         "items per page" option.
+    POST Presentors/AjaxPresentor.aspx   FromDate, ToDate (MM/DD/YYYY), DocumentTypes ("AJ,AW,"),
+                                         DocumentNames, SearchMode=3 (Document Type search),
+                                         IsNewSearch=true: an HTML fragment of result rows and
+                                         the total; PageNum=2... reads the next pages.
+
+A search the server finds too large ("System may timeout due to the large range of
+documents") is split code by code; a single code still too large is recorded as a
+search_too_large issue. The fetched body is the parsed rows (document number, internal doc
+id, recording date, type names, grantors, grantees, the codes of the search that found it)
+and the searches made, as JSON.
+
+A document can carry several types while its result row shows one (a commercial deed of
+trust indexed DEED OF TRUST, ASSIGNMENT, AGREEMENT and FINANCING STATEMENT shows AGREEMENT,
+San Mateo 2026-12-01). A row whose type is not in the config takes the mapping of the search
+that found it when every code of that search maps alike, so each config groups its codes by
+mapping (doc type and roles); a mixed group gives OTHER.
+
+The index carries no amounts, no parcel number and no citation of the document a release
+acts on: instruments are <source_id>:<document number>, with parties and doc type only.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import math
+import re
+import urllib.parse
+from collections import defaultdict
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from typing import Any, ClassVar
+
+from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.fl.citrus_civil import CookieTransport
+from equity.adapters.http import PoliteClient, Response
+from equity.adapters.recorder_platform import (
+    OTHER,
+    ChallengeError,
+    CodeSpec,
+    challenge_marker,
+    code_specs,
+    day_partitions,
+    digits,
+    optional_day,
+    party_rows,
+    platform_configs,
+    search_groups,
+    source_row,
+    us_date,
+)
+from equity.adapters.rows import RecordContext, canonical_json
+
+PLATFORM = "recorderworks"
+AJAX = "Presentors/AjaxPresentor.aspx"
+# Any mention of a CAPTCHA on the search page or in an answer stops the fetch (the sites'
+# CAPTCHAs sit on the paid order and download pages, which are never requested).
+_CAPTCHA_WORD = re.compile(r"captcha", re.I)
+_TOO_LARGE = re.compile(r"large range of documents|narrow down the search", re.I)
+_ROW_SPLIT = 'class="searchResultRow"'
+_TOTAL = re.compile(r'id="SearchResultsTitle1_resultCount"[^>]*>\s*(\d+)\s*<')
+_DOCID = re.compile(r'class="EntityTitleDocId"\s+value="(\d+)"|[?&;]docid=(\d+)')
+_NUMBER = re.compile(r'id="EntityTitleDocNum_docNumber"[^>]*>([^<]*)<')
+_REC_DATE = re.compile(r'id="recDate"[^>]*>([^<]*)<')
+_P = re.compile(r"<p[^>]*>(.*?)</p>", re.S)
+_TAG = re.compile(r"<[^>]+>")
+# Fixed sample used by health(): a weekday.
+HEALTH_DAY = date(2026, 12, 1)
+
+
+class SearchTooLarge(RuntimeError):
+    """The server refused a search as too large a range of documents."""
+
+
+@dataclass(frozen=True)
+class RecorderWorksConfig:
+    source_id: str
+    name: str
+    county_fips: str
+    base_url: str
+    first_day: date | None
+    index_lag_days: int
+    min_interval_s: float
+    rows_per_page: int
+    skip_names: frozenset[str]
+    search_groups: tuple[tuple[str, ...], ...]
+    codes: Mapping[str, CodeSpec]
+    terms: Mapping[str, Any]
+
+    def by_name(self) -> dict[str, str]:
+        return {spec.name: code for code, spec in self.codes.items() if spec.name}
+
+
+def load_config(d: Mapping[str, Any]) -> RecorderWorksConfig:
+    where = f"config/recorders/{d['source_id']}.yaml"
+    codes = code_specs(d["codes"], "grantors", "grantees", where)
+    names = [s.name for s in codes.values()]
+    if None in names or len(set(names)) != len(names):
+        raise ValueError(f"{where}: every code needs its own type name")
+    interval = float(d["min_interval_s"])
+    if interval < 2.0:
+        raise ValueError(f"{where}: min_interval_s must be at least 2 s")
+    return RecorderWorksConfig(
+        source_id=str(d["source_id"]),
+        name=str(d["name"]),
+        county_fips=str(d["county_fips"]),
+        base_url=str(d["base_url"]),
+        first_day=optional_day(d.get("first_day")),
+        index_lag_days=int(d["index_lag_days"]),
+        min_interval_s=interval,
+        rows_per_page=int(d["rows_per_page"]),
+        skip_names=frozenset(str(s).upper() for s in d.get("skip_names") or ()),
+        search_groups=search_groups(d["search_groups"], codes, where),
+        codes=codes,
+        terms=d["terms"],
+    )
+
+
+def _text(fragment: str) -> str:
+    return " ".join(html.unescape(_TAG.sub(" ", fragment)).split())
+
+
+def _div(row: str, cls: str) -> list[str]:
+    m = re.search(rf"<div class='{cls}'[^>]*>(.*?)</div>", row, re.S)
+    if m is None:
+        return []
+    return [t for t in (_text(p) for p in _P.findall(m.group(1))) if t]
+
+
+def parse_results(page: str) -> tuple[int, list[dict[str, Any]]]:
+    """(total, rows) of a search answer; rows hold docid, number, recorded, types, grantors,
+    grantees."""
+    m = _TOTAL.search(page)
+    total = int(m.group(1)) if m else 0
+    rows = []
+    for chunk in page.split(_ROW_SPLIT)[1:]:
+        d = _DOCID.search(chunk)
+        n = _NUMBER.search(chunk)
+        r = _REC_DATE.search(chunk)
+        rows.append({
+            "docid": None if d is None else (d.group(1) or d.group(2)),
+            "number": "" if n is None else _text(n.group(1)),
+            "recorded": "" if r is None else _text(r.group(1)),
+            "types": _div(chunk, "DocTypeContainer"),
+            "grantors": _div(chunk, "GrtContainer"),
+            "grantees": _div(chunk, "GrteeContainer"),
+        })  # fmt: skip
+    return total, rows
+
+
+class AjaxClient(PoliteClient):
+    def post_ajax(self, url: str, fields: Mapping[str, str]) -> Response:
+        """POST a form as the site's own script does (X-Requested-With), under get()'s
+        robots, spacing and retry rules."""
+        body = urllib.parse.urlencode(list(fields.items())).encode()
+        hdrs = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                "X-Requested-With": "XMLHttpRequest"}  # fmt: skip
+        return self._send(
+            url, lambda h: self.post_transport(url, {**h, **hdrs}, body, self.timeout_s)
+        )
+
+
+class RecorderWorks(Adapter):
+    """Base class: recorderworks_adapters() makes one subclass per county config."""
+
+    source_id: ClassVar[str] = "recorderworks"
+    adapter_version: ClassVar[str] = "1"
+    access_method: ClassVar[str] = "html"
+    config: ClassVar[RecorderWorksConfig]
+    pii_fields: ClassVar[tuple[str, ...]] = ("grantors", "grantees")
+
+    def __init__(self, client: PoliteClient | None = None) -> None:
+        self._jar = None
+        if client is None:
+            t = CookieTransport()
+            self._jar = t.jar
+            client = AjaxClient(
+                min_interval_s=self.config.min_interval_s,
+                timeout_s=180.0,
+                transport=t.get,
+                post_transport=t.post,
+            )
+        self.client = client
+
+    def source_row(self) -> Mapping[str, Any]:
+        cfg = self.config
+        return source_row(
+            self.source_id, cfg.county_fips, self.access_method, cfg.base_url, cfg.terms
+        )
+
+    def partitions(self) -> Iterator[dict[str, str]]:
+        """One partition per recording day, first_day through index_lag_days ago."""
+        cfg = self.config
+        today = self.client.now().astimezone(UTC).date()
+        yield from day_partitions(self.source_id, cfg.first_day, today, cfg.index_lag_days)
+
+    # --- requests -------------------------------------------------------------------------
+
+    def _check(self, url: str, resp: Response) -> str:
+        text = resp.content.decode("utf-8", errors="replace")
+        marker = challenge_marker(text) or (
+            m.group(0) if (m := _CAPTCHA_WORD.search(text)) else None
+        )
+        if marker is not None:
+            raise ChallengeError(f"{self.source_id}: {url} carries a challenge ({marker}); "
+                                 "not attempted")  # fmt: skip
+        if resp.status != 200:
+            raise RuntimeError(f"{self.source_id}: HTTP {resp.status} from {url}")
+        return text
+
+    def _post(self, fields: Mapping[str, str]) -> str:
+        url = self.config.base_url + AJAX
+        client = self.client
+        if isinstance(client, AjaxClient):
+            resp = client.post_ajax(url, fields)
+        else:
+            resp = client.post_form(url, fields)
+        text = self._check(url, resp)
+        if "refreshPage:" in text:
+            raise RuntimeError(f"{self.source_id}: the search session expired")
+        return text
+
+    def open_session(self) -> None:
+        """A fresh session: the search page (checked for a CAPTCHA) and the page size."""
+        if self._jar is not None:
+            self._jar.clear()
+        url = self.config.base_url
+        self._check(url, self.client.get(url))
+        self._post({"setOptions": "true", "refreshResult": "false", "refreshBasket": "false",
+                    "ItemPeerPage": str(self.config.rows_per_page), "Combined": "true",
+                    "ShortDesc": "false", "nameSearchAllCombinations": "false"})  # fmt: skip
+
+    def _page(self, query: Mapping[str, str], page: int) -> tuple[int, list[dict[str, Any]]]:
+        fields = {**query, "IsNewSearch": "true"} if page == 1 else {"PageNum": str(page),
+                                                                      **query}  # fmt: skip
+        text = self._post(fields)
+        head, sep, _ = text.partition("EndMessage:")
+        if not sep:
+            message = _text(text.split("ServerMessage", 1)[0])
+            if _TOO_LARGE.search(message):
+                raise SearchTooLarge(message)
+            raise RuntimeError(f"{self.source_id}: unexpected search answer: {message[:200]}")
+        if head.strip() == "ResultCount0:":
+            return 0, []
+        if head.strip():
+            raise RuntimeError(f"{self.source_id}: server message: {_text(head)[:200]}")
+        return parse_results(text)
+
+    def search(
+        self, day: date, codes: tuple[str, ...], all_pages: bool = True
+    ) -> tuple[int, list[dict[str, Any]], int]:
+        """(total, rows, pages read) of the documents of these codes recorded on `day`."""
+        cfg = self.config
+        stamp = day.strftime("%m/%d/%Y")
+        query = {"FromDate": stamp, "ToDate": stamp,
+                 "DocumentTypes": "".join(f"{c}," for c in codes),
+                 "DocumentNames": "".join(f"{cfg.codes[c].name}," for c in codes),
+                 "ERetrievalGroup": "1", "SearchMode": "3"}  # fmt: skip
+        total, rows = self._page(query, 1)
+        pages = math.ceil(total / cfg.rows_per_page) if total else 0
+        read = min(pages, 1)
+        if all_pages:
+            for n in range(2, pages + 1):
+                _, more = self._page(query, n)
+                rows.extend(more)
+                read = n
+        return total, rows, read
+
+    def _search_group(
+        self, day: date, codes: tuple[str, ...], all_pages: bool,
+        rows: list[dict[str, Any]], searches: list[dict[str, Any]],
+    ) -> None:  # fmt: skip
+        try:
+            total, got, pages = self.search(day, codes, all_pages)
+        except SearchTooLarge:
+            if len(codes) > 1:
+                searches.append({"codes": list(codes), "status": "split"})
+                for code in codes:
+                    self._search_group(day, (code,), all_pages, rows, searches)
+                return
+            searches.append({"codes": list(codes), "status": "too_large"})
+            return
+        searches.append({"codes": list(codes), "status": "ok", "total": total,
+                         "rows": len(got), "pages": pages})  # fmt: skip
+        rows.extend({**r, "found_by": list(codes)} for r in got)
+
+    def fetch(self, request: FetchRequest) -> Fetched:
+        """params: day (YYYY-MM-DD); limit (fixtures): read only the first page of each search
+        and keep at most N documents of each type."""
+        cfg = self.config
+        day = date.fromisoformat(request.params["day"])
+        limit = request.params.get("limit")
+        self.open_session()
+        rows: list[dict[str, Any]] = []
+        searches: list[dict[str, Any]] = []
+        for group in cfg.search_groups:
+            self._search_group(day, group, limit is None, rows, searches)
+        if limit is not None:
+            seen: dict[str, int] = defaultdict(int)
+            kept = []
+            for r in rows:
+                t = r["types"][0] if r["types"] else ""
+                seen[t] += 1
+                if seen[t] <= int(limit):
+                    kept.append(r)
+            rows = kept
+        body = {"day": day.isoformat(), "partial": limit is not None, "searches": searches,
+                "rows": rows}  # fmt: skip
+        return Fetched(
+            source_id=self.source_id,
+            request=f"{cfg.base_url}{AJAX}?day={day.isoformat()}",
+            retrieved_at=self.client.now(),
+            http_status=200,
+            content=canonical_json(body),
+            content_type="application/json",
+        )
+
+    @classmethod
+    def scrub_fixture(cls, content: bytes) -> bytes:
+        """Party names become pseudonyms (placeholders stay)."""
+        from equity.adapters.record import pseudonym  # the recorder imports the registry
+
+        data = json.loads(content)
+        for r in data["rows"]:
+            for side in ("grantors", "grantees"):
+                r[side] = [n if n.strip().upper() in cls.config.skip_names
+                           else pseudonym("name", n) for n in r[side]]  # fmt: skip
+        return canonical_json(data)
+
+    # --- rows -----------------------------------------------------------------------------
+
+    def normalize(self, fetched: Fetched) -> Iterator[NormalizedRow]:
+        data = json.loads(fetched.content)
+        today = fetched.retrieved_at.astimezone(UTC).date()
+        county = self.config.county_fips
+        for s in data["searches"]:
+            short = s["status"] == "too_large" or (
+                s["status"] == "ok" and not data.get("partial") and s["rows"] < s["total"]
+            )
+            if not short:
+                continue
+            key = f"search-{data['day']}-{','.join(s['codes'])}"
+            ctx = RecordContext(fetched, county, key, "search", s)
+            yield ctx.source_record()
+            code = "search_too_large" if s["status"] == "too_large" else "search_rows_missing"
+            yield ctx.fact("data_issue", issue_code=code, target_table="instrument",
+                           detail={"day": data["day"], **s})  # fmt: skip
+        done: set[str] = set()
+        for r in data["rows"]:
+            key = r["number"] or f"docid-{r['docid']}"
+            if key in done:
+                continue
+            done.add(key)
+            yield from self._document(fetched, today, r)
+
+    def _document(self, fetched: Fetched, today: date, r: Mapping[str, Any]
+                  ) -> Iterator[NormalizedRow]:  # fmt: skip
+        cfg = self.config
+        number = str(r["number"]).strip()
+        ctx = RecordContext(fetched, cfg.county_fips, number or f"docid-{r['docid']}",
+                            "recorder_document", dict(r))  # fmt: skip
+        yield ctx.source_record()
+
+        def issue(issue_code: str, /, **detail: Any) -> NormalizedRow:
+            return ctx.fact("data_issue", issue_code=issue_code, target_table="instrument",
+                            detail={"number": number, "docid": r["docid"], **detail})  # fmt: skip
+
+        recorded_on = us_date(str(r["recorded"]))
+        types = [str(t) for t in r["types"]]
+        if not number or not types or recorded_on is None:
+            yield issue("missing_doc_type_or_recorded_date", types=types, recorded=r["recorded"])
+            return
+        if recorded_on > today:
+            yield issue("recorded_after_retrieval", recorded=str(recorded_on))
+            return
+        names = cfg.by_name()
+        code = next((names[t] for t in types if t in names), None)
+        # A document can carry several types and a result row shows one ("AGREEMENT" on a
+        # commercial deed of trust): the search that found it says which of ours it carries,
+        # when every code of that search maps alike.
+        found = {cfg.codes[c].mapping for c in r.get("found_by") or () if c in cfg.codes}
+        if code is not None:
+            spec = cfg.codes[code]
+            raw = str(spec.name)
+        elif len(found) == 1:
+            spec = CodeSpec(*found.pop())
+            raw = types[0]
+            yield issue("doc_type_from_search", types=types, found_by=r["found_by"])
+        else:
+            yield issue("unknown_doc_code", types=types, found_by=r.get("found_by"))
+            raw, spec = types[0], OTHER
+        uid = f"{self.source_id}:{number}"
+        yield ctx.fact(
+            "instrument",
+            instrument_uid=uid,
+            instrument_number=number,
+            book_type=None,
+            book=None,
+            page=None,
+            doc_type_raw=raw,
+            doc_type=spec.doc_type,
+            recorded_on=recorded_on,
+            # Document numbers run in recording order, so they order a day.
+            recorded_seq=digits(number),
+            executed_on=None,
+            consideration=None,
+            principal_amount=None,
+            max_secured_amount=None,
+            maturity_date=None,
+            amount_source=None,
+            legal_desc_raw=None,
+        )
+        yield from party_rows(
+            ctx,
+            self.source_id,
+            number,
+            uid,
+            (("grantor", spec.first, r["grantors"]), ("grantee", spec.second, r["grantees"])),
+            cfg.skip_names,
+        )
+
+    def health(self) -> HealthReport:
+        now = datetime.now(UTC)
+        try:
+            self.open_session()
+            total, rows, _ = self.search(HEALTH_DAY, self.config.search_groups[0], False)
+        except (RuntimeError, OSError) as exc:
+            return HealthReport(self.source_id, False, now, repr(exc))
+        ok = total > 0 and bool(rows) and all(r["number"] and r["types"] for r in rows)
+        detail = "ok" if ok else f"unexpected search answer ({total} total, {len(rows)} rows)"
+        shape = ("docid", "number", "recorded", "types", "grantors", "grantees")
+        return HealthReport(self.source_id, ok, now, detail, shape, total)
+
+
+def recorderworks_adapters() -> tuple[type[RecorderWorks], ...]:
+    """One adapter class per config/recorders/*.yaml with platform: recorderworks."""
+    out = []
+    for d in platform_configs(PLATFORM):
+        cfg = load_config(d)
+        name = "RecorderWorks_" + cfg.source_id.replace(".", "_")
+        out.append(type(name, (RecorderWorks,), {"source_id": cfg.source_id, "config": cfg}))
+    return tuple(out)

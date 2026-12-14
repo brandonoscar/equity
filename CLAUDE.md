@@ -33,9 +33,12 @@ say so.
      suffixes (JR vs SR), the creditor itself (cities, treasurers, the state).
    Same name or same address in `--network` is a lead, never proof. Get the grade from the
    code, not by eye: `uv run python -m equity.search --grade <debtor_ref> <owner_ref>`.
-3. **Equity is gross until netted:** parcel value (say whether appraised or assessed, and
-   the tax year), minus recorded mortgages still open, minus homestead protection. Flag
-   transfers after the debt date (`src/equity/matching/transfers.py` lists the badges).
+3. **Equity is gross until netted:** parcel value as the source gives it (say whether
+   appraised or assessed, and the tax year; never adjusted by an index or a ratio), minus
+   recorded mortgages still open. A homestead is flagged, never subtracted: what it protects
+   is the buyer's call (answers Q17, Q29). Flag transfers after the debt date
+   (`src/equity/matching/transfers.py` lists the badges). Leads are never dropped for being
+   expired, bankrupt, assigned or on a homestead: they are shown with the flag.
 4. **Cite every fact** by ref (`source_id:party_id`, `parcel_uid`, `instrument_uid`) so it
    can be re-derived.
 

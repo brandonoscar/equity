@@ -1,0 +1,281 @@
+{
+ "layer": "https://services2.arcgis.com/UTBp78iglGpbqp1B/arcgis/rest/services/Pima_County_Eviction_Cases_2020_thru_08_14_25/FeatureServer/1",
+ "rows": [
+  {
+   "Case_Numbe": "CV24-021003-EA",
+   "City": "TUCSON",
+   "Complaint": "NONCOMPLIANCE - MATERIAL",
+   "Date_Filed": 1721865600000,
+   "OBJECTID": 14,
+   "Raw_Addres": "TESTOWNER 6B5376",
+   "State": "AZ",
+   "Tract": "4316",
+   "ZIP": "85736"
+  },
+  {
+   "Case_Numbe": "CV24-035250-EA",
+   "City": "TUCSON",
+   "Complaint": "NONCOMPLIANCE - MATERIAL",
+   "Date_Filed": 1733875200000,
+   "OBJECTID": 15,
+   "Raw_Addres": "TESTOWNER 424368",
+   "State": "AZ",
+   "Tract": "4316",
+   "ZIP": "85736"
+  },
+  {
+   "Case_Numbe": "CV24-030966-EA",
+   "City": "SAHUARITA",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1730160000000,
+   "OBJECTID": 35,
+   "Raw_Addres": "TESTOWNER 8504B2",
+   "State": "AZ",
+   "Tract": "4327",
+   "ZIP": "85629"
+  },
+  {
+   "Case_Numbe": "CV24-001122-EA",
+   "City": "SAHUARITA",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1705017600000,
+   "OBJECTID": 45,
+   "Raw_Addres": "TESTOWNER 86D8C0",
+   "State": "AZ",
+   "Tract": "4327",
+   "ZIP": "85629"
+  },
+  {
+   "Case_Numbe": "CV24-037208-EA",
+   "City": "VAIL",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1735171200000,
+   "OBJECTID": 49,
+   "Raw_Addres": "TESTOWNER A9310D",
+   "State": "AZ",
+   "Tract": "4126",
+   "ZIP": "85641"
+  },
+  {
+   "Case_Numbe": "CV24-009366-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1711584000000,
+   "OBJECTID": 61,
+   "Raw_Addres": "TESTOWNER B135C7",
+   "State": "AZ",
+   "Tract": "4127",
+   "ZIP": "85629"
+  },
+  {
+   "Case_Numbe": "CV24-015529-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1716940800000,
+   "OBJECTID": 62,
+   "Raw_Addres": "TESTOWNER 6450CF",
+   "State": "AZ",
+   "Tract": "4126",
+   "ZIP": "85741"
+  },
+  {
+   "Case_Numbe": "CV24-015690-EA",
+   "City": "SAHUARITA",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1717113600000,
+   "OBJECTID": 63,
+   "Raw_Addres": "TESTOWNER C5A1E3",
+   "State": "AZ",
+   "Tract": "4323",
+   "ZIP": "85629"
+  },
+  {
+   "Case_Numbe": "CV24-030968-EA",
+   "City": "SAHUARITA",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1730160000000,
+   "OBJECTID": 67,
+   "Raw_Addres": "TESTOWNER 35004A",
+   "State": "AZ",
+   "Tract": "4323",
+   "ZIP": "85629"
+  },
+  {
+   "Case_Numbe": "CV24-023388-EA",
+   "City": "VAIL",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1723766400000,
+   "OBJECTID": 71,
+   "Raw_Addres": "TESTOWNER C7DC8D",
+   "State": "AZ",
+   "Tract": "4109",
+   "ZIP": "85641"
+  },
+  {
+   "Case_Numbe": "CV24-003253-EA",
+   "City": "SAHUARITA",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1706572800000,
+   "OBJECTID": 72,
+   "Raw_Addres": "TESTOWNER 9B19A0",
+   "State": "AZ",
+   "Tract": "4336",
+   "ZIP": "85629"
+  },
+  {
+   "Case_Numbe": "CV24-008443-EA",
+   "City": "VAIL",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1710892800000,
+   "OBJECTID": 73,
+   "Raw_Addres": "TESTOWNER 9A61FF",
+   "State": "AZ",
+   "Tract": "4109",
+   "ZIP": "85641"
+  },
+  {
+   "Case_Numbe": "CV24-016315-EA",
+   "City": "BENSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1717718400000,
+   "OBJECTID": 94,
+   "Raw_Addres": "TESTOWNER 25AF68",
+   "State": "AZ",
+   "Tract": "4061",
+   "ZIP": "85302"
+  },
+  {
+   "Case_Numbe": "CV24-016262-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1717632000000,
+   "OBJECTID": 96,
+   "Raw_Addres": "TESTOWNER 88858D",
+   "State": "AZ",
+   "Tract": "4109",
+   "ZIP": "85741"
+  },
+  {
+   "Case_Numbe": "CV24-000413-EA",
+   "City": "TUCSON",
+   "Complaint": "NONCOMPLIANCE - MATERIAL",
+   "Date_Filed": 1704412800000,
+   "OBJECTID": 97,
+   "Raw_Addres": "TESTOWNER 99CFC9",
+   "State": "AZ",
+   "Tract": "4316",
+   "ZIP": "85735"
+  },
+  {
+   "Case_Numbe": "CV24-026107-EA",
+   "City": "TUCSON",
+   "Complaint": "NONCOMPLIANCE - MATERIAL",
+   "Date_Filed": 1726185600000,
+   "OBJECTID": 98,
+   "Raw_Addres": "TESTOWNER 03F97B",
+   "State": "AZ",
+   "Tract": "4313",
+   "ZIP": "85736"
+  },
+  {
+   "Case_Numbe": "CV24-036330-EA",
+   "City": "VAIL",
+   "Complaint": "NONCOMPLIANCE - HEALTH AND SAFETY",
+   "Date_Filed": 1734480000000,
+   "OBJECTID": 101,
+   "Raw_Addres": "TESTOWNER 8B69B9",
+   "State": "AZ",
+   "Tract": "4061",
+   "ZIP": "85641"
+  },
+  {
+   "Case_Numbe": "CV24-011170-EA",
+   "City": "TUCSON",
+   "Complaint": "IRREPARABLE BREACH",
+   "Date_Filed": 1712880000000,
+   "OBJECTID": 103,
+   "Raw_Addres": "TESTOWNER CE0DDA",
+   "State": "AZ",
+   "Tract": "4114",
+   "ZIP": "85756"
+  },
+  {
+   "Case_Numbe": "CV24-004222-EA",
+   "City": "TUCSON",
+   "Complaint": "NONCOMPLIANCE - MATERIAL",
+   "Date_Filed": 1707350400000,
+   "OBJECTID": 106,
+   "Raw_Addres": "TESTOWNER 757BA1",
+   "State": "AZ",
+   "Tract": "4313",
+   "ZIP": "85736"
+  },
+  {
+   "Case_Numbe": "CV24-016279-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1717718400000,
+   "OBJECTID": 111,
+   "Raw_Addres": "TESTOWNER BF7BD2",
+   "State": "AZ",
+   "Tract": "4114",
+   "ZIP": "85756"
+  },
+  {
+   "Case_Numbe": "CV24-028341-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1727827200000,
+   "OBJECTID": 112,
+   "Raw_Addres": "TESTOWNER 4D32F7",
+   "State": "AZ",
+   "Tract": "4114",
+   "ZIP": "85756"
+  },
+  {
+   "Case_Numbe": "CV24-033958-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1732665600000,
+   "OBJECTID": 113,
+   "Raw_Addres": "TESTOWNER D71932",
+   "State": "AZ",
+   "Tract": "4114",
+   "ZIP": "85756"
+  },
+  {
+   "Case_Numbe": "CV24-036548-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1734566400000,
+   "OBJECTID": 114,
+   "Raw_Addres": "TESTOWNER 30A725",
+   "State": "AZ",
+   "Tract": "4114",
+   "ZIP": "85756"
+  },
+  {
+   "Case_Numbe": "CV24-024496-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1724716800000,
+   "OBJECTID": 150,
+   "Raw_Addres": "TESTOWNER 103122",
+   "State": "AZ",
+   "Tract": "4313",
+   "ZIP": "85736"
+  },
+  {
+   "Case_Numbe": "CV24-027880-EA",
+   "City": "TUCSON",
+   "Complaint": "NON PAYMENT",
+   "Date_Filed": 1727395200000,
+   "OBJECTID": 151,
+   "Raw_Addres": "TESTOWNER C17616",
+   "State": "AZ",
+   "Tract": "4313",
+   "ZIP": "85736"
+  }
+ ],
+ "where": "Date_Filed >= DATE '2024-01-01' AND Date_Filed < DATE '2025-01-01'"
+}

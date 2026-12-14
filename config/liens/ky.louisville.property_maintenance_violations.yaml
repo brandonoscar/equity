@@ -1,0 +1,40 @@
+source_id: ky.louisville.property_maintenance_violations
+state: KY
+county_fips: "21111"   # Louisville / Jefferson County Metro Government
+# Louisville Metro Codes and Regulations "Property Maintenance Inspection Violations"
+# (ArcGIS Online PM_SiteVisit_Violations/0, 14,500 violations from site visits completed
+# 2026-11-10 to 2026-12-10 on 2026-12-11): a rolling 30 days of property maintenance site
+# visits, one row per violation, with the case id and visit, the violation code and text,
+# its status (Citation - Emergency Referral, Not Due...), the citation amount, the
+# occupancy status (e.g. Abandoned Structure) and the address and PVA parcel id. Polled in
+# append mode so no visit is lost. The citation amount is the amount (a code citation
+# fine); the parcel id here ('043D00030000') is not the 14-digit PVA id the Jefferson tax
+# lists key on, so the building is named by address. Debt kind: code_enforcement_charge.
+# Inspector names and user ids are not read.
+api: arcgis
+layer_url: https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/PM_SiteVisit_Violations/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, B1_ALT_ID, B1_SPECIAL_TEXT, PartialAddress, PARCEL_ID, G6A_G6_COMPL_T1,
+         G6A_G6_COMPL_DD, G6A_G6_STATUS, G6A_G6_STATUS_DD, OccupancyStatus, GUIDE_ITEM_TEXT,
+         VIOLATION_CODE, GUIDE_ITEM_STATUS, CitationAmount]
+date_field: G6A_G6_COMPL_DD
+partition: none
+append_polls: true
+uid: [B1_ALT_ID, VIOLATION_CODE]
+doc_type: OTHER
+doc_type_raw: {field: GUIDE_ITEM_STATUS}
+amount: CitationAmount
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: PartialAddress, city_const: LOUISVILLE, state_const: KY}
+  - role: creditor
+    const: LOUISVILLE METRO CODES AND REGULATIONS
+    person_names: false
+extra_pii: [PartialAddress]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1fd891c3301c4c4581b86c338468fbe4
+  summary: "Louisville Metro Government open data (ArcGIS Online, LouisvilleMetro), public hosted layer, free, no login. Item licenseInfo (read 2026-12-11): 'Open Data Platform Terms and Use' (Louisville Metro open data terms: as-is, free reuse). services1.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

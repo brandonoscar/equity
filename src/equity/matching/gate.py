@@ -54,10 +54,13 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
                           docket or recorded
   equity_unknown          the debtor's equity was not estimated (mortgages not checked)
   homestead_unknown       the parcel's roll carries no homestead flag
-  homestead_blocks_lien   the state's confirmed rule: a judgment lien does not attach to a
-                          homestead, or the homestead exemption has no dollar cap
-  exemption_unconfirmed   a homestead parcel in a state whose exemption is not confirmed
-  no_equity               equity after the confirmed homestead exemption is zero or less
+  homestead_on_parcel     the parcel's roll carries a homestead exemption. What it protects
+                          is the buyer's call (answers Q17, Q29): no protected amount is
+                          computed and nothing is subtracted from equity
+  homestead_blocks_lien   in its place, when the state's confirmed rule (config/sol.yaml)
+                          says a judgment lien does not attach to a homestead
+  no_equity               the equity estimate (value minus open recorded mortgages, before
+                          any homestead exemption) is zero or less
   death_not_checked       no death list covers the run (equity.matching.deaths.COVERAGE)
   deceased_flag           the debtor's name is on a death list (death_flags.parquet)
   suppression_not_checked no protected-person list was applied
@@ -70,10 +73,10 @@ missing blocks: an unknown is never read as a pass. The checks, in order:
   licensing_unknown       config licensing for the state is null (an owner decision)
   licensing_required      licensing says a licence is required and not held
 
-Inputs are fixed files: config/action_gate.yaml (owner decisions, null until filled),
-config/sol.yaml (judgment limits and homestead_blocks_lien, confirmed values only) and
-config/exemptions_proposed.yaml (only states marked verified: true). The proposal files'
-unverified values are never used.
+Inputs are fixed files: config/action_gate.yaml (owner decisions, null until filled) and
+config/sol.yaml (judgment limits and homestead_blocks_lien, confirmed values only). Exemption
+amounts (config/exemptions_proposed.yaml) are never read: the gate flags a homestead, it never
+nets one out. The proposal files' unverified values are never used.
 
     uv run python -m equity.matching.gate --state NY [--as-of 2026-12-01]
 
@@ -151,7 +154,7 @@ BLOCKS = (
     "bankruptcy_not_checked", "bankruptcy_open", "bankruptcy_discharged", "bankruptcy_closed",
     "expiry_rule_missing", "debt_date_unknown", "expired", "renewal_seen", "released",
     "release_unknown", "assigned", "equity_unknown",
-    "homestead_unknown", "homestead_blocks_lien", "exemption_unconfirmed", "no_equity",
+    "homestead_unknown", "homestead_on_parcel", "homestead_blocks_lien", "no_equity",
     "death_not_checked", "deceased_flag", "suppression_not_checked", "protected_person",
     "use_restricted", "licensing_unknown", "licensing_required",
 )  # fmt: skip
@@ -166,8 +169,6 @@ class Rules:
     licensing: str | None
     judgment_years: int | None
     homestead_blocks_lien: bool | None
-    exemption_kind: str | None  # capped / unlimited / none, from a verified entry only
-    exemption_cap_usd: float | None
     freshness_check: bool = True  # action_gate.yaml freshness.check
     renewal_years: int | None = None  # sol.yaml, confirmed and renewable: true only
 
@@ -262,22 +263,13 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
         out.append("release_unknown")
     if c.assigned_basis is not None:
         out.append("assigned")
-    net: float | None = c.equity_est
     if c.equity_est is None:
         out.append("equity_unknown")
     if c.homestead is None:
         out.append("homestead_unknown")
-        net = None
-    elif c.homestead:
-        if r.homestead_blocks_lien or r.exemption_kind == "unlimited":
-            out.append("homestead_blocks_lien")
-            net = None
-        elif r.exemption_kind == "capped" and r.exemption_cap_usd is not None:
-            net = None if net is None else net - r.exemption_cap_usd
-        elif r.exemption_kind != "none":
-            out.append("exemption_unconfirmed")
-            net = None
-    if net is not None and net <= 0:
+    elif c.homestead:  # the state's confirmed rule names it more precisely when there is one
+        out.append("homestead_blocks_lien" if r.homestead_blocks_lien else "homestead_on_parcel")
+    if c.equity_est is not None and c.equity_est <= 0:  # never net of a homestead (Q29)
         out.append("no_equity")
     if not c.death_checked:
         out.append("death_not_checked")
@@ -297,12 +289,10 @@ def check(c: Candidate, r: Rules, as_of: dt.date) -> tuple[str, ...]:
 
 
 def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
-    """The confirmed inputs for a two-letter state, from the three config files."""
+    """The confirmed inputs for a two-letter state, from the two config files."""
     st = state.upper()
     gate = yaml.safe_load((config_dir / "action_gate.yaml").read_text())
     sol = yaml.safe_load((config_dir / "sol.yaml").read_text())["states"].get(st) or {}
-    ex = yaml.safe_load((config_dir / "exemptions_proposed.yaml").read_text())["states"]
-    ex_st = ex.get(st) or {}
     lic = (gate.get("licensing") or {}).get(st)
     if lic is not None and lic not in LICENSING:
         raise ValueError(f"action_gate.yaml: licensing for {st} must be one of {sorted(LICENSING)}")
@@ -319,15 +309,12 @@ def load_rules(state: str, config_dir: Path = CONFIG_DIR) -> Rules:
     # A judgment limit counts only with its citation and confirmer (as tests/test_config.py
     # requires of sol.yaml).
     confirmed = bool(sol.get("statute") and sol.get("confirmed_by"))
-    verified = ex_st.get("verified") is True
     return Rules(
         min_identifiers=min_ids,
         max_age_days=age,
         licensing=lic,
         judgment_years=sol.get("judgment_enforceable_years") if confirmed else None,
         homestead_blocks_lien=sol.get("homestead_blocks_lien") if confirmed else None,
-        exemption_kind=ex_st.get("kind") if verified else None,
-        exemption_cap_usd=ex_st.get("cap_usd") if verified else None,
         freshness_check=check,
         renewal_years=(
             sol.get("renewal_years") if confirmed and sol.get("renewable") is True else None

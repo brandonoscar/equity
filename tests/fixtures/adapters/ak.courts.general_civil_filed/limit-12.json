@@ -1,0 +1,204 @@
+{
+ "cases": [
+  {
+   "case_number": "3AN-26-10891CI",
+   "case_type": "Other Tort",
+   "filed": "12/03/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER F7719F",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 07AF41",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10892CI",
+   "case_type": "Claim against Owner of Real Property for Personal Injury",
+   "filed": "12/03/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER B3D345",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 785B73 INC",
+     "type": "Defendant"
+    },
+    {
+     "name": "TESTOWNER 2A57BA LLC",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10899CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 2E57ED NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER B455BC",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10900CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER A55CAB",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 30AA9C",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10901CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 2E57ED NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER CAB3D8",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10902CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 5F9C99 NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER D9D82A",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10903CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 02C528 NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 221C40",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10904CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 2E57ED NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER ACD102",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10905CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 5E1B35",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 0B46EB",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10906CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 5F9C99 NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER BCF0BE",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10907CI",
+   "case_type": "Debt Collection",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER F04EB4 NA",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 96C820",
+     "type": "Defendant"
+    }
+   ]
+  },
+  {
+   "case_number": "3AN-26-10909CI",
+   "case_type": "Other Tort",
+   "filed": "12/04/2026",
+   "location": "Anchorage",
+   "parties": [
+    {
+     "name": "TESTOWNER 6B39D1",
+     "type": "Plaintiff"
+    },
+    {
+     "name": "TESTOWNER 160AA5 CO",
+     "type": "Defendant"
+    }
+   ]
+  }
+ ],
+ "from": "12/3/2026",
+ "to": "12/9/2026",
+ "updated": "12/09/2026 9:01 pm",
+ "url": "https://public.courts.alaska.gov/web/scheduled/docs/gencivfiled.pdf"
+}

@@ -1,0 +1,181 @@
+{
+ "layer": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/MapServer/0",
+ "rows": [
+  {
+   "co_code": "27123",
+   "county_pin": "112823220055",
+   "objectid": 14,
+   "sale_date": 1760659200000,
+   "sale_value": 725000
+  },
+  {
+   "co_code": "27163",
+   "county_pin": "0702821440016",
+   "objectid": 39,
+   "sale_date": 1759795200000,
+   "sale_value": 7350000
+  },
+  {
+   "co_code": "27019",
+   "county_pin": "063000010",
+   "objectid": 86,
+   "sale_date": 1758844800000,
+   "sale_value": 825000
+  },
+  {
+   "co_code": "27163",
+   "county_pin": "2602821340251",
+   "objectid": 125,
+   "sale_date": 1765497600000,
+   "sale_value": 378990
+  },
+  {
+   "co_code": "27157",
+   "county_pin": "R14-00203-00",
+   "objectid": 228,
+   "sale_date": 1764028800000,
+   "sale_value": 0
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "3511622230020",
+   "objectid": 248,
+   "sale_date": 1746057600000,
+   "sale_value": 1175000
+  },
+  {
+   "co_code": "27139",
+   "county_pin": "030990050",
+   "objectid": 253,
+   "sale_date": 1750032000000,
+   "sale_value": 265000
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "1512023240021",
+   "objectid": 268,
+   "sale_date": 1761955200000,
+   "sale_value": 267500
+  },
+  {
+   "co_code": "27137",
+   "county_pin": "010-0734-00010",
+   "objectid": 302,
+   "sale_date": 1750809600000,
+   "sale_value": 524900
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "0202824310007",
+   "objectid": 337,
+   "sale_date": 1746057600000,
+   "sale_value": 435000
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "3612023240075",
+   "objectid": 349,
+   "sale_date": 1761955200000,
+   "sale_value": 460000
+  },
+  {
+   "co_code": "27123",
+   "county_pin": "242822230004",
+   "objectid": 364,
+   "sale_date": 1751241600000,
+   "sale_value": 449900
+  },
+  {
+   "co_code": "27123",
+   "county_pin": "353023320035",
+   "objectid": 372,
+   "sale_date": 1753920000000,
+   "sale_value": 300000
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "0111722120010",
+   "objectid": 495,
+   "sale_date": 1759276800000,
+   "sale_value": 146000
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "3612023310004",
+   "objectid": 538,
+   "sale_date": 1754006400000,
+   "sale_value": 455000
+  },
+  {
+   "co_code": "27137",
+   "county_pin": "495-0010-02211",
+   "objectid": 544,
+   "sale_date": 1762992000000,
+   "sale_value": 3312
+  },
+  {
+   "co_code": "27003",
+   "county_pin": "013124440171",
+   "objectid": 569,
+   "sale_date": 1757894400000,
+   "sale_value": 0
+  },
+  {
+   "co_code": "27123",
+   "county_pin": "233023230169",
+   "objectid": 647,
+   "sale_date": 1755734400000,
+   "sale_value": 334500
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "0411622420125",
+   "objectid": 678,
+   "sale_date": 1764547200000,
+   "sale_value": 225000
+  },
+  {
+   "co_code": "27123",
+   "county_pin": "042823430082",
+   "objectid": 684,
+   "sale_date": 1745193600000,
+   "sale_value": 0
+  },
+  {
+   "co_code": "27053",
+   "county_pin": "0611821240014",
+   "objectid": 730,
+   "sale_date": 1738368000000,
+   "sale_value": 340000
+  },
+  {
+   "co_code": "27003",
+   "county_pin": "043123310012",
+   "objectid": 740,
+   "sale_date": 1747785600000,
+   "sale_value": 316000
+  },
+  {
+   "co_code": "27139",
+   "county_pin": "080170040",
+   "objectid": 767,
+   "sale_date": 1766448000000,
+   "sale_value": 285000
+  },
+  {
+   "co_code": "27137",
+   "county_pin": "395-0010-05670",
+   "objectid": 815,
+   "sale_date": 1736726400000,
+   "sale_value": 127000
+  },
+  {
+   "co_code": "27123",
+   "county_pin": "1259M06950",
+   "objectid": 857,
+   "sale_date": 1759190400000,
+   "sale_value": 0
+  }
+ ],
+ "where": "sale_date >= DATE '2025-01-01' AND sale_date < DATE '2026-01-01'"
+}

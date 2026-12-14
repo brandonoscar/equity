@@ -1,0 +1,247 @@
+"""Shared pieces of the vendor-platform recorder adapters: one generic adapter per vendor
+(newvision_browserview.py, recorderworks.py), one YAML config and one source_id per county
+in config/recorders/<source_id>.yaml, picked out by its `platform:` key.
+
+What is here: finding a platform's county configs, the vocabulary of a config's code map
+(doc types and ref types from schema/enums.py, instrument_party roles from the schema), the
+owner's first_day gate, recognising an active CAPTCHA or bot wall (the adapter raises and
+never attempts one: owner ruling 2026-12-11), and the party rows.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import dataclass
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+import yaml
+
+from equity.adapters.base import NormalizedRow
+from equity.adapters.rows import RecordContext
+from equity.config import CONFIG_DIR
+from equity.matching.orgs import classify, clean
+from equity.schema.enums import DOC_TYPES, REF_TYPES
+from equity.schema.ids import stable_id
+
+RECORDERS_DIR = CONFIG_DIR / "recorders"
+# instrument_party.role (schema V0019); 'owner' belongs to owner rolls, not to an index.
+ROLES = frozenset({"grantor", "grantee", "borrower", "lender", "trustee", "beneficiary",
+                   "creditor", "debtor", "assignor", "assignee", "other"})  # fmt: skip
+# A partial release needs the parcel it releases (instrument_ref CHECK); these indexes name
+# no parcel, so a config may not ask for one.
+CONFIG_REF_TYPES = frozenset(REF_TYPES) - {"partial_release"}
+
+# Markers of an active CAPTCHA, a bot-wall challenge or an anti-bot interstitial. A page or
+# response that carries one is never answered or worked around: the fetch raises.
+_CHALLENGE = re.compile(
+    r"g-recaptcha|grecaptcha\.execute|recaptcha/api\.js|recaptcha/enterprise\.js"
+    r"|h-captcha|hcaptcha\.com/1/api|cf-turnstile|challenges\.cloudflare\.com"
+    r"|/cdn-cgi/challenge-platform|cf-chl-|_Incapsula_Resource|Pardon Our Interruption"
+    r"|/_Incapsula_|bm-verify|<title>\s*Just a moment",
+    re.I,
+)
+
+
+class ChallengeError(RuntimeError):
+    """The host asks for a CAPTCHA, a login or a bot-wall challenge: never attempted."""
+
+
+def challenge_marker(text: str) -> str | None:
+    """The first CAPTCHA or bot-wall marker in a page or response, or None."""
+    m = _CHALLENGE.search(text)
+    return None if m is None else m.group(0)
+
+
+@dataclass(frozen=True)
+class CodeSpec:
+    """One index code: its doc type, the roles of the index's two sides (BrowserView: the
+    direct and reverse party; RecorderWorks: grantor and grantee) and, where the index cites
+    the instrument it acts on, the instrument_ref type of that citation."""
+
+    doc_type: str
+    first: str
+    second: str
+    ref: str | None = None
+    name: str | None = None
+
+    @property
+    def mapping(self) -> tuple[str, str, str]:
+        """What the code maps to (doc type and the two sides' roles), without its name."""
+        return (self.doc_type, self.first, self.second)
+
+
+OTHER = CodeSpec("OTHER", "other", "other")
+
+
+def code_specs(raw: Mapping[str, Any], first: str, second: str, where: str) -> dict[str, CodeSpec]:
+    """Read and check a config's `codes:` map ({code: {doc_type, <first>, <second>, ref?,
+    name?}}): every value must be in the schema's vocabulary."""
+    out: dict[str, CodeSpec] = {}
+    for code, v in raw.items():
+        spec = CodeSpec(
+            str(v["doc_type"]),
+            str(v[first]),
+            str(v[second]),
+            None if v.get("ref") is None else str(v["ref"]),
+            None if v.get("name") is None else " ".join(str(v["name"]).split()),
+        )
+        if spec.doc_type not in DOC_TYPES:
+            raise ValueError(f"{where}: code {code}: doc_type {spec.doc_type} not in DOC_TYPES")
+        for role in (spec.first, spec.second):
+            if role not in ROLES:
+                raise ValueError(f"{where}: code {code}: role {role} not an instrument role")
+        if spec.ref is not None and spec.ref not in CONFIG_REF_TYPES:
+            raise ValueError(f"{where}: code {code}: ref {spec.ref} not allowed")
+        out[str(code)] = spec
+    return out
+
+
+def search_groups(raw: Iterable[Iterable[Any]], codes: Mapping[str, CodeSpec], where: str
+                  ) -> tuple[tuple[str, ...], ...]:  # fmt: skip
+    """The codes searched together, one search per group per day. Every mapped code is in
+    exactly one group (so no instrument comes back from two searches of one day)."""
+    groups = tuple(tuple(str(c) for c in g) for g in raw)
+    flat = [c for g in groups for c in g]
+    dupes = sorted({c for c in flat if flat.count(c) > 1})
+    if dupes:
+        raise ValueError(f"{where}: codes in more than one search group: {dupes}")
+    if set(flat) != set(codes):
+        missing = sorted(set(codes) - set(flat))
+        extra = sorted(set(flat) - set(codes))
+        raise ValueError(f"{where}: search groups vs codes: unsearched {missing}, unmapped {extra}")
+    return groups
+
+
+def platform_configs(platform: str) -> list[dict[str, Any]]:
+    """Every config/recorders/*.yaml whose `platform:` is this one, by file name. A config's
+    source_id must be its file name."""
+    out = []
+    for path in sorted(RECORDERS_DIR.glob("*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or data.get("platform") != platform:
+            continue
+        if data.get("source_id") != path.stem:
+            raise ValueError(f"{path}: source_id {data.get('source_id')!r} is not the file name")
+        out.append(data)
+    return out
+
+
+def optional_day(value: Any) -> date | None:
+    return None if value is None else date.fromisoformat(str(value))
+
+
+def day_partitions(
+    source_id: str, first_day: date | None, today: date, lag_days: int
+) -> Iterator[dict[str, str]]:
+    """One partition per calendar day, first_day through lag_days before today. Refuses to
+    plan while the owner has not set first_day (how far back to load)."""
+    if first_day is None:
+        raise RuntimeError(
+            f"{source_id}: first_day is not set in config/recorders/{source_id}.yaml (owner "
+            "decision: how far back to load); build chosen days with params day=YYYY-MM-DD"
+        )
+    day, last = first_day, today - timedelta(days=lag_days)
+    while day <= last:
+        yield {"day": day.isoformat()}
+        day += timedelta(days=1)
+
+
+def money(value: Any) -> Decimal | None:
+    """5850.0, '$5,850.00' -> Decimal('5850.00'); zero, blank or unreadable -> None."""
+    if value is None or isinstance(value, bool):
+        return None
+    raw = str(value).replace("$", "").replace(",", "").strip()
+    if not raw:
+        return None
+    try:
+        amt = Decimal(raw)
+    except InvalidOperation:
+        return None
+    return None if not amt.is_finite() or amt <= 0 else amt.quantize(Decimal("0.01"))
+
+
+def us_date(value: str) -> date | None:
+    """'12/1/2026' or '12/01/2026' -> date; anything else -> None."""
+    parts = value.strip().split(" ", 1)[0].split("/")
+    if len(parts) != 3 or not all(p.isdigit() for p in parts):
+        return None
+    try:
+        return date(int(parts[2]), int(parts[0]), int(parts[1]))
+    except ValueError:
+        return None
+
+
+def iso_day(value: Any) -> date | None:
+    """'2026-12-01T00:00:00' -> date; None or unreadable -> None."""
+    if not isinstance(value, str) or len(value) < 10:
+        return None
+    try:
+        return date.fromisoformat(value[:10])
+    except ValueError:
+        return None
+
+
+def digits(value: str) -> int | None:
+    """The digits of an instrument number as an int ('2026-067722' -> 2026067722): numbers
+    run in recording order, so they order a day's instruments."""
+    d = re.sub(r"\D", "", value)
+    return int(d) if d and len(d) <= 18 else None
+
+
+def party_rows(
+    ctx: RecordContext,
+    source_id: str,
+    key: str,
+    uid: str,
+    sides: Iterable[tuple[str, str, Iterable[str]]],
+    skip_names: frozenset[str],
+) -> Iterator[NormalizedRow]:
+    """party + instrument_party rows for (side, role, names) triples. Placeholder names
+    (skip_names, e.g. 'SATISFACTION' or 'ENTRY NOT REQUIRED') name nobody and are dropped;
+    a name repeated in one role is kept once."""
+    seen: dict[str, set[str]] = defaultdict(set)
+    for side, role, names in sides:
+        for raw in names:
+            name = " ".join(str(raw).split())
+            if not name or name.upper() in skip_names or name in seen[role]:
+                continue
+            seen[role].add(name)
+            nc = classify(name)
+            party_id = stable_id(source_id, key, side, role, clean(name))
+            yield ctx.fact(
+                "party",
+                party_id=party_id,
+                raw_name=name,
+                party_kind=nc.party_kind,
+                org_form=nc.org_form,
+                org_name_norm=nc.org_name_norm,
+                address_id=None,
+            )
+            yield ctx.fact(
+                "instrument_party",
+                instrument_uid=uid,
+                party_id=party_id,
+                role=role,
+                seq=len(seen[role]),
+            )
+
+
+def source_row(
+    source_id: str, county: str, access_method: str, base_url: str, terms: Mapping[str, Any]
+) -> dict[str, Any]:
+    return {
+        "source_id": source_id,
+        "kind": "recorder",
+        "jurisdiction": county,
+        "access_method": access_method,
+        "base_url": base_url,
+        "terms_url": terms["url"],
+        "terms_summary": terms["summary"],
+        "terms_checked_on": terms["checked_on"],
+        "robots_checked_on": terms["robots_checked_on"],
+        "cost_model": terms["cost_model"],
+    }

@@ -1,0 +1,32 @@
+source_id: ga.dekalb.code_enforcement
+state: GA
+county_fips: "13089"   # DeKalb County
+# DeKalb County Code Compliance "Code Cases" (Hansen CodeEnforcementCasesInspections/0,
+# 34,677 cases added 2011-09 to 2026-12 on 2026-12-11): code enforcement cases with the case
+# number, type, status, milestone, resolution, the first violation cited and the address.
+# No owner and no parcel id: OTHER instruments naming the cited building by address, in no
+# match run.
+api: arcgis
+layer_url: https://dcgis.dekalbcountyga.gov/mapping/rest/services/Hansen/CodeEnforcementCasesInspections/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, id, applicationNumber, addedDateTime, applicationType_description, status,
+         statusDescription, currentMilestone_code, ResolutionCode_description,
+         ResolvedDateTime, locationLine1, locationLine2, codeViolations_0__codeText,
+         codeViolations_0__description]
+date_field: addedDateTime
+partition: year
+first_year: 2011
+uid: id
+doc_type: OTHER
+doc_type_raw: {field: codeViolations_0__description}
+parties:
+  - role: other                 # the cited property; the matcher finds its parcel by address
+    const: CITED PROPERTY
+    address: {line1: locationLine1, state_const: GA}
+extra_pii: [locationLine1]
+terms:
+  url: https://dcgis.dekalbcountyga.gov/mapping/rest/services/Hansen/CodeEnforcementCasesInspections/FeatureServer
+  summary: "DeKalb County GIS (ArcGIS Server, Hansen code enforcement service), public, free, no login; no license or terms published on the service (read 2026-12-11). dcgis.dekalbcountyga.gov robots.txt on the host answers 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

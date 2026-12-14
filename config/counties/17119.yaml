@@ -4,6 +4,7 @@ state: IL
 # 136,330; data last edited 2026-10-23): owner name, owner mailing address, site address.
 layer_url: https://services.arcgis.com/Z0kKj2K728ngqqrp/arcgis/rest/services/County_Parcels/FeatureServer/12
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "119"}

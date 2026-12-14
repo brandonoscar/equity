@@ -1,0 +1,181 @@
+{
+ "layer": "https://gis.colorado.gov/Public/rest/services/Address_and_Parcel/Colorado_Public_Parcels/MapServer/0",
+ "rows": [
+  {
+   "OBJECTID": 276005,
+   "countyFips": "001",
+   "parcel_id": "0171906305059",
+   "saleDate": "8/5/2025",
+   "salePrice": "270000"
+  },
+  {
+   "OBJECTID": 276009,
+   "countyFips": "001",
+   "parcel_id": "0171906305061",
+   "saleDate": "7/25/2025",
+   "salePrice": "485000"
+  },
+  {
+   "OBJECTID": 276031,
+   "countyFips": "001",
+   "parcel_id": "0171906141024",
+   "saleDate": "12/11/2025",
+   "salePrice": "642500"
+  },
+  {
+   "OBJECTID": 276032,
+   "countyFips": "001",
+   "parcel_id": "0171906138018",
+   "saleDate": "12/16/2025",
+   "salePrice": "749000"
+  },
+  {
+   "OBJECTID": 276142,
+   "countyFips": "001",
+   "parcel_id": "0171907113004",
+   "saleDate": "5/1/2025",
+   "salePrice": "0"
+  },
+  {
+   "OBJECTID": 276155,
+   "countyFips": "001",
+   "parcel_id": "0171907110001",
+   "saleDate": "7/24/2025",
+   "salePrice": "0"
+  },
+  {
+   "OBJECTID": 276186,
+   "countyFips": "001",
+   "parcel_id": "0171907107002",
+   "saleDate": "5/6/2025",
+   "salePrice": "450000"
+  },
+  {
+   "OBJECTID": 276190,
+   "countyFips": "001",
+   "parcel_id": "0171907111012",
+   "saleDate": "1/9/2025",
+   "salePrice": "655000"
+  },
+  {
+   "OBJECTID": 276196,
+   "countyFips": "001",
+   "parcel_id": "0171907105005",
+   "saleDate": "12/19/2025",
+   "salePrice": "575000"
+  },
+  {
+   "OBJECTID": 276199,
+   "countyFips": "001",
+   "parcel_id": "0171907106009",
+   "saleDate": "3/13/2025",
+   "salePrice": "615000"
+  },
+  {
+   "OBJECTID": 276212,
+   "countyFips": "001",
+   "parcel_id": "0171907108012",
+   "saleDate": "12/24/2025",
+   "salePrice": "207900"
+  },
+  {
+   "OBJECTID": 276219,
+   "countyFips": "001",
+   "parcel_id": "0171907105001",
+   "saleDate": "10/20/2025",
+   "salePrice": "540000"
+  },
+  {
+   "OBJECTID": 276233,
+   "countyFips": "001",
+   "parcel_id": "0171907108008",
+   "saleDate": "4/1/2025",
+   "salePrice": "200000"
+  },
+  {
+   "OBJECTID": 276235,
+   "countyFips": "001",
+   "parcel_id": "0171907111001",
+   "saleDate": "11/26/2025",
+   "salePrice": "625000"
+  },
+  {
+   "OBJECTID": 276279,
+   "countyFips": "001",
+   "parcel_id": "0171907203024",
+   "saleDate": "12/30/2025",
+   "salePrice": "505000"
+  },
+  {
+   "OBJECTID": 276284,
+   "countyFips": "001",
+   "parcel_id": "0171907202034",
+   "saleDate": "11/18/2025",
+   "salePrice": "115000"
+  },
+  {
+   "OBJECTID": 276299,
+   "countyFips": "001",
+   "parcel_id": "0171907118011",
+   "saleDate": "5/23/2025",
+   "salePrice": "975000"
+  },
+  {
+   "OBJECTID": 276305,
+   "countyFips": "001",
+   "parcel_id": "0171907119007",
+   "saleDate": "5/8/2025",
+   "salePrice": "460000"
+  },
+  {
+   "OBJECTID": 276312,
+   "countyFips": "001",
+   "parcel_id": "0171907119013",
+   "saleDate": "8/25/2025",
+   "salePrice": "1032587"
+  },
+  {
+   "OBJECTID": 276324,
+   "countyFips": "001",
+   "parcel_id": "0171907114003",
+   "saleDate": "1/6/2025",
+   "salePrice": "412500"
+  },
+  {
+   "OBJECTID": 276333,
+   "countyFips": "001",
+   "parcel_id": "0171907115019",
+   "saleDate": "11/5/2025",
+   "salePrice": "0"
+  },
+  {
+   "OBJECTID": 276337,
+   "countyFips": "001",
+   "parcel_id": "0171907114008",
+   "saleDate": "3/31/2025",
+   "salePrice": "390000"
+  },
+  {
+   "OBJECTID": 276339,
+   "countyFips": "001",
+   "parcel_id": "0171907115068",
+   "saleDate": "7/2/2025",
+   "salePrice": "184000"
+  },
+  {
+   "OBJECTID": 276345,
+   "countyFips": "001",
+   "parcel_id": "0171907115065",
+   "saleDate": "7/22/2025",
+   "salePrice": "407500"
+  },
+  {
+   "OBJECTID": 276374,
+   "countyFips": "001",
+   "parcel_id": "0171907115072",
+   "saleDate": "6/3/2025",
+   "salePrice": "160000"
+  }
+ ],
+ "where": "(saleDate LIKE '%/2025 %' OR saleDate LIKE '%/2025')"
+}

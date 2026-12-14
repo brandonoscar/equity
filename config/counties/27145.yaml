@@ -8,6 +8,7 @@ state: MN
 # county_pin ('08-05295-0000') where this layer uses dots ('13.07677.0003').
 layer_url: https://gis.co.stearns.mn.us/arcgis/rest/services/Vendor/Parcels/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 80000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "145"}
