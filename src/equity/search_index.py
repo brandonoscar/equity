@@ -2109,17 +2109,24 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CHECKPOINT")
 
 
-def restandardize_streets(con: duckdb.DuckDBPyConnection) -> int:
+def restandardize_streets(con: duckdb.DuckDBPyConnection, chunk: int = 10_000_000) -> int:
     """Recompute addresses.street_key where today's street_norm spells the street another
     way (after a change to the matcher's rules, e.g. 88TH ST = 88 ST), so address search and
     the leads' same-address check key the stored rows as they key a query. Only changed rows
-    are written. Returns how many."""
-    row = con.execute(
-        "UPDATE addresses SET street_key = street_norm(line1) "
-        "WHERE street_key IS DISTINCT FROM street_norm(line1)"
-    ).fetchone()
-    con.execute("CHECKPOINT")
-    return int(row[0]) if row else 0
+    are written, in rowid chunks with a checkpoint after each so the write-ahead log stays
+    small on a full index. Returns how many."""
+    top = con.execute("SELECT max(rowid) FROM addresses").fetchone()
+    last = int(top[0]) if top and top[0] is not None else -1
+    total = 0
+    for lo in range(0, last + 1, chunk):
+        row = con.execute(
+            "UPDATE addresses SET street_key = street_norm(line1) "
+            "WHERE rowid >= ? AND rowid < ? AND street_key IS DISTINCT FROM street_norm(line1)",
+            [lo, lo + chunk],
+        ).fetchone()
+        total += int(row[0]) if row else 0
+        con.execute("CHECKPOINT")
+    return total
 
 
 def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -> None:

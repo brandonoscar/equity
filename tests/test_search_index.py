@@ -700,7 +700,7 @@ def test_index_street_norm_is_the_matchers(cat: duckdb.DuckDBPyConnection, tmp_p
     assert want[0] == ("340 E 64 ST",) and want[1] == ("PO BOX 12",)
     cat.execute("INSERT INTO addresses VALUES ('a7', '340 East 64th Street', 'NEW YORK', 'NY', "
                 "'10065', '340 E 64TH ST')")  # fmt: skip  # keyed by an older street_norm
-    assert restandardize_streets(cat) == 1
+    assert restandardize_streets(cat, chunk=1) == 1
     assert cat.execute("SELECT street_key FROM addresses WHERE address_id = 'a7'").fetchone() == (
         "340 E 64 ST",)  # fmt: skip
     assert restandardize_streets(cat) == 0
