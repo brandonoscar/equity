@@ -139,6 +139,11 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              a ref type that does not close it (LATER_REF_TYPES: partial
                              release, assignment, modification, extension, subordination,
                              correction, re-recording, substitute trustee): the ref type
+  lis_pendens_names_prior_holder  per lis pendens (auto-matched to a parcel through its debtor)
+                             and earlier claim on the same parcel whose creditor, or earlier
+                             mortgage whose lender or an assignee, has the name of a party on
+                             the lis pendens other than that debtor: days from the earlier
+                             instrument to the lis pendens; rule_id ends with its doc_type
   mers_named                 per lien_status mortgage whose lender, or an assignor or assignee
                              of an assignment citing it (instrument_ref assigns), is named
                              MORTGAGE ELECTRONIC REGISTRATION... or MERS: those roles ('; ')
@@ -771,6 +776,66 @@ SELECT DISTINCT 'derived_facts.mortgage_later_instrument' AS rule_id,
 FROM m_ref r
 WHERE r.ref_type IN ({ref_types}) AND r.from_uid IS NOT NULL
   AND r.to_uid IN (SELECT lien_uid FROM lien_status WHERE legal_form = 'recorded_mortgage');
+"""
+
+# A lis pendens on a parcel and the earlier lien or mortgage on the same parcel whose holder
+# is named on it (not as the owner it was matched through): the dated tie between a
+# foreclosure filing and the instrument it may foreclose. The rule_id names the earlier
+# instrument's doc_type; nothing says which one the suit enforces.
+LIS_PENDENS_HOLDER_SQL = """
+CREATE OR REPLACE TEMP TABLE df_lp AS
+SELECT DISTINCT d.instrument_uid AS lp_uid, m.parcel_uid, d.recorded_on AS lp_on
+FROM debtors d
+JOIN matches m ON m.instrument_uid = d.instrument_uid AND m.debtor_party_id = d.party_id
+WHERE d.doc_type = 'LIS_PENDENS' AND m.decision = 'auto' AND m.parcel_uid IS NOT NULL
+  AND d.recorded_on IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_lp_name AS
+SELECT DISTINCT ip.instrument_uid AS lp_uid,
+       df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+FROM d_ip ip JOIN d_party p ON p.party_id = ip.party_id
+WHERE ip.instrument_uid IN (SELECT lp_uid FROM df_lp)
+  AND NOT EXISTS (SELECT 1 FROM debtors d WHERE d.instrument_uid = ip.instrument_uid
+                                            AND d.party_id = ip.party_id)
+  AND df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) IS NOT NULL;
+CREATE OR REPLACE TEMP TABLE df_prior (prior_uid VARCHAR, prior_kind VARCHAR,
+                                       doc_type VARCHAR, parcel_uid VARCHAR, prior_on DATE,
+                                       who VARCHAR);
+INSERT INTO df_prior
+SELECT DISTINCT c.claim_uid, c.claim_kind, lower(d.doc_type), m.parcel_uid, c.claim_on,
+       df_who(CASE WHEN cc.org IS NOT NULL THEN 'org' END, name_key(cc.raw_name), cc.org)
+FROM claims c JOIN claim_creditor cc ON cc.claim_uid = c.claim_uid
+JOIN matches m ON m.instrument_uid = c.claim_uid AND m.decision = 'auto'
+JOIN (SELECT instrument_uid, min(doc_type) AS doc_type FROM debtors GROUP BY 1) d
+  ON d.instrument_uid = c.claim_uid
+WHERE m.parcel_uid IN (SELECT parcel_uid FROM df_lp) AND c.claim_on IS NOT NULL
+  AND d.doc_type <> 'LIS_PENDENS';
+{mortgages}
+INSERT INTO df_rows BY NAME
+SELECT DISTINCT 'derived_facts.lis_pendens_names_prior_holder.' || h.doc_type AS rule_id,
+       'instrument' AS subject_kind, l.lp_uid AS subject_id, h.prior_kind AS related_kind,
+       h.prior_uid AS related_id, 'lis_pendens_names_prior_holder' AS fact,
+       date_diff('day', h.prior_on, l.lp_on) AS value_num,
+       [l.lp_uid, h.prior_uid, l.parcel_uid] AS citations
+FROM df_lp l JOIN df_prior h ON h.parcel_uid = l.parcel_uid AND h.prior_on <= l.lp_on
+JOIN df_lp_name n ON n.lp_uid = l.lp_uid AND n.who = h.who
+QUALIFY row_number() OVER (PARTITION BY l.lp_uid, h.prior_uid ORDER BY l.parcel_uid) = 1;
+"""
+# A mortgage's holders on its lot: its lender and the assignees of assignments citing it.
+LP_MORTGAGE_SQL = """
+INSERT INTO df_prior
+SELECT DISTINCT l.lien_uid, 'instrument', 'mortgage', l.parcel_uid, i.recorded_on,
+       df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm)
+FROM lien_status l
+JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst GROUP BY 1) i
+  ON i.instrument_uid = l.lien_uid
+JOIN (SELECT instrument_uid AS lien_uid, party_id FROM m_ip WHERE role = 'lender'
+      UNION SELECT r.to_uid, ip.party_id FROM m_ref r
+      JOIN m_ip ip ON ip.instrument_uid = r.from_uid AND ip.role = 'assignee'
+      WHERE r.ref_type = 'assigns') h ON h.lien_uid = l.lien_uid
+JOIN m_party p ON p.party_id = h.party_id
+WHERE l.legal_form = 'recorded_mortgage' AND l.parcel_uid IN (SELECT parcel_uid FROM df_lp)
+  AND i.recorded_on IS NOT NULL
+  AND df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) IS NOT NULL;
 """
 
 # A lien_status mortgage's assignment chain: the assignments that cite it (instrument_ref
@@ -1477,6 +1542,8 @@ def compute(
         lenders = DEBTOR_AS_LENDER_SQL if mortgages else ""
         restricted = restricted_filter().replace(" i.source_id", " source_id")
         con.execute(DEBTOR_AS_CREDITOR_SQL.format(lenders=lenders, restricted=restricted))
+        lp_mortgages = LP_MORTGAGE_SQL if mortgages and _table_exists(con, "m_ref") else ""
+        con.execute(LIS_PENDENS_HOLDER_SQL.format(mortgages=lp_mortgages))
     if deeds:
         stop = ", ".join(f"'{w}'" for w in STOP)
         con.execute(SURNAME_MACRO.format(stop=stop))

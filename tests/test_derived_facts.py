@@ -1215,6 +1215,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings
         "involuntary_bankruptcy_inputs": 0,
         "lead_minimum": 0,
+        "lis_pendens_by_lien_holder": 0,  # no lis pendens in this lake
         "lender_not_active": 1,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,
@@ -1806,3 +1807,43 @@ def test_a_mortgages_assignment_chain(lake: Path, tmp_path: Path, config: None) 
         F("release_party_in_assignment_chain", ("instrument", "M1"), ("instrument", "R1"),
           "release_party_in_assignment_chain", yes=True, cites=("M1", "R1")),
     }  # fmt: skip
+
+
+def test_a_lis_pendens_naming_an_earlier_holder_on_the_parcel(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # A lis pendens against JOHN A SMITH names OLD BANK (creditor of his tax lien i1, and
+    # lender of M0 on 36061-2) and FIRST BANK (lender of M1 and M3). M2's lender is not named.
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "1.parquet",
+           [_inst("lp1", "zz.debts", "LIS_PENDENS", "2021-06-01")])  # fmt: skip
+    _write(d / "party" / "1.parquet", [_party("f1", "FIRST BANK", "org", "FIRST BANK")])
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "lp1", "party_id": "d1", "role": "debtor"},
+        {"instrument_uid": "lp1", "party_id": "c9", "role": "other"},
+        {"instrument_uid": "lp1", "party_id": "f1", "role": "other"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    facts = {r for r in _facts(out) if r[0] == "lis_pendens_names_prior_holder"}
+    rule = "lis_pendens_names_prior_holder"
+
+    def row(uid: str, on: str, doc: str, lot: str) -> tuple[Any, ...]:
+        return F(rule, ("instrument", "lp1"), ("instrument", uid), f"{rule}.{doc}",
+                 num=_days(on, "2021-06-01"), cites=("lp1", uid, lot))  # fmt: skip
+
+    assert facts == {
+        row("M0", "2018-01-01", "mortgage", "36061-2"),
+        row("M1", "2021-01-15", "mortgage", "36061-2"),
+        row("M3", "2021-05-20", "mortgage", "36061-2"),
+        # i1 is on each of his parcels; the first parcel is cited
+        row("i1", "2020-01-01", "tax_lien_state", "36047-3"),
+    }
+    spec = _search("lis_pendens_by_lien_holder")
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "lis_pendens_by_lien_holder.parquet").as_posix()
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT lis_pendens_uid, lien_uid, lien_doc_type, days_after_lien FROM '{found}'")
+        .fetchall()
+    )
+    assert got == [("lp1", "i1", "tax_lien_state", 517.0)]

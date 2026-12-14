@@ -431,6 +431,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "mers_named",
         "assignment_names_assignee",
         "release_party_in_assignment_chain",
+        "lis_pendens_names_prior_holder",
     ),
     # V0029: published status facts about an instrument (NYC OATH judgments first).
     ("instrument_fact", "fact"): (
