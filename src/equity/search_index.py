@@ -27,6 +27,8 @@ Tables (every row keeps its source_id; full rows stay in the lake under the same
   instruments      recorded documents and debt-list items (doc_type, date, amount)
   instrument_parcels  which parcel a document is recorded against (deed, mortgage, lien)
   instrument_parties, cases, case_parties, judgments, businesses, business_roles
+  legal_descriptions  each recorded legal-description text (instrument or parcel) parsed by
+                   equity.legal_desc into lot, block, subdivision, plat, section-township-range
   debtor_owner_candidates  v_debtor_owner_candidates stored by compact (fast to filter)
 
 name_key is the matcher's key (equity.matching.resolve): upper-case name words, letters and
@@ -50,6 +52,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import legal_desc
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -166,6 +169,9 @@ CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
     tax_year INTEGER, appraised_land DECIMAL(14,2), appraised_bldg DECIMAL(14,2),
     tax_class VARCHAR);
 """
+# Legal descriptions parsed by equity.legal_desc (its INDEX_COLUMNS), one row per piece.
+SCHEMA += ("CREATE TABLE IF NOT EXISTS legal_descriptions ("
+           + ", ".join(f"{c} {t}" for c, t in legal_desc.INDEX_COLUMNS) + ");\n")  # fmt: skip
 
 # Ready-made joins for SQL clients. Name-only links between sources are candidates, not
 # matches: the matcher (equity.matching.resolve) decides links with address and ZIP rules.
@@ -482,7 +488,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("docket_entries", "case_uid"), ("bankruptcies", "case_uid"),
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
-             ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"))  # fmt: skip
+             ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
+             ("legal_descriptions", "instrument_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -937,8 +944,61 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
                       "value_parts")  # fmt: skip
+# legal_descriptions is a supplement parsed in Python (equity.legal_desc) rather than copied:
+# lake table -> the key its rows carry. Its version is the parser's, so a rule change
+# re-parses every source's legal text and nothing else.
+LEGAL_LAKES = {"instrument": "instrument_uid", "tax_delinquency_snapshot": "parcel_uid"}
+# Sources whose legal_desc_raw holds other text (judgment wording, violation descriptions,
+# addresses, notice titles), not a legal description: not parsed.
+LEGAL_SKIP = frozenset({"tx.harris.jp.judgments", "md.baltimore_city.citation_liens",
+                        "us.hud.fha_reo", "us.federalregister.realty_notices",
+                        "us.federalregister.loan_sales"})  # fmt: skip
+LEGAL_CHUNK = 50_000  # legal texts parsed and inserted at once (bounds memory)
+LEGAL_JSON = "[{" + ", ".join(f'"{c}": "{t}"' for c, t in legal_desc.INDEX_COLUMNS) + "}]"
 # Each table's own version: bump one and only that table reloads, for every source.
-SUPPLEMENT_VERSIONS = {t: "1" for t in SUPPLEMENTS}
+SUPPLEMENT_VERSIONS = {**{t: "1" for t in SUPPLEMENTS}, "legal_descriptions": legal_desc.VERSION}
+
+
+def load_legal_descriptions(
+    con: duckdb.DuckDBPyConnection, source: Any, source_id: str, has: set[str]
+) -> int:
+    """Parse one source's legal-description texts (current rows of the LEGAL_LAKES tables)
+    into legal_descriptions, LEGAL_CHUNK texts at a time: a second cursor streams the
+    Parquet while each chunk's parsed rows are inserted. The caller deletes the source's old
+    rows first. Returns the rows written."""
+    n = 0
+    if source_id in LEGAL_SKIP:
+        return 0
+    for lake, key in LEGAL_LAKES.items():
+        files = source.files(source_id, lake) if lake in has else []
+        if not files:
+            continue
+        present = _columns(con, files)
+        if "legal_desc_raw" not in present or key not in present:
+            continue
+        where = "legal_desc_raw IS NOT NULL AND trim(legal_desc_raw) <> ''"
+        if "superseded_at" in present:
+            where += " AND superseded_at IS NULL"
+        jur = "jurisdiction" if "jurisdiction" in present else "NULL"
+        cur = con.cursor()
+        try:
+            sql = (f"SELECT {key}, {jur}, legal_desc_raw "  # noqa: S608
+                   f"FROM read_parquet(?, union_by_name = true) WHERE {where}")  # fmt: skip
+            cur.execute(sql, [files])
+            while rows := cur.fetchmany(LEGAL_CHUNK):
+                out: list[dict[str, Any]] = []
+                for uid, jurisdiction, text in rows:
+                    inst, parcel = (uid, None) if key == "instrument_uid" else (None, uid)
+                    out.extend(legal_desc.index_rows(source_id, inst, parcel, jurisdiction,
+                                                     str(text)))  # fmt: skip
+                if out:
+                    con.execute("INSERT INTO legal_descriptions BY NAME SELECT unnest(r) "
+                                "FROM (SELECT unnest(from_json(?, ?)) AS r)",
+                                [json.dumps(out), LEGAL_JSON])  # fmt: skip
+                    n += len(out)
+        finally:
+            cur.close()
+    return n
 
 
 def index_supplements(
@@ -955,7 +1015,7 @@ def index_supplements(
     known = {str(sid): (str(v), json.loads(c or "{}").get("_versions", {}))
              for sid, v, c in con.execute(
                  "SELECT source_id, version, counts FROM supplement_runs").fetchall()}  # fmt: skip
-    lakes = {lake for lake, _c, _f in SUPPLEMENTS.values()}
+    lakes = {lake for lake, _c, _f in SUPPLEMENTS.values()} | set(LEGAL_LAKES)
     done = []
     for sid in source.sources():
         if want is not None and _state_of(sid) not in want:
@@ -966,9 +1026,9 @@ def index_supplements(
         if before == legacy:  # written before per-table versions: the first nine tables at "1"
             before, versions = version, {t: "1" for t in LEGACY_SUPPLEMENTS}
         if force or before != version:
-            tables = list(SUPPLEMENTS)
+            tables = list(SUPPLEMENT_VERSIONS)
         else:
-            tables = [t for t in SUPPLEMENTS if versions.get(t) != SUPPLEMENT_VERSIONS[t]]
+            tables = [t for t in SUPPLEMENT_VERSIONS if versions.get(t) != SUPPLEMENT_VERSIONS[t]]
         if not tables:
             continue
         has = source.tables(sid) & lakes
@@ -979,8 +1039,12 @@ def index_supplements(
             counts = {k: v for k, v in json.loads((row[0] if row else None) or "{}").items()
                       if k not in tables and k != "_versions"}  # fmt: skip
             for table in tables:
-                lake, cols, keep = SUPPLEMENTS[table]
                 con.execute(f"DELETE FROM {table} WHERE source_id = ?", [sid])  # noqa: S608
+                if table == "legal_descriptions":
+                    if n_legal := load_legal_descriptions(con, source, sid, has):
+                        counts[table] = n_legal
+                    continue
+                lake, cols, keep = SUPPLEMENTS[table]
                 files = source.files(sid, lake) if lake in has else []
                 if not files:
                     continue
@@ -1993,7 +2057,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
 SHARE_PREFIX = "_search_index"
 PART_BYTES = 40_000_000  # object storage takes 50 MB per object; stay well under it
 TABLES = ("sources", *PER_SOURCE, "addresses", "word_sounds", "word_edits", "matcher_runs",
-          "supplement_runs", *SUPPLEMENTS,
+          "supplement_runs", *SUPPLEMENT_VERSIONS,
           *(f"m_{t}" for t in MATCHER))  # fmt: skip
 
 

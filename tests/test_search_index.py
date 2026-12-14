@@ -705,6 +705,57 @@ def test_supplements_load_by_their_own_version(lake: Path, tmp_path: Path) -> No
         "oh.cuyahoga.liens", "oh.franklin.parcels", "oh.sos.business", bk]  # fmt: skip
 
 
+def test_legal_descriptions_are_parsed_per_source(lake: Path, tmp_path: Path) -> None:
+    import equity.search_index as si
+    from equity.legal_desc import coverage
+
+    fl = "fl.testcounty.or"
+    _write(lake, fl, "instrument", [
+        {"instrument_uid": "d1", "doc_type": "DEED", "doc_type_raw": "D", "jurisdiction": "12999",
+         "recorded_on": "2025-01-02", "legal_desc_raw": "L 5 B 2 OAK TEST UNIT 3 | OR 1 PG 2",
+         "source_id": fl, "superseded_at": None},
+        {"instrument_uid": "d2", "doc_type": "DEED", "doc_type_raw": "D", "jurisdiction": "12999",
+         "recorded_on": "2025-01-03", "legal_desc_raw": "LOT 9 BLK 1 OLD TEST",
+         "source_id": fl, "superseded_at": "2025-02-01T00:00:00Z"},  # not current: skipped
+        {"instrument_uid": "d3", "doc_type": "DEED", "doc_type_raw": "D", "jurisdiction": "12999",
+         "recorded_on": "2025-01-04", "legal_desc_raw": None, "source_id": fl,
+         "superseded_at": None},
+    ])  # fmt: skip
+    _finish(lake, fl, {"instrument": 3})
+    wv = "wv.teststate.delinquent"
+    _write(lake, wv, "tax_delinquency_snapshot", [
+        {"parcel_uid": "54999-1", "certificate_no": "C-1", "status_raw": "certified",
+         "times_listed": 1, "observed_on": "2025-06-01", "jurisdiction": "54999",
+         "legal_desc_raw": "SEC 12 TWP 3N RGE 4W", "source_id": wv, "superseded_at": None},
+    ])  # fmt: skip
+    _finish(lake, wv, {"tax_delinquency_snapshot": 1})
+    con = connect(tmp_path / "l.duckdb")
+    src = FileSource(lake)
+    assert {fl, wv} <= set(si.index_supplements(con, src, log=lambda _m: None))
+    rows = con.execute("SELECT source_id, instrument_uid, parcel_uid, jurisdiction, seq, kind, "
+                       "lots, block, subdivision_key, unit, str_section FROM legal_descriptions "
+                       "ORDER BY ALL").fetchall()  # fmt: skip
+    assert rows == [
+        (fl, "d1", None, "12999", 1, "platted", ["5"], "2", "OAK TEST UNIT 3", "3", None),
+        (fl, "d1", None, "12999", 2, "unparsed", [], None, None, None, None),
+        (wv, None, "54999-1", "54999", 1, "str", [], None, None, None, "12"),
+    ]
+    assert [(s, n) for s, n, _p in coverage(con)] == [(fl, 2), (wv, 1)]
+    assert si.index_supplements(con, src, log=lambda _m: None) == []  # unchanged
+    logs: list[str] = []
+    old = si.SUPPLEMENT_VERSIONS
+    si.SUPPLEMENT_VERSIONS = {**old, "legal_descriptions": "test-bump"}
+    try:  # a parser version change re-parses legal text only
+        si.index_supplements(con, src, log=logs.append)
+    finally:
+        si.SUPPLEMENT_VERSIONS = old
+    assert sorted(logs) == [f"supplements {fl}: legal_descriptions 2",
+                            f"supplements {wv}: legal_descriptions 1"]  # fmt: skip
+    assert con.execute("SELECT count(*) FROM legal_descriptions").fetchone() == (3,)
+    assert "legal_descriptions" in si.TABLES and ("legal_descriptions", "instrument_uid") in (
+        si.SORT_KEYS)  # fmt: skip
+
+
 def test_parcel_shows_supplements(cat: duckdb.DuckDBPyConnection) -> None:
     from equity.search import house_price_adjustment, show_parcel, town_assessment_ratio
 
