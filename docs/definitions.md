@@ -282,7 +282,7 @@ coverage and what is not loaded: `docs/sources/wells-minerals.md`.
 | `lon`, `lat`, `location_method`, `source_srid` | the publisher's point as its map service returns it in WGS84 (`service_point`), rounded to 7 decimals; `source_srid` the layer's own spatial reference; empty when the publisher has no point (or 0, 0) |
 | `parcel_well_distance.*` | derived (rule `well.nearest_in_county` v1, `equity.well_distance`): for each parcel's `parcel_geometry` point and each well source with a point in the parcel's county, `nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m to the nearest of the source's wells whose `county_fips` is the parcel's county (`wells_searched` of them; ties to the lower well row_id), citing that well (`nearest_well_row_id`, `nearest_well_uid`, `nearest_api10`); the same for the nearest well with an `orphan_list` value (`nearest_listed_*`, empty when `listed_wells_searched` is 0). Wells across the county line are not searched. Coordinates compared as stored, no datum shift. `wells_in_parcel` counts the wells searched lying inside the parcel's polygon by the even-odd rule, only where `parcel_geometry` keeps the polygon (`polygon_kept`), empty otherwise. `point_method` is the parcel point's `location_method`. A parcel in a county where the source has no well point gets no row |
 
-### HMDA loans (`hmda_loan`, `mortgage_loan_candidate`; V0045)
+### HMDA loans (`hmda_loan`, `mortgage_loan_candidate`; V0047)
 Loan records as the FFIEC HMDA Data Browser publishes them (originated loans, loan-term columns
 only; `docs/sources/hmda.md` lists what is never loaded). The file names no borrower and no
 property. Codes are the publisher's, as published: the meanings below are the FFIEC's
@@ -310,7 +310,7 @@ means the institution is exempt from reporting the field.
 | `dataset` | `ffiec_data_browser`: the Data Browser's current dataset for the year |
 | `mortgage_loan_candidate.*` | derived (rule `hmda.loan_candidate` v1, `equity.hmda_candidates`): for each current MORTGAGE or DEED_OF_TRUST whose `jurisdiction` is the county and with at least one lender or beneficiary party, every loaded `hmda_loan` of the county that passes every test: (1) `activity_year` is the year of `executed_on` when the document states it, else of `recorded_on`, or the year before when recorded in January or February (only years loaded for the county are searched: `years_searched`); (2) `lender_key(respondent_name)` equals `lender_key` of a lender or beneficiary party's `raw_name` (`lender_keys`), where `lender_key` = upper case, a trailing `NATIONAL ASSOCIATION` made `NA`, then the matcher's `org_key` and `org_loose`; (3) when `principal_amount` is above zero, `loan_amount` = floor(principal_amount / 10,000) x 10,000 + 5,000; (4) when a parcel of the document (`instrument_parcel`) has a `point_in_area` tract of the vintage the loan's year uses, the loan's `census_tract` is one of them (2018-2021: the parcel's tiger2010 tract, else a 2010 tract the Census relationship file pairs with its 2020 tract), and a loan with no tract fails. `tract_basis` is the weakest test used over the years searched (`tract`, `tract_2010_overlap`, `county` = no tract test); `parcel_tracts` lists the parcel tracts as `vintage:geoid`. One row per (document, candidate) for 1 to 10 candidates, with the HMDA row cited (`loan_row_id`, `loan_uid`) and its terms copied; one row with no loan for 0 or more than 10. `candidates` counts the loans that pass; `loan_candidate_of` counts the documents of the run a listed loan passes for. A candidate is never a fact about the borrower or the document |
 
-### Document types added in V0042
+### Document types added in V0044
 
 What a recorded document is, as the recorder's index or the source names it. The type says
 nothing about whether the default is real, the sale went ahead or the easement burdens a given
@@ -353,7 +353,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `deed_out_days_after_lien` | lien × parcel | number | days from the lien's recording to the deed conveying the parcel out of the debtor |
 | `release_after_deed_out` | lien × parcel | yes/no | a release of the lien was recorded after that deed |
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
-| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written only for counties whose land-record filings the judgment's source loads (elsewhere: unknown, no row) |
+| `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written for counties whose land-record filings the judgment's source loads; elsewhere yes only where a recorded judgment names the judgment's case by case number and the case has that one judgment (`instrument_case`), otherwise unknown, no row |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
 | `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
 | `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
@@ -366,12 +366,12 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
-| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings) |
+| `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
 | `judgments_against` / `judgments_satisfied` | entity | number | judgments naming the entity as debtor; of those, satisfied, released or vacated by the docket or a recorded document |
 | `judgments_assigned` / `judgments_renewed` | entity | number | of those judgments, the ones a record says were assigned to a new holder, or renewed or revived; zero means none is loaded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
-| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself) or `debtor_company` (a company the debtor is linked to at confirmed level) |
+| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself), `debtor_address` (the lender's address of record is the debtor's, street and ZIP) or `debtor_company` (a company the debtor is linked to at confirmed level) |
 | `lender_registry_status` | instrument × business | text | the registry status (as printed: active, inactive, dissolved, ...) of the one registry entity a mortgage lender's name names |
 | `mortgage_later_instrument` | instrument × instrument | text | the ref type of a document recorded against a mortgage that does not close it: `partial_release`, `assigns`, `modifies`, `extends`, `subordinates`, `corrects`, `re_records`, `substitutes_trustee` |
 | `same_lender_mortgage_days_from_release` | instrument × instrument | number | for a released mortgage: the later mortgage on one of its lots from a lender with the same name key, the one nearest the release; its recording date minus the release's (negative when recorded first) |
@@ -387,6 +387,15 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
+| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0045) |
+| `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0045) |
+| `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0045) |
+
+### Recorded judgment ↔ court case (`instrument_case`; V0042)
+
+| Column | Definition |
+|---|---|
+| `instrument_case.*` | derived (rule `case_link.exact_case_number` v1, `equity.case_links`): a recorded judgment (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed) matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded judgment with no link is not evidence that it has no case |
 
 ### Parcel facts (search index `parcel_facts`)
 Stored by `compact` for every parcel in the index (view `v_parcel_facts`), shown by `--parcel`
@@ -442,12 +451,19 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
 | Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
 | Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
+| Debts owed to the debtor | `debtor_named_as_creditor` rows with the record's amount and release, and the debtor's own unpaid claims first (`debtor_holds_receivable`; `include_released`, `min_own_open_amount` settings). `--show` lists the same for any party as `held_as_creditor` (creditor, lender, assignee or plaintiff on a document or case under the same name key) |
+| Insider secured party | UCC financing statements whose secured party, compared as sorted name words, is a company the filing's debtor is linked to (`debtor_companies`, `decisions` a setting, auto) or a person in that company's registry roles (`ucc_secured_party_related`). A deed by a company after its registry dissolution date is not built: no registry source loads a status date |
 | Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
 | Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
 | Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |
 | Transferred, then sold on | `grantee_resold_days_after` on a deed to a tied grantee (`transfer_then_resale`) |
 | Claim-per-row lead list | unpaid claims in `claims.parquet` (`is_claim`, not `released`), largest balance then oldest (`open_claims`; `min_amount` a setting) |
 | One creditor's claims summed | unpaid claims grouped by the creditor of record's name as written (`claims_by_creditor`; `min_total` a setting) |
+| Paid one, still owes | a debtor with `min_paid` or more released or satisfied claims and `min_open` or more unpaid ones (`paid_once_still_owes`; thresholds settings, signals left out) |
+| Dismissed bankruptcy, open claims | unpaid claims of a debtor whose name matches a bankruptcy case in `statuses` (setting: `dismissed`), with the petition date and whether the claim predates it (`bankruptcy_dismissed_open_claims`; the match is name-only, every row a lead) |
+| Creditors per debtor | distinct creditors of record (names as written) on a debtor's unpaid claims, `min_creditors` or more (`creditors_per_debtor`) |
+| Unmatched, largest first | the unmatched list with amount and kind, largest first (`unmatched_by_amount`; `min_amount` a setting) |
+| Split or limited title | auto-matched debtor parcels whose `owner_tenancy` is in `tenancy_forms` (setting: life estate, tenancy in common) (`split_title_debtor_parcels`) |
 | Commercial judgment | unpaid court judgment of `min_amount` or more (setting, $30K) whose debtor is a business (`debtor_party_kinds` has `org`), or whose `case_type` / `nature_of_suit` as the court prints them match `commercial_text_regex` or `commercial_nos` (FJC contract codes 110-196) and not `consumer_text_regex`, outside `exclude_court_levels` (small claims, justice); optionally any judgment of `large_consumer_min` or more. Each test is its own column (`commercial_judgments`; every list and pattern a setting, no stored label) |
 | Default judgment on owned land | unpaid court judgment with `entry_method = default` (from `judgment_detail`) and an auto-matched parcel, largest first, with `defendant_represented` (`default_judgments_on_owned_land`; `min_amount` a setting) |
 | Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; a continuation the source does not load can have moved the date; `min_days_past_lapse` a setting) |

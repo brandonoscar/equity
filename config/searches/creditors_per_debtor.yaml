@@ -1,0 +1,32 @@
+# How many different creditors of record a debtor owes (buyer's screens: distinct creditors for
+# an involuntary petition's inputs, other creditors who may join or compete). Creditors are
+# counted by name as written (upper case, spaces collapsed), so one creditor spelled two ways
+# counts twice; a claim with no creditor of record is counted under claims_without_creditor.
+name: creditors_per_debtor
+description: Debtors with unpaid claims from several distinct creditors of record, most creditors first
+requires: [claims]
+params:
+  min_creditors: 2
+sql: |
+  WITH c AS (
+      SELECT unnest(person_ids) AS person_id, claim_uid, CAST(amount AS DOUBLE) AS amount,
+             creditor_names
+      FROM claims
+      WHERE is_claim AND NOT released AND person_ids IS NOT NULL
+  ), n AS (
+      SELECT person_id, claim_uid,
+             upper(trim(regexp_replace(unnest(creditor_names), '\s+', ' ', 'g'))) AS creditor
+      FROM c WHERE creditor_names IS NOT NULL
+  ), per AS (
+      SELECT person_id, count(DISTINCT creditor) AS creditors,
+             list(DISTINCT creditor ORDER BY creditor) AS creditor_names
+      FROM n GROUP BY person_id
+  )
+  SELECT c.person_id, p.creditors, p.creditor_names,
+         count(DISTINCT c.claim_uid) AS open_claims, sum(c.amount) AS open_amount,
+         count(DISTINCT c.claim_uid) FILTER (WHERE c.creditor_names IS NULL)
+             AS claims_without_creditor
+  FROM c JOIN per p USING (person_id)
+  GROUP BY c.person_id, p.creditors, p.creditor_names
+  HAVING p.creditors >= $min_creditors
+  ORDER BY p.creditors DESC, open_amount DESC NULLS LAST, c.person_id

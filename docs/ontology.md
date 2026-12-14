@@ -68,7 +68,7 @@ Facts (loaded from sources, with provenance and both clocks):
 | `env_site`, `env_site_boundary`, `wetland_area`, `tract_relationship` | places federal agencies publish facts about (V0040, `docs/sources/environment-designations.md`): EPA Superfund NPL sites (status, HRS score, proposal, listing, construction completion and deletion dates) and their boundary polygons, ACRES brownfield properties (CIMC indicators), ECHO regulated facilities (programs, program ids, and EPA's inspection, violation, enforcement and penalty counts as published), USFWS National Wetlands Inventory polygons (Cowardin `attribute`, `wetland_type`), and the Census 2020-to-2010 tract relationship file. 2018 Qualified Opportunity Zone tracts are `area_fact` rows (`qoz_designated`, 2010 tracts). No risk label, buffer or distance is stored |
 
 | `oil_gas_well` | oil and gas wells as state regulators and the USGS orphaned well database publish them (V0041): API number, operator, type, status and dates, orphan or abandoned list, published production totals, the mineral lease and federal mineral/surface ownership where published, and the publisher's point (docs/sources/wells-minerals.md) |
-| `hmda_loan` | HMDA loan records as the FFIEC Data Browser publishes them (V0045): originated loans by year and county, lender LEI and name, tract, loan type, purpose, lien, amount interval, rate, rate spread, term, ARM intro period, balloon / interest-only flags, occupancy, property value; no borrower, and no demographic, income or credit columns (docs/sources/hmda.md) |
+| `hmda_loan` | HMDA loan records as the FFIEC Data Browser publishes them (V0047): originated loans by year and county, lender LEI and name, tract, loan type, purpose, lien, amount interval, rate, rate spread, term, ARM intro period, balloon / interest-only flags, occupancy, property value; no borrower, and no demographic, income or credit columns (docs/sources/hmda.md) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
 | `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
 
@@ -78,12 +78,13 @@ Derived (rows of a rule run, each citing its evidence):
 | `lien_status` | released, open, expired not released, or unknown, with reason, matching release, release problem, record class (claim, lien ahead, signal, pointer), restricted |
 | `judgment_clock` | judgment life, lien life per county, execution: deadline and status (current, approaching, looks expired: check tolling) |
 | `derived_fact` | numbers, dates, yes/no values and short text defined in `docs/definitions.md` (V0026 replaced `flag`), each with its rule, version and citations; screens are saved searches (`config/searches/`) |
+| `instrument_case` | a recorded judgment and the court case its index text names by case number, exact match within the county's listed courts, citing both rows (V0042, `equity.case_links`) |
 | `flood_zone_point` | the NFHL flood hazard area (and FIRM panel) containing each parcel point or building centroid, by plain point-in-polygon, citing both rows (V0038, `equity.flood_zones`) |
 | `point_in_area` | the census tract and HUD FMR area polygon containing each parcel point, by plain point-in-polygon, citing the boundary row (V0039, `equity.area_points`) |
 | `point_in_env_area` | the NPL site boundary and the NWI wetland polygon containing each parcel point, by plain point-in-polygon, citing the polygon row; a row with no feature when the point was checked and is in none (V0040, `equity.env_points`) |
 
 | `parcel_well_distance` | meters from each parcel point to the nearest published well of each well source in its county, and to the nearest orphaned or abandoned one, citing the well row (V0041, `equity.well_distance`) |
-| `mortgage_loan_candidate` | the HMDA loans that pass every test of rule `hmda.loan_candidate` for a recorded mortgage or deed of trust (county, year, lender name key, amount interval, parcel tract), with the candidate's terms copied and the HMDA row cited; counts of candidates both ways (V0045, `equity.hmda_candidates`) |
+| `mortgage_loan_candidate` | the HMDA loans that pass every test of rule `hmda.loan_candidate` for a recorded mortgage or deed of trust (county, year, lender name key, amount interval, parcel tract), with the candidate's terms copied and the HMDA row cited; counts of candidates both ways (V0047, `equity.hmda_candidates`) |
 | `match_decision` | append-only match log: confirmed, likely, possible, rejected, by rule or person, with reason |
 
 Record class and restricted kinds per debt kind live in `config/debt_kinds.yaml` (`classes`, `restricted_kinds`).

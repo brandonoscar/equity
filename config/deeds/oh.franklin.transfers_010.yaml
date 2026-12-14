@@ -24,7 +24,7 @@ uid: [parcel_id, conveynumber, saledate]
 doc_type: DEED
 doc_type_raw: {field: transfertype}
 consideration: saleamount
-# what the source says about the sale, as instrument_fact rows (V0043)
+# what the source says about the sale, as instrument_fact rows (V0045)
 facts: {sale_qualified: isvalid, parcels_in_sale: parcelcount}
 parties:
   - {role: grantee, name: ownername1}

@@ -1,0 +1,43 @@
+# The buyer's "insider secured party" screen (docs/definitions.md "Searches"): a UCC financing
+# statement whose secured party has the name of a company the filing's debtor is linked to
+# (debtor_companies, decision in `decisions`), or of a person who holds a registry role in the
+# debtor company (company_people). A security interest held by an insider may be challengeable;
+# that is for the reader. Names compare as their words, sorted, letters and digits only; a
+# name match is a lead to read against the filing.
+name: ucc_secured_party_related
+description: UCC filings whose secured party is a company or officer tied to the debtor
+requires: [ucc_filings, person_of, debtor_companies, company_people]
+params:
+  decisions: [auto]
+sql: |
+  WITH f AS (
+      SELECT u.filing_uid, u.source_id, u.filed_on, u.lapse_on, u.released,
+             unnest(u.person_ids) AS person_id, u.secured_party_names
+      FROM ucc_filings u
+  ), sp AS (
+      SELECT filing_uid, unnest(secured_party_names) AS secured_party FROM ucc_filings
+  ), tie AS (
+      -- the debtor's companies, and the people in the debtor company's registry roles
+      SELECT po.person_id, dc.business_name AS tied_name, 'debtor_company' AS how, dc.sos_id
+      FROM debtor_companies dc JOIN person_of po ON po.party_id = dc.debtor_party_id
+      WHERE list_contains($decisions, dc.decision)
+      UNION
+      SELECT po.person_id, cp.name, 'officer_of_debtor_company', dc.sos_id
+      FROM debtor_companies dc JOIN person_of po ON po.party_id = dc.debtor_party_id
+      JOIN company_people cp ON cp.sos_id = dc.sos_id
+      WHERE list_contains($decisions, dc.decision) AND cp.name IS NOT NULL
+  ), k AS (
+      SELECT *, array_to_string(list_sort(list_filter(string_split(
+                 regexp_replace(upper(tied_name), '[^A-Z0-9]+', ' ', 'g'), ' '),
+                 lambda w: w <> '')), ' ') AS key
+      FROM tie
+  )
+  SELECT DISTINCT f.filing_uid, f.source_id, f.filed_on, f.lapse_on, f.released, f.person_id,
+         sp.secured_party, k.how, k.sos_id, k.tied_name
+  FROM f JOIN sp ON sp.filing_uid = f.filing_uid
+  JOIN k ON k.person_id = f.person_id
+   AND k.key = array_to_string(list_sort(list_filter(string_split(
+                   regexp_replace(upper(sp.secured_party), '[^A-Z0-9]+', ' ', 'g'), ' '),
+                   lambda w: w <> '')), ' ')
+  WHERE k.key <> ''
+  ORDER BY f.filed_on DESC NULLS LAST, f.filing_uid, f.person_id, k.how

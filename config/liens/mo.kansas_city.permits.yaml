@@ -22,7 +22,7 @@ first_year: 1991
 uid: permitnum
 doc_type: OTHER
 doc_type_raw: {field: permittypemapped}
-# what the source says about the work or the units, as instrument_fact rows (V0044)
+# what the source says about the work or the units, as instrument_fact rows (V0046)
 facts:
   permit_status: statuscurrent
   work_class: workclass

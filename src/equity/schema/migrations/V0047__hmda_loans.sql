@@ -12,7 +12,7 @@
 
 -- DuckDB cannot alter a CHECK constraint: rebuild source with one more kind.
 --   loan_disclosure  publishers of loan-level disclosure data that name no borrower (HMDA)
-CREATE TABLE source_v45 (
+CREATE TABLE source_v47 (
     source_id         VARCHAR PRIMARY KEY CHECK (source_id <> ''),
     kind              VARCHAR NOT NULL CHECK (kind IN (
                           'recorder', 'assessor', 'parcel_statewide', 'court', 'bankruptcy',
@@ -30,9 +30,9 @@ CREATE TABLE source_v45 (
     robots_checked_on DATE,
     cost_model        VARCHAR NOT NULL CHECK (cost_model <> '')
 );
-INSERT INTO source_v45 SELECT * FROM source;
+INSERT INTO source_v47 SELECT * FROM source;
 DROP TABLE source;
-ALTER TABLE source_v45 RENAME TO source;
+ALTER TABLE source_v47 RENAME TO source;
 
 -- One HMDA loan record (one row of the published file for one activity year and county).
 --   loan_uid          activity_year ':' county_fips ':' the first 16 hex of the SHA-256 of the

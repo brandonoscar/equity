@@ -1,4 +1,4 @@
-"""V0042 document types: notices of default and sale, assignments of rents and easements that
+"""V0044 document types: notices of default and sale, assignments of rents and easements that
 the recorder indexes carry are typed, not left as OTHER."""
 
 from __future__ import annotations

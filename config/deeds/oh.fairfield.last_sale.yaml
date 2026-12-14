@@ -18,7 +18,7 @@ uid: [PARID, SALEDT]
 doc_type: DEED
 doc_type_raw: {field: SALEVAL}
 consideration: PRICE
-# what the source says about the sale, as instrument_fact rows (V0043)
+# what the source says about the sale, as instrument_fact rows (V0045)
 facts: {sale_validity: SALEVAL}
 parties: []   # the layer names the current owner, not the parties to the sale
 parcel: {kind: pin, field: PARID, county_fips: "39045"}   # = oh.fairfield.parcels parcel_id

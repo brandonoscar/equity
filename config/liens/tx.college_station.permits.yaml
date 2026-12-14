@@ -18,7 +18,7 @@ first_year: 1989
 uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
-# what the source says about the work or the units, as instrument_fact rows (V0044)
+# what the source says about the work or the units, as instrument_fact rows (V0046)
 facts:
   permit_status: current_status
   square_feet: total_sq_ft

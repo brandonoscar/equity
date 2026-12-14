@@ -1,5 +1,5 @@
 -- Four document types for records the recorder indexes already carry but that loaded as OTHER
--- (docs/definitions.md, 'Document types added in V0042'):
+-- (docs/definitions.md, 'Document types added in V0044'):
 --   NOTICE_OF_DEFAULT    a recorded notice that a deed of trust, mortgage or land contract is in
 --                        default (California and Nevada notice of default / breach and election
 --                        to sell, Utah notice of default, Texas notice of default and
@@ -14,7 +14,7 @@
 -- the sale went ahead or the easement burdens a given parcel.
 
 -- DuckDB cannot alter a CHECK constraint: rebuild instrument with the wider doc_type list.
-CREATE TABLE instrument_v42 (
+CREATE TABLE instrument_v44 (
     row_id           VARCHAR PRIMARY KEY,
     instrument_uid    VARCHAR NOT NULL CHECK (instrument_uid <> ''),
     instrument_number VARCHAR,
@@ -45,6 +45,6 @@ CREATE TABLE instrument_v42 (
     CHECK (instrument_number IS NOT NULL OR (book IS NOT NULL AND page IS NOT NULL)),
     CHECK (superseded_at IS NULL OR superseded_at >= ingested_at)
 );
-INSERT INTO instrument_v42 SELECT * FROM instrument;
+INSERT INTO instrument_v44 SELECT * FROM instrument;
 DROP TABLE instrument;
-ALTER TABLE instrument_v42 RENAME TO instrument;
+ALTER TABLE instrument_v44 RENAME TO instrument;

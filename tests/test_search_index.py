@@ -162,6 +162,24 @@ def test_show_lists_parcels_documents_and_same_name(cat: duckdb.DuckDBPyConnecti
     assert show(cat, "oh.franklin.parcels:nope") is None
 
 
+def test_show_lists_records_a_same_name_party_is_owed(cat: duckdb.DuckDBPyConnection) -> None:
+    # A lien elsewhere names a JOHN A SMITH as its creditor: a receivable lead for o1.
+    s = "oh.cuyahoga.liens"
+    cat.execute(f"INSERT INTO names BY NAME SELECT '{s}' AS source_id, 'c9' AS party_id, "
+                "'JOHN A SMITH' AS raw_name, 'unknown' AS party_kind, "
+                "name_key('JOHN A SMITH') AS name_key")  # fmt: skip
+    cat.execute(f"INSERT INTO instruments BY NAME SELECT '{s}' AS source_id, "
+                "'i2' AS instrument_uid, 'JUDGMENT_LIEN' AS doc_type, "
+                "DATE '2024-01-02' AS recorded_on, 5000.0 AS amount")  # fmt: skip
+    cat.execute(f"INSERT INTO instrument_parties BY NAME SELECT '{s}' AS source_id, "
+                "'i2' AS instrument_uid, 'c9' AS party_id, 'creditor' AS role")  # fmt: skip
+    e = show(cat, "oh.franklin.parcels:o1")
+    assert e is not None
+    assert [(h["kind"], h["ref"], h["role"], h["record_uid"], h["amount"])
+            for h in e.held_as_creditor] == [
+        ("document", "oh.cuyahoga.liens:c9", "creditor", "i2", 5000.0)]  # fmt: skip
+
+
 def test_address_search_normalizes_the_street(cat: duckdb.DuckDBPyConnection) -> None:
     found = address_search(cat, "123 Main St.", zip5="43215")
     assert [p["parcel_uid"] for p in found["parcels"]] == ["39049-010-1"]
@@ -979,6 +997,40 @@ def test_priority_stack_ranks_the_lien(forensic: duckdb.DuckDBPyConnection) -> N
     assert pos["equity_behind_lien"] == 80000.0  # 180,000 value - the 100,000 senior mortgage
     assert pos["junior_mortgages_after_lien"] == ["m2"]
     assert "error" in priority_stack(forensic, "39049-010-1", "nope")["position"]
+
+
+def test_priority_stack_positions_tax_delinquency_share_and_csv(
+    forensic: duckdb.DuckDBPyConnection, tmp_path: Path
+) -> None:
+    from equity.forensic import priority_stack, write_stack_csv
+
+    s = priority_stack(forensic, "39049-010-1")
+    assert (s["owners_of_record"], s["owner_share"], s["owner_share_basis"]) == (
+        1, 1.0, "equal_split_assumed")  # fmt: skip
+    got = [(p["instrument_uid"], p["rank"], p["amount_ahead_known"], p["equity_behind"])
+           for p in s["positions"]]  # fmt: skip
+    assert got == [("m0", 1, 0.0, 180000.0), ("i1", 2, 100000.0, 80000.0),
+                   ("m2", 3, 112500.0, 67500.0)]  # fmt: skip
+    # A second owner of record halves the share behind the lien.
+    forensic.execute("INSERT INTO names (source_id, party_id, raw_name, party_kind, name_key) "
+                     "VALUES ('oh.franklin.parcels', 'o9', 'DOE JANE', 'unknown', "
+                     "name_key('DOE JANE'))")  # fmt: skip
+    forensic.execute("INSERT INTO owners VALUES ('oh.franklin.parcels', 'o9', '39049-010-1', "
+                     "DATE '2026-11-01')")  # fmt: skip
+    assert priority_stack(forensic, "39049-010-1", "i1")["position"][
+        "equity_share_behind_lien"] == 40000.0  # fmt: skip
+    # Delinquent property tax: ahead of every lien at an unknown amount, so no equity figure.
+    forensic.execute("INSERT INTO tax_delinquencies VALUES ('oh.franklin.delinquent', "
+                     "'39049-010-1', 'C-7', 'DELINQUENT', 2, DATE '2026-10-01')")  # fmt: skip
+    s = priority_stack(forensic, "39049-010-1", "i1")
+    assert s["position"]["rank"] == 3
+    assert s["position"]["senior_amount_unknown"] == ["oh.franklin.delinquent:C-7"]
+    assert s["position"]["equity_behind_lien"] is None
+    out = tmp_path / "stack.csv"
+    assert write_stack_csv(s, out) == 3
+    rows = out.read_text().splitlines()
+    assert rows[0].startswith("parcel_uid,value,value_tax_year,owners_of_record,owner_share")
+    assert rows[2].split(",")[6:9] == ["3", "i1", "JUDGMENT_LIEN"]
 
 
 def test_transfer_badges_and_entity_ring(

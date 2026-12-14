@@ -57,7 +57,7 @@ Street')` -> `'12 MAIN ST'`, `soundex('SMYTHE')` -> `'S530'`, `name_flag('CITY O
 - Always `LIMIT` exploratory queries; aggregate before joining two big sides (a common name
   multiplies rows).
 - doc_type vocabulary: `DOC_TYPES` in `src/equity/schema/enums.py` (V0004, widened by later
-  migrations; V0042 added NOTICE_OF_DEFAULT, NOTICE_OF_SALE, ASSIGNMENT_OF_RENTS,
+  migrations; V0044 added NOTICE_OF_DEFAULT, NOTICE_OF_SALE, ASSIGNMENT_OF_RENTS,
   EASEMENT). Debts are JUDGMENT_LIEN, ABSTRACT_OF_JUDGMENT, EXECUTION, LIS_PENDENS, MECHANICS_LIEN,
   STATUTORY_LIEN, TAX_LIEN_STATE, TAX_LIEN_FEDERAL, COURT_ORDER; the owing side has role
   debtor, borrower or grantor.

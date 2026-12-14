@@ -1,6 +1,6 @@
 """Which HMDA loans could be a recorded mortgage: candidate loan terms (rate, term, program)
 for a mortgage or deed of trust, by a written rule over the loaded hmda_loan rows, written as
-mortgage_loan_candidate rows (V0045).
+mortgage_loan_candidate rows (V0047).
 
     uv run python -m equity.hmda_candidates --county 49049
 

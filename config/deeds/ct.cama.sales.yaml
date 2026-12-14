@@ -26,7 +26,7 @@ uid: [link, sale_date, book_page]
 doc_type: DEED
 doc_type_raw: Connecticut CAMA latest sale
 consideration: sale_price
-# what the source says about the sale, as instrument_fact rows (V0043)
+# what the source says about the sale, as instrument_fact rows (V0045)
 facts: {sale_qualified: qualified, sale_validity: validity_code}
 county_name_field: property_city
 county_aliases:

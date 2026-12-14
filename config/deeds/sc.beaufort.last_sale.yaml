@@ -19,7 +19,7 @@ uid: [GisFile_PIN, GisFile_SaleDate]
 doc_type: DEED
 doc_type_raw: {field: GisFile_SaleQualif}
 consideration: GisFile_SalePrice
-# what the source says about the sale, as instrument_fact rows (V0043)
+# what the source says about the sale, as instrument_fact rows (V0045)
 facts: {sale_validity: GisFile_SaleQualif}
 parties: []   # the layer names the current owner, not the parties to the sale
 parcel: {kind: pin, field: GisFile_PIN, county_fips: "45013"}   # = sc.beaufort.parcels parcel_id

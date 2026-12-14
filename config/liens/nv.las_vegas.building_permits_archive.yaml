@@ -19,7 +19,7 @@ uid: Application_Number
 doc_type: OTHER
 doc_type_raw: {field: Application_Type}
 consideration: Valuation
-# what the source says about the work or the units, as instrument_fact rows (V0044)
+# what the source says about the work or the units, as instrument_fact rows (V0046)
 facts:
   work_class: Work_Type
 extra_pii: [Location]
