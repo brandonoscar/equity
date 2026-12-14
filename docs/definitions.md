@@ -86,6 +86,55 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `flood_map_panel.*` | one FIRM panel of the same package (`S_FIRM_PAN`): `firm_pan` the panel number as printed (e.g. `05005C0075E`), `panel_typ` as given, `eff_date` the panel's effective date and `pre_date` its preliminary date (FEMA's 9999-09-09 and 8888-08-08 are empty), geometry as in `flood_hazard_area` |
 | `flood_zone_point.*` | derived (rule `flood_zone.point_in_polygon` v1, `equity.flood_zones`): the `flood_hazard_area` polygon containing a point, by the even-odd rule over all of the polygon's rings (holes subtract; an edge counts when one end is above the point's latitude and the other is not, so a point on a boundary falls one way every time). The point is a parcel's `parcel_geometry` point (`subject_kind = parcel`, `point_method` = its `location_method`) or a building's centroid (`subject_kind = building`, `point_method = building_centroid`), compared as stored with no datum shift (NAD83 and WGS84 differ by about 1-2 m in the conterminous US). One row per containing polygon; `in_hazard_area = false` (zone columns empty) when the point is inside the bounding box of at least one loaded package (`packages_searched`) but in none of its polygons, i.e. FEMA's digital map has no polygon there; no row when no loaded package's box covers the point (not checked). `fld_zone`, `zone_subty`, `sfha_tf`, `static_bfe`, `v_datum`, `depth`, `len_unit`, `dfirm_id`, `package_file`, `package_date` are copies of the cited area (`area_row_id`); `firm_pan` / `panel_eff_date` of the `flood_map_panel` containing the point (`panel_row_id`; when several do, the one from the zone's package, then the lowest `panel_uid`) |
 
+### Area-level facts (`area_fact`, `area_boundary`, `point_in_area`; V0039)
+Statistics a publisher states for a whole area, copied as published; nothing here describes a
+person. No ratio, index, adjustment or score is stored: a rate (renters per unit, filings per
+renter household, percent below poverty) is a search dividing two stored measures. Sources and
+coverage: `docs/sources/area-facts.md`.
+
+| Column | Definition |
+|---|---|
+| `geo_type`, `geoid` | the area, by the publisher's code: `state` (2-digit FIPS), `county` (5-digit FIPS), `tract` (11-digit census tract GEOID: state, county, tract), `zcta` (5-digit ZIP Code Tabulation Area, the Census Bureau's area approximation of a ZIP code), `zip` (a 5-digit USPS ZIP code as HUD lists it), `hud_fmr_area` (HUD's 16-character FMR area code, e.g. `METRO10420M10420`, `NCNTY39163N39163`; a non-metropolitan county's code embeds its county FIPS) |
+| `parent_geoid` | the area a row is published under when the publisher lists the same geoid under several (a Small Area FMR ZIP under each FMR area it is listed in: `hud_fmr_area` code); empty otherwise |
+| `value`, `moe` | the estimate and its margin of error as published (ACS margins are 90 percent); empty when the publisher prints a code instead (`value_code`, `moe_code`). A count, dollar amount or year is never negative, so a negative number in an ACS Summary File cell is a code |
+| `value_code`, `moe_code` | the ACS code printed in place of a number, as the Census Bureau defines it: `-666666666` the estimate could not be computed (too few sample observations, or for a median, the median of an open-ended distribution's interval); `-999999999` too few sample cases to display; `-888888888` not applicable or not available; `-222222222` the margin could not be computed (too few sample observations); `-333333333` the median falls in the lowest or upper interval of an open-ended distribution (no margin); `-555555555` the estimate is controlled (no sampling margin). With `-333333333` the `value` is the interval bound the Summary File prints (e.g. `2000001` for a median home value of $2,000,000 or more, `9999` for less than $10,000; `3501` for a median gross rent of $3,500 or more), stored as given |
+| `unit` | `count`, `usd` (dollars), `usd_per_month`, `usd_per_year`, `year` (a calendar year) |
+| `period_start`, `period_end` | the period the statistic describes: an ACS 5-year span (`acs5_2024` = 2020-01-01 to 2024-12-31), a federal fiscal year (FY2026 = 2025-10-01 to 2026-09-30), a calendar month (LSC) |
+| `vintage`, `dataset`, `publisher_variable` | the release (`acs5_2024`, `fy2026`, `lsc_<tracker update date>`), the dataset (`acs5`, `hud_fmr`, `hud_safmr`, `lsc_eviction_tracker`) and the publisher's own variable (`B25064_001`, `FMR_2BDR`, `SAFMR_2BR`, `filings_count`) |
+| `area_boundary.*` | a published polygon of an area: `tract` from Census TIGER/Line (full resolution, NAD83; `land_m2` / `water_m2` = TIGER `ALAND` / `AWATER`, `intpt_lon` / `intpt_lat` = TIGER's internal point, a point the Bureau places inside the tract), `hud_fmr_area` as HUD's ArcGIS layer serves it (WGS84). `geom_rings` = `[[[lon, lat], ...], ...]`, 6 decimals, with `vertex_count` and bounding box; `vintage` `tiger2024` / `fy2026` |
+| `point_in_area.*` | derived (rule `area.point_in_polygon` v1, `equity.area_points`): the `area_boundary` polygon of each `geo_type` and vintage containing a parcel's `parcel_geometry` point, by the even-odd rule of `flood_zone_point` (holes subtract; half-open edges, so a point on a shared boundary falls one way every time), coordinates compared as stored with no datum shift. One row per containing polygon (`boundary_row_id`, `geoid`); `geoid` empty when the point lies inside the extent (bounding box) of the polygons read for the county (`boundaries_loaded` of them) but in none of them; no row when it lies outside that extent. `point_method` is the parcel point's `location_method` |
+
+**ACS 5-year measures** (U.S. Census Bureau, table-based Summary File; the cell named, its
+universe, and the Bureau's definition, in brief):
+| Measure | Cell | Definition |
+|---|---|---|
+| `population` | B01003_001 | Total population: people whose usual residence (ACS: current residence) is in the area |
+| `median_household_income` | B19013_001 | Median household income in the past 12 months, in the final year's inflation-adjusted dollars (`usd_per_year`): income of the householder and all other people 15 and over in the household, related or not |
+| `median_gross_rent` | B25064_001 | Median gross rent of renter-occupied units paying cash rent: contract rent plus the estimated average monthly cost of utilities (electricity, gas, water and sewer) and fuels, where the renter pays them |
+| `median_home_value` | B25077_001 | Median value of owner-occupied housing units: the respondent's estimate of what the property (house and lot, mobile home and lot, or condominium unit) would sell for |
+| `median_year_built` | B25035_001 | Median year structure built, all housing units |
+| `housing_units` | B25002_001 | Housing units (occupied or vacant) |
+| `occupied_units` | B25002_002 | Occupied housing units: units where someone usually lives (or is only temporarily absent) at the time of interview |
+| `vacant_units` | B25002_003 | Vacant housing units: no one living in the unit at the time of interview, unless its occupants are only temporarily absent |
+| `owner_occupied_units` | B25003_002 | Owner-occupied units: the owner or co-owner lives in the unit, even if it is mortgaged or not fully paid for |
+| `renter_occupied_units` | B25003_003 | Renter-occupied units: every occupied unit that is not owner occupied, rented for cash or occupied without payment of rent |
+| `vacant_for_rent` | B25004_002 | Vacant: for rent |
+| `vacant_rented_not_occupied` | B25004_003 | Vacant: rented, not occupied |
+| `vacant_for_sale` | B25004_004 | Vacant: for sale only |
+| `vacant_sold_not_occupied` | B25004_005 | Vacant: sold, not occupied |
+| `vacant_seasonal` | B25004_006 | Vacant: for seasonal, recreational, or occasional use |
+| `vacant_migrant_workers` | B25004_007 | Vacant: for migrant workers |
+| `vacant_other` | B25004_008 | Other vacant (none of the above: e.g. awaiting repairs, foreclosure, personal or family reasons, abandoned) |
+| `poverty_status_determined` | B17001_001 | Population for whom poverty status is determined (excludes people in institutional group quarters, college dormitories, military barracks, and unrelated children under 15) |
+| `below_poverty_level` | B17001_002 | Of those, people whose family's (or own) income in the past 12 months is below the poverty threshold for their family size and composition |
+
+**HUD and LSC measures:**
+| Measure | Source | Definition |
+|---|---|---|
+| `fmr_0br`, `fmr_1br`, `fmr_2br`, `fmr_3br`, `fmr_4br` | HUD FMR (`FMR_0BDR` ... `FMR_4BDR`) | Fair Market Rent for a unit with 0 (efficiency) to 4 bedrooms in the FMR area, for the fiscal year: HUD's estimate of the 40th percentile gross rent (shelter rent plus all tenant-paid utilities except telephone, cable or satellite television and internet) of standard-quality rental units (24 CFR 888.113), `usd_per_month` |
+| `safmr_0br`, `safmr_1br`, `safmr_2br`, `safmr_3br`, `safmr_4br` | HUD Small Area FMR (`SAFMR_0BR` ... `SAFMR_4BR`) | the same, calculated by HUD for a ZIP code within a metropolitan FMR area (`geo_type zip`, `parent_geoid` the FMR area), `usd_per_month` |
+| `eviction_filings` | LSC Eviction Tracker (`filings_count`) | residential eviction cases filed in the county's courts in the month, as LSC's Civil Court Data Initiative counts them from court records; a filing is a case filed, not an eviction carried out or a judgment |
+
 ## Derived facts (`derived_fact.fact`)
 One row per fact, subject and run. Values are numbers, dates or yes/no.
 

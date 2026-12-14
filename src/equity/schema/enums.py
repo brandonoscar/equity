@@ -29,6 +29,22 @@ LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source
 FLOOD_SUBJECT_KINDS: tuple[str, ...] = ("parcel", "building")
 FLOOD_POINT_METHODS: tuple[str, ...] = (*LOCATION_METHODS, "building_centroid")
 
+# area_fact, area_boundary, point_in_area (V0039); docs/definitions.md defines each.
+AREA_GEO_TYPES: tuple[str, ...] = ("state", "county", "tract", "zcta", "zip", "hud_fmr_area")
+BOUNDARY_GEO_TYPES: tuple[str, ...] = ("tract", "hud_fmr_area")
+AREA_UNITS: tuple[str, ...] = ("count", "usd", "usd_per_month", "usd_per_year", "year")
+AREA_MEASURES: tuple[str, ...] = (
+    "population", "median_household_income", "median_gross_rent", "median_home_value",
+    "median_year_built", "housing_units", "occupied_units", "vacant_units",
+    "owner_occupied_units", "renter_occupied_units", "vacant_for_rent",
+    "vacant_rented_not_occupied", "vacant_for_sale", "vacant_sold_not_occupied",
+    "vacant_seasonal", "vacant_migrant_workers", "vacant_other", "poverty_status_determined",
+    "below_poverty_level",
+    "fmr_0br", "fmr_1br", "fmr_2br", "fmr_3br", "fmr_4br",
+    "safmr_0br", "safmr_1br", "safmr_2br", "safmr_3br", "safmr_4br",
+    "eviction_filings",
+)  # fmt: skip
+
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
 VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
@@ -415,4 +431,13 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
     ("flood_zone_point", "point_method"): FLOOD_POINT_METHODS,
     ("flood_hazard_area", "coord_datum"): ("NAD83", "WGS84"),
     ("flood_map_panel", "coord_datum"): ("NAD83", "WGS84"),
+    # V0039: area-level facts, boundaries and the area a parcel point lies in.
+    ("area_fact", "geo_type"): AREA_GEO_TYPES,
+    ("area_fact", "measure"): AREA_MEASURES,
+    ("area_fact", "unit"): AREA_UNITS,
+    ("area_boundary", "geo_type"): BOUNDARY_GEO_TYPES,
+    ("area_boundary", "coord_datum"): ("NAD83", "WGS84"),
+    ("point_in_area", "subject_kind"): ("parcel",),
+    ("point_in_area", "point_method"): LOCATION_METHODS,
+    ("point_in_area", "geo_type"): BOUNDARY_GEO_TYPES,
 }

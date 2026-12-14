@@ -54,6 +54,12 @@ FACT_TABLES: dict[str, FactTable] = {
         # V0038: FEMA National Flood Hazard Layer polygons (us.fema.nfhl).
         FactTable("flood_hazard_area", ("area_uid",)),
         FactTable("flood_map_panel", ("panel_uid",)),
+        # V0039: area-level statistics (ACS, HUD FMR/SAFMR, LSC) and area boundaries.
+        FactTable(
+            "area_fact",
+            ("geo_type", "geoid", "parent_geoid", "measure", "period_start", "period_end"),
+        ),
+        FactTable("area_boundary", ("geo_type", "geoid", "vintage")),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),
@@ -200,6 +206,8 @@ OTHER_TABLES: dict[str, str] = {
     "match_decision": "decision_id",
     # V0038: the flood zone of a parcel point or building centroid (equity.flood_zones).
     "flood_zone_point": "row_id",
+    # V0039: the area (census tract, HUD FMR area) a parcel point lies in (equity.area_points).
+    "point_in_area": "row_id",
 }
 
 

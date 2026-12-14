@@ -25,6 +25,7 @@ namespaced by FIPS code and court id, and every source is an adapter.
 | party —listed owner→ parcel | `owner_snapshot` | snapshot source, first-observed date |
 | parcel —located at→ point | `parcel_geometry` | WGS84 lon/lat per source, `location_method`, polygon WKB where kept |
 | point —lies in→ flood hazard area | `flood_zone_point` | derived: FEMA zone, subtype, SFHA flag, BFE and FIRM panel of the NFHL polygon containing a parcel point or building centroid (rule `flood_zone.point_in_polygon`) |
+| point —lies in→ census tract / HUD FMR area | `point_in_area` | derived: the `area_boundary` polygon (TIGER tract, HUD FMR area) containing a parcel point (rule `area.point_in_polygon`); join `area_fact` on (`geo_type`, `geoid`) |
 | party —role→ instrument | `instrument_party` | grantor, grantee, borrower, lender, creditor, debtor… |
 | instrument —encumbers→ parcel | `instrument_parcel` | with linkage method + evidence |
 | instrument —releases/assigns/modifies→ instrument | `instrument_ref` | a release points at exactly one instrument |
@@ -61,6 +62,7 @@ Facts (loaded from sources, with provenance and both clocks):
 | `value_estimate` | every value from every source, as given, with basis (assessed, appraised, estimate, sale price) |
 | `building_footprint` | one building per row (V0036, `us.overture.buildings`): publisher id, county by centroid, datasets it comes from (some are publishers' machine-learning output), centroid, footprint area in m², height and floors where given, subtype and class as given. Not joined to parcels: no parcel geometry is loaded (docs/sources/building-footprints.md) |
 | `flood_hazard_area`, `flood_map_panel` | FEMA National Flood Hazard Layer polygons (V0038, `us.fema.nfhl`): flood zone, subtype, SFHA flag, base flood elevation as FEMA gives them, and the FIRM panels with their effective dates (docs/sources/flood-zones.md) |
+| `area_fact`, `area_boundary` | area-level statistics as published, one measure per area and period (V0039): ACS 5-year estimates with margins by state, county, tract and ZCTA (`us.census.acs5`), HUD Fair Market Rents by FMR area and Small Area FMRs by ZIP (`us.hud.fmr`, `us.hud.safmr`), LSC eviction filings by county and month (`us.lsc.evictions`); and area polygons (TIGER tracts `us.census.tiger_tracts`, HUD FMR areas). A parcel reaches them by its county (parcel_uid prefix), its situs ZIP, or `point_in_area` (docs/sources/area-facts.md) |
 | `forced_sale`, `surplus_claim` | every forced sale: bids, credit bid, buyer, redemption, surplus amount, holder, deadline, and each claim on it |
 | `bankruptcy_event` | conversions, stay start and end, discharge, dismissal, closing, reopening, trustee sales, abandonment |
 
@@ -71,6 +73,7 @@ Derived (rows of a rule run, each citing its evidence):
 | `judgment_clock` | judgment life, lien life per county, execution: deadline and status (current, approaching, looks expired: check tolling) |
 | `derived_fact` | numbers, dates, yes/no values and short text defined in `docs/definitions.md` (V0026 replaced `flag`), each with its rule, version and citations; screens are saved searches (`config/searches/`) |
 | `flood_zone_point` | the NFHL flood hazard area (and FIRM panel) containing each parcel point or building centroid, by plain point-in-polygon, citing both rows (V0038, `equity.flood_zones`) |
+| `point_in_area` | the census tract and HUD FMR area polygon containing each parcel point, by plain point-in-polygon, citing the boundary row (V0039, `equity.area_points`) |
 | `match_decision` | append-only match log: confirmed, likely, possible, rejected, by rule or person, with reason |
 
 Record class and restricted kinds per debt kind live in `config/debt_kinds.yaml` (`classes`, `restricted_kinds`).
