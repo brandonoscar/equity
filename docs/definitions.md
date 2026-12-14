@@ -282,6 +282,34 @@ coverage and what is not loaded: `docs/sources/wells-minerals.md`.
 | `lon`, `lat`, `location_method`, `source_srid` | the publisher's point as its map service returns it in WGS84 (`service_point`), rounded to 7 decimals; `source_srid` the layer's own spatial reference; empty when the publisher has no point (or 0, 0) |
 | `parcel_well_distance.*` | derived (rule `well.nearest_in_county` v1, `equity.well_distance`): for each parcel's `parcel_geometry` point and each well source with a point in the parcel's county, `nearest_distance_m` = the great-circle (haversine) distance in meters on a sphere of radius 6,371,008.8 m to the nearest of the source's wells whose `county_fips` is the parcel's county (`wells_searched` of them; ties to the lower well row_id), citing that well (`nearest_well_row_id`, `nearest_well_uid`, `nearest_api10`); the same for the nearest well with an `orphan_list` value (`nearest_listed_*`, empty when `listed_wells_searched` is 0). Wells across the county line are not searched. Coordinates compared as stored, no datum shift. `wells_in_parcel` counts the wells searched lying inside the parcel's polygon by the even-odd rule, only where `parcel_geometry` keeps the polygon (`polygon_kept`), empty otherwise. `point_method` is the parcel point's `location_method`. A parcel in a county where the source has no well point gets no row |
 
+### HMDA loans (`hmda_loan`, `mortgage_loan_candidate`; V0045)
+Loan records as the FFIEC HMDA Data Browser publishes them (originated loans, loan-term columns
+only; `docs/sources/hmda.md` lists what is never loaded). The file names no borrower and no
+property. Codes are the publisher's, as published: the meanings below are the FFIEC's
+(https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields); 1111
+means the institution is exempt from reporting the field.
+
+| Column | Definition |
+|---|---|
+| `loan_uid` | `activity_year:county_fips:` + the first 16 hex characters of the SHA-256 of the row's loaded columns as published; `:2`, `:3`, ... added when identical rows repeat in one file |
+| `activity_year` | the year of the action taken (for an origination, the closing year) |
+| `lei`, `respondent_name` | the reporting institution's Legal Entity Identifier, and its name for that LEI and year from the Data Browser's filers list (empty when the list does not name the LEI) |
+| `state`, `county_fips`, `census_tract`, `tract_vintage` | the property's state, county and 11-digit census tract as published (tract empty when published NA); `tract_vintage` `2010` for activity years 2018-2021, `2020` from 2022, as the FFIEC geocodes them |
+| `action_taken` | 1 = loan originated (the only value loaded) |
+| `purchaser_type` | 0 not sold in the year, 1 Fannie Mae, 2 Ginnie Mae, 3 Freddie Mac, 4 Farmer Mac, 5 private securitizer, 6 commercial or savings bank, 71 credit union / mortgage company / finance company, 72 life insurance company, 8 affiliate, 9 other |
+| `loan_type` | 1 conventional, 2 FHA, 3 VA, 4 USDA RHS or FSA |
+| `loan_purpose` | 1 home purchase, 2 home improvement, 31 refinancing, 32 cash-out refinancing, 4 other, 5 not applicable |
+| `lien_status` | 1 first lien, 2 subordinate lien |
+| `reverse_mortgage`, `open_end_line_of_credit`, `business_or_commercial_purpose`, `negative_amortization`, `interest_only_payment`, `balloon_payment`, `other_nonamortizing_features` | 1 yes, 2 no (1111 exempt) |
+| `hoepa_status` | 1 high-cost mortgage, 2 not high-cost, 3 not applicable |
+| `construction_method`, `occupancy_type`, `total_units` | 1 site-built, 2 manufactured; 1 principal residence, 2 second residence, 3 investment property; units as published (`1`-`4`, `5-24`, ... `>149`) |
+| `manufactured_home_secured_property_type`, `manufactured_home_land_property_interest` | the FFIEC codes (1 home and land, 2 home only, 3 not applicable; 1 direct ownership, 2 indirect, 3 paid leasehold, 4 unpaid leasehold, 5 not applicable) |
+| `derived_loan_product_type`, `derived_dwelling_category` | the Data Browser's own labels from loan type and lien, and from construction and units (e.g. `Conventional:First Lien`, `Single Family (1-4 Units):Site-Built`) |
+| `loan_amount` | as published: the midpoint of the $10,000 interval holding the amount (a $487,500 loan is published 485000) |
+| `interest_rate`, `rate_spread`, `loan_to_value_ratio`, `loan_term`, `intro_rate_period`, `prepayment_penalty_term`, `property_value` | as published (percent; percentage points over the average prime offer rate; percent; months; months; months; dollars, the midpoint of its $10,000 interval); empty where the file says NA or Exempt |
+| `dataset` | `ffiec_data_browser`: the Data Browser's current dataset for the year |
+| `mortgage_loan_candidate.*` | derived (rule `hmda.loan_candidate` v1, `equity.hmda_candidates`): for each current MORTGAGE or DEED_OF_TRUST whose `jurisdiction` is the county and with at least one lender or beneficiary party, every loaded `hmda_loan` of the county that passes every test: (1) `activity_year` is the year of `executed_on` when the document states it, else of `recorded_on`, or the year before when recorded in January or February (only years loaded for the county are searched: `years_searched`); (2) `lender_key(respondent_name)` equals `lender_key` of a lender or beneficiary party's `raw_name` (`lender_keys`), where `lender_key` = upper case, a trailing `NATIONAL ASSOCIATION` made `NA`, then the matcher's `org_key` and `org_loose`; (3) when `principal_amount` is above zero, `loan_amount` = floor(principal_amount / 10,000) x 10,000 + 5,000; (4) when a parcel of the document (`instrument_parcel`) has a `point_in_area` tract of the vintage the loan's year uses, the loan's `census_tract` is one of them (2018-2021: the parcel's tiger2010 tract, else a 2010 tract the Census relationship file pairs with its 2020 tract), and a loan with no tract fails. `tract_basis` is the weakest test used over the years searched (`tract`, `tract_2010_overlap`, `county` = no tract test); `parcel_tracts` lists the parcel tracts as `vintage:geoid`. One row per (document, candidate) for 1 to 10 candidates, with the HMDA row cited (`loan_row_id`, `loan_uid`) and its terms copied; one row with no loan for 0 or more than 10. `candidates` counts the loans that pass; `loan_candidate_of` counts the documents of the run a listed loan passes for. A candidate is never a fact about the borrower or the document |
+
 ### Document types added in V0042
 
 What a recorded document is, as the recorder's index or the source names it. The type says

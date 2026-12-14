@@ -193,6 +193,12 @@ rules:
             us.usgs.orphan_wells]
     every_hours: 720
     mode: rebuild
+  # HMDA loan records (config/hmda.yaml, docs/sources/hmda.md): a year's records appear in
+  # the spring or summer after it and are revised when the one-year and three-year datasets
+  # replace the snapshot; checked quarterly. equity.hmda_candidates reruns per county after.
+  - match: [us.ffiec.hmda_lar]
+    every_hours: 2160
+    mode: rebuild
   # Federal Register realty / surplus / lease-sale notices: new ones most business days.
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]
     every_hours: 24
