@@ -39,6 +39,18 @@ location: point             # point layer: the feature's point
 fields: {lat: LATFIELD, lon: LONFIELD}   # or {point: POINTFIELD}: coordinates in columns
 ```
 
+Homestead from a code the publisher documents (one column, or several exemption-code columns):
+
+```yaml
+homestead:
+  lookup: [OOI]                      # the source column(s) holding the code
+  codes: {H: "Y", D: "Y", N: "N"}    # only codes the publisher defines; anything else is unknown
+```
+
+Cite the code table in a comment. A listed code in any of the columns gives its value; codes
+that disagree across columns give unknown. `{present: field}` is the looser form: any code at
+all is a yes.
+
 Rules: free sources only. Record what the value fields mean in `value_basis` (source semantics,
 not legal conclusions). Owner-name and mailing-address fields are pseudonymized automatically
 in recorded fixtures.

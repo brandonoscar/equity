@@ -96,7 +96,23 @@ fields:
   deed_page: page
   land_use_code: property_class
   land_use_desc: property_class_description
-value_basis: "full_market_value = full market value on the final assessment roll (ORPTS: the price the parcel would bring in an arm's-length sale); assessment_total = total assessed value (the municipality's level of assessment varies, so assessed values are not comparable across towns). assessment_land, the taxable values and exemptions are not mapped. tax_year = roll_year (the calendar year the roll was filed); the adapter dates it Jan 1 of that year."
+  # STAR school-tax exemption (RPTL §425), granted only on a primary residence of an owner.
+  # The dataset carries ORPTS exemption codes as "a four digit number" (data dictionary): the
+  # first four digits of the five-digit code. ORPTS's exemption code index (Assessor Manual
+  # vol. 4, §2.02, read 2026-12-14) lists only STAR under 4183x-4186x: 41834/41836 Enhanced,
+  # 41844/41846 Enhanced manufactured home, 41854/41856 Basic, 41864/41866 Basic manufactured
+  # home. 1,353,849 of 4,740,915 parcels on the 2025 roll carry one (2026-12-14).
+  # No STAR code means unknown, not "not a residence": STAR closed to new applicants in 2016
+  # (they get the STAR credit by check instead), and owners may simply not apply. Code 9999
+  # (11,701 parcels) is not mapped: it may be the STAR-credit code 99999 of ORPTS's naming
+  # page (tax.ny.gov/pit/property/star/standardize-naming.htm) cut to four digits, but the
+  # four digits do not say so.
+  homestead:
+    lookup: [exemption_code_1, exemption_code_2, exemption_code_3, exemption_code_4,
+             exemption_code_5, exemption_code_6, exemption_code_7, exemption_code_8,
+             exemption_code_9, exemption_code_10]
+    codes: {"4183": "Y", "4184": "Y", "4185": "Y", "4186": "Y"}
+value_basis: "full_market_value = full market value on the final assessment roll (ORPTS: the price the parcel would bring in an arm's-length sale); assessment_total = total assessed value (the municipality's level of assessment varies, so assessed values are not comparable across towns). assessment_land, the taxable values and the exemption amounts are not mapped. homestead = a STAR exemption code (RPTL §425, primary residence of an owner; four-digit 4183-4186 in any of exemption_code_1..10) is on the roll; no STAR code is unknown (STAR closed to new applicants in 2016). tax_year = roll_year (the calendar year the roll was filed); the adapter dates it Jan 1 of that year."
 terms:
   url: https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52
   summary: "NYS Department of Taxation and Finance (ORPTS) dataset 7vem-aaz7 on the state's Open NY Socrata portal, posted annually; free, no login, no app token. OPEN-NY Terms of Use (read 2026-11-25): data may be used however you wish, no attribution or pre-approval required; the only bar is unlawful use. Dataset disclaimer: village and NYC rolls not included. data.ny.gov robots.txt allows /resource/ with Crawl-delay: 1."
