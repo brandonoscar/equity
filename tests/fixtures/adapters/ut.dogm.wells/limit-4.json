@@ -1,0 +1,104 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "API": "4300730039",
+    "AbandonDate": 240969600000,
+    "County": "CARBON",
+    "FieldName": "PETERS POINT             ",
+    "LeaseType": "Federal",
+    "OBJECTID": 1,
+    "Operator": "TESTOWNER 4D9F9A",
+    "OperatorNo": 101844,
+    "OrigComplDate": 240969600000,
+    "SurfaceOwner": "Federal",
+    "TotCum_Gas": 0,
+    "TotCum_Oil": 0,
+    "TotCum_Water": 0,
+    "WellName": "TESTOWNER 813F88",
+    "WellStatus": "PA",
+    "WellType": "D"
+   },
+   "geometry": {
+    "x": -110.0573853,
+    "y": 39.7085415
+   }
+  },
+  {
+   "attributes": {
+    "API": "4300730037",
+    "AbandonDate": 210297600000,
+    "County": "CARBON",
+    "FieldName": "PETERS POINT             ",
+    "LeaseType": "Federal",
+    "OBJECTID": 2,
+    "Operator": "TESTOWNER 4D9F9A",
+    "OperatorNo": 101844,
+    "OrigComplDate": 210297600000,
+    "SurfaceOwner": "Federal",
+    "TotCum_Gas": 0,
+    "TotCum_Oil": 0,
+    "TotCum_Water": 0,
+    "WellName": "TESTOWNER 7C880C",
+    "WellStatus": "PA",
+    "WellType": "D"
+   },
+   "geometry": {
+    "x": -110.0839426,
+    "y": 39.7265399
+   }
+  },
+  {
+   "attributes": {
+    "API": "4300710027",
+    "AbandonDate": null,
+    "County": "CARBON",
+    "FieldName": "HELPER",
+    "LeaseType": "Federal",
+    "OBJECTID": 3,
+    "Operator": "TESTOWNER 28C5D3",
+    "OperatorNo": 100048,
+    "OrigComplDate": null,
+    "SurfaceOwner": "Federal",
+    "TotCum_Gas": 0,
+    "TotCum_Oil": 0,
+    "TotCum_Water": 0,
+    "WellName": "TESTOWNER 21DCC8",
+    "WellStatus": "LA",
+    "WellType": "OW"
+   },
+   "geometry": {
+    "x": -110.7365687,
+    "y": 39.6616476
+   }
+  },
+  {
+   "attributes": {
+    "API": "4300710345",
+    "AbandonDate": -424051200000,
+    "County": "CARBON",
+    "FieldName": "UNDESIGNATED",
+    "LeaseType": "Federal",
+    "OBJECTID": 4,
+    "Operator": "TESTOWNER 5DCFED CO",
+    "OperatorNo": 100682,
+    "OrigComplDate": -424051200000,
+    "SurfaceOwner": "Federal",
+    "TotCum_Gas": 0,
+    "TotCum_Oil": 0,
+    "TotCum_Water": 0,
+    "WellName": "TESTOWNER 9FC524",
+    "WellStatus": "PA",
+    "WellType": "D"
+   },
+   "geometry": {
+    "x": -110.1591793,
+    "y": 39.7276318
+   }
+  }
+ ],
+ "layer": "wells",
+ "layer_srid": 26912,
+ "layer_url": "https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Oil_and_Gas_Wells/FeatureServer/0",
+ "where": "1=1"
+}

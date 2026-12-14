@@ -1,0 +1,45 @@
+source_id: pa.dep.oil_gas_wells
+state: PA
+title: eMapPA External Extraction, layers 53 'Unconventional Wells' and 54 'Conventional Wells'
+publisher: Pennsylvania Department of Environmental Protection, Office of Oil and Gas Management
+# 25,310 unconventional and 199,544 conventional well records on 2026-12-11 (permits,
+# drilled, plugged, DEP orphan and abandoned lists). Layer 62 'Abandoned and Orphaned Wells'
+# repeats the conventional layer's 'DEP Orphan List' (6,370), 'DEP Abandoned List' (15,080)
+# and 'Abandoned' rows and is not read. PERMIT_NUMBER is the API number without the state
+# code ('083-02072' = API 37-083-02072). SPUD_DATE 1800-01-01 is DEP's 'no date'.
+layers:
+  - {key: unconventional, url: "https://gis.dep.pa.gov/depgisprd/rest/services/emappa/eMapPA_External_Extraction/MapServer/53"}
+  - {key: conventional, url: "https://gis.dep.pa.gov/depgisprd/rest/services/emappa/eMapPA_External_Extraction/MapServer/54"}
+oid_field: OBJECTID
+page_size: 1000          # maxRecordCount 1000
+window: 25000
+min_interval_s: 1.0
+uid: PERMIT_NUMBER
+api: {prefix: "37"}
+fields:
+  api: PERMIT_NUMBER
+  permit_number: PERMIT_NUMBER
+  well_name: WELL_NAME
+  operator_name: OPERATOR
+  operator_id: OPERATOR_NUMBER
+  well_type: WELL_TYPE
+  status: WELL_STATUS
+  status_code: WELL_STATUS_CODE
+  permit_date: PERMIT_DATE
+  spud_date: SPUD_DATE
+  plug_date: DATE_PLUGGED
+  well_config: WELL_CONFIG_CODE
+  unconventional: UNCONVENTIONAL_IND
+county: {name: COUNTY}
+null_dates: ["1800-01-01"]
+orphan_values:
+  field: WELL_STATUS
+  values: {"DEP Orphan List": orphaned, "DEP Abandoned List": abandoned, "Abandoned": abandoned}
+pii: [WELL_NAME]
+operator_fields: [OPERATOR]
+terms:
+  url: https://gis.dep.pa.gov/depgisprd/rest/services/emappa/eMapPA_External_Extraction/MapServer
+  summary: "PA DEP's public eMapPA extraction map service (the GIS behind eMapPA and the Oil and Gas Mapping application), no login, no key, free; the service states no licence or use restriction (copyrightText empty). Public records of the Commonwealth. gis.dep.pa.gov/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

@@ -49,6 +49,9 @@ AREA_MEASURES: tuple[str, ...] = (
 # V0040: environmental sites, site boundaries, wetlands, and the polygon a parcel point lies in.
 ENV_PROGRAMS: tuple[str, ...] = ("superfund_npl", "brownfield_acres", "echo_facility")
 ENV_LAYERS: tuple[str, ...] = ("npl_site_boundary", "nwi_wetland")
+# oil_gas_well, parcel_well_distance (V0041); docs/definitions.md defines each.
+WELL_ORPHAN_LISTS: tuple[str, ...] = ("orphaned", "abandoned")
+WELL_LOCATION_METHODS: tuple[str, ...] = ("service_point",)
 
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
@@ -453,4 +456,9 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
     ("point_in_env_area", "subject_kind"): ("parcel",),
     ("point_in_env_area", "point_method"): LOCATION_METHODS,
     ("point_in_env_area", "layer"): ENV_LAYERS,
+    # V0041: oil and gas wells and the parcel-to-well distance.
+    ("oil_gas_well", "orphan_list"): WELL_ORPHAN_LISTS,
+    ("oil_gas_well", "location_method"): WELL_LOCATION_METHODS,
+    ("parcel_well_distance", "point_method"): LOCATION_METHODS,
+    ("parcel_well_distance", "nearest_listed_list"): WELL_ORPHAN_LISTS,
 }
