@@ -1,0 +1,96 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "COUNTY": "Allegheny",
+    "DATE_PLUGGED": null,
+    "OBJECTID": 197907,
+    "OPERATOR": "TESTOWNER FA4E05 LLC",
+    "OPERATOR_NUMBER": "OGO-60915",
+    "PERMIT_DATE": 1639467434000,
+    "PERMIT_NUMBER": "003-22621",
+    "SPUD_DATE": 1643155200000,
+    "UNCONVENTIONAL_IND": "Y",
+    "WELL_CONFIG_CODE": "Horizontal Well",
+    "WELL_NAME": "TESTOWNER 9E89F1",
+    "WELL_STATUS": "Active",
+    "WELL_STATUS_CODE": "7",
+    "WELL_TYPE": "GAS"
+   },
+   "geometry": {
+    "x": -80.34929,
+    "y": 40.48396
+   }
+  },
+  {
+   "attributes": {
+    "COUNTY": "Fayette",
+    "DATE_PLUGGED": 596160000000,
+    "OBJECTID": 348704,
+    "OPERATOR": "TESTOWNER C270D5",
+    "OPERATOR_NUMBER": "OGO-17497",
+    "PERMIT_DATE": 138931200000,
+    "PERMIT_NUMBER": "051-20144",
+    "SPUD_DATE": 142905600000,
+    "UNCONVENTIONAL_IND": "Y",
+    "WELL_CONFIG_CODE": "Vertical Well",
+    "WELL_NAME": "TESTOWNER 24CD03",
+    "WELL_STATUS": "Plugged OG Well",
+    "WELL_STATUS_CODE": "15",
+    "WELL_TYPE": "GAS"
+   },
+   "geometry": {
+    "x": -79.578451,
+    "y": 39.833568
+   }
+  },
+  {
+   "attributes": {
+    "COUNTY": "Butler",
+    "DATE_PLUGGED": 1770940800000,
+    "OBJECTID": 357799,
+    "OPERATOR": "TESTOWNER D3F84E INC",
+    "OPERATOR_NUMBER": "OGO-38958",
+    "PERMIT_DATE": 1177977600000,
+    "PERMIT_NUMBER": "019-21456",
+    "SPUD_DATE": 1183420800000,
+    "UNCONVENTIONAL_IND": "Y",
+    "WELL_CONFIG_CODE": "Vertical Well",
+    "WELL_NAME": "TESTOWNER 94AEDF",
+    "WELL_STATUS": "Plugged OG Well",
+    "WELL_STATUS_CODE": "15",
+    "WELL_TYPE": "GAS"
+   },
+   "geometry": {
+    "x": -79.839321,
+    "y": 40.764076
+   }
+  },
+  {
+   "attributes": {
+    "COUNTY": "Elk",
+    "DATE_PLUGGED": 1200182400000,
+    "OBJECTID": 358231,
+    "OPERATOR": "TESTOWNER EFC3D0 INC",
+    "OPERATOR_NUMBER": "OGO-37268",
+    "PERMIT_DATE": 1182988800000,
+    "PERMIT_NUMBER": "047-23938",
+    "SPUD_DATE": 1196035200000,
+    "UNCONVENTIONAL_IND": "Y",
+    "WELL_CONFIG_CODE": "Vertical Well",
+    "WELL_NAME": "TESTOWNER 1C1345",
+    "WELL_STATUS": "Plugged OG Well",
+    "WELL_STATUS_CODE": "15",
+    "WELL_TYPE": "GAS"
+   },
+   "geometry": {
+    "x": -78.592159,
+    "y": 41.497479
+   }
+  }
+ ],
+ "layer": "unconventional",
+ "layer_srid": 3857,
+ "layer_url": "https://gis.dep.pa.gov/depgisprd/rest/services/emappa/eMapPA_External_Extraction/MapServer/53",
+ "where": "1=1"
+}

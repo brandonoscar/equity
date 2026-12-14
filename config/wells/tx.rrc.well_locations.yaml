@@ -1,0 +1,30 @@
+source_id: tx.rrc.well_locations
+state: TX
+title: RRC Public Viewer map service, layer 1 'Well Locations'
+publisher: Railroad Commission of Texas
+# 1,398,797 well locations on 2026-12-11. The layer carries location and the RRC's map symbol
+# (well type and status in one, e.g. 'Plugged Oil Well', 'Permitted Location'), not operator
+# or dates; those are in the RRC's bulk downloads (GoAnywhere MFT, a JavaScript file
+# browser), not read. API is the 8-digit county + sequence number (state code 42 implied);
+# a few rows print only the county code. Orphan wells: tx.rrc.orphan_wells.
+layers:
+  - {key: well_locations, url: "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1"}
+oid_field: OBJECTID
+page_size: 1000          # maxRecordCount 1000
+window: 50000
+min_interval_s: 1.0
+uid: UNIQID
+api: {prefix: "42"}
+fields:
+  api: API
+  well_number: GIS_WELL_NUMBER
+  status: GIS_SYMBOL_DESCRIPTION
+  status_code: SYMNUM
+county: {api: true}
+pii: []
+terms:
+  url: https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer
+  summary: "Railroad Commission of Texas public GIS viewer service (rrc_public), no login, free; the service states no licence or use restriction. Texas public information. gis.rrc.texas.gov/robots.txt answers HTTP 404 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

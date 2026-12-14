@@ -1,0 +1,38 @@
+source_id: ks.kgs.wells
+state: KS
+title: Oil and Gas Well Data (ArcGIS Online, owner KS_Geological_Survey), layer 0
+publisher: Kansas Geological Survey (University of Kansas), from Kansas Corporation Commission filings
+# 519,926 wells on 2026-12-11, keyed by the KGS well id (KID). Dates are printed MM/DD/YYYY.
+# OPERATOR_NAME is the operator on the well's intent or completion record; CURR_OPERATOR
+# (often blank) is not read.
+layers:
+  - {key: wells, url: "https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/Oil_and_Gas_Wells_Download/FeatureServer/0"}
+oid_field: OBJECTID
+page_size: 2000          # maxRecordCount 2000
+window: 25000
+min_interval_s: 1.0
+uid: KID
+fields:
+  api: API_NUMBER
+  permit_number: KCC_PERMIT
+  lease_name: LEASE_NAME
+  well_number: WELL_NAME
+  field_name: FIELD_NAME
+  operator_name: OPERATOR_NAME
+  well_type: WELL_TYPE
+  status: STATUS2
+  status_code: STATUS
+  permit_date: PERMIT_DATE_TXT
+  spud_date: SPUD_DATE_TXT
+  completion_date: COMPLETION_DATE_TXT
+  plug_date: PLUG_DATE_TXT
+  total_depth_ft: ROTARY_TOTAL_DEPTH
+county: {name: COUNTY}
+pii: [LEASE_NAME, WELL_NAME]
+operator_fields: [OPERATOR_NAME]
+terms:
+  url: https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/Oil_and_Gas_Wells_Download/FeatureServer
+  summary: "Kansas Geological Survey public hosted feature service 'Oil and Gas Well Data' (owner KS_Geological_Survey), no login, free. licenseInfo: 'None. Users should determine that the data are appropriate for their uses.' services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
