@@ -21,7 +21,7 @@ uid: PermitNum
 doc_type: OTHER
 doc_type_raw: {field: PermitTypeDesc}
 consideration: EstProjectCost
-# what the source says about the work or the units, as instrument_fact rows (V0042)
+# what the source says about the work or the units, as instrument_fact rows (V0044)
 facts:
   permit_status: StatusCurrent
   square_feet: TotalSqFt

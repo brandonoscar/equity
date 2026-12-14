@@ -9,7 +9,7 @@
 --   units_removed   dwelling units the source says the work removes
 
 -- DuckDB cannot alter a CHECK constraint: rebuild instrument_fact with the wider fact list.
-CREATE TABLE instrument_fact_v42 (
+CREATE TABLE instrument_fact_v44 (
     row_id           VARCHAR PRIMARY KEY,
     instrument_uid   VARCHAR NOT NULL CHECK (instrument_uid <> ''),
     fact             VARCHAR NOT NULL CHECK (fact IN ('hearing_status', 'hearing_result', 'penalty_imposed', 'paid_amount', 'compliance_status', 'charge_description', 'sale_qualified', 'sale_validity', 'parcels_in_sale', 'multi_parcel_sale', 'outstanding_mortgage', 'related_party_sale', 'court_ordered_sale', 'sale_in_lieu_of_foreclosure', 'permit_status', 'work_class', 'square_feet', 'dwelling_units', 'units_added', 'units_removed')),
@@ -34,6 +34,6 @@ CREATE TABLE instrument_fact_v42 (
     fact_hash        VARCHAR
 );
 
-INSERT INTO instrument_fact_v42 SELECT * FROM instrument_fact;
+INSERT INTO instrument_fact_v44 SELECT * FROM instrument_fact;
 DROP TABLE instrument_fact;
-ALTER TABLE instrument_fact_v42 RENAME TO instrument_fact;
+ALTER TABLE instrument_fact_v44 RENAME TO instrument_fact;

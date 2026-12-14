@@ -166,7 +166,7 @@ CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
     tax_year INTEGER, appraised_land DECIMAL(14,2), appraised_bldg DECIMAL(14,2),
     tax_class VARCHAR);
 -- What a source publishes about one instrument beyond its columns (instrument_fact, V0029 and
--- V0041): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
+-- V0043): a sale's qualified flag, validity code and parcel count, a PTAX-203 declaration's
 -- outstanding mortgage and boxes, an administrative judgment's status. As the source gives it.
 CREATE TABLE IF NOT EXISTS instrument_facts (source_id VARCHAR, instrument_uid VARCHAR,
     fact VARCHAR, value_num DECIMAL(14,2), value_text VARCHAR, source_field VARCHAR);

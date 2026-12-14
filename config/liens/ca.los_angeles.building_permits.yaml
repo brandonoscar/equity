@@ -20,7 +20,7 @@ first_year: 2020
 uid: permit_nbr
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
-# what the source says about the work or the units, as instrument_fact rows (V0042)
+# what the source says about the work or the units, as instrument_fact rows (V0044)
 facts:
   permit_status: status_desc
 extra_pii: [primary_address]

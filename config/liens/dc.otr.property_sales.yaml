@@ -20,7 +20,7 @@ uid: [SSL, SALE_DATE]
 doc_type: DEED
 doc_type_raw: DC OTR CAMA sale
 consideration: SALE_PRICE
-# what the source says about the sale, as instrument_fact rows (V0041)
+# what the source says about the sale, as instrument_fact rows (V0043)
 facts: {sale_qualified: QUALIFIED, sale_validity: SALE_CODE}
 parties: []
 parcel: {kind: pin, field: SSL, county_fips: "11001"}   # = dc.statewide.parcels SSL

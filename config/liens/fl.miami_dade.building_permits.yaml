@@ -25,7 +25,7 @@ first_year: 2008
 uid: PermitNumber
 doc_type: OTHER
 doc_type_raw: {field: ApplicationTypeDescription}
-# what the source says about the work or the units, as instrument_fact rows (V0042)
+# what the source says about the work or the units, as instrument_fact rows (V0044)
 facts:
   square_feet: SquareFootage
   dwelling_units: StructureUnits

@@ -19,7 +19,7 @@ first_year: 2019
 uid: record_id
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
-# what the source says about the work or the units, as instrument_fact rows (V0042)
+# what the source says about the work or the units, as instrument_fact rows (V0044)
 facts:
   dwelling_units: num_units
 parties: []

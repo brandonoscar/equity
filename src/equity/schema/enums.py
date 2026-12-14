@@ -424,7 +424,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "paid_amount",
         "compliance_status",
         "charge_description",
-        # V0041: what a sales file or transfer declaration says about the sale.
+        # V0043: what a sales file or transfer declaration says about the sale.
         "sale_qualified",
         "sale_validity",
         "parcels_in_sale",
@@ -433,7 +433,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "related_party_sale",
         "court_ordered_sale",
         "sale_in_lieu_of_foreclosure",
-        # V0042: what a permit, licence or registration says about the work or the units.
+        # V0044: what a permit, licence or registration says about the work or the units.
         "permit_status",
         "work_class",
         "square_feet",

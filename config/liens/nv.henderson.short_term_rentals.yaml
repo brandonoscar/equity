@@ -20,7 +20,7 @@ single_partition: true
 uid: REGISTRATION_NUMBER
 doc_type: OTHER
 doc_type_raw: {field: STATUS}
-# what the source says about the work or the units, as instrument_fact rows (V0042)
+# what the source says about the work or the units, as instrument_fact rows (V0044)
 facts:
   permit_status: STATUS
 extra_pii: [REGISTERED_ADDRESS]
