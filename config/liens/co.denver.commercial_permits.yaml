@@ -21,6 +21,9 @@ uid: PERMIT_NUM
 doc_type: OTHER
 doc_type_raw: {field: CLASS}
 consideration: VALUATION
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  dwelling_units: UNITS
 extra_pii: [ADDRESS]
 parties:
   - {role: other, name: CONTRACTOR_NAME, person_names: false}

@@ -24,6 +24,10 @@ uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: permit_type_definition}
 consideration: revised_cost
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: status
+  dwelling_units: proposed_units
 extra_pii: [street_number, street_name]
 parties: []
 parcel: {kind: pin, field: parcel, county_fips: "06075"}

@@ -20,6 +20,11 @@ uid: PermitNumber
 doc_type: OTHER
 doc_type_raw: {field: TypeofWork}
 consideration: Valuation
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  work_class: TypeofWork
+  square_feet: SquareFootage
+  dwelling_units: NumberofUnits
 extra_pii: [CalculatedAddress]
 parties:
   - {role: other, name: Owner}

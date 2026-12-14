@@ -22,6 +22,11 @@ first_year: 1907
 uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: application_type}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: application_status
+  work_class: worktype
+  square_feet: square_footage
 extra_pii: [permit_address, project_name]
 parties:
   - {role: owner, name: property_owner_name}

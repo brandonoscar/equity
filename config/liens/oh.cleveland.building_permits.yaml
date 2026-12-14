@@ -20,6 +20,9 @@ first_year: 2015
 uid: PERMIT_ID
 doc_type: OTHER
 doc_type_raw: {field: PERMIT_CATEGORY}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: CURRENT_TASK_STATUS
 parties:
   - {role: other, name: CONTRACTOR_NAME}
   - {role: other, name: CONTRATOR_BUSINESS_NAME}

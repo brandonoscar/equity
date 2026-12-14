@@ -20,6 +20,11 @@ first_year: 2010
 uid: B1_ALT_ID
 doc_type: OTHER
 doc_type_raw: {field: GENERAL_TYPE}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: PERMIT_STATUS
+  square_feet: SQFT
+  dwelling_units: UNITS
 parties:
   - {role: other, name: APPLICANT_BUS_NAME}
   - {role: other, name: APPLICANT_FULL_NAME}

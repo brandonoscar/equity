@@ -20,6 +20,11 @@ uid: FOLDERNUMB
 doc_type: OTHER
 doc_type_raw: {field: NEWCLASS}
 consideration: VALUATION
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: STATUS
+  square_feet: SQFT
+  units_added: NEW_UNITS
 extra_pii: [PROP_ADDRE]
 parties: []
 parcel: {kind: pin, field: PROPLOT, county_fips: "41051"}   # = or.multnomah.parcels PROPID

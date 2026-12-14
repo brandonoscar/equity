@@ -18,6 +18,11 @@ first_year: 1989
 uid: permit_number
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: current_status
+  square_feet: total_sq_ft
+  dwelling_units: number_units
 extra_pii: [address_1, address_2, permit_description]
 parties: []   # no names in the table
 parcel: {kind: pin, field: site_apn, county_fips: "48041"}

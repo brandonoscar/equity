@@ -89,3 +89,26 @@ def test_a_fact_spec_needs_a_field(tmp_path: Path) -> None:
                                 "{omit: [false]}"))  # fmt: skip
     with pytest.raises(LienConfigError, match="needs a field"):
         load_lien_config(bad)
+
+
+@pytest.mark.parametrize(
+    ("source_id", "fact", "value"),
+    [
+        ("oh.columbus.building_permits", "permit_status", "Final Inspection Approved"),
+        ("oh.columbus.building_permits", "square_feet", Decimal(1200)),
+        ("tx.austin.construction_permits", "work_class", "Addition and Remodel"),
+        ("or.portland.residential_permits", "units_added", Decimal(9)),
+        ("hi.honolulu.building_permits", "units_removed", Decimal(0)),
+        ("co.boulder.rental_licenses", "dwelling_units", Decimal(3)),
+        ("fl.miami_dade.building_permits", "dwelling_units", Decimal(48)),
+        ("ca.san_francisco.building_permits", "dwelling_units", Decimal(3)),
+        ("nv.las_vegas.short_term_rentals", "permit_status", "Delinquent"),
+        ("ny.nyc.dob_permits", "work_class", "Sidewalk Shed"),
+    ],
+)
+def test_permits_and_registrations_keep_status_work_and_units(
+    source_id: str, fact: str, value: str | Decimal
+) -> None:
+    got = {(f["fact"], f["value_text"] if f["value_text"] is not None else f["value_num"])
+           for f in _facts(source_id)}  # fmt: skip
+    assert (fact, value) in got

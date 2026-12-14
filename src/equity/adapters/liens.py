@@ -391,10 +391,10 @@ def load_lien_config(path: Path) -> LienConfig:
     return LienConfig(data)
 
 
-# instrument_fact.value_num: dollars, and the parcel count of a sale
-FACT_NUMBER = frozenset(
-    {"penalty_imposed", "paid_amount", "outstanding_mortgage", "parcels_in_sale"}
-)
+# instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
+FACT_NUMBER = frozenset({"penalty_imposed", "paid_amount", "outstanding_mortgage",
+                         "parcels_in_sale", "square_feet", "dwelling_units", "units_added",
+                         "units_removed"})  # fmt: skip
 
 
 def _text(value: Any) -> str | None:

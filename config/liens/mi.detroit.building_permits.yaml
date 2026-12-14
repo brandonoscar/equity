@@ -19,6 +19,9 @@ first_year: 2019
 uid: record_id
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  dwelling_units: num_units
 parties: []
 extra_pii: [address, work_description]
 parcel: {kind: pin, field: parcel_id, county_fips: "26163"}   # same parcel_id as mi.wayne.parcels

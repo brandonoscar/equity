@@ -21,6 +21,9 @@ first_year: 2016
 uid: license
 doc_type: OTHER
 doc_type_raw: {field: license_status}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: license_status
 extra_pii: [address]
 parties: []
 parcel: {kind: pin, field: parcel_number, county_fips: "08031"}   # = co.statewide parcel_id

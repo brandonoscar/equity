@@ -24,6 +24,13 @@ uid: PermitNum
 doc_type: OTHER
 doc_type_raw: {field: PermitType}
 consideration: EstProjectCost
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: StatusCurrent
+  work_class: PermitWorkType
+  square_feet: AddedSqFt
+  units_added: NewHousingUnits
+  units_removed: RemovedHousingUnits
 extra_pii: [OriginalAddress, Description]
 parties:
   - {role: other, name: ContractorCompanyName, person_names: false}

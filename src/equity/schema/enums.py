@@ -433,6 +433,13 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "related_party_sale",
         "court_ordered_sale",
         "sale_in_lieu_of_foreclosure",
+        # V0042: what a permit, licence or registration says about the work or the units.
+        "permit_status",
+        "work_class",
+        "square_feet",
+        "dwelling_units",
+        "units_added",
+        "units_removed",
     ),
     # V0037: where a parcel's point came from (adapters/parcel_location.py).
     ("parcel_geometry", "location_method"): LOCATION_METHODS,

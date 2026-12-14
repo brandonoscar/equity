@@ -19,6 +19,11 @@ uid: Application
 doc_type: OTHER
 doc_type_raw: {field: Category}
 consideration: Valuation
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: Current_Status
+  square_feet: Project_Sq_Ft
+  dwelling_units: House_Count
 extra_pii: [Address]
 parties:
   - {role: other, name: Contractor, person_names: false}

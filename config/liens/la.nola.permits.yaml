@@ -19,6 +19,9 @@ first_year: 2012
 uid: numstring
 doc_type: OTHER
 doc_type_raw: {field: type}
+# what the source says about the work or the units, as instrument_fact rows (V0042)
+facts:
+  permit_status: currentstatus
 extra_pii: [address]
 parties:
   - {role: owner, name: owner}
