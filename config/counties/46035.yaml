@@ -1,0 +1,43 @@
+source_id: sd.davison.parcels
+state: SD
+# Davison County (Mitchell) parcels on the Planning & Development District III GIS server, which
+# hosts the county's web viewer (DAVISON_COUNTY_WEB_LAYERS1 MapServer layer 4 'PARCEL', linked
+# from the county's Property Information page; 11,896 rows on 2026-12-14, OWNERNAME blank on 832;
+# SALE_DATE runs to 2026-11-12, 2,184 rows with SALE_YEAR 2024-2026): owner, owner mailing
+# address, site address and the last recorded transfer.
+# PARCEL_ID ('06334-00100-001-00') repeats (11,690 distinct on 11,896 rows): the lowest OBJECTID
+# wins.
+# MAILING_ADDRESS is a care-of line ('C/O ...') instead of a street on 87 rows; 3 OWNERNAME
+# values carry 'C/O' text (both kept as published). DEEDHOLDER and CONTRACT_TO are blank on
+# every row; BUYER and SELLER (names on the sale) are not fetched.
+layer_url: https://gis.districtiii.org/server/rest/services/DAVISON_COUNTY_WEB_LAYERS1/MapServer/4
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "035"}
+# Book and page are joined 'BOOK-PAGE' and read back only when both are plain non-zero numbers.
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PARCEL_ID
+  owner1: OWNERNAME
+  mail_line1: MAILING_ADDRESS
+  mail_city: MAILING_CITY
+  mail_state: MAILING_STATE
+  mail_zip: MAILING_ZIP      # ZIP+4 'NNNNN-NNNN' gives the first five digits; Canadian postal codes give none
+  situs_line1: SITE_ADDRESS  # 7,900 rows; one '0 ' house number (kept as published); CITY / ZIP are blank
+  situs_state: {const: SD}
+  # The last transfer on the county's sales file: BOOK / PAGE recorded on FILING_DATE (a DateOnly
+  # field read as 'YYYY-MM-DD' text; SALE_DATE, epoch ms, is the sale date). Every row with a
+  # book has a filing date (9,842 / 9,845). The buyer matches OWNERNAME exactly on 5,600 of 9,844
+  # rows and on the first six letters on 8,764; on recent sales (2024-2026) 177 of 2,184 differ.
+  deed_ref: [BOOK, PAGE]
+  deed_date: FILING_DATE
+deed_date_min: "1900-01-02"   # 7 rows are dated before 1950, down to the 1900-01-01 blank
+deed_label: "last recorded transfer on the county sales file (BOOK / PAGE, dated by FILING_DATE)"
+value_basis: "TOTAL_VALUE (full value, number) and the AG / NONAG / OWNER_OCC / SUB_TOTAL_VALUE strings are present, but the layer has no tax-year or assessment-year field (SALE_YEAR is the sale's year), so no values or tax_year are mapped and no assessment facts are emitted; OWNER_OCC_SUB_TOTAL_VALUE is an owner-occupied value, not a homestead flag, and is not mapped. FILING_DATE runs to 2026-12-29 on one row, later than the fetch date, and writes no instrument. No land-use or zoning fields. SALE_AMOUNT, REJECT (sales-ratio code), TRANSFER_FEE, LEGAL, school and fire districts and the building columns are not mapped."
+terms:
+  url: https://gis.districtiii.org/server/rest/services/DAVISON_COUNTY_WEB_LAYERS1/MapServer
+  summary: "Planning & Development District III (Yankton, SD) public ArcGIS Server map service hosting Davison County's web layers; the county's Property Information page (www.davisoncounty.org/property-information/) links the viewer gis.districtiii.org/DAVISON/ (research notes county_check13.md, entry 46035). Free, no login, token or fee. Service description and copyright text are empty (documentInfo Subject 'Davison County Web Viewer'); no data-sale or no-redistribution text found (read 2026-12-14). gis.districtiii.org/robots.txt and /llms.txt answer 404 (no rules); davisoncounty.org/robots.txt has only /wp-admin/ rules."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

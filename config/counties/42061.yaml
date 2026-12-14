@@ -1,0 +1,43 @@
+source_id: pa.huntingdon.parcels
+state: PA
+# Huntingdon County (PA) 'Property_Lines' hosted feature service on ArcGIS Online, layer 1
+# 'ParcelswithCAMA' (the county's own organization, behind its Tax Parcel Viewer; data last
+# edited 2026-12-07; 30,140 rows on 2026-12-14, Owner_Name blank on 252; SaleDate2 runs to
+# 2026-12-07, 4,033 rows on or after 2024-01-01): owner, site address, land use and the last
+# deed of record.
+# TAXIDNUM ('17-02-01.2') repeats (30,123 distinct on 30,140 rows): the lowest OBJECTID wins.
+# Owner_Addr (9,580 rows) is a second name line, but 13 of them are care-of text, and a care-of
+# line must never become an owner party, so it is not mapped as owner2.
+# The mailing address is not mapped: Owner_Ad_1..Owner_Ad_4 are lines whose last non-blank line
+# is 'CITY ST ZIP'. On most rows Owner_Ad_1 is the street and Owner_Ad_2 the city line, but
+# 1,529 rows run on to Owner_Ad_3 (743 to Owner_Ad_4): there Owner_Ad_1 is a care-of or company
+# line (1,174 rows carry 'C/O', 'ATTN' or '%' in it) and Owner_Ad_2 the street. No fixed field
+# split holds.
+layer_url: https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "061"}
+# Book and page are joined 'BOOK-PAGE' and read back only when both are plain non-zero numbers.
+# On recent rows the book is the recording year and the page the instrument number; 1980s
+# rows carry deed book and page numbers ('183'). Blank or '0' books (1,274 rows) and the older
+# lettered books ('T' / '7-538', 'E5', 'Z' / '6-121') get none.
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: TAXIDNUM    # 'DD-SS-PP' tax map number (PIN and Tax_Map are copies)
+  owner1: Owner_Name
+  situs_line1: Property_A    # no '0 ' house numbers (checked 2026-12-14); Property_C / Property_Z are blank
+  situs_state: {const: PA}
+  land_use_code: LANDUSE     # 'Resi', 'Seas', ...
+  land_use_desc: Property_3  # 'Residential', 'Seasonal Housing', ...
+  deed_ref: [Deed_Book, Deed_Page]
+  deed_date: {date_of: SaleDate2}
+deed_date_min: "1900-01-02"   # 1900-01-01 is the layer's blank date
+deed_label: "last deed of record (Deed_Book / Deed_Page; dated by SaleDate2, the last sale date)"
+value_basis: "Land_Value / Improvemen / Total_Valu (assessed values) and the county, township and school taxes are present, but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted (Homestead holds the year the exclusion took effect, also not mapped for want of an assessment row). The deed reference is written as an instrument dated by SaleDate2 (epoch ms): on rows sold since mid-2025 the book is the recording year (2026 on 1,243, 2025 on 895), and on 1980s sales it is a deed book in the 160-190 range, so book, page and date describe one transfer. Sale_Price, Sale_Date (text copy), Clean___Gr, Farmstead, City_Name (municipality) and the building columns are not mapped."
+terms:
+  url: https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer
+  summary: "Huntingdon County, Pennsylvania hosted feature service on ArcGIS Online (Property_Lines / ParcelswithCAMA, item abb19912..., the county's own organization behind its Tax Parcel Viewer app; the county site links the mapping department hub), public, free, no login, token or fee. No licenseInfo, description or copyright text on the item or layer (read 2026-12-14). A 2012-era public-records thread mentions a county 'GIS Data Sales page' and data license; the current county site has no such page and no fee schedule or license was found (research notes county_check11.md, entry 42061). Owner approved building from the layer 2026-12-14. services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

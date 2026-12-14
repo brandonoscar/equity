@@ -1,0 +1,33 @@
+source_id: ks.harvey.parcels
+state: KS
+# Harvey County (Newton, Halstead, Hesston) 'HV_Parcels_CRS2_view' hosted feature view on
+# ArcGIS Online, layer 0 (item c2a2baa849fb4a71b2fedb99bac06a3f; ThisExtrac and the layer's
+# lastEditDate are 2026-12-11; 19,369 rows on 2026-12-14, PriOwnerNa blank on 58): owner name and
+# property type.
+# PIDNO is the 16-digit Kansas PIN ('0941802024003000'); it repeats (19,362 distinct on 19,369 rows):
+# the lowest FID wins. IsHidden = 'TRUE' (53 rows) marks parcels whose owner the county
+# withholds: their owner and mailing columns are blank, so no owner is written for them.
+# The mailing address is not mapped: MailAddr1 is the street line on most rows but a care-of line
+# ('C/O', 'ATTN', '%') on 900, each with the street moved to MailAddr2; the adapter cannot drop
+# the care-of line, so on those rows the address would start with the care-of name (as in
+# ks.geary.parcels and ks.leavenworth.parcels). MailCitySt alone would give unrelated owners one
+# address.
+# SitusAddre ('LINE, CITY, KS  ZIP') is not mapped: 3,849 rows start with a '0' or '00' house
+# number placeholder or with no line at all, and a one-string field cannot drop it.
+layer_url: https://services2.arcgis.com/NYSVwQ7Ci1T1U8La/arcgis/rest/services/HV_Parcels_CRS2_view/FeatureServer/0
+order_by: FID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "079"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PIDNO       # Kansas PIN, 16 digits; PropNum / PropertyNu are the dashed form with the county number, TaxID and QuickRefID ('R9772') not mapped
+  owner1: PriOwnerNa     # all owners in one string: 'LAST, FIRST M & FIRST LAST; TRUST'
+  land_use_desc: PropertyTy   # 'Residential', 'Agricultural Use', 'Farm Homesite', 'Exempt' ...
+value_basis: "FLV / FBV / FTV (final land, building and total value) and PRIOR_FV are present but the layer has no tax-year field (ThisExtrac is the extract date), so no values or tax_year are mapped and no assessment facts are emitted. ZONE is not mapped: 'IA' fills 11,682 of 19,369 rows next to county zoning codes ('A-1', 'R-1'), so it does not read as one zoning district per parcel. No deed or homestead fields. MailAddr1-3 / MailCitySt and SitusAddre are not mapped (see the header). TaxingUn_1, Neighborho, legal description, subdivision and section/township/range are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c2a2baa849fb4a71b2fedb99bac06a3f
+  summary: "Harvey County, Kansas hosted feature view on ArcGIS Online (HV_Parcels_CRS2_view), public, free, no login, token or fee. Item licenseInfo (verbatim, research notes county_check11.md, entry 20079): 'Data subject to Harvey County GIS data disclaimer. Harvey County makes every effort to publish the most current and accurate information possible; any conclusions drawn from such information are the sole responsibility of the user.' The layer has no description or copyright text (read 2026-12-14). www.harveycounty.com/robots.txt and harveycounty.com/robots.txt answered HTTP 522 (Cloudflare), treated as disallow-all: no request was sent to harveycounty.com, so the county website's own terms could not be read. Owner approved building from the ArcGIS Online layer 2026-12-14. Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

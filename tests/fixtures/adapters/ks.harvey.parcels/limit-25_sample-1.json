@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "FID": 1,
+   "PIDNO": "0941802024003000",
+   "PriOwnerNa": "TESTOWNER B533CC INC",
+   "PropertyTy": "Exempt"
+  },
+  {
+   "FID": 2,
+   "PIDNO": "0941802002003000",
+   "PriOwnerNa": "TESTOWNER FB73C9",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 3,
+   "PIDNO": "0941802002002000",
+   "PriOwnerNa": "TESTOWNER 58CA3A",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 4,
+   "PIDNO": "0941802002004000",
+   "PriOwnerNa": "TESTOWNER 6F7BB3",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 5,
+   "PIDNO": "0941802002005000",
+   "PriOwnerNa": "TESTOWNER 202F76",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 6,
+   "PIDNO": "0941802002006000",
+   "PriOwnerNa": "TESTOWNER 107E55",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 7,
+   "PIDNO": "0941802024024000",
+   "PriOwnerNa": "TESTOWNER 96D27E",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 8,
+   "PIDNO": "0941802002020000",
+   "PriOwnerNa": "TESTOWNER 85BF76",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 9,
+   "PIDNO": "0941802002021000",
+   "PriOwnerNa": "TESTOWNER 9C55F3",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 10,
+   "PIDNO": "0941802024023000",
+   "PriOwnerNa": "TESTOWNER 6ECA92",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 11,
+   "PIDNO": "0941802002019000",
+   "PriOwnerNa": "TESTOWNER DE679F",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 12,
+   "PIDNO": "0941802002023000",
+   "PriOwnerNa": "TESTOWNER 09AA2F",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 13,
+   "PIDNO": "0941802002024000",
+   "PriOwnerNa": "TESTOWNER 788461",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 14,
+   "PIDNO": "0941802003001000",
+   "PriOwnerNa": "TESTOWNER A6271E",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 15,
+   "PIDNO": "0941802003002000",
+   "PriOwnerNa": "TESTOWNER 47C71E INC",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 16,
+   "PIDNO": "0941802002022000",
+   "PriOwnerNa": "TESTOWNER C9C603",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 17,
+   "PIDNO": "0941802006007000",
+   "PriOwnerNa": "TESTOWNER 25D10E",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 18,
+   "PIDNO": "0941802006006000",
+   "PriOwnerNa": "TESTOWNER CE0396",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 19,
+   "PIDNO": "0941802006005000",
+   "PriOwnerNa": "TESTOWNER 1B879D",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 20,
+   "PIDNO": "0941802006004000",
+   "PriOwnerNa": "TESTOWNER C0FEFE",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 21,
+   "PIDNO": "0941802006003000",
+   "PriOwnerNa": "TESTOWNER 67BE12",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 22,
+   "PIDNO": "0941802006002000",
+   "PriOwnerNa": "TESTOWNER 600986",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 23,
+   "PIDNO": "0941802006001000",
+   "PriOwnerNa": "TESTOWNER C9F08C",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 24,
+   "PIDNO": "0941802024022000",
+   "PriOwnerNa": "TESTOWNER 11D8D8",
+   "PropertyTy": "Residential"
+  },
+  {
+   "FID": 25,
+   "PIDNO": "0941802002018000",
+   "PriOwnerNa": "TESTOWNER BF4A4C",
+   "PropertyTy": "Residential"
+  }
+ ],
+ "layer": "https://services2.arcgis.com/NYSVwQ7Ci1T1U8La/arcgis/rest/services/HV_Parcels_CRS2_view/FeatureServer/0",
+ "where": "1=1"
+}

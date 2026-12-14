@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "Deed_Book": "67",
+   "Deed_Page": "23",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956715,
+   "Owner_Name": "TESTOWNER DBD098 INC",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER C7A5C1",
+   "SaleDate2": null,
+   "TAXIDNUM": "17-02-01.2"
+  },
+  {
+   "Deed_Book": "64",
+   "Deed_Page": "445",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956716,
+   "Owner_Name": "TESTOWNER CB7559",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER F4C541",
+   "SaleDate2": null,
+   "TAXIDNUM": "28-01-26.1"
+  },
+  {
+   "Deed_Book": "74",
+   "Deed_Page": "357",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956717,
+   "Owner_Name": "TESTOWNER A859EA",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 241705",
+   "SaleDate2": null,
+   "TAXIDNUM": "52-07-05.3"
+  },
+  {
+   "Deed_Book": "60",
+   "Deed_Page": "162",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956718,
+   "Owner_Name": "TESTOWNER 33A7C0",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 96D01B",
+   "SaleDate2": null,
+   "TAXIDNUM": "14-14-09"
+  },
+  {
+   "Deed_Book": "19",
+   "Deed_Page": "103",
+   "LANDUSE": "Seas",
+   "OBJECTID": 14956719,
+   "Owner_Name": "TESTOWNER 3A72A8",
+   "Property_3": "Seasonal Housing",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "14-10-01"
+  },
+  {
+   "Deed_Book": "T",
+   "Deed_Page": "7-538",
+   "LANDUSE": "Seas",
+   "OBJECTID": 14956720,
+   "Owner_Name": "TESTOWNER BE8305",
+   "Property_3": "Seasonal Housing",
+   "Property_A": "TESTOWNER E0900E",
+   "SaleDate2": null,
+   "TAXIDNUM": "22-08-03"
+  },
+  {
+   "Deed_Book": "E5",
+   "Deed_Page": "595",
+   "LANDUSE": "Agri",
+   "OBJECTID": 14956721,
+   "Owner_Name": "TESTOWNER 0E06BA",
+   "Property_3": "Agriculture",
+   "Property_A": "TESTOWNER FBC62A",
+   "SaleDate2": null,
+   "TAXIDNUM": "22-08-05"
+  },
+  {
+   "Deed_Book": "Z",
+   "Deed_Page": "6-121",
+   "LANDUSE": "Seas",
+   "OBJECTID": 14956722,
+   "Owner_Name": "TESTOWNER E7A692",
+   "Property_3": "Seasonal Housing",
+   "Property_A": "TESTOWNER B7D100",
+   "SaleDate2": null,
+   "TAXIDNUM": "22-13-03"
+  },
+  {
+   "Deed_Book": "53",
+   "Deed_Page": "446",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956723,
+   "Owner_Name": "TESTOWNER 92683A",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 5102A7",
+   "SaleDate2": null,
+   "TAXIDNUM": "25-05-14"
+  },
+  {
+   "Deed_Book": " ",
+   "Deed_Page": " ",
+   "LANDUSE": "Vaca",
+   "OBJECTID": 14956724,
+   "Owner_Name": " ",
+   "Property_3": " ",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "25-05-08"
+  },
+  {
+   "Deed_Book": "384",
+   "Deed_Page": "750",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956725,
+   "Owner_Name": "TESTOWNER 8805C5",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 2786BC",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-10-31"
+  },
+  {
+   "Deed_Book": "F",
+   "Deed_Page": "8-595",
+   "LANDUSE": "Vaca",
+   "OBJECTID": 14956726,
+   "Owner_Name": "TESTOWNER 1804C4 CO",
+   "Property_3": "Vacant Lot",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-12-49"
+  },
+  {
+   "Deed_Book": "T",
+   "Deed_Page": "7-218",
+   "LANDUSE": "Vaca",
+   "OBJECTID": 14956727,
+   "Owner_Name": "TESTOWNER A00EDB CORP",
+   "Property_3": "Vacant Land",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-12-54"
+  },
+  {
+   "Deed_Book": "60",
+   "Deed_Page": "395",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956728,
+   "Owner_Name": "TESTOWNER 8DA61E",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER B1FA18",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-12-19"
+  },
+  {
+   "Deed_Book": "375",
+   "Deed_Page": "30",
+   "LANDUSE": "Vaca",
+   "OBJECTID": 14956729,
+   "Owner_Name": "TESTOWNER 8A00D0",
+   "Property_3": "Vacant Land",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "04-07-02"
+  },
+  {
+   "Deed_Book": "83",
+   "Deed_Page": "403",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956730,
+   "Owner_Name": "TESTOWNER E9B2D3",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER C6705D",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-05-32.1"
+  },
+  {
+   "Deed_Book": "12",
+   "Deed_Page": "18",
+   "LANDUSE": "Agri",
+   "OBJECTID": 14956731,
+   "Owner_Name": "TESTOWNER 446F26",
+   "Property_3": "Agriculture",
+   "Property_A": "TESTOWNER 2DE6DB",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-03-03"
+  },
+  {
+   "Deed_Book": "Z",
+   "Deed_Page": "7-105",
+   "LANDUSE": "Seas",
+   "OBJECTID": 14956732,
+   "Owner_Name": "TESTOWNER 886A1C",
+   "Property_3": "Seasonal Housing",
+   "Property_A": "TESTOWNER 1995A7",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-05-11"
+  },
+  {
+   "Deed_Book": "85",
+   "Deed_Page": "606",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956733,
+   "Owner_Name": "TESTOWNER 4E501B",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 181D8D",
+   "SaleDate2": null,
+   "TAXIDNUM": "34-08-47.2"
+  },
+  {
+   "Deed_Book": "84",
+   "Deed_Page": "54",
+   "LANDUSE": "Agri",
+   "OBJECTID": 14956734,
+   "Owner_Name": "TESTOWNER ED29DC",
+   "Property_3": "Agriculture",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "36-01-04.1"
+  },
+  {
+   "Deed_Book": "59",
+   "Deed_Page": "67",
+   "LANDUSE": "Vaca",
+   "OBJECTID": 14956735,
+   "Owner_Name": "TESTOWNER C50519",
+   "Property_3": "Vacant Land",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "23-02-07"
+  },
+  {
+   "Deed_Book": "47",
+   "Deed_Page": "340",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956736,
+   "Owner_Name": "TESTOWNER 7A8D53",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER BE7B82",
+   "SaleDate2": null,
+   "TAXIDNUM": "23-05-15"
+  },
+  {
+   "Deed_Book": "79",
+   "Deed_Page": "358",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956737,
+   "Owner_Name": "TESTOWNER A06F70",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 202790",
+   "SaleDate2": null,
+   "TAXIDNUM": "38-08-23.1"
+  },
+  {
+   "Deed_Book": "64",
+   "Deed_Page": "395",
+   "LANDUSE": "Resi",
+   "OBJECTID": 14956738,
+   "Owner_Name": "TESTOWNER 3E9EB3",
+   "Property_3": "Residential",
+   "Property_A": "TESTOWNER 94FC1F",
+   "SaleDate2": null,
+   "TAXIDNUM": "51-11-71"
+  },
+  {
+   "Deed_Book": "30",
+   "Deed_Page": "553",
+   "LANDUSE": "Vaca",
+   "OBJECTID": 14956739,
+   "Owner_Name": "TESTOWNER E94F5C CO",
+   "Property_3": "Vacant Lot",
+   "Property_A": " ",
+   "SaleDate2": null,
+   "TAXIDNUM": "51-08-05"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/liWtJPxLI3mlx8pH/arcgis/rest/services/Property_Lines/FeatureServer/1",
+ "where": "1=1"
+}

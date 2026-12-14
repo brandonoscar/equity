@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "PIN": "003-019-30-0-30-03-004.00-0",
+   "PartyName": "TESTOWNER 5254E2",
+   "SitusAddress": "725 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 2,
+   "PIN": "003-019-30-0-30-02-012.00-0",
+   "PartyName": "TESTOWNER 448A47 LLC",
+   "SitusAddress": "5434 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 3,
+   "PIN": "003-019-30-0-30-02-014.00-0",
+   "PartyName": "TESTOWNER D77EAE",
+   "SitusAddress": "6329 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 4,
+   "PIN": "003-019-30-0-30-02-015.00-0",
+   "PartyName": "TESTOWNER C427D0",
+   "SitusAddress": "1093 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 5,
+   "PIN": "003-019-30-0-30-02-016.00-0",
+   "PartyName": "TESTOWNER 4399E1",
+   "SitusAddress": "3228 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 6,
+   "PIN": "003-019-30-0-30-02-017.00-0",
+   "PartyName": "TESTOWNER 97FEC8",
+   "SitusAddress": "7742 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 7,
+   "PIN": "003-019-30-0-30-02-019.00-0",
+   "PartyName": "TESTOWNER 78B99E",
+   "SitusAddress": "5384 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 8,
+   "PIN": "003-019-30-0-30-02-022.00-0",
+   "PartyName": "TESTOWNER 055D6B",
+   "SitusAddress": "1806 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 9,
+   "PIN": "003-019-30-0-30-02-026.00-0",
+   "PartyName": "TESTOWNER 6E6E20",
+   "SitusAddress": "1310 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 10,
+   "PIN": "003-019-31-0-20-03-002.00-0",
+   "PartyName": "TESTOWNER EE6827",
+   "SitusAddress": "8436 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 11,
+   "PIN": "003-019-31-0-20-03-004.00-0",
+   "PartyName": "TESTOWNER A50998",
+   "SitusAddress": "5018 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 12,
+   "PIN": "003-019-31-0-20-04-002.00-0",
+   "PartyName": "TESTOWNER 4DBC2D",
+   "SitusAddress": "7101 TEST ST",
+   "fpropclass": "E"
+  },
+  {
+   "OBJECTID": 13,
+   "PIN": "003-019-31-0-20-04-007.00-0",
+   "PartyName": "TESTOWNER FCEA84",
+   "SitusAddress": "4255 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 14,
+   "PIN": "003-019-31-0-20-04-005.00-0",
+   "PartyName": "TESTOWNER 747C61",
+   "SitusAddress": "3899 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 15,
+   "PIN": "003-019-31-0-20-04-003.00-0",
+   "PartyName": "TESTOWNER 0EB8A6",
+   "SitusAddress": "4471 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 16,
+   "PIN": "003-019-31-0-20-03-006.00-0",
+   "PartyName": "TESTOWNER F80FC7",
+   "SitusAddress": "7960 TEST ST",
+   "fpropclass": "R"
+  },
+  {
+   "OBJECTID": 17,
+   "PIN": "003-019-31-0-20-03-007.00-0",
+   "PartyName": "TESTOWNER DAB013",
+   "SitusAddress": "8831 TEST ST",
+   "fpropclass": "E"
+  },
+  {
+   "OBJECTID": 18,
+   "PIN": "003-015-21-0-00-00-003.00-0",
+   "PartyName": "TESTOWNER 0C5C51 LLC",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  },
+  {
+   "OBJECTID": 19,
+   "PIN": "003-015-21-0-00-00-005.00-0",
+   "PartyName": "TESTOWNER 7CCD7B",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  },
+  {
+   "OBJECTID": 20,
+   "PIN": "003-015-22-0-00-00-002.00-0",
+   "PartyName": "TESTOWNER F19CBC",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "E"
+  },
+  {
+   "OBJECTID": 21,
+   "PIN": "003-014-17-1-00-00-006.00-0",
+   "PartyName": "TESTOWNER 0C5C51 LLC",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  },
+  {
+   "OBJECTID": 22,
+   "PIN": "003-014-20-1-00-00-001.00-0",
+   "PartyName": "TESTOWNER 0C5C51 LLC",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  },
+  {
+   "OBJECTID": 23,
+   "PIN": "003-014-20-1-00-00-005.00-0",
+   "PartyName": "TESTOWNER 7CCD7B",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  },
+  {
+   "OBJECTID": 24,
+   "PIN": "003-014-17-1-00-00-001.00-0",
+   "PartyName": "TESTOWNER 11AC1C",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  },
+  {
+   "OBJECTID": 25,
+   "PIN": "003-014-17-1-00-00-004.00-0",
+   "PartyName": "TESTOWNER 6B22AD",
+   "SitusAddress": "5806 TEST ST",
+   "fpropclass": "A"
+  }
+ ],
+ "layer": "https://services3.arcgis.com/gP4crPvPyCTHFhOo/arcgis/rest/services/PCL_261207/FeatureServer/5",
+ "where": "1=1"
+}

@@ -1,0 +1,39 @@
+source_id: al.colbert.parcels
+state: AL
+# Colbert County (AL) Revenue Commissioner tax parcels joined to the CAMA roll, as published by
+# its mapping contractor KCS (al20portal.kcsgis.com, service folder 'Internal', service
+# Colbert_Parcels FeatureServer layer 1 'SVW_PARCEL_CAMA_Export'; 43,384 rows on 2026-12-14,
+# Owner blank on 139; DeedRecorded counts 2024 = 2,215, 2025 = 2,914, 2026 = 2,834): owner,
+# owner mailing address and the last deed book/page.
+# PARCEL_NO ('0209290000002000') repeats (42,562 distinct; 8 rows have none and are skipped):
+# the lowest OBJECTID wins.
+# MailAdd2 is not mapped: on 188 of its 1,574 rows it is a care-of line ('C/O ...') under the
+# street, and the adapter would append the care-of name to the street line; the rest are units
+# ('# 12') or second street lines. MailAdd3 is blank on every row. 4 Owner values carry 'C/O'
+# text (kept as published).
+layer_url: https://al20portal.kcsgis.com/al20server/rest/services/Internal/Colbert_Parcels/FeatureServer/1
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "033"}
+# Book and page are joined 'BOOK-PAGE' and read back only when both are plain non-zero numbers.
+# On recent rows the book is the recording year and the page the instrument number ('2025' /
+# '14875'; books '2015'-'2026' are the most common values); older rows carry deed book and page
+# numbers ('212' / '414'). Blank or '0' books (1,486 rows) and the 72 rows with a book but no
+# page get no reference.
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PARCEL_NO   # 16-digit Alabama parcel number; PARCELID is the same digits, PIN / acctNum the roll's account keys
+  owner1: Owner
+  mail_line1: MailAdd1
+  mail_city: MailCity
+  mail_state: MailState
+  mail_zip: MailZip1
+  deed_ref: [DeedBook, DeedPage]
+value_basis: "TTV (total appraised value), TAV (assessed value), CLandValue / CImpValue are present, but the only year field is TaxYearDue (2027 on 42,713 rows, 2028 on 532), which does not say which roll year the values belong to (Alabama lien date is Oct 1), so no values or tax_year are mapped and no assessment facts are emitted; the homestead code in exemption ('H4') has no assessment row to carry it. DeedRecorded is not mapped (it runs from before 1950 to a mistyped 3020-05-06), so the deed reference goes on owner rows only, with no dated instrument. PreviousOwner, TotalTaxDue and MailAdd2 / MailAdd3 are not mapped. PropertyClass and ZoningCode are blank on every row. The site address (SitusAddNumber + SitusAddName) is not mapped: SitusAddNumber is 0 on 17,575 rows with no street name and on 281 rows that have one, which would put a false house number ('0') on the line (as in al.marshall.parcels)."
+terms:
+  url: https://al20portal.kcsgis.com/al20server/rest/services/Internal/Colbert_Parcels/FeatureServer
+  summary: "Colbert County (AL) Revenue Commissioner tax-parcel feature service on the county's ArcGIS Server hosted by its mapping contractor KCS (al20portal.kcsgis.com; copyrightText 'KCS'), public, no login, token or fee. The service sits in a folder named 'Internal' (the 'Mapping' folder needs a token); owner approved building from it 2026-12-14 despite the folder name (research notes county_check11.md, entry 01033). No license, use-constraint or disclaimer text in the service or layer metadata (read 2026-12-14); no resale, redistribution or mailing-list clause found. al20portal.kcsgis.com/robots.txt and /llms.txt answer 404 (no rules). The vendor's public viewer host isv.kcsgis.com disallows ClaudeBot in robots.txt and is never requested."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

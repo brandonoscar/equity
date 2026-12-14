@@ -2261,7 +2261,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.mercer.parcels", "pa.montgomery.parcels", "pa.philadelphia.parcels",
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
                       "pa.luzerne.parcels", "pa.northampton.parcels",
-                      "pa.lebanon.parcels", "pa.pike.parcels"],
+                      "pa.lebanon.parcels", "pa.pike.parcels", "pa.huntingdon.parcels"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2388,7 +2388,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "al.montgomery.parcels", "al.morgan.parcels", "al.talladega.parcels",
                       "al.tuscaloosa.parcels", "al.baldwin.parcels", "al.elmore.parcels",
                       "al.etowah.parcels", "al.calhoun.parcels", "al.limestone.parcels",
-                      "al.st_clair.parcels"],
+                      "al.st_clair.parcels", "al.colbert.parcels"],
            "deeds": ["al.houston.last_deed", "al.lauderdale.last_deed", "al.madison.last_deed"]},
     "AZ-COUNTIES": {"debtors": ["az.coconino.tax_liens", "az.navajo.back_tax_auction",
                                 "az.yavapai.tax_sale"],
@@ -2439,7 +2439,8 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["ks.butler.parcels", "ks.douglas.parcels", "ks.sedgwick.parcels",
                       "ks.shawnee.parcels", "ks.wyandotte.parcels", "ks.leavenworth.parcels",
                       "ks.geary.parcels", "ks.mcpherson.parcels", "ks.pottawatomie.parcels",
-                      "ks.ford.parcels", "ks.crawford.parcels"]},
+                      "ks.ford.parcels", "ks.crawford.parcels", "ks.harvey.parcels",
+                      "ks.atchison.parcels"]},
     # Louisville's delinquent bills and its circuit court commissioner sales (upcoming and
     # past) meet owners in the Northern Kentucky layers (no Jefferson owner layer).
     "KY": {"debtors": ["ky.louisville.code_final_orders", "ky.louisville.metro_foreclosures",
@@ -2496,7 +2497,7 @@ STATES: dict[str, dict[str, Any]] = {
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
                       "nm.grant.parcels", "nm.san_juan.parcels", "nm.sandoval.parcels",
-                      "nm.eddy.parcels", "nm.taos.parcels"]},
+                      "nm.eddy.parcels", "nm.taos.parcels", "nm.rio_arriba.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).
@@ -2524,12 +2525,13 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.spartanburg.parcels", "sc.york.parcels", "sc.beaufort.parcels",
                       "sc.berkeley.parcels", "sc.dorchester.parcels", "sc.pickens.parcels",
                       "sc.sumter.parcels", "sc.oconee.parcels", "sc.orangeburg.parcels",
-                      "sc.laurens.parcels"],
+                      "sc.laurens.parcels", "sc.darlington.parcels"],
            "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,
            "owners": ["sd.beadle.parcels", "sd.codington.parcels", "sd.lincoln.parcels",
-                      "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels"]},
+                      "sd.miner.parcels", "sd.minnehaha.parcels", "sd.pennington.parcels",
+                      "sd.davison.parcels"]},
     "TN": {"debtors": ["tn.hamilton.delinquent_taxes", "tn.hamilton.personal_property_taxes"],
            "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,

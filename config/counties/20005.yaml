@@ -1,0 +1,37 @@
+source_id: ks.atchison.parcels
+state: KS
+# Atchison County KS 'PCL_261207' hosted feature service on ArcGIS Online, layer 5 'Parcels'
+# (the county's own organization; the data behind its 'Parcel Ownership' web map, item
+# b9a6cee6cdcd447c8c67021c428a43d3, linked from the county Maps page; data last edited
+# 2026-12-07; 9,879 rows on 2026-12-14, PartyName blank on 2): owner name, site address and
+# property class.
+# DATE-STAMPED SERVICE: '261207' is the snapshot date (2026-12-07). The county is likely to
+# publish each refresh under a new service name and retire this one; when this URL stops
+# answering, find the current service through the web map above and update layer_url.
+# PIN is the dashed Kansas PIN with the county number ('003-019-30-0-30-03-004.00-0'); it repeats
+# (9,873 distinct on 9,879 rows): the lowest OBJECTID wins.
+# PartyAddress is not mapped: it is one string laid out 'LINE<newline>CITY, ST ZIP' (252 rows
+# carry care-of text, 'C/O', 'ATTN' or '%'). Without the 'LINE, CITY, ST ZIP' commas the adapter
+# keeps it whole as the street line, and on care-of rows that line would start with the care-of
+# name (as in ks.geary.parcels).
+layer_url: https://services3.arcgis.com/gP4crPvPyCTHFhOo/arcgis/rest/services/PCL_261207/FeatureServer/5
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "005"}
+use_restrictions: [no_mailing_list, no_resale]
+fields:
+  parcel_id: PIN         # QuickRefID ('R110') not mapped
+  owner1: PartyName      # all owners in one string
+  # 'LINE, CITY, KS ZIP', split by the adapter. 2 of 9,877 rows start with a '0' house number,
+  # a blank or a comma (kept as published). The parts (StreetNumber is a double, '102.0') are
+  # not used.
+  situs_full: SitusAddress
+  land_use_code: fpropclass   # 'R', 'A', 'F', 'V', 'E', 'C', 'U' ...
+value_basis: "RP_AprLand / RP_AprBldg / RP_AprTot (real property appraised land, building and total) are present but the layer has no tax-year field, so no values or tax_year are mapped and no assessment facts are emitted. No deed, zoning or homestead fields (the service's CDU_Sales layer was not used). PartyAddress is not mapped (see the header). TaxUnitGroupCode, SchoolTaxingUnits, NbhdCode, legal description and section/township/range are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b9a6cee6cdcd447c8c67021c428a43d3
+  summary: "Atchison County, Kansas hosted feature service on ArcGIS Online (PCL_261207, the county's own organization; web map 'Parcel Ownership' linked from www.atchisoncountyks.org/241/Maps), public, free, no login, token or fee. The item has no licenseInfo or accessInformation text, and no data-sale, mailing-list, K.S.A. 45-230 or redistribution wording was found on the county Appraiser or Maps pages (research notes county_check14.md, entry 20005; read 2026-12-14). Kansas K.S.A. 45-230 bars using names and addresses from public records to sell or offer property or services: recorded as no_mailing_list and no_resale. services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); www.atchisoncountyks.org/robots.txt allows us with Crawl-delay 10."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

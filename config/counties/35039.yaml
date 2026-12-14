@@ -1,0 +1,41 @@
+source_id: nm.rio_arriba.parcels
+state: NM
+# Rio Arriba County (NM) 'RAC_Parcels_2026' hosted feature service on ArcGIS Online, layer 0
+# (the county's own AGOL organization; data last edited 2026-12-08; 35,015 rows on 2026-12-14):
+# owner, owner mailing address, situs address parts and the deed book/page.
+# The layer joins the assessor's accounts to the parcel shapes: 758 shapes have no account
+# (PARCELNB and NAME both blank) and are skipped. Several accounts can sit on one parcel
+# (33,313 distinct PARCELNB on 34,257 account rows): the lowest OBJECTID wins.
+# CAREOF (1,434 rows) is a care-of line: never an owner, not fetched. ADDRESS1 / ADDRESS2 are the
+# two street lines (ADDRESS2 alone on 1,821 rows, both on 462, where the first is sometimes a
+# name or attention line; 9 rows carry 'C/O' or 'ATTN' text in a street line; kept as published).
+# NAMETYPE and ACCTTYPE are blank on every row.
+layer_url: https://services6.arcgis.com/6gDz3aQl2Pya7uIo/arcgis/rest/services/RAC_Parcels_2026/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "039"}
+# BOOK is a double ('541.0') and PAGE text ('3404'): joined 'BOOK-PAGE' and read back only when
+# both are plain non-zero numbers (19,334 rows have a book).
+deed_ref_pattern: '^(?P<book>0*[1-9]\d*)(?:\.0+)?-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PARCELNB    # 13-digit uniform parcel code ('1008164384296'); UPC is the dashed form, CODE a copy
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE      # double: 'NNNNN.0' gives the five digits
+  # Situs parts; STREETNO is never '0' (checked 2026-12-14), STREETNAME filled on 15,007 rows.
+  situs_line1: [STREETNO, DIRECTION, STREETNAME, DESIGNATION, DIRECTIONSUFFIX]
+  situs_city: LOCCITY
+  situs_state: {const: NM}
+  situs_zip: ZIPCODE1
+  deed_ref: [BOOK, PAGE]   # 541.0 + '3404' -> '541.0-3404' -> book 541, page 3404
+value_basis: "The layer has no value, tax-year, homestead, land-use or zoning fields, so no assessment facts are emitted. BOOK / PAGE carry no recording date, so no instrument is written; they go on owner rows only. CAREOF, BUSINESSNAME, ACCOUNTNO, MAPNO, BLOCK / LOT, UNITNUMBER and the edit fields (DATE_EDTED, INITIALS, NOTES) are not mapped."
+terms:
+  url: https://services6.arcgis.com/6gDz3aQl2Pya7uIo/arcgis/rest/services/RAC_Parcels_2026/FeatureServer
+  summary: "Rio Arriba County, New Mexico hosted feature service on ArcGIS Online (RAC_Parcels_2026, the county's own organization), public, free, no login, token or fee. The county's own items carry no license, use-constraint or copyright text, and the layer has no description or copyright text (read 2026-12-14; research notes county_check12.md, entry 35039). owner approved 2026-12-14; county website answers a bot block, layer is on ArcGIS Online: www.rio-arriba.org answers an Akamai 'Access Denied' page, so the county website's own terms could not be read, and no request was sent to the county website while building this config. services6.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
