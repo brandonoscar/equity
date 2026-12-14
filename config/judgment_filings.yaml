@@ -16,11 +16,13 @@
 # Satisfactions and releases are not listed: no index here cites the judgment a SAT or REL
 # document ends (SAT and REL also cover mortgages), so they cannot be tied to one filing.
 #
-# TODO(Brandon): confirm the kinds. In particular:
-#  - Florida "JUDGMENT" / "JUD" / "COURT JUDGMENT" / "CIVIL JUDGMENT" are certified_copy, as
-#    in config/courts_state/fl.citrus.civil.yaml (a clerk records a judgment in Official
-#    Records from a certified copy; Fla. Stat. 55.10(1) makes it a lien only with the
-#    creditor's address on it, which is not checked). The index itself says only JUDGMENT.
+# Florida "JUDGMENT" / "JUD" / "COURT JUDGMENT" / "CIVIL JUDGMENT" are certified_copy (owner
+# confirmed 2026-12-14, as in config/courts_state/fl.citrus.civil.yaml): a clerk records a
+# judgment in Official Records from a certified copy. The index itself says only JUDGMENT.
+# Fla. Stat. 55.10(1) makes it a lien only with the creditor's address on it, which is not
+# checked; no lien is claimed.
+#
+# TODO(Brandon): confirm the kinds still left out:
 #  - Not listed until a kind is confirmed: Utah (J, J LN, J DEF, JD, AF J, F J; a lien needs
 #    a judgment information statement too, Utah Code 78B-5-201), Kentucky Fayette (JUDGEMENT
 #    LIEN, a judgment lien notice in the lis pendens book, KRS 426.720), Erie's judgment codes
