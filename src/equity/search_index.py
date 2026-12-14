@@ -55,7 +55,7 @@ import yaml
 from equity import legal_desc
 from equity.matching import citations
 from equity.matching.resolve import DEBT_KINDS, STOP
-from equity.matching.review import WORDS
+from equity.matching.review import street_macro
 
 DEFAULT_DB = Path("data/search_index.duckdb")
 STORAGE_VERSION = "v1.5.0"
@@ -666,15 +666,9 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
                 '[^A-Z0-9]+', ' ', 'g')), ' '),
             lambda w: length(w) >= 1 AND w NOT IN ({stop})))), ' ');
     """)
-    # The matcher's street_norm (equity.matching.review.street_macro), as a TEMP macro so a
-    # read-only catalog can use it too.
-    pairs = ", ".join(f"'{k}': '{v}'" for k, v in sorted(WORDS.items()))
-    con.execute(f"""
-        CREATE OR REPLACE {kind} street_norm(s) AS array_to_string(list_transform(
-            list_filter(string_split(trim(regexp_replace(upper(coalesce(s, '')),
-                '[^A-Z0-9 ]+', ' ', 'g')), ' '), lambda w: w <> ''),
-            lambda w: coalesce(MAP {{{pairs}}}[w], w)), ' ');
-    """)
+    # The matcher's own street_norm (and po_box, house_no), not a copy: a copy fell behind it
+    # once (no ordinal or PO box rules). A TEMP macro on a read-only catalog.
+    street_macro(con, temp=read_only)
     con.execute(f"""
         -- American Soundex (first letter + 3 digits; H and W do not separate equal codes).
         CREATE OR REPLACE {kind} sx_codes(sx_w) AS list_transform(string_split(sx_w, ''),
@@ -2115,6 +2109,19 @@ def store_leads(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: None,
     con.execute("CHECKPOINT")
 
 
+def restandardize_streets(con: duckdb.DuckDBPyConnection) -> int:
+    """Recompute addresses.street_key where today's street_norm spells the street another
+    way (after a change to the matcher's rules, e.g. 88TH ST = 88 ST), so address search and
+    the leads' same-address check key the stored rows as they key a query. Only changed rows
+    are written. Returns how many."""
+    row = con.execute(
+        "UPDATE addresses SET street_key = street_norm(line1) "
+        "WHERE street_key IS DISTINCT FROM street_norm(line1)"
+    ).fetchone()
+    con.execute("CHECKPOINT")
+    return int(row[0]) if row else 0
+
+
 def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -> None:
     """Rewrite the search tables sorted by their lookup keys, so DuckDB's per-block min/max
     skips almost everything on an exact name or word lookup. `only` re-sorts just those
@@ -2147,6 +2154,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "doc_parties":
                 build_doc_parties(con)
                 continue
+            if table == "street_keys":
+                print(f"{restandardize_streets(con):,} address street keys restandardized")
+                continue
             if table == "party_names":
                 build_party_names(con)
                 continue
@@ -2155,6 +2165,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
                 continue
             sort_table(con, table, keys[table], _sort_work(con))
         return
+    restandardize_streets(con)
     for table, key in SORT_KEYS:
         sort_table(con, table, key, _sort_work(con))
     # word_sounds keeps its primary key (INSERT OR IGNORE relies on it).

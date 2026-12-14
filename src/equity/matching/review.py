@@ -83,20 +83,23 @@ WORDS = {
 WORDS = {**pub28_words(), **WORDS}
 
 
-def street_macro(con: duckdb.DuckDBPyConnection) -> None:
+def street_macro(con: duckdb.DuckDBPyConnection, temp: bool = False) -> None:
+    """po_box, street_norm and house_no on con (temp: TEMP macros, for a read-only
+    database). The search index calls this too, so both compare addresses one way."""
     pairs = ", ".join(f"'{k}': '{v}'" for k, v in sorted(WORDS.items()))
+    kind = "TEMP MACRO" if temp else "MACRO"
     con.execute(f"""
         -- A post office box spelled one way: P.O. BOX 12, P O BOX 12, POST OFFICE BOX 12,
         -- POB 12 and BOX 12 are all PO BOX 12.
-        CREATE OR REPLACE MACRO po_box(s) AS regexp_replace(s,
+        CREATE OR REPLACE {kind} po_box(s) AS regexp_replace(s,
             '^\\s*(P\\s*O\\s*B(OX)?|POST\\s+OFFICE\\s+BOX|BOX)\\b\\s*', 'PO BOX ');
-        CREATE OR REPLACE MACRO street_norm(s) AS array_to_string(list_transform(
+        CREATE OR REPLACE {kind} street_norm(s) AS array_to_string(list_transform(
             list_filter(string_split(trim(po_box(regexp_replace(upper(coalesce(s, '')),
                 '[^A-Z0-9 ]+', ' ', 'g'))), ' '), lambda w: w <> ''),
             -- words one way (FIFTH -> 5TH), then a numbered street's ordinal dropped (5TH -> 5)
             lambda w: regexp_replace(coalesce(MAP {{{pairs}}}[w], w),
                                      '^([0-9]+)(ST|ND|RD|TH)$', '\\1')), ' ');
-        CREATE OR REPLACE MACRO house_no(s) AS regexp_extract(upper(coalesce(s, '')),
+        CREATE OR REPLACE {kind} house_no(s) AS regexp_extract(upper(coalesce(s, '')),
             '^\\s*([0-9]+[A-Z]?)\\b', 1);
     """)
 

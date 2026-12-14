@@ -686,6 +686,29 @@ def test_same_address_spelled_two_ways_grades_like_the_matcher(
     assert cat.execute("SELECT grade, grade_rule FROM leads").fetchall() == [("A", "name_address")]
 
 
+def test_index_street_norm_is_the_matchers(cat: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
+    """The index uses the matcher's street_norm itself (a copy once fell behind it), on a
+    writable and a read-only catalog, and restandardize_streets rekeys stored addresses."""
+    from equity.matching.review import street_macro
+    from equity.search_index import restandardize_streets
+
+    ref = duckdb.connect()
+    street_macro(ref)
+    samples = ["340 East 64th Street", "P.O. Box 12", "12 Fifth Avenue Apt 3", "16 JULIEANN COURT"]
+    want = [ref.execute("SELECT street_norm(?)", [s]).fetchone() for s in samples]
+    assert [cat.execute("SELECT street_norm(?)", [s]).fetchone() for s in samples] == want
+    assert want[0] == ("340 E 64 ST",) and want[1] == ("PO BOX 12",)
+    cat.execute("INSERT INTO addresses VALUES ('a7', '340 East 64th Street', 'NEW YORK', 'NY', "
+                "'10065', '340 E 64TH ST')")  # fmt: skip  # keyed by an older street_norm
+    assert restandardize_streets(cat) == 1
+    assert cat.execute("SELECT street_key FROM addresses WHERE address_id = 'a7'").fetchone() == (
+        "340 E 64 ST",)  # fmt: skip
+    assert restandardize_streets(cat) == 0
+    cat.close()
+    ro = connect(tmp_path / "c.duckdb", read_only=True)
+    assert [ro.execute("SELECT street_norm(?)", [s]).fetchone() for s in samples] == want
+
+
 def test_golden_harness_scores_cases(rich: duckdb.DuckDBPyConnection, tmp_path: Path) -> None:
     from equity.search_golden import load_cases, report, run
 
