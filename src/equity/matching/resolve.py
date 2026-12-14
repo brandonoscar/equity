@@ -2232,6 +2232,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "courts": FEDERAL_COURTS},
     # Indiana statewide owners plus Marion County's (Indianapolis) mailing addresses. Grant
     # and Morgan County sheriff sale lists name the judgment defendants and the judgment.
+    # The statewide sales disclosures are deeds (transfer badges); every run's deeds also
+    # name owners where the roll has none, so they are not listed again in record_owners.
     "IN": {"debtors": ["in.delaware.tax_sale", "in.delaware.tax_sale_results",
                        "in.st_joseph.tax_sale", "in.hammond.tax_sale_2027",
                        "in.vanderburgh.tax_sale_2026", "in.grant.sheriff_sales",
@@ -2240,8 +2242,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "in.vanderburgh.parcels", "in.lake.parcels"],
            "parcel_on_lien": True,
            "courts": FEDERAL_COURTS,
-           "deeds": ["in.st_joseph.transfer_history"],
-           "record_owners": ["in.dlgf.sales_disclosures"]},
+           "deeds": ["in.dlgf.sales_disclosures", "in.st_joseph.transfer_history"]},
     # DC: prior-year real property tax owed by the lot's owner (OTR extract, keyed by SSL).
     "DC": {"debtors": ["dc.otr.delinquent_taxes"], "owners": ["dc.statewide.parcels"],
            "parcel_on_lien": True, "registries": ["dc.dlcp.business"], "courts": FEDERAL_COURTS,
