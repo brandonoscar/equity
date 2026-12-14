@@ -1,0 +1,36 @@
+source_id: ky.mccracken.parcels
+state: KY
+# McCracken County KY parcels with PVA ownership (PVAParcels, layer 1 of the hosted feature
+# service of MAP GIS, the joint Paducah-McCracken County GIS agency, on ArcGIS Online; item
+# snippet 'Polygon layer for parcels with ownership provided from the McCracken County, KY PVA';
+# data last edited 2026-12-11; 35,369 rows on 2026-12-14, all but 16 with a NAME): owner, owner
+# mailing address, property location, PVA class and the deed book-page. A PVA record covering
+# several shapes repeats once per shape (PIDN differs on 814 rows; one PARCEL_ID has 119 rows,
+# same owner and deed): the lowest FID wins, so CLASS, which can differ between the shapes of
+# one record, comes from that row. ADDRESS1 / ADDRESS2 are the mailing lines (3 and 4 rows
+# start 'C/O' or 'ATTN'); there is no separate care-of or second-owner field.
+layer_url: https://services1.arcgis.com/xkOPDyh2DVxtFEGe/arcgis/rest/services/PVAParcels/FeatureServer/1
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "145"}
+fields:
+  parcel_id: PARCEL_ID   # '002-00-00-002' (MAP_1, the PVA map number, is the same)
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_line2: ADDRESS2
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIPCODE
+  situs_line1: LOCATION  # street line only ('1234 MAIN ST'); no site city or ZIP in the layer
+  situs_state: {const: KY}
+  land_use_code: CLASS   # 'RESIDENTIAL (10)', 'FARM (20)'
+  deed_ref: DEED         # '723-597' = book-page (1,657 blank; a few hold words and are skipped)
+deed_ref_pattern: "^(?P<book>\\d+)-(?P<page>\\d+)$"
+value_basis: "The layer has no value, zoning or homestead fields; no assessment facts are emitted. YEAR (2027 on every owned row on 2026-12-14) is the PVA roll year but is not mapped, since there are no values to date. DEED is the last deed book-page, written on the owner rows (no date, so no instrument)."
+terms:
+  url: https://services1.arcgis.com/xkOPDyh2DVxtFEGe/arcgis/rest/services/PVAParcels/FeatureServer
+  summary: "MAP GIS (Paducah-McCracken County joint GIS agency) hosted feature layer on ArcGIS Online, ownership from the McCracken County PVA; public, free, no login, token or fee. No description, copyright, license or use-constraint text on the layer, and no licenseInfo or access constraint on the item (read 2026-12-14). services1.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

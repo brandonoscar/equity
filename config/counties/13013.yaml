@@ -1,0 +1,38 @@
+source_id: ga.barrow.parcels
+state: GA
+# Barrow County (GA) parcels with owner (layer 1 'BarrowParcels' of the hosted service
+# BarrowParcelswOwner_Project on ArcGIS Online, item 'Barrow Parcels' by the county's
+# BarrowCountyPlanning account; data last edited 2026-10-16; 44,221 rows on 2026-12-14, 40,656
+# with an owner): owner and owner mailing address from the Tax Assessors' roll, joined to the
+# parcel shapes. The service name says '_Project' (a planning working copy), but the data is
+# current. Shapes with no roll record (REALKEY null, no owner or address; 3,565 rows) are
+# dropped by the filter. Condo and split parcels repeat (up to 11 rows, e.g. '...001Z'): the
+# lowest OBJECTID wins.
+# The three mailing lines are free-form (checked by shape and counts on 2026-12-14, names
+# masked). ADDRESS1 is NOT mapped or fetched: on ~17,000 rows it holds a second name or a
+# care-of line (699 start 'C/O', 'ATTN' or '%'), and on 3,857 rows a street line, so it is
+# neither owner2 nor a mailing line; on the ~3,300 rows where ADDRESS1 is the only street line
+# the mailing address keeps only city, state and ZIP. ADDRESS2 and ADDRESS3 are the street and
+# suite lines (115 ADDRESS2 values start 'C/O' or 'ATTN'). The literal text 'NULL' is read as
+# empty.
+layer_url: https://services5.arcgis.com/OVFGXfRTCVcPwl55/arcgis/rest/services/BarrowParcelswOwner_Project/FeatureServer/1
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "013"}
+filter: "REALKEY IS NOT NULL"
+fields:
+  parcel_id: Parcel_no   # 'XX055A 010' (spaces removed: 'XX055A010'); PARCEL_NO_1 is the same
+  owner1: LASTNAME       # the full owner name, despite the field name
+  mail_line1: ADDRESS2
+  mail_line2: ADDRESS3
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP          # integer
+value_basis: "The layer has no value, tax-year, homestead, land-use, zoning, deed or site-address fields; no assessment facts are emitted."
+terms:
+  url: https://services5.arcgis.com/OVFGXfRTCVcPwl55/arcgis/rest/services/BarrowParcelswOwner_Project/FeatureServer
+  summary: "Barrow County, Georgia Planning hosted feature layer on ArcGIS Online (item 'Barrow Parcels', owner BarrowCountyPlanning), public, free, no login, token or fee; no description, copyright, license or use-constraint text on the layer or item (read 2026-12-14). services5.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

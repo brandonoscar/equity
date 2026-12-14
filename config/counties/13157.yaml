@@ -1,0 +1,36 @@
+source_id: ga.jackson.parcels
+state: GA
+# Jackson County (GA) GIS 'Tax Parcels' (layer 9 of the county's jackson_baselayers hosted
+# feature service on ArcGIS Online; copyright 'Jackson County Georgia GIS Department'; data last
+# edited 2026-12-11; 45,113 rows on 2026-12-14, 42,468 with an owner): the parcel shapes joined
+# to the Tax Assessors' WinGAP roll: owner, owner mailing address, digest class. Shapes with no
+# roll record (REALKEY null; 2,644 rows, none with an owner) are dropped by the filter. A few
+# parcel numbers repeat (at most 9 rows): the lowest OBJECTID wins.
+# The mailing lines were checked by shape and counts on 2026-12-14 (names masked). ADDRESS1 is
+# NOT mapped or fetched: of its 2,256 filled rows, 650 start 'C/O', 'ATTN' or '%', most others
+# hold a second name, and 317 a street line (on 163 rows the only one), so it is neither owner2
+# nor a mailing line. ADDRESS2 is the street line (37,685 of 37,828 hold digits; 22 start 'C/O'
+# or 'ATTN'), ADDRESS3 a second street line (378 rows). ZIP is the MAILING ZIP (owners in
+# Pensacola FL have 32514, in Fremont CA 94538), not the site ZIP.
+layer_url: https://services8.arcgis.com/bcbi4lYRFOsss0F5/arcgis/rest/services/jackson_baselayers/FeatureServer/9
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "157"}
+filter: "REALKEY IS NOT NULL"
+fields:
+  parcel_id: PARCEL_NO   # '001    025' (spaces removed: '001025'); tax_id is the same
+  owner1: LASTNAME       # the full owner name, despite the field name
+  mail_line1: ADDRESS2
+  mail_line2: ADDRESS3
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  land_use_code: DIGCLASS    # tax digest class: 'R', 'C', 'A', ...
+value_basis: "FMVRES / FMVCOM / FMVACC (fair market value by class) are present but the layer has no tax-year field and the service names no roll year, so no values or tax_year are mapped and no assessment facts are emitted (HOMEEXEMPT, the homestead code, is therefore not mapped either). No zoning or deed fields; LEGAL_DESC sometimes cites a plat book and page, not a deed. The site address (HOUSE_NO + STREET_NAM) is not mapped: HOUSE_NO is 0 or null on 6,820 rows, which would put a false house number on the line (as in ga.bartow.parcels), and the layer has no site city or ZIP."
+terms:
+  url: https://services8.arcgis.com/bcbi4lYRFOsss0F5/arcgis/rest/services/jackson_baselayers/FeatureServer
+  summary: "Jackson County, Georgia GIS Department hosted feature layer on ArcGIS Online (jackson_baselayers, layer 9 'Tax Parcels'), public, free, no login, token or fee. Item accessInformation 'Jackson County Georgia GIS Department'; no license, resale, mailing-list or use-constraint text on the layer or item (read 2026-12-14). services8.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "LocAddr": "TESTOWNER 4CE9BA",
+   "MailAddr": "TESTOWNER 5B1931",
+   "MailCity": "STAFFORD",
+   "MailStat": "VA",
+   "MailZip": "22554",
+   "MapLink": "6-A-7",
+   "OBJECTID": 3251274,
+   "Owner1": "TESTOWNER DE800F",
+   "PCDesc": "5 Agricultural/Undevl(20-99ac)"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "TESTOWNER 1ECD7D",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "6-A-26A",
+   "OBJECTID": 3251275,
+   "Owner1": "TESTOWNER 166761",
+   "PCDesc": "5 Agricultural/Undevl(20-99ac)"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "TESTOWNER 72A4AD",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "10-A-5C",
+   "OBJECTID": 3251276,
+   "Owner1": "TESTOWNER A812CC",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "TESTOWNER 72A4AD",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "10-A-5B",
+   "OBJECTID": 3251277,
+   "Owner1": "TESTOWNER 47D610",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 0CF76E",
+   "MailAddr": "TESTOWNER 10588D",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "245260162",
+   "MapLink": "10-A-8",
+   "OBJECTID": 3251278,
+   "Owner1": "TESTOWNER 99A9B0",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 0CF76E",
+   "MailAddr": "TESTOWNER 10588D",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "245260162",
+   "MapLink": "10-A-9",
+   "OBJECTID": 3251279,
+   "Owner1": "TESTOWNER 99A9B0",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER F0FC7C",
+   "MailAddr": "TESTOWNER 15F19F",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "15-A-119B",
+   "OBJECTID": 3251280,
+   "Owner1": "TESTOWNER A56CD8",
+   "PCDesc": "5 Agricultural/Undevl(20-99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER DA213B",
+   "MailAddr": "TESTOWNER 0C904A",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "17A2-2-2",
+   "OBJECTID": 3251281,
+   "Owner1": "TESTOWNER 3734F6",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "TESTOWNER CA1A76",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "17A2-1-E",
+   "OBJECTID": 3251282,
+   "Owner1": "TESTOWNER 067B37",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 296B7C",
+   "MailAddr": "TESTOWNER D464F2",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "245269801",
+   "MapLink": "17A2-7-3",
+   "OBJECTID": 3251283,
+   "Owner1": "TESTOWNER 992062",
+   "PCDesc": "77 Charitable"
+  },
+  {
+   "LocAddr": "TESTOWNER 296B7C",
+   "MailAddr": "TESTOWNER D464F2",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "245269801",
+   "MapLink": "17A2-7-1",
+   "OBJECTID": 3251284,
+   "Owner1": "TESTOWNER 992062",
+   "PCDesc": "77 Charitable"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "17A3-1-C-6",
+   "OBJECTID": 3251285,
+   "Owner1": "TESTOWNER 2E5441",
+   "PCDesc": "76 Religious"
+  },
+  {
+   "LocAddr": "TESTOWNER A97CE8",
+   "MailAddr": "TESTOWNER E007D0",
+   "MailCity": "VALDESE",
+   "MailStat": "NC",
+   "MailZip": "28690",
+   "MapLink": "17A3-1-D-2",
+   "OBJECTID": 3251286,
+   "Owner1": "TESTOWNER 77B241",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 24F636",
+   "MailAddr": "TESTOWNER C75C86",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "9-A-15",
+   "OBJECTID": 3251287,
+   "Owner1": "TESTOWNER A2143C",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 2C08A4",
+   "MailAddr": "TESTOWNER 3B83E3",
+   "MailCity": "MADISON HEIGHTS",
+   "MailStat": "VA",
+   "MailZip": "24572",
+   "MapLink": "10-A-56",
+   "OBJECTID": 3251288,
+   "Owner1": "TESTOWNER 6055B8",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 89989E",
+   "MailAddr": "TESTOWNER 52D0D7",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "9-A-17",
+   "OBJECTID": 3251289,
+   "Owner1": "TESTOWNER B515DE",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER F68D91",
+   "MailAddr": "TESTOWNER 68F366",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "6-A-39",
+   "OBJECTID": 3251290,
+   "Owner1": "TESTOWNER F31A64",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 11E956",
+   "MailAddr": "TESTOWNER BA683E",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "6-A-37A",
+   "OBJECTID": 3251291,
+   "Owner1": "TESTOWNER 2FA0C0",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER BC0177",
+   "MailAddr": "TESTOWNER 417A96",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "6-A-26",
+   "OBJECTID": 3251292,
+   "Owner1": "TESTOWNER 4B9CCA",
+   "PCDesc": "5 Agricultural/Undevl(20-99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 449903",
+   "MailAddr": "TESTOWNER C027DA",
+   "MailCity": "ORANGE",
+   "MailStat": "VA",
+   "MailZip": "22960",
+   "MapLink": "10-A-32",
+   "OBJECTID": 3251293,
+   "Owner1": "TESTOWNER 8FAA60",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "TESTOWNER 4EDACA",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "9-1-2",
+   "OBJECTID": 3251294,
+   "Owner1": "TESTOWNER 3F3843",
+   "PCDesc": "5 Agricultural/Undevl(20-99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER C043B7",
+   "MailAddr": "TESTOWNER 39D4C7",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "10-A-113",
+   "OBJECTID": 3251295,
+   "Owner1": "TESTOWNER 4F95DD",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "",
+   "MailAddr": "TESTOWNER 2BCCEE",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "10-1-2",
+   "OBJECTID": 3251296,
+   "Owner1": "TESTOWNER 65B763",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER 9B5BB8",
+   "MailAddr": "TESTOWNER 422DBA",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "9-A-13A",
+   "OBJECTID": 3251297,
+   "Owner1": "TESTOWNER 4A679A",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  },
+  {
+   "LocAddr": "TESTOWNER AB0A10",
+   "MailAddr": "TESTOWNER D99B9A",
+   "MailCity": "BIG ISLAND",
+   "MailStat": "VA",
+   "MailZip": "24526",
+   "MapLink": "10-A-57",
+   "OBJECTID": 3251298,
+   "Owner1": "TESTOWNER C8D8EF",
+   "PCDesc": "2 Single Family Res(1-19.99ac)"
+  }
+ ],
+ "layer": "https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/0",
+ "where": "1=1"
+}

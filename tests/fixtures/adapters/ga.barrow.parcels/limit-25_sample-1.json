@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "7266 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 8FF949",
+   "OBJECTID": 1,
+   "Parcel_no": "XX055A 010",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "3277 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER BE00AB",
+   "OBJECTID": 2,
+   "Parcel_no": "XX055  019",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "2303 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 6258CA",
+   "OBJECTID": 3,
+   "Parcel_no": "XX055A 009",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "2011 TEST ST",
+   "ADDRESS3": "2556 TEST ST",
+   "CITY": "DUBLIN              ",
+   "LASTNAME": "TESTOWNER 9A9211",
+   "OBJECTID": 4,
+   "Parcel_no": "XX079A 038",
+   "STATE": "GA",
+   "ZIP": 31021
+  },
+  {
+   "ADDRESS2": "8771 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "FLOWERY BRANCH      ",
+   "LASTNAME": "TESTOWNER 3B986D",
+   "OBJECTID": 5,
+   "Parcel_no": "XX055A 011",
+   "STATE": "GA",
+   "ZIP": 30542
+  },
+  {
+   "ADDRESS2": "7326 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 24677D",
+   "OBJECTID": 6,
+   "Parcel_no": "XX079A 039",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "8736 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 8AC925",
+   "OBJECTID": 7,
+   "Parcel_no": "XX079A 040",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "2577 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 1C42DF",
+   "OBJECTID": 8,
+   "Parcel_no": "XX055A 008",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "6433 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 204570",
+   "OBJECTID": 9,
+   "Parcel_no": "XX079A 037",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "5159 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 2F863A",
+   "OBJECTID": 10,
+   "Parcel_no": "XX055A 012",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "6094 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 9CF354",
+   "OBJECTID": 11,
+   "Parcel_no": "XX055  017A",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "3609 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 401612",
+   "OBJECTID": 12,
+   "Parcel_no": "XX055A 007",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "7305 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 9FC8D3",
+   "OBJECTID": 13,
+   "Parcel_no": "XX079A 041",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "5731 TEST ST",
+   "ADDRESS3": "2556 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 9AC4CD",
+   "OBJECTID": 14,
+   "Parcel_no": "XX079A 036",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "1885 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER C86E2C",
+   "OBJECTID": 15,
+   "Parcel_no": "XX055  015",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "495 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER E9523A",
+   "OBJECTID": 16,
+   "Parcel_no": "XX055A 006",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "8759 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 47302E",
+   "OBJECTID": 17,
+   "Parcel_no": "XX079A 042",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "915 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER CD012A",
+   "OBJECTID": 18,
+   "Parcel_no": "XX079A 035",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "3254 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 36E7CF",
+   "OBJECTID": 19,
+   "Parcel_no": "XX079A 027",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "1571 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "TUSTIN              ",
+   "LASTNAME": "TESTOWNER E5A392 LLC",
+   "OBJECTID": 20,
+   "Parcel_no": "XX079A 028",
+   "STATE": "CA",
+   "ZIP": 92780
+  },
+  {
+   "ADDRESS2": "4083 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER AC633D",
+   "OBJECTID": 21,
+   "Parcel_no": "XX055A 013",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "1080 TEST ST",
+   "ADDRESS3": null,
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER 3BE76F",
+   "OBJECTID": 22,
+   "Parcel_no": "XX055  017",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "6607 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER F4F703",
+   "OBJECTID": 23,
+   "Parcel_no": "XX055  014A",
+   "STATE": "GA",
+   "ZIP": 30620
+  },
+  {
+   "ADDRESS2": "4765 TEST ST",
+   "ADDRESS3": "8782 TEST ST",
+   "CITY": "SCOTTSDALE          ",
+   "LASTNAME": "TESTOWNER 2132B1 LLC",
+   "OBJECTID": 24,
+   "Parcel_no": "XX055A 005",
+   "STATE": "AZ",
+   "ZIP": 85261
+  },
+  {
+   "ADDRESS2": null,
+   "ADDRESS3": "2391 TEST ST",
+   "CITY": "BETHLEHEM           ",
+   "LASTNAME": "TESTOWNER CDEEC6",
+   "OBJECTID": 25,
+   "Parcel_no": "XX079A 026",
+   "STATE": "GA",
+   "ZIP": 30620
+  }
+ ],
+ "layer": "https://services5.arcgis.com/OVFGXfRTCVcPwl55/arcgis/rest/services/BarrowParcelswOwner_Project/FeatureServer/1",
+ "where": "(REALKEY IS NOT NULL) AND (1=1)"
+}

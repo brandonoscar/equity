@@ -1,0 +1,56 @@
+source_id: ga.glynn.parcels
+state: GA
+# Glynn County (GA) GIS 'CAMA Data-Tax Digest 2026' (service CAMA_Data_2026, layer 0 'Parcel
+# Join CAMA', hosted on ArcGIS Online by the county's glynncounty_ga.gov account; data last
+# edited 2026-08; 46,500 rows on 2026-12-14, 45,255 with an owner): the tax parcel layer joined
+# to a CAMA export of the 2026 digest: owner, second owner line, owner mailing address, site
+# address, class, zoning, land / building / total values and homestead exemption codes. Condos
+# are in a separate service (CAMA_Condominium_Data_2026) and are not loaded here. A few parcel
+# ids repeat (at most 5 rows): the lowest OBJECTID wins; 72 rows have no PARCEL_ID and are skipped.
+# The CAMA columns have generic names. Their meaning was pinned down from 3-row shape samples
+# and counts on 2026-12-14 (names masked):
+#   OWNDAT  = owner name (45,255 rows)
+#   OWNDAT1 = second owner line (18,374 rows): 16,712 start '&'; most others continue the owner
+#             (trustee wording, e.g. 'AS TRUSTEE OF ...'); 20 start 'C/O', 'ATTN' or '%'.
+#   OWNDAT2 = mailing line 1 (36 start 'C/O' or 'ATTN'), OWNDAT3 = mailing line 2 (1,904 rows),
+#   OWNDAT4 = mailing city, OWNDAT5 = state, OWNDAT6 = ZIP.
+#   LEGDAT  = PIN, LEGDAT1 = legal description (not mapped), LEGDAT2 = house number,
+#   LEGDAT3 = street, LEGDAT4 = suffix, LEGDAT5 = situs city, LEGDAT6 = situs ZIP,
+#   LEGDAT7 = acres.
+#   PARDAT1 = zoning (same as ZONE_1), PARDAT2 = class code and description,
+#   ASMT / ASMT1 / ASMT2 = land / building / total (ASMT + ASMT1 = ASMT2 on sampled rows),
+#   SALES / SALES1 = last sale date (m/d/yyyy) and price, EXADMN = exemption codes.
+layer_url: https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/CAMA_Data_2026/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "127"}
+fields:
+  parcel_id: PARCEL_ID   # '01-03384' (PIN 'B02202097014' is the map number)
+  owner1: OWNDAT
+  # OWNDAT1 (second-owner line) is not mapped: 20 of its rows are care-of lines (C/O, ATTN, %),
+  # and a care-of line must never become an owner party (as in 26021.yaml).
+  mail_line1: OWNDAT2
+  mail_line2: OWNDAT3
+  mail_city: OWNDAT4
+  mail_state: OWNDAT5
+  mail_zip: OWNDAT6
+  # LEGDAT2 is '0' on 1,303 rows and blank on 1,352; a '0' is kept as given.
+  situs_line1: [LEGDAT2, LEGDAT3, LEGDAT4]
+  situs_city: LEGDAT5
+  situs_state: {const: GA}
+  situs_zip: LEGDAT6
+  land_use_code: PARDAT2     # 'R3:Residential Lots'
+  zoning: ZONE_1             # 'GR'
+  land_value: ASMT
+  bldg_value: ASMT1
+  total_value: ASMT2
+  tax_year: {const: 2026}
+  homestead: {present: EXADMN}   # '2S1', '236S4', ...: any code = homestead; blank = unknown
+value_basis: "ASMT / ASMT1 / ASMT2 = land / building / total fair market value from the county's 2026 tax digest CAMA export (Georgia assesses at 40% of fair market value; the assessed value is not in the layer). The layer has no tax-year field; tax_year is the const 2026 because the service (CAMA_Data_2026) and its item ('CAMA Data-Tax Digest 2026') name that single digest year. EXADMN holds exemption codes; every non-blank code on 2026-12-14 carries a Georgia homestead code (S1, S3, S4, S5, SC, SD, SG, SS), so any code is read as homestead and a blank as unknown. SALES / SALES1 (last sale date and price) are not mapped: the layer has no deed book, page or instrument number."
+terms:
+  url: https://services.arcgis.com/5iWzb1srkjPDXmpL/arcgis/rest/services/CAMA_Data_2026/FeatureServer
+  summary: "Glynn County, Georgia GIS hosted feature layer on ArcGIS Online (item 'CAMA Data-Tax Digest 2026', owner account of glynncounty_ga.gov), public, free, no login, token or fee. Layer copyright 'Glynn County GIS'; no license, resale, mailing-list or use-constraint text on the layer or item (read 2026-12-14). services.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "assesses_value": 187200,
+   "current_class_type": "Residential",
+   "objectid": 1,
+   "owner_address": "3934 TEST ST",
+   "owner_name_1": "TESTOWNER 416FE2",
+   "parcel_number": "03 018 011 00",
+   "property_address": "4474 TEST ST"
+  },
+  {
+   "assesses_value": 59900,
+   "current_class_type": "Residential",
+   "objectid": 2,
+   "owner_address": "8753 TEST ST",
+   "owner_name_1": "TESTOWNER 29EFE3",
+   "parcel_number": "03 007 120 50",
+   "property_address": "3211 TEST ST"
+  },
+  {
+   "assesses_value": 154600,
+   "current_class_type": "Residential",
+   "objectid": 3,
+   "owner_address": "8356 TEST ST",
+   "owner_name_1": "TESTOWNER 484081",
+   "parcel_number": "03 007 120 30",
+   "property_address": "5200 TEST ST"
+  },
+  {
+   "assesses_value": 104200,
+   "current_class_type": "Residential",
+   "objectid": 4,
+   "owner_address": "4024 TEST ST",
+   "owner_name_1": "TESTOWNER 5CA440",
+   "parcel_number": "03 007 120 20",
+   "property_address": "819 TEST ST"
+  },
+  {
+   "assesses_value": 154700,
+   "current_class_type": "Residential",
+   "objectid": 5,
+   "owner_address": "2064 TEST ST",
+   "owner_name_1": "TESTOWNER 303D48",
+   "parcel_number": "03 017 005 00",
+   "property_address": "6970 TEST ST"
+  },
+  {
+   "assesses_value": 295100,
+   "current_class_type": "Residential",
+   "objectid": 6,
+   "owner_address": "1077 TEST ST",
+   "owner_name_1": "TESTOWNER E56E25",
+   "parcel_number": "03 017 006 00",
+   "property_address": "6687 TEST ST"
+  },
+  {
+   "assesses_value": 208900,
+   "current_class_type": "Residential",
+   "objectid": 7,
+   "owner_address": "8932 TEST ST",
+   "owner_name_1": "TESTOWNER AFEBB8",
+   "parcel_number": "03 017 007 00",
+   "property_address": "8682 TEST ST"
+  },
+  {
+   "assesses_value": 169400,
+   "current_class_type": "Residential",
+   "objectid": 8,
+   "owner_address": "4262 TEST ST",
+   "owner_name_1": "TESTOWNER 6935A1",
+   "parcel_number": "03 017 007 10",
+   "property_address": "5528 TEST ST"
+  },
+  {
+   "assesses_value": 252600,
+   "current_class_type": "Residential",
+   "objectid": 9,
+   "owner_address": "8515 TEST ST",
+   "owner_name_1": "TESTOWNER 904703",
+   "parcel_number": "03 017 003 30",
+   "property_address": "4761 TEST ST"
+  },
+  {
+   "assesses_value": 192800,
+   "current_class_type": "Residential",
+   "objectid": 10,
+   "owner_address": "5682 TEST ST",
+   "owner_name_1": "TESTOWNER F6612B",
+   "parcel_number": "03 017 003 00",
+   "property_address": "6760 TEST ST"
+  },
+  {
+   "assesses_value": 80500,
+   "current_class_type": "Residential",
+   "objectid": 11,
+   "owner_address": "4736 TEST ST",
+   "owner_name_1": "TESTOWNER 5891CB",
+   "parcel_number": "03 017 003 10",
+   "property_address": "1497 TEST ST"
+  },
+  {
+   "assesses_value": 114500,
+   "current_class_type": "Residential",
+   "objectid": 12,
+   "owner_address": "4372 TEST ST",
+   "owner_name_1": "TESTOWNER E41CBE",
+   "parcel_number": "03 017 004 00",
+   "property_address": "6142 TEST ST"
+  },
+  {
+   "assesses_value": 272600,
+   "current_class_type": "Residential",
+   "objectid": 13,
+   "owner_address": "4307 TEST ST",
+   "owner_name_1": "TESTOWNER 085448",
+   "parcel_number": "03 017 003 20",
+   "property_address": "7033 TEST ST"
+  },
+  {
+   "assesses_value": 114600,
+   "current_class_type": "Residential",
+   "objectid": 14,
+   "owner_address": "3614 TEST ST",
+   "owner_name_1": "TESTOWNER 4937CD",
+   "parcel_number": "03 017 023 00",
+   "property_address": "8237 TEST ST"
+  },
+  {
+   "assesses_value": 259000,
+   "current_class_type": "Residential",
+   "objectid": 15,
+   "owner_address": "7933 TEST ST",
+   "owner_name_1": "TESTOWNER 957DA2",
+   "parcel_number": "03 017 023 20",
+   "property_address": "6792 TEST ST"
+  },
+  {
+   "assesses_value": 220100,
+   "current_class_type": "Residential",
+   "objectid": 16,
+   "owner_address": "1938 TEST ST",
+   "owner_name_1": "TESTOWNER BCB7F0",
+   "parcel_number": "03 017 023 10",
+   "property_address": "2604 TEST ST"
+  },
+  {
+   "assesses_value": 488700,
+   "current_class_type": "Residential",
+   "objectid": 17,
+   "owner_address": "2447 TEST ST",
+   "owner_name_1": "TESTOWNER 3CE4C2",
+   "parcel_number": "03 008 091 00",
+   "property_address": "9092 TEST ST"
+  },
+  {
+   "assesses_value": 119200,
+   "current_class_type": "Residential",
+   "objectid": 18,
+   "owner_address": "3412 TEST ST",
+   "owner_name_1": "TESTOWNER 155602",
+   "parcel_number": "03 017 018 00",
+   "property_address": "3906 TEST ST"
+  },
+  {
+   "assesses_value": 200600,
+   "current_class_type": "Residential",
+   "objectid": 19,
+   "owner_address": "2470 TEST ST",
+   "owner_name_1": "TESTOWNER 43F3F8",
+   "parcel_number": "03 017 019 00",
+   "property_address": "3120 TEST ST"
+  },
+  {
+   "assesses_value": 400300,
+   "current_class_type": "Residential",
+   "objectid": 20,
+   "owner_address": "8861 TEST ST",
+   "owner_name_1": "TESTOWNER ACE7A6",
+   "parcel_number": "03 008 091 50",
+   "property_address": "8617 TEST ST"
+  },
+  {
+   "assesses_value": 323500,
+   "current_class_type": "Residential",
+   "objectid": 21,
+   "owner_address": "3047 TEST ST",
+   "owner_name_1": "TESTOWNER 559DD6",
+   "parcel_number": "03 008 091 10",
+   "property_address": "4492 TEST ST"
+  },
+  {
+   "assesses_value": 0,
+   "current_class_type": "Reference Real",
+   "objectid": 22,
+   "owner_address": "6463 TEST ST",
+   "owner_name_1": "TESTOWNER A11368",
+   "parcel_number": "03 008 091 60",
+   "property_address": "6726 TEST ST"
+  },
+  {
+   "assesses_value": 237400,
+   "current_class_type": "Residential",
+   "objectid": 23,
+   "owner_address": "1146 TEST ST",
+   "owner_name_1": "TESTOWNER 44BD42",
+   "parcel_number": "03 008 091 20",
+   "property_address": "9087 TEST ST"
+  },
+  {
+   "assesses_value": 0,
+   "current_class_type": "Reference Real",
+   "objectid": 24,
+   "owner_address": "6463 TEST ST",
+   "owner_name_1": "TESTOWNER 2C79D9",
+   "parcel_number": "03 008 091 70",
+   "property_address": "6953 TEST ST"
+  },
+  {
+   "assesses_value": 233700,
+   "current_class_type": "Residential",
+   "objectid": 25,
+   "owner_address": "3053 TEST ST",
+   "owner_name_1": "TESTOWNER DDA96F",
+   "parcel_number": "03 008 091 30",
+   "property_address": "7780 TEST ST"
+  }
+ ],
+ "layer": "https://gis.mocogeo.org/server/rest/services/Hosted/July2026_Tax_Parcel_Update_view/FeatureServer/0",
+ "where": "1=1"
+}

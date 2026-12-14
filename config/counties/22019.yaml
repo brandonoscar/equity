@@ -1,0 +1,28 @@
+source_id: la.calcasieu.parcels
+state: LA
+# Calcasieu Parish LA parcels (Calcasieu Parish Police Jury 'HubLayers/Parcels' feature layer 0,
+# the parish's public ArcGIS Server; 168,029 rows on 2026-12-14, last edit 2026-11): owner name,
+# owner mailing address, assessment number and zoning. The layer is the parcel fabric cut by
+# zoning districts, so one PIN can have several rows (one per zone piece); the lowest
+# OBJECTID_12 wins. PHYSICALAD (site address) is blank or a bare house number on sampled rows
+# and is not mapped. DATE_ is a text date ('v25/07/2008'), not a sale or roll date; not mapped.
+layer_url: https://lak-dc-arcgis2.cppj.net/arcgis/rest/services/HubLayers/Parcels/FeatureServer/0
+order_by: OBJECTID_12
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+filter: "NAME IS NOT NULL AND NAME <> ' '"
+fields:
+  parcel_id: PIN         # '201113-0000-440-0001'
+  owner1: NAME
+  mail_line1: ADDRESS1
+  mail_city_state_zip: ADDRESS2   # 'LAKE CHARLES, LA 70601-0000'
+  situs_state: {const: LA}
+  zoning: ZONE
+value_basis: "The layer has no value or tax-year fields; no assessment facts are emitted. ASSESSMENT is the assessor's account number, not a value."
+terms:
+  url: https://lak-dc-arcgis2.cppj.net/arcgis/rest/services/HubLayers/Parcels/FeatureServer
+  summary: "Calcasieu Parish Police Jury public ArcGIS Server feature service (HubLayers), free, no login, token or fee; no copyright, description, license or use-constraint text on the layer (read 2026-12-14). lak-dc-arcgis2.cppj.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

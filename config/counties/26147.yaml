@@ -1,0 +1,41 @@
+source_id: mi.st_clair.parcels
+state: MI
+# St. Clair County (MI) public GIS, TaxParcels_History map service layer 17 'Parcels: Tax Year
+# 2026' (88,522 rows on 2026-12-14; 88,149 distinct PARCEL_NUMBER, so a few parcels are
+# multipart and the lowest OBJECTID row is kept; ownername1 filled on 88,486). The county
+# describes each tax-year layer as a frozen copy of its nightly parcel update, matched to the
+# local assessment roll of May that year. Holds the BS&A assessing record: owner, owner mailing
+# address, property address, property class, zoning, March Board of Review values and the
+# principal residence exemption. The county adds a layer per tax year to this service; point
+# layer_url at the 2027 layer when it appears.
+layer_url: https://maps.stclaircounty.org/GeoCortex_wa/rest/services/Public_GISweb/TaxParcels_History/MapServer/17
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "147"}
+fields:
+  parcel_id: PARCEL_NUMBER   # '74-14-838-0001-000'; PIN is the same without dashes
+  # OWNER (an older GIS copy) equals ownername1 wherever both are filled. ownername2 and
+  # OWNER2 are empty on every row. ownercareof (care-of line), taxpayname and
+  # tax_send_to_name (the tax-bill addressee) are not mapped.
+  owner1: ownername1
+  mail_line1: ownerstreetaddr
+  mail_city: ownercity
+  mail_state: ownerstate
+  mail_zip: ownerzip         # '48909' or '48909-7948'
+  situs_line1: propstreetcombined
+  situs_city: propcity
+  situs_state: propstate
+  situs_zip: propzip
+  land_use_code: propclass   # Michigan property class, e.g. 401 residential improved
+  zoning: zoning
+  assessed_value: mborsev
+  tax_year: {const: 2026}
+  homestead: homestead       # principal residence exemption percent (0-100)
+value_basis: "mborsev = state equalized value after the March Board of Review (Michigan SEV = 50% of true cash value, MCL 211.27a) on the 2026 roll: the layer is named 'Parcels: Tax Year 2026'. mbortax (taxable value, capped under Proposal A), mborcap, esttcv (estimated true cash value) and landvalue are not mapped; ass and tax are empty. homestead = principal residence exemption percent, mapped as homestead (> 0). Deed fields are not mapped: liberpage and LIBER_PAGE are two liber/page columns that differ in format and sometimes in number ('3730 P 1' against '3703-661'), and lastSaleDate holds an 1899 placeholder on many rows."
+terms:
+  url: https://maps.stclaircounty.org/GeoCortex_wa/rest/services/Public_GISweb/TaxParcels_History/MapServer
+  summary: "St. Clair County, Michigan public ArcGIS Server map service Public_GISweb/TaxParcels_History (layer 17 'Parcels: Tax Year 2026'), free, no login, token or fee; no copyright, license or use-constraint text on the layer (read 2026-12-14). maps.stclaircounty.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

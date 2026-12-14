@@ -1,0 +1,33 @@
+source_id: ca.shasta.parcels
+state: CA
+# Shasta County CA parcels with assessee and situs (PARCEL_ASSESSEE_SITUS, layer 0 of the
+# county's public OpenData/ParcelAssesseeSitus feature service; 100,284 rows on 2026-12-14,
+# 97,556 with an Assessee): the Assessor parcel layer joined to the Assessor and Tax Collector
+# databases. Holds the assessee (owner of record), the assessee's mailing address, the situs
+# address and the Assessor's current document number and date. The layer description's "Last
+# updated 10/31/2019" is stale: document dates run to 2026-12-04. Rows repeat per situs address
+# (one APN has 25 rows, same assessee and document): the lowest OBJECTID wins, so a parcel
+# keeps one of its situs addresses. InCareOf is a care-of line, not a second owner, so it is not
+# mapped or fetched. No land use, zoning, values or exemptions in this layer.
+layer_url: https://gis.shastacounty.gov/arcgis/rest/services/OpenData/ParcelAssesseeSitus/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "089"}
+fields:
+  parcel_id: APN         # '005050001000' (APN_Dash '005-050-001'; ASMT equals APN on every row)
+  owner1: Assessee
+  mail_full: Assessee_Address    # 'STREET, CITY, CA  ZIP'
+  # 'STREET, CITY CA ZIP' (one comma): not the 'LINE, CITY, ST ZIP' layout, so the whole string
+  # stays as the street line.
+  situs_full: Situs_Address
+  deed_number: Current_Doc_Num   # '2020R0010052' (year + R + 7 digits)
+  deed_date: {date_of: Current_Doc_Date}
+deed_label: "Assessor's current document of record (Current_Doc_Num, dated by Current_Doc_Date)"
+value_basis: "The layer has no value, tax-year or exemption fields; no assessment facts are emitted (Assr_Link / Tax_Link point to the vendor assessor and tax pages, not fetched). Current_Doc_Num / Current_Doc_Date = the Assessor's current recorded document for the parcel (2,729 rows have no date), written as an instrument linked to the parcel (no parties, no price)."
+terms:
+  url: https://gis.shastacounty.gov/arcgis/rest/services/OpenData/ParcelAssesseeSitus/FeatureServer
+  summary: "Shasta County, California public ArcGIS Server feature service in the OpenData folder (gis.shastacounty.gov), maintained by the Shasta County Assessor's Office; free, no login, token or fee. Copyright text is the Assessor contact only; no license, resale, mailing-list or use-constraint text on the service or layer (read 2026-12-14). gis.shastacounty.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

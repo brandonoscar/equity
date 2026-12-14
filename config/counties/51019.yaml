@@ -1,0 +1,33 @@
+source_id: va.bedford.parcels
+state: VA
+# Bedford County (VA) GIS public ArcGIS Server, OpenData/OpenDataProperty map service layer 0
+# 'County Parcels' (50,955 rows on 2026-12-14; 50,380 distinct MapLink, so multipart parcels
+# repeat and the lowest OBJECTID row is kept; Owner1 filled on 49,970; sales dated to
+# 07/10/2026, 3,161 of them in 2026): owner, owner mailing address, location address and
+# property class. Table 9 of the same service, 'Real Estate - Ownership and Valuations
+# (Master)', holds five assessment cycles of land, dwelling and total value (LandVal1-5,
+# DwlgVal1-5, TotVal1-5, TaxTot1-5) keyed by tax account; it is not joined here.
+layer_url: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "019"}
+fields:
+  parcel_id: MapLink     # '6-A-7'; PIN / LINK hold the space-padded form, RPC the CAMA key
+  owner1: Owner1
+  # Owner2 (filled on 6,038 rows) holds care-of and attention lines on 633 of them
+  # ('C/O ...', 'ATTN ...'), so it is not mapped as owner2. Grantor1-3 (sellers) are not fetched.
+  mail_line1: MailAddr
+  mail_city: MailCity
+  mail_state: MailStat
+  mail_zip: MailZip
+  situs_line1: LocAddr   # street line only; empty on land without an address
+  situs_state: {const: VA}
+  land_use_desc: PCDesc  # '5 Agricultural/Undevl(20-99ac)'
+value_basis: "Layer 0 has no value fields; the values are in table 9 of the same service (five assessment cycles per tax account), which is not joined, so no assessment facts are emitted. Deed fields are not mapped: document is the last sale's instrument number ('260006401' with Sale1D '07/10/2026'), but Sale1D is MM/DD/YYYY text, which the adapter cannot read as a recording date, and an undated number writes no instrument. Sale1D-Sale3D / Sale1Amt-Sale3Amt are not mapped."
+terms:
+  url: https://webgis.bedfordcountyva.gov/arcgis/rest/services/OpenData/OpenDataProperty/MapServer
+  summary: "Bedford County, Virginia public ArcGIS Server map service OpenData/OpenDataProperty (keywords 'Open Data, Parcels, Ownership'), free, no login, token or fee; no description, copyright, license or use-constraint text on the service or layer (read 2026-12-14). webgis.bedfordcountyva.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

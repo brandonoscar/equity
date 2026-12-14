@@ -1,0 +1,39 @@
+source_id: va.augusta.parcels
+state: VA
+# Augusta County (VA) parcels, ArcGIS Online item 'Parcels' in the county org (owner
+# jhensley_augustacountyva, county GIS staff), data last edited 2026-04-07 (recording dates
+# REC_DATE run to 2025-06-06). 43,042 rows on 2026-12-14; OWNERNAME and MAPNO filled on 41,813
+# (40,610 distinct tax map numbers: multipart parcels repeat, the lowest FID row is kept):
+# owner, owner mailing address, property address, land use and the County's land, improvement
+# and total values.
+layer_url: https://services6.arcgis.com/7gW4JD8nsTXXXxZE/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: FID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "015"}
+fields:
+  # RECORD_NUM ('030901') is the assessing record number, one per tax map number. MAPNO
+  # ('010A  1       6', the tax map number; ACCOUNT repeats it) is fixed-width with
+  # space-padded segments, and parcel ids are compared with whitespace removed, which could
+  # merge two different map numbers, so it is not the key. 15 owner rows have no RECORD_NUM
+  # and are skipped. GPIN would merge about 240 accounts that share one grid PIN.
+  parcel_id: RECORD_NUM
+  owner1: OWNERNAME      # LAST_NAME / FIRST_NAME split the same name and are not fetched
+  mail_line1: MAILADDRES
+  mail_city: MAILCITY
+  mail_state: MAILSTATE
+  mail_zip: MAILZIP5
+  # PROPADDRES holds the placeholder 'UNASSIGNED' on 7,878 rows (land with no address); it
+  # passes through as the situs street line.
+  situs_line1: PROPADDRES
+  situs_city: PROPCITY
+  situs_state: PROPSTATE
+  situs_zip: PROPZIP5
+  land_use_code: LANDUSE # filled on 11,164 rows
+value_basis: "LAND_VALUE / IMPRVED_VA / TOTAL_VALU (County assessed land, improvement and total value, Virginia assesses at 100% of fair market value) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted. REC_DATE (a recording date with no book, page or instrument number) is not mapped, so no deed is emitted."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=33ee4774aa16418f9a883fc59393cb9d
+  summary: "Augusta County, Virginia ArcGIS Online org (item owner jhensley_augustacountyva), item 'Parcels', public hosted feature service, free, no login, token or fee. The item has no description, licenseInfo or accessInformation (read 2026-12-14); no use restriction found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

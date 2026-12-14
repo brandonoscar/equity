@@ -1,0 +1,35 @@
+source_id: mi.monroe.parcels
+state: MI
+# Monroe County (MI) GIS portal (gis.mocogeo.org), hosted view 'July2026_Tax_Parcel_Update_view'
+# (portal item '2026 Tax Parcel Update view': 'View layer of the most recent export of Monroe
+# County's Tax Parcel layer. 11/12/2026'): owner, owner mailing address, property address,
+# class and 2026 assessed value.
+# DUPLICATES: 140,817 rows on 2026-12-14 but only 70,075 distinct parcel_number. The export was
+# loaded twice: objectid 1-70,409 is the full copy and objectid 70,410-140,817 repeats the same
+# parcels (same parcel number and shape) with taxable_value empty on every row; a few
+# parcels are also multipart within a copy. The adapter keeps the lowest objectid row per
+# parcel, which is always the first, complete copy.
+layer_url: https://gis.mocogeo.org/server/rest/services/Hosted/July2026_Tax_Parcel_Update_view/FeatureServer/0
+order_by: objectid
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "115"}
+fields:
+  parcel_id: parcel_number   # '03 018 011 00' (parcelid and label hold the same value)
+  owner1: owner_name_1
+  # owner_name_2 (filled on 4,331 rows of the first copy) holds care-of and attention lines
+  # on about 100 of them ('C/O ...', 'ATTN ...'), so it is not mapped as owner2.
+  # owner_address and property_address are one string 'STREET CITY, ST ZIP' with no comma
+  # after the street, so the adapter keeps each whole as the street line.
+  mail_full: owner_address
+  situs_full: property_address
+  land_use_desc: current_class_type   # 'Residential', 'Agricultural', ...
+  assessed_value: assesses_value
+  tax_year: {const: 2026}
+value_basis: "assesses_value = assessed value (Michigan: 50% of true cash value) on the 2026 roll: the service is the county's July 2026 tax parcel update and its portal item is titled '2026 Tax Parcel Update view'. taxable_value (capped under Proposal A) is not mapped. No homestead, zoning or deed fields; legal_description sometimes starts with liber-page numbers and is not mapped. Bump layer_url and the tax_year const when the county publishes the next update."
+terms:
+  url: https://gis.mocogeo.org/portal/home/item.html?id=730276d14c5c4dfcaac7ee318b22ce47
+  summary: "Monroe County, Michigan GIS ArcGIS Enterprise (gis.mocogeo.org), public hosted feature view '2026 Tax Parcel Update view', free, no login, token or fee; the item has no licenseInfo, accessInformation or description (read 2026-12-14), no use restriction found. gis.mocogeo.org/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "City": "ATLANTA             ",
+   "OBJECTID": 8633812,
+   "OwnerName": "TESTOWNER 2BACEE",
+   "ParcelNumber": "001  4156 001",
+   "State": "GA",
+   "StreetAddress": "6265 TEST ST",
+   "Zip": "30334     "
+  },
+  {
+   "City": "TUCKER              ",
+   "OBJECTID": 8633813,
+   "OwnerName": "TESTOWNER 9E8D2C",
+   "ParcelNumber": "001  4161 001",
+   "State": "GA",
+   "StreetAddress": "5801 TEST ST",
+   "Zip": "30085     "
+  },
+  {
+   "City": "ATLANTA             ",
+   "OBJECTID": 8633814,
+   "OwnerName": "TESTOWNER 2BACEE",
+   "ParcelNumber": "001  4161 002",
+   "State": "GA",
+   "StreetAddress": "6645 TEST ST",
+   "Zip": "30334     "
+  },
+  {
+   "City": "                    ",
+   "OBJECTID": 8633815,
+   "OwnerName": "TESTOWNER DB0C4E CO",
+   "ParcelNumber": "001  4176 001",
+   "State": "  ",
+   "StreetAddress": "                                        ",
+   "Zip": "          "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633816,
+   "OwnerName": "TESTOWNER E3582D",
+   "ParcelNumber": "001  4176 002",
+   "State": "GA",
+   "StreetAddress": "5616 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633817,
+   "OwnerName": "TESTOWNER E3582D",
+   "ParcelNumber": "001  4176 002",
+   "State": "GA",
+   "StreetAddress": "5616 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633818,
+   "OwnerName": "TESTOWNER EDBF3D",
+   "ParcelNumber": "002  4141 001",
+   "State": "GA",
+   "StreetAddress": "3631 TEST ST",
+   "Zip": "30265     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633819,
+   "OwnerName": "TESTOWNER 814349",
+   "ParcelNumber": "002  4154 001",
+   "State": "GA",
+   "StreetAddress": "891 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633820,
+   "OwnerName": "TESTOWNER 956FFC",
+   "ParcelNumber": "002  4154 002",
+   "State": "GA",
+   "StreetAddress": "3172 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633821,
+   "OwnerName": "TESTOWNER DD2F0E",
+   "ParcelNumber": "002  4154 003",
+   "State": "GA",
+   "StreetAddress": "6481 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633822,
+   "OwnerName": "TESTOWNER 0AF1A3",
+   "ParcelNumber": "002  4154 004",
+   "State": "GA",
+   "StreetAddress": "5667 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633823,
+   "OwnerName": "TESTOWNER 5F1F33",
+   "ParcelNumber": "002  4154 005",
+   "State": "GA",
+   "StreetAddress": "5699 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633824,
+   "OwnerName": "TESTOWNER 4E2D86",
+   "ParcelNumber": "002  4154 006",
+   "State": "GA",
+   "StreetAddress": "1496 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633825,
+   "OwnerName": "TESTOWNER 509AE8",
+   "ParcelNumber": "002  4154 007",
+   "State": "GA",
+   "StreetAddress": "9081 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "BUFORD              ",
+   "OBJECTID": 8633826,
+   "OwnerName": "TESTOWNER F0C804",
+   "ParcelNumber": "002  4154 008",
+   "State": "GA",
+   "StreetAddress": "2878 TEST ST",
+   "Zip": "30519     "
+  },
+  {
+   "City": "TUCKER              ",
+   "OBJECTID": 8633827,
+   "OwnerName": "TESTOWNER 9E8D2C",
+   "ParcelNumber": "002  4162 001",
+   "State": "GA",
+   "StreetAddress": "5175 TEST ST",
+   "Zip": "30085     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633828,
+   "OwnerName": "TESTOWNER AB0062",
+   "ParcelNumber": "002  4163 001",
+   "State": "GA",
+   "StreetAddress": "5000 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "DOUGLASVILLE        ",
+   "OBJECTID": 8633829,
+   "OwnerName": "TESTOWNER 1CE624",
+   "ParcelNumber": "002  4163 002",
+   "State": "GA",
+   "StreetAddress": "4970 TEST ST",
+   "Zip": "30135     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633830,
+   "OwnerName": "TESTOWNER 298272 LLC",
+   "ParcelNumber": "002  4164 001",
+   "State": "GA",
+   "StreetAddress": "4681 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633831,
+   "OwnerName": "TESTOWNER 0C705F",
+   "ParcelNumber": "002  4164 002",
+   "State": "GA",
+   "StreetAddress": "3046 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "ATLANTA             ",
+   "OBJECTID": 8633832,
+   "OwnerName": "TESTOWNER 2BACEE",
+   "ParcelNumber": "002  4175 001",
+   "State": "GA",
+   "StreetAddress": "6645 TEST ST",
+   "Zip": "30334     "
+  },
+  {
+   "City": "SANDY               ",
+   "OBJECTID": 8633833,
+   "OwnerName": "TESTOWNER 9E34E7",
+   "ParcelNumber": "003  4149 001",
+   "State": "UT",
+   "StreetAddress": "3311 TEST ST",
+   "Zip": "84070     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633834,
+   "OwnerName": "TESTOWNER 986B6B",
+   "ParcelNumber": "003  4149 002",
+   "State": "GA",
+   "StreetAddress": "1325 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633835,
+   "OwnerName": "TESTOWNER E02908",
+   "ParcelNumber": "003  4149 003",
+   "State": "GA",
+   "StreetAddress": "595 TEST ST",
+   "Zip": "30263     "
+  },
+  {
+   "City": "NEWNAN              ",
+   "OBJECTID": 8633836,
+   "OwnerName": "TESTOWNER AB0062",
+   "ParcelNumber": "003  4150 001",
+   "State": "GA",
+   "StreetAddress": "5707 TEST ST",
+   "Zip": "30263     "
+  }
+ ],
+ "layer": "https://services1.arcgis.com/AaPyNbrJpNGryRqh/arcgis/rest/services/WeeklyUpdate_WinGapParcels/FeatureServer/0",
+ "where": "1=1"
+}

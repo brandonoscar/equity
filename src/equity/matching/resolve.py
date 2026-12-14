@@ -2405,7 +2405,8 @@ STATES: dict[str, dict[str, Any]] = {
                       "ga.gwinnett.parcels", "ga.forsyth.parcels", "ga.cherokee.parcels",
                       "ga.clarke.parcels", "ga.bibb.parcels", "ga.richmond.parcels",
                       "ga.bartow.parcels", "ga.lowndes.parcels",
-                      "ga.columbia.parcels"]},
+                      "ga.columbia.parcels", "ga.coweta.parcels", "ga.glynn.parcels",
+                      "ga.barrow.parcels", "ga.jackson.parcels"]},
     # Iowa sheriff sales (CivilView; county websites; Johnson County's PDF listing):
     # foreclosure judgments' debtors at the sold property. Polk County sheriff writs
     # (executions on small-claims and law judgments) match Polk owners (ia.polk.parcels).
@@ -2437,23 +2438,25 @@ STATES: dict[str, dict[str, Any]] = {
                        "ky.jefferson.commissioner_sale_results",
                        "ky.jefferson.commissioner_sales"], "courts": FEDERAL_COURTS,
            "owners": ["ky.boone.parcels", "ky.campbell.parcels", "ky.kenton.parcels",
-                      "ky.pendleton.parcels", "ky.warren.parcels"]},
+                      "ky.pendleton.parcels", "ky.warren.parcels", "ky.mccracken.parcels"]},
     "LA-EBR": {"debtors": ["la.ebr.adjudicated_parcels"], "courts": FEDERAL_COURTS,
                "owners": ["la.eastbatonrouge.parcels"]},
     "LA-LAFAYETTE": {"debtors": [], "courts": FEDERAL_COURTS, "owners": ["la.lafayette.parcels"]},
     "LA-COUNTIES": {"debtors": ["la.shreveport.adjudicated_property",
                     "la.ascension.sheriff_sales"], "courts": FEDERAL_COURTS,
                     "owners": ["la.ascension.parcels", "la.livingston.parcels",
-                               "la.st_bernard.parcels", "la.tangipahoa.parcels"]},
+                               "la.st_bernard.parcels", "la.tangipahoa.parcels",
+                               "la.calcasieu.parcels"]},
     # California: the state's top-500 delinquent taxpayer lists (FTB personal and corporate,
-    # CDTFA) against the San Jose owner table, the only California owner source so far.
-    # The four county rolls publish no owner names: their lots are found by property address
+    # CDTFA) against the San Jose owner table and the Butte and Shasta county owner layers.
+    # The other county rolls publish no owner names: their lots are found by property address
     # (nameless-lot review leads) and by the LA lists that name the parcel.
     "CA": {"debtors": ["ca.sonoma.defaulted_tax",
                     "ca.cdtfa.top500", "ca.ftb.top500_corporate", "ca.ftb.top500_personal",
                        "ca.los_angeles.defaulted_tax", "ca.los_angeles.registered_foreclosures"],
            "owners": ["ca.san_jose.parcels", "ca.losangeles.parcels", "ca.riverside.parcels",
-                      "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels"],
+                      "ca.sanbernardino.parcels", "ca.sandiego.parcels", "ca.alameda.parcels",
+                      "ca.butte.parcels", "ca.shasta.parcels"],
            "courts": FEDERAL_COURTS, "parcel_on_lien": True,
            "deeds": ["ca.alameda.latest_document"],
            "record_owners": ["ca.san_jose.building_permits_active",
@@ -2469,7 +2472,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "owners": ["mi.barry.parcels", "mi.eaton.parcels", "mi.genesee.parcels",
                                "mi.ingham.parcels", "mi.kalamazoo.parcels", "mi.lenawee.parcels",
                                "mi.macomb.parcels", "mi.ottawa.parcels", "mi.allegan.parcels",
-                               "mi.grand_traverse.parcels"]},
+                               "mi.grand_traverse.parcels", "mi.st_clair.parcels",
+                               "mi.berrien.parcels", "mi.monroe.parcels", "mi.midland.parcels"]},
     "MO": {"debtors": ["mo.st_louis_county.post_third_sale"], "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["mo.greene.parcels", "mo.jackson.parcels", "mo.st_louis_county.parcels",
@@ -2529,7 +2533,7 @@ STATES: dict[str, dict[str, Any]] = {
                     "va.fauquier.delinquent_taxes"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
                     "owners": ["va.albemarle.parcels", "va.alexandria_city.parcels",
-                               "va.henrico.parcels",
+                               "va.henrico.parcels", "va.augusta.parcels", "va.bedford.parcels",
                                "va.chesapeake_city.parcels", "va.chesterfield.parcels",
                                "va.fauquier.parcels", "va.franklin_city.parcels",
                                "va.gloucester.parcels", "va.isle_of_wight.parcels",
