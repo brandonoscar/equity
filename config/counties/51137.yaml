@@ -1,0 +1,35 @@
+source_id: va.orange.parcels
+state: VA
+# Orange County (VA) 'Tax Parcel' (layer 41 of the WebLogistics/Orange_WL_Concise map service
+# on the county's own ArcGIS Server; rebuilt daily, last_edited_date 2026-12-14): parcel shapes
+# joined to the Commissioner of the Revenue / assessment roll. 22,635 rows on 2026-12-14; the
+# 346 shapes with no roll record (no AccountName, AssessmentYear or values) are filtered out,
+# leaving 22,289 with AssessmentYear 2027: owner, owner mailing address, state class, zoning and
+# the 2027 land and total assessment. Those rows hold 21,196 distinct PINs (one PRN account
+# per PIN; the extra rows are multipart shapes of the same account): the lowest OBJECTID wins.
+# Not the older ArcGIS Online TaxParcelsService (stale since 2018).
+layer_url: https://gis.orangecountyva.gov/arcgis/rest/services/WebLogistics/Orange_WL_Concise/MapServer/41
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "137"}
+filter: "AssessmentYear IS NOT NULL"
+fields:
+  parcel_id: PIN         # 14 characters ('00400000000020'); MAP_PIN is the tax map form, PRN the account
+  # AccountName is the one owner field; 16 rows carry a care-of ('C/O', 'ATTN', '%') inside it,
+  # kept as published. BusinessName (filled on 1 row) is not mapped.
+  owner1: AccountName
+  mail_line1: OwnerAddress1   # street or PO box line (5 rows start with a care-of)
+  mail_city_state_zip: OwnerAddress2   # 'LOCUST GROVE VA 22508' (597 of the first 600 rows)
+  land_use_desc: StateClass   # 'SINGLE FAMILY SUBURB', 'AGR/UNDEV 20-99 ACR'
+  zoning: Zoning              # 'A; AGRICULTURAL'
+  land_value: CrtLand
+  total_value: CrtTotal       # = CrtLand + CrtMainStructures + CrtOtherStructures on every row
+  tax_year: AssessmentYear    # 2027 on every roll row on 2026-12-14
+value_basis: "CrtLand / CrtTotal = the county's current land and total assessed values (Virginia assesses at 100% of fair market value) for AssessmentYear (2027 on all 22,289 roll rows on 2026-12-14, so the assessment is dated 2027-01-01, after the check date); CrtTotal = CrtLand + CrtMainStructures + CrtOtherStructures on every row. The structure values are two fields and are not mapped as one building value. PreLand / PreTotal etc. (prior values) are not mapped; Exempt (Yes/No) is a tax-exemption flag, not homestead, and is not mapped. The site address is not mapped: ParcelAddress1 starts with the placeholder house number '0' on 3,247 rows and is blank on 945. Deed fields are not mapped: Deed mixes instrument numbers ('DB-03-0008626', two-digit year) with book-page references ('DB-1234-567') and other prefixes in one field, and LatestSaleDate holds typo dates (two later than 2026-12-14, the latest 2202-06-01), so the last deed is not unambiguous. Will, Plat, Legal1/2 and LatestSalePrice are not mapped."
+terms:
+  url: https://gis.orangecountyva.gov/arcgis/rest/services/WebLogistics/Orange_WL_Concise/MapServer
+  summary: "Orange County, Virginia public ArcGIS Server map service WebLogistics/Orange_WL_Concise (layer 41 'Tax Parcel'), free, no login, token or fee; no description, copyright, license or use-constraint text on the service or layer (read 2026-12-14), and no sale or redistribution wording found (a 2023 county newsletter describes the county Open Data Portal as offering 'free datasets'). gis.orangecountyva.gov/robots.txt answers 404 (no rules); orangecountyva.gov/robots.txt (200, Crawl-delay 20) allows the county website, which this source does not use."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

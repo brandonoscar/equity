@@ -1,0 +1,36 @@
+source_id: mi.ionia.parcels
+state: MI
+# Ionia County (MI) tax parcels: hosted feature layer 'Ionia_County_Tax_Parcels' on ArcGIS
+# Online (item e0aaada2160f41ea9591a4d094efb5b9, tagged IoniaCounty, 'Tax parcels for Ionia
+# County', used by the county's ioniacounty.maps.arcgis.com Tax Parcel Viewer; data last edited
+# 2026-11-16; 31,652 rows on 2026-12-14, owner filled on 31,394): owner, owner mailing
+# address, property city/ZIP and zoning. No property class, values, tax year, homestead or
+# deed fields. Do not use the older 'Ionia_County_Tax_Parcels_Public' (2022).
+# CountyParcels_PIN repeats (31,451 distinct; split and multipart shapes): the lowest OBJECTID
+# row wins; 93 rows have no parcel number and are skipped.
+layer_url: https://services9.arcgis.com/i2awudUyJK8gxxEe/ArcGIS/rest/services/Ionia_County_Tax_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "067"}
+fields:
+  parcel_id: CountyParcels_PIN   # '34-011-006-000-100-20'
+  owner1: Parcel_Data_OWNERNAME  # one owner field; no row starts 'C/O', 'ATTN' or 'CARE OF'
+  mail_line1: Parcel_Data_OWNERADDRESS
+  mail_city: Parcel_Data_OWNERCITY
+  mail_state: Parcel_Data_OWNERSTATE
+  mail_zip: Parcel_Data_OWNERZIPCODE
+  # PROPERTYFULLADDR ('NUMBER STREET CITY MI ZIP', one string) starts with the house number
+  # placeholder '0 ' on 7,561 rows, so it is not mapped; only the property city, state and
+  # ZIP are.
+  situs_city: Parcel_Data_PROPERTYCITY
+  situs_state: Parcel_Data_PROPERTYSTATE
+  situs_zip: Parcel_Data_PROPERTYZIP
+  zoning: Zoning         # township codes ('R-2', 'R2', 'A-C' ...); filled on about 7,700 rows, '0' on 151
+value_basis: "No values in the layer (owner, mailing address, property city/ZIP, zoning, acreage, parent parcel and comments only)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=e0aaada2160f41ea9591a4d094efb5b9
+  summary: "Ionia County, Michigan hosted feature layer on ArcGIS Online (public item e0aaada2160f41ea9591a4d094efb5b9, tagged IoniaCounty), free, no login, token or fee. licenseInfo and accessInformation are empty. The item description is a disclaimer only (read 2026-12-14): 'This data is neither a legally recorded map nor a survey and is not intended to be used as such, Ionia County does not guarantee the accuracy, current status, or completeness of the material contained herein and is not responsible for any misuse or misrepresentation of this information or its derivatives. The user of this data acknowledges that the County shall not be liable for any damages, and expressly waives all claims, and agrees to defend, indemnify, and hold harmless the County from any and all claims ...'. The Tax Parcel Viewer splash ('I agree to the above disclaimer') ends: 'The County shall remain the exclusive owner of all right, title, and interest in all specifically copyrighted information on this website.' No commercial, mailing-list or resale limit found. CAVEAT: www.ioniacounty.org answers 403 to robots.txt and to its pages, so the county website could not be checked for data sales or a crawler policy. services9.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

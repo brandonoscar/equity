@@ -1,0 +1,41 @@
+source_id: va.roanoke_city.parcels
+state: VA
+# City of Roanoke (VA) parcels with Real Estate Valuation data (Public/Parcels map service
+# layer 0 on the city's own ArcGIS Server, Department of Technology GIS; sales recorded to
+# 2026-11-30). 44,522 rows on 2026-12-14, one per TAXID (no repeats; 5 without an OWNER):
+# owner, second owner, owner mailing address, property class, zoning and the 2026 land and
+# total assessment. An independent city: its own FIPS 51770, not Roanoke County (51161).
+layer_url: https://gis03.roanokeva.gov/arcgis/rest/services/Public/Parcels/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 5000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "770"}
+fields:
+  parcel_id: TAXID       # '1010103' (a letter suffix on a few: '1010103A')
+  owner1: OWNER
+  # OWNER2 (8,644 rows) holds second names only: none starts or contains 'C/O', 'ATTN',
+  # 'CARE OF' or '%' on 2026-12-14 (3 start with a digit, e.g. a numbered company name).
+  owner2: OWNER2
+  # OWNERADDR1 is the one mailing street line. On about 1,360 rows it holds a care-of line
+  # instead ('%' 664, 'C/O' or 'ATTN' 696) with no street after it: kept as published on the
+  # mailing address, never as an owner.
+  mail_line1: OWNERADDR1
+  mail_city: MAILCITY
+  mail_state: MAILSTATE
+  mail_zip: MAINZIPCOD
+  land_use_desc: PROPERTYDE   # '400-Commercial/Industrial' (code and label)
+  zoning: ZONEDESC            # 'D', 'RM-1'
+  land_value: LANDVAL1
+  total_value: TOTALVAL1
+  # ASSESSMENT is the effective date of the current values as MM/DD/YYYY text: '01/01/2026'
+  # on 43,800 rows and a later 2026 date (supplemental change) on all but one other row.
+  # The adapter reads only a numeric year, so the year is the const 2026: bump it when the
+  # layer rolls to the 2027 values.
+  tax_year: {const: 2026}
+value_basis: "LANDVAL1 / TOTALVAL1 = the City Real Estate Valuation office's current land and total assessed values (Virginia assesses at 100% of fair market value), effective per ASSESSMENT ('01/01/2026' on 43,800 of 44,522 rows on 2026-12-14, a later 2026 date on all but one of the rest); LANDVAL2 / TOTALVAL2 are the prior values (ASSESSME_1, '01/01/2025' on 42,962 rows; TOTALVAL1 > TOTALVAL2 on 272 of the first 300 rows) and are not mapped. tax_year is the const 2026 because ASSESSMENT is MM/DD/YYYY text. DWELLINGVA / DWELLING_1 (dwelling value only) are not mapped, so no building value. The site address is not mapped: ADDRNBR is '0' on 7,090 rows (LOCADDR starts '0 ' on 6,980), a placeholder that would put a false house number on the line, and LOCZIP is empty on every row. Deed fields are not mapped: DOCNUM1 / SALEDATE1 and DOC2NUM / SALEDATE2 are two recent sales, but SALEDATE1 is earlier than SALEDATE2 on 2,167 rows, so neither pair is reliably the last deed. GRANTOR1/2, SALEAMT1/2 and LEGALDESC are not fetched."
+terms:
+  url: https://gis03.roanokeva.gov/arcgis/rest/services/Public/Parcels/MapServer
+  summary: "City of Roanoke, Virginia (Department of Technology GIS) public ArcGIS Server map service Public/Parcels, free, no login, token or fee. No license, use-constraint or resale text on the service or layer (the copyright field is a staff contact block; read 2026-12-14). The city's 'How to download data' guide (gis03.roanokeva.gov/GISDocs, 'Download GIS Data.pdf') sends users to the free City of Roanoke Open Data Portal, where 'The latest & most current parcel data is available as well - Parcels' as CSV, KML and GeoJSON; no sale or redistribution wording found. gis03.roanokeva.gov/robots.txt answers 404 (no rules); www.roanokeva.gov/robots.txt answers 403 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

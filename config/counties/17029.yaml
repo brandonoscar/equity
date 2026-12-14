@@ -1,0 +1,51 @@
+source_id: il.coles.parcels
+state: IL
+# Coles County (IL) ownership parcels: the county's ArcGIS Server map service
+# ColesCounty/ColesParcels_2026_02_20 layer 0 'OwnershipParcels2026-02-20_Final' (a parcel
+# fabric snapshot of 2026-02-20 joined to the assessor's Devnet record; 28,674 rows on
+# 2026-12-14, owner1_nam filled on 22,938): owner, owner mailing address, site address,
+# property class and the last recorded deed. The 5,736 rows without an owner have no
+# assessor record (no class, values or assessment date). The county publishes a new
+# ColesParcels_<date> service per snapshot (Parcels_2025 is the older one); point layer_url at
+# the newest.
+# PIN repeats (26,625 distinct; 918 parcels on more than one row, split and multipart shapes):
+# the lowest FID row wins, and no parcel loses its owner that way (checked 2026-12-14); 572
+# rows have a blank PIN and are skipped.
+# The layer refuses paged queries, statistics and ORDER BY (supportsPagination,
+# supportsStatistics and supportsAdvancedQueries false); it answers returnIdsOnly and
+# returnCountOnly, so FID windows of page_size ids are read whole.
+layer_url: https://www.colesco.illinois.gov/arcgis/rest/services/ColesCounty/ColesParcels_2026_02_20/MapServer/0
+order_by: FID
+page_size: 1000          # maxRecordCount 2000
+paginate: false
+min_interval_s: 2.5
+county: {constant: "029"}
+fields:
+  parcel_id: PIN         # '2019455010' (10-digit PIN; ALTPIN '11-0-02719-000' is the dashed form)
+  owner1: owner1_nam
+  # owner2_nam is blank on every row. mailto_n_1 (tax-bill mail-to name) and DEEDNAME (the
+  # grantee as written on the deed) are not mapped.
+  mail_line1: owner1_add  # 115 rows hold a care-of line here ('C/O ...'), kept as published
+  mail_line2: owner1_a_1
+  mail_city_state_zip: owner1_csz   # 'MATTOON IL 61938'
+  # site_addre is the property street line (blank on 11,022 rows; none starts with a '0'
+  # house number). site_csz ('CITY IL ZIP') has no canonical slot and is not split.
+  situs_line1: site_addre
+  situs_state: {const: IL}
+  land_use_code: class   # Illinois property class, '0030', '0040', '0060' ...
+  land_use_desc: PCLCLASS   # 'Residential', 'Commercial' ...
+  # RECORDING is the recorder's document number of the last transfer, all digits: 12 digits
+  # (four-digit year + sequence) on most rows, 7 or 9 on older ones. Its year matches the
+  # SALEDATE year on 94% of sampled rows, and it equals the assessor's own document_n on 95%
+  # of the rows that have both. date_of_sa / document_n are not used: date_of_sa disagrees
+  # with document_n's year on 45% of sampled rows (it is often an older sale).
+  deed_number: RECORDING
+  deed_date: {date_of: SALEDATE}
+deed_label: "last deed of record (recorder document number RECORDING; dated by SALEDATE, the sale date)"
+value_basis: "No values are mapped: the layer splits the assessment into non_farm_l, non_farm_b, farm_land and farm_build (no total), and names no tax year; its only year-like field is assessed_l, a date (2025-11-06 on all 22,930 assessor rows). tax_billed (tax amount) is not mapped. The homestead and senior flags (hel_flag, his_flag, hie_flag, hes_flag, hep_flag ...) are not mapped since homestead is only written with an assessment. SALEAMT / ADJSALEAMO (sale price) are not mapped."
+terms:
+  url: https://www.colesco.illinois.gov/arcgis/rest/services/ColesCounty/ColesParcels_2026_02_20/MapServer
+  summary: "Coles County, Illinois public ArcGIS Server map service ColesCounty/ColesParcels_2026_02_20 (county-hosted at www.colesco.illinois.gov), free, no login, token or fee. The layer has no copyright, description, license or use-constraint text (read 2026-12-14), and no license, data sales or mailing-list text was found on the county's (CCRPDC) GIS page. www.colesco.illinois.gov/robots.txt answers 200 with an HTML page that holds no robots rules (no rules). The old county host www.co.coles.il.us reset the connection on robots.txt and is not used."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

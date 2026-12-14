@@ -1,0 +1,35 @@
+source_id: va.campbell.parcels
+state: VA
+# Campbell County (VA) parcels, hosted feature layer 'Parcel Ownership' (layer 6 of
+# Parcel_Ownership) in the county's ArcGIS Online org (copyright 'Campbell County, VA GIS
+# Office'), data last edited 2026-11-30 (sales dated to 2026-11-18). 37,742 rows on 2026-12-14,
+# NAME1 filled on 37,717: owner, second owner, owner mailing address and property class.
+# MAP_NUMBER is filled on every row with 37,714 distinct values (multipart parcels repeat):
+# the lowest OBJECTID row wins.
+layer_url: https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer/6
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "031"}
+fields:
+  # MAP_NUMBER is the tax map number with dashes ('47C-3-1'). ACCOUNT holds the same number
+  # fixed-width and space-padded (' 47C  3      1'), and parcel ids are compared with
+  # whitespace removed, which could merge two different map numbers, so it is not the key.
+  parcel_id: MAP_NUMBER
+  owner1: NAME1
+  # NAME2 (filled on 3,878 rows) has no care-of line: no row starts or contains 'C/O', 'ATTN',
+  # 'CARE OF' or '%'. 37 rows hold a bare 'ET AL' / 'ETUX' / 'TRUSTEE(S)' / 'TRS' token,
+  # kept as published.
+  owner2: NAME2
+  mail_line1: MAILINGADD   # no care-of lines
+  mail_city: MAILINGCIT
+  mail_state: MAILINGSTA   # space-padded ('VA  '), whitespace collapsed
+  mail_zip: MAILINGZIP     # '24588' or '24588-1234'
+  land_use_code: PROPERTYCL
+value_basis: "LANDMARKET / IMPROVEMEN (County land and improvement values, as text) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted. No zoning field. The site address is not mapped: STRTNUM (house number) is 0 on 4,137 rows that have a street name, which would put a false house number on the line, and STRTCITY / STRTZIP alone are not an address. Deed fields are not mapped: DOCUMENTNU mixes book-and-page references with letter-prefixed ones, INSTRUMENT is blank on about 9,600 owner rows, and SALE1D (sale date) is a 1900-01-01 placeholder on 2,831 rows, so which document a row names is ambiguous. SALE1AMT and GRANTOR1 are not mapped or fetched."
+terms:
+  url: https://services1.arcgis.com/d6RVn1EQDwncFtWo/arcgis/rest/services/Parcel_Ownership/FeatureServer
+  summary: "Campbell County, Virginia ArcGIS Online organization, hosted feature service Parcel_Ownership (copyrightText 'Campbell County, VA GIS Office'), public, free, no login, token or fee. The item's licenseInfo is a disclaimer only: 'Campbell County assumes no liability from use of these maps or data...' (no warranty; read 2026-12-14). The county GIS Maps page links a free open data hub (data1-campbellva.hub.arcgis.com, 'GIS Data Download'). No sale, resale, redistribution, mailing-list or commercial-use wording found. services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.campbellcountyva.gov/robots.txt (200) allows these paths with Crawl-delay 20."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

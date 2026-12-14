@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "DeedBook": "332",
+   "DeedPage": "101",
+   "LandUseCode": "2",
+   "OBJECTID": 1,
+   "Owner": "TESTOWNER 7081C4",
+   "OwnerAddress1": "8351 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "RecordNo": "3",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "563",
+   "DeedPage": "236",
+   "LandUseCode": "2",
+   "OBJECTID": 2,
+   "Owner": "TESTOWNER E30AF5",
+   "OwnerAddress1": "6961 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "RecordNo": "5",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1281",
+   "DeedPage": "545",
+   "LandUseCode": "2",
+   "OBJECTID": 3,
+   "Owner": "TESTOWNER 68905A",
+   "OwnerAddress1": "7206 TEST ST",
+   "OwnerAddress2": "CRIMORA, VA 24431",
+   "RecordNo": "10",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": null,
+   "DeedPage": null,
+   "LandUseCode": "19",
+   "OBJECTID": 4,
+   "Owner": "TESTOWNER 1BEA65",
+   "OwnerAddress1": null,
+   "OwnerAddress2": ", 0",
+   "RecordNo": "2630",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "439",
+   "DeedPage": "423",
+   "LandUseCode": "2",
+   "OBJECTID": 5,
+   "Owner": "TESTOWNER 209E10",
+   "OwnerAddress1": "8802 TEST ST",
+   "OwnerAddress2": "SPOTSYLVANIA, VA 22553",
+   "RecordNo": "23",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "93",
+   "DeedPage": "179",
+   "LandUseCode": "2",
+   "OBJECTID": 6,
+   "Owner": "TESTOWNER 714379",
+   "OwnerAddress1": "8677 TEST ST",
+   "OwnerAddress2": "Louisa, VA 23093",
+   "RecordNo": "34",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1018",
+   "DeedPage": "105",
+   "LandUseCode": "1",
+   "OBJECTID": 7,
+   "Owner": "TESTOWNER 88A4A1",
+   "OwnerAddress1": "8422 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "RecordNo": "39",
+   "ZONING": "TOWN"
+  },
+  {
+   "DeedBook": "1050",
+   "DeedPage": "137",
+   "LandUseCode": "2",
+   "OBJECTID": 8,
+   "Owner": "TESTOWNER B38EAD",
+   "OwnerAddress1": "3990 TEST ST",
+   "OwnerAddress2": "MIDLOTHIAN, VA 23113",
+   "RecordNo": "61",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1465",
+   "DeedPage": "156",
+   "LandUseCode": "2",
+   "OBJECTID": 9,
+   "Owner": "TESTOWNER 61E22A",
+   "OwnerAddress1": "2888 TEST ST",
+   "OwnerAddress2": "MONTPELIER, VA 23192",
+   "RecordNo": "63",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1504",
+   "DeedPage": "928",
+   "LandUseCode": "2",
+   "OBJECTID": 10,
+   "Owner": "TESTOWNER E77C83",
+   "OwnerAddress1": "1041 TEST ST",
+   "OwnerAddress2": "MINERAL, VA 23117",
+   "RecordNo": "67",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1591",
+   "DeedPage": "454",
+   "LandUseCode": "1",
+   "OBJECTID": 11,
+   "Owner": "TESTOWNER 8D4133",
+   "OwnerAddress1": "6986 TEST ST",
+   "OwnerAddress2": "MINERAL, VA 23117",
+   "RecordNo": "70",
+   "ZONING": "TOWN"
+  },
+  {
+   "DeedBook": "1298",
+   "DeedPage": "747",
+   "LandUseCode": "7",
+   "OBJECTID": 12,
+   "Owner": "TESTOWNER F575A3",
+   "OwnerAddress1": "4376 TEST ST",
+   "OwnerAddress2": "FORK UNION, VA 23055",
+   "RecordNo": "90",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "868",
+   "DeedPage": "629",
+   "LandUseCode": "2",
+   "OBJECTID": 13,
+   "Owner": "TESTOWNER C8275A",
+   "OwnerAddress1": "5296 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "RecordNo": "108",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1577",
+   "DeedPage": "550",
+   "LandUseCode": "2",
+   "OBJECTID": 14,
+   "Owner": "TESTOWNER 63E5A7",
+   "OwnerAddress1": "1459 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "RecordNo": "137",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "57",
+   "DeedPage": "194",
+   "LandUseCode": "2",
+   "OBJECTID": 15,
+   "Owner": "TESTOWNER 3F48AD",
+   "OwnerAddress1": "2256 TEST ST",
+   "OwnerAddress2": "BUMPASS, VA 23024",
+   "RecordNo": "138",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "473",
+   "DeedPage": "834",
+   "LandUseCode": "2",
+   "OBJECTID": 16,
+   "Owner": "TESTOWNER 5F97B4",
+   "OwnerAddress1": "6821 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "RecordNo": "143",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1942",
+   "DeedPage": "273",
+   "LandUseCode": "2",
+   "OBJECTID": 17,
+   "Owner": "TESTOWNER F6B7BC",
+   "OwnerAddress1": "446 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "RecordNo": "154",
+   "ZONING": "A1"
+  },
+  {
+   "DeedBook": "1867",
+   "DeedPage": "674",
+   "LandUseCode": "7",
+   "OBJECTID": 18,
+   "Owner": "TESTOWNER FD0B21",
+   "OwnerAddress1": "8838 TEST ST",
+   "OwnerAddress2": "MINERAL, VA 23117",
+   "RecordNo": "176",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1864",
+   "DeedPage": "272",
+   "LandUseCode": "2",
+   "OBJECTID": 19,
+   "Owner": "TESTOWNER 159489",
+   "OwnerAddress1": "7488 TEST ST",
+   "OwnerAddress2": "STAFFORD, VA 22554",
+   "RecordNo": "185",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1422",
+   "DeedPage": "602",
+   "LandUseCode": "2",
+   "OBJECTID": 20,
+   "Owner": "TESTOWNER E5ADC7",
+   "OwnerAddress1": "4314 TEST ST",
+   "OwnerAddress2": "RAPIDAN, VA 22733",
+   "RecordNo": "242",
+   "ZONING": "R2"
+  },
+  {
+   "DeedBook": "1568",
+   "DeedPage": "189",
+   "LandUseCode": "7",
+   "OBJECTID": 21,
+   "Owner": "TESTOWNER BF992B",
+   "OwnerAddress1": "7215 TEST ST",
+   "OwnerAddress2": "LOUISA, VA 23093",
+   "RecordNo": "252",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1286",
+   "DeedPage": "15",
+   "LandUseCode": "2",
+   "OBJECTID": 22,
+   "Owner": "TESTOWNER 41E500",
+   "OwnerAddress1": "2889 TEST ST",
+   "OwnerAddress2": "GORDONSVILLE, VA 22942",
+   "RecordNo": "255",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1562",
+   "DeedPage": "90",
+   "LandUseCode": "7",
+   "OBJECTID": 23,
+   "Owner": "TESTOWNER B2EEB2",
+   "OwnerAddress1": "1196 TEST ST",
+   "OwnerAddress2": "FREDERICKSBURG, VA 22407",
+   "RecordNo": "199",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "2005",
+   "DeedPage": "372",
+   "LandUseCode": "2",
+   "OBJECTID": 24,
+   "Owner": "TESTOWNER 37F67B INC",
+   "OwnerAddress1": "2044 TEST ST",
+   "OwnerAddress2": "Fredericksburg, VA 22407",
+   "RecordNo": "207",
+   "ZONING": "A2"
+  },
+  {
+   "DeedBook": "1882",
+   "DeedPage": "143",
+   "LandUseCode": "7",
+   "OBJECTID": 25,
+   "Owner": "TESTOWNER EE93A4",
+   "OwnerAddress1": "5464 TEST ST",
+   "OwnerAddress2": "MANASSAS, VA 20112",
+   "RecordNo": "216",
+   "ZONING": "A2"
+  }
+ ],
+ "layer": "https://services.arcgis.com/JpCRGiMdPvzLX1GI/arcgis/rest/services/Louisa_WL_P/FeatureServer/25",
+ "where": "1=1"
+}

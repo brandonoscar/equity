@@ -1,0 +1,42 @@
+source_id: va.shenandoah.parcels
+state: VA
+# Shenandoah County (VA) parcels, hosted feature layer 'Parcels' (layer 29 of Shenandoah_WL_P,
+# 'GIS Mapping for Shenandoah County, VA') in the county's ArcGIS Online org (urlKey shencogis).
+# A SNAPSHOT: the layer was last edited 2025-03-04 and its newest SaleDate is 2025-02-21, so
+# owners are as of early 2025, about 21 months before 2026-12-14. The county's current parcel
+# layer (SHENANDOAH_PARCELS, edited 2026-12-11) has no owner field. 38,675 rows on 2026-12-14,
+# MLNAM filled on 38,331: owner, owner mailing address (one string), property address and ZIP,
+# and the occupancy code. PIN repeats (34,241 distinct on the 38,331 owner rows): the lowest
+# OBJECTID row wins.
+layer_url: https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_WL_P/FeatureServer/29
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "171"}
+# Only rows joined to the assessment roll: the 344 shapes with no MLNAM (e.g. National Forest;
+# none has an MRECNO) carry no owner, and the first 25 OBJECTIDs are all such shapes.
+filter: "MLNAM IS NOT NULL AND MLNAM <> ''"
+fields:
+  # '25-((A))-1'. MRECNO (the assessment record) is not the key: 33,543 distinct values on
+  # 38,331 rows, fewer than the distinct PINs, so one record can cover several PINs.
+  parcel_id: PIN
+  # MLNAM holds the whole owner name ('LAST FIRST' or the entity). MFNAM is not a first name
+  # but a second name line (filled on 8,019 rows) that mixes second owners with care-of lines
+  # (219 'C/O ...', 136 'ATTN ...', and '% ...' lines), so it is not mapped as owner2.
+  # 10 MLNAM rows carry an 'ATTN' inside the name, kept as published.
+  owner1: MLNAM
+  # OWNERADDRESS is one string, 'STREET CITY, ST ZIP', with no comma between street and city,
+  # so the adapter keeps it whole as the street line (it never guesses where the street ends).
+  # 54 rows start 'C/O' or 'ATTN', kept as published.
+  mail_full: OWNERADDRESS
+  situs_line1: FULL_ADDRESS   # filled on 24,397 rows; no '0 ' house numbers
+  situs_state: {const: VA}
+  situs_zip: ZIPCODE
+  land_use_code: MOCCUP       # occupancy / property class code ('10', '15')
+value_basis: "SNAPSHOT last edited 2025-03-04. MTOTLD / MIMPRV / MTOTPR (County land, improvement and total values) are present but the layer has no tax-year or assessment-date field, so no values or tax_year are mapped and no assessment facts are emitted. MASSLU is a land-use (deferral) value, not a code, and is not mapped. No zoning or homestead field. Deed fields are not mapped: MINNO_ (instrument number) is empty on every row, MINTYR is 0 on 23,788 rows, and MDPAGE is 0 on 12,670 rows while MDBOOK is set, so whether MDBOOK/MDPAGE name a book and page or an instrument is ambiguous. SaleDate, MSELLP and MGRNTR are not mapped or fetched."
+terms:
+  url: https://services3.arcgis.com/Go03KwgyEiqQLKju/arcgis/rest/services/Shenandoah_WL_P/FeatureServer
+  summary: "Shenandoah County, Virginia ArcGIS Online organization (urlKey shencogis), hosted feature service Shenandoah_WL_P ('GIS Mapping for Shenandoah County, VA'), public, free, no login, token or fee. The layer and item have no description, copyrightText or licenseInfo (read 2026-12-14), and the county GIS page has no sale wording. No resale, redistribution, mailing-list or commercial-use restriction found. services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); shenandoahcountyva.gov and shenandoahcountyva.us robots.txt (200) allow these paths with Crawl-delay 20."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

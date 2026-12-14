@@ -1,0 +1,47 @@
+source_id: mi.newaygo.parcels
+state: MI
+# Newaygo County (MI) parcels: the county's own ArcGIS Server (arcgisweb.countyofnewaygo.com),
+# map service WebApps/DrainsParcelsNewaygoCounty layer 0 'Newaygo County Parcels' (40,099 rows
+# on 2026-12-14; OWNER_NAME filled on 38,953). It holds the assessing record joined to the
+# parcel shapes: owner, owner mailing address, property address, Michigan property class,
+# zoning, SEV and taxable value, and the principal residence exemption percent.
+# The 1,146 rows without an owner have no STATUS, address or values either (shapes the
+# assessing record did not join to); they are kept as parcels without owners. The filter drops
+# the 36 rows whose STATUS is 'Inactive' (33) or 'Split/Combine' (3), parcels the county has
+# retired. PIN repeats (39,791 distinct over 40,098 filled rows; multipart shapes): the lowest
+# OBJECTID row wins; 1 row has no PIN and is skipped.
+# CURRENCY IS UNPROVEN: the layer has no date or tax-year field, no editingInfo, and the service
+# and layer descriptions are empty (read 2026-12-14). The county portal item for the public
+# viewer that shows the same 40,099 parcels (PublicCountyViewerProV3) was modified 2026-04-16,
+# which suggests the 2026 roll, but nothing in the layer says which roll it is. So no values,
+# tax year or homestead are mapped.
+layer_url: https://arcgisweb.countyofnewaygo.com/hosting/rest/services/WebApps/DrainsParcelsNewaygoCounty/MapServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "123"}
+filter: "STATUS IS NULL OR STATUS = 'Active'"
+fields:
+  parcel_id: PIN         # '62-04-06-200-001' (PACKEDPIN is the same without dashes)
+  owner1: OWNER_NAME
+  # OWNER_2 (filled on 1,953 rows) carries care-of / attention lines on 7 of them ('C/O ...',
+  # 'ATTN ...'), so it is not mapped as owner2. OWNER_CARE (4,156 rows) is the care-of line.
+  mail_line1: OWNER_ADDR
+  mail_city: OWNER_CITY
+  mail_state: O_STATE
+  mail_zip: OWNER_ZIP    # '49307' or '49307-1234'
+  # P_ADDRESS is the joined property address. P_NUMB (house number) is the placeholder '0' on
+  # 10,777 rows and is not mapped; P_ADDRESS is blank on 10,720 of those and no P_ADDRESS
+  # starts with '0 '.
+  situs_line1: P_ADDRESS
+  situs_city: P_CITY
+  situs_state: {const: MI}
+  situs_zip: P_ZIP
+  land_use_code: CLASS   # Michigan property class: 401 residential improved, 402 vacant ...
+value_basis: "No values are mapped: ASSESSED (alias 'Equalized Value', the SEV) and TAXABLE (taxable value) are text fields with no tax year or roll date anywhere in the layer or service, so the roll year cannot be shown. HOME_PERC (principal residence exemption percent, 100 on 20,633 rows and 0 on 18,179) is likewise not mapped, since homestead is only written with an assessment. ZONING is 'LOCAL ZONE' (zoning by the local unit, not a district) on 37,619 rows and 'R1' on 1,302, so it is not mapped. No deed or sale fields; the legal description (desc_01..desc_22) is not mapped."
+terms:
+  url: https://arcgisweb.countyofnewaygo.com/hosting/rest/services/WebApps/DrainsParcelsNewaygoCounty/MapServer
+  summary: "Newaygo County, Michigan ArcGIS Enterprise map service WebApps/DrainsParcelsNewaygoCounty (county-hosted), public, free, no login, token or fee. The service and layer have no description, copyright, license or use-constraint text (read 2026-12-14). The county website says 'Our GIS data is made available to the public, free of charge, in our online County Map Viewer.'; its disclaimer is reference-only, and no data sales, mailing-list or redistribution restriction was found. arcgisweb.countyofnewaygo.com/robots.txt answers 404 (no rules); www.newaygocountymi.gov robots allows."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

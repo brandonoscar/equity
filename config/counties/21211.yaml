@@ -1,0 +1,38 @@
+source_id: ky.shelby.parcels
+state: KY
+# Shelby County KY parcels with PVA ownership (Parcels_Service layer 0, a hosted feature
+# service of the Triple S Planning Commission, the joint planning commission for Shelby County
+# and its cities, on ArcGIS Online; not the PVA itself: the item credits the data to the Shelby
+# County PVA, and its description reads 'Current as of November 11, 2026'; data last edited
+# 2026-12-04). 23,398 rows on 2026-12-14, 32 without a Name: owner, owner mailing address and
+# property location. PARCEL_ID repeats on some rows (23,184 distinct values incl. blank;
+# multipart shapes): the lowest OBJECTID wins. 3 rows have no PARCEL_ID and are skipped.
+# The layer has no second-owner, care-of, land use, zoning, value, tax-year or deed field.
+layer_url: https://services2.arcgis.com/VqPd1Ybcc46AvijK/arcgis/rest/services/Parcels_Service/FeatureServer/0
+order_by: OBJECTID
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "211"}
+fields:
+  parcel_id: PARCEL_ID   # '028-00-001' (a letter suffix on split parcels: '028-00-001A')
+  owner1: Name
+  # Address1 / Address2 are the mailing lines. Address2 is filled on 2,581 rows, and there
+  # Address1 is usually a care-of or attention line (532 rows start 'C/O', 22 'ATTN'): kept
+  # as published on the mailing address, never as an owner.
+  mail_line1: Address1
+  mail_line2: Address2
+  mail_city: City
+  mail_state: State
+  mail_zip: Zip          # '40065', '40065-' or '40065-1234'; the first five digits are used
+  # Location is the property location in street-then-number order ('MAIN ST  123'), kept as
+  # published; 41 rows are blank, 43 of the first 200 have no number, none has a '0'. No
+  # site city or ZIP in the layer.
+  situs_line1: Location
+  situs_state: {const: KY}
+value_basis: "The layer has no value, tax-year, land use, zoning, homestead or deed fields; no assessment facts and no deeds are emitted. Descriptio (a free-text description) is not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=47f6695aec3643d7b86a1ffedc1a0e3b
+  summary: "Triple S Planning Commission (joint Shelby County / city planning commission, ArcGIS Online org VqPd1Ybcc46AvijK) public hosted feature service 'Parcels_Service', data credited to the Shelby County PVA (item accessInformation and layer copyrightText); free, no login, token or fee. The item has no licenseInfo and no use-constraint text (read 2026-12-14); neither the county PVA page nor its qPublic page offers the data for sale. The Kentucky Department of Revenue's general schedule routes GIS digital-data requests through the local PVA with a '$50 request fee'; that is a state-wide request schedule, not a sale of this public layer. services2.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed); www.arcgis.com/robots.txt allows the item paths. The commission's own website (shelbypz.com) reset the connection on robots.txt (counted as disallow all) and is not contacted."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

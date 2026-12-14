@@ -1,0 +1,41 @@
+source_id: va.franklin.parcels
+state: VA
+# Franklin County (VA) parcels on the county's own ArcGIS Server, PublicServices/UpdatedWebParcels
+# map service layer 0 'Updated Web Parcels', parcel polygons joined to the Commissioner of the
+# Revenue's real estate master (sales dated to 2026-11-19). 49,532 rows on 2026-12-14,
+# owner_name filled on 49,173: owner, owner mailing address, property address and ZIP, land use
+# class, zoning and the deed book and page. PIN repeats (43,228 distinct on 49,525 rows; the
+# real estate record and map number are 1:1 with PIN, so these are multipart polygons of one
+# parcel): the lowest OBJECTID_1 row wins. Not Franklin city (51620, va.franklin_city.parcels).
+layer_url: https://gis.franklincountyva.gov/arcgis/rest/services/PublicServices/UpdatedWebParcels/MapServer/0
+order_by: OBJECTID_1
+page_size: 2000          # maxRecordCount 50000; supportsPagination true
+min_interval_s: 2.5
+county: {constant: "067"}
+fields:
+  parcel_id: PIN           # ten digits ('0010000300'); Parcel_No is the same
+  owner1: owner_name       # one name field, no second owner (1 row holds 'C/O' in the name)
+  # owner_address starts 'C/O', 'ATTN' or 'CARE OF' on 1,908 rows (a care-of line instead of
+  # the street), kept as published.
+  mail_line1: owner_address
+  mail_city: owner_city
+  mail_state: owner_state
+  mail_zip: owner_zip
+  situs_line1: FULLADDR    # filled on 34,631 rows; no '0 ' house numbers
+  situs_state: {const: VA}
+  situs_zip: ZipCode
+  land_use_code: land_use_class_code   # '20'
+  land_use_desc: land_use_class_desc   # 'SINGLE FAMILY SUBURB - RES'
+  zoning: zoning
+  # The Circuit Court deed book and page of the current owner's deed. Empty or '0' on 4,034
+  # rows (3,213 of them carry a will book instead); 553 books are letter-prefixed and 2,731
+  # pages are '0', kept as published. Written on owner rows only (no deed_date, no instrument).
+  deed_book: deed_book
+  deed_page: deed_page
+value_basis: "land_value / improvement_value / total_assessed_value / land_use_value (County assessed values; Virginia assesses at 100% of fair market value) are present but the layer has no tax-year or assessment-date field (consideration_year is the sale year), so no values or tax_year are mapped and no assessment facts are emitted. deed_book / deed_page are written on owner rows; no deed instrument is emitted: consideration_date is the sale date, and the instrument_type codes (LR on 41,609 rows, DB, DG, WI, DI, ...) are undocumented, so the instrument year/number, will book/page and plat book/page are not mapped. consideration (price) and grantor are not mapped or fetched."
+terms:
+  url: https://gis.franklincountyva.gov/arcgis/rest/services/PublicServices/UpdatedWebParcels/MapServer
+  summary: "Franklin County, Virginia public ArcGIS Server map service PublicServices/UpdatedWebParcels (copyrightText 'Franklin County GIS - 2023', the service's copyright date), free, no login, token or fee; the layer has no description, license or use-constraint text (read 2026-12-14). The county fee schedule lists planning fees only, with no GIS data fees, and the county links a free open data site (data-franklincova.opendata.arcgis.com). No sale, resale, redistribution, mailing-list or commercial-use wording found. gis.franklincountyva.gov/robots.txt answers HTTP 404 (RFC 9309: no rules, allowed); www.franklincountyva.gov/robots.txt (200) allows these paths with Crawl-delay 20."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
