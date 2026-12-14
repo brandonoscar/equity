@@ -187,7 +187,14 @@ import duckdb
 
 from equity.config import _load
 from equity.matching import claim_events
-from equity.matching.resolve import STOP, _table_exists, _view, debt_kinds, kind_attributes
+from equity.matching.resolve import (
+    STOP,
+    _table_exists,
+    _view,
+    debt_kinds,
+    kind_attributes,
+    restricted_filter,
+)
 
 RULE_ID = "derived_facts"
 RULE_VERSION = "1"
@@ -861,6 +868,59 @@ WHERE cc.org IS NOT NULL AND coalesce(b.status, '') <> ''
 GROUP BY c.claim_uid, c.claim_kind, b.sos_id, b.status;
 """
 
+# A record that names a debtor as the one owed (a receivable the debtor may hold): a party
+# with the debtor's name is the creditor of record on a claim in the run (a recorded lien, or
+# a court judgment's creditor or plaintiff, resolve.CREDITOR_SQL), the secured party on a UCC
+# financing statement, or the lender on a mortgage (mortgage sources). Same rule as
+# lender_related_to_debtor: an organization by its normalized name, a person by a name key of
+# two or more words. Name only, so every row is a lead; a record where the same party is also
+# a debtor is left out.
+# value_text is the role (the amount is on the cited record).
+DEBTOR_AS_CREDITOR_SQL = """
+INSERT INTO df_rows BY NAME
+WITH cred AS (
+    SELECT cc.claim_uid AS uid, cc.party_id, cc.org, name_key(cc.raw_name) AS k,
+           'creditor_of_record' AS role
+    FROM claim_creditor cc
+    UNION ALL
+    SELECT ip.instrument_uid, ip.party_id, nullif(coalesce(p.org_name_norm, ''), ''),
+           name_key(p.raw_name), 'secured_party'
+    FROM d_ip ip JOIN d_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'creditor'
+      AND ip.instrument_uid IN (SELECT instrument_uid FROM d_inst
+                                WHERE doc_type = 'FIXTURE_FILING' {restricted})
+      AND ip.instrument_uid NOT IN (SELECT claim_uid FROM claim_creditor)
+    {lenders}
+), deb AS (
+    SELECT DISTINCT party_id, nullif(coalesce(org_name_norm, ''), '') AS org, name_key AS k,
+           party_kind
+    FROM debtors
+), own AS (
+    SELECT DISTINCT instrument_uid, party_id FROM debtors
+), hits AS (
+    SELECT d.party_id AS debtor_party_id, c.uid, c.party_id AS creditor_party_id, c.role
+    FROM deb d JOIN cred c
+      ON (d.party_kind = 'org' AND d.org IS NOT NULL AND d.org = c.org)
+      OR (coalesce(d.party_kind, '') <> 'org' AND c.org IS NULL
+          AND name_words(d.k) >= 2 AND d.k = c.k)
+    WHERE NOT EXISTS (SELECT 1 FROM own o WHERE o.instrument_uid = c.uid
+                      AND o.party_id = d.party_id)
+)
+SELECT 'derived_facts.debtor_named_as_creditor' AS rule_id, 'party' AS subject_kind,
+       debtor_party_id AS subject_id, 'instrument' AS related_kind, uid AS related_id,
+       'debtor_named_as_creditor' AS fact,
+       string_agg(DISTINCT role, '; ' ORDER BY role) AS value_text,
+       [debtor_party_id, uid, min(creditor_party_id)] AS citations
+FROM hits GROUP BY debtor_party_id, uid;
+"""
+DEBTOR_AS_LENDER_SQL = """
+    UNION ALL
+    SELECT ip.instrument_uid, ip.party_id, nullif(coalesce(p.org_name_norm, ''), ''),
+           name_key(p.raw_name), 'lender'
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender'
+"""
+
 # The lender is a company the debtor is linked to at confirmed level (entities, auto rule).
 INSIDER_COMPANY_SQL = """
     UNION ALL
@@ -1188,6 +1248,10 @@ def compute(
             con.execute(LENDER_REGISTRY_SQL)
     if all(_table_exists(con, t) for t in ("claims", "claim_creditor", "biz_by_key")):
         con.execute(HOLDER_REGISTRY_SQL)
+    if all(_table_exists(con, t) for t in ("claims", "claim_creditor")):
+        lenders = DEBTOR_AS_LENDER_SQL if mortgages else ""
+        restricted = restricted_filter().replace(" i.source_id", " source_id")
+        con.execute(DEBTOR_AS_CREDITOR_SQL.format(lenders=lenders, restricted=restricted))
     if deeds:
         stop = ", ".join(f"'{w}'" for w in STOP)
         con.execute(SURNAME_MACRO.format(stop=stop))

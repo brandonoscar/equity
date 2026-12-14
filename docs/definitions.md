@@ -341,6 +341,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `holder_registry_status` | instrument or judgment | text | the registry status (active, inactive, dissolved, revoked) of the one registry entity the claim's creditor of record names; assignees are not loaded, so the holder is the creditor the record names |
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
+| `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
 
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
@@ -385,6 +386,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
 | Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
 | Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
+| Debts owed to the debtor | `debtor_named_as_creditor` rows with the record's amount and release, and the debtor's own unpaid claims first (`debtor_holds_receivable`; `include_released`, `min_own_open_amount` settings). `--show` lists the same for any party as `held_as_creditor` (creditor, lender, assignee or plaintiff on a document or case under the same name key) |
 | Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
 | Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
 | Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |

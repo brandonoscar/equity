@@ -1204,6 +1204,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert {x["search"]: x["rows"] for x in lines} == {
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "commercial_judgments": 0,  # j1 is satisfied and under $30K
+        "debtor_holds_receivable": 0,  # no debtor is named as the one owed
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
         "holder_not_active": 1,
@@ -1479,3 +1480,69 @@ def test_filings_from_a_recorder_source_the_run_reads_count(
         f"SELECT value_num FROM '{(out / 'derived_fact.parquet').as_posix()}' "
         "WHERE fact = 'counties_with_judgment_recorded'").fetchall()  # fmt: skip
     assert got == [(2.0,)]
+
+
+def test_a_debtor_named_as_the_one_owed_is_a_receivable_lead(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    """PETER PAN owes a lien to a party named JOHN A SMITH (i4), gave a UCC financing
+    statement to one named ACME HOLDINGS LLC (u4) and a mortgage to ACME HOLDINGS L.L.C.
+    (M9): those names are debtors in the run, so each record is a receivable they may hold
+    (name only). A one-word name matches no one."""
+    d = lake / "zz.debts"
+    _write(d / "party" / "1.parquet", [
+        _party("c4", "JOHN A SMITH"), _party("c5", "ACME HOLDINGS LLC", "org", "ACME HOLDINGS"),
+        _party("c6", "SMITH"), _party("d6", "PETER PAN")])  # fmt: skip
+    _write(d / "instrument" / "1.parquet", [
+        _inst("i4", "zz.debts", "JUDGMENT_LIEN", "2022-01-01", amount=900.0),
+        _inst("u4", "zz.debts", "FIXTURE_FILING", "2022-02-01")])  # fmt: skip
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": u, "party_id": p, "role": r} for u, p, r in (
+            ("i4", "d6", "debtor"), ("i4", "c4", "creditor"), ("i4", "c6", "creditor"),
+            ("u4", "d6", "debtor"), ("u4", "c5", "creditor"))])  # fmt: skip
+    r = lake / "zz.recorder"
+    _write(r / "instrument" / "1.parquet",
+           [_inst("M9", "zz.recorder", "MORTGAGE", "2022-03-01", amount=50000.0)])  # fmt: skip
+    _write(
+        r / "party" / "1.parquet",
+        [_party("LM9", "ACME HOLDINGS L.L.C.", "org", "ACME HOLDINGS"), _party("B9", "PETER PAN")],
+    )
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "M9", "party_id": "LM9", "role": "lender"},
+        {"instrument_uid": "M9", "party_id": "B9", "role": "borrower"}])  # fmt: skip
+
+    def facts(out: Path) -> list[tuple[Any, ...]]:
+        return duckdb.connect().execute(
+            "SELECT subject_kind, subject_id, related_kind, related_id, value_text, "
+            f"CAST(citations AS VARCHAR) FROM '{(out / 'derived_fact.parquet').as_posix()}' "
+            "WHERE fact = 'debtor_named_as_creditor' ORDER BY ALL").fetchall()  # fmt: skip
+
+    out = tmp_path / "out"
+    _run(lake, out)
+    # The run counts u4 as a debt here, so its secured party is its creditor of record.
+    assert facts(out) == [
+        ("party", "cp1", "instrument", "i4", "creditor_of_record", '["cp1","i4","c4"]'),
+        ("party", "d1", "instrument", "i4", "creditor_of_record", '["d1","i4","c4"]'),
+        ("party", "d2", "instrument", "M9", "lender", '["d2","M9","LM9"]'),
+        ("party", "d2", "instrument", "u4", "creditor_of_record", '["d2","u4","c5"]'),
+    ]
+    spec = searches.load(Path(__file__).parents[1] / "config/searches"
+                         / "debtor_holds_receivable.yaml")  # fmt: skip
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 4
+    found = (out / "searches" / "debtor_holds_receivable.parquet").as_posix()
+    cols = "debtor_party_id, receivable_uid, role, receivable_amount, own_open_amount"
+    # d1 owes i1 ($1,000) and comes first; M9 is no claim of the run, so it has no amount here.
+    assert duckdb.connect().execute(f"SELECT {cols} FROM '{found}'").fetchall() == [
+        ("d1", "i4", "creditor_of_record", 900.0, 1000.0),
+        ("cp1", "i4", "creditor_of_record", 900.0, None),
+        ("d2", "M9", "lender", None, None),
+        ("d2", "u4", "creditor_of_record", None, None),
+    ]
+    spec["params"] = {"include_released": False, "min_own_open_amount": 1}
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+
+    # A run that does not count UCC filings as debts reads u4's secured party directly.
+    out2 = tmp_path / "out2"
+    run(lake, out2, ["zz.debts"], ["zz.parcels"],
+        debtor_doc_types={"zz.debts": ["TAX_LIEN_STATE", "JUDGMENT_LIEN"]})  # fmt: skip
+    assert ("party", "d2", "instrument", "u4", "secured_party", '["d2","u4","c5"]') in facts(out2)
