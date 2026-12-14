@@ -325,7 +325,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `judgments_assigned` / `judgments_renewed` | entity | number | of those judgments, the ones a record says were assigned to a new holder, or renewed or revived; zero means none is loaded |
 | `days_since_last_satisfaction` | entity | number | as-of date minus the latest satisfaction date |
 | `co_owner_on_same_judgment` | parcel × judgment | yes/no | every owner of the parcel is a debtor on the judgment |
-| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself) or `debtor_company` (a company the debtor is linked to at confirmed level) |
+| `lender_related_to_debtor` | instrument × party | text | how a lender of a mortgage on the debtor's parcel is tied to the debtor: `debtor_name` (the debtor itself), `debtor_address` (the lender's address of record is the debtor's, street and ZIP) or `debtor_company` (a company the debtor is linked to at confirmed level) |
 | `lender_registry_status` | instrument × business | text | the registry status (as printed: active, inactive, dissolved, ...) of the one registry entity a mortgage lender's name names |
 | `mortgage_later_instrument` | instrument × instrument | text | the ref type of a document recorded against a mortgage that does not close it: `partial_release`, `assigns`, `modifies`, `extends`, `subordinates`, `corrects`, `re_records`, `substitutes_trustee` |
 | `same_lender_mortgage_days_from_release` | instrument × instrument | number | for a released mortgage: the later mortgage on one of its lots from a lender with the same name key, the one nearest the release; its recording date minus the release's (negative when recorded first) |
@@ -342,6 +342,8 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `index_document_mismatch` | instrument | text | the fields (date, book/page, amount, parties) where the index and the document image disagree |
 | `instrument_unmatched` | instrument | yes/no | a recorded instrument tied to no parcel after every matching rule |
 | `debtor_named_as_creditor` | party × instrument | text | a record in the run names a party with the debtor's name (organization by normalized name, person by a name key of two or more words) as the one owed: `creditor_of_record` (a claim's creditor, or a court judgment's creditor or plaintiff), `secured_party` (a UCC financing statement the run does not count as a debt) or `lender` (a mortgage); name only, a lead to read against the record (V0043) |
+| `debtor_borrower_not_owner` | instrument × party | text | a mortgage whose borrower has the debtor's name, on parcels (value) that no owner of record with the debtor's name holds and the debtor is not matched to; name only (V0043) |
+| `lender_took_title_days_after` | instrument × instrument | number | days from a mortgage on the debtor's parcel to a deed into a party with the lender's name on the same parcel (V0043) |
 
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
@@ -387,6 +389,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
 | Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
 | Debts owed to the debtor | `debtor_named_as_creditor` rows with the record's amount and release, and the debtor's own unpaid claims first (`debtor_holds_receivable`; `include_released`, `min_own_open_amount` settings). `--show` lists the same for any party as `held_as_creditor` (creditor, lender, assignee or plaintiff on a document or case under the same name key) |
+| Insider secured party | UCC financing statements whose secured party, compared as sorted name words, is a company the filing's debtor is linked to (`debtor_companies`, `decisions` a setting, auto) or a person in that company's registry roles (`ucc_secured_party_related`). A deed by a company after its registry dissolution date is not built: no registry source loads a status date |
 | Documents against an open mortgage | `mortgage_later_instrument` on a mortgage with no matched release (`mortgage_later_documents`) |
 | Same-lender refinance | `same_lender_mortgage_days_from_release` within `max_days` (setting, 90) of the release (`same_lender_refinance`) |
 | Possible successor company | `company_formed_after_debt` (`possible_successor_company`) |

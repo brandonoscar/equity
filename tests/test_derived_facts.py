@@ -1225,6 +1225,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "same_lender_refinance": 1,
         "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
+        "ucc_secured_party_related": 0,  # no UCC filing in this lake
         "unmatched_instruments": 1,
     }
     with pytest.raises(SystemExit):
@@ -1546,3 +1547,88 @@ def test_a_debtor_named_as_the_one_owed_is_a_receivable_lead(
     run(lake, out2, ["zz.debts"], ["zz.parcels"],
         debtor_doc_types={"zz.debts": ["TAX_LIEN_STATE", "JUDGMENT_LIEN"]})  # fmt: skip
     assert ("party", "d2", "instrument", "u4", "secured_party", '["d2","u4","c5"]') in facts(out2)
+
+
+def test_borrower_not_owner_lender_at_debtor_address_and_lender_taking_title(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    """JOHN A SMITH borrows on ACME's 36061-4 (M8) and on his own 36061-1 (M7) from PAT LEE,
+    whose address of record is his; a deed puts 36061-1 in PAT LEE's name 100 days later."""
+    r = lake / "zz.recorder"
+    _write(r / "address" / "1.parquet", [_addr("ra1", MAIN, "10001")])
+    _write(r / "instrument" / "1.parquet", [
+        _inst("M7", "zz.recorder", "MORTGAGE", "2022-01-01", amount=40000.0),
+        _inst("M8", "zz.recorder", "MORTGAGE", "2022-01-01", amount=30000.0)])  # fmt: skip
+    _write(r / "instrument_parcel" / "1.parquet", [
+        {"instrument_uid": "M7", "parcel_uid": "36061-1"},
+        {"instrument_uid": "M8", "parcel_uid": "36061-4"}])  # fmt: skip
+    _write(r / "party" / "1.parquet", [
+        _party("PL", "PAT LEE", addr="ra1"), _party("BJ", "SMITH JOHN A")])  # fmt: skip
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": u, "party_id": p, "role": role} for u, p, role in (
+            ("M7", "PL", "lender"), ("M7", "BJ", "borrower"),
+            ("M8", "PL", "lender"), ("M8", "BJ", "borrower"))])  # fmt: skip
+    k = lake / "zz.deeds"
+    _write(k / "instrument" / "1.parquet",
+           [_inst("k9", "zz.deeds", "DEED", "2022-04-11", price=1.0)])  # fmt: skip
+    _write(k / "instrument_parcel" / "1.parquet",
+           [{"instrument_uid": "k9", "parcel_uid": "36061-1"}])  # fmt: skip
+    _write(k / "party" / "1.parquet", [_party("g9", "LEE PAT")])
+    _write(k / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "k9", "party_id": "g1", "role": "grantor"},
+        {"instrument_uid": "k9", "party_id": "g9", "role": "grantee"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    got = (
+        duckdb.connect()
+        .execute(
+            "SELECT fact, subject_id, related_id, "
+            "coalesce(value_text, CAST(value_num AS VARCHAR)), "
+            f"CAST(citations AS VARCHAR) FROM '{(out / 'derived_fact.parquet').as_posix()}' "
+            "WHERE fact IN ('debtor_borrower_not_owner', 'lender_took_title_days_after') "
+            "OR (fact = 'lender_related_to_debtor' AND subject_id = 'M7') ORDER BY ALL"
+        )
+        .fetchall()
+    )
+    assert got == [
+        ("debtor_borrower_not_owner", "M8", "cp1", "36061-4", '["M8","cp1","BJ"]'),
+        ("debtor_borrower_not_owner", "M8", "d1", "36061-4", '["M8","d1","BJ"]'),
+        ("lender_related_to_debtor", "M7", "cp1", "debtor_address", '["M7","cp1","PL"]'),
+        ("lender_related_to_debtor", "M7", "d1", "debtor_address", '["M7","d1","PL"]'),
+        ("lender_took_title_days_after", "M7", "k9", "100.0", '["M7","k9","PL"]'),
+    ]
+
+
+def test_a_ucc_secured_party_tied_to_the_debtor_is_listed(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    """JOHN A SMITH (d1) gives a financing statement to "Smith Holdings, LLC", the company
+    he manages at his own address (zz.sos B9), and another to FIRST BANK."""
+    d = lake / "zz.debts"
+    _write(d / "party" / "1.parquet", [_party("s5", "Smith Holdings, LLC", "org"),
+                                       _party("s6", "FIRST BANK", "org")])  # fmt: skip
+    _write(
+        d / "instrument" / "1.parquet",
+        [
+            _inst("u5", "zz.debts", "FIXTURE_FILING", "2022-02-01", maturity="2027-02-01"),
+            _inst("u6", "zz.debts", "FIXTURE_FILING", "2022-02-01", maturity="2027-02-01"),
+        ],
+    )
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": u, "party_id": p, "role": r} for u, p, r in (
+            ("u5", "d1", "debtor"), ("u5", "s5", "creditor"),
+            ("u6", "d1", "debtor"), ("u6", "s6", "creditor"))])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    spec = searches.load(Path(__file__).parents[1] / "config/searches"
+                         / "ucc_secured_party_related.yaml")  # fmt: skip
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "ucc_secured_party_related.parquet").as_posix()
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT filing_uid, secured_party, how, sos_id FROM '{found}'")
+        .fetchall()
+    )
+    assert got == [("u5", "Smith Holdings, LLC", "debtor_company", "B9")]
+    spec["params"] = {"decisions": ["review"]}
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 0

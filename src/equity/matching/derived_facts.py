@@ -219,6 +219,7 @@ SNAP_COLS = {"parcel_uid": V, "party_id": V, "source_id": V, "observed_on": "DAT
              "superseded_at": "TIMESTAMPTZ"}  # fmt: skip
 ROLE_COLS = {"sos_id": V, "party_id": V, "role": V, "valid_from": "DATE", "valid_to": "DATE"}
 BIZ_COLS = {"sos_id": V, "formed_on": "DATE"}
+ADDR_COLS = {"address_id": V, "line1": V, "zip5": V}
 MATURITY_COLS = {"instrument_uid": V, "maturity_date": "DATE"}
 NAME_ORDERS = ("last_first", "first_last", "comma_only")
 
@@ -800,12 +801,15 @@ WITH mp AS (
     FROM mortgage_status s JOIN df_auto a ON a.parcel_uid = s.parcel_uid
 ), lend AS (
     SELECT DISTINCT ip.instrument_uid, p.party_id,
-           nullif(coalesce(p.org_name_norm, ''), '') AS org, name_key(p.raw_name) AS k
+           nullif(coalesce(p.org_name_norm, ''), '') AS org, name_key(p.raw_name) AS k,
+           CASE WHEN street_norm(a.line1) <> '' AND a.zip5 IS NOT NULL
+                THEN street_norm(a.line1) || '|' || a.zip5 END AS addr_key
     FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    LEFT JOIN df_m_addr a ON a.address_id = p.address_id
     WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM mp)
 ), deb AS (
     SELECT DISTINCT party_id, nullif(coalesce(org_name_norm, ''), '') AS org, name_key AS k,
-           party_kind
+           party_kind, addr_key
     FROM debtors
 ), hits AS (
     -- The lender is the debtor under the same name (organization name, or a person's name
@@ -817,6 +821,12 @@ WITH mp AS (
     WHERE (d.party_kind = 'org' AND d.org IS NOT NULL AND d.org = l.org)
        OR (coalesce(d.party_kind, '') <> 'org' AND l.org IS NULL
            AND name_words(d.k) >= 2 AND d.k = l.k)
+    UNION ALL
+    -- The lender's address of record is the debtor's (street and ZIP).
+    SELECT mp.mortgage_uid, mp.debtor_party_id, l.party_id, 'debtor_address'
+    FROM mp JOIN deb d ON d.party_id = mp.debtor_party_id
+    JOIN lend l ON l.instrument_uid = mp.mortgage_uid
+    WHERE d.addr_key IS NOT NULL AND d.addr_key = l.addr_key
     {company}
 )
 SELECT 'derived_facts.lender_related_to_debtor' AS rule_id, 'instrument' AS subject_kind,
@@ -919,6 +929,69 @@ DEBTOR_AS_LENDER_SQL = """
            name_key(p.raw_name), 'lender'
     FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
     WHERE ip.role = 'lender'
+"""
+
+# A mortgage whose borrower has a debtor's name (same rule as lender_related_to_debtor) on a
+# parcel the debtor neither owns of record (no owner of the parcel has the debtor's name) nor
+# is matched to: the parcels, as value_text. Name only; who holds title is the roll's word.
+BORROWER_NOT_OWNER_SQL = """
+INSERT INTO df_rows BY NAME
+WITH bor AS (
+    SELECT DISTINCT ip.instrument_uid, ip.party_id,
+           df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'borrower'
+), deb AS (
+    SELECT DISTINCT party_id, df_who(party_kind, name_key, org_name_norm) AS who FROM debtors
+), own AS (
+    SELECT DISTINCT parcel_uid, df_who(party_kind, name_key, org_name_norm) AS who FROM owners
+), hit AS (
+    SELECT b.instrument_uid, d.party_id AS debtor_party_id, b.party_id AS borrower_party_id,
+           l.parcel_uid
+    FROM bor b JOIN deb d ON d.who = b.who
+    JOIN (SELECT DISTINCT instrument_uid, parcel_uid FROM m_lot) l
+      ON l.instrument_uid = b.instrument_uid
+    WHERE EXISTS (SELECT 1 FROM owners o WHERE o.parcel_uid = l.parcel_uid)
+      AND NOT EXISTS (SELECT 1 FROM own o WHERE o.parcel_uid = l.parcel_uid AND o.who = d.who)
+      AND NOT EXISTS (SELECT 1 FROM df_auto a WHERE a.party_id = d.party_id
+                      AND a.parcel_uid = l.parcel_uid)
+)
+SELECT 'derived_facts.debtor_borrower_not_owner' AS rule_id, 'instrument' AS subject_kind,
+       instrument_uid AS subject_id, 'party' AS related_kind, debtor_party_id AS related_id,
+       'debtor_borrower_not_owner' AS fact,
+       string_agg(DISTINCT parcel_uid, '; ' ORDER BY parcel_uid) AS value_text,
+       [instrument_uid, debtor_party_id, min(borrower_party_id)] AS citations
+FROM hit WHERE debtor_party_id IS NOT NULL
+GROUP BY instrument_uid, debtor_party_id;
+"""
+
+# A deed into a party with the lender's name (same rule) on the parcel of a mortgage on a
+# debtor's matched parcel, on or after the mortgage: days from the mortgage to the deed.
+LENDER_TOOK_TITLE_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mp AS (
+    SELECT DISTINCT s.instrument_uid AS mortgage_uid, s.parcel_uid
+    FROM mortgage_status s JOIN df_auto a ON a.parcel_uid = s.parcel_uid
+), lend AS (
+    SELECT DISTINCT ip.instrument_uid, ip.party_id,
+           df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'lender' AND ip.instrument_uid IN (SELECT mortgage_uid FROM mp)
+), mon AS (
+    SELECT instrument_uid, min(recorded_on) AS lent_on FROM m_inst
+    WHERE instrument_uid IN (SELECT mortgage_uid FROM mp) GROUP BY 1
+)
+SELECT 'derived_facts.lender_took_title_days_after' AS rule_id, 'instrument' AS subject_kind,
+       mp.mortgage_uid AS subject_id, 'instrument' AS related_kind, n.deed_uid AS related_id,
+       'lender_took_title_days_after' AS fact,
+       min(date_diff('day', mon.lent_on, e.deed_on)) AS value_num,
+       [mp.mortgage_uid, n.deed_uid, min(l.party_id)] AS citations
+FROM mp JOIN lend l ON l.instrument_uid = mp.mortgage_uid
+JOIN df_deed_name n ON n.parcel_uid = mp.parcel_uid AND n.role = 'grantee' AND n.who = l.who
+JOIN df_deed e ON e.deed_uid = n.deed_uid
+JOIN mon ON mon.instrument_uid = mp.mortgage_uid
+WHERE l.who IS NOT NULL AND e.deed_on >= mon.lent_on
+GROUP BY mp.mortgage_uid, n.deed_uid;
 """
 
 # The lender is a company the debtor is linked to at confirmed level (entities, auto rule).
@@ -1243,7 +1316,9 @@ def compute(
             if _table_exists(con, "debtor_companies") and _table_exists(con, "biz_by_key")
             else ""
         )
+        _view(con, "df_m_addr", lake, mortgage_sources or [], "address", ADDR_COLS)
         con.execute(INSIDER_LENDER_SQL.format(company=company))
+        con.execute(BORROWER_NOT_OWNER_SQL)
         if company:
             con.execute(LENDER_REGISTRY_SQL)
     if all(_table_exists(con, t) for t in ("claims", "claim_creditor", "biz_by_key")):
@@ -1278,6 +1353,7 @@ def compute(
         con.execute(LIEN_PARCEL_SQL)
         if mortgages:
             con.execute(NEW_MORTGAGE_SQL)
+            con.execute(LENDER_TOOK_TITLE_SQL)
     if (registry_sources and _table_exists(con, "company_people")
             and _table_exists(con, "debtor_companies")):  # fmt: skip
         if not deeds:
