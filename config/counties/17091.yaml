@@ -1,0 +1,33 @@
+source_id: il.kankakee.parcels
+state: IL
+# Kankakee County IL tax parcels (K3GIS 'Tax_Parcels_and_Subdivisions_2025' MapServer layer 0,
+# the county consortium's public ArcGIS Server; 54,929 rows on 2026-12-14; new-year rollover
+# 2026-01-27, so assessment year 2025, taxes payable 2026): owners, tax-bill mailing address,
+# site address, use code and homestead exemption. The undated sibling service
+# (Tax_Parcels_and_Subdivisions) is a year older and is not used. The last-sale document number
+# sits in document_no1 or document_no2 (both filled on 2,778 rows), so it is not mapped.
+layer_url: https://k3gis.net/arcgis/rest/services/Cadastral/Tax_Parcels_and_Subdivisions_2025/MapServer/0
+order_by: objectid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "091"}
+fields:
+  parcel_id: pin             # '15-21-09-303-002'
+  owner1: owner1_name
+  owner2: owner2_name
+  mail_line1: mailto_addr1
+  mail_line2: mailto_addr2
+  mail_city_state_zip: mailto_csz   # 'CABERY IL 609199703'
+  situs_line1: site_address
+  situs_city: site_city
+  situs_state: site_state
+  situs_zip: site_zip
+  land_use_code: use_code    # '0040'
+  homestead: homestead_exemp # 'Y' or blank (blank = unknown)
+value_basis: "eav / ntv / tax_billed are present but the layer has no tax-year field (the year is only in the service name and the rollover date), so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://k3gis.net/arcgis/rest/services/Cadastral/Tax_Parcels_and_Subdivisions_2025/MapServer
+  summary: "Kankakee County, Illinois (K3GIS) public ArcGIS Server map service, free, no login, token or fee; copyrightText 'K3GIS', no license or use-constraint text (read 2026-12-14). k3gis.net/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

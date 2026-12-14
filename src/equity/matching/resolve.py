@@ -2421,9 +2421,10 @@ STATES: dict[str, dict[str, Any]] = {
                   "owners": ["il.dupage.parcels", "il.kane.parcels", "il.lake.parcels",
                              "il.mchenry.parcels"]},
     "IL-COUNTIES": {"debtors": [], "courts": FEDERAL_COURTS,
-                    "owners": ["il.adams.parcels", "il.madison.parcels", "il.peoria.parcels",
-                               "il.sangamon.parcels", "il.whiteside.parcels",
-                               "il.winnebago.parcels"]},
+                    "owners": ["il.adams.parcels", "il.kankakee.parcels", "il.madison.parcels",
+                               "il.peoria.parcels", "il.rock_island.parcels",
+                               "il.sangamon.parcels", "il.st_clair.parcels",
+                               "il.whiteside.parcels", "il.winnebago.parcels"]},
     "KS": {"debtors": ["ks.linn.tax_sale", "ks.wyandotte.tax_sale",
                     "ks.shawnee.sheriff_sales", "ks.sedgwick.delinquent_real_estate",
                     "ks.sedgwick.delinquent_personal_property"], "courts": FEDERAL_COURTS,
@@ -2479,7 +2480,7 @@ STATES: dict[str, dict[str, Any]] = {
     # which stays loaded but is not read, so no debt counts twice), Socorro and Los Alamos.
     "NM": {"debtors": ["nm.ptd.tax_auctions"], "courts": FEDERAL_COURTS,
            "owners": ["nm.bernalillo.parcels", "nm.chaves.parcels", "nm.dona_ana.parcels",
-                      "nm.grant.parcels", "nm.sandoval.parcels"]},
+                      "nm.grant.parcels", "nm.san_juan.parcels", "nm.sandoval.parcels"]},
     # Sheriff sales on the 26 OKCounties.org county sites and Bryan County's own list, and
     # the Oklahoma Tax Commission Top 100 delinquencies (a tax warrant filed on each, with the
     # co-obligors made personally liable).

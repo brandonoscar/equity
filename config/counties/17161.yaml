@@ -1,0 +1,35 @@
+source_id: il.rock_island.parcels
+state: IL
+# Rock Island County IL parcels (county GIS hosted layer on ArcGIS Online, item
+# 9cae8a64ab0e4cea99758f741ca43b3c, modified 2026-12-01; 65,901 rows on 2026-12-14): owner,
+# owner mailing address, site address, class, zoning and 2025 tax-bill values. Trailing shapes
+# have no attributes; the filter keeps rows with a parcel number. taxbill_name / taxbill_addr*
+# (the tax-bill payer) are not mapped; owner1_* is the owner of record.
+layer_url: https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "161"}
+filter: "parcel_number IS NOT NULL"
+fields:
+  parcel_id: parcel_number   # '1602220010'
+  owner1: owner1_name
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz   # 'ROCK ISLAND IL 612013635'
+  situs_line1: site_address
+  situs_city: Site_City
+  situs_state: {const: IL}
+  situs_zip: Site_Zip
+  land_use_code: class       # '0040'
+  zoning: Zoning
+  total_value: EMV
+  assessed_value: EAV
+  tax_year: taxbill_year
+value_basis: "taxbill_year (2025 on sampled rows) is the tax-bill year. EMV = estimated market value; EAV = equalized assessed value (Illinois assesses at 33.33% of market, then applies the state multiplier). farm_* / non_farm_* split them and are not mapped."
+terms:
+  url: https://services9.arcgis.com/6FnscPPlUa9DXXOk/arcgis/rest/services/Parcels/FeatureServer
+  summary: "Rock Island County, Illinois GIS hosted feature layer on ArcGIS Online (public item 9cae8a64ab0e4cea99758f741ca43b3c), free, no login, token or fee. Item licenseInfo (read 2026-12-14): 'For use by the general public'. services9.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

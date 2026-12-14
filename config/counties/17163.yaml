@@ -1,0 +1,33 @@
+source_id: il.st_clair.parcels
+state: IL
+# St. Clair County IL parcels (SCC_parcel_map_data MapServer layer 29 'Parcels', the county's
+# public ArcGIS Server; 147,998 rows on 2026-12-14, paryear 2026): owner, owner mailing address,
+# site address in parts, land use. Some shapes carry only a parcel number (no owner or address);
+# the filter keeps rows with an owner. alt_name / alt_address* (an alternate party and address,
+# with alt_relationship) are not mapped. landval / bldgval / totamt are present, but paryear is
+# the parcel-map year, not a stated assessment or tax year, so no values are mapped.
+# document_number1 (no date) is not mapped.
+layer_url: https://arcgispublicmap.co.st-clair.il.us/server/rest/services/SCC_parcel_map_data/MapServer/29
+order_by: objectid
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 1.0
+county: {constant: "163"}
+filter: "owner IS NOT NULL"
+fields:
+  parcel_id: parcel_number   # '21350300017'; parcelid is the dashed form
+  owner1: owner
+  mail_line1: address
+  mail_line2: address2
+  mail_city_state_zip: {join: [cityst, zipcode]}   # 'MARISSA IL' + '622572114'
+  situs_line1: {join: [sitenum, sitepref, sitename, sitetype, sitesuff, siteunit]}
+  situs_city: sitecity
+  situs_state: sitest
+  situs_zip: sitezip
+  land_use_code: landuse
+value_basis: "landval / bldgval / totamt are present, but the only year field (paryear) is the parcel-map year, not a stated assessment or tax year, so no values or tax_year are mapped and no assessment facts are emitted."
+terms:
+  url: https://arcgispublicmap.co.st-clair.il.us/server/rest/services/SCC_parcel_map_data/MapServer
+  summary: "St. Clair County, Illinois public ArcGIS Server map service ('St Clair County Parcel Map Viewer'), free, no login, token or fee; no license, copyright or use-constraint text on the service or layer (read 2026-12-14). arcgispublicmap.co.st-clair.il.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free
