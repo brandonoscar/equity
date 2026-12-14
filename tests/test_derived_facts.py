@@ -1202,7 +1202,9 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
     assert searches.main(["--run", "ZZ", "--derived", str(derived)]) == 0
     lines = [json.loads(x) for x in capsys.readouterr().out.splitlines()]
     assert {x["search"]: x.get("rows", x.get("skipped")) for x in lines} == {
+        "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
+        "creditors_per_debtor": 0,  # one creditor of record per debtor
         "commercial_judgments": 0,  # j1 is satisfied and under $30K
         "debtor_holds_receivable": 0,  # no debtor is named as the one owed
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
@@ -1220,13 +1222,16 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "one_owner_owes_on_shared_title": 1,
         "open_claims": 2,
         "owner_sources_disagree": 1,
+        "paid_once_still_owes": 1,  # JOHN A SMITH: j1 satisfied, i1 unpaid
         "possible_successor_company": 3,
         "prepetition_lien_after_discharge": "missing bankruptcy_flags",  # no bk feed
         "review_by_value": 0,  # every match in this run is auto
         "same_lender_refinance": 1,
+        "split_title_debtor_parcels": 0,  # no life estate or tenancy in common
         "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
         "ucc_secured_party_related": 0,  # no UCC filing in this lake
+        "unmatched_by_amount": 1,
         "unmatched_instruments": 1,
     }
     with pytest.raises(SystemExit):
