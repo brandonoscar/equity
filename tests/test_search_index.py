@@ -161,6 +161,24 @@ def test_show_lists_parcels_documents_and_same_name(cat: duckdb.DuckDBPyConnecti
     assert show(cat, "oh.franklin.parcels:nope") is None
 
 
+def test_show_lists_records_a_same_name_party_is_owed(cat: duckdb.DuckDBPyConnection) -> None:
+    # A lien elsewhere names a JOHN A SMITH as its creditor: a receivable lead for o1.
+    s = "oh.cuyahoga.liens"
+    cat.execute(f"INSERT INTO names BY NAME SELECT '{s}' AS source_id, 'c9' AS party_id, "
+                "'JOHN A SMITH' AS raw_name, 'unknown' AS party_kind, "
+                "name_key('JOHN A SMITH') AS name_key")  # fmt: skip
+    cat.execute(f"INSERT INTO instruments BY NAME SELECT '{s}' AS source_id, "
+                "'i2' AS instrument_uid, 'JUDGMENT_LIEN' AS doc_type, "
+                "DATE '2024-01-02' AS recorded_on, 5000.0 AS amount")  # fmt: skip
+    cat.execute(f"INSERT INTO instrument_parties BY NAME SELECT '{s}' AS source_id, "
+                "'i2' AS instrument_uid, 'c9' AS party_id, 'creditor' AS role")  # fmt: skip
+    e = show(cat, "oh.franklin.parcels:o1")
+    assert e is not None
+    assert [(h["kind"], h["ref"], h["role"], h["record_uid"], h["amount"])
+            for h in e.held_as_creditor] == [
+        ("document", "oh.cuyahoga.liens:c9", "creditor", "i2", 5000.0)]  # fmt: skip
+
+
 def test_address_search_normalizes_the_street(cat: duckdb.DuckDBPyConnection) -> None:
     found = address_search(cat, "123 Main St.", zip5="43215")
     assert [p["parcel_uid"] for p in found["parcels"]] == ["39049-010-1"]
