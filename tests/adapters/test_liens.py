@@ -644,6 +644,51 @@ def test_zipped_csv_drops_paid_off_rows(tmp_path: Path) -> None:
         _rows_of(lien_adapter_for(load_lien_config(bad)), {"DELQ_7.zip": buf.getvalue()})
 
 
+def test_xml_rows_are_elements_read_from_their_attributes(tmp_path: Path) -> None:
+    """api xml: each <xml_row> element is a row of its attributes (header in order of first
+    appearance, '' where a row lacks one); select keeps only the named attributes; a file
+    declaring a DTD is refused; a zip_member is read like any file api's."""
+    import io
+    import zipfile
+
+    from equity.adapters.liens import xml_table
+
+    doc = (b'\xef\xbb\xbf<?xml version="1.0" encoding="utf-8"?><Rows>'
+           b'<Row Parcel_No="01" Owner_Name="ACME LLC" Amt="5" Extract_ID="9" />'
+           b'<Other Parcel_No="xx" /><Row Parcel_No="02" Amt="6" Note="late" />'
+           b"</Rows>")  # fmt: skip
+    assert xml_table(doc, "Row") == [
+        ["Parcel_No", "Owner_Name", "Amt", "Extract_ID", "Note"],
+        ["01", "ACME LLC", "5", "9", ""], ["02", "", "6", "", "late"]]  # fmt: skip
+    assert xml_table(doc, "Row", ["parcel_no", "amt"]) == [["Parcel_No", "Amt"], ["01", "5"],
+                                                           ["02", "6"]]  # fmt: skip
+    assert xml_table(b"<Rows />", "Row") == []
+    with pytest.raises(LienConfigError, match="DTD"):
+        xml_table(b'<!DOCTYPE r [<!ENTITY a "b">]><Rows><Row A="&a;" /></Rows>', "Row")
+
+    cfg = _cfg(tmp_path, api="xml", url="https://a.test/Extract.zip", zip_member="Rows.xml",
+               xml_row="Row", select=["parcel_no", "owner_name", "amt"], portal=None,
+               dataset=None, county_fips="39115", state="OH", released_on=None,
+               listed_on="listed", date_field="listed", uid="parcel_no", amount="amt",
+               parcel={"kind": "pin", "field": "parcel_no", "county_fips": "39115"},
+               parties=[{"role": "debtor", "name": "owner_name"}])  # fmt: skip
+    cls = lien_adapter_for(load_lien_config(cfg))
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("Other.xml", "<Rows />")
+        z.writestr("Rows.xml", doc)
+    fetched = cls(_client({"Extract.zip": buf.getvalue()})).fetch(FetchRequest({"file": "all"}))
+    assert json.loads(fetched.content)["rows"][0] == {"amt": "5", "owner_name": "ACME LLC",
+                                                      "parcel_no": "01"}  # fmt: skip
+    out = _rows_of(cls, {"Extract.zip": buf.getvalue()})
+    assert sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel") == [
+        "39115-01", "39115-02"]  # fmt: skip
+    assert [r["raw_name"] for t, r in out if t == "party"] == ["ACME LLC"]
+    with pytest.raises(LienConfigError, match="xml_row"):
+        load_lien_config(_cfg(tmp_path, api="xml", url="https://a.test/x.xml", portal=None,
+                              dataset=None))  # fmt: skip
+
+
 def test_list_date_stamps_an_annual_list_and_amounts_sum(tmp_path: Path) -> None:
     import datetime as dt
 

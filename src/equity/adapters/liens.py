@@ -23,7 +23,12 @@ Config keys:
                       or listing (+ parser: a sale-listing page or report that is not a plain
                       table, read by equity.adapters.sale_listings.PARSERS[parser] (okcounties,
                       county_sales, jcso_pdf) or parser json (+ rows_key); url: the one page,
-                      or the platform's home when `sites` is given)
+                      or the platform's home when `sites` is given) or
+                      xml (+ url, xml_row: one XML file, or a zip_member of one, whose records
+                      are the elements named xml_row, each read from its attributes, as the
+                      ISSG county auditor 'PublicRecords' extracts print them:
+                      <Parcel_Transfer Parcel_Number="..." Date_Conveyed="..." />; a file that
+                      declares a DTD is refused)
   sites               listing: {key: county name | {county, urls}}: one site per county on one
                       platform, one partition each ({site: key}); every row gets `county` (the
                       county name, for county_name_field) and `listing_url` (the page it came
@@ -126,7 +131,9 @@ Config keys:
   as_of               xlsx/html/pdf: {field, after}: a list with no per-row date. The first
                       date after the text `after` in the title rows above header_row (xlsx) or
                       in the page or document text (html, pdf) is put in `field` on every row
-  select              optional field list: fetch only these (keeps free text out)
+  select              optional field list: fetch only these (keeps free text out); xml:
+                      only these attributes (named as fields: 'Date_Conveyed' is
+                      date_conveyed) are read
   date_field          the lien date (docketed / filed); rows without it are skipped
   partition           year (default) or month windows on date_field, from first_year
   uid                 field (or list of fields joined with '-') unique within the dataset
@@ -211,7 +218,7 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal, InvalidOperation
@@ -244,10 +251,10 @@ REQUIRED = ("source_id", "state", "date_field", "uid", "doc_type", "doc_type_raw
 API_KEYS = {"socrata": ("portal", "dataset"), "ckan": ("portal", "resource_id"),
             "arcgis": ("layer_url",), "xlsx": ("url",), "csv": ("url",),
             "html": ("url",), "pdf": ("url", "header"), "carto": ("carto", "table"),
-            "listing": ("url", "parser")}  # fmt: skip
-FILE_APIS = ("xlsx", "csv", "html", "pdf")
+            "listing": ("url", "parser"), "xml": ("url", "xml_row")}  # fmt: skip
+FILE_APIS = ("xlsx", "csv", "html", "pdf", "xml")
 ACCESS = {"arcgis": "arcgis", "xlsx": "bulk", "csv": "bulk", "html": "html", "pdf": "bulk",
-          "listing": "html"}  # fmt: skip
+          "listing": "html", "xml": "bulk"}  # fmt: skip
 MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june",
           "july", "august", "september", "october", "november", "december"), start=1)}  # fmt: skip
 US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -491,6 +498,32 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
         if any(rec.values()):
             out.append(rec)
     return out
+
+
+def xml_table(content: bytes, row_tag: str, keep: Iterable[str] | None = None) -> list[list[str]]:
+    """The elements named row_tag in an XML file as a header row (attribute names, in order
+    of first appearance) and data rows (attribute values, '' where a row lacks one). With keep
+    (field names, as _header writes them) only those attributes are read. Read as a stream:
+    each row element is dropped once read. A file that declares a DTD is refused, so no
+    entity is ever expanded from a downloaded file."""
+    if b"<!DOCTYPE" in content or b"<!ENTITY" in content:
+        raise LienConfigError("XML file declares a DTD; refused")
+    wanted = {str(k) for k in keep} if keep else None
+    header: dict[str, None] = {}
+    records: list[dict[str, str]] = []
+    root: ET.Element | None = None
+    # DTDs refused above; the file comes from a repo-configured county host.
+    for event, el in ET.iterparse(io.BytesIO(content), events=("start", "end")):  # noqa: S314
+        if root is None:
+            root = el
+        if event != "end" or el.tag != row_tag:
+            continue
+        rec = {k: v for k, v in el.attrib.items() if wanted is None or _header(k) in wanted}
+        header.update(dict.fromkeys(rec))
+        records.append(rec)
+        root.clear()  # the rows read so far are no longer held by the tree
+    names = list(header)
+    return [names, *([r.get(h, "") for h in names] for r in records)] if records else []
 
 
 def csv_table(
@@ -1250,6 +1283,8 @@ class LienAdapter(Adapter):
                 table, banner = self._pdf_table(content)
         elif self.api == "csv":
             table, banner = csv_table(content, str(cfg.get("delimiter", ",")), keep, head), ""
+        elif self.api == "xml":
+            table, banner = xml_table(content, str(cfg["xml_row"]), cfg.get("select")), ""
         else:
             table = xlsx_table(content, int(cfg.get("sheet", 0)))
             banner = " ".join(c for r in table[:head] for c in r if c)

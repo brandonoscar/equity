@@ -1,0 +1,63 @@
+source_id: oh.geauga.auditor_transfers
+state: OH
+county_fips: "39055"
+# Geauga County, OH Auditor transfer reports on the ISSG auditor platform: one Excel workbook
+# per complete year ('2025 Complete Transfer Report.xlsx', 4,160 rows dated 2025-01-03 to
+# 2025-12-31; 2024 likewise) and one per month of the current year ('November 2026 Transfer
+# Report.xlsx'), one row per parcel per conveyance: date conveyed, date entered, conveyance
+# number (numbered from 1 each year), exempt code, instrument name, parcel, situs, grantor,
+# grantee and owner (grantee) contact address, sales amount, deed volume and page, valid-sale
+# flag and the parcel's tax programs. These are the Auditor's transfer (conveyance) records,
+# not the County Recorder's documents: no recording number and no mortgages. Loaded as DEED
+# instruments (grantor, grantee with the contact address) on 39055-<Property Number>, the
+# parcel id oh.statewide.parcels writes for this county ('11-256900'). Each linked workbook
+# is a partition, replaced in full; the daily and weekly reports are not read (their rows
+# reach the month's report). A conveyance listed in both a month's report and that year's
+# complete report has the same uid, so it loads as one instrument.
+api: xlsx
+url: https://realestate.geauga.oh.gov/api/Document/2025%20Complete%20Transfer%20Report.xlsx
+link_from:
+  page: https://realestate.geauga.oh.gov/
+  pattern: "/api/Document/(\\d{4}%20Complete|[A-Z][a-z]+%20\\d{4})%20Transfer%20Report\\.xlsx$"
+  all: true
+date_field: date_conveyance
+uid: [property_number, conveyance_number, date_conveyance]
+# doc_type: an instrument whose published name says it is not a deed maps to that type
+# (affidavits, land contracts, leases, court entries; plats, easements, bills of sale,
+# ordinances and the like to OTHER); every other name, certificates of transfer and
+# sheriff's, fiduciary and survivorship deeds included, stays DEED, with the published
+# name in doc_type_raw.
+doc_type:
+  field: instrument
+  default: DEED
+  map:
+    "AFFIDAVIT": AFFIDAVIT
+    "AFFIDAVIT OF CONFIRMATION": AFFIDAVIT
+    "AF - AFFIDAVIT OF SS/TOD": AFFIDAVIT
+    "AST - AFFIDAVIT OF SUCCESSOR TRUSTEE": AFFIDAVIT
+    "JUDGEMENT ENTRY": COURT_ORDER
+    "ECO - EXEMPT COURT ORDER": COURT_ORDER
+    "EASEMENT": OTHER
+    "CONVEYANCE EASEMENT": OTHER
+    "CE - CONVEYANCE EASEMENT": OTHER
+    "EA - EXEMPT EASEMENT": OTHER
+doc_type_raw: {field: instrument}
+consideration: sales_amount
+instrument_number: conveyance_number
+book: volume
+page: page
+book_type: DEED
+parties:
+  - {role: grantor, name: grantor}
+  - role: grantee
+    name: grantee
+    address: {line1: owner_contact_address, city: owner_contact_city,
+              state: owner_contact_state, zip: owner_contact_zip}
+extra_pii: [owner_contact_name, location_address]
+parcel: {kind: pin, field: property_number, county_fips: "39055"}   # = oh.statewide.parcels
+terms:
+  url: https://realestate.geauga.oh.gov/
+  summary: "Geauga County, OH Auditor (ISSG platform) home page 'Transfer Reports' links, free, no login, fee or captcha; each workbook is a plain link. The site's /Disclaimer and Terms of Service (read 2026-12-14): information 'provided as is and for reference only', no warranties, users 'agree to indemnify, defend, and hold harmless Geauga County'; no license, resale, redistribution or commercial-use clause. realestate.geauga.oh.gov/robots.txt (text/plain, read 2026-12-14) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance; /api/Document/ is not disallowed."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

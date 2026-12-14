@@ -1912,6 +1912,12 @@ STATES: dict[str, dict[str, Any]] = {
            "owners": ["oh.clermont.parcels", "oh.lucas.parcels", "oh.mahoning.parcels",
                       "oh.statewide.parcels"],
            "debtor_doc_types": {"oh.cincinnati.code_enforcement": ["STATUTORY_LIEN"]},
+           # County Auditor transfer records (ISSG extracts) on the statewide parcel ids (transfer
+           # badges). Their grantees do not yet name owners here: the statewide roll gives every
+           # parcel a placeholder owner, and deed owners fill only parcels with no roll owner.
+           "deeds": ["oh.brown.auditor_transfers", "oh.carroll.auditor_transfers",
+                     "oh.fayette.auditor_transfers", "oh.geauga.auditor_transfers",
+                     "oh.morgan.auditor_transfers", "oh.shelby.auditor_transfers"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS},
     # Milwaukee delinquent taxes name the owner, mailing address and tax key (= WI PARCELID).
     "WI-MILWAUKEE": {"debtors": ["wi.milwaukee.delinquent_taxes",

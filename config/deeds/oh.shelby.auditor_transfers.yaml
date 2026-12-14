@@ -1,0 +1,75 @@
+source_id: oh.shelby.auditor_transfers
+state: OH
+county_fips: "39149"
+# Shelby County, OH Auditor 'Full Real Estate Data (CAMA & Tax in XML format)' extract on the
+# ISSG auditor platform (ExtractXML.zip, about 98 MB; 127,584 transfer rows, 25,014 of them
+# dated 1/1/0001 (no date), the rest 1844 to 2026-12, nearly all from 1990 on, extract of
+# 2026-12-12/13): its Parcel Transfer table, one row per parcel per conveyance the Auditor
+# processed: date conveyed, conveyance number, consideration, instrument name, deed volume and
+# page, valid-sale flag, buyer deeded name and contact (mailing) address, seller deeded name.
+# These are the Auditor's transfer (conveyance) records, not the County Recorder's documents: no
+# recording number and no mortgages. Loaded as instruments (grantor = seller, grantee = buyer
+# with the buyer's contact address) on 39149-<Parcel_Number_U>, the parcel id
+# oh.statewide.parcels writes for this county (unformatted: '011824428005'). The extract is
+# rebuilt nightly and read whole, replaced in full on each load. Only the select attributes are
+# read (not the extract id, listed or contact names, or the seller's contact address). Rows
+# dated year 0001-0999 (the 1/1/0001 placeholder) have no date and are skipped.
+api: xml
+url: https://shelby-auditor-public.issg.io/api/Document/ExtractXML.zip
+zip_member: Parcel Transfer.xml
+xml_row: Parcel_Transfer
+select: [property_id, parcel_number, parcel_number_u, conveyance_id, conveyance_number,
+         date_conveyed, sequence, number_of_parcels, number_of_additional_lots,
+         consideration, instrument, exempt_code, valid_sale, land_only, deed_volume,
+         deed_page, deeded_name, owner_contact_address, owner_contact_city,
+         owner_contact_state, owner_contact_zipcode, seller_deeded_name]
+skip_rows: {date_conveyed: "/0\\d{3} "}   # '1/1/0001 12:00:00 AM': no date
+us_dates: [date_conveyed]
+date_field: date_conveyed
+uid: [conveyance_id, property_id]
+# doc_type: an instrument whose published name says it is not a deed maps to that type
+# (affidavits, land contracts, leases, court entries; plats, easements, bills of sale,
+# ordinances, 'transfer not necessary' and the like to OTHER); every other name, short
+# codes the File Layout does not explain and certificates of transfer included, stays
+# DEED, with the published name in doc_type_raw.
+doc_type:
+  field: instrument
+  default: DEED
+  map:
+    "AF - AFFIDAVIT": AFFIDAVIT
+    "TO - TRANSFER ON DEATH DESIGNATION AFFIDAVIT": AFFIDAVIT
+    "AC - AFFIDAVIT OF CONFIRMATION": AFFIDAVIT
+    "AT - AFFIDAVIT RELATING TO TITLE": AFFIDAVIT
+    "LAND CONTRACT": LAND_CONTRACT
+    "LEASE": LEASE
+    "COURT ORDER": COURT_ORDER
+    "JE - JUDGEMENT ENTRY": COURT_ORDER
+    "ORDINANCE": OTHER
+    "ORDINANCE-1": OTHER
+    "RESOLUTION": OTHER
+    "RESOLUTION-1": OTHER
+    "DEDICATION": OTHER
+    "BILL OF SALE": OTHER
+    "TRANSFER NOT NECESSARY": OTHER
+    "MEMORANDUM OF TRUST": OTHER
+doc_type_raw: {field: instrument}
+consideration: consideration
+instrument_number: conveyance_number
+book: deed_volume
+page: deed_page
+book_type: DEED
+rewrite:   # the Auditor's placeholder for an unknown mailing address is no address
+  owner_contact_address: {pattern: "^\\*+ *NOT ON FILE *\\*+$", replace: ""}
+parties:
+  - {role: grantor, name: seller_deeded_name}
+  - role: grantee
+    name: deeded_name
+    address: {line1: owner_contact_address, city: owner_contact_city,
+              state: owner_contact_state, zip: owner_contact_zipcode}
+parcel: {kind: pin, field: parcel_number_u, county_fips: "39149"}   # = oh.statewide.parcels
+terms:
+  url: https://realestate.shelbycountyauditors.com/property-data-downloads
+  summary: "Shelby County, OH Auditor (ISSG platform) property data download page, free, no login, fee or captcha; the file is a plain link. The site's /Disclaimer and Terms of Service (read 2026-12-14): information 'provided as is and for reference only', no warranties, users 'agree to indemnify, defend, and hold harmless' the county; no license, resale, redistribution or commercial-use clause. Its /Disclaimer page ends with I AGREE / I DISAGREE buttons for the property search; the download page links the file directly (no form). robots.txt on realestate.shelbycountyauditors.com and shelby-auditor-public.issg.io (the file's host, as the county page links it) (text/plain, read 2026-12-14) disallows /RealEstate, /ManufacturedHome, /Distribution, /Media and /ISSG_Maintenance; /api/Document/ is not disallowed."
+  checked_on: 2026-12-14
+  robots_checked_on: 2026-12-14
+  cost_model: free

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import urllib.parse
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -373,3 +374,155 @@ def test_ma_last_sales_towns_map_to_the_parcel_layer_counties() -> None:
     by_name = _county_by_name("MA")
     got = {str(k): by_name[norm_county_name(str(v))] for k, v in aliases.items()}
     assert got == {str(k): "25" + str(v) for k, v in code_map["code_map"].items()}
+
+
+ISSG = ("oh.brown.auditor_transfers", "oh.carroll.auditor_transfers",
+        "oh.fayette.auditor_transfers", "oh.morgan.auditor_transfers",
+        "oh.shelby.auditor_transfers")  # fmt: skip
+
+
+def _issg_zip(rows: list[dict[str, str]]) -> bytes:
+    """An ISSG 'PublicRecords' extract: a zip of XML tables, one element per row."""
+    import io
+    import zipfile
+    from xml.sax.saxutils import quoteattr
+
+    elems = "".join("<Parcel_Transfer " + " ".join(f"{k}={quoteattr(v)}" for k, v in r.items())
+                    + " />" for r in rows)  # fmt: skip
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("Parcel Owner.xml", "<Parcel_Owners />")
+        z.writestr("Parcel Transfer.xml", '﻿<?xml version="1.0" encoding="utf-8"?>'
+                   f"<Parcel_Transfers>{elems}</Parcel_Transfers>")  # fmt: skip
+    return buf.getvalue()
+
+
+def _files_client(files: dict[str, bytes]) -> Any:
+    """A client serving each file by the end of its (unquoted) url; robots.txt is a 404."""
+    from collections.abc import Mapping
+
+    from equity.adapters.http import PoliteClient
+
+    def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        for end, body in files.items():
+            if urllib.parse.unquote(url).endswith(end):
+                return 200, body, ""
+        return 404, b"", ""
+
+    return PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+
+
+def _served(cls: type, files: dict[str, bytes]) -> list[tuple[str, dict[str, Any]]]:
+    """Every partition fetched from `files` and normalized."""
+    a = cls(_files_client(files))
+    return [(r.table, dict(r.row)) for p in a.partitions()
+            for r in a.normalize(a.fetch(FetchRequest(p)))]  # fmt: skip
+
+
+def test_issg_auditor_transfers_are_deeds_on_the_statewide_parcel_ids() -> None:
+    """The ISSG county Auditor extracts' Parcel Transfer table: one DEED per (conveyance,
+    parcel) with the deed volume/page, the conveyance number and the consideration, seller as
+    grantor and buyer (with contact address) as grantee, on <county>-<Parcel_Number_U> (the
+    oh.statewide.parcels parcel id). The 1/1/0001 placeholder date is no date; the Auditor's
+    '** NOT ON FILE **' address is no address; an affidavit is an AFFIDAVIT; attributes not
+    selected (extract id, listed and contact names, seller address) are never read."""
+    configs = {sid: _deeds(sid).config for sid in ISSG}
+    for sid, cfg in configs.items():  # one pattern: only the county and its file differ
+        assert (cfg["api"], cfg["xml_row"], cfg["zip_member"]) == (
+            "xml", "Parcel_Transfer", "Parcel Transfer.xml")  # fmt: skip
+        assert cfg["parcel"] == {"kind": "pin", "field": "parcel_number_u",
+                                 "county_fips": cfg["county_fips"]}  # fmt: skip
+        same = ("select", "uid", "parties", "skip_rows", "rewrite", "us_dates", "book")
+        assert {k: cfg[k] for k in same} == {k: configs[ISSG[0]][k] for k in same}, sid
+        assert set(cfg["doc_type"]["map"].values()) <= {"AFFIDAVIT", "LAND_CONTRACT", "LEASE",
+                                                        "COURT_ORDER", "OTHER"}  # fmt: skip
+    base = {"Extract_ID": "5910", "Property_ID": "2", "Parcel_Number": "010-000-010-0",
+            "Parcel_Number_U": "0100000100", "Tax_Year": "2021", "Number_Of_Parcels": "1",
+            "Listed_Name": "TESTOWNER LISTED", "Owner_Contact_Name": "TESTOWNER CONTACT",
+            "Owner_Contact_City": "TESTTOWN", "Owner_Contact_State": "OH",
+            "Owner_Contact_ZipCode": "43756-1234", "Deed_Volume": "", "Deed_Page": "",
+            "Valid_Sale": "NO", "Seller_Deeded_Name": "TESTOWNER SELLER LLC",
+            "Seller_Owner_Contact_Address": "9 TEST ST"}  # fmt: skip
+    rows = [
+        {**base, "Conveyance_ID": "10", "Sequence": "1", "Conveyance_Number": "2021-123",
+         "Date_Conveyed": "6/20/2021 12:00:00 AM", "Consideration": "125000.00",
+         "Instrument": "GENERAL WARRANTY DEED", "Deeded_Name": "TESTOWNER BUYER",
+         "Owner_Contact_Address": "1 TEST ST", "Deed_Volume": "239", "Deed_Page": "1012",
+         "Valid_Sale": "YES"},
+        {**base, "Conveyance_ID": "11", "Sequence": "2", "Conveyance_Number": "",
+         "Date_Conveyed": "1/1/0001 12:00:00 AM", "Consideration": "0.00",
+         "Instrument": "???", "Deeded_Name": "TESTOWNER NODATE",
+         "Owner_Contact_Address": "2 TEST ST"},
+        {**base, "Conveyance_ID": "12", "Sequence": "3", "Conveyance_Number": "",
+         "Date_Conveyed": "3/4/2024 12:00:00 AM", "Consideration": "0.00",
+         "Instrument": "AFFIDAVIT", "Deeded_Name": "TESTOWNER HEIR",
+         "Owner_Contact_Address": "** NOT ON FILE **", "Owner_Contact_City": "",
+         "Owner_Contact_State": "", "Owner_Contact_ZipCode": ""},
+    ]  # fmt: skip
+    morgan = _deeds("oh.morgan.auditor_transfers")
+    files = {"XMLExtract.zip": _issg_zip(rows)}
+    raw = json.loads(morgan(_files_client(files)).fetch(FetchRequest({"file": "all"})).content)
+    assert [r["date_conveyed"] for r in raw["rows"]] == ["2021-06-20", "2024-03-04"]
+    assert not {"extract_id", "listed_name", "owner_contact_name", "tax_year",
+                "seller_owner_contact_address"} & set(raw["rows"][0])  # fmt: skip
+    out = _served(morgan, files)
+    insts = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["recorded_on"])
+    got = [(i["recorded_on"], i["doc_type"], i["doc_type_raw"], i["book_type"], i["book"],
+            i["page"], i["instrument_number"], str(i["consideration"])) for i in insts]  # fmt: skip
+    assert got == [
+        (date(2021, 6, 20), "DEED", "GENERAL WARRANTY DEED", "DEED", "239", "1012", "2021-123",
+         "125000.00"),
+        (date(2024, 3, 4), "AFFIDAVIT", "AFFIDAVIT", None, None, None, "12-2", "None"),
+    ]  # fmt: skip
+    links = {r["parcel_uid"] for t, r in out if t == "instrument_parcel"}
+    assert links == {"39115-0100000100"}
+    roles = sorted((r["role"], r["seq"]) for t, r in out if t == "instrument_party")
+    assert roles == [("grantee", 1), ("grantee", 1), ("grantor", 1), ("grantor", 1)]
+    names = sorted((r["raw_name"], r["address_id"] is not None) for t, r in out if t == "party")
+    assert names == [("TESTOWNER BUYER", True), ("TESTOWNER HEIR", False),
+                     ("TESTOWNER SELLER LLC", False), ("TESTOWNER SELLER LLC", False)]  # fmt: skip
+    (addr,) = [r for t, r in out if t == "address"]
+    assert (addr["line1"], addr["city"], addr["state"], addr["zip5"]) == (
+        "1 TEST ST", "TESTTOWN", "OH", "43756")  # fmt: skip
+
+
+def test_geauga_transfer_reports_are_one_partition_per_linked_workbook() -> None:
+    """oh.geauga.auditor_transfers: every complete-year and monthly transfer report linked on
+    the Auditor's home page (not the daily or weekly ones) is a partition; rows become DEEDs
+    with the OR volume/page and conveyance number on 39055-<Property Number> (the
+    oh.statewide.parcels id, '11-256900'); an easement is OTHER."""
+    from .test_liens import _xlsx
+
+    geauga = _deeds("oh.geauga.auditor_transfers")
+    doc = "https://realestate.geauga.oh.gov/api/Document/"
+    page = "".join(f'<a href="{pad}{doc}{name}">x</a>' for pad, name in (
+        ("", "2025%20Complete%20Transfer%20Report.xlsx"),
+        ("  ", "October%202026%20Transfer%20Report.xlsx"),  # the page pads some hrefs
+        ("", "12-07-2026%20Transfer%20Report.xlsx"),
+        ("", "November%2030th%20-%20December%204th%20-%20Wkly%20Transfer%20Report.xlsx"),
+    ))  # fmt: skip
+    head = ["Date Conveyance", "Conveyance Number", "Instrument", "Property Number", "Grantor",
+            "Grantee", "Owner Contact Name", "Owner Contact Address", "Owner Contact City",
+            "Owner Contact State", "Owner Contact Zip", "Sales Amount", "Volume",
+            "Page"]  # fmt: skip
+    year = _xlsx([head, ["45660", "1", "WARRANTY DEED", "11-256900", "TESTOWNER SELLER",
+                         "TESTOWNER BUYER LLC", "TESTOWNER BUYER LLC", "1 TEST ST",
+                         "TESTTOWN", "OH", "44026-1420", "1862700", "2195", "3010"]],
+                 date_cells=("A2",))  # fmt: skip
+    month = _xlsx([head, ["46297", "7", "EA - EXEMPT EASEMENT", "01-000050",
+                          "TESTOWNER OWNER", "TESTOWNER UTILITY CO", "", "", "", "", "", "0",
+                          "2290", "11"]], date_cells=("A2",))  # fmt: skip
+    files = {".gov/": page.encode(), "2025 Complete Transfer Report.xlsx": year,
+             "October 2026 Transfer Report.xlsx": month}  # fmt: skip
+    a = geauga(_files_client(files))
+    assert list(a.partitions()) == [{"file": "2025%20Complete"}, {"file": "October%202026"}]
+    out = _served(geauga, files)
+    insts = sorted((r for t, r in out if t == "instrument"), key=lambda r: r["recorded_on"])
+    assert [(i["recorded_on"], i["doc_type"], i["book"], i["page"], i["instrument_number"],
+             str(i["consideration"])) for i in insts] == [
+        (date(2025, 1, 3), "DEED", "2195", "3010", "1", "1862700"),
+        (date(2026, 10, 2), "OTHER", "2290", "11", "7", "None"),  # a 0 price is no price
+    ]  # fmt: skip
+    links = sorted(r["parcel_uid"] for t, r in out if t == "instrument_parcel")
+    assert links == ["39055-01-000050", "39055-11-256900"]
+    assert {"owner_contact_name", "location_address"} <= set(geauga.pii_fields)
