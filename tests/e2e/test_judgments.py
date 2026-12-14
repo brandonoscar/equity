@@ -2,7 +2,8 @@
 judgment of a graded lead, A where it is recorded against the debtor's own parcel, with the
 creditor, senior debt itemized (an earlier mortgage counts, a later one does not), value
 basis and year, equity behind the lien and the recoverable amount; released judgments are
-left out, and a judgment on no parcel keeps the lead's grade with equity unknown."""
+left out, and a judgment on no parcel is graded on its own debtor record (never on another
+record of the same name) with equity unknown."""
 
 from __future__ import annotations
 
@@ -118,6 +119,41 @@ def test_judgment_rows(con: Any) -> None:
     assert search.judgments(con, "OH", min_value=10**9) == []
     assert search.judgments(con, "TX") == []
     assert mcp_server.TOOLS and any(t["name"] == "judgments" for t in mcp_server.TOOLS)
+
+
+OTHER = "oh.othercounty.liens"
+NAME = "TESTOWNER ALPHA SMITH"
+
+
+def test_unlinked_liens_are_graded_on_their_own_record(tmp_path: Path) -> None:
+    """A lead pools every record of a name in the state, so its A (here from d1's lien on the
+    owner's parcel) says nothing about a lien filed against another record of that name: each
+    judgment is graded on its own record's address, ZIP or matcher pair, else C."""
+    far = {"city": "OTHERVILLE", "state": "OH", "zip5": "44999"}
+    world = dict(WORLD)
+    world[OTHER] = {
+        "party": [{"party_id": "d2", "raw_name": NAME, "address_id": "b1"},
+                  {"party_id": "d3", "raw_name": NAME, "address_id": "a1"},
+                  {"party_id": "d4", "raw_name": NAME, "address_id": "b3"}],
+        "instrument": [{"instrument_uid": f"j{n}", "doc_type": "JUDGMENT_LIEN",
+                        "recorded_on": "2024-04-01", "principal_amount": 3000}
+                       for n in (2, 3, 4)],
+        "instrument_party": [{"instrument_uid": f"j{n}", "party_id": f"d{n}", "role": "debtor"}
+                             for n in (2, 3, 4)],
+        "address": [{"address_id": "b1", "line1": "5 FAR TEST ST", **far},
+                    {"address_id": "b3", "line1": "7 OAK TEST ST", **ADDR}],
+    }  # fmt: skip
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B", "C"))}
+    got = {n: (rows[f"{OTHER}:j{n}"]["grade"], rows[f"{OTHER}:j{n}"]["grade_rule"])
+           for n in (2, 3, 4)}  # fmt: skip
+    assert got[2] == ("C", "name_only_lead_lien_names_parcel")  # nothing ties it to the owner
+    assert got[3][0] == "A"  # the owner's own address (as a matcher pair or by address)
+    assert got[3][1] in ("same_record_matcher_auto", "same_record_name_address")
+    assert got[4] == ("B", "same_record_name_zip")  # another street, the owner's ZIP
+    # the owner's own record keeps its parcel grades
+    assert rows[f"{LIENS}:i1"]["grade"] == "A" and rows[f"{LIENS}:i3"]["grade"] == "A"
 
 
 def test_no_table_says_so(tmp_path: Path) -> None:
@@ -347,12 +383,17 @@ def test_court_judgments(court: Any) -> None:
     assert nobody == [(None, "no_owner_match", None)]
     # the statute dates ride on every row; the court-only filter; the sheet reads it too
     assert "enforce_until" in a and "lien_until" in a
-    # past the last day to enforce (FL: 20 years) a judgment is hidden unless asked for
+    # past the last day to enforce (FL: 20 years) a judgment is still a lead: shown, flagged
+    # (answers Q4, Q10, Q14: flag, never drop); hide_expired leaves it out on request
     late = date(2100, 1, 1)
-    assert not search.judgments(court, "FL", grades=("A",), as_of=late)
-    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late, include_expired=True,
-                                 collect_grades="ABCDF")  # fmt: skip
+    late_rows = search.judgments(court, "FL", grades=("A",), as_of=late)
     assert [r["collect_grade"] for r in late_rows] == ["F"]  # past the window: a failed check
+    assert late_rows[0]["enforce_days_left"] < 0
+    assert {c["check"]: c["status"] for c in late_rows[0]["collect_checks"]}[
+        "enforce_window"
+    ] == "fail"
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late, hide_expired=True)
+    assert not search.judgments(court, "FL", grades=("A",), as_of=late, collect_grades="ABCD")
     only = search.judgments(court, "FL", grades=("A",), kinds=("court_judgment",))
     assert [r["judgment_ref"] for r in only] == [f"{CIV}:c1"]
     from equity import collect

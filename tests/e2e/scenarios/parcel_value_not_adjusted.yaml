@@ -1,5 +1,5 @@
-name: house_price_index_estimate
-doc: The ZIP's house price index scales the 2025 value to the latest year, labelled an estimate.
+name: parcel_value_not_adjusted
+doc: The parcel shows its 2025 value as the county gives it; the ZIP's house price index is never applied (answers Q16).
 sources:
   oh.testcounty.parcels:
     party:
@@ -67,6 +67,7 @@ expect:
 - parcel:
     parcel: 39001-0001
     fields:
-      house_price_index.factor: 1.1
-      house_price_index.adjusted_value: 220000
-      house_price_index.to_year: 2026
+      appraised_total: 200000
+      tax_year: 2025
+      house_price_index: null
+      assessment_ratio: null
