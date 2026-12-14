@@ -116,6 +116,9 @@ class Entity:
     cases: list[dict[str, Any]] = field(default_factory=list)
     businesses: list[dict[str, Any]] = field(default_factory=list)
     same_name: list[dict[str, Any]] = field(default_factory=list)
+    # Records naming this party, or a party of the same name (two or more name words), as the
+    # one owed: lender, creditor, assignee, plaintiff. Same name elsewhere is a lead only.
+    held_as_creditor: list[dict[str, Any]] = field(default_factory=list)
     name_flag: str | None = None
     matcher: dict[str, Any] = field(default_factory=dict)
     # Opportunity categories its records fall in, each with the rule (equity.opportunities).
@@ -671,6 +674,7 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
           {not_restricted("n.source_id")}
         ORDER BY n.source_id, n.party_id LIMIT 50
     """, [n["name_key"], source_id, party_id])  # noqa: S608  # fmt: skip
+    e.held_as_creditor = held_as_creditor(con, n["name_key"])
     e.name_flag = n.get("name_flag")
     eq = _equity_rows(con, {p["parcel_uid"] for p in e.parcels})
     for p in e.parcels:
@@ -680,6 +684,37 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
 
     e.categories = entity_categories(con, ref)
     return e
+
+
+CREDITOR_SIDE = ("creditor", "lender", "assignee", "plaintiff")
+
+
+def held_as_creditor(con: duckdb.DuckDBPyConnection, key: str) -> list[dict[str, Any]]:
+    """Documents and cases where a party with this name key is the one owed (CREDITOR_SIDE
+    roles): debts the debtor may hold. A key of one word names no one and returns nothing;
+    every row is a same-name lead until the record is read."""
+    if not key or len(key.split()) < 2:
+        return []
+    roles = ", ".join(f"'{r}'" for r in CREDITOR_SIDE)
+    return _rows(con, f"""
+        WITH n AS (SELECT source_id, party_id FROM names WHERE name_key = ?
+                   {not_restricted("source_id")})
+        SELECT 'document' AS kind, ip.source_id || ':' || ip.party_id AS ref, ip.role,
+               i.instrument_uid AS record_uid, i.doc_type AS record_type,
+               i.recorded_on AS dated_on,
+               i.amount
+        FROM n JOIN instrument_parties ip USING (source_id, party_id)
+        JOIN instruments i USING (source_id, instrument_uid)
+        WHERE ip.role IN ({roles})
+        UNION ALL
+        SELECT 'case', cp.source_id || ':' || cp.party_id, cp.role, c.case_uid, c.case_type,
+               c.filed_on, j.principal
+        FROM n JOIN case_parties cp USING (source_id, party_id)
+        JOIN cases c USING (source_id, case_uid)
+        LEFT JOIN judgments j USING (source_id, case_uid)
+        WHERE cp.role IN ({roles})
+        ORDER BY dated_on DESC NULLS LAST, record_uid, ref LIMIT 200
+    """, [key])  # noqa: S608  # fmt: skip
 
 
 def _equity_rows(con: duckdb.DuckDBPyConnection, uids: set[str]) -> dict[str, dict[str, Any]]:

@@ -422,6 +422,9 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "holder_registry_status",
         "index_document_mismatch",
         "instrument_unmatched",
+        "debtor_named_as_creditor",
+        "debtor_borrower_not_owner",
+        "lender_took_title_days_after",
     ),
     # V0029: published status facts about an instrument (NYC OATH judgments first).
     ("instrument_fact", "fact"): (
