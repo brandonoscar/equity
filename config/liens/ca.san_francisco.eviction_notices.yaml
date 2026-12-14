@@ -1,0 +1,44 @@
+source_id: ca.san_francisco.eviction_notices
+state: CA
+county_fips: "06075"
+# San Francisco Rent Board "Eviction Notices" (data.sf.gov 5cei-gny5; 49,473 notices on
+# 2026-12-11, filed 1997-01-02 to 2026-12-08, updated daily): notices of termination of
+# tenancy filed with the Rent Board under Administrative Code 37.9(c), with the notice id,
+# file date, the just-cause reasons the notice states (one true/false column each: non
+# payment, breach, nuisance, owner move-in, Ellis Act withdrawal, demolition, ...), the
+# constraints date (the date until which an owner move-in or Ellis notice restricts the
+# unit) and the block-level address ('700 Block Of Post Street'), ZIP, neighborhood and
+# supervisor district. A notice is not an eviction: the Rent Board says the tenant was not
+# necessarily evicted. No tenant or landlord names and no parcel number are published.
+# One OTHER instrument per notice (debt kind eviction, in no match run); doc_type_raw lists
+# the reasons marked true; the block address goes in legal_desc_raw only (no address row: a
+# block is not an address).
+portal: https://data.sf.gov
+dataset: 5cei-gny5
+where: "file_date IS NOT NULL"
+order_by: [eviction_id, ":id"]
+select: [eviction_id, address, city, state, zip, file_date, non_payment, breach, nuisance,
+         illegal_use, failure_to_sign_renewal, access_denial, unapproved_subtenant,
+         owner_move_in, demolition, capital_improvement, substantial_rehab,
+         ellis_act_withdrawal, condo_conversion, roommate_same_unit, other_cause,
+         late_payments, lead_remediation, development, good_samaritan_ends, constraints_date,
+         supervisor_district, neighborhood]
+date_field: file_date
+partition: year
+first_year: 1997
+uid: eviction_id
+doc_type: OTHER
+doc_type_raw:
+  label: SF Rent Board eviction notice
+  flags: [non_payment, breach, nuisance, illegal_use, failure_to_sign_renewal, access_denial,
+          unapproved_subtenant, owner_move_in, demolition, capital_improvement,
+          substantial_rehab, ellis_act_withdrawal, condo_conversion, roommate_same_unit,
+          other_cause, late_payments, lead_remediation, development, good_samaritan_ends]
+property_address: {line1: address, city: city, state: state, zip: zip, address_row: false}
+parties: []
+terms:
+  url: https://data.sf.gov/d/5cei-gny5
+  summary: "DataSF (data.sf.gov, Socrata), San Francisco Rent Board, free, no login or app token. Dataset license (read 2026-12-11): Open Data Commons Public Domain Dedication and License (PDDL). data.sf.gov/robots.txt allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

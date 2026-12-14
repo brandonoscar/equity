@@ -1,0 +1,38 @@
+source_id: mo.st_louis_county.eviction_cases
+state: MO
+county_fips: "29189"
+# Saint Louis County GIS Service Center (planning) "Eviction Cases Filed_WFL1" (ArcGIS Online
+# item 59f926285a71434c85d433c4ef595ad8, layer 0 '2,370 cases from 2023 to present'; 2,370
+# cases on 2026-12-11): St. Louis County Circuit Court (21st circuit) associate-circuit
+# landlord cases in the Spanish Lake area, with the case number, filing date, type (Landlord
+# Actions, Rent and Possession, Unlawful Detainer), the premises address, the plaintiff
+# business and its address, and the disposition and its date (Consent Judgment, Default
+# Judgment, Dismissed by Parties, ...). No tenant names. Filing_Date is ISO text. One OTHER
+# instrument per case (debt kind eviction, in no match run): the plaintiff is the creditor,
+# the premises go in legal_desc_raw and an address row, the disposition is hearing_result.
+api: arcgis
+layer_url: https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Eviction_Cases_Filed_WFL1/FeatureServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, Case_, Filing_Date, Type, Court, Address, Address2, City, State, Zip,
+         Plaintiff_Business_Name, Address1, Address21, City1, State1, Zip1, disposition,
+         dispositionDate]
+date_field: Filing_Date
+date_is_text: true
+partition: year
+first_year: 2023
+uid: Case_
+doc_type: OTHER
+doc_type_raw: {field: Type}
+facts: {hearing_result: disposition}
+property_address: {line1: Address, city: City, state: State, zip: Zip}
+extra_pii: [Address2]   # the premises unit
+parties:
+  - role: creditor
+    name: Plaintiff_Business_Name
+    address: {line1: [Address1, Address21], city: City1, state: State1, zip: Zip1}
+terms:
+  url: https://www.arcgis.com/home/item.html?id=59f926285a71434c85d433c4ef595ad8
+  summary: "Saint Louis County GIS Service Center public ArcGIS Online hosted layer, free, no login, token or fee. No licenseInfo or use restriction on the item (read 2026-12-11). services2.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

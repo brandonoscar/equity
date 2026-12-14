@@ -45,6 +45,8 @@ dataset, joined) and `use_restrictions` for lien configs.
 | Franklin OH Municipal Court eviction CSVs | Host now reachable (monthly CSVs with tenant and landlord names and addresses) | not available | robots.txt `Disallow: /storage/shared/*` covers the CSVs; not used |
 | Dallas County JP eviction list | None | not available | The page now answers 404 |
 | MD District Court eviction data (mvqb-b4hf) | Host now reachable (814,426 rows) | not built | No party names: case number, tenant city/ZIP, event dates only |
+| Shelby County TN eviction cases (Data Midsouth, 271,472 cases) | Checked 2026-12-11 | not available | robots.txt disallows `/api/` and `/explore/download` for all agents; not used (docs/sources/evictions.md) |
+| Eviction Lab tracking and tract files | Checked 2026-12-11 | not available | Aggregates only; evictionlab.org answers this project's client with a CloudFront 403 (not worked around) |
 | MI EGLE perfected environmental liens | None | not available | www.michigan.gov answers Akamai 403 |
 | Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397) | not built | 3 liens on the list; wrapped PDF cells; not worth an extractor |
 | WI DNR contamination liens | Not found as a list | not available | |
