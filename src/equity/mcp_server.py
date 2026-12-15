@@ -68,14 +68,17 @@ TOOLS: list[dict[str, Any]] = [
      "fact it read. Leads are flagged, never dropped: expired, bankrupt, assigned, homestead "
      "and other failed checks (grade F) are kept; only rows that are not a live money "
      "judgment (satisfied or vacated unless include_satisfied, dismissed, not a money "
-     "judgment) are left out. hide_expired and collect_grades narrow it on request.",
+     "judgment) are left out. hide_expired and collect_grades narrow it on request. Each row's "
+     "amount_label is actual (amount_basis: where the source states it) or unknown; "
+     "with_totals returns {totals, rows}, the totals counting each claim once.",
      "inputSchema": {"type": "object", "properties": {
          "state": _STR, "min_amount": {"type": "number"}, "min_value": {"type": "number"},
          "creditor_type": _STR,
          "grades": {"type": "array", "items": _STR}, "on_parcel_only": {"type": "boolean"},
          "court_only": {"type": "boolean"}, "include_satisfied": {"type": "boolean"},
          "hide_expired": {"type": "boolean"},
-         "collect_grades": {"type": "array", "items": _STR}, "limit": _INT}}},
+         "collect_grades": {"type": "array", "items": _STR}, "limit": _INT,
+         "with_totals": {"type": "boolean"}}}},
     {"name": "judgment", "description": "One judgment's collectability sheet (judgment_ref from "
      "judgments): the confirmed statute applied to its date (last day to enforce, lien end, "
      "days left), draft state rules with cites, the proposed homestead exemption, each "
@@ -174,7 +177,7 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
         if name == "leads":
             return leads(con, a)
         if name == "judgments":
-            return s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
+            rows = s.judgments(con, a.get("state"), a.get("min_amount"), a.get("creditor_type"),
                                a.get("grades") or ("A",), bool(a.get("on_parcel_only")),
                                min(int(a.get("limit") or 25), 200),
                                ("court_judgment",) if a.get("court_only") else None,
@@ -182,6 +185,11 @@ def call(name: str, a: dict[str, Any], db: Path = DEFAULT_DB) -> Any:
                                bool(a.get("hide_expired")),
                                collect_grades=a.get("collect_grades") or None,
                                min_value=a.get("min_value"))  # fmt: skip
+            return (
+                {"totals": s.judgment_totals(con, rows), "rows": rows}
+                if a.get("with_totals")
+                else rows
+            )
         if name == "judgment":
             from equity.collect import judgment_sheet
 

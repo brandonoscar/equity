@@ -39,6 +39,7 @@ import argparse
 import json
 import re
 import sys
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
@@ -1283,7 +1284,74 @@ def judgments(
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
         out += [r for r in add_collect_grade(con, batch)
                 if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
-    return out[:limit]
+    return label_amounts(out[:limit])
+
+
+# Instrument references that make two recorded judgments one claim: a correction or a
+# re-recording of a judgment records the same debt again, never a second one.
+SAME_CLAIM_REFS = ("corrects", "re_records")
+
+
+def label_amounts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Each judgment row's amount_label: 'actual' when its source states an amount, with
+    amount_basis naming where (a court row's judgment, judgment_terms or docket_text; a
+    recorded row's 'recorded_index', the amount on the recorded instrument's index entry), or
+    'unknown' when the source states none. No amount is estimated (Trey's Q11)."""
+    for r in rows:
+        if r.get("amount") is None:
+            r["amount_label"], r["amount_basis"] = "unknown", None
+        else:
+            r["amount_label"] = "actual"
+            r["amount_basis"] = r.get("amount_basis") or "recorded_index"
+    return rows
+
+
+def judgment_totals(con: duckdb.DuckDBPyConnection,
+                    rows: list[dict[str, Any]]) -> dict[str, Any]:  # fmt: skip
+    """Headline totals over judgment rows (as judgments() returns them, so over the rows
+    shown), each claim counted once. Rows with one judgment_ref are one claim (a judgment
+    listed for several leads or parcels), and a recorded judgment that corrects or re-records
+    another listed one (instrument_refs SAME_CLAIM_REFS, same source) joins its claim. A
+    claim's amount is that of its latest-recorded member that states one; a claim no member
+    of which states an amount is counted in claims_amount_unknown and never valued. Recorded
+    judgments are not tied to court cases here (instrument_case is not in the index), so an
+    abstract and the court judgment it abstracts can be two claims."""
+    label_amounts(rows)
+    by_ref = {r["judgment_ref"]: r for r in rows}
+    parent = {ref: ref for ref in by_ref}
+
+    def root(ref: str) -> str:
+        while parent[ref] != ref:
+            parent[ref] = parent[parent[ref]]
+            ref = parent[ref]
+        return ref
+
+    if by_ref and _has(con, "instrument_refs"):
+        uid = {(r["source_id"], r["judgment_ref"][len(r["source_id"]) + 1 :]): ref
+               for ref, r in by_ref.items()}  # fmt: skip
+        sql = f"""SELECT source_id, from_uid, to_uid FROM instrument_refs
+                  WHERE ref_type IN {_in(SAME_CLAIM_REFS)}
+                    AND source_id IN {_in({sid for sid, _ in uid})}"""  # noqa: S608
+        for sid, a, b in con.execute(sql).fetchall():
+            if (sid, a) in uid and (sid, b) in uid:
+                parent[root(uid[(sid, a)])] = root(uid[(sid, b)])
+    claims: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ref in sorted(by_ref):
+        claims[root(ref)].append(by_ref[ref])
+    total, unknown = 0.0, 0
+    basis: defaultdict[str, int] = defaultdict(int)
+    for members in claims.values():
+        stated = [m for m in members if m["amount"] is not None]
+        if not stated:
+            unknown += 1
+            continue
+        last = max(stated, key=lambda m: (str(m.get("recorded_on") or ""), m["judgment_ref"]))
+        total += float(last["amount"])
+        basis[last["amount_basis"]] += 1
+    return {"rows": len(rows), "claims": len(claims),
+            "claims_with_amount": len(claims) - unknown, "amount_total": total,
+            "claims_amount_unknown": unknown, "amount_basis": dict(sorted(basis.items())),
+            "merged": sorted(ref for ref in by_ref if root(ref) != ref)}  # fmt: skip
 
 
 def _not_live(r: dict[str, Any]) -> bool:
@@ -1301,7 +1369,14 @@ def _not_live(r: dict[str, Any]) -> bool:
     return bool(status) and re.search(rubric()["dismissed_status"], status, re.I) is not None
 
 
-def _print_judgments(rows: list[dict[str, Any]]) -> None:
+def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None = None) -> None:
+    if totals is not None:
+        print(
+            f"{totals['claims']} claims in {totals['rows']} rows: "
+            f"{totals['claims_with_amount']} with stated amounts, "
+            f"{_money(totals['amount_total']) or '$0'} counted once; "
+            f"{totals['claims_amount_unknown']} amounts unknown"
+        )
     for r in rows:
         seniors = len(r["senior_items"] or [])
         print(
@@ -1572,6 +1647,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     )
     ap.add_argument("--min-amount", type=float)
     ap.add_argument("--min-value", type=float, help="with --judgments: minimum parcel value")
+    ap.add_argument(
+        "--totals",
+        action="store_true",
+        help="with --judgments --json: {totals, rows}, each claim counted once",
+    )
     ap.add_argument("--grades", default="A", help="with --judgments: grades, e.g. ABC")
     ap.add_argument(
         "--court-only", action="store_true", help="with --judgments: court money judgments only"
@@ -1678,9 +1758,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             print(e, file=sys.stderr)
             return 1
         if not args.json:
-            _print_judgments(rows)
+            _print_judgments(rows, judgment_totals(con, rows))
             return 0
-        out = rows
+        out = {"totals": judgment_totals(con, rows), "rows": rows} if args.totals else rows
     elif args.docket:
         try:
             out = docket_search(con, args.docket, args.state, args.limit)

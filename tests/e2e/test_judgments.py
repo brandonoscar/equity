@@ -524,3 +524,44 @@ def test_claim_package_of_a_court_judgment(court: Any) -> None:
     assert any(s.startswith("no recorded assignment") for s in q["6_first_step"])
     c5 = cp.package(court, f"{CIV}:c5")
     assert c5 is not None and str(c5["questions"]["4_what_defeats"]["satisfied_on"]) == "2025-01-10"
+
+
+def test_amount_labels_and_totals_count_each_claim_once(tmp_path: Path) -> None:
+    """Each row says whether its amount is stated or unknown (never estimated), and the
+    headline total counts a corrected or re-recorded judgment once, at its latest amount."""
+    world = {k: {t: list(v) for t, v in s.items()} for k, s in WORLD.items()}
+    liens = world[LIENS]
+    liens["instrument"].append(
+        {
+            "instrument_uid": "i7",
+            "doc_type": "JUDGMENT_LIEN",
+            "recorded_on": "2024-05-01",
+            "principal_amount": 26000,
+        }
+    )
+    liens["instrument_party"].append({"instrument_uid": "i7", "party_id": "d1", "role": "debtor"})
+    liens["instrument_parcel"].append({"instrument_uid": "i7", "parcel_uid": "39001-0001"})
+    liens["instrument_ref"].append({"from_uid": "i7", "to_uid": "i1", "ref_type": "corrects"})
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = search.judgments(con, "OH", grades=("A", "B"))
+    by = {r["judgment_ref"]: r for r in rows}
+    assert (by[f"{LIENS}:i4"]["amount_label"], by[f"{LIENS}:i4"]["amount_basis"]) == (
+        "unknown", None)  # fmt: skip
+    assert (by[f"{LIENS}:i1"]["amount_label"], by[f"{LIENS}:i1"]["amount_basis"]) == (
+        "actual", "recorded_index")  # fmt: skip
+    assert {r["amount_label"] for r in rows} <= {"actual", "unknown"}
+    t = search.judgment_totals(con, rows)
+    assert t["rows"] == len(rows) == 5 and t["claims"] == 4
+    assert t["merged"] == [f"{LIENS}:i7"]
+    # i1 and its correction i7 count once at i7's amount; i3 and i6 as stated; i4 unknown
+    assert t["amount_total"] == 26000 + 7000 + 5000
+    assert (t["claims_with_amount"], t["claims_amount_unknown"]) == (3, 1)
+    assert t["amount_basis"] == {"recorded_index": 3}
+    con.close()
+    out = mcp_server.call(
+        "judgments",
+        {"state": "OH", "grades": ["A", "B"], "with_totals": True},
+        tmp_path / "i.duckdb",
+    )
+    assert out["totals"]["claims"] == 4 and len(out["rows"]) == 5

@@ -264,6 +264,15 @@ bankruptcy, assigned or on a homestead are shown with the flag (`--hide-expired`
 satisfaction or vacatur stay off the list unless MCP `include_satisfied`. `--as-of DATE`
 moves the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
 
+Every row has an `amount_label`: `actual` when the source states the amount (`amount_basis`
+says where: a court row's `judgment`, `judgment_terms` or `docket_text`, a recorded row's
+`recorded_index`), or `unknown` when it states none. No amount is estimated. The text output
+opens with a totals line that counts each claim once: rows with the same `judgment_ref` are one
+claim, and a recorded judgment that corrects or re-records another listed one joins it, at the
+latest member's stated amount (`--totals --json` gives `{"totals", "rows"}`; MCP
+`with_totals`). Recorded judgments are not yet tied to their court cases in the index, so an
+abstract and the court judgment it abstracts can count as two claims.
+
 ### Collect grade (A-F, DRAFT)
 
 The identity grade (A, B, C above) says only that the debtor and the owner are the same. Every
