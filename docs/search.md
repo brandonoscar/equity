@@ -222,7 +222,25 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
   makes `equity_est` NULL (`principal_unknown`). Counties without recorder data get no row:
-  senior debt there is unknown, not zero.
+  senior debt there is unknown, not zero. Net equity stays gross value minus recorded open
+  mortgages: delinquent property tax is shown beside it, never netted from it
+  (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
+  `tax_delinquencies` listings, which print no amount).
+- **What is ahead of a lien.** `senior_items` (`judgments_ranked`, `court_judgments`) lists
+  each line ahead of the judgment on its parcel, labelled by `kind`: `mortgage` and
+  `recorded_debt` (open, recorded on or before it), `tax_lien` (`TAX_LIEN_STATE`, whatever its
+  date) and `delinquent_property_tax` (a `tax_delinquencies` listing: `ref` is
+  `source_id:certificate_no`, with `status_raw` and `observed_on` as listed and `amount`
+  empty, since the listings print none; no interest or penalty is computed). An item with no
+  amount counts in `senior_unknown`, so `equity_behind_lien` and `recoverable` stay empty
+  for a listed parcel, as in `--stack`; the leads' `equity_behind_lien` follows the same rule.
+  Whether unpaid property tax outranks every lien is `config/rules.yaml`
+  `priority.property_tax_first`, still unset (null): an unknown amount ahead leaves the figure
+  unknown, which holds whichever way it is decided. Code liens (`STATUTORY_LIEN`) keep their
+  recording date's place: no approved rule ranks them ahead of earlier liens (that varies by
+  state and is the owner's rule), so they are not moved to the front. Changed fields
+  (P11): the `kind`, `observed_on` and `status_raw` keys of `senior_items`, `senior_unknown`
+  and `equity_behind_lien` where a listing exists, and the two count columns above.
 
 ## Supplements: lake tables beside the core
 
@@ -253,7 +271,7 @@ lists facts and named signs and never concludes fraud, alter ego or identity:
 
 | Command | What |
 |---|---|
-| `--stack <parcel> [--lien <instrument_uid>] [--as-of DATE]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior); with `--as-of`, the stack on that date (below) |
+| `--stack <parcel> [--lien <instrument_uid>] [--as-of DATE]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior, delinquent property tax at an unknown amount). With `--csv PATH`, one row per open position: rank, amounts ahead, equity behind, the parties as printed, `holder_of_record` (the assignees of the latest recorded assignment, `equity.matching.holders` rule; blank when none is loaded or the latest names none, never the creditor of record), `assignments`, `vesting_at_recording` (who the deed chain vests the parcel in on its recording date, with the tenancy printed; blank before the first loaded deed or with no chain built), `release_status` (`partial_release_recorded`, `no_release_linked`, or `source_links_no_releases` when its source links no release to any document), `partial_releases`, and `renewal_links` (`extends` / `re_records` references, `by` a later document or `of` an earlier one). The owner share is the stack's equal split of owners of record (`owner_share_basis`): the index stores no stated shares. With `--as-of`, the stack on that date (below) |
 | `--badges <ref>` | deeds out by the debtor's name from 180 days before the first debt, each with badges: same-name or name-word grantee, grantee organization, grantee run by the debtor (registry role), grantee at the debtor's address, no or nominal consideration (`rules.yaml` threshold, only when set), quitclaim, debtor still listed after, timing; and `facts`: the objective transfer facts of docs/definitions.md (`deed_consideration`, `deed_days_after_judgment`, `grantee_shares_mailing_address`, `grantor_holds_grantee_registry_role`, `grantee_company_age_days`), with no threshold applied |
 | `--ring <ref>` | businesses the name holds a role in, their parcels, formation after the first debt, deeds from the debtor into them (organizations compared by `org_key`: punctuation and legal form ignored) |
 | `--timeline <ref>` | one dated list: documents, cases, judgments, bankruptcy events, business formations, deeds and mortgages on owned parcels |

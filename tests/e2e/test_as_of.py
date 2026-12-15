@@ -235,3 +235,31 @@ def test_claim_package_as_of(con: duckdb.DuckDBPyConnection) -> None:
     today = claim_package.package(con, f"{OR}:i1")
     assert today is not None and "as_of_rule" not in today
     assert "stack_as_of" not in today["questions"]["7_net"]
+
+
+def test_partial_releases_and_renewals_are_cut_to_the_date(
+    con: duckdb.DuckDBPyConnection,
+) -> None:
+    """A partial release or a renewal recorded after the as-of date is not shown on it, and a
+    partial release never counts as a release (AS_OF_RELEASE_REFS)."""
+    con.begin()
+    try:
+        con.execute("""INSERT INTO instruments (source_id, instrument_uid, doc_type, recorded_on)
+            VALUES (?, 'pr0', 'RELEASE', DATE '2024-01-15'),
+                   (?, 'pr1', 'RELEASE', DATE '2025-04-01'),
+                   (?, 'rn1', 'JUDGMENT_LIEN', DATE '2025-05-01')""", [OR, OR, OR])  # fmt: skip
+        con.execute("""INSERT INTO instrument_refs (source_id, from_uid, to_uid, ref_type)
+            VALUES (?, 'pr0', 'i1', 'partial_release'), (?, 'pr1', 'i1', 'partial_release'),
+                   (?, 'rn1', 'i1', 'extends')""", [OR, OR, OR])  # fmt: skip
+        then = {e["instrument_uid"]: e for e in
+                forensic.priority_stack(con, PARCEL, "i1", ON)["encumbrances"]}  # fmt: skip
+        assert then["i1"]["released"] is False
+        assert then["i1"]["partial_releases"] == ["pr0"]
+        assert then["i1"]["release_status"] == "partial_release_recorded"
+        assert then["i1"]["renewal_links"] == []
+        now = {e["instrument_uid"]: e for e in
+               forensic.priority_stack(con, PARCEL, "i1")["encumbrances"]}  # fmt: skip
+        assert sorted(now["i1"]["partial_releases"]) == ["pr0", "pr1"]
+        assert [r["instrument_uid"] for r in now["i1"]["renewal_links"]] == ["rn1"]
+    finally:
+        con.rollback()

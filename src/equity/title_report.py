@@ -283,13 +283,9 @@ def report(
     holders += [{"name": o["raw_name"], "via": o["ref"], "from": None, "to": None}
                 for o in owners if o.get("raw_name")]  # fmt: skip
     summary = chain_of_title.summary(periods, chain_of_title.chain_facts(con, [uid]))
+    # each encumbrance carries vesting_at_recording: who the deed chain vests the parcel in
+    # on its recording date (equity.forensic.priority_stack)
     stack = priority_stack(con, uid, as_of=as_of)
-    for e in stack.get("encumbrances", []):
-        on = e.get("recorded_on")
-        # who the deed chain vests the parcel in on the lien's recording date (a deed recorded
-        # the same day counts as in force: the index has no time of day)
-        e["vesting_at_recording"] = (None if periods is None or on is None
-                                     else chain_of_title.owners_on(periods, on))  # fmt: skip
     tax = [t for r in records for t in r.get("tax_delinquency", [])
            if as_of is None or (t.get("observed_on") or date.max) <= as_of]  # fmt: skip
     gaps = []
