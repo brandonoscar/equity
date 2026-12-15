@@ -18,6 +18,12 @@ debtor; a counterclaim won by the defendant flips them). When it cannot be told,
 case's judgments went both ways (the extract then repeats the case once per pairing), the
 parties keep 'plaintiff'/'defendant' and no debtor is named.
 
+Obligors (judgment_obligor): each party of the losing side (the 'debtor' parties: up to two,
+the extract's first and second defendant, or plaintiff on a counterclaim) owes each of the
+case's judgments; role principal, liability unknown (the extract prints neither a capacity
+nor a share). When the winner cannot be told no debtor is named, so no obligor is written.
+Release of one defendant: not printed.
+
 Money: principal is the judgment amount; costs are court costs plus attorney's fees; rate is
 the post-judgment rate as a fraction (6.75 -> 0.0675). The pre-judgment column is left out:
 it sometimes holds dollar amounts, not rates.
@@ -48,6 +54,7 @@ from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address
 from equity.config import CONFIG_DIR
@@ -265,7 +272,7 @@ def months(first: date, last: date) -> Iterator[tuple[date, date]]:
 
 class HarrisJPCivilJudgments(Adapter):
     source_id: ClassVar[str] = "tx.harris.jp.civil_judgments"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor for each debtor
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
 
@@ -438,6 +445,7 @@ class HarrisJPCivilJudgments(Adapter):
             lawyer = True if won is not None and any(lawyer_named(r, lost) for r in group) else None
             seen: set[tuple[str, str]] = set()
             holders: list[str] = []
+            debtors: list[str] = []
             for side, cols in SIDES.items():
                 for name_col, addr_prefix in cols:
                     raw = " ".join(first.get(name_col, "").split())
@@ -448,6 +456,8 @@ class HarrisJPCivilJudgments(Adapter):
                     seen.add(key)
                     if key[0] == "creditor":
                         holders.append(stable_id(self.source_id, uid, key[0], key[1]))
+                    elif key[0] == "debtor":
+                        debtors.append(stable_id(self.source_id, uid, key[0], key[1]))
                     yield from self._party(ctx, uid, roles[side], name,
                                            address(first, addr_prefix))  # fmt: skip
             attorney = None
@@ -476,6 +486,7 @@ class HarrisJPCivilJudgments(Adapter):
                     defendant_represented=lawyer, vacate_motion_on=None, vacate_result=None,
                     appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip
+                yield from obligor_rows(ctx, f"{uid}:{suffix}", debtors)
                 # who holds it: the creditor of record, from entry, with its attorney
                 for holder in sorted(set(holders)):
                     yield ctx.fact(

@@ -23,6 +23,10 @@ one streaming pass writes the kept rows, split by year, into a small local extra
 is then deleted. Each partition reads its year from the extract (the stored raw bytes are that
 year's kept rows), and the extract is deleted after the last year.
 
+Obligors (judgment_obligor): the defendant, the only one the IDB names (role principal,
+liability unknown); a name ending 'ET AL' says there are others, whom the IDB does not name
+(us.courtlistener.dockets has the full caption, still one defendant).
+
 Post-judgment events (judgment_event): none mapped. The IDB records a case's termination
 (disposition, judgment for, amount) and nothing after it: no satisfaction, assignment,
 registration or renewal field.
@@ -45,6 +49,7 @@ from typing import IO, Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
 from equity.matching.orgs import classify, clean
@@ -151,6 +156,11 @@ def strip_et_al(name: str) -> str:
     return _ET_AL.sub("", " ".join(name.split())).strip(" ,")
 
 
+def party_id(source_id: str, uid: str, role: str, raw: str) -> str:
+    """A case party's id: the case, its role and its name less 'et al'."""
+    return stable_id(source_id, uid, role, clean(strip_et_al(raw) or raw))
+
+
 def county_fips(code: str | None) -> str | None:
     """IDB county code -> 5-digit FIPS, or None for unknown/foreign codes (88888, 99999, 0)."""
     text = (code or "").strip()
@@ -235,7 +245,7 @@ def _fjc_direct_keys() -> tuple[str, frozenset[str]]:
 
 class FJCCivilJudgments(Adapter):
     source_id: ClassVar[str] = "us.fjc.idb.civil_judgments"
-    adapter_version: ClassVar[str] = "2"
+    adapter_version: ClassVar[str] = "3"  # 3: judgment_obligor for the defendant
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = ("plaintiff", "defendant")
     cache_dir: ClassVar[Path] = Path("data") / "work" / "us_fjc_idb"
@@ -410,25 +420,29 @@ class FJCCivilJudgments(Adapter):
                 filed_on=filed if filed is not None and filed <= closed else None,
                 closed_on=closed, status=None,
             )  # fmt: skip
+            debtors: list[str] = []
             for role, col in (("creditor", "plaintiff"), ("debtor", "defendant")):
                 raw = " ".join((r.get(col) or "").split())
                 if raw:
                     yield from self._party(ctx, uid, role, raw)
+                    if role == "debtor":
+                        debtors.append(party_id(self.source_id, uid, role, raw))
             yield ctx.fact(
                 "judgment", judgment_uid=f"{uid}:judgment", case_uid=uid, entered_on=closed,
                 principal=principal(amount, cfg), interest=None, costs=None, rate=None,
                 judgment_type="money", lien_instrument_uid=None,
             )  # fmt: skip
+            yield from obligor_rows(ctx, f"{uid}:judgment", debtors)
             yield judgment_detail(
                 ctx, f"{uid}:judgment", r.get("disposition"), r.get("pro_se"), cfg
             )
 
     def _party(self, ctx: RecordContext, uid: str, role: str, raw: str) -> Iterator[NormalizedRow]:
-        name = strip_et_al(raw) or raw
-        nc = classify(name)
-        party_id = stable_id(self.source_id, uid, role, clean(name))
+        nc = classify(strip_et_al(raw) or raw)
         yield ctx.fact(
-            "party", party_id=party_id, raw_name=raw, party_kind=nc.party_kind,
-            org_form=nc.org_form, org_name_norm=nc.org_name_norm, address_id=None,
+            "party", party_id=party_id(self.source_id, uid, role, raw), raw_name=raw,
+            party_kind=nc.party_kind, org_form=nc.org_form, org_name_norm=nc.org_name_norm,
+            address_id=None,
         )  # fmt: skip
-        yield ctx.fact("case_party", case_uid=uid, party_id=party_id, role=role)
+        yield ctx.fact("case_party", case_uid=uid,
+                       party_id=party_id(self.source_id, uid, role, raw), role=role)  # fmt: skip

@@ -13,6 +13,10 @@ judgment with no principal. Those texts are judgments for the plaintiff, so a ca
 names the plaintiff 'creditor' and the defendant 'debtor'; other cases keep 'plaintiff' and
 'defendant'.
 
+Obligors (judgment_obligor): the debtor, the one defendant the file prints (role principal,
+liability unknown); the file has no other defendant and no capacity. Release of one
+defendant: not printed.
+
 Files are fetched through the page's Download button (an ASP.NET form post), and only kept
 rows are stored. A case can be in a historical file and again in the current one, so all
 files load into one store in order (single_store), the newer row superseding the older.
@@ -38,6 +42,7 @@ from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient
+from equity.adapters.obligors import obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
 from equity.matching.orgs import classify, clean
@@ -162,7 +167,7 @@ def kept(row: Mapping[str, str], cfg: DistrictConfig) -> bool:
 
 class HarrisDistrictCivilJudgments(Adapter):
     source_id: ClassVar[str] = "tx.harris.district.civil_judgments"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor for the defendant
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = ("plaintiff", "defendant")
     # A case filed in 2023 and changed in 2025 is in both the 2020-2024 and the current file.
@@ -270,11 +275,14 @@ class HarrisDistrictCivilJudgments(Adapter):
                     continue
                 judgments[(entered, _text(r["judgment"]))] = jtype
             won = bool(judgments)
+            debtors: list[str] = []
             for role, col in (("creditor" if won else "plaintiff", "plaintiff"),
                               ("debtor" if won else "defendant", "defendant")):  # fmt: skip
                 name = " ".join(first.get(col, "").split())
                 if name:
                     yield from self._party(ctx, uid, role, name)
+                    if role == "debtor":
+                        debtors.append(stable_id(self.source_id, uid, role, clean(name)))
             for (entered, text), jtype in sorted(judgments.items()):
                 tag = stable_id("tx.harris.district", text)[:8]
                 yield ctx.fact(
@@ -289,6 +297,7 @@ class HarrisDistrictCivilJudgments(Adapter):
                     defendant_represented=None, vacate_motion_on=None, vacate_result=None,
                     appeal_filed_on=None, appeal_result=None,
                 )  # fmt: skip
+                yield from obligor_rows(ctx, f"{uid}:{entered.isoformat()}:{tag}", debtors)
 
     def _party(self, ctx: RecordContext, uid: str, role: str, name: str) -> Iterator[NormalizedRow]:
         nc = classify(name)

@@ -155,7 +155,7 @@ def names_of(notice: Mapping[str, Any]) -> tuple[list[str], list[str]]:
 
 class PalmBeachSheriffWritSales(Adapter):
     source_id: ClassVar[str] = "fl.palm_beach.sheriff_writ_sales"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor (equity.adapters.writ_sales)
     access_method: ClassVar[str] = "html"
 
     def __init__(self, client: PoliteClient | None = None) -> None:

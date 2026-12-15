@@ -23,6 +23,16 @@ place a docket states one is the foreclosure-account receipt when a property is 
 the principal of the case's judgment when the case has exactly one judgment and its dockets
 state one amount (judgment_amount); every other judgment keeps no principal.
 
+Obligors (judgment_obligor): every PRIMARY defendant of the case (AKA rows are other names
+of one of them) owes each of its judgments whose type runs against the defendants (default,
+consent, deficiency: equity.adapters.obligors.AGAINST_DEFENDANTS); a judgment of type 'other'
+(a final or summary judgment that does not say it awards money) names no obligor. Role
+principal, liability unknown: the export prints no capacity or share.
+
+Release of one defendant: "SATISFACTION OF JUDGMENT AS TO <one defendant> [ONLY]" is a
+judgment_event partial_satisfaction (below); the event has no party column, so which defendant
+it names stays in the docket entry's text (the search index reads it: search.md).
+
 Docket events (config docket_events, read by equity.docket_events; the same table classifies
 the stored entries again in the search index table docket_events):
 
@@ -100,6 +110,7 @@ from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
 from equity.adapters.http import PoliteClient, Response, decode_body
+from equity.adapters.obligors import AGAINST_DEFENDANTS, obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address, parse_full_address
 from equity.config import CONFIG_DIR
@@ -306,13 +317,21 @@ def tied(found: Mapping[str, tuple[date, str, str | None]], entries: Iterable[tu
     return sorted(e for e in entries if only_judgment(found, e[0]) == key)
 
 
-def defendants(cfg: CitrusConfig, party_rows: Iterable[Mapping[str, str]]) -> int:
-    """Distinct names of the case's PRIMARY party rows whose Description is a defendant role
-    (AKA rows are other names of a party already counted)."""
-    return len({clean(party_name(p)) for p in party_rows
-                if cfg.party_roles.get(p.get("Description", ""), "other") == "defendant"
+def defendant_names(cfg: CitrusConfig, party_rows: Iterable[Mapping[str, str]]) -> list[str]:
+    """The case's PRIMARY party rows whose Description is a defendant role, one name per
+    distinct cleaned name (AKA rows are other names of a party already counted)."""
+    out: dict[str, str] = {}
+    for p in party_rows:
+        if (cfg.party_roles.get(p.get("Description", ""), "other") == "defendant"
                 and (p.get("PartyType") or "PRIMARY").upper() == "PRIMARY"
-                and party_name(p)})  # fmt: skip
+                and party_name(p)):  # fmt: skip
+            out.setdefault(clean(party_name(p)), party_name(p))
+    return [out[k] for k in sorted(out)]
+
+
+def defendants(cfg: CitrusConfig, party_rows: Iterable[Mapping[str, str]]) -> int:
+    """How many distinct defendants the case names (defendant_names)."""
+    return len(defendant_names(cfg, party_rows))
 
 
 # -- parsing helpers -----------------------------------------------------------------------
@@ -471,8 +490,9 @@ def default_client() -> ExportClient:
 
 class CitrusCivil(Adapter):
     source_id: ClassVar[str] = "fl.citrus.civil"
-    # 2: service and appearance from the docket; 3: docket_events (vacate, appeal, writs)
-    adapter_version: ClassVar[str] = "3"
+    # 2: service and appearance from the docket; 3: docket_events (vacate, appeal, writs);
+    # 4: judgment_obligor for every defendant
+    adapter_version: ClassVar[str] = "4"
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
 
@@ -661,6 +681,8 @@ class CitrusCivil(Adapter):
                 found[f"{disposed.isoformat()}:{jtype}:disposition"] = (disposed, jtype, None)
         principal = judgment_amount(text for _, text in entries) if len(found) == 1 else None
         one_defendant = defendants(cfg, party_rows) == 1
+        owing = sorted({stable_id(self.source_id, uid, "defendant", clean(n))
+                        for n in defendant_names(cfg, party_rows)})  # fmt: skip
         for key in sorted(found):
             when, jtype, ref = found[key]
             yield ctx.fact(
@@ -679,6 +701,8 @@ class CitrusCivil(Adapter):
                     defendant_represented=None,
                     **detail_fields(cfg.docket, tied(found, entries, key), when),
                 )  # fmt: skip
+            if jtype in AGAINST_DEFENDANTS:
+                yield from obligor_rows(ctx, f"{uid}:{key}", owing)
             if ref is not None:
                 yield ctx.fact(
                     "judgment_lien_filing", judgment_uid=f"{uid}:{key}", county_fips=COUNTY,
