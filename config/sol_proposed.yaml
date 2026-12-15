@@ -147,6 +147,15 @@ states:
     homestead: "No $ cap, acreage (561.2)"
     post_judgment_interest: "Treasury-based (535.3)"
     homestead_blocks_lien: true  # the judgment lien does not attach to the homestead: Iowa Code 561.16 (statute text read)
+    statute_text_checked: "2026-12-10: 614.1(6), 614.3, 624.23, 624.24, 561.16, 561.21, 615.1-615.3, 909.6 read on legis.iowa.gov (Iowa Code 2026)"
+    # sol.yaml fields as the statute text reads (for Brandon to accept or change):
+    sol_fields:
+      judgment_enforceable_years: 20  # 614.1(6); no limit for child support, spousal support, marital-asset distribution
+      lien_years: 10                  # 624.23(1): "for the period of ten years from the date of the judgment"
+      renewable: true                 # only by a new action on the judgment (614.3: not within 9 yrs without leave); no recording or motion renewal
+      renewal_years: null             # no statute: a new judgment would run its own 20 / 10 years (reading, not text)
+      renewal_keeps_priority: null    # no statute found
+      statute: "Iowa Code 614.1(6) (20 yrs), 614.3; 624.23(1) (lien 10 yrs), 624.23(2) and 561.16 (no lien on homestead), 624.24 (other counties by attested copy); 615.1-615.3 (mortgage-note judgments 2 yrs, no renewal)"
     verified: false
   KS:  # TODO(Brandon): review
     lien_created_by: "D"
@@ -371,7 +380,15 @@ states:
     duration_and_renewal: "Lien 8 yrs from entry; after 2002-07-01 only if judgment/abstract with debtor info recorded; renewals of 8 yrs repeatable, keeping original date and priority (S.B. 326, 2025; 78B-2-311, 78B-5-202, 78B-6-1802/1804)"
     homestead: "$53,700 (2026, chart only; 78B-5-503)"
     post_judgment_interest: "1-yr T-bill + 2% (15-1-4); 5.51% in 2026"
-    statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/)"
+    statute_text_checked: "2026-11-25 (research_notes/Judgment equity data and tasks/); 2026-12-10: 78B-2-311, 78B-5-202 (version of 2026-03-13), 78B-6-1802 to 1804, 2025 S.B. 326 enrolled, read on le.utah.gov"
+    # sol.yaml fields as the statute text reads (for Brandon to accept or change):
+    sol_fields:
+      judgment_enforceable_years: 8   # 78B-5-202(1)(a), 78B-2-311
+      lien_years: 8                   # 78B-5-202(7)(c): the lien covers property "during the time the judgment is effective"
+      renewable: true                 # 78B-6-1802: motion in the original action before expiry; repeatable since 2025-05-07
+      renewal_years: 8                # 78B-6-1804 with 78B-5-202(1): from the date of the renewal order
+      renewal_keeps_priority: true    # 78B-5-202(1)(b)(ii); the renewal must also be recorded in each county (9)(a)
+      statute: "Utah Code 78B-5-202 (8 yrs; renewal keeps date and priority; lien by recording since 2002-07-01; state-agency judgments statewide without recording, (7)(d)-(e)), 78B-2-311, 78B-6-1801 to 1804 (2025 S.B. 326)"
     verified: false
   VT:  # TODO(Brandon): review
     lien_created_by: "R"

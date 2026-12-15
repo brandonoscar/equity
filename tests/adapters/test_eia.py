@@ -48,9 +48,19 @@ def _zip() -> bytes:
         zf.writestr("2___Plant_Y2025.xlsx", _xlsx([
             ["2025 Form EIA-860 Data - Schedule 2, 'Plant Data'"],
             ["Utility ID", "Utility Name", "Plant Code", "Plant Name", "Street Address", "City",
-             "State", "Zip", "County"],
+             "State", "Zip", "County", "Latitude", "Longitude", "Primary Purpose (NAICS Code)",
+             "Sector Name"],
             ["195", "Alabama Power Co", "10", "Greene County", "1 Plant Rd", "Demopolis", "AL",
-             "36732", "Greene"],
+             "36732", "Greene", "32.601699999999997", "-87.781099999999995", "22",
+             "Electric Utility"],
+        ]))  # fmt: skip
+        zf.writestr("3_1_Generator_Y2025.xlsx", _xlsx([
+            ["2025 Form EIA-860 Data - Schedule 3, 'Generator Data' (Operating Units Only)"],
+            ["Utility ID", "Utility Name", "Plant Code", "Plant Name", "Generator ID",
+             "Nameplate Capacity (MW)"],
+            ["195", "Alabama Power Co", "10", "Greene County", "1", "299.2"],
+            ["195", "Alabama Power Co", "10", "Greene County", "2", "269.2"],
+            ["195", "Alabama Power Co", "10", "Greene County", "CT1", "not reported"],
         ]))  # fmt: skip
         zf.writestr("4___Owner_Y2025.xlsx", _xlsx([
             ["2025 Form EIA-860 Data - Schedule 4"],
@@ -88,6 +98,37 @@ def test_utilities_and_plants_become_businesses() -> None:
     assert roles == [("OPERATOR", "Alabama Power Co"), ("OWNER", "Mississippi Power Co")]
     op = next(p for p in parties.values() if p["raw_name"] == "Alabama Power Co")
     assert op["address_id"] == biz["EIA-UTIL:195"]["principal_address_id"] is not None
+
+
+def test_plants_become_facilities() -> None:
+    with zipfile.ZipFile(io.BytesIO(_zip())) as zf:
+        body = {"year": "2025", **read_860(zf)}
+    fetched = Fetched(EIA860.source_id, PAGE, AT, 200, canonical_json(body), "application/json")
+    out = [(r.table, dict(r.row)) for r in EIA860().normalize(fetched)]
+    (fac,) = [r for t, r in out if t == "facility"]
+    biz = {r["sos_id"]: r for t, r in out if t == "business"}
+    assert {k: fac[k] for k in ("facility_uid", "facility_kind", "facility_name",
+                                "operator_sos_id", "business_sos_id", "county_fips",
+                                "latitude", "longitude", "naics", "sector", "capacity_mw",
+                                "valid_from")} == {
+        "facility_uid": "eia-plant:10", "facility_kind": "power_plant",
+        "facility_name": "Greene County", "operator_sos_id": "EIA-UTIL:195",
+        "business_sos_id": "EIA-PLANT:10", "county_fips": "01063", "latitude": 32.6017,
+        "longitude": -87.7811, "naics": "22", "sector": "Electric Utility",
+        "capacity_mw": 568.4, "valid_from": date(2025, 1, 1),
+    }  # fmt: skip
+    assert fac["address_id"] == biz["EIA-PLANT:10"]["principal_address_id"] is not None
+
+
+def test_a_release_without_generators_leaves_capacity_empty() -> None:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(_zip())) as src, zipfile.ZipFile(buf, "w") as dst:
+        for n in src.namelist():
+            if not n.startswith("3_1_"):
+                dst.writestr(n, src.read(n))
+    with zipfile.ZipFile(buf) as zf:
+        (plant,) = read_860(zf)["plants"]
+    assert "Operating Nameplate Capacity (MW)" not in plant
 
 
 def test_partition_is_the_current_release_only() -> None:

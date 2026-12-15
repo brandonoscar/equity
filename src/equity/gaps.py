@@ -61,6 +61,7 @@ FIELD_FLAGS = (
     ("homestead", ("homestead",)),
     ("land use", ("land_use_code", "land_use_desc")),
     ("zoning", ("zoning",)),
+    ("building", ("year_built", "living_sqft", "residential_units", "building_count")),
 )
 
 

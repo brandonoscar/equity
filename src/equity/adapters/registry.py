@@ -65,6 +65,7 @@ from equity.adapters.federal.ncua import NCUACreditUnions
 from equity.adapters.federal.ofac import OFACSDN, OFACConsolidated
 from equity.adapters.federal.overture_buildings import OvertureBuildings
 from equity.adapters.federal.qoz_2018 import Qoz2018
+from equity.adapters.federal.qoz_2027 import Qoz2027
 from equity.adapters.federal.sba_chargeoffs import SBAChargeOffs
 from equity.adapters.federal.sba_loans import SBA7a504Loans, SBAPPPLoans
 from equity.adapters.federal.sba_ppp import SBAPPPChargeOffs
@@ -270,6 +271,7 @@ _ALL: tuple[type[Adapter], ...] = (
     TigerTracts2010,
     TractRelationship2020,
     Qoz2018,
+    Qoz2027,
     EpaNplSites,
     EpaNplBoundaries,
     EpaCimcBrownfields,
