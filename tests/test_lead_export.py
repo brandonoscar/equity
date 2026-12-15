@@ -9,11 +9,20 @@ from pathlib import Path
 
 import pytest
 
-from equity import lead_export
+from equity import big_creditors, lead_export
 from equity.rules import searches
 
 from .test_derived_facts import _run, config, lake  # noqa: F401  (fixtures)
 from .test_resolve import _addr, _write
+
+
+@pytest.fixture(autouse=True)
+def _no_big_creditors(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The fixture's creditor OLD BANK is also the name of a real bank that merged into a mega
+    # bank: these tests are about the export, so no creditor is screened as one.
+    monkeypatch.setattr(
+        lead_export.big_creditors, "load", lambda *a, **k: big_creditors.BigCreditors()
+    )
 
 
 def _rows(path: Path) -> list[dict[str, str]]:

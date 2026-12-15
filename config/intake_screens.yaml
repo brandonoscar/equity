@@ -50,6 +50,15 @@ solvent_sources:
   us.fdic.institutions: {label: FDIC-insured bank, status: active}
   us.sec.insiders: {label: SEC reporting company (insider filings)}
 
+# Creditors that are mega banks (Brandon, 2026-12-15: "Drop big creditors too"): a mega bank
+# collects its own judgments, charges them off or sells them in pools, so a single judgment is
+# not on offer. The list (config/big_creditors.json, equity.big_creditors) is every active
+# FDIC-insured bank at or above this size, with its former names, its holding company and
+# every bank that merged into it, from the FDIC's public API. Assets in thousands of dollars:
+# 10,000,000 is $10 billion, the line federal rules draw for a large bank. Owner to confirm.
+big_creditors:
+  min_assets_thousands: 10000000
+
 # Consumer debt: a creditor that is a card issuer, consumer lender or consumer debt buyer,
 # against a person. The buyer takes consumer debt only when it is very large.
 consumer_creditors:
@@ -92,5 +101,6 @@ exclude:
   - placeholder_debtor
   - ip_case
   - solvent_debtor
+  - big_creditor
   - consumer_below_minimum
   - statistics_only

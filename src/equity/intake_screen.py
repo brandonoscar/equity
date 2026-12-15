@@ -17,17 +17,22 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import duckdb
 import yaml
 
 from equity.matching.orgs import _FORMS, clean
 
+if TYPE_CHECKING:
+    from equity.big_creditors import BigCreditors
+
 CONFIG = Path(__file__).resolve().parents[2] / "config" / "intake_screens.yaml"
-REASONS = ("placeholder_debtor", "ip_case", "solvent_debtor", "consumer_below_minimum",
-           "statistics_only")  # fmt: skip
+REASONS = ("placeholder_debtor", "ip_case", "solvent_debtor", "big_creditor",
+           "consumer_below_minimum", "statistics_only")  # fmt: skip
 _NA = re.compile(r"\s+(NATIONAL ASSOCIATION|N A|NA)$")
+_AMP = re.compile(r"\s+&\s+")
+_ET_AL = re.compile(r"\s+ET\s+AL$")
 
 
 @dataclass(frozen=True)
@@ -40,6 +45,7 @@ class Screens:
     consumer_creditors: re.Pattern[str]
     consumer_min_amount: float
     exclude: frozenset[str]
+    big_creditor_min_assets: int = 10_000_000
 
 
 def _any(patterns: Iterable[str]) -> re.Pattern[str]:
@@ -60,14 +66,16 @@ def load(path: Path = CONFIG) -> Screens:
         consumer_creditors=_any(d["consumer_creditors"]),
         consumer_min_amount=float(d["consumer_min_amount"]),
         exclude=exclude,
+        big_creditor_min_assets=int(d["big_creditors"]["min_assets_thousands"]),
     )
 
 
 def org_key(name: str) -> str:
-    """Uppercase, punctuation dropped, a leading THE and a trailing entity form or NATIONAL
-    ASSOCIATION removed: the same name written as 'Fifth Third Bank, N.A.' and 'FIFTH THIRD
-    BANK' gets one key. Exact keys only; nothing fuzzy."""
-    c = clean(name)
+    """Uppercase, punctuation dropped, a spaced '&' read as AND, and a trailing ET AL, a
+    leading THE and a trailing entity form or NATIONAL ASSOCIATION removed: 'Fifth Third
+    Bank, N.A., et al.' and 'FIFTH THIRD BANK' get one key. Exact keys only; nothing fuzzy."""
+    c = _AMP.sub(" AND ", clean(name))  # "Marshall & Ilsley" = "Marshall and Ilsley"
+    c = _ET_AL.sub("", c)  # the statistics file adds ", ET AL" when there are more parties
     c = c[4:] if c.startswith("THE ") else c
     c = _NA.sub("", c)
     for phrase, _form in _FORMS:
@@ -128,7 +136,9 @@ def _names(text: Any) -> list[str]:
     return [x for x in str(text or "").split("; ") if x]
 
 
-def screen(row: dict[str, Any], screens: Screens, solvent: Solvent) -> Verdict:
+def screen(
+    row: dict[str, Any], screens: Screens, solvent: Solvent, big: BigCreditors | None = None
+) -> Verdict:
     """Screen one intake row (lead_export.intake_rows: source_id, debtor_names,
     creditor_names, debtor_kind, amount, case_type) plus its `nature_of_suit`."""
     reasons: list[str] = []
@@ -148,6 +158,16 @@ def screen(row: dict[str, Any], screens: Screens, solvent: Solvent) -> Verdict:
     if hits:
         reasons.append("solvent_debtor")
         notes.append("registry match " + "; ".join(hits))
+    if big is not None:
+        won = sorted({f"{c} ({label})" for c in creditors if (label := big.match(c))})
+        if won:
+            reasons.append("big_creditor")
+            notes.append("creditor match " + "; ".join(won))
+        maybe = sorted({f"{c} ({label})" for c in creditors if (label := big.shared(c))})
+        if maybe and not won:
+            flags.append("maybe_big_creditor")
+            notes.append("creditor name also used by a smaller bank, not screened: check which "
+                         "bank won it: " + "; ".join(maybe))  # fmt: skip
     consumer = row.get("debtor_kind") == "person" and any(
         screens.consumer_creditors.search(c) for c in creditors)  # fmt: skip
     if consumer:

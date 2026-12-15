@@ -64,7 +64,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import buy_box, forensic, intake_docket, intake_liens, intake_screen
+from equity import big_creditors, buy_box, forensic, intake_docket, intake_liens, intake_screen
 from equity.matching import holders
 from equity.matching.derived_facts import obligor_classes
 from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
@@ -564,6 +564,7 @@ def intake_rows(
 def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
                   solvent: intake_screen.Solvent, keep: frozenset[str] = frozenset(),
                   dockets: dict[str, dict[str, Any]] | None = None,
+                  big: big_creditors.BigCreditors | None = None,
                   ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
     """(kept rows, screened-out rows) after config/intake_screens.yaml. A screened-out row
     carries `excluded_because`; a row kept despite a reason (`keep`) shows it in lead_flags.
@@ -583,7 +584,7 @@ def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
             r["amount"] = None  # the file's figure is not the award
             intake_docket.merge(r, facts)
         docket_amount = (r["amount"], r.get("amount_source"))
-        v = intake_screen.screen(r, screens, solvent)
+        v = intake_screen.screen(r, screens, solvent, big)
         if backed:
             v.reasons[:] = [x for x in v.reasons if x != "statistics_only"]
             v.flags[:] = [x for x in v.flags if x not in ("needs_docket", "name_cut")]
@@ -666,7 +667,8 @@ def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     con, sql_summary = _open(folder, lake, registry or [], log)
     rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
     solvent = intake_screen.solvent_names(lake, sc)
-    kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets))
+    big = big_creditors.load(cut_at=sc.name_cut_length)
+    kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets), big)
     stats = frozenset(sc.statistics_sources)
     kept = buy_box.rank(kept, bb, stats)
     stacked = _fill_liens(kept, index) if index is not None else 0

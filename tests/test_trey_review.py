@@ -10,11 +10,13 @@ from __future__ import annotations
 from typing import Any
 
 from equity import buy_box, lead_export
+from equity.big_creditors import BigCreditors
 from equity.intake_screen import Solvent, load
 
 SC = load()
 FJC = "us.fjc.idb.direct.civil_judgments"
 SOLVENT = Solvent(keys={"TESTMEGACORP": "SEC reporting company (insider filings)"})
+BIG = BigCreditors(keys={"TESTMEGA BANK": "mega bank TESTMEGA BANK (FDIC cert 1)"})
 
 
 def _row(uid: str, **kw: Any) -> dict[str, Any]:
@@ -34,13 +36,16 @@ def _fjc(court: str, core: str) -> str:
 
 
 SHEET = [
-    # Worthless: Schedule A and John Doe defendants, IP cases, big solvent debtors, small
+    # Worthless: Schedule A and John Doe defendants, IP cases, big solvent debtors and
+    # creditors, small
     # consumer debt, and federal rows only the statistics file states.
     _row(_fjc("ilnd", "1807695"), debtor_names="THE PARTNERSHIPS AND UNINCORPO",
          nature_of_suit="840"),
     _row(_fjc("ilnd", "1807696"), debtor_names="JOHN DOE, ET AL", nature_of_suit="190"),
     _row(_fjc("nysd", "1505788"), debtor_names="TESTSELLER STORE", nature_of_suit="840"),
-    _row(_fjc("vaed", "2400700"), debtor_names="TESTMEGACORP CORPORATION"),
+    _row(_fjc("vaed", "2400700"), debtor_names="TESTMEGACORP CORPORATION, ET AL"),
+    # A mega bank won it (his "BB&T is horrible"): it collected, charged off or sold it.
+    _row(_fjc("ncmd", "1100123"), creditor_names="TESTMEGA BANK, N.A., ET AL"),
     _row("fl.testcounty.official_records:9", source_id="fl.testcounty.official_records",
          debtor_kind="person", debtor_names="TESTOWNER JANE Q",
          creditor_names="AMERICAN EXPRESS NATIONAL BANK", amount=4200.0, state="FL"),
@@ -61,7 +66,9 @@ DOCKETS = {
 
 
 def test_treys_worthless_rows_stay_off_the_sheet_and_the_good_one_ranks_first() -> None:
-    kept, out = lead_export.apply_screens([dict(r) for r in SHEET], SC, SOLVENT, dockets=DOCKETS)
+    kept, out = lead_export.apply_screens(
+        [dict(r) for r in SHEET], SC, SOLVENT, dockets=DOCKETS, big=BIG
+    )
     why = {
         r["claim_uid"].split(":")[-2] if r["source_id"] == FJC else "county": r["excluded_because"]
         for r in out
@@ -71,6 +78,7 @@ def test_treys_worthless_rows_stay_off_the_sheet_and_the_good_one_ranks_first() 
         "1807696": "placeholder_debtor; statistics_only",
         "1505788": "ip_case; statistics_only",
         "2400700": "solvent_debtor; statistics_only",
+        "1100123": "big_creditor; statistics_only",
         "county": "consumer_below_minimum",
         "1302776": "statistics_only",
     }
@@ -82,7 +90,9 @@ def test_treys_worthless_rows_stay_off_the_sheet_and_the_good_one_ranks_first() 
 
 
 def test_nothing_is_made_up() -> None:
-    kept, out = lead_export.apply_screens([dict(r) for r in SHEET], SC, SOLVENT, dockets=DOCKETS)
+    kept, out = lead_export.apply_screens(
+        [dict(r) for r in SHEET], SC, SOLVENT, dockets=DOCKETS, big=BIG
+    )
     for r in kept + out:
         # No amount from the statistics file, and never "unsatisfied" for want of a record.
         if r["source_id"] == FJC and "docket_pulled" not in r["lead_flags"]:
