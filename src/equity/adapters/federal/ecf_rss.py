@@ -8,7 +8,13 @@ bankruptcies this system tracks.
 
 A bankruptcy entry also dates the case's events (bankruptcy_event): the petition, and an order
 dismissing the case, an order of discharge or an order converting it to another chapter (a
-motion is not an order).
+motion is not an order). Since adapter version 3 also stay_relief, reopened, abandonment and
+lien_avoided, only where the entry type prints the outcome (an order granting or for the
+relief, or the result itself: _OUTCOMES below). The feed gives the CM/ECF event name, not the
+docket text, and most names print only the motion or "Order on Motion for ...", which says
+nothing of the outcome: those are no event. A BNC certificate of mailing of an order is a later
+document of its own, and an entry that says denying, vacating or proposed is not the outcome:
+neither is counted for these four.
 """
 
 from __future__ import annotations
@@ -50,6 +56,34 @@ _PETITION = re.compile(r"^\s*(Voluntary|Involuntary)\s+Petition", re.I)
 _DISMISSED = re.compile(r"order dismissing|dismissing case|order to dismiss case", re.I)
 _DISCHARGED = re.compile(r"order of discharge|discharging debtor|discharge of debtor", re.I)
 _CONVERTED = re.compile(r"order converting\b.*?\bchapter\s*(?P<to>\d+)", re.I)
+# The four outcome events (P21), exact phrases, first the ones that print an order granting or
+# for the relief, then the result itself ("relief from stay granted", "case reopened"). "Order
+# on Motion for Relief from Stay" prints no outcome and matches none of them. _STAY is the
+# debtor's stay ("stay", "the automatic stay"); a co-debtor stay (11 U.S.C. 1301) is not it.
+_STAY = r"(?:the\s+)?(?:automatic\s+)?stay\b"
+_W = r"(?:\S+\s+){0,5}?"  # up to five words between, as "Granting Trustee's Motion to"
+_OUTCOMES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("stay_relief", re.compile(
+        rf"\border\s+(?:granting\s+{_W}relief|for\s+relief)\s+from\s+{_STAY}"
+        rf"|\border\s+(?:terminating|lifting|annulling|modifying)\s+{_STAY}"
+        rf"|\brelief\s+from\s+{_STAY}\s+(?:is\s+)?granted\b", re.I)),
+    ("reopened", re.compile(
+        rf"\border\s+(?:granting\s+{_W}to\s+reopen|reopening|to\s+reopen)\b"
+        r"|\bcase\s+(?:is\s+)?reopened\b", re.I)),
+    ("abandonment", re.compile(
+        rf"\border\s+(?:granting|authorizing|approving|compelling)\s+{_W}abandon"
+        r"|\border\s+(?:of|for|to)\s+abandon|\bproperty\s+(?:is\s+)?abandoned\b", re.I)),
+    ("lien_avoided", re.compile(
+        rf"\border\s+(?:granting\s+{_W}to\s+avoid|avoiding|to\s+avoid)\s+{_W}liens?\b"
+        r"|\blien\s+(?:is\s+)?avoided\b", re.I)),
+)  # fmt: skip
+# Not the outcome: a certificate of mailing or service, a denial, a vacated or proposed order,
+# a request for an order.
+_NOT_OUTCOME = re.compile(
+    r"\bcertificate\b|\bBNC\b|\bden(?:y|ying|ied)\b|\bvacat\w*|\bproposed\b|\breconsider\w*"
+    r"|\b(?:motion|request|application)\s+for\s+(?:an\s+)?order\b",
+    re.I,
+)
 _SKIP_TYPES = {"cr", "mj", "po"}  # criminal, magistrate-criminal, petty offense
 _VS = re.compile(r"\s+v\.?\s+", re.I)
 _CHAPTERS = {"7", "9", "11", "12", "13", "15"}
@@ -100,7 +134,9 @@ class ECFRecentEntries(Adapter):
     court_id: ClassVar[str]
     host: ClassVar[str]
     jurisdiction: ClassVar[str] = "54"
-    adapter_version: ClassVar[str] = "2"  # 2: bankruptcy rows from petition entries
+    # 2: bankruptcy rows from petition entries; 3: stay_relief, reopened, abandonment and
+    # lien_avoided events (_OUTCOMES)
+    adapter_version: ClassVar[str] = "3"
     access_method: ClassVar[str] = "feed"
     # The feed holds only the last day or so of entries: each poll is a new lake part, and
     # rows already stored are dropped from it (equity.lake.drop_known, equity.refresh).
@@ -295,7 +331,8 @@ def _events(
     ctx: RecordContext, case_uid: str, entry_type: str, chapter: str | None, on: date
 ) -> Iterator[NormalizedRow]:
     """bankruptcy_event rows a bankruptcy docket entry dates: the petition, an order dismissing
-    the case, an order of discharge, an order converting it to another chapter."""
+    the case, an order of discharge, an order converting it to another chapter, and the
+    outcome events the entry type prints (outcome_events)."""
     events: list[tuple[str, str | None]] = []
     if chapter in _CHAPTERS and _PETITION.search(entry_type):
         events.append(("petition", None))
@@ -306,6 +343,16 @@ def _events(
     conv = _CONVERTED.search(entry_type)
     if conv and conv.group("to") in _CHAPTERS:
         events.append(("converted", conv.group("to")))
+    events += [(e, None) for e in outcome_events(entry_type)]
     for event, to in events:
         yield ctx.fact("bankruptcy_event", case_uid=case_uid, event=event, event_date=on,
                        chapter_to=to)  # fmt: skip
+
+
+def outcome_events(entry_type: str) -> list[str]:
+    """stay_relief, reopened, abandonment, lien_avoided: each the entry type prints (_OUTCOMES),
+    none for a certificate, a denial, a vacated or proposed order or a request for one."""
+    text = " ".join(entry_type.split())
+    if _NOT_OUTCOME.search(text):
+        return []
+    return [event for event, rule in _OUTCOMES if rule.search(text)]
