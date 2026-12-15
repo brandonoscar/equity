@@ -66,3 +66,10 @@ sources:
       Results on every sample day back to 1900, where the probe stopped (1900 was its floor),
       so the index may go back further. Five 1952-1964 searches were answered HTTP 403 (a
       probe ran next to the build on this host); the build stops on a 403.
+  fl.santa_rosa.recorder_index:
+    first_day: 1969-06-01
+    checked_on: 2026-12-15
+    note: >-
+      Results on every sample day 1973-2015 (34 or more documents); 21 on the June 1969
+      sample day, none on the 1970-1972 or other 1968-1969 sample days, so 1969-1972 may hold
+      only a few indexed documents.
