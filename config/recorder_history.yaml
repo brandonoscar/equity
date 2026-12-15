@@ -105,3 +105,127 @@ sources:
       older records were carried over). Nothing on the 1880-1883 monthly sample days; searches
       before 1880 are refused (no results grid), so first_day is the first day the site
       answers.
+  pa.lancaster.recorder_index:
+    first_day: 1899-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 7 result pages) on 116 of 116 June sample days 1900-2015; the probe
+      stopped at its 1900 floor, so the index may go back further.
+  fl.okaloosa.recorder_index:
+    first_day: 1977-06-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 6 result pages) on 35 of 39 June sample days 1977-2015; empty sample days
+      in 1978, 1979, 1980, 1982; none on the five sample years before.
+  pa.beaver.recorder_index:
+    first_day: 1957-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 3 result pages) on 51 of 59 June sample days 1957-2015; empty sample days
+      in 1961, 1967, 1972, 1978, 1989, 1995 and others; none on the five sample years before.
+  pa.lackawanna.recorder_index:
+    first_day: 1945-06-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 68 of 71 June sample days 1945-2015; empty sample days
+      in 1951, 1962, 1967; none on the five sample years before.
+  tx.randall.recorder_index:
+    first_day: 1963-03-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 52 of 53 June sample days 1963-2015; empty sample days
+      in 1975; none on the five sample years before.
+  mt.gallatin.recorder_index:
+    first_day: 1979-11-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 36 of 36 June sample days 1980-2015; none on the five
+      sample years before.
+  ca.lake.recorder_index:
+    first_day: 1974-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 4 result pages) on 42 of 42 June sample days 1974-2015; none on the five
+      sample years before.
+  ia.cerro_gordo.recorder_index:
+    first_day: 1987-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 29 of 29 June sample days 1987-2015; none on the five
+      sample years before.
+  pa.cambria.recorder_index:
+    first_day: 1974-08-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 33 of 41 June sample days 1975-2015; empty sample days
+      in 1976, 1977, 1978, 1979, 1981, 1982 and others; none on the five sample years before.
+  az.gila.recorder_index:
+    first_day: 1985-03-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 31 of 31 June sample days 1985-2015; none on the five
+      sample years before.
+  ca.san_benito.recorder_index:
+    first_day: 1988-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 6 result pages) on 28 of 28 June sample days 1988-2015; none on the five
+      sample years before.
+  co.montrose.recorder_index:
+    first_day: 1917-08-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 89 of 98 June sample days 1918-2015; empty sample days
+      in 1919, 1924, 1925, 1927, 1929, 1930 and others; none on the five sample years before.
+  co.morgan.recorder_index:
+    first_day: 1899-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 113 of 116 June sample days 1900-2015; empty sample
+      days in 1901, 1902, 1904; the probe stopped at its 1900 floor, so the index may go back
+      further.
+  mn.mille_lacs.recorder_index:
+    first_day: 1899-08-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 3 result pages) on 115 of 116 June sample days 1900-2015; empty sample
+      days in 1911; the probe stopped at its 1900 floor, so the index may go back further.
+  tx.wood.recorder_index:
+    first_day: 1900-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 108 of 115 June sample days 1901-2015; empty sample
+      days in 1902, 1903, 1906, 1909, 1910, 1911 and others; none on the five sample years
+      before.
+  co.san_miguel.recorder_index:
+    first_day: 1900-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 106 of 115 June sample days 1901-2015; empty sample
+      days in 1915, 1926, 1929, 1930, 1931, 1962 and others; none on the five sample years
+      before.
+  ny.orleans.recorder_index:
+    first_day: 2003-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 2 result pages) on 13 of 13 June sample days 2003-2015; none on the five
+      sample years before.
+  co.rio_grande.recorder_index:
+    first_day: 1899-08-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 112 of 116 June sample days 1900-2015; empty sample
+      days in 1901, 1905, 1906, 1950; the probe stopped at its 1900 floor, so the index may go
+      back further.
+  mt.lake.recorder_index:
+    first_day: 1989-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 27 of 27 June sample days 1989-2015; none on the five
+      sample years before.
+  co.costilla.recorder_index:
+    first_day: 1997-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Results (1 to 1 result pages) on 19 of 19 June sample days 1997-2015; none on the five
+      sample years before.
