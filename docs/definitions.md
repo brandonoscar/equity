@@ -46,6 +46,17 @@ claim against the tenant: eviction sources store no tenant names and read no mat
 NYC's marshal evictions, which name no party. Never used for tenant screening or any housing
 decision (FCRA; CLAUDE.md "Scoring").
 
+Debt kinds `special_assessment` and `utility_lien` (legal form `municipal_charge`, government
+creditor, attached to the property): a charge placed against a parcel on the property tax roll
+or duplicate. `special_assessment` is a levy for a local improvement or service district
+(lighting, sewer, water, road, stormwater, flood or vector control); a row says the levy was
+placed, not that it is unpaid (`ca.los_angeles.special_assessment_liens` is the current secured
+roll, `oh.clermont.special_assessments` the auditor's assessments by tax year).
+`utility_lien` is an unpaid water, sewer, stormwater or trash charge placed against the parcel
+served: certified to the tax roll or duplicate, offered in a lien sale, or recorded as a lien,
+as the source config says (`oh.clermont.delinquent_utility_assessments`: certified to the
+duplicate). Neither kind carries a priority or a deadline; those wait on the owner.
+
 `restricted_kinds`: kinds in a privacy category (child support, medical); now
 `child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
 searches across people: `resolve.restricted_filter` keeps their debts out of every people run,

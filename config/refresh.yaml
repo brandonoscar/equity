@@ -322,6 +322,15 @@ rules:
             ga.fulton.vendor_payments]
     every_hours: 720
     mode: rebuild
+  # Special-assessment and utility-lien rolls (debt kinds special_assessment, utility_lien):
+  # levied once a tax year and corrected through it. The LA County secured-roll layer is
+  # updated weekly but is 2.4M rows (about 2,430 pages at one a second), so monthly; the
+  # Clermont County auditor's assessments (one dataset, split in two) monthly with it. Listed
+  # before the weekly "*liens" / "*delinquent*" rule.
+  - match: [ca.los_angeles.special_assessment_liens, oh.clermont.special_assessments,
+            oh.clermont.delinquent_utility_assessments]
+    every_hours: 720
+    mode: rebuild
   # Kansas City dangerous buildings: a short current list, kept day by day.
   - match: [mo.kansas_city.dangerous_buildings]
     every_hours: 24
