@@ -1,0 +1,68 @@
+# How far back each day-by-day recorder index goes online, for the owner ruling of 2026-12-15:
+# recorder indexes load as far back as each site's online index goes
+# (docs/sources/access-rulings.md). `uv run python -m equity.lake extend <source>` appends every
+# earlier day back to first_day to the source's plan, newest first, after the 10-year window.
+#
+# How first_day was found (2026-12-15): one record-date search a year, on the second Wednesday
+# of June, from 2015 back until five years in a row came back empty; then one search a month
+# from July of the year before the earliest year found through December of that year.
+# first_day is the first of the earliest month with documents. Only result counts were read;
+# nothing was stored. Counts are documents on Acclaim and RecorderWorks and result pages on
+# Tyler Self-Service (1 = up to one page). A single empty sample day inside the range is normal
+# for a small county; the build reads every day anyway.
+sources:
+  fl.duval.recorder_index:
+    first_day: 1982-02-01
+    checked_on: 2026-12-15
+    note: >-
+      Sparse before 1988: 1 to 8 documents on the 1982-1987 sample days, 798 to 2,377 from
+      1988 on.
+  sc.horry.recorder_index:
+    first_day: 1971-09-01
+    checked_on: 2026-12-15
+    note: >-
+      Sparse before 1983: 1 to 55 documents on the 1972-1981 sample days, 63 in 1983, 169 or
+      more from 1984 on.
+  ca.orange.recorder_index:
+    first_day: 1982-01-01
+    checked_on: 2026-12-15
+    note: >-
+      Nothing on the 1977-1981 sample days; 255 deed-of-trust documents on the 1982 sample day.
+      Most sample days from 1987 on hit the site's display cap, so busy days load capped
+      (search_capped issues), as in the 10-year window.
+  tx.donley.recorder_index:
+    first_day: 1974-04-01
+    checked_on: 2026-12-15
+    note: Results on most sample days 1974-2015; none 1969-1973.
+  tx.mclennan.recorder_index:
+    first_day: 1964-11-01
+    checked_on: 2026-12-15
+    note: >-
+      Results on every sample day 1965-2015; none 1960-1964. The 1963 search was answered
+      HTTP 403 (a probe ran next to the build on this host); the build stops on a 403.
+  tx.somervell.recorder_index:
+    first_day: 1952-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Results on most sample days 1953-2015. Five 1948-1959 searches were answered HTTP 403
+      (a probe ran next to the build on this host), so the 1950s may be refused; the build
+      stops on a 403.
+  oh.hamilton.recorder_index:
+    first_day: 1937-11-01
+    checked_on: 2026-12-15
+    note: >-
+      Sparse before 1988: 0 to 100 documents on the 1938-1987 sample days (568 in 1978), 428
+      or more from 1988 on.
+  tx.taylor.recorder_index:
+    first_day: 1911-08-01
+    checked_on: 2026-12-15
+    note: >-
+      Results on most sample days 1912-2015, none 1907-1911. Four 1950-1962 searches were
+      answered HTTP 403 (a probe ran next to the build on this host); the build stops on a 403.
+  tx.williamson.recorder_index:
+    first_day: 1899-07-01
+    checked_on: 2026-12-15
+    note: >-
+      Results on every sample day back to 1900, where the probe stopped (1900 was its floor),
+      so the index may go back further. Five 1952-1964 searches were answered HTTP 403 (a
+      probe ran next to the build on this host); the build stops on a 403.

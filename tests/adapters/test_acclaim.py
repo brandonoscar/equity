@@ -19,10 +19,12 @@ from equity.adapters.acclaim import (
     AcclaimConfig,
     AcclaimRecorderIndex,
     CaptchaRequired,
+    DocSpec,
     adapter_for,
     all_acclaim_adapters,
     load_config,
     record_time,
+    type_key,
 )
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.http import PoliteClient
@@ -414,6 +416,29 @@ def test_record_date_day_with_instrument_numbers_and_case_exclusions() -> None:
     cfg_ = _cfg(sid)
     assert cfg_.excluded_case("2026-DP-12") and cfg_.excluded_case("26 MM 1")
     assert not cfg_.excluded_case("2026 CA 000123") and not cfg_.excluded_case(None)
+
+
+def test_substitution_with_reconveyance_is_a_release() -> None:
+    """Nevada CA indexes "Substitution of Trustee and Reconveyance" as two rows of one
+    instrument, the substitution first: the reconveyance types the document."""
+    sid = "fl.santa_rosa.recorder_index"
+    cfg = _cfg(sid)
+    types = {**cfg.types,
+             type_key("SUBSTITUTION OF TRUSTEE"): DocSpec("SUBSTITUTE_TRUSTEE", "other", "other"),
+             type_key("RECONVEYANCE"): DocSpec("RELEASE", "lender", "borrower")}  # fmt: skip
+
+    def row(n: int, inst: str, doc_type: str) -> dict[str, Any]:
+        return _raw(cfg, item_id=n, instrument=inst, book_type="OR", book_page=f"4812/{n}",
+                    doc_type=doc_type, party1="TESTOWNER TRUSTEE CO", party2="TESTOWNER A",
+                    recorded=_ms(2026, 12, 1, 14, 0, n))  # fmt: skip
+
+    rows = [row(1, "202662301", "SUBSTITUTION OF TRUSTEE"),
+            row(2, "202662301", "RECONVEYANCE"),
+            row(3, "202662302", "SUBSTITUTION OF TRUSTEE")]  # fmt: skip
+    _, out = _fetch_norm(sid, rows, types=types)
+    inst = {r["instrument_number"]: r["doc_type"] for r in _of(out, "instrument")}
+    assert inst == {"202662301": "RELEASE", "202662302": "SUBSTITUTE_TRUSTEE"}
+    assert "conflicting_doc_types" in _issues(out)  # still reported
 
 
 def test_duval_excludes_criminal_and_family_records() -> None:

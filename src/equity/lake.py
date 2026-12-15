@@ -22,7 +22,7 @@ import sys
 import time
 import urllib.parse
 from collections import defaultdict
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,9 @@ DATA = Path("data")
 LAKE = DATA / "lake"
 WORK = DATA / "work"
 CATALOG = DATA / "catalog.duckdb"
+# Owner ruling 2026-12-15: recorder indexes load as far back as each site's online index goes;
+# the first day found per source is kept here (see docs/sources/access-rulings.md).
+HISTORY = Path("config") / "recorder_history.yaml"
 # Highest value first: pilot state, then states where judgments are enforced, then the rest.
 PRIORITY = ("wv.", "fl.", "nc.", "oh.", "pa.", "ga.", "al.", "la.", "sc.", "mi.", "il.", "ny.",
             "in.", "tx.", "ca.", "nj.")  # fmt: skip
@@ -368,6 +371,43 @@ def replan(source_id: str, lake: Path | None = None) -> tuple[int, int]:
     return len(kept), len(pending)
 
 
+def history_first_day(source_id: str, history: Path = HISTORY) -> date:
+    """The first day of a recorder source's online index, as config/recorder_history.yaml
+    records it."""
+    import yaml
+
+    entries = (yaml.safe_load(history.read_text(encoding="utf-8")) or {}).get("sources") or {}
+    if source_id not in entries:
+        raise KeyError(f"{source_id}: no first_day in {history}")
+    value = entries[source_id]["first_day"]
+    return value if isinstance(value, date) else date.fromisoformat(str(value))
+
+
+def extend(source_id: str, first_day: date, lake: Path | None = None) -> int:
+    """Add every earlier day, back to first_day, to a day-by-day source's plan, newest first,
+    after the partitions already planned: finished parts keep their numbers. A source whose
+    plan then holds unfinished days loses its _counts.json, so `run` builds it again.
+    Returns the number of days added (0 when already extended)."""
+    out = (lake or LAKE) / source_id
+    plan = json.loads((out / "_plan.json").read_text())
+    if not plan or any(set(p) != {"day"} for p in plan):
+        raise ValueError(f"{source_id}: not a day-by-day plan; extend only adds days")
+    have = {p["day"] for p in plan}
+    earliest = min(date.fromisoformat(d) for d in have)
+    added: list[dict[str, str]] = []
+    day = earliest - timedelta(days=1)
+    while day >= first_day:
+        if day.isoformat() not in have:
+            added.append({"day": day.isoformat()})
+        day -= timedelta(days=1)
+    if added:
+        (out / "_plan.json").write_text(json.dumps(plan + added, indent=1))
+    done = {m.stem for m in (out / "_parts").glob("*.json")} if (out / "_parts").exists() else set()
+    if len(done) < len(plan) + len(added):
+        (out / "_counts.json").unlink(missing_ok=True)
+    return len(added)
+
+
 def build_catalog(lake: Path = LAKE, catalog: Path = CATALOG) -> list[str]:
     """Views named like the schema tables, each reading that table's Parquet parts from every
     source folder. Tables without any Parquet yet stay as empty migrated tables."""
@@ -471,7 +511,9 @@ HOSTED_FEDERAL = ("us.eia.form860", "us.sba.7a_504_loans", "us.sba.ppp_loans",
                   "us.irs.eo_bmf", "us.irs.990_officers", "us.usaspending.recipients",
                   "us.fmcsa.carrier_census", "us.fda.drug_establishments",
                   "us.senate.lda_registrants", "us.senate.lda_clients", "us.senate.lda_lobbyists",
-                  "fl.dor.sdf")  # fmt: skip
+                  "fl.dor.sdf", "us.hud.fha_mf_active_loans", "us.hud.fha_mf_terminated_loans",
+                  "us.hud.sec202_direct_loans", "us.usda.mfh_514_515_loans",
+                  "us.usda.mfh_538_loans")  # fmt: skip
 
 
 def _family(cls: type) -> str:
@@ -553,6 +595,10 @@ def main(argv: list[str]) -> int:
     rpl.add_argument("source_id")
     rp = sub.add_parser("replan", help="split unfinished partitions, keep finished parts")
     rp.add_argument("source_id")
+    ex = sub.add_parser("extend", help="add earlier days to day-by-day plans, newest first")
+    ex.add_argument("source_ids", nargs="+")
+    ex.add_argument("--first-day", type=date.fromisoformat,
+                    help="default: config/recorder_history.yaml")  # fmt: skip
     sub.add_parser("catalog")
     sub.add_parser("status")
     sub.add_parser("hosts", help="unfinished sources grouped by host, as JSON")
@@ -569,6 +615,10 @@ def main(argv: list[str]) -> int:
     elif args.cmd == "replan":
         kept, pending = replan(args.source_id)
         print(f"{args.source_id}: kept {kept} finished parts, {pending} partitions to go")
+    elif args.cmd == "extend":
+        for sid in args.source_ids:
+            n = extend(sid, args.first_day or history_first_day(sid))
+            print(f"{sid}: {n} earlier days added")
     elif args.cmd == "catalog":
         print(build_catalog())
     elif args.cmd == "hosts":

@@ -809,10 +809,16 @@ class AcclaimRecorderIndex(Adapter):
         if spec is None:
             yield issue("unknown_doc_code", "instrument", doc_type=r["doc_type"])
             spec = OTHER
-        mapped = {
-            (s or OTHER).doc_type
-            for s in (cfg.spec(e["doc_type"], e.get("book_type")) for e in doc)
-        }
+        specs = [cfg.spec(e["doc_type"], e.get("book_type")) or OTHER for e in doc]
+        mapped = {s.doc_type for s in specs}
+        if spec.doc_type == "SUBSTITUTE_TRUSTEE":
+            # "Substitution of Trustee and Reconveyance" is indexed as two rows, the
+            # substitution first (Nevada CA, Chelan WA): the reconveyance is what the document
+            # does to the deed of trust, so a full, then a partial, release row types it.
+            spec = next(
+                (s for t in ("RELEASE", "PARTIAL_RELEASE") for s in specs if s.doc_type == t),
+                spec,
+            )
         if len(mapped) > 1:
             yield issue(
                 "conflicting_doc_types", "instrument", doc_types=[e["doc_type"] for e in doc]

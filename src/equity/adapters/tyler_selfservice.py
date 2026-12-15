@@ -526,7 +526,8 @@ class TylerSelfService(Adapter):
         if resp.status == 405:
             raise SessionLost(f"HTTP 405 from {where}")
         if resp.status != 200:
-            raise RuntimeError(f"HTTP {resp.status} from {where}")
+            # the page's own words, so a refusal can be told from a block page in the log
+            raise RuntimeError(f"HTTP {resp.status} from {where}: {_text(text)[:160]!r}")
         return text
 
     def _new_session(self) -> None:

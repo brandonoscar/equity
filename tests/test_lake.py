@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -233,6 +234,39 @@ def test_export_splits_tables_too_big_for_storage(
     ).fetchone()
     assert got == src.execute(
         "SELECT count(*), bit_xor(hash(instrument_uid)) FROM instrument").fetchone()  # fmt: skip
+
+
+def test_extend_adds_earlier_days_newest_first(tmp_path: Path) -> None:
+    out = tmp_path / "lake" / "s"
+    (out / "_parts").mkdir(parents=True)
+    plan = [{"day": "2016-12-11"}, {"day": "2016-12-12"}]
+    (out / "_plan.json").write_text(json.dumps(plan))
+    for i in (0, 1):
+        (out / "_parts" / f"{i:05d}.json").write_text("{}")
+    (out / "_counts.json").write_text("{}")
+    first = date(2016, 12, 8)
+    assert lake.extend("s", first, tmp_path / "lake") == 3
+    new = json.loads((out / "_plan.json").read_text())
+    assert new == [*plan, {"day": "2016-12-10"}, {"day": "2016-12-09"}, {"day": "2016-12-08"}]
+    assert not (out / "_counts.json").exists()  # unfinished again
+    assert lake.extend("s", first, tmp_path / "lake") == 0  # idempotent
+    for i in (2, 3, 4):
+        (out / "_parts" / f"{i:05d}.json").write_text("{}")
+    (out / "_counts.json").write_text("{}")
+    assert lake.extend("s", first, tmp_path / "lake") == 0
+    assert (out / "_counts.json").exists()  # all done: stays finished
+    (out / "_plan.json").write_text(json.dumps([{"county_fips": "001"}]))
+    with pytest.raises(ValueError, match="day-by-day"):
+        lake.extend("s", first, tmp_path / "lake")
+
+
+def test_history_first_day(tmp_path: Path) -> None:
+    h = tmp_path / "h.yaml"
+    h.write_text("sources:\n  a.b: {first_day: 1983-01-01}\n  c.d: {first_day: '1990-07-01'}\n")
+    assert lake.history_first_day("a.b", h) == date(1983, 1, 1)
+    assert lake.history_first_day("c.d", h) == date(1990, 7, 1)
+    with pytest.raises(KeyError, match=r"x\.y"):
+        lake.history_first_day("x.y", h)
 
 
 def test_replan_renames_split_parts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
