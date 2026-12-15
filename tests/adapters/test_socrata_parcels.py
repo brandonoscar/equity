@@ -16,6 +16,7 @@ import yaml
 from equity.adapters.base import REGISTRY, Fetched, FetchRequest, register
 from equity.adapters.http import Response
 from equity.adapters.socrata_parcels import (
+    API_DIR,
     ApiParcelAdapter,
     all_api_parcel_adapters,
     api_adapter_for,
@@ -215,6 +216,25 @@ def test_all_configs_load_with_unique_new_source_ids() -> None:
         if cls not in REGISTRY:
             register(cls)
     assert {c.source_id for c in REGISTRY} >= set(ids)
+
+
+def test_ny_star_exemption_codes_are_the_homestead_flag() -> None:
+    # Four-digit ORPTS codes 4183-4186 are STAR only (primary residence); any of the ten
+    # exemption columns counts. 9999 and other exemptions say nothing.
+    cls = api_adapter_for(load_api_config(API_DIR / "ny.local_rolls.parcels.yaml"))
+    assert {f"exemption_code_{i}" for i in range(1, 11)} <= set(cls.fields)
+    base = json.loads((FIX / cls.source_id / "limit-25_sample-1.json").read_text())["attributes"]
+    codes: list[dict[str, Any]] = [
+        {"exemption_code_1": "4185"},
+        {"exemption_code_1": "4112", "exemption_code_10": "4183"},
+        {"exemption_code_2": "4186"},
+        {"exemption_code_1": "9999"},
+        {"exemption_code_1": "4180"},
+        {},
+    ]
+    rows = [{**r, **c} for r, c in zip(base, codes, strict=False)]
+    flags = [r["homestead"] for t, r in _rows(cls, rows) if t == "parcel_assessment"]
+    assert flags == [True, True, True, None, None, None]
 
 
 @pytest.mark.parametrize("path", CONFIGS, ids=lambda p: p.stem)

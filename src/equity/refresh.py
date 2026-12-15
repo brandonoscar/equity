@@ -1,6 +1,7 @@
 """Recurring refreshes of loaded sources, with a dated snapshot of each refresh.
 
     uv run python -m equity.refresh due --limit 8        # sources whose refresh is due
+    uv run python -m equity.refresh gate <ids...>        # of those, the ones that changed
     uv run python -m equity.refresh start <ids...>       # reset them so `lake run` rebuilds
     uv run python -m equity.lake run --only <ids...>
     uv run python -m equity.refresh finish <ids...>      # record the refresh and snapshot
@@ -17,6 +18,12 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
                                ("previous"); synced with the state, read by health_history
   _snapshots/<date>.json       row counts per table that day: the source's history
   _snapshots/<date>/<t>.parquet  listing mode only: the listing table as it stood that day
+`gate` (equity.change_gate) reads each due source's published edit marker first: a source
+whose markers all equal those of its last build (made within REBUILD_AT_LEAST, 28 days) is
+not rebuilt but carried: the refresh is
+recorded with the counts unchanged ("unchanged": true, the markers in "change_check") and, in
+listing mode, the latest earlier listing copy becomes that day's copy ("listing_copied_from"),
+so rows keep the date of the build they were read in. It prints the ids that must be built.
 """
 
 from __future__ import annotations
@@ -33,6 +40,7 @@ from typing import Any
 
 import duckdb
 
+from equity import change_gate
 from equity.config import _load
 
 LAKE = Path("data") / "lake"
@@ -41,6 +49,8 @@ MODES = ("rebuild", "listing", "append")
 REFRESHED = "_refreshed.json"
 BEFORE = "_before_refresh.json"  # counts as they stood when the refresh started
 SNAPSHOTS = "_snapshots"
+# The change gate carries an unchanged source at most this long after its last full build.
+REBUILD_AT_LEAST = timedelta(days=28)
 
 
 @dataclass(frozen=True)
@@ -172,6 +182,12 @@ def start(source_id: str, lake: Path, now: datetime, rule: Rule) -> str:
     return f"re-planned {len(fresh)} partitions"
 
 
+def _listing_tables(listing_table: str) -> list[str]:
+    return (
+        [listing_table, "instrument_parcel"] if listing_table == "instrument" else [listing_table]
+    )
+
+
 def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, Any] | None:
     """Record a completed refresh build (None when the build has not finished)."""
     src = lake / source_id
@@ -188,14 +204,14 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     elif (src / REFRESHED).exists():
         old = json.loads((src / REFRESHED).read_text())
         record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
+    check = change_gate.promote(src)  # the markers this build was made from, if read
+    if check is not None:
+        record["change_check"] = check
     snaps = src / SNAPSHOTS
     snaps.mkdir(parents=True, exist_ok=True)
     (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
     if rule.mode == "listing" and rule.listing_table:
-        tables = [rule.listing_table]
-        if rule.listing_table == "instrument":
-            tables.append("instrument_parcel")
-        for table in tables:
+        for table in _listing_tables(rule.listing_table):
             files = sorted((src / table).glob("*.parquet"))
             dest = snaps / day / f"{table}.parquet"
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -210,6 +226,84 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / BEFORE).unlink(missing_ok=True)
     return record
+
+
+def carry(
+    source_id: str, lake: Path, now: datetime, rule: Rule, check: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Record a due refresh of a source whose published markers have not moved since its last
+    build, without rebuilding it. None when it cannot be carried and must be built: never
+    built here, or a listing with no earlier listing copy on this machine to carry forward."""
+    src = lake / source_id
+    counts_path = src / "_counts.json"
+    if not counts_path.exists():
+        return None
+    day = now.astimezone(UTC).date().isoformat()
+    snaps = src / SNAPSHOTS
+    copied_from: str | None = None
+    if rule.mode == "listing" and rule.listing_table and not (snaps / day).is_dir():
+        tables = _listing_tables(rule.listing_table)
+        earlier = sorted(d for d in snaps.iterdir() if d.is_dir() and d.name < day
+                         and all((d / f"{t}.parquet").exists() for t in tables)
+                         ) if snaps.is_dir() else []  # fmt: skip
+        if not earlier:
+            return None
+        copied_from = earlier[-1].name
+        (snaps / day).mkdir(parents=True)
+        for t in tables:
+            shutil.copy2(earlier[-1] / f"{t}.parquet", snaps / day / f"{t}.parquet")
+    record: dict[str, Any] = {
+        "at": now.astimezone(UTC).isoformat(timespec="seconds"), "mode": rule.mode,
+        "parts": len(list((src / "_parts").glob("*.json"))),
+        "counts": json.loads(counts_path.read_text()), "unchanged": True,
+        "change_check": check}  # fmt: skip
+    if copied_from:
+        record["listing_copied_from"] = copied_from
+    if (src / REFRESHED).exists():
+        old = json.loads((src / REFRESHED).read_text())
+        record["previous"] = {"at": old.get("at"), "counts": old.get("counts", {})}
+    snaps.mkdir(parents=True, exist_ok=True)
+    (snaps / f"{day}.json").write_text(json.dumps(record, indent=1, sort_keys=True))
+    (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
+    return record  # _change_marker.json keeps the last build's markers and read time
+
+
+def gate(
+    source_ids: list[str], lake: Path, now: datetime, rule_list: list[Rule],
+    fetch: change_gate.Fetch, log: Any = print,
+) -> list[str]:  # fmt: skip
+    """The due sources that must be built, in order: every one without published markers,
+    with a marker that moved or could not be read, or that cannot be carried. The others are
+    carried (recorded as refreshed and unchanged). Logs one line per source."""
+    build: list[str] = []
+    for sid in source_ids:
+        rule = rule_for(sid, rule_list)
+        if rule is None:
+            log(f"{sid}: no refresh rule")
+            continue
+        src = lake / sid
+        decision = change_gate.decide(sid, change_gate.targets_for(sid), src, fetch, now,
+                                      REBUILD_AT_LEAST)  # fmt: skip
+        if not decision.build:
+            if carry(sid, lake, now, rule, decision.record(now)) is not None:
+                log(f"{sid}: unchanged, carried")
+                continue
+            log(f"{sid}: unchanged but cannot be carried here: build")
+        else:
+            log(f"{sid}: {decision.reason}: build")
+        if decision.markers:
+            change_gate.write_pending(src, decision, now)
+        build.append(sid)
+    return build
+
+
+def metadata_fetch() -> change_gate.Fetch:
+    """One polite client for every marker read in a run (robots.txt read once per host)."""
+    from equity.adapters.arcgis import get_json
+    from equity.adapters.http import PoliteClient
+
+    client = PoliteClient(min_interval_s=1.0, timeout_s=60.0)
+    return lambda url, params: get_json(client, url, params)
 
 
 # One row per listing per snapshot day, whatever table the source lists in.
@@ -310,6 +404,8 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--mode", choices=MODES, help="only sources refreshed in this mode")
     for name in ("start", "finish"):
         sub.add_parser(name).add_argument("source_ids", nargs="+")
+    g = sub.add_parser("gate", help="print the due sources that changed; carry the others")
+    g.add_argument("source_ids", nargs="*")
     li = sub.add_parser("listings")
     li.add_argument("--out", type=Path, default=DERIVED / "sale_listings")
     args = ap.parse_args(argv)
@@ -322,6 +418,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.mode:
             ids = [s for s in ids if (r := rule_for(s, rule_list)) and r.mode == args.mode]
         print(" ".join(ids[: args.limit] if args.limit else ids))
+        return 0
+    if args.cmd == "gate":
+        build = gate(args.source_ids, args.lake, now, rule_list, metadata_fetch(),
+                     log=lambda m: print(m, file=sys.stderr))  # fmt: skip
+        print(" ".join(build))
         return 0
     if args.cmd == "listings":
         print(json.dumps(listings(args.lake, rule_list, args.out), indent=1, sort_keys=True))

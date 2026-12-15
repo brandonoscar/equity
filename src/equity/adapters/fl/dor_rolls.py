@@ -77,6 +77,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from equity.adapters.base import Adapter, Fetched, FetchRequest, HealthReport, NormalizedRow
+from equity.adapters.building import parcel_facts
 from equity.adapters.federal.bulk_zip import DownloadClient, file_time, is_zip, locate_zip
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import (
@@ -423,7 +424,8 @@ class FloridaDORNAL(FloridaDORRoll):
         "APP_STAT", "QUAL_CD1", "SALE_PRC1", "SALE_YR1", "SALE_MO1", "OR_BOOK1", "OR_PAGE1",
         "CLERK_NO1", "OWN_NAME", "OWN_ADDR1", "OWN_ADDR2", "OWN_CITY", "OWN_STATE",
         "OWN_ZIPCD", "OWN_STATE_DOM", "PHY_ADDR1", "PHY_ADDR2", "PHY_CITY", "PHY_ZIPCD",
-        "ALT_KEY", "STATE_PAR_ID",
+        "ALT_KEY", "STATE_PAR_ID", "ACT_YR_BLT", "EFF_YR_BLT", "TOT_LVG_AREA", "NO_BULDNG",
+        "NO_RES_UNTS", "LND_SQFOOT", "CENSUS_BK",
     )  # fmt: skip
     # Situs lines are often the owner's home: pseudonymized in fixtures like the mailing lines.
     pii_fields: ClassVar[tuple[str, ...]] = ("OWN_ADDR1", "OWN_ADDR2", "OWN_NAME", "PHY_ADDR1",
@@ -452,7 +454,15 @@ class FloridaDORNAL(FloridaDORRoll):
             yield ctx.fact("parcel", parcel_uid=uid, parid_raw=local_id,
                            situs_address_id=situs["address_id"] if situs else None,
                            land_use_code=_text(a.get("DOR_UC")), land_use_desc=None,
-                           zoning=None)  # fmt: skip
+                           zoning=None,
+                           **parcel_facts(roll_year=_year(a.get("ASMNT_YR")),
+                                          year_built_raw=a.get("ACT_YR_BLT"),
+                                          effective_year_built_raw=a.get("EFF_YR_BLT"),
+                                          living_sqft_raw=a.get("TOT_LVG_AREA"),
+                                          building_count_raw=a.get("NO_BULDNG"),
+                                          residential_units_raw=a.get("NO_RES_UNTS"),
+                                          land_sqft_raw=a.get("LND_SQFOOT"),
+                                          census_block_raw=a.get("CENSUS_BK")))  # fmt: skip
             name = _text(a.get("OWN_NAME"))
             if name is not None:
                 addr = _address([a.get("OWN_ADDR1"), a.get("OWN_ADDR2")], a.get("OWN_CITY"),

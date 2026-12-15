@@ -151,9 +151,10 @@ categories:
         sources: ['*.excess_proceeds', '*.excess_funds']
     note: >-
       Lists published by the holder (county) only; rows often name the parcel, not the former
-      owner. Surplus computed from a sale price minus the debt (derived facts
-      surplus_minus_junior_liens, winning_bid_minus_debt) is not computed: forced_sale is not
-      loaded. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are
+      owner. Each list row loads as a forced_sale; the derived facts on it
+      (surplus_minus_junior_liens, winning_bid_minus_debt, days_to_surplus_deadline) need what
+      these lists do not print (the enforced lien, the sale date, a claim deadline), so they
+      are empty for them. fl.lee.surplus_lands, ga.dekalb.surplus_property and ny.dot.surplus_sold are
       surplus government land, not money, and are left out.
 
   - id: unclaimed_property
@@ -418,6 +419,7 @@ categories:
       us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files
       through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not
       registered yet: on 2026-12-09 the route answered this project's client with the
-      portal's HTML page instead of the JSON file link, so no fixture could be recorded.
-      Register them once a fixture is recorded (or a daily zip is saved by hand into
-      data/manual/<source_id>/).
+      portal's HTML page instead of the JSON file link, so no fixture could be recorded
+      (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three
+      products). Register them once a fixture is recorded (or a daily zip is saved by hand
+      into data/manual/<source_id>/).

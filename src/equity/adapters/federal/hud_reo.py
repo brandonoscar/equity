@@ -66,6 +66,10 @@ class HudFhaReo(Adapter):
     def __init__(self, client: PoliteClient | None = None) -> None:
         self.client = client or PoliteClient(min_interval_s=1.0, timeout_s=300.0)
 
+    @classmethod
+    def change_targets(cls) -> tuple[tuple[str, str], ...] | None:
+        return (("arcgis", LAYER),)  # editingInfo.dataLastEditDate (read 2026-12-14)
+
     def source_row(self) -> Mapping[str, Any]:
         return {
             "source_id": self.source_id,

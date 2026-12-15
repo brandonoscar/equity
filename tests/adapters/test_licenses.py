@@ -417,6 +417,52 @@ def test_csv_header_row_names_the_columns(tmp_path: Path) -> None:
     assert names == {"ANN LEE", "BR CO"}  # the row without a key makes no license
 
 
+def test_complete_rows_refuses_a_file_cut_off_mid_row(tmp_path: Path) -> None:
+    """CSLB's download ends after 150 s with HTTP 200 and no error: a last row with fewer
+    cells than the header is a cut-off file, not data (`complete_rows: true`)."""
+    whole = b"num,holder,dba,occ\n7,ANN LEE,,X\n8,BO RAY,BR CO,Y\n"
+    cut = whole[:-9]  # '8,BO RAY,': two of four cells
+    cls = _csv_adapter(tmp_path, columns=None, complete_rows=True)
+    body = json.loads(cls(FakeFiles({CSV_URL: whole})).fetch(FetchRequest({})).content)  # type: ignore[arg-type]
+    assert [r["num"] for r in body["rows"]] == ["7", "8"]
+    with pytest.raises(RuntimeError, match="cut off"):
+        cls(FakeFiles({CSV_URL: cut})).fetch(FetchRequest({}))  # type: ignore[arg-type]
+    body = json.loads(cls(FakeFiles({CSV_URL: cut})).fetch(FetchRequest({"limit": "1"})).content)  # type: ignore[arg-type]
+    assert [r["num"] for r in body["rows"]] == ["7"]  # a fixture reads only the start
+    loose = _csv_adapter(tmp_path, columns=None)  # without the flag a short row still loads
+    assert (
+        len(json.loads(loose(FakeFiles({CSV_URL: cut})).fetch(FetchRequest({})).content)["rows"])
+        == 2
+    )  # type: ignore[arg-type]
+
+
+def test_cslb_license_master_maps_the_licensee_and_current_name() -> None:
+    cls = next(c for c in all_license_adapters() if c.source_id == "ca.cslb.license_master")
+    assert cls.config.complete_rows and cls.config.id_prefix == "CA-CSLB:"
+    row = {"LicenseNo": "1", "BusinessName": "BAYSIDE ELECTRIC", "BUS-NAME-2": "M T INC",
+           "NAME-TP-2": "Current Name", "FullBusinessName": "M T INC DBA BAYSIDE ELECTRIC",
+           "BusinessType": "Corporation", "PrimaryStatus": "CLEAR", "IssueDate": "01/10/2015",
+           "MailingAddress": "1 A ST", "City": "BREA", "State": "CA",
+           "ZIPCode": "92821"}  # fmt: skip
+    sole = {**row, "LicenseNo": "2", "BusinessName": "LEE ANN Q", "BUS-NAME-2": "",
+            "NAME-TP-2": "", "FullBusinessName": "ANN Q LEE",
+            "BusinessType": "Sole Owner"}  # fmt: skip
+    rows = _norm(cls, {"rows": [row, sole]})
+    biz = {r["sos_id"]: r for tb, r in rows if tb == "business"}
+    assert biz["CA-CSLB:1"]["name"] == "BAYSIDE ELECTRIC"
+    assert (biz["CA-CSLB:1"]["status"], biz["CA-CSLB:1"]["formed_on"]) == (
+        "CLEAR",
+        date(2015, 1, 10),
+    )
+    assert biz["CA-CSLB:2"]["name"] == "LEE ANN Q"
+    parties = {r["party_id"]: r["raw_name"] for tb, r in rows if tb == "party"}
+    roles = sorted((r["sos_id"], r["title"], parties[r["party_id"]])
+                   for tb, r in rows if tb == "business_role")  # fmt: skip
+    assert roles == [("CA-CSLB:1", "CURRENT NAME", "M T INC"),
+                     ("CA-CSLB:1", "LICENSEE: Corporation", "M T INC DBA BAYSIDE ELECTRIC"),
+                     ("CA-CSLB:2", "LICENSEE: Sole Owner", "ANN Q LEE")]  # fmt: skip
+
+
 def test_csv_byte_windows_cover_the_file_once(tmp_path: Path) -> None:
     data = b"num,holder,occ\n" + b"".join(b"%d,P%d,X\n" % (i, i) for i in range(1, 41))
     cls = _csv_adapter(tmp_path, columns=None, encoding="utf-8", chunk_bytes=50)

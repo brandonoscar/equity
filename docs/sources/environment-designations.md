@@ -19,7 +19,7 @@ stored coordinates. Every column, code and value is defined in `docs/definitions
 | `env_site_boundary` | published NPL site polygon | EPA's site, operable-unit and extent-of-contamination polygons, rings as JSON (WGS84, 6 decimals) with a bounding box; `site_uid` joins `env_site`. Domain key `boundary_uid` = `EPA_ID:OBJECTID` |
 | `wetland_area` | NWI polygon | Cowardin `attribute`, `wetland_type`, `acres`, rings as JSON (WGS84); domain key `wetland_uid` (the layer's GlobalID) |
 | `tract_relationship` | 2020 tract x 2010 tract that share area | the Census Bureau's relationship file, areas in square meters as published |
-| `area_fact` (V0039, extended) | QOZ tract x measure | `qoz_designated`, `qoz_contiguous_tract`, `qoz_eligibility_acs_end_year`; unit `flag` (0 or 1, checked) |
+| `area_fact` (V0039, extended) | QOZ tract x measure | `qoz_designated`, `qoz_contiguous_tract`, `qoz_eligibility_acs_end_year`, `qoz_rural_tract` (V0055, 2027 list); unit `flag` (0 or 1, checked) |
 | `point_in_env_area` (derived) | parcel point x containing polygon, per layer | rule `env.point_in_polygon` v1 (`equity.env_points`): the even-odd index of `equity.flood_zones`; layers `npl_site_boundary` and `nwi_wetland`; cites the `parcel_geometry` row and the polygon row |
 
 Source kinds `environmental` and `designation` are added to `source.kind`. V0040 rebuilds
@@ -29,6 +29,7 @@ Source kinds `environmental` and `designation` are added to `source.kind`. V0040
 | Source | Publisher, access | Coverage | Licence / robots |
 |---|---|---|---|
 | `us.cdfi.qoz_2018` | CDFI Fund, list of designated QOZs, `www.cdfifund.gov/system/files/documents/designated-qozs.12.14.18.xlsx` (one xlsx, 8,764 tracts) | all states, DC and territories (PR, VI, GU, MP, AS) | public domain; robots.txt disallows only `/search/` |
+| `us.treasury.qoz_2027` | U.S. Treasury Office of Tax Policy, data-transparency page `home.treasury.gov/policy-issues/tax-policy/data-transparency/qualified-opportunity-zones`, which links `OZ2-Designations-2027-Data-Transparency-<MMDDYYYY>.xlsx` (6,576 2020 tracts in the 2026-10-30 release) | all states, DC and territories | public domain; robots.txt (2026-12-10) allows / |
 | `us.census.tract_rel_2020` | Census Bureau, `www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_natl.txt` (pipe-delimited, national, one partition) | all states and PR | public domain; robots.txt names only specific crawlers |
 | `us.census.tiger_tracts_2010` | Census TIGER/Line 2010 tracts, `www2.census.gov/geo/tiger/TIGER2010/TRACT/2010/tl_2010_<SS>_tract10.zip`, read by Range requests like `us.census.tiger_tracts` (subclass; `vintage tiger2010`, into `area_boundary`) | one zip per state | public domain |
 | `us.epa.npl_sites` | EPA, "Superfund National Priorities List (NPL) Sites with Status Information", EPA's ArcGIS Online `FeatureServer/0` (`services.arcgis.com/cJ9YHowT8TU7DUyn`) | national, one partition | U.S. government work; EPA disclaimer; services.arcgis.com robots.txt answers 403 (no restriction, RFC 9309) |
@@ -118,11 +119,9 @@ the repo does not have (a plain-Python inverse Albers is possible; not built).
   exist); the geopackage and geodatabase files exist (see above).
 
 ## Follow-ups
-1. **QOZ 2.0 (the 2027 designations):** another branch (`claude/festive-galileo-gs2w7m`,
-   unmerged) has a `us.treasury.qoz` adapter for the new list (6,576 2020 tracts, a separate
-   `tract_designation` table, and a V0039 numbering collision with `area_fact`). It should be
-   moved onto `area_fact` with this branch's measures and a later migration number; CDFI also
-   hosts `final_oz2_designations.xlsx`. Not duplicated here.
+1. **QOZ 2.0 (the 2027 designations):** loaded as `us.treasury.qoz_2027` (`qoz_designated` and
+   `qoz_rural_tract`, vintage `qoz_2027`, V0055). CDFI also hosts
+   `final_oz2_designations.xlsx`; not read.
 2. **NWI code table:** FWS publishes the Cowardin code key; load it so `attribute` decodes
    (system, class, water regime, modifiers) without a hand-written mapping.
 3. **NWI all states:** tiling and the antimeridian split above, then a scheduled county

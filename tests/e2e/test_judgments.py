@@ -460,6 +460,87 @@ def test_collect_grade_money_judgments_only() -> None:
     assert money(**fjc, nature_of_suit="190") == "pass"  # other contract
 
 
+def _assignments(run: Path, rows: list[tuple[Any, ...]]) -> None:
+    """A matcher run's claim_assignment.parquet (equity.matching.holders.compute)."""
+    import duckdb
+
+    run.mkdir(parents=True)
+    c = duckdb.connect()
+    c.execute(
+        "CREATE TABLE a (uid VARCHAR, assigned_on DATE, basis VARCHAR, origin VARCHAR, "
+        "from_uid VARCHAR, assignors VARCHAR[], assignees VARCHAR[], case_uid VARCHAR)"
+    )
+    c.executemany("INSERT INTO a VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+    c.execute(f"COPY a TO '{(run / 'claim_assignment.parquet').as_posix()}' (FORMAT PARQUET)")
+
+
+def _holder(row: dict[str, Any]) -> dict[str, str]:
+    return next(c for c in row["collect_checks"] if c["check"] == "holder")
+
+
+def test_holder_of_record_from_the_run(tmp_path: Path) -> None:
+    """A run's assignments of record load as m_claim_assignment: the latest assignment naming
+    its assignee passes the holder check; one naming nobody, or none loaded, is unknown."""
+    write_sources(tmp_path / "lake", WORLD)
+    _assignments(tmp_path / "derived" / "oh", [
+        ("i1", date(2024, 9, 1), "recorded", "instrument_ref", "x1",
+         ["TESTOWNER CREDIT LLC"], ["TESTFUND ONE LLC"], None),
+        ("i1", date(2025, 2, 1), "recorded", "instrument_ref", "x2",
+         ["TESTFUND ONE LLC"], ["TESTFUND TWO LLC"], None),
+        ("i3", date(2025, 3, 1), "docket", "judgment_event", None, None, None, None),
+        ("i4", date(2025, 3, 1), "recorded", "instrument_ref", "x3", None,
+         ["TESTFUND ONE LLC"], None)])  # fmt: skip
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}
+    assert _holder(rows[f"{LIENS}:i1"]) == {
+        "check": "holder", "status": "pass",
+        "fact": "holder of record TESTFUND TWO LLC: 2025-02-01 TESTFUND ONE LLC to "
+                "TESTFUND TWO LLC (recorded, x2)"}  # fmt: skip
+    assert "holder" not in rows[f"{LIENS}:i1"]["collect_missing"]
+    assert _holder(rows[f"{LIENS}:i3"])["fact"] == (
+        "assigned, assignee not named: 2025-03-01 assignor not named to assignee not named "
+        "(docket, judgment_event)"
+    )
+    assert _holder(rows[f"{LIENS}:i4"])["status"] == "pass"
+    assert _holder(rows[f"{LIENS}:i6"]) == {
+        "check": "holder", "status": "unknown",
+        "fact": "no assignment of record loaded (the creditor of record may have sold it in "
+                "a record not loaded)"}  # fmt: skip
+
+
+def test_holder_of_record_of_a_court_case(tmp_path: Path) -> None:
+    """A court case's row (judgment_ref <source>:<case_uid>) finds its judgments'
+    assignments by case; another state's run does not count."""
+    from equity.court_judgments import store_court_judgments
+
+    write_sources(tmp_path / "lake", COURT)
+    row = ("j1", date(2025, 1, 5), "docket", "judgment_event", None, None,
+           ["TESTHOLDER TRUST"], "c1")  # fmt: skip
+    _assignments(tmp_path / "derived" / "fl", [row])
+    _assignments(tmp_path / "derived" / "ga", [("j2", *row[1:7], "c2")])
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    rows = {r["judgment_ref"]: r for r in search.judgments(
+        con, "FL", grades=("A", "B", "C"), collect_grades="ABCDF")}  # fmt: skip
+    assert _holder(rows[f"{CIV}:c1"])["fact"] == (
+        "holder of record TESTHOLDER TRUST: 2025-01-05 assignor not named to TESTHOLDER TRUST "
+        "(docket, judgment_event)"
+    )
+    assert _holder(rows[f"{CIV}:c2"])["status"] == "unknown"  # its run is another state's
+
+
+def test_holder_check_before_assignments_were_loaded() -> None:
+    """An index with no m_claim_assignment table says assignments were not collected."""
+    import duckdb
+
+    from equity.collect_grade import add_collect_grade
+
+    con = duckdb.connect()
+    [r] = add_collect_grade(con, [{"judgment_ref": f"{LIENS}:i1", "state": "OH",
+                                   "grade": "A", "doc_type": "JUDGMENT_LIEN"}])  # fmt: skip
+    assert _holder(r)["fact"] == "assignments of judgment not collected"
+
+
 def test_claim_package(tmp_path: Path) -> None:
     """One judgment's claim package: the eight questions, the recorded assignment naming the
     holder the record shows, the other judgments against the same debtor record, every ref
@@ -479,6 +560,12 @@ def test_claim_package(tmp_path: Path) -> None:
         {"instrument_uid": "a9", "party_id": "c2", "role": "assignee"},
     ]
     liens["instrument_ref"].append({"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"})
+    # the debtor deeds 39001-0001 away after the judgment (2025-03-01): m1 ($50,000) is open
+    # then, m2 is recorded later, the 2025 appraisal is $200,000
+    liens["instrument"].append({"instrument_uid": "k9", "doc_type": "DEED",
+                                "recorded_on": "2025-03-01", "consideration": 10})  # fmt: skip
+    liens["instrument_party"].append({"instrument_uid": "k9", "party_id": "d1", "role": "grantor"})
+    liens["instrument_parcel"].append({"instrument_uid": "k9", "parcel_uid": "39001-0001"})
     write_sources(tmp_path / "lake", world)
     con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
     p = cp.package(con, f"{LIENS}:i1", date(2026, 1, 15))
@@ -505,9 +592,23 @@ def test_claim_package(tmp_path: Path) -> None:
     assert {f"{LIENS}:i1", f"{LIENS}:a9", f"{LIENS}:d1", f"{LIENS}:m1", "39001-0001"} <= ev
     assert any(s.startswith("the documents themselves") for s in q["6_first_step"])
     assert not any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    roll = q["8_alternatives"]["asset_rollup"]
+    assert [x["parcel_uid"] for x in roll["owned"]] == ["39001-0001", "39003-0001"]
+    assert roll["owned"][0]["obligors"] == [f"{LIENS}:d1"]
+    assert roll["owned_value_known"] == 300000
+    (t,) = roll["transferred_after_judgment"]
+    assert (t["deed"], t["parcel_uid"], t["days_after_judgment"]) == (
+        f"{LIENS}:k9",
+        "39001-0001",
+        411,
+    )
+    assert t["value_at_transfer"]["value"] == 200000
+    assert [m["ref"] for m in t["open_mortgages_at_transfer"]["mortgages"]] == [f"{LIENS}:m1"]
+    assert t["equity_at_transfer"] == 150000
     md = cp.write(p, tmp_path / "out")
     text = md.read_text()
     assert "## 8. Alternatives" in text and "TESTOWNER BUYER LLC" in text
+    assert "equity at transfer $150,000" in text
     assert (tmp_path / "out" / f"{LIENS}_i1_2026-01-15.json").exists()
     assert cp.package(con, f"{LIENS}:nope") is None
 
@@ -542,3 +643,44 @@ def test_a_creditor_with_the_debtors_name_is_flagged(tmp_path: Path) -> None:
     assert rows[f"{LIENS}:i6"]["creditor_is_debtor"] is True
     assert rows[f"{LIENS}:i1"]["creditor_is_debtor"] is False
     assert rows[f"{LIENS}:i4"]["creditor_is_debtor"] is False  # no creditor named
+
+
+def test_amount_labels_and_totals_count_each_claim_once(tmp_path: Path) -> None:
+    """Each row says whether its amount is stated or unknown (never estimated), and the
+    headline total counts a corrected or re-recorded judgment once, at its latest amount."""
+    world = {k: {t: list(v) for t, v in s.items()} for k, s in WORLD.items()}
+    liens = world[LIENS]
+    liens["instrument"].append(
+        {
+            "instrument_uid": "i7",
+            "doc_type": "JUDGMENT_LIEN",
+            "recorded_on": "2024-05-01",
+            "principal_amount": 26000,
+        }
+    )
+    liens["instrument_party"].append({"instrument_uid": "i7", "party_id": "d1", "role": "debtor"})
+    liens["instrument_parcel"].append({"instrument_uid": "i7", "parcel_uid": "39001-0001"})
+    liens["instrument_ref"].append({"from_uid": "i7", "to_uid": "i1", "ref_type": "corrects"})
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = search.judgments(con, "OH", grades=("A", "B"))
+    by = {r["judgment_ref"]: r for r in rows}
+    assert (by[f"{LIENS}:i4"]["amount_label"], by[f"{LIENS}:i4"]["amount_basis"]) == (
+        "unknown", None)  # fmt: skip
+    assert (by[f"{LIENS}:i1"]["amount_label"], by[f"{LIENS}:i1"]["amount_basis"]) == (
+        "actual", "recorded_index")  # fmt: skip
+    assert {r["amount_label"] for r in rows} <= {"actual", "unknown"}
+    t = search.judgment_totals(con, rows)
+    assert t["rows"] == len(rows) == 5 and t["claims"] == 4
+    assert t["merged"] == [f"{LIENS}:i7"]
+    # i1 and its correction i7 count once at i7's amount; i3 and i6 as stated; i4 unknown
+    assert t["amount_total"] == 26000 + 7000 + 5000
+    assert (t["claims_with_amount"], t["claims_amount_unknown"]) == (3, 1)
+    assert t["amount_basis"] == {"recorded_index": 3}
+    con.close()
+    out = mcp_server.call(
+        "judgments",
+        {"state": "OH", "grades": ["A", "B"], "with_totals": True},
+        tmp_path / "i.duckdb",
+    )
+    assert out["totals"]["claims"] == 4 and len(out["rows"]) == 5

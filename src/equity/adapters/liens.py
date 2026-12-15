@@ -178,7 +178,26 @@ Config keys:
   released_on         optional field: satisfaction date -> RELEASE + instrument_ref
   lapse_date          optional field: the filing's lapse date as the filing office states it
                       (a UCC financing statement's), loaded as maturity_date; a year-9999 date
-                      means none (ct.sots.liens)
+                      means none (ct.sots.liens). When a filing's rows print different dates
+                      (its first entry and a later list of current filings), the latest
+                      is the filing's
+  amendments          optional {field, originals, uid, original, map, default, roles}: rows
+                      whose `field` value is not one of `originals` are filings on an earlier
+                      filing (a UCC amendment, continuation, assignment or termination): one
+                      instrument per `uid` value (the amendment's own number; instrument uid
+                      stable_id(source, 'amendment', number)), doc_type_raw the field's value
+                      as printed, doc_type and the instrument_ref type to the filing named in
+                      `original` (this source's lien uid) from map {VALUE: [DOC_TYPE,
+                      ref_type]} or default. No lapse date or amount. Only parties whose role
+                      is in `roles` are read from an amendment row (default [creditor]): a
+                      debtor party would make the amendment a debt in a run that counts every
+                      instrument of the source; the raw row keeps every name
+  also_datasets       socrata, single_partition only: [{dataset, select, order_by, where,
+                      rename: {their field: our field}, const: {field: value}}]: more datasets
+                      of the same portal read in the same fetch, their rows renamed into this
+                      config's fields (fields not renamed are dropped) and added to the
+                      dataset's rows (Oregon's current UCC secured-party list beside its
+                      monthly filings list)
   satisfied_flag      optional field: a value in satisfied_values (default true/1/yes/y) marks
                       the lien satisfied when no satisfaction date is published
   parties             list of {role, name: field|[fields] | const: text, split (optional
@@ -283,7 +302,7 @@ from equity.adapters.state_parcels import (
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
-from equity.schema.enums import VOCABULARIES
+from equity.schema.enums import DOC_TYPES, REF_TYPES, VOCABULARIES
 from equity.schema.ids import stable_id
 
 LIENS_DIR = CONFIG_DIR / "liens"
@@ -321,6 +340,10 @@ BOROUGHS = {
 }  # fmt: skip
 BOROUGH_DIGIT = {"MANHATTAN": "1", "BRONX": "2", "BROOKLYN": "3", "QUEENS": "4",
                  "STATEN ISLAND": "5"}  # fmt: skip
+
+
+# An amendment whose filing type the config does not map: a change to the filing it names.
+AMENDMENT_DEFAULT = ("MODIFICATION", "modifies")
 
 
 class LienConfigError(ValueError):
@@ -388,7 +411,33 @@ def load_lien_config(path: Path) -> LienConfig:
         or surplus.get("holder") not in VOCABULARIES[("forced_sale", "surplus_holder")]
     ):
         raise LienConfigError(f"{path.name}: surplus needs a known sale_type and holder")
+    _check_amendments(path, data.get("amendments"))
+    also = data.get("also_datasets")
+    if also is not None and (
+        api != "socrata"
+        or not data.get("single_partition")
+        or not isinstance(also, list)
+        or not all(isinstance(a, dict) and a.get("dataset") and a.get("rename") for a in also)
+    ):
+        raise LienConfigError(f"{path.name}: also_datasets needs api socrata, single_partition "
+                              "and a dataset and rename on each")  # fmt: skip
     return LienConfig(data)
+
+
+def _check_amendments(path: Path, spec: Any) -> None:
+    if spec is None:
+        return
+    need = ("field", "originals", "uid", "original")
+    if not isinstance(spec, dict) or any(not spec.get(k) for k in need):
+        raise LienConfigError(f"{path.name}: amendments needs {list(need)}")
+    pairs = [*(spec.get("map") or {}).values(), spec.get("default") or AMENDMENT_DEFAULT]
+    for pair in pairs:
+        ok = (isinstance(pair, list | tuple) and len(pair) == 2 and pair[0] in DOC_TYPES
+              and pair[1] in REF_TYPES)  # fmt: skip
+        if not ok:
+            raise LienConfigError(f"{path.name}: amendments map {pair!r}: [doc_type, ref_type]")
+    if not isinstance(spec.get("roles") or [], list):
+        raise LienConfigError(f"{path.name}: amendments roles must be a list")
 
 
 # instrument_fact.value_num: dollars, a sale's parcel count, a permit's square feet and units
@@ -402,6 +451,14 @@ def _text(value: Any) -> str | None:
         return None
     s = " ".join(str(value).split())
     return s or None
+
+
+def rename_row(row: Mapping[str, Any], spec: Mapping[str, Any]) -> dict[str, Any]:
+    """An also_datasets row in the config's fields: `rename` {theirs: ours} (other fields
+    dropped), then `const` {field: value}."""
+    out = {str(ours): row[theirs] for theirs, ours in (spec.get("rename") or {}).items()
+           if theirs in row}  # fmt: skip
+    return {**out, **{str(k): v for k, v in (spec.get("const") or {}).items()}}
 
 
 def _party_applies(party: Mapping[str, Any], row: Mapping[str, Any]) -> bool:
@@ -1014,6 +1071,22 @@ class LienAdapter(Adapter):
             return f"{self.config['carto']}?table={self.config['table']}"
         return f"{self.config['portal']}/resource/{self.config['dataset']}.json"
 
+    @classmethod
+    def change_targets(cls) -> tuple[tuple[str, str], ...] | None:
+        """The layers or dataset an arcgis or socrata config reads. None when its rows depend
+        on more than that data: on the fetch date (past_due_days drops bills not yet past due
+        on the day read), on another table (enrich), or when it is held for the owner."""
+        cfg = cls.config
+        api = str(cfg.get("api", "socrata"))
+        if (cfg.get("past_due_days") is not None or cfg.get("enrich")
+                or cfg.get("terms_approved", True) is not True):  # fmt: skip
+            return None
+        if api == "arcgis":
+            return tuple(("arcgis", str(u)) for u in cfg.get("layer_urls") or [cfg["layer_url"]])
+        if api == "socrata":
+            return (("socrata", f"{cfg['portal']}/api/views/{cfg['dataset']}.json"),)
+        return None
+
     @property
     def held(self) -> bool:
         """True while the config waits on the owner's ruling on the site's terms."""
@@ -1492,10 +1565,30 @@ class LienAdapter(Adapter):
         rows, responses = fetch_all(self.client, q, max_pages=1 if limit else 10_000,
                                     sample=bool(limit))  # fmt: skip
         rows = self._enrich(rows)
-        body = canonical_json({"dataset": self.config["dataset"], "where": where, "rows": rows})
+        also = self.config.get("also_datasets") or []
+        for spec in also:
+            rows.extend(self._also_rows(spec, int(limit) if limit else None))
+        body = canonical_json(
+            {
+                "dataset": self.config["dataset"],
+                "where": where,
+                "rows": rows,
+                **({"also": [str(a["dataset"]) for a in also]} if also else {}),
+            }
+        )
         at = responses[-1].retrieved_at if responses else datetime.now(UTC)
         return Fetched(self.source_id, f"{q.url}?$where={where}", at, 200, body,
                        "application/json")  # fmt: skip
+
+    def _also_rows(self, spec: Mapping[str, Any], limit: int | None) -> list[dict[str, Any]]:
+        """Config also_datasets: one more dataset of the portal, its rows renamed into this
+        config's fields (others dropped) with `const` fields added."""
+        where = str(spec.get("where") or "1=1")
+        q = SocrataQuery(self.config["portal"], str(spec["dataset"]), where,
+                         tuple(spec.get("order_by") or [":id"]), limit or self.page_size,
+                         tuple(spec.get("select") or ()))  # fmt: skip
+        got, _ = fetch_all(self.client, q, max_pages=1 if limit else 10_000, sample=bool(limit))
+        return [rename_row(r, spec) for r in got]
 
     def _doc_type(self, row: Mapping[str, Any]) -> str:
         """A constant, or {field, map, default}: the row's value looked up in map."""
@@ -1599,13 +1692,20 @@ class LienAdapter(Adapter):
         parties and lots, the first amount and doc type in content order, any release date."""
         cfg = self.config
         groups: dict[str, list[Mapping[str, Any]]] = {}
+        amend = cfg.get("amendments")
+        amended: dict[str, list[Mapping[str, Any]]] = {}
         for raw in json.loads(fetched.content).get("rows") or []:
             row = self._derive(raw)
             if cfg.get("listed_on"):  # a current list with no per-row date: the fetch date
                 listed = cfg.get("list_date") or fetched.retrieved_at.date()
                 row = {**row, cfg["listed_on"]: str(listed)}
-            uid_raw = self._uid(row)
             due = _date(row.get(cfg["date_field"]))
+            if amend and self._is_amendment(row):
+                number = _text(row.get(amend["uid"]))
+                if number and due is not None:
+                    amended.setdefault(number, []).append(row)
+                continue
+            uid_raw = self._uid(row)
             grace = cfg.get("past_due_days")
             if (
                 grace is not None
@@ -1634,7 +1734,9 @@ class LienAdapter(Adapter):
             if amount == 0 and cfg.get("zero_amount_is_blank"):
                 amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
-            lapse = _date(first.get(lapse_field)) if lapse_field else None
+            lapses = [d for d in (_date(r.get(lapse_field)) for r in rows) if d is not None
+                      ] if lapse_field else []  # fmt: skip
+            lapse = max(lapses) if lapses else None  # a later list's date when they differ
             if lapse is not None and lapse.year >= 9999:
                 lapse = None
             price_field = cfg.get("consideration")
@@ -1690,6 +1792,45 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+        for number in sorted(amended):
+            yield from self._amendment(fetched, number, amended[number])
+
+    def _is_amendment(self, row: Mapping[str, Any]) -> bool:
+        """Config amendments: the row's filing type is not one of the original types."""
+        spec = self.config["amendments"]
+        originals = {str(v).strip().upper() for v in spec["originals"]}
+        return str(row.get(spec["field"]) or "").strip().upper() not in originals
+
+    def _amendment(
+        self, fetched: Fetched, number: str, group: list[Mapping[str, Any]]
+    ) -> Iterator[NormalizedRow]:
+        """One filing on earlier filings (config amendments): an instrument with the filing
+        type as printed, a ref to each filing it names, and the parties of `roles`."""
+        spec = self.config["amendments"]
+        rows = sorted(group, key=canonical_json)
+        first = rows[0]
+        kind = _text(first.get(spec["field"])) or ""
+        mapping = {str(k).strip().upper(): v for k, v in (spec.get("map") or {}).items()}
+        doc_type, ref_type = mapping.get(kind.upper()) or spec.get("default") or AMENDMENT_DEFAULT
+        recorded = min(d for d in (_date(r.get(self.config["date_field"])) for r in rows) if d)
+        ctx = RecordContext(fetched, self._county(first), number, "amendment",
+                            rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
+        uid = stable_id(self.source_id, "amendment", number)
+        yield ctx.source_record()
+        yield ctx.fact(
+            "instrument", instrument_uid=uid, instrument_number=number, book_type=None,
+            book=None, page=None, doc_type_raw=kind or doc_type, doc_type=doc_type,
+            recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=None,
+            principal_amount=None, max_secured_amount=None, maturity_date=None,
+            amount_source=None, legal_desc_raw=None,
+        )  # fmt: skip
+        originals = sorted({o for o in (_text(r.get(spec["original"])) for r in rows) if o})
+        for original in originals:
+            yield ctx.fact("instrument_ref", from_uid=uid,
+                           to_uid=stable_id(self.source_id, "lien", original), ref_type=ref_type,
+                           scope_parcel_uid=None, method="index_xref")  # fmt: skip
+        roles = {str(r) for r in spec.get("roles") or ["creditor"]}
+        yield from self._parties(ctx, uid, rows, roles)
 
     def _doc_type_raw(self, row: Mapping[str, Any]) -> str:
         """The configured label: a constant, a field's value, or a label followed by the
@@ -1802,13 +1943,18 @@ class LienAdapter(Adapter):
         return sum(found, Decimal(0)).quantize(Decimal("0.01")) if found else None
 
     def _parties(
-        self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
+        self,
+        ctx: RecordContext,
+        uid: str,
+        rows: list[Mapping[str, Any]],
+        roles: set[str] | None = None,
     ) -> Iterator[NormalizedRow]:
+        """The config's parties on these rows (only those of `roles` when given)."""
         skip = {s.upper() for s in self.config.get("skip_names", [])}
         found: dict[str, dict[str, dict[str, Any] | None]] = {}
         for row in rows:
             for p in self.config["parties"]:
-                if not _party_applies(p, row):
+                if not _party_applies(p, row) or (roles is not None and p["role"] not in roles):
                     continue
                 raw = _text(p["const"]) if "const" in p else _join(row, p.get("name"))
                 spec = p.get("split")
