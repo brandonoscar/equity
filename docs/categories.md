@@ -8,7 +8,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 |---|---|---|---|---|---|---|
 | 1 | `money_judgments` Money judgments | yes | 54 | 13 | 3 | — |
 | 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | parameter not set | 40 | 11 | 1 | — |
-| 3 | `deficiency_judgments` Deficiency judgments | yes | 7 | 2 | 2 | — |
+| 3 | `deficiency_judgments` Deficiency judgments | yes | 8 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 192 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
 | 6 | `surplus_funds` Surplus funds | yes | 18 | 8 | 1 | — |
@@ -60,7 +60,7 @@ A judgment for what was still owed after a foreclosure or repossession sale.
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
 | `deficiency_judgment_type` | judgment | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings` | FL |
-| `deficiency_docket_entry` | docket_text | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `fl.hillsborough.garnishment`, `fl.hillsborough.or`, `us.courtlistener.bankruptcy_dockets`, `us.courtlistener.dockets` | FL, US |
+| `deficiency_docket_entry` | docket_text | ok | `fl.citrus.civil`, `fl.hillsborough.civil.cases`, `fl.hillsborough.civil.filings`, `fl.hillsborough.garnishment`, `fl.hillsborough.or`, `us.courtlistener.bankruptcy_dockets`, `us.courtlistener.dockets`, `us.courtlistener.judgment_registrations` | FL, US |
 
 Only courts whose config maps a deficiency judgment type (FL Citrus FJD/DEFICIENCY, Hillsborough FJD) or whose docket text is loaded.
 
