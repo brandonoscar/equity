@@ -47,8 +47,8 @@ dataset, joined) and `use_restrictions` for lien configs.
 | MD District Court eviction data (mvqb-b4hf) | Host now reachable (814,426 rows) | not built | No party names: case number, tenant city/ZIP, event dates only |
 | Shelby County TN eviction cases (Data Midsouth, 271,472 cases) | Checked 2026-12-11 | not available | robots.txt disallows `/api/` and `/explore/download` for all agents; not used (docs/sources/evictions.md) |
 | Eviction Lab tracking and tract files | Checked 2026-12-11 | not available | Aggregates only; evictionlab.org answers this project's client with a CloudFront 403 (not worked around) |
-| MI EGLE perfected environmental liens | None | not available | www.michigan.gov answers Akamai 403 |
-| Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397) | not built | 3 liens on the list; wrapped PDF cells; not worth an extractor |
+| MI EGLE perfected environmental liens | None | not available | Rechecked 2026-12-15 (P36): www.michigan.gov answers Akamai "Access Denied" 403 to the project's agent on /robots.txt and on the RRD perfected lien list page; not worked around |
+| Iowa DNR environmental (UST) liens | PDF reachable (www.iowadnr.gov/media/8397, 'Updated 10/23/2026') | built (`ia.dnr.ust_liens`) | P36, 2026-12-15: 3 liens; wrapped cells read as one pdf_blocks block per row (config/liens/ia.dnr.ust_liens.yaml) |
 | WI DNR contamination liens | Not found as a list | not available | |
 | SC DOR top delinquent taxpayers | The list is served by MyDORWAY (mydorway.dor.sc.gov) | bot wall | dor.sc.gov itself is reachable and says every listed taxpayer has a filed lien. Re-checked 2026-12-14 from outside the cloud proxy: F5 bot-defense cookie check with hCaptcha, so not used |
 | NY court landlord-tenant XML (ww2.nycourts.gov) | None | not available | Redirects to www.nycourts.gov, Cloudflare challenge |

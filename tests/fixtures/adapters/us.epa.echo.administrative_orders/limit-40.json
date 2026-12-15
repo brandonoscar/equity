@@ -1,0 +1,2249 @@
+{
+ "bytes": 81923719,
+ "cases": [
+  {
+   "ACTIVITY_ID": "3000069940",
+   "ACTIVITY_STATUS_DATE": "06/23/2015",
+   "ACTIVITY_STATUS_DESC": "Final Order Issued",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER FD8DCF",
+   "CASE_NUMBER": "01-1990-5001",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order No Penalty",
+   "FISCAL_YEAR": "1990",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "AAO",
+     "ENF_CONCLUSION_ID": "3400007893",
+     "ENF_CONCLUSION_NAME": "TESTOWNER B8D93B",
+     "ENF_CONCLUSION_NMBR": "3",
+     "FED_PENALTY_ASSESSED_AMT": "",
+     "PRIMARY_LAW": "CERCLA",
+     "SETTLEMENT_ENTERED_DATE": "05/23/2013",
+     "SETTLEMENT_LODGED_DATE": "",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    },
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "AAO",
+     "ENF_CONCLUSION_ID": "3600016636",
+     "ENF_CONCLUSION_NAME": "TESTOWNER B8D93B",
+     "ENF_CONCLUSION_NMBR": "4",
+     "FED_PENALTY_ASSESSED_AMT": "",
+     "PRIMARY_LAW": "CERCLA",
+     "SETTLEMENT_ENTERED_DATE": "06/23/2015",
+     "SETTLEMENT_LODGED_DATE": "",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    },
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "ACO",
+     "ENF_CONCLUSION_ID": "3000009900",
+     "ENF_CONCLUSION_NAME": "TESTOWNER B8D93B",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "",
+     "PRIMARY_LAW": "CERCLA",
+     "SETTLEMENT_ENTERED_DATE": "06/19/1990",
+     "SETTLEMENT_LODGED_DATE": "",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    },
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "2045190",
+     "ENF_CONCLUSION_ACTION_CODE": "AAO",
+     "ENF_CONCLUSION_ID": "3000009914",
+     "ENF_CONCLUSION_NAME": "TESTOWNER B8D93B",
+     "ENF_CONCLUSION_NMBR": "2",
+     "FED_PENALTY_ASSESSED_AMT": "",
+     "PRIMARY_LAW": "CERCLA",
+     "SETTLEMENT_ENTERED_DATE": "09/17/2012",
+     "SETTLEMENT_LODGED_DATE": "",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 7EA3F6",
+     "NAMED_IN_COMPLAINT_FLAG": "N",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    },
+    {
+     "DEFENDANT_NAME": "TESTOWNER EE2F29 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "N",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CERCLA 01-90-1074"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "PETERBOROUGH",
+     "FACILITY_NAME": "TESTOWNER FBE70D",
+     "LOCATION_ADDRESS": "7902 TEST ST",
+     "REGISTRY_ID": "110009348740",
+     "STATE_CODE": "NH",
+     "ZIP": "03458"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "287",
+   "ACTIVITY_STATUS_DATE": "04/04/1994",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER AB5A97 INC",
+   "CASE_NUMBER": "01-1994-0007",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1994",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "25000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "259",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 4A4680 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "25000",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "04/04/1994",
+     "SETTLEMENT_LODGED_DATE": "12/30/1993",
+     "STATE_LOCAL_PENALTY_AMT": "0"
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 11B205 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [],
+   "facilities": [
+    {
+     "CITY": "PITTSFIELD",
+     "FACILITY_NAME": "TESTOWNER 617F93",
+     "LOCATION_ADDRESS": "6664 TEST ST",
+     "REGISTRY_ID": "110039681644",
+     "STATE_CODE": "ME",
+     "ZIP": "04967"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "307",
+   "ACTIVITY_STATUS_DATE": "05/21/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER C1C7B5 CORP",
+   "CASE_NUMBER": "01-1994-0029",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1994",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "3750",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "274",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 24B7F3 CORP",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "3750",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "05/07/1996",
+     "SETTLEMENT_LODGED_DATE": "09/19/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER C1D83A CORP",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA-I-94-1067"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "BRIDGEPORT",
+     "FACILITY_NAME": "TESTOWNER 7327EB",
+     "LOCATION_ADDRESS": "8548 TEST ST",
+     "REGISTRY_ID": "110011370471",
+     "STATE_CODE": "CT",
+     "ZIP": "066050000"
+    },
+    {
+     "CITY": "BRIDGEPORT",
+     "FACILITY_NAME": "TESTOWNER 7327EB",
+     "LOCATION_ADDRESS": "8548 TEST ST",
+     "REGISTRY_ID": "110011370471",
+     "STATE_CODE": "CT",
+     "ZIP": "066050000"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "309",
+   "ACTIVITY_STATUS_DATE": "06/14/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 93379B INC",
+   "CASE_NUMBER": "01-1995-0003",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "45092",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "276",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 8D1D23 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "45092",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "06/14/1996",
+     "SETTLEMENT_LODGED_DATE": "06/30/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 19E09E INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-93-1062"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "NEW MILFORD",
+     "FACILITY_NAME": "TESTOWNER 8427F8 INC",
+     "LOCATION_ADDRESS": "3118 TEST ST",
+     "REGISTRY_ID": "110001406835",
+     "STATE_CODE": "CT",
+     "ZIP": "06776"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "310",
+   "ACTIVITY_STATUS_DATE": "07/19/1999",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER E0021D",
+   "CASE_NUMBER": "01-1995-0004",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "9500",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "277",
+     "ENF_CONCLUSION_NAME": "TESTOWNER F42634",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "9500",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "10/16/1995",
+     "SETTLEMENT_LODGED_DATE": "09/29/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER D566CC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CWA-2-I-1085"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "RIDGEFIELD",
+     "FACILITY_NAME": "TESTOWNER ED0047",
+     "LOCATION_ADDRESS": "3203 TEST ST",
+     "REGISTRY_ID": "110010598781",
+     "STATE_CODE": "CT",
+     "ZIP": "06877"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "311",
+   "ACTIVITY_STATUS_DATE": "08/15/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 736604 INC",
+   "CASE_NUMBER": "01-1995-0005",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "17000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "278",
+     "ENF_CONCLUSION_NAME": "TESTOWNER F07840 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "17000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "08/04/1996",
+     "SETTLEMENT_LODGED_DATE": "06/30/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER BF710B INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-94-1056"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "DARIEN",
+     "FACILITY_NAME": "TESTOWNER AB1905 INC",
+     "LOCATION_ADDRESS": "8525 TEST ST",
+     "REGISTRY_ID": "110011571575",
+     "STATE_CODE": "CT",
+     "ZIP": "06820"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "312",
+   "ACTIVITY_STATUS_DATE": "09/05/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER D8E469",
+   "CASE_NUMBER": "01-1995-0006",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "24400",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "279",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 1769A5",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "24400",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "06/14/1996",
+     "SETTLEMENT_LODGED_DATE": "12/30/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 5689D6",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-95-1010"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "BANGOR",
+     "FACILITY_NAME": "TESTOWNER 99C5D0",
+     "LOCATION_ADDRESS": "7631 TEST ST",
+     "REGISTRY_ID": "110010786541",
+     "STATE_CODE": "ME",
+     "ZIP": "04401"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "313",
+   "ACTIVITY_STATUS_DATE": "06/12/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 10894D INC",
+   "CASE_NUMBER": "01-1995-0007",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "35000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "280",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 4DD327 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "35000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "02/15/1995",
+     "SETTLEMENT_LODGED_DATE": "10/29/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 45D76A",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-93-1101"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WALLINGFORD",
+     "FACILITY_NAME": "TESTOWNER FE5882 INC",
+     "LOCATION_ADDRESS": "7657 TEST ST",
+     "REGISTRY_ID": "110000316630",
+     "STATE_CODE": "CT",
+     "ZIP": "064927651"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "314",
+   "ACTIVITY_STATUS_DATE": "07/14/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER CE008F CORP",
+   "CASE_NUMBER": "01-1995-0008",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "7650",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "281",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 133FF6 CORP",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "7650",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "07/14/1995",
+     "SETTLEMENT_LODGED_DATE": "12/30/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 0446E3 CORP",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    },
+    {
+     "DEFENDANT_NAME": "TESTOWNER F5F72D",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-95-1011"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "TERRYVILLE",
+     "FACILITY_NAME": "TESTOWNER 9119CE",
+     "LOCATION_ADDRESS": "7897 TEST ST",
+     "REGISTRY_ID": "110000317416",
+     "STATE_CODE": "CT",
+     "ZIP": "06786"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "315",
+   "ACTIVITY_STATUS_DATE": "02/16/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER E6A611 INC",
+   "CASE_NUMBER": "01-1995-0009",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "5127",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "282",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 8990DD INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "5127",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "02/16/1995",
+     "SETTLEMENT_LODGED_DATE": "02/18/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 104D28 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA-I-94-1016"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "PAWTUCKET",
+     "FACILITY_NAME": "TESTOWNER 2E26AD",
+     "LOCATION_ADDRESS": "4907 TEST ST",
+     "REGISTRY_ID": "110001662987",
+     "STATE_CODE": "RI",
+     "ZIP": "02860"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "316",
+   "ACTIVITY_STATUS_DATE": "02/29/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 1C36D0 INC",
+   "CASE_NUMBER": "01-1995-0010",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "3500",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "283",
+     "ENF_CONCLUSION_NAME": "TESTOWNER F6514B INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "3500",
+     "PRIMARY_LAW": "CAA",
+     "SETTLEMENT_ENTERED_DATE": "02/29/1996",
+     "SETTLEMENT_LODGED_DATE": "02/17/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 3D49F1 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CAA-I-94-1019"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WALTHAM",
+     "FACILITY_NAME": "TESTOWNER FB3E8F INC",
+     "LOCATION_ADDRESS": "4024 TEST ST",
+     "REGISTRY_ID": "110010598567",
+     "STATE_CODE": "MA",
+     "ZIP": "02452"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "317",
+   "ACTIVITY_STATUS_DATE": "03/21/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER A0730B",
+   "CASE_NUMBER": "01-1995-0011",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "35000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "284",
+     "ENF_CONCLUSION_NAME": "TESTOWNER BF69A9",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "35000",
+     "PRIMARY_LAW": "CAA",
+     "SETTLEMENT_ENTERED_DATE": "01/12/1996",
+     "SETTLEMENT_LODGED_DATE": "09/30/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER A00B3A",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CAA-I-94-1077"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WESTBROOK",
+     "FACILITY_NAME": "TESTOWNER 54DE53 CO",
+     "LOCATION_ADDRESS": "1212 TEST ST",
+     "REGISTRY_ID": "110020857134",
+     "STATE_CODE": "ME",
+     "ZIP": "040981597"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "318",
+   "ACTIVITY_STATUS_DATE": "01/24/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER CF572F INC",
+   "CASE_NUMBER": "01-1995-0012",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "500",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "285",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 68A8ED INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "500",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "01/24/1995",
+     "SETTLEMENT_LODGED_DATE": "09/16/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 3E0807",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [],
+   "facilities": [
+    {
+     "CITY": "SUDBURY",
+     "FACILITY_NAME": "TESTOWNER 708E4A INC",
+     "LOCATION_ADDRESS": "4357 TEST ST",
+     "REGISTRY_ID": "110011137055",
+     "STATE_CODE": "MA",
+     "ZIP": "01776"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "319",
+   "ACTIVITY_STATUS_DATE": "05/19/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER D12BFF",
+   "CASE_NUMBER": "01-1995-0013",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "75000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "286",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 5A566A",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "75000",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "05/19/1995",
+     "SETTLEMENT_LODGED_DATE": "12/06/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 18810C",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CWA-2-I-94-1004"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WOONSOCKET",
+     "FACILITY_NAME": "TESTOWNER 63334B",
+     "LOCATION_ADDRESS": "4360 TEST ST",
+     "REGISTRY_ID": "110000574977",
+     "STATE_CODE": "RI",
+     "ZIP": "02895"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "321",
+   "ACTIVITY_STATUS_DATE": "01/16/2003",
+   "ACTIVITY_STATUS_DESC": "Final Order Issued",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 7FA14A CORP",
+   "CASE_NUMBER": "01-1995-0015",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "288",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 72CD56 CORP",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "45000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "01/16/2003",
+     "SETTLEMENT_LODGED_DATE": "09/23/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 66338D CORP",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-94-1079"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WOODSTOCK",
+     "FACILITY_NAME": "TESTOWNER EB8BB3 CORP",
+     "LOCATION_ADDRESS": "5318 TEST ST",
+     "REGISTRY_ID": "110000315819",
+     "STATE_CODE": "CT",
+     "ZIP": "06281"
+    },
+    {
+     "CITY": "WOODSTOCK",
+     "FACILITY_NAME": "TESTOWNER EB8BB3 CORP",
+     "LOCATION_ADDRESS": "5318 TEST ST",
+     "REGISTRY_ID": "110000315819",
+     "STATE_CODE": "CT",
+     "ZIP": "06281"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "322",
+   "ACTIVITY_STATUS_DATE": "03/19/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER C3DA50",
+   "CASE_NUMBER": "01-1995-0016",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Default Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "12000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "289",
+     "ENF_CONCLUSION_NAME": "TESTOWNER EAF44F",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "12000",
+     "PRIMARY_LAW": "CAA",
+     "SETTLEMENT_ENTERED_DATE": "03/19/1996",
+     "SETTLEMENT_LODGED_DATE": "06/17/1992",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER F7D538 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CAA-I-92-1061"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "STAMFORD",
+     "FACILITY_NAME": "TESTOWNER 4A2126 INC",
+     "LOCATION_ADDRESS": "5174 TEST ST",
+     "REGISTRY_ID": "110010598585",
+     "STATE_CODE": "CT",
+     "ZIP": "06905"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "324",
+   "ACTIVITY_STATUS_DATE": "09/30/1997",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 3298E7",
+   "CASE_NUMBER": "01-1995-0018",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "1750",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "291",
+     "ENF_CONCLUSION_NAME": "TESTOWNER F042A7",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "1750",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "09/30/1996",
+     "SETTLEMENT_LODGED_DATE": "09/30/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER FB6292",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-93-1094"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "CHARLESTON",
+     "FACILITY_NAME": "TESTOWNER A5E4B5",
+     "LOCATION_ADDRESS": "2641 TEST ST",
+     "REGISTRY_ID": "110013137550",
+     "STATE_CODE": "ME",
+     "ZIP": "04422"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "325",
+   "ACTIVITY_STATUS_DATE": "07/01/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 3DC95C INC",
+   "CASE_NUMBER": "01-1995-0019",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "75000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "292",
+     "ENF_CONCLUSION_NAME": "TESTOWNER A2B07E INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "75000",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "07/01/1995",
+     "SETTLEMENT_LODGED_DATE": "12/19/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER FEA85F INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CWA-2-I-95-1005"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "NORTH FRANKLIN",
+     "FACILITY_NAME": "TESTOWNER DF5820",
+     "LOCATION_ADDRESS": "7353 TEST ST",
+     "REGISTRY_ID": "110002475991",
+     "STATE_CODE": "CT",
+     "ZIP": "06254"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "327",
+   "ACTIVITY_STATUS_DATE": "04/08/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER BF0814",
+   "CASE_NUMBER": "01-1995-0021",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "72000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "294",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 8B9564",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "72000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "03/24/1996",
+     "SETTLEMENT_LODGED_DATE": "06/15/1990",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 72768A",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA I-90-1075"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "NEW HAVEN",
+     "FACILITY_NAME": "TESTOWNER DCB0C4",
+     "LOCATION_ADDRESS": "3805 TEST ST",
+     "REGISTRY_ID": "110001730636",
+     "STATE_CODE": "CT",
+     "ZIP": "06515"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "329",
+   "ACTIVITY_STATUS_DATE": "07/17/2000",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 41ABC1",
+   "CASE_NUMBER": "01-1995-0023",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "3500",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "296",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 56CEC1",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "3500",
+     "PRIMARY_LAW": "FIFRA",
+     "SETTLEMENT_ENTERED_DATE": "02/23/1996",
+     "SETTLEMENT_LODGED_DATE": "09/30/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER AEE315",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    },
+    {
+     "DEFENDANT_NAME": "TESTOWNER F8A353 CO",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "FIFR-I-93-1103"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "DUDLEY",
+     "FACILITY_NAME": "TESTOWNER 1404FC INC",
+     "LOCATION_ADDRESS": "3145 TEST ST",
+     "REGISTRY_ID": "110000581166",
+     "STATE_CODE": "MA",
+     "ZIP": "01571"
+    },
+    {
+     "CITY": "NEEDHAM",
+     "FACILITY_NAME": "TESTOWNER FD270A INC",
+     "LOCATION_ADDRESS": "6815 TEST ST",
+     "REGISTRY_ID": "110010598594",
+     "STATE_CODE": "MA",
+     "ZIP": "024923004"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "330",
+   "ACTIVITY_STATUS_DATE": "04/25/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 89E309 INC",
+   "CASE_NUMBER": "01-1995-0024",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "36400",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "297",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 6CCF6A INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "36400",
+     "PRIMARY_LAW": "CAA",
+     "SETTLEMENT_ENTERED_DATE": "04/25/1995",
+     "SETTLEMENT_LODGED_DATE": "04/08/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER FEE90E INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CAA I-94-1043"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "LIVERMORE FALLS",
+     "FACILITY_NAME": "TESTOWNER CE9455",
+     "LOCATION_ADDRESS": "4116 TEST ST",
+     "REGISTRY_ID": "110007371085",
+     "STATE_CODE": "ME",
+     "ZIP": "04254"
+    },
+    {
+     "CITY": "LIVERMORE FALLS",
+     "FACILITY_NAME": "TESTOWNER CE9455",
+     "LOCATION_ADDRESS": "4116 TEST ST",
+     "REGISTRY_ID": "110007371085",
+     "STATE_CODE": "ME",
+     "ZIP": "04254"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "331",
+   "ACTIVITY_STATUS_DATE": "08/01/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER D0D4E8",
+   "CASE_NUMBER": "01-1995-0025",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "38000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "298",
+     "ENF_CONCLUSION_NAME": "TESTOWNER E8CC9C",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "38000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "03/31/1995",
+     "SETTLEMENT_LODGED_DATE": "06/30/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 993628",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-94-1060"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "FAIRFIELD",
+     "FACILITY_NAME": "TESTOWNER 215FEA",
+     "LOCATION_ADDRESS": "4814 TEST ST",
+     "REGISTRY_ID": "110000316159",
+     "STATE_CODE": "CT",
+     "ZIP": "06430"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "332",
+   "ACTIVITY_STATUS_DATE": "01/05/2000",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 276500",
+   "CASE_NUMBER": "01-1995-0026",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "8750",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "299",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 1235D1",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "8750",
+     "PRIMARY_LAW": "CAA",
+     "SETTLEMENT_ENTERED_DATE": "04/16/1996",
+     "SETTLEMENT_LODGED_DATE": "06/29/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 7D4357",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CAA-I-94-1059"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "PROVIDENCE",
+     "FACILITY_NAME": "TESTOWNER D50ED4",
+     "LOCATION_ADDRESS": "6485 TEST ST",
+     "REGISTRY_ID": "110000760757",
+     "STATE_CODE": "RI",
+     "ZIP": "02905"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "334",
+   "ACTIVITY_STATUS_DATE": "09/05/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 239997",
+   "CASE_NUMBER": "01-1995-0028",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "600",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "301",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 18ADA7",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "600",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "01/26/1996",
+     "SETTLEMENT_LODGED_DATE": "01/26/1996",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 72D61A",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA I-93-1097"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "GLOUCESTER",
+     "FACILITY_NAME": "TESTOWNER BD7AA6 CO",
+     "LOCATION_ADDRESS": "1082 TEST ST",
+     "REGISTRY_ID": "110010598610",
+     "STATE_CODE": "MA",
+     "ZIP": "01930"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "335",
+   "ACTIVITY_STATUS_DATE": "07/01/1999",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 528045",
+   "CASE_NUMBER": "01-1995-0029",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "25500",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "302",
+     "ENF_CONCLUSION_NAME": "TESTOWNER CB7773",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "25500",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "06/12/1997",
+     "SETTLEMENT_LODGED_DATE": "03/30/1992",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 78EA3D",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA I-92-1040"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "FRAMINGHAM",
+     "FACILITY_NAME": "TESTOWNER D7CF3C",
+     "LOCATION_ADDRESS": "5034 TEST ST",
+     "REGISTRY_ID": "110001940375",
+     "STATE_CODE": "MA",
+     "ZIP": "017010000"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "336",
+   "ACTIVITY_STATUS_DATE": "12/18/1997",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 7AB332 CORP",
+   "CASE_NUMBER": "01-1995-0030",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "7500",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "303",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 36DB1F INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "7500",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "12/18/1997",
+     "SETTLEMENT_LODGED_DATE": "06/30/1992",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER D3C6EB CORP",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA I-92-1063"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "BRIDGEPORT",
+     "FACILITY_NAME": "TESTOWNER 7484DD CORP",
+     "LOCATION_ADDRESS": "2535 TEST ST",
+     "REGISTRY_ID": "110010598629",
+     "STATE_CODE": "CT",
+     "ZIP": "06604"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "337",
+   "ACTIVITY_STATUS_DATE": "01/29/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 8A6E46 INC",
+   "CASE_NUMBER": "01-1995-0031",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "62000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "304",
+     "ENF_CONCLUSION_NAME": "TESTOWNER E2F768 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "62000",
+     "PRIMARY_LAW": "RCRA",
+     "SETTLEMENT_ENTERED_DATE": "01/29/1996",
+     "SETTLEMENT_LODGED_DATE": "04/05/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 0D2C61 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "RCRA-I-94-1035"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WORCESTER",
+     "FACILITY_NAME": "TESTOWNER E06469 INC",
+     "LOCATION_ADDRESS": "3853 TEST ST",
+     "REGISTRY_ID": "110012466063",
+     "STATE_CODE": "MA",
+     "ZIP": "01606"
+    },
+    {
+     "CITY": "WORCESTER",
+     "FACILITY_NAME": "TESTOWNER E06469 INC",
+     "LOCATION_ADDRESS": "3853 TEST ST",
+     "REGISTRY_ID": "110012466063",
+     "STATE_CODE": "MA",
+     "ZIP": "01606"
+    },
+    {
+     "CITY": "WORCESTER",
+     "FACILITY_NAME": "TESTOWNER E06469 INC",
+     "LOCATION_ADDRESS": "3853 TEST ST",
+     "REGISTRY_ID": "110012466063",
+     "STATE_CODE": "MA",
+     "ZIP": "01606"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "338",
+   "ACTIVITY_STATUS_DATE": "12/01/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 49A2FB INC",
+   "CASE_NUMBER": "01-1995-0032",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "97930",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "305",
+     "ENF_CONCLUSION_NAME": "TESTOWNER FD410C INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "97930",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "12/01/1995",
+     "SETTLEMENT_LODGED_DATE": "04/01/1992",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 57F2FE INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA I-92-1047"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "CLINTON",
+     "FACILITY_NAME": "TESTOWNER 227649 CORP",
+     "LOCATION_ADDRESS": "461 TEST ST",
+     "REGISTRY_ID": "110009586607",
+     "STATE_CODE": "MA",
+     "ZIP": "01510"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "339",
+   "ACTIVITY_STATUS_DATE": "01/26/1996",
+   "ACTIVITY_STATUS_DESC": "Final Order Issued",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER AC016B CO",
+   "CASE_NUMBER": "01-1995-0033",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "10000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "306",
+     "ENF_CONCLUSION_NAME": "TESTOWNER B7392C CO",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "10000",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "01/26/1996",
+     "SETTLEMENT_LODGED_DATE": "03/26/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER F91CAE CO",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA-I-93-1015"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WESTMINSTER",
+     "FACILITY_NAME": "TESTOWNER 21E386 CO",
+     "LOCATION_ADDRESS": "4839 TEST ST",
+     "REGISTRY_ID": "110000308890",
+     "STATE_CODE": "MA",
+     "ZIP": "01473"
+    },
+    {
+     "CITY": "WESTMINSTER",
+     "FACILITY_NAME": "TESTOWNER 21E386 CO",
+     "LOCATION_ADDRESS": "4839 TEST ST",
+     "REGISTRY_ID": "110000308890",
+     "STATE_CODE": "MA",
+     "ZIP": "01473"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "340",
+   "ACTIVITY_STATUS_DATE": "08/01/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 291A72 INC",
+   "CASE_NUMBER": "01-1995-0034",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "65000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "307",
+     "ENF_CONCLUSION_NAME": "TESTOWNER D3A55D INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "65000",
+     "PRIMARY_LAW": "RCRA",
+     "SETTLEMENT_ENTERED_DATE": "08/07/1995",
+     "SETTLEMENT_LODGED_DATE": "04/22/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 3A93E9 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "RCRA-I-94-1034"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "HAMDEN",
+     "FACILITY_NAME": "TESTOWNER 0B71DD INC",
+     "LOCATION_ADDRESS": "2145 TEST ST",
+     "REGISTRY_ID": "110011370685",
+     "STATE_CODE": "CT",
+     "ZIP": "065170000"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "341",
+   "ACTIVITY_STATUS_DATE": "04/07/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 86FF2C CORP",
+   "CASE_NUMBER": "01-1995-0035",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "35700",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "308",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 22FBA8 CORP",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "35700",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "03/30/1995",
+     "SETTLEMENT_LODGED_DATE": "10/05/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER A04C3A CORP",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA-I-94_1084"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WOODSTOCK",
+     "FACILITY_NAME": "TESTOWNER 1262C7 CORP",
+     "LOCATION_ADDRESS": "5863 TEST ST",
+     "REGISTRY_ID": "110002089098",
+     "STATE_CODE": "CT",
+     "ZIP": "062810238"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "342",
+   "ACTIVITY_STATUS_DATE": "02/09/2000",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER E5D71B INC",
+   "CASE_NUMBER": "01-1995-0036",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "82640",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "309",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 783FC7 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "82640",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "05/19/1998",
+     "SETTLEMENT_LODGED_DATE": "06/01/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 0FBF06 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA-I-93-1018"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "SHREWSBURY",
+     "FACILITY_NAME": "TESTOWNER 5E3AC8",
+     "LOCATION_ADDRESS": "879 TEST ST",
+     "REGISTRY_ID": "110002085911",
+     "STATE_CODE": "MA",
+     "ZIP": "01545"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "343",
+   "ACTIVITY_STATUS_DATE": "06/15/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 1A71A4 INC",
+   "CASE_NUMBER": "01-1995-0037",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "37600",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "310",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 7B107B INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "37600",
+     "PRIMARY_LAW": "RCRA",
+     "SETTLEMENT_ENTERED_DATE": "06/15/1995",
+     "SETTLEMENT_LODGED_DATE": "03/30/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER CC9474 INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "RCRA-1-90-1042"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "SAINT ALBANS",
+     "FACILITY_NAME": "TESTOWNER A7AA86",
+     "LOCATION_ADDRESS": "3373 TEST ST",
+     "REGISTRY_ID": "110000826919",
+     "STATE_CODE": "VT",
+     "ZIP": "05478"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "344",
+   "ACTIVITY_STATUS_DATE": "01/23/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 856BCE INC",
+   "CASE_NUMBER": "01-1995-0038",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "56480",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "311",
+     "ENF_CONCLUSION_NAME": "TESTOWNER CDE23A INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "56480",
+     "PRIMARY_LAW": "EPCRA",
+     "SETTLEMENT_ENTERED_DATE": "11/24/1995",
+     "SETTLEMENT_LODGED_DATE": "09/13/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 4D28CC INC",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "EPCRA-I-93-1076"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "PAWTUCKET",
+     "FACILITY_NAME": "TESTOWNER AEDC74",
+     "LOCATION_ADDRESS": "6319 TEST ST",
+     "REGISTRY_ID": "110032893983",
+     "STATE_CODE": "RI",
+     "ZIP": "02860"
+    },
+    {
+     "CITY": "PAWTUCKET",
+     "FACILITY_NAME": "TESTOWNER AEDC74",
+     "LOCATION_ADDRESS": "6319 TEST ST",
+     "REGISTRY_ID": "110032893983",
+     "STATE_CODE": "RI",
+     "ZIP": "02860"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "345",
+   "ACTIVITY_STATUS_DATE": "03/28/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 98A645",
+   "CASE_NUMBER": "01-1995-0039",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "1000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "312",
+     "ENF_CONCLUSION_NAME": "TESTOWNER CEF13D",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "1000",
+     "PRIMARY_LAW": "SDWA",
+     "SETTLEMENT_ENTERED_DATE": "03/28/1995",
+     "SETTLEMENT_LODGED_DATE": "12/30/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER DE7B13 CO",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "SDWA-1-94-1018"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "BURLINGTON",
+     "FACILITY_NAME": "TESTOWNER DCA69F CO",
+     "LOCATION_ADDRESS": "3905 TEST ST",
+     "REGISTRY_ID": "110010786523",
+     "STATE_CODE": "VT",
+     "ZIP": "05401"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "346",
+   "ACTIVITY_STATUS_DATE": "01/12/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER FBF468 CO",
+   "CASE_NUMBER": "01-1995-0040",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "20000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "313",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 8D372C CO",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "20000",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "03/28/1995",
+     "SETTLEMENT_LODGED_DATE": "12/28/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 0E7A4C CO",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CWA 2-I-95-1012"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "NORTH BERWICK",
+     "FACILITY_NAME": "TESTOWNER 279A73 CO",
+     "LOCATION_ADDRESS": "1639 TEST ST",
+     "REGISTRY_ID": "110000797095",
+     "STATE_CODE": "ME",
+     "ZIP": "03906"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "347",
+   "ACTIVITY_STATUS_DATE": "04/04/1996",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER D413F5",
+   "CASE_NUMBER": "01-1995-0041",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "10000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "314",
+     "ENF_CONCLUSION_NAME": "TESTOWNER A8949D",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "10000",
+     "PRIMARY_LAW": "CWA",
+     "SETTLEMENT_ENTERED_DATE": "02/17/1995",
+     "SETTLEMENT_LODGED_DATE": "09/28/1994",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER E2B6E6 CORP",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "CWA 1-I-94-1083"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "BRIDGEPORT",
+     "FACILITY_NAME": "TESTOWNER 12EBF6 CORP",
+     "LOCATION_ADDRESS": "1705 TEST ST",
+     "REGISTRY_ID": "110000863619",
+     "STATE_CODE": "CT",
+     "ZIP": "066050"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "349",
+   "ACTIVITY_STATUS_DATE": "11/15/1998",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER DA6374 CO",
+   "CASE_NUMBER": "01-1995-0043",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "52950",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "316",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 5247D2 CO",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "52950",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "09/30/1996",
+     "SETTLEMENT_LODGED_DATE": "03/30/1993",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 00542D CO",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    },
+    {
+     "DEFENDANT_NAME": "TESTOWNER D82836 CO",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-93-1047"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "ATTLEBORO",
+     "FACILITY_NAME": "TESTOWNER A1BC9B CO",
+     "LOCATION_ADDRESS": "2886 TEST ST",
+     "REGISTRY_ID": "110000311626",
+     "STATE_CODE": "MA",
+     "ZIP": "02703"
+    },
+    {
+     "CITY": "ATTLEBORO",
+     "FACILITY_NAME": "TESTOWNER A1BC9B CO",
+     "LOCATION_ADDRESS": "2886 TEST ST",
+     "REGISTRY_ID": "110000311626",
+     "STATE_CODE": "MA",
+     "ZIP": "02703"
+    },
+    {
+     "CITY": "BROWNSVILLE",
+     "FACILITY_NAME": "TESTOWNER 8848B3 CO",
+     "LOCATION_ADDRESS": "5728 TEST ST",
+     "REGISTRY_ID": "110000373621",
+     "STATE_CODE": "TN",
+     "ZIP": "380121797"
+    },
+    {
+     "CITY": "BROWNSVILLE",
+     "FACILITY_NAME": "TESTOWNER 8848B3 CO",
+     "LOCATION_ADDRESS": "5728 TEST ST",
+     "REGISTRY_ID": "110000373621",
+     "STATE_CODE": "TN",
+     "ZIP": "380121797"
+    },
+    {
+     "CITY": "BROWNSVILLE",
+     "FACILITY_NAME": "TESTOWNER 8848B3 CO",
+     "LOCATION_ADDRESS": "5728 TEST ST",
+     "REGISTRY_ID": "110000373621",
+     "STATE_CODE": "TN",
+     "ZIP": "380121797"
+    },
+    {
+     "CITY": "BROWNSVILLE",
+     "FACILITY_NAME": "TESTOWNER 8848B3 CO",
+     "LOCATION_ADDRESS": "5728 TEST ST",
+     "REGISTRY_ID": "110000373621",
+     "STATE_CODE": "TN",
+     "ZIP": "380121797"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "350",
+   "ACTIVITY_STATUS_DATE": "03/01/1997",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 613F99 LTD",
+   "CASE_NUMBER": "01-1995-0044",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "24000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "317",
+     "ENF_CONCLUSION_NAME": "TESTOWNER 2AF907 LTD",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "24000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "10/20/1994",
+     "SETTLEMENT_LODGED_DATE": "09/29/1988",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 9DFF08 LTD",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-88-1069"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "WATERBURY",
+     "FACILITY_NAME": "TESTOWNER AEBD21 LTD",
+     "LOCATION_ADDRESS": "5317 TEST ST",
+     "REGISTRY_ID": "110001404784",
+     "STATE_CODE": "CT",
+     "ZIP": "06706"
+    },
+    {
+     "CITY": "WATERBURY",
+     "FACILITY_NAME": "TESTOWNER AEBD21 LTD",
+     "LOCATION_ADDRESS": "5317 TEST ST",
+     "REGISTRY_ID": "110001404784",
+     "STATE_CODE": "CT",
+     "ZIP": "06706"
+    }
+   ]
+  },
+  {
+   "ACTIVITY_ID": "351",
+   "ACTIVITY_STATUS_DATE": "04/01/1995",
+   "ACTIVITY_STATUS_DESC": "Closed",
+   "ACTIVITY_TYPE_CODE": "AFR",
+   "CASE_NAME": "TESTOWNER 8CE076 INC",
+   "CASE_NUMBER": "01-1995-0045",
+   "DOJ_DOCKET_NMBR": "",
+   "ENF_OUTCOME_DESC": "Final Order With Penalty",
+   "FISCAL_YEAR": "1995",
+   "LEAD": "EPA",
+   "REGION_CODE": "01",
+   "TOTAL_COST_RECOVERY_AMT": "",
+   "TOTAL_PENALTY_ASSESSED_AMT": "36000",
+   "conclusions": [
+    {
+     "ACTIVITY_TYPE_CODE": "AFR",
+     "COST_RECOVERY_AWARDED_AMT": "",
+     "ENF_CONCLUSION_ACTION_CODE": "APO",
+     "ENF_CONCLUSION_ID": "318",
+     "ENF_CONCLUSION_NAME": "TESTOWNER AEE309 INC",
+     "ENF_CONCLUSION_NMBR": "1",
+     "FED_PENALTY_ASSESSED_AMT": "36000",
+     "PRIMARY_LAW": "TSCA",
+     "SETTLEMENT_ENTERED_DATE": "01/27/1995",
+     "SETTLEMENT_LODGED_DATE": "05/22/1989",
+     "STATE_LOCAL_PENALTY_AMT": ""
+    }
+   ],
+   "defendants": [
+    {
+     "DEFENDANT_NAME": "TESTOWNER 3EB0FA",
+     "NAMED_IN_COMPLAINT_FLAG": "Y",
+     "NAMED_IN_SETTLEMENT_FLAG": "Y"
+    }
+   ],
+   "dockets": [
+    {
+     "REGIONAL_DOCKET_NMBR": "TSCA-I-89-1042"
+    }
+   ],
+   "facilities": [
+    {
+     "CITY": "NEW BRITAIN",
+     "FACILITY_NAME": "TESTOWNER A324F5 CO",
+     "LOCATION_ADDRESS": "327 TEST ST",
+     "REGISTRY_ID": "110001729602",
+     "STATE_CODE": "CT",
+     "ZIP": "06050"
+    }
+   ]
+  }
+ ],
+ "file": "https://echo.epa.gov/files/echodownloads/case_downloads.zip"
+}

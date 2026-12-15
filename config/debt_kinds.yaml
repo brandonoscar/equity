@@ -120,6 +120,7 @@ sources:
   pa.dli.bllc_noncompliance: administrative_order
   us.dol.msha_assessed_penalties: administrative_order  # unpaid MSHA civil penalties past due
   md.mhic.guaranty_fund_awards: administrative_order   # contractor owes the Guaranty Fund
+  us.epa.echo.administrative_orders: administrative_order  # EPA penalty / cost recovery orders
   # taxes
   ny.dtf.tax_warrants: tax_warrant
   ny.dtf.child_support_warrants: child_support_warrant
@@ -339,6 +340,7 @@ sources:
   ca.los_angeles.defaulted_tax: tax_delinquency
   az.maricopa.delinquent_tax_parcels: tax_delinquency
   or.sos.ucc: statutory_lien                       # UCC filings and federal tax liens
+  ia.dnr.ust_liens: statutory_lien                 # UST Fund environmental liens on a property
   # Midwest tax sales, recorded foreclosure suits, scofflaws and code tickets (2026-11-25)
   il.cook.annual_tax_sale: tax_lien                 # certificate of purchase sold (or forfeited)
   il.cook.scavenger_sale: tax_lien
