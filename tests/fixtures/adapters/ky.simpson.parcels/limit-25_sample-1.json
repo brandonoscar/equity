@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "Address_Li": " ",
+   "Address__1": "1468 TEST ST",
+   "CITY": "OWENSBORO",
+   "FID": 85,
+   "NAME": "TESTOWNER D62ED9",
+   "PIDN": "001-00-00-001.00",
+   "Property_L": "TESTOWNER 2361D8",
+   "STATE": "KY",
+   "Zip_Code": "42304"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "2314 TEST ST",
+   "CITY": "NASHVILLE",
+   "FID": 87,
+   "NAME": "TESTOWNER FBAECD",
+   "PIDN": "001-00-00-002.00",
+   "Property_L": "TESTOWNER 4A86FF",
+   "STATE": "TN",
+   "Zip_Code": "37204"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "2314 TEST ST",
+   "CITY": "NASHVILLE",
+   "FID": 88,
+   "NAME": "TESTOWNER FBAECD",
+   "PIDN": "001-00-00-003.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "TN",
+   "Zip_Code": "37204"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "3663 TEST ST",
+   "CITY": "RUSSELLVILLE",
+   "FID": 89,
+   "NAME": "TESTOWNER BECD2D",
+   "PIDN": "001-00-00-004.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "KY",
+   "Zip_Code": "42276"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "7123 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 90,
+   "NAME": "TESTOWNER 568609",
+   "PIDN": "001-00-00-004.01",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6612 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 92,
+   "NAME": "TESTOWNER A03976",
+   "PIDN": "001-00-00-006.00",
+   "Property_L": "TESTOWNER 6CC018",
+   "STATE": "KY",
+   "Zip_Code": "42202-8034"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6272 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 93,
+   "NAME": "TESTOWNER 568609",
+   "PIDN": "001-00-00-007.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6272 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 94,
+   "NAME": "TESTOWNER 568609",
+   "PIDN": "001-00-00-007.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "1827 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 95,
+   "NAME": "TESTOWNER 54826D",
+   "PIDN": "001-00-00-007.01",
+   "Property_L": "TESTOWNER BDB520",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6272 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 97,
+   "NAME": "TESTOWNER 568609",
+   "PIDN": "001-00-00-009.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "4363 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 98,
+   "NAME": "TESTOWNER 566BB4",
+   "PIDN": "001-00-00-010.00",
+   "Property_L": "TESTOWNER 4913AA",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "1486 TEST ST",
+   "CITY": "GOODLETTSVILLE",
+   "FID": 99,
+   "NAME": "TESTOWNER F61D40 LLC",
+   "PIDN": "001-00-00-011.00",
+   "Property_L": "TESTOWNER 6A4AB0",
+   "STATE": "TN",
+   "Zip_Code": "37072"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "1486 TEST ST",
+   "CITY": "GOODLETTSVILLE",
+   "FID": 100,
+   "NAME": "TESTOWNER F61D40 LLC",
+   "PIDN": "001-00-00-011.00",
+   "Property_L": "TESTOWNER 6A4AB0",
+   "STATE": "TN",
+   "Zip_Code": "37072"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6696 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 102,
+   "NAME": "TESTOWNER 426AB2 LLLP",
+   "PIDN": "002-00-00-001.00",
+   "Property_L": "TESTOWNER 899290",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6696 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 103,
+   "NAME": "TESTOWNER 426AB2 LLLP",
+   "PIDN": "002-00-00-001.00",
+   "Property_L": "TESTOWNER 899290",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "6696 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 106,
+   "NAME": "TESTOWNER 426AB2 LLLP",
+   "PIDN": "002-00-00-001.01",
+   "Property_L": "TESTOWNER 098414",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "7722 TEST ST",
+   "CITY": "MURFREESBORO",
+   "FID": 107,
+   "NAME": "TESTOWNER A4718C",
+   "PIDN": "002-00-00-002.00",
+   "Property_L": "TESTOWNER 3F5DBB",
+   "STATE": "TN",
+   "Zip_Code": "37129"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "7722 TEST ST",
+   "CITY": "MURFREESBORO",
+   "FID": 108,
+   "NAME": "TESTOWNER A4718C",
+   "PIDN": "002-00-00-002.00",
+   "Property_L": "TESTOWNER 3F5DBB",
+   "STATE": "TN",
+   "Zip_Code": "37129"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "7366 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 110,
+   "NAME": "TESTOWNER 426AB2 LLLP",
+   "PIDN": "002-00-00-003.00",
+   "Property_L": "TESTOWNER C170BE",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "7366 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 111,
+   "NAME": "TESTOWNER 426AB2 LLLP",
+   "PIDN": "002-00-00-003.00",
+   "Property_L": "TESTOWNER C170BE",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "5442 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 112,
+   "NAME": "TESTOWNER ACA232",
+   "PIDN": "002-00-00-004.00",
+   "Property_L": "TESTOWNER 098414",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "3589 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 113,
+   "NAME": "TESTOWNER D4BD5B",
+   "PIDN": "003-00-00-001.00",
+   "Property_L": "TESTOWNER 4568FC",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "3589 TEST ST",
+   "CITY": "ADAIRVILLE",
+   "FID": 114,
+   "NAME": "TESTOWNER D4BD5B",
+   "PIDN": "003-00-00-001.00",
+   "Property_L": "TESTOWNER 4568FC",
+   "STATE": "KY",
+   "Zip_Code": "42202"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "4163 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 115,
+   "NAME": "TESTOWNER 591641",
+   "PIDN": "003-00-00-002.00",
+   "Property_L": "TESTOWNER 90D6AE",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  },
+  {
+   "Address_Li": " ",
+   "Address__1": "4294 TEST ST",
+   "CITY": "FRANKLIN",
+   "FID": 116,
+   "NAME": "TESTOWNER 867782",
+   "PIDN": "003-00-00-003.00",
+   "Property_L": "TESTOWNER 0350FB",
+   "STATE": "KY",
+   "Zip_Code": "42134"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/D3RgmiBYTvYcNK2j/arcgis/rest/services/Parcel2026view/FeatureServer/0",
+ "where": "(NAME IS NOT NULL AND NAME <> '' AND NAME <> ' ' AND Year > 0 AND (District LIKE '%Simpson County' OR District LIKE '%City of Franklin')) AND (1=1)"
+}

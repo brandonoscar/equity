@@ -1,0 +1,52 @@
+source_id: ky.simpson.parcels
+state: KY
+# Simpson County KY parcels with PVA ownership: hosted feature layer 'Parcels' (layer 0 of
+# Parcel2026view, item 6ac254afafa941c19fa4db7b13b94d21, snippet 'Update 06-03-2026') in the
+# ArcGIS Online org of Simpson County GIS (D3RgmiBYTvYcNK2j, the sckygis.com hub), shown as
+# 'Parcel' in the 'ZONING MAP' web map (89e4a91a) that the simpsoncountyky.gov Planning and
+# Zoning page embeds. Data last edited 2026-12-11. 11,970 rows on 2026-12-15, NAME filled on
+# 10,772: owner, owner mailing address, property location and the PVA roll year. The sister
+# view Public_Access_Parcels (another org) is not used.
+# Only current owner rows are read (the filter): NAME filled, Year (the PVA roll year) set
+# (Year is 2026 on 10,734 owner rows; the 38 owner rows with Year 0 have Account_Nu 0 and PIDNs
+# that no 2026 row has, so they are not on the current roll) and District a taxing-district
+# value ('00-Simpson County' / '01-City of Franklin'): on 7 owner rows the columns are shifted
+# (District holds a street or a deed book-page, DEED no book-page, STATE / Zip_Code garbled)
+# and those rows are skipped. 10,727 rows pass on 2026-12-15.
+# PIDN (the PVA map number, 'NNN-NN-NN-NNN.NN'; equal to Map_Number on all but 1 owner row)
+# is on every owner row and repeats (10,398 distinct on 10,727; multipart shapes): the lowest
+# FID wins. Account_Nu repeats more (8,839 distinct on all owner rows) and is not the key.
+layer_url: https://services8.arcgis.com/D3RgmiBYTvYcNK2j/arcgis/rest/services/Parcel2026view/FeatureServer/0
+order_by: FID
+page_size: 1000          # maxRecordCount 2000 on the layer but 1000 on the service; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "213"}
+filter: "NAME IS NOT NULL AND NAME <> '' AND NAME <> ' ' AND Year > 0 AND (District LIKE '%Simpson County' OR District LIKE '%City of Franklin')"
+fields:
+  parcel_id: PIDN
+  # NAME is the owner of record, the whole owner line; 288 owner rows carry a 'C/O' part inside
+  # it (298 a care-of or ATTN part of any form), kept as published. The layer has no
+  # second-owner field, so owner2 is not mapped.
+  owner1: NAME
+  # Address__1 is the mailing street line (10,723 owner rows; 10,682 start with a number or a
+  # box) and Address_Li the second line (62 owner rows, 53 of them a suite, unit or apartment;
+  # 2 care-of lines, and 3 care-of lines in Address__1, kept as published). CITY, STATE (2
+  # letters on 10,718 owner rows) and Zip_Code ('NNNNN' on 9,907, 'NNNNN-NNNN' on 813).
+  mail_line1: Address__1
+  mail_line2: Address_Li
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: Zip_Code
+  # Property_L is the property location (the street line, filled on 10,711 owner rows; 8,567
+  # start with a house number, none with a '0' house number; no city or ZIP in it).
+  # Property_D is a second form of it (differs on 849 owner rows: spelled-out street types,
+  # fewer house numbers, lot and tract wording) and is not mapped.
+  situs_line1: Property_L
+  situs_state: {const: KY}
+value_basis: "The layer has no value, land use, zoning or homestead fields; no assessment facts are emitted. Year (2026 on every row the filter keeps) is the PVA roll year but is not mapped, since there are no values to date. DEED (a 'book-page' reference on 10,475 of the 10,655 owner rows that have one) has no date beside it, so no deed or instrument is emitted. District (taxing district), ACRES, Account_Nu, Map_Number and the building fields (Building_N / Building_D, Year_Const, Area, ResidenceT, MobileHome, Commercial / Commerci_1, FarmBuildi, Structure, Exterior, Foundation) are not mapped; the layer has no fields naming other people (payers, previous owners, editors)."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6ac254afafa941c19fa4db7b13b94d21
+  summary: "Simpson County, Kentucky GIS ArcGIS Online organization (D3RgmiBYTvYcNK2j; hub sckygis.com, which also hosts the Simpson County PVA hub site), hosted feature service Parcel2026view (item 6ac254afafa941c19fa4db7b13b94d21, 'Update 06-03-2026'), public, query and extract, free, no login, token or fee. The simpsoncountyky.gov Planning and Zoning page embeds the 'ZONING MAP' web map (89e4a91a) whose 'Parcel' layer is this layer. No licenseInfo, accessInformation or description on the item and no copyrightText or description on the layer or service (read 2026-12-15); the web map's description is a disclaimer only (a working map, not for legal, analytical or decision-making use) and the hub's 'Terms of Use' link is an empty placeholder; no copying, redistribution or data-sale wording was found (research notes county_check37.md, entry 21213). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed; 2026-12-15); www.arcgis.com/robots.txt allows the item pages; simpsoncountyky.gov/robots.txt allows the planning page and www.sckygis.com/robots.txt was honored (Crawl-delay 60) in the research pass."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
