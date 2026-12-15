@@ -269,10 +269,10 @@ rules:
   - match: ["va.dpor.*", ca.dre.licensees]
     every_hours: 168
     mode: rebuild
-  # California CSLB License Master (updated daily on the portal): read weekly. The download
-  # stops after 150 s from some networks; the adapter then refuses the partial file
-  # (complete_rows), so a failed week keeps the last full load.
-  - match: [ca.cslb.license_master]
+  # California CSLB License Master and Personnel files (updated daily on the portal): read
+  # weekly. The downloads stop after 150 s from some networks; the adapter then refuses the
+  # partial file (complete_rows), so a failed week keeps the last full load.
+  - match: [ca.cslb.license_master, ca.cslb.personnel]
     every_hours: 168
     mode: rebuild
   # FMCSA Licensing and Insurance (Motus "All With History" datasets, refreshed daily):
