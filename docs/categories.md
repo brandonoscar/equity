@@ -7,7 +7,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 | # | Category | Fed | Sources | States | Rules | Rules over every roll |
 |---|---|---|---|---|---|---|
 | 1 | `money_judgments` Money judgments | yes | 54 | 13 | 3 | — |
-| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | parameter not set | 40 | 11 | 1 | — |
+| 2 | `dormant_mortgages` Lapsed or dormant mortgages (zombie seconds) | yes | 40 | 11 | 1 | — |
 | 3 | `deficiency_judgments` Deficiency judgments | yes | 7 | 2 | 2 | — |
 | 4 | `tax_liens` Tax liens | yes | 192 | 43 | 3 | — |
 | 5 | `tax_deeds` Tax deeds | yes | 41 | 18 | 1 | — |
@@ -27,9 +27,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 
 ## Gaps
 
-- `dormant_mortgages` (parameter not set): "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 - `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three products). Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
-- `overpaid_property_taxes.assessed_above_town_ratio` (parameter not set: min_gap_points)
 
 ## 1. Money judgments (`money_judgments`)
 
@@ -49,7 +47,7 @@ A recorded mortgage or deed of trust with no recorded release, older than the ow
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `open_mortgage_older_than` | open_mortgage_age | parameter not set: min_years | `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `de.sussex.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.indian_river.recorder_index`, `fl.martin.recorder_index`, `fl.putnam.or`, `fl.santa_rosa.recorder_index`, `fl.wakulla.recorder_index`, `il.cook.recorder_foreclosures_2011` and 28 more | CA, DE, FL, IL, MS, NY, OH, PA, SC, TX, UT |
+| `open_mortgage_older_than` | open_mortgage_age | ok | `ca.orange.recorder_index`, `ca.san_mateo.recorder_index`, `de.sussex.recorder_index`, `fl.duval.recorder_index`, `fl.hernando.or`, `fl.hillsborough.or`, `fl.indian_river.recorder_index`, `fl.martin.recorder_index`, `fl.putnam.or`, `fl.santa_rosa.recorder_index`, `fl.wakulla.recorder_index`, `il.cook.recorder_foreclosures_2011` and 28 more | CA, DE, FL, IL, MS, NY, OH, PA, SC, TX, UT |
 
 "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
 
@@ -113,7 +111,7 @@ A parcel whose assessment was reduced on appeal, that has an open tax certiorari
 | `assessment_reduction_granted` | source_records | ok | `il.cook.assessor_appeals`, `il.cook.bor_appeal_decisions`, `ny.nyc.tax_commission_actions`, `oh.clermont.bor_appeals` | IL, NY, OH |
 | `tax_certiorari_petition_open` | source_records | ok | `ny.nyc.article7_petitions` | NY |
 | `property_tax_refund_issued` | source_records | ok | `ny.nyc.dof_property_tax_refunds` | NY |
-| `assessed_above_town_ratio` | assessment_ratio | parameter not set: min_gap_points | `ct.opm.equalized_grand_list`, `ny.orpts.equalization_rates`, `ny.orpts.residential_assessment_ratios` | CT, NY |
+| `assessed_above_town_ratio` | assessment_ratio | ok | `ct.opm.equalized_grand_list`, `ny.orpts.equalization_rates`, `ny.orpts.residential_assessment_ratios` | CT, NY |
 
 Every hit is a LEAD, NOT PROOF OF A REFUND OWED. A reduction on appeal (NYC Tax Commission, Cook Board of Review and Assessor, Clermont Board of Revision) usually means a refund or credit when the bill was already paid, but no source says whether one was issued or is still owed. An open Article 7 petition is a pending claim that may fail. A NYC DOF refund row is a refund already paid out (its amount): a sign the lot was overpaid, not money still owed. The Cook Assessor and Clermont appeal lists and the NYC refund list name the parcel but no owner (the hit has no name), and the Cook Board of Review appellant is not always the owner: the owner of record is the roll's, shown by --parcel. Whether a refund is owed (and for which years) is a legal question the records do not answer.
 
@@ -191,7 +189,7 @@ A judgment past its confirmed time limit in a state whose confirmed rule allows 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `expired_in_renewable_state` | gate_block | ok | — | CA, FL, GA, IL, MI, NY, OH, PA, TX |
+| `expired_in_renewable_state` | gate_block | ok | — | CA, FL, GA, IA, IL, MI, NY, OH, PA, TX, UT |
 | `renewal_seen` | gate_block | ok | — | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
 
 States whose config/sol.yaml renewable is null are not selected by expired_in_renewable_state (TODO(Brandon) per state). Whether a lapsed lien can still be revived is a legal question; the rule lists the dates and the state's confirmed rule only.
