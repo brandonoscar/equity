@@ -28,8 +28,10 @@ Per judgment (one row per matched parcel, or one row with no parcel):
                 owned_parcels counted, since a name that common says nothing.
   state         the source's state; a federal source's from its court id (us.nysd -> NY)
   money         as judgments_ranked: senior open mortgages, deeds of trust and debts recorded on
-                the parcel before the judgment's date, and equity behind it and recoverable only
-                where the county's mortgages are in the index (recorder_counties)
+                the parcel before the judgment's date, and delinquent property tax listings
+                (kind delinquent_property_tax, amount unknown), each item labelled by kind;
+                equity behind it and recoverable only where the county's mortgages are in the
+                index (recorder_counties) and every amount ahead is known
 """
 
 from __future__ import annotations
@@ -160,25 +162,34 @@ WITH cred AS (
            NULL, NULL, NULL, NULL, max(m.owned_parcels)
     FROM _cj_debtors d LEFT JOIN _cj_match m USING (source_id, case_uid, party_id)
     GROUP BY ALL HAVING max(m.owned_parcels) IS NULL OR max(m.owned_parcels) > $max_parcels
-), senior AS (
-    SELECT r.source_id, r.case_uid, r.parcel_uid,
-           list({'ref': i.source_id || ':' || i.instrument_uid, 'doc_type': i.doc_type,
-                 'recorded_on': i.recorded_on, 'amount': i.amount}
-                ORDER BY i.recorded_on, i.instrument_uid) AS items,
-           sum(i.amount) AS known, count(*) FILTER (WHERE i.amount IS NULL) AS unknown
+), senior_rows AS (  -- as judgments_ranked (search_index.SENIOR_ITEMS_SQL): each line by kind
+    SELECT r.source_id, r.case_uid, r.parcel_uid, m.source_id || ':' || m.instrument_uid AS ref,
+           __SENIOR_KIND__ AS kind, m.doc_type, m.recorded_on,
+           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw, m.amount
     FROM (SELECT DISTINCT source_id, case_uid, parcel_uid FROM rows
           WHERE parcel_uid IS NOT NULL) r
     JOIN _cj cj USING (source_id, case_uid)
     JOIN instrument_parcels x ON x.parcel_uid = r.parcel_uid
-    JOIN instruments i ON i.source_id = x.source_id AND i.instrument_uid = x.instrument_uid
-    WHERE ((i.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
-            AND i.recorded_on <= cj.entered_on) OR i.doc_type = 'TAX_LIEN_STATE')
-      AND i.source_id NOT IN (SELECT source_id FROM restricted_sources)
-      AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = i.source_id
-                      AND f.to_uid = i.instrument_uid
+    JOIN instruments m ON m.source_id = x.source_id AND m.instrument_uid = x.instrument_uid
+    WHERE ((m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST', __DEBT__)
+            AND m.recorded_on <= cj.entered_on) OR m.doc_type = 'TAX_LIEN_STATE')
+      AND m.source_id NOT IN (SELECT source_id FROM restricted_sources)
+      AND NOT EXISTS (SELECT 1 FROM instrument_refs f WHERE f.source_id = m.source_id
+                      AND f.to_uid = m.instrument_uid
                       AND f.ref_type IN ('releases', 'satisfies_judgment'))
-      AND coalesce(i.doc_type_raw, '') NOT LIKE '%(satisfied)'
-    GROUP BY ALL
+      AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'
+    UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
+    SELECT DISTINCT r.source_id, r.case_uid, r.parcel_uid, t.source_id || ':' || t.certificate_no,
+           'delinquent_property_tax', CAST(NULL AS VARCHAR), CAST(NULL AS DATE), t.observed_on,
+           t.status_raw, CAST(NULL AS DOUBLE)
+    FROM (SELECT DISTINCT source_id, case_uid, parcel_uid FROM rows
+          WHERE parcel_uid IS NOT NULL) r
+    JOIN tax_delinquencies t ON t.parcel_uid = r.parcel_uid
+    WHERE t.source_id NOT IN (SELECT source_id FROM restricted_sources)
+), senior AS (
+    SELECT source_id, case_uid, parcel_uid, __SENIOR_ITEMS__ AS items,
+           sum(amount) AS known, count(*) FILTER (WHERE amount IS NULL) AS unknown
+    FROM senior_rows GROUP BY ALL
 ), pv AS (
     SELECT parcel_uid,
            arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value,
@@ -282,7 +293,13 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     """(Re)build court_judgments. Needs a writable connection, _j_sol (search_index
     store_judgments sets it; this sets it too) and recorder_counties. Returns rows stored."""
     from equity.geo import counties
-    from equity.search_index import DEBT_TYPES, GOVERNMENT, _sol_years
+    from equity.search_index import (
+        DEBT_TYPES,
+        GOVERNMENT,
+        SENIOR_ITEMS_SQL,
+        SENIOR_KIND_SQL,
+        _sol_years,
+    )
 
     srcs = _sources(con)
     con.execute("CREATE OR REPLACE TEMP TABLE _cj_src (source_id VARCHAR, county_fips VARCHAR)")
@@ -301,6 +318,8 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     log("court judgments: matched to owners")
     debt = ", ".join(f"'{t}'" for t in DEBT_TYPES)
     con.execute(_STORE.replace("__DEBT__", debt).replace("$max_parcels", str(MAX_PARCELS))
+                .replace("__SENIOR_KIND__", SENIOR_KIND_SQL)
+                .replace("__SENIOR_ITEMS__", SENIOR_ITEMS_SQL)
                 .replace("$gov", "'" + GOVERNMENT.replace("'", "''") + "'"))  # fmt: skip
     row = con.execute("SELECT count(*) FROM court_judgments").fetchone()
     return int(row[0]) if row else 0
