@@ -464,7 +464,7 @@ HOSTED_FAMILIES = ("equity.adapters.deeds.DeedAdapter", "equity.adapters.license
 # files), voter files (use limits: the owner decides per state).
 HOSTED_FEDERAL = ("us.eia.form860", "us.treasury.qoz_2027", "us.sba.7a_504_loans",
                   "us.sba.ppp_loans", "us.dol.msha_mines", "us.dol.msha_assessed_penalties",
-                  "us.hhs_oig.leie",
+                  "us.hhs_oig.leie", "us.epa.echo.administrative_orders",
                   "us.cms.opt_out_affidavits", "us.cms.revoked_providers", "us.cms.nppes",
                   "us.cms.open_payments", "us.fdic.institutions", "us.fdic.locations",
                   "us.ncua.credit_unions", "us.treasury.ofac_sdn", "us.treasury.ofac_consolidated",

@@ -327,6 +327,16 @@ rules:
     every_hours: 24
     mode: listing
     listing_table: instrument
+  # Environmental liens and orders (P36). EPA's ICIS-FE&C case download is rebuilt weekly
+  # (Last-Modified 2026-12-12), so its administrative penalty orders are checked weekly. The
+  # Iowa DNR UST Fund lien list is a three-row PDF updated a few times a year ('Updated
+  # 10/23/2026'): monthly. Listed before the generic weekly "*liens" rule.
+  - match: [us.epa.echo.administrative_orders]
+    every_hours: 168
+    mode: rebuild
+  - match: [ia.dnr.ust_liens]
+    every_hours: 720
+    mode: rebuild
   # Lists that change weekly or slower: delinquent taxes, warrants, liens, judgments, orders,
   # and the Cook County Medical Examiner death lists.
   - match: ["*delinquent*", "*tax_*", "*warrants", "*liens", "*judgments", "*.top*",
