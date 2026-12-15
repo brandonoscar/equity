@@ -1255,3 +1255,13 @@ def test_judgment_creditor_government_pattern() -> None:
 
     assert gov("Harris County taxing units") and gov("COUNTY OF TESTVILLE")
     assert not gov("TESTOWNER CREDIT LLC") and not gov("STATE FARM TESTOWNER")
+
+
+def test_extract_fetches_every_indexed_column() -> None:
+    """A parallel build indexes local copies holding only NEEDED's columns: a lake column the
+    index reads but extract does not copy would load as NULL from every remote source."""
+    import equity.search_index as si
+
+    for table, (lake, cols, _) in si.INDEXED.items():
+        read = {v for v in cols.values() if v.isidentifier()}
+        assert read <= si.NEEDED.get(lake, set()), (table, sorted(read - si.NEEDED[lake]))
