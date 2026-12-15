@@ -14,6 +14,7 @@ import yaml
 
 from equity.adapters.base import Fetched, FetchRequest
 from equity.adapters.state_parcels import (
+    COUNTIES_DIR,
     STATES_DIR,
     StateConfigError,
     adapter_for,
@@ -222,6 +223,34 @@ def test_maryland_owner_occupancy_code_is_the_homestead_flag() -> None:
     rows = [{**r, "OOI": c} for r, c in zip(base, ["H", "D", "N", None, "X"], strict=False)]
     flags = [r["homestead"] for t, r in _rows(cls, rows) if t == "parcel_assessment"]
     assert flags == [True, True, False, None, None]
+
+
+def test_positive_amount_is_a_yes_and_zero_is_unknown(tmp_path: Path) -> None:
+    # An exemption only some owner-occupants qualify for: 0 or blank says nothing.
+    fields = {"parcel_id": "PID", "total_value": "TV", "tax_year": {"const": 2026},
+              "homestead": {"positive": "HX"}}  # fmt: skip
+    cls = adapter_for(load_config(_cfg(tmp_path, fields=fields)))
+    assert "HX" in cls.fields
+    amounts = [29000, "1,250.50", 0, "0.00", None, "n/a", -5]
+    out = _rows(cls, [{"OID": i, "PID": str(i), "CO": "061", "TV": 5, "HX": hx}
+                      for i, hx in enumerate(amounts, 1)])  # fmt: skip
+    flags = [r["homestead"] for t, r in out if t == "parcel_assessment"]
+    assert flags == [True, True, None, None, None, None, None]
+
+
+def test_holmes_ohio_homestead_exemption_amount_is_the_homestead_flag() -> None:
+    # ORC 323.152(A) homestead exemption (65 or older, disabled, surviving spouse): above 0 is
+    # a yes; 0 stays unknown because most owner-occupants do not qualify.
+    cls = adapter_for(load_config(COUNTIES_DIR / "39075.yaml"))
+    assert "Homestead_Exempt_100" in cls.fields
+    base = json.loads((FIX / cls.source_id / "limit-25_sample-1.json").read_text())["attributes"]
+    rows = [{**r, "Homestead_Exempt_100": x}
+            for r, x in zip(base, [29000, 58000, 0, None], strict=False)]  # fmt: skip
+    expected = {f"39075-{r['Parcel_Number']}": x for r, x in
+                zip(rows, [True, True, None, None], strict=True)}  # fmt: skip
+    flags = {r["parcel_uid"]: r["homestead"] for t, r in _rows(cls, rows)
+             if t == "parcel_assessment"}  # fmt: skip
+    assert flags == expected
 
 
 # --- every real state config ------------------------------------------------------------

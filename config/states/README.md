@@ -49,7 +49,9 @@ homestead:
 
 Cite the code table in a comment. A listed code in any of the columns gives its value; codes
 that disagree across columns give unknown. `{present: field}` is the looser form: any code at
-all is a yes.
+all is a yes. A plain amount field reads above 0 as yes and 0 as no; use
+`{positive: field}` when only some owner-occupants can get the exemption (Ohio's homestead
+exemption is for owners 65 or older, disabled owners and surviving spouses), so 0 stays unknown.
 
 Rules: free sources only. Record what the value fields mean in `value_basis` (source semantics,
 not legal conclusions). Owner-name and mailing-address fields are pseudonymized automatically

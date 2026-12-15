@@ -18,6 +18,8 @@ Config keys (see config/states/README.md):
            date (tax_year = that date's year, valid_from = that date, never a guessed Jan 1);
            or {present: field} ('Y' when the field holds any code, else unknown: an exemption
            code column that is blank for everyone who has none)
+           or {positive: field} ('Y' when the amount is above 0, else unknown: an exemption
+           only some owner-occupants can get, so a 0 says nothing about occupancy)
            or {lookup: [fields], codes: {code: value}} (the publisher's code table: a listed
            code in any of the fields gives its value; an unlisted or blank code gives nothing,
            and listed codes that disagree across the fields give nothing)
@@ -309,6 +311,8 @@ class StateConfig:
                   if isinstance(v, dict) and "present" in v}  # fmt: skip
         names |= {str(x) for v in self.fields.values()
                   if isinstance(v, dict) and "lookup" in v for x in v["lookup"]}  # fmt: skip
+        names |= {str(v["positive"]) for v in self.fields.values()
+                  if isinstance(v, dict) and "positive" in v}  # fmt: skip
         names |= {str(v[k]) for v in self.fields.values() if isinstance(v, dict)
                   for k in ("date_of", "mmddyy") if k in v}  # fmt: skip
         for i in range(self.layer_count):
@@ -786,6 +790,12 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             # An exemption code column (e.g. Pierce's senior exemption 'SA'): any code means
             # yes; a blank means only that no code is on file, so it stays unknown.
             return "Y" if _text(attrs.get(str(spec["present"]))) else None
+        if isinstance(spec, dict) and "positive" in spec:
+            # An exemption amount that only some owner-occupants qualify for (Ohio's homestead
+            # exemption: 65 or older, disabled, surviving spouse): above 0 is a yes, while 0
+            # says nothing about whether the owner lives there.
+            amount = _money(attrs.get(str(spec["positive"])))
+            return "Y" if amount is not None and float(amount) > 0 else None
         if isinstance(spec, dict) and "lookup" in spec:
             # The publisher's code table (NY's STAR exemption codes in ten exemption columns,
             # Maryland's owner-occupancy code): only listed codes say anything.
