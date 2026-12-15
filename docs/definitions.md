@@ -91,6 +91,7 @@ life under the cited, owner-approved state rule. Empty when no rule is loaded.
 | `rejected` | a person or rule decided the records are different parties |
 Each decision stores which fields agreed (`evidence`) and who or what decided.
 A run writes one decision per match (`equity.matching.decisions`): a rule's `auto` is `confirmed`, its `review` is `likely`; no rule writes `possible` or `rejected`. `match_decision_log.parquet` keeps every run's decisions append-only: a rule decision a later run no longer makes gets `superseded_at`, and a person's decision is never superseded by a rule.
+A person's decision (`equity.match_review`, docs/search.md "Match review") is appended to the same log with `decided_by` (the `--by` given), `decided_at` (the clock, UTC) and `reason`, at any of the four levels; a person's later row on the same pair supersedes the earlier one, and an undo row (`evidence.action` `undo`, `evidence.undoes` the withdrawn id) takes one back. No row is changed after it is written. The count of same-name parties shown beside a pair is display only: it never changes a grade or a level.
 
 ### Other stored categories
 | Column | Definition |
