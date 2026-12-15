@@ -939,9 +939,9 @@ def test_every_derived_fact_row(lake: Path, tmp_path: Path, config: None) -> Non
     meta = con.execute(f"SELECT count(DISTINCT row_id), count(*), min(as_of), max(as_of), "
                        f"count(DISTINCT run_id), min(rule_version) FROM {path}"
                        ).fetchone()  # fmt: skip
-    assert meta == (len(expected), len(expected), AS_OF, AS_OF, 1, "1")
+    assert meta == (len(expected), len(expected), AS_OF, AS_OF, 1, derived_facts.RULE_VERSION)
     run_ids = con.execute(f"SELECT DISTINCT run_id FROM {path}").fetchall()
-    assert run_ids[0][0].startswith("derived_facts@1:2021-06-30:")
+    assert run_ids[0][0].startswith(f"derived_facts@{derived_facts.RULE_VERSION}:2021-06-30:")
     facts = result["derived_facts"]
     assert isinstance(facts, dict)
     assert facts["derived_facts_by_fact"]["lien_age_days"] == 8
@@ -1033,6 +1033,188 @@ def test_the_repos_classifications_load() -> None:
                        ("R0", False), ("K1", False), ("O4", False)):  # fmt: skip
         row = con.execute("SELECT regexp_full_match(?, ?)", [code, nyc]).fetchone()
         assert row is not None and row[0] is want, code
+
+
+# Codes as each source prints them -> (residential, manufactured home); None = a code the
+# source's table does not define (unknown, no parcel_land_use row).
+LAND_USE_CASES: dict[str, list[tuple[str, tuple[bool, bool] | None]]] = {
+    "oh.franklin.parcels": [("510", (True, False)), ("511", (True, False)),
+                            ("520", (True, False)), ("550", (True, False)),
+                            ("560", (True, True)), ("402", (True, False)),
+                            ("500", (False, False)), ("599", (False, False)),
+                            ("101", (False, False)), ("540", None), ("580", None),
+                            ("640", None), ("710", None), ("999", None)],
+    "oh.statewide.parcels": [("510: Res-Single Family", (True, False)),
+                             ("560: Res-Mobile Home", (True, True)),
+                             ("500: Res-Vacant Land", (False, False)), ("999", None)],
+    "oh.cuyahoga.parcels": [("5100", (True, False)), ("5600", (True, True)),
+                            ("5000", (False, False))],
+    "in.marion.parcels": [("510", (True, False)), ("541", (True, True)),
+                          ("591", (True, True)), ("141", (True, True)), ("403", (True, False)),
+                          ("415", (False, False)), ("557", (False, False)),
+                          ("599", (False, False)), ("560", None), ("999", None)],
+    "fl.statewide.parcels": [("001", (True, False)), ("002", (True, True)),
+                             ("004", (True, False)), ("008", (True, False)),
+                             ("000", (False, False)), ("007", (False, False)),
+                             ("041", (False, False)), ("009", None)],
+    "tx.statewide.parcels": [("A1", (True, False)), ("A2P", (True, False)),
+                             ("B1", (True, False)), ("M1", (True, True)),
+                             ("C1", (False, False)), ("D2", (False, False)),
+                             ("F1", (False, False)), ("E", None), ("E1", None),
+                             ("C3", None)],
+    "nj.statewide.parcels": [("2", (True, False)), ("4C", (True, False)),
+                             ("1", (False, False)), ("15A", (False, False)), ("9", None)],
+    "wa.pierce.parcels": [("1101", (True, False)), ("1201", (True, False)),
+                          ("1400", (True, False)), ("1500", (False, False)),
+                          ("1600", (False, False)), ("9100", (False, False)),
+                          ("1800", None)],
+    "ma.statewide.parcels": [("101", (True, False)), ("1010", (True, False)),
+                             ("103", (True, True)), ("112", (True, False)),
+                             ("106", (False, False)), ("130", None), ("013", None)],
+    "mi.wayne.parcels": [("401", (True, False)), ("407", (True, False)),
+                         ("402", (False, False)), ("201", (False, False)),
+                         ("403", None)],
+    "ny.statewide.parcels": [("210", (True, False)), ("270", (True, True)),
+                             ("271", (True, True)), ("311", (False, False))],
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("source", sorted(LAND_USE_CASES))
+def test_land_use_code_tables(source: str) -> None:
+    table = derived_facts.land_use_tables()[source]
+    assert table.table and table.table.startswith("https://")
+    con = duckdb.connect()
+
+    def full(pattern: str | None, code: str) -> bool:
+        if pattern is None:
+            return False
+        row = con.execute("SELECT regexp_full_match(?, ?)", [code, pattern]).fetchone()
+        return bool(row and row[0])
+
+    for code, want in LAND_USE_CASES[source]:
+        if want is None:
+            assert table.published is not None and not full(table.published, code), code
+            continue
+        assert table.published is None or full(table.published, code), code
+        got = (full(table.residential, code), full(table.manufactured_home, code))
+        assert got == want, code
+
+
+def test_every_land_use_table_is_well_formed() -> None:
+    tables = derived_facts.land_use_tables()
+    con = duckdb.connect()
+    for source, t in tables.items():
+        for pattern in (t.residential, t.manufactured_home, t.published):
+            if pattern is not None:  # RE2 accepts it
+                con.execute("SELECT regexp_full_match('x', ?)", [pattern]).fetchone()
+        assert t.table is not None or source.startswith("ny.nyc."), source
+    # Every state with a published table is listed by its owner sources.
+    states = {s.split(".")[0] for s in tables}
+    assert states >= {"ny", "oh", "in", "fl", "tx", "nj", "wa", "ma", "mi"}
+
+
+@pytest.mark.parametrize(("entry", "error"), [
+    ({"residential": "1"}, "needs residential and table"),
+    ({"table": "https://x"}, "needs residential and table"),
+    ({"residential": "1", "table": "https://x", "homestead": "Y"}, "unknown keys"),
+    (["1"], "pattern or a mapping"),
+])  # fmt: skip
+def test_land_use_entries_are_checked(tmp_path: Path, entry: Any, error: str) -> None:
+    import yaml
+
+    (tmp_path / "derived_facts.yaml").write_text(
+        yaml.safe_dump({"residential_land_use": {"zz.parcels": entry}}), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match=error):
+        derived_facts.land_use_tables(tmp_path)
+
+
+def test_parcel_land_use_reads_the_code_table(lake: Path, tmp_path: Path, config: None,
+                                              monkeypatch: pytest.MonkeyPatch) -> None:  # fmt: skip
+    url = "https://example.test/codes"
+    table = derived_facts.LandUseTable("2[0-9]{2}", manufactured_home="220",
+                                       published="2[0-9]{2}|411", table=url)  # fmt: skip
+    monkeypatch.setattr(derived_facts, "land_use_tables",
+                        lambda config_dir=None: {"zz.parcels": table})  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT * FROM '{out.as_posix()}/parcel_land_use.parquet' ORDER BY ALL")
+        .fetchall()
+    )
+    # 36061-4's 464 is not in the table: unknown, no row. 36061-5's 220 is the table's
+    # manufactured-home code; no other code is flagged either way (null, never no).
+    assert got == [("36047-3", "zz.parcels", "411", False, None, url),
+                   ("36061-1", "zz.parcels", "210", True, None, url),
+                   ("36061-2", "zz.parcels", "210", True, None, url),
+                   ("36061-5", "zz.parcels", "220", True, True, url)]  # fmt: skip
+    # ACME's only parcel has no known land use, so it has no residential count at all.
+    facts = _facts(out)
+    assert not [f for f in facts if f[0] == "residential_parcels_owned" and f[2] == "d2"]
+
+
+def test_homestead_assumed_residential(tmp_path: Path) -> None:
+    folder = tmp_path / "derived" / "zz"
+    folder.mkdir(parents=True)
+    con = duckdb.connect()
+
+    def table(name: str, sql: str) -> None:
+        con.execute(f"COPY ({sql}) TO '{(folder / (name + '.parquet')).as_posix()}' "
+                    "(FORMAT PARQUET)")  # fmt: skip
+
+    # TESTOWNER parcels: L1 a residence mailed at its situs with no homestead value; L2 the
+    # same but the roll says homestead no; L3 mailed elsewhere; L4 not residential; L5 a
+    # manufactured home owned through a debt naming a company too; L6 a manufactured home.
+    table(
+        "parcel_land_use",
+        """SELECT * FROM (VALUES
+        ('L1', 'zz.parcels', '510', true, NULL::BOOLEAN, 'u'),
+        ('L2', 'zz.parcels', '510', true, NULL, 'u'),
+        ('L3', 'zz.parcels', '510', true, NULL, 'u'),
+        ('L4', 'zz.parcels', '400', false, NULL, 'u'),
+        ('L5', 'zz.parcels', '560', true, true, 'u'),
+        ('L6', 'zz.parcels', '560', true, true, 'u'),
+        ('L6', 'zz.other', '599', false, NULL, 'v'))
+        t(parcel_uid, source_id, land_use_code, residential, manufactured_home, code_table)""",
+    )
+    table(
+        "derived_fact",
+        """SELECT * FROM (VALUES
+        ('homestead_exemption_on_parcel', 'parcel', 'L2', false),
+        ('owner_mailing_address_is_situs', 'parcel', 'L1', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L2', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L3', false),
+        ('owner_mailing_address_is_situs', 'parcel', 'L4', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L5', true),
+        ('owner_mailing_address_is_situs', 'parcel', 'L6', true))
+        t(fact, subject_kind, subject_id, value_bool)""",
+    )
+    table(
+        "matches",
+        """SELECT * FROM (VALUES
+        ('d1', 'i1', 'L1', 'auto'), ('d1', 'i1', 'L2', 'auto'), ('d1', 'i1', 'L3', 'auto'),
+        ('d1', 'i1', 'L4', 'auto'), ('d2', 'i2', 'L5', 'auto'), ('d3', 'i3', 'L6', 'auto'),
+        ('d3', 'i3', 'L1', 'review'))
+        t(debtor_party_id, instrument_uid, parcel_uid, decision)""",
+    )
+    table(
+        "claims",
+        """SELECT * FROM (VALUES
+        ('i1', ['person']), ('i2', ['org', 'person']), ('i3', ['person']))
+        t(claim_uid, debtor_party_kinds)""",
+    )
+    table(
+        "person_of",
+        """SELECT * FROM (VALUES ('d1', 'P1'), ('d2', 'P2'), ('d3', 'P3'))
+        t(party_id, person_id)""",
+    )
+    res = searches.run_search(_search("homestead_assumed_residential"), "zz", tmp_path / "derived")
+    assert res == {"search": "homestead_assumed_residential", "run": "ZZ", "rows": 2}
+    got = con.execute(f"SELECT * FROM '{(folder / 'searches').as_posix()}/"
+                      "homestead_assumed_residential.parquet'").fetchall()  # fmt: skip
+    assert got == [("P1", "L1", "zz.parcels 510", False),
+                   ("P3", "L6", "zz.other 599 | zz.parcels 560", True)]  # fmt: skip
 
 
 def test_not_yet_names_only_defined_facts() -> None:
@@ -1231,6 +1413,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
         "expired_not_released": 0,
         "holder_not_active": 1,
+        "homestead_assumed_residential": 0,  # 36061-1, mailed at its situs, has a homestead
         "insider_lender": 2,
         "lapsed_ucc_filings": 0,  # no UCC filing in this lake
         "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings

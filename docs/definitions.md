@@ -459,7 +459,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 ### People and companies
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
-| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in) |
+| `residential_parcels_owned` | entity | number | parcels with a residential land use linked to the entity at `confirmed` level (directly or through companies it holds a registry role in); residential is the publisher's code read with its code table (`config/derived_facts.yaml` `residential_land_use`, each parcel's reading in the run's `parcel_land_use.parquet`, manufactured homes flagged where the table defines them); a code the table does not define is unknown and not counted |
 | `homestead_exemption_parcels` | entity | number | of those, parcels with a homestead exemption on the tax record |
 | `counties_with_parcels` | entity | number | distinct counties of those parcels |
 | `counties_with_judgment_recorded` | entity | number | distinct counties where a judgment against the entity is recorded (people with a judgment from a source that loads land-record filings, or with a judgment recorded through a case link, `instrument_case`) |
@@ -606,7 +606,8 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Lien that may have survived a sale | `lien_recorded_during_debtor_ownership` and `deed_out_days_after_lien > 0` and not `release_after_deed_out` |
 | Property where the judgment isn't recorded | `judgment_recorded_in_parcel_county = false` on a `confirmed` parcel (`judgment_not_recorded_where_owned`) |
 | Transfer to a related party | `deed_days_after_suit_filed` between −365 and 365, and (`grantee_shares_mailing_address` or `grantor_holds_grantee_registry_role` or `deed_consideration < X`) |
-| More than one home | `residential_parcels_owned > 1` |
+| More than one home | `residential_parcels_owned > 1` (`more_than_one_home`; residential land use read per owner source from its publisher's code table, `config/derived_facts.yaml` `residential_land_use`: NY, OH, IN, FL, TX, NJ, WA, MA, MI) |
+| Homestead assumed, residential | a residential parcel (`parcel_land_use`) with no `homestead_exemption_on_parcel` value at all, `owner_mailing_address_is_situs` yes, tied by an auto match to a debt whose debtors of record are people only; manufactured homes shown (`homestead_assumed_residential`; the assumption is the search's, nothing is stored) |
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
