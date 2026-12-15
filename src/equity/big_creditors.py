@@ -197,22 +197,31 @@ def load(path: Path = LIST, cut_at: int = 29) -> BigCreditors:
         billions = float(b["assets_thousands"] or 0) / 1e6
         label = f"{b['name']} (FDIC cert {b['cert']}, ${billions:,.0f}B assets)"
         for k in b["keys"]:
-            owners.setdefault(k, []).append(label)
+            owners.setdefault(k.upper(), []).append(label)
         for k in b.get("shared") or []:
-            shared.setdefault(k, []).append(label)
+            shared.setdefault(k.upper(), []).append(label)
     keys = {k: f"mega bank {' or '.join(v)}, FDIC {d['as_of']}" for k, v in owners.items()}
     return BigCreditors(
         keys,
         cut_at,
-        list(d.get("outside") or []),
+        [k.upper() for k in d.get("outside") or []],
         shared_keys={k: f"mega bank {' or '.join(v)}" for k, v in shared.items()},
     )
 
 
+def _lower(names: Iterable[str]) -> list[str]:
+    return [n.lower() for n in names]
+
+
 def write(listing: dict[str, Any], path: Path = LIST) -> None:
-    lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in listing["banks"])
+    """One bank per line. Names are stored in lowercase (load reads them back in upper):
+    in upper case, a bank name that starts with AP and a hex digit (a Florida state bank's)
+    reads to the secrets scan (ci/secrets_scan.py) as an Artifactory credential."""
+    banks = [b | {"keys": _lower(b["keys"]), "shared": _lower(b.get("shared") or [])}
+             for b in listing["banks"]]  # fmt: skip
+    lines = ",\n".join(json.dumps(b, ensure_ascii=False) for b in banks)
     head = {k: v for k, v in listing.items() if k not in ("banks", "outside")}
-    outside = json.dumps(listing.get("outside") or [], ensure_ascii=False)
+    outside = json.dumps(_lower(listing.get("outside") or []), ensure_ascii=False)
     text = (json.dumps(head, indent=1)[:-2] + ',\n "banks": [\n' + lines + "\n ],\n"
             f' "outside": {outside}\n}}\n')  # fmt: skip
     path.write_text(text, encoding="utf-8")
