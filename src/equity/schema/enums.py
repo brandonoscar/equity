@@ -24,6 +24,11 @@ JUDGMENT_EVENTS: tuple[str, ...] = (
     "satisfied", "vacated", "execution_issued",
 )  # fmt: skip
 
+# tax_sale_event.event (V0006): a parcel's stages in the tax-sale process, as a list prints them.
+TAX_SALE_EVENTS: tuple[str, ...] = (
+    "listed_delinquent", "certified_to_auditor", "sold", "redeemed", "deed_issued",
+    "status_reported",
+)  # fmt: skip
 
 # parcel_geometry.location_method (V0037); docs/definitions.md defines each.
 LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source_point")

@@ -28,6 +28,14 @@ parties:
     const: Broward County Tax Collector
 parcel: {kind: pin, field: PARCELNO, county_fips: "12011"}   # = fl.statewide.parcels PARCEL_ID
 extra_pii: [Billing_Address, Property_Address]
+# Stages, as the layer shows them when read (no sale or deed date is printed): the certificate
+# with its Cert_Status (Issued, Redeemed) and, where Deed_Status names one, the tax deed
+# application status (Applied, Certified).
+tax_sale_events:
+  - {stage: certificate_sale, date: listed, tax_year: Tax_Yr, amount: Balance_Amount,
+     status: Cert_Status}
+  - {stage: deed_application, date: listed, tax_year: Tax_Yr, status: Deed_Status,
+     when: {Deed_Status: "(?!-- None --).+"}}
 terms:
   url: https://services5.arcgis.com/OesGQ9lCC4iHd7Hh/arcgis/rest/services/Unpaid_Tax_Delinquency/FeatureServer/0
   summary: "Public ArcGIS Online layer on a personal (non-county) account; free, no login, no license stated. Low-trust copy."

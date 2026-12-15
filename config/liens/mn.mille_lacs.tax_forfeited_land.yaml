@@ -19,6 +19,11 @@ doc_type_raw: Mille Lacs County tax-forfeited land for sale
 parties:
   - {role: creditor, const: State of Minnesota (Mille Lacs County tax-forfeited land)}
 parcel: {kind: pin, field: PID, county_fips: "27095"}   # = mn.statewide.parcels county_pin
+# Stages: forfeited to the State on its printed FORFEIT_DATE, and offered for sale while SALEABLE
+# is Yes, as the layer shows it when read.
+tax_sale_events:
+  - {stage: forfeited, date: FORFEIT_DATE}
+  - {stage: offered, date: listed, status: SALE_TYPE, when: {SALEABLE: "Yes"}}
 terms:
   url: https://www.arcgis.com/home/item.html?id=7051d7e5dfe74804be53ac2ea91de60e
   summary: "Mille Lacs County MN Environmental Services (owner EnvSvcs_MILLELACS) public ArcGIS Online layer, free, no login; no licenseInfo or use restriction on the item (read 2026-11-25). services6.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."
