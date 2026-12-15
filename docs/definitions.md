@@ -618,6 +618,45 @@ every same-name link is a lead, never proof. An alias in a caption ("AKA") is no
 Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
 `derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
 
+### Docket events (search index `docket_events`; `clock_event`, `judgment_event`, `judgment_detail`)
+A docket entry is classified only by what its text prints, by the keyword table of its court's
+config (`docket_events` in `config/courts_state/<court>.yaml`, read by `equity.docket_events`,
+rule version 1): within a family the first matching rule wins, a family's `exclude` keeps
+requests, responses and (where set) denials out of it, and an entry no rule takes is a docket
+entry only. No event is ever read from the absence of an entry. Tables exist for the courts
+whose dockets are loaded with text: `fl.citrus.civil` (every family) and
+`fl.hillsborough.garnishment` (writs of garnishment filed and issued). The loaded TX and IN
+court sources write no docket entries (Harris District and JP extracts carry the case's
+disposition and an undated status; the Hamilton judgment books carry judgments only), so they
+have no table. Stored by `compact` and `pull` in the search index table `docket_events` (one row
+per entry and family: `family`, `event`, `judgment_event`, `judgments_before` = the case's
+judgments in the index entered on or before the entry, `config`, `rule_version`, `text`) and
+shown by `--show` as `docket_events`.
+| Family | Event | The entry prints |
+|---|---|---|
+| clock | `clock_event.event` values | a suggestion or notice of bankruptcy (`bankruptcy_stay_began`), relief from or lifting of a stay (`stay_lifted`), a notice of appeal (`appeal_filed`), an order staying execution (`enforcement_stayed`); an appellate decision (family appeal) is also `appeal_decided`. Fl.citrus.civil writes them as `clock_event` rows of each judgment of the case entered on or before the entry |
+| enforcement | `execution_writ` | a writ of execution (alias, pluries), with no word that it issued |
+| | `execution_writ_issued` | a writ of execution issued; fl.citrus.civil also writes `judgment_event` `execution_issued` for the case's only judgment entered on or before it |
+| | `execution_returned` | a return of a writ of execution, outcome not printed |
+| | `execution_returned_unsatisfied` | an execution entry that says unsatisfied, nulla bona or no property found |
+| | `execution_returned_satisfied` | a return of execution that says satisfied or paid in full |
+| | `execution_satisfied` | a satisfaction of a writ of execution |
+| | `levy` | a (sheriff's) notice of levy |
+| | `garnishment_writ`, `garnishment_writ_filed`, `garnishment_writ_issued` | a writ of (continuing) garnishment; filed or issued when the entry says so (a prejudgment writ and a motion for a writ are not taken) |
+| | `garnishment_answer` | the garnishee's answer to the writ |
+| | `garnishment_answer_nothing_held` | a garnishee's answer that says not indebted, no funds, no money, holds nothing, not employed or no property |
+| | `garnishment_judgment` | a final judgment of or in garnishment, or against the garnishee |
+| | `garnishment_judgment_vacated` | an order vacating or setting aside a judgment of garnishment |
+| | `garnishment_dismissed` | an order dissolving, dismissing or releasing a writ of garnishment (or granting a motion to), a writ dissolved or dismissed, a notice of dismissal or release of the garnishment |
+| | `garnishment_satisfied` | a satisfaction of a judgment or writ of garnishment |
+| vacate | `vacate_motion_filed` | a motion to vacate or set aside a judgment (not a clerk's default) -> `judgment_detail.vacate_motion_on`, the first one on or after the judgment |
+| | `vacate_granted`, `vacate_denied`, `vacate_withdrawn` | an order granting the motion or vacating the judgment, an order denying it (or "... - DENIED"), a notice withdrawing it -> `judgment_detail.vacate_result` `granted` / `denied` / `withdrawn`, the latest one |
+| appeal | `appeal_affirmed`, `appeal_reversed`, `appeal_modified`, `appeal_dismissed` | a mandate, opinion or appeal entry that says affirmed, reversed, affirmed or reversed in part or modified, or the appeal dismissed -> `judgment_detail.appeal_result`, the latest one; `appeal_filed_on` is the first clock `appeal_filed` |
+`judgment_detail`'s vacate and appeal columns are filled only from entries tied to the
+judgment (its case's only judgment entered on or before the entry) and dated on or after it; a
+column no entry states stays empty, never `pending`. The enforcement events have no lake table
+with that vocabulary (no migration adds one), so they live in the search index only.
+
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
 `started_on`, `deadline` under the cited rule (`rule_ref`), and `days_to_deadline` = deadline
@@ -679,7 +718,12 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Commercial judgment | unpaid court judgment of `min_amount` or more (setting, $30K) whose debtor is a business (`debtor_party_kinds` has `org`), or whose `case_type` / `nature_of_suit` as the court prints them match `commercial_text_regex` or `commercial_nos` (FJC contract codes 110-196) and not `consumer_text_regex`, outside `exclude_court_levels` (small claims, justice); optionally any judgment of `large_consumer_min` or more. Each test is its own column (`commercial_judgments`; every list and pattern a setting, no stored label) |
 | Default judgment on owned land | unpaid court judgment with `entry_method = default` (from `judgment_detail`) and an auto-matched parcel, largest first, with `defendant_represented` (`default_judgments_on_owned_land`; `min_amount` a setting) |
 | Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; the latest lapse date any loaded row of the filing prints, so a continuation counts once a row printing the moved date is loaded: CT prints the current date on every row and is rebuilt weekly, OR's current secured-party list is polled; a continuation filed after the last fetch can still have moved it; a termination counts only where loaded (CT UCC terminations and releases, CO); `min_days_past_lapse` a setting) |
-| Review queue by value | review-only matches (`likely`), largest parcel value first, then lien amount (`review_by_value`; `min_value` a setting) |
+| Review queue by value | review-only matches (`likely`); first those with a fact, as yes/no sort keys in a fixed order and never weighed against each other (no score column): `parcel_reached_auto` (the lead parcel: the debtor's person already reaches it over auto links, `person_reach` strength auto), `may_have_survived_sale` (the three facts of `lien_may_have_survived_sale`, releases loaded), `deeded_after_debt` (`deed_out_days_after_lien`, shown); then largest parcel value, then lien amount; `value_rank` ranks by value alone (`review_by_value`; `min_value` a setting) |
+| Days left on a judgment clock | per unpaid claim of a judgment kind (`debt_kinds` setting: court judgment, recorded judgment or lien) in a run whose state has a `config/sol.yaml` rule that counts (statute and confirmer): `deadline` = `claim_on` + `judgment_enforceable_years` (clock `enforce`) or + `lien_years` (clock `lien`), `days_left` = deadline − `as_of` (setting: `today`, the day the search runs, or a date), `band` past (< 0), within (0 to `within_days`, setting 180) or current. Computed when the search runs, never stored; every row carries the rule's `statute`, `confirmed_by` as written and `verification` (`unverified` while confirmed_by says unverified research: every entry today). A renewal or revival of record is not applied (`days_left_bands`; the `sol_rule` and `run_info` views come from `equity.rules.searches`, not the run folder) |
+| Seniors likely lower | an unreleased mortgage (`lien_status`, not `release_matched`) on a parcel matched (`decisions` setting: auto) to a debtor with an unpaid claim, recorded before that claim (larger `lien_age_days`), showing a sign the balance is below the amount recorded: age at least `min_age_days` (setting, 3653) or at least `min_partial_releases` (setting, 1) partial releases (`mortgage_later_instrument` partial_release); `days_past_maturity` shown. Signs are columns; no balance is estimated (`seniors_likely_lower`). A later same-lender mortgage on an open mortgage's lot is not a column: the run states that fact only for released mortgages and carries no lender names to compare |
+| Debtor is a plaintiff | `debtor_named_as_creditor` with role `creditor_of_record` on a court judgment of the run (its creditor, or its plaintiff where the court records only plaintiff and defendant), unsatisfied unless `include_released`, with the debtor's own unpaid claims (`debtor_is_plaintiff`; name only, every row a lead; cases with no judgment against a debtor of the run are not in its tables, `--show` lists them as `held_as_creditor`) |
+| Role holder of a debtor company owns parcels | a company debtor's registry entity (`debtor_companies`, `link_rules` setting: the two org-name rules, auto, not ambiguous unless `include_ambiguous`), its role holders in `roles` (setting: registered agent, member, manager, officer, director) and the parcels each owns by the run's `officer_owner` link (same person name at the filing address) and `owns` edge (`graph_edges`). Hub agents are left out: a name that is registered agent of more than `max_agent_entities` (setting, 10) entities of the run's registries (`agent_entities`, counted by name key) (`registered_agent_owns_parcels`) |
+| Unclaimed property of an inactive holder | not built: the unclaimed-property lists (`config/person_lists/`, category `unclaimed_property`) load the owner or payee only, never the holder as a party, and none of them reaches a match run's tables, so no holder can be looked up in a registry. Needs a source that loads the holder (CA SCO, OK and TX print HOLDER_NAME) and a run step that carries the list rows |
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
 | Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline` ≥ `min_days_left` (setting, 1), with `surplus_minus_junior_liens` (`surplus_with_junior_of_record`) |

@@ -1,18 +1,60 @@
 # The review queue worked in order of what is at stake (docs/definitions.md "Searches"): every
-# review-only match (match level likely), largest parcel value first, then the largest lien
-# amount, then the debtor's name. Nothing is accepted or rejected here: a reviewer's answer goes
-# in the match decision log. min_value is a setting.
+# review-only match (match level likely). Matches with these facts come first, in this order,
+# each a yes/no sort key and none weighed against another (no score is made):
+#   parcel_reached_auto     the lead parcel: the debtor's person already reaches the parcel
+#                           through links an auto rule accepts (person_reach strength auto),
+#                           not through this review match
+#   may_have_survived_sale  the debt was recorded while the debtor owned the parcel, the
+#                           debtor deeded it away later and no release is recorded after that
+#                           deed (the facts of lien_may_have_survived_sale, releases loaded)
+#   deeded_after_debt       the debtor deeded the parcel away on or after the debt's date
+#                           (deed_out_days_after_lien, shown in days)
+# then the largest parcel value, the largest lien amount and the debtor's name, as before.
+# value_rank ranks by parcel value alone. Nothing is accepted or rejected here: a reviewer's
+# answer goes in the match decision log. min_value is a setting.
 name: review_by_value
-description: Review-only matches, largest parcel value first
-requires: [review_queue]
+description: Review-only matches, those with a lead parcel, survived-sale or transfer fact first, then largest parcel value
+requires: [review_queue, derived_fact, person_of, person_reach]
 params:
   min_value: 0
 sql: |
+  WITH reach AS (
+      SELECT DISTINCT po.party_id AS debtor_party_id, r.parcel_uid
+      FROM person_reach r JOIN person_of po ON po.person_id = r.person_id
+      WHERE r.strength = 'auto'
+  ), deed_out AS (
+      SELECT subject_id AS instrument_uid, related_id AS parcel_uid,
+             min(value_num) AS deed_out_days_after_lien
+      FROM derived_fact WHERE fact = 'deed_out_days_after_lien'
+      GROUP BY subject_id, related_id
+  ), survived AS (
+      SELECT DISTINCT o.subject_id AS instrument_uid, o.related_id AS parcel_uid
+      FROM derived_fact o
+      JOIN derived_fact d ON d.fact = 'lien_recorded_during_debtor_ownership'
+       AND d.subject_id = o.subject_id AND d.related_id = o.related_id AND d.value_bool
+      JOIN derived_fact r ON r.fact = 'release_after_deed_out'
+       AND r.subject_id = o.subject_id AND r.related_id = o.related_id AND NOT r.value_bool
+      WHERE o.fact = 'deed_out_days_after_lien' AND o.value_num > 0
+  ), q AS (
+      SELECT q.*, rc.parcel_uid IS NOT NULL AS parcel_reached_auto,
+             sv.parcel_uid IS NOT NULL AS may_have_survived_sale,
+             dout.parcel_uid IS NOT NULL AS deeded_after_debt,
+             CAST(dout.deed_out_days_after_lien AS INTEGER) AS deed_out_days_after_lien
+      FROM review_queue q
+      LEFT JOIN reach rc ON rc.debtor_party_id = q.debtor_party_id
+       AND rc.parcel_uid = q.parcel_uid
+      LEFT JOIN survived sv ON sv.instrument_uid = q.instrument_uid
+       AND sv.parcel_uid = q.parcel_uid
+      LEFT JOIN deed_out dout ON dout.instrument_uid = q.instrument_uid
+       AND dout.parcel_uid = q.parcel_uid
+  )
   SELECT dense_rank() OVER (ORDER BY q.parcel_value DESC NULLS LAST) AS value_rank,
-         q.parcel_value, q.principal_amount, q.category, q.rule_id, q.debtor_party_id,
-         q.debtor_name, q.owner_party_id, q.owner_name, q.parcel_uid, q.instrument_uid,
-         q.source_id, q.recorded_on, q.owners_with_name_in_zip
-  FROM review_queue q
+         q.parcel_reached_auto, q.may_have_survived_sale, q.deeded_after_debt,
+         q.deed_out_days_after_lien, q.parcel_value, q.principal_amount, q.category, q.rule_id,
+         q.debtor_party_id, q.debtor_name, q.owner_party_id, q.owner_name, q.parcel_uid,
+         q.instrument_uid, q.source_id, q.recorded_on, q.owners_with_name_in_zip
+  FROM q
   WHERE coalesce(q.parcel_value, 0) >= $min_value
-  ORDER BY q.parcel_value DESC NULLS LAST, q.principal_amount DESC NULLS LAST,
+  ORDER BY q.parcel_reached_auto DESC, q.may_have_survived_sale DESC, q.deeded_after_debt DESC,
+           q.parcel_value DESC NULLS LAST, q.principal_amount DESC NULLS LAST,
            q.debtor_name, q.debtor_party_id, q.owner_party_id, q.parcel_uid
