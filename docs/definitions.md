@@ -357,6 +357,7 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `assignment_names_assignee` | instrument × instrument | yes/no | whether an assignment citing the mortgage names a party as assignee (V0045) |
 | `release_party_in_assignment_chain` | instrument × instrument | yes/no | whether the matched release's lender name is the mortgage's lender or an assignee in its assignment chain; mortgages with assignments only (V0045) |
 | `lis_pendens_names_prior_holder` | instrument × instrument | number | days from an earlier lien or mortgage on the same parcel to a lis pendens naming its creditor, lender or assignee (other than the debtor it was matched through); rule_id ends with the earlier instrument's doc type (V0046) |
+| `release_matches_no_lien` | instrument (× instrument) | yes/no | a recorded RELEASE that no lien_status row and no debt names as its matched release; related: the instrument it cites, if any; rule_id ends with cites_none, cites_loaded or cites_unloaded (V0047) |
 
 ### Recorded judgment ↔ court case (`instrument_case`; V0042)
 
@@ -406,6 +407,7 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Lienholder no longer active | `lender_registry_status` not active on a mortgage with no matched release (`lender_not_active`) |
 | Owner records disagree | `owner_sources_disagree = true` (`owner_sources_disagree`) |
 | Unmatched instruments | `instrument_unmatched = true`, oldest first (`unmatched_instruments`) |
+| Unmatched releases | `release_matches_no_lien = true`, by what each cites (`unmatched_releases`) |
 | Claim holder no longer active | `holder_registry_status` not active on an unpaid claim (`holder_not_active`) |
 | Insider lienholder | `lender_related_to_debtor` on a mortgage with no matched release (`insider_lender`) |
 | Debts owed to the debtor | `debtor_named_as_creditor` rows with the record's amount and release, and the debtor's own unpaid claims first (`debtor_holds_receivable`; `include_released`, `min_own_open_amount` settings). `--show` lists the same for any party as `held_as_creditor` (creditor, lender, assignee or plaintiff on a document or case under the same name key) |

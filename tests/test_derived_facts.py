@@ -1234,6 +1234,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "ucc_secured_party_related": 0,  # no UCC filing in this lake
         "unmatched_by_amount": 1,
         "unmatched_instruments": 1,
+        "unmatched_releases": 0,  # R1 is matched to M1
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])
@@ -1847,3 +1848,37 @@ def test_a_lis_pendens_naming_an_earlier_holder_on_the_parcel(
         .fetchall()
     )
     assert got == [("lp1", "i1", "tax_lien_state", 517.0)]
+
+
+def test_releases_matched_to_no_lien(lake: Path, tmp_path: Path, config: None) -> None:
+    # R1 releases M1 (matched: no row). R2 cites nothing and names no borrower, so no party
+    # rule ties it; R3 cites a mortgage that is not loaded; R4 cites X1, a modification.
+    r = lake / "zz.recorder"
+    dated = (("R2", "2022-01-01"), ("R3", "2022-02-01"), ("R4", "2022-03-01"))
+    _write(r / "instrument" / "1.parquet",
+           [_inst(u, "zz.recorder", "RELEASE", on) for u, on in dated])  # fmt: skip
+    lots = [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, _ in dated]
+    _write(r / "instrument_parcel" / "1.parquet", lots)
+    _write(r / "instrument_ref" / "1.parquet", [
+        {"from_uid": "R3", "to_uid": "GONE", "ref_type": "releases"},
+        {"from_uid": "R4", "to_uid": "X1", "ref_type": "releases"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rule = "release_matches_no_lien"
+    facts = {f for f in _facts(out) if f[0] == rule}
+    assert facts == {
+        F(rule, ("instrument", "R2"), None, f"{rule}.cites_none", yes=True, cites=("R2",)),
+        F(rule, ("instrument", "R3"), ("instrument", "GONE"), f"{rule}.cites_unloaded",
+          yes=True, cites=("R3", "GONE")),
+        F(rule, ("instrument", "R4"), ("instrument", "X1"), f"{rule}.cites_loaded", yes=True,
+          cites=("R4", "X1")),
+    }  # fmt: skip
+    spec = _search("unmatched_releases")
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 3
+    only = {**spec, "params": {"cites": "cites_unloaded"}}
+    assert searches.run_search(only, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "unmatched_releases.parquet").as_posix()
+    got = (
+        duckdb.connect().execute(f"SELECT release_uid, cites, cited_uid FROM '{found}'").fetchall()
+    )
+    assert got == [("R3", "cites_unloaded", "GONE")]
