@@ -1,0 +1,40 @@
+# New York Department of State, every filing in the corporation database (data.ny.gov):
+# "Corporations and Other Entities: All Filings" 63wc-4exh (one row per filed document,
+# dissolved and inactive entities included; 21.2M rows, 7.3M entities) with "All Filings -
+# Address" 2tms-hftb (one row per address on a filed document; 18.8M rows), both keyed by the
+# DOS id (corpid_num, = dos_id of ny.sos.business). ny.sos.business holds only active
+# entities; this source adds the rest and every past service-of-process, agent and CEO.
+# addr_type: 1 service of process, 2 registered agent, 3 chief executive officer, 4 principal
+# executive office (an address only).
+# TODO(Brandon): role valid_from is the formation date (the filing date of each address is in
+# the raw rows, not modeled); status is not set (the filings name dissolutions, but no status
+# column is published); "THE CORPORATION"/"THE LLC" process names are the entity itself.
+source_id: ny.sos.filings
+state: NY
+jurisdiction: "36"
+portal: https://data.ny.gov
+dataset: 63wc-4exh
+key: corpid_num
+terms_url: https://data.ny.gov/download/77gx-ii52/application%2Fpdf
+terms_summary: "NY Open Data terms: free to use; no warranty. No restriction on commercial use found."
+checked_on: 2026-12-15
+business:
+  name: corp_name
+  current_by: date_filed
+  formed_on: date_filed
+role_datasets:
+  - dataset: 2tms-hftb
+    key: corpid_num
+    key_is_number: true
+    role_field: addr_type
+    role_map: {"1": other, "2": registered_agent, "3": officer}
+    titles: {"1": DOS PROCESS, "2": REGISTERED AGENT, "3": CHIEF EXECUTIVE OFFICER}
+    addresses: {"4": principal, "1": mailing}
+    address_only: ["4"]
+    newest_by: date_filed
+    skip_names: [THE CORPORATION, THE LLC, THE LIMITED LIABILITY COMPANY, THE PARTNERSHIP,
+                 THE LIMITED PARTNERSHIP, C/O THE CORPORATION, C/O THE LLC,
+                 C/O THE LIMITED LIABILITY COMPANY, REGISTERED AGENT REVOKED,
+                 PROCESS ADDRESSEE RESIGNED]
+    holder: {role: other, name: name, address: {street: [addr1, addr2], city: city, state: state, zip: zip5}}
+pii_fields: [corp_name, fict_name, name, addr1, addr2]

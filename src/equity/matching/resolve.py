@@ -2119,7 +2119,7 @@ STATES: dict[str, dict[str, Any]] = {
         "mortgages": ["ny.nyc.acris.real"],
         "links": ["ny.nyc.dof.condo_units"],
         "courts": FEDERAL_COURTS,
-        "registries": ["ny.sos.business", "ny.sos.name_history"],
+        "registries": ["ny.sos.business", "ny.sos.name_history", "ny.sos.filings"],
         "deeds": ["ny.nyc.acris.real"],
         "record_owners": ["ny.nyc.dob_permits", "ny.nyc.dob_job_filings",
                           "ny.nyc.dob_legacy_permits", "ny.nyc.dob_electrical_permits",

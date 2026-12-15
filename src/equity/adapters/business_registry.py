@@ -6,9 +6,16 @@ the people or companies tied to it (registered agent, officers, directors, repre
 Three layouts are supported, all keyed by the registry's entity id (`key`):
 
 - roles inline on the entity row (NY, CO, IA): `roles` lists the name/address column groups;
-- roles in separate datasets keyed by the entity id (CT): `role_datasets`;
+- roles in separate datasets keyed by the entity id (CT): `role_datasets`. A role dataset
+  may also give the entity's addresses by type (`addresses`, as `grouped` does), take the
+  newest row of a type first (`newest_by`), cast a numeric key to text (`key_is_number`) and
+  ignore placeholder holder names (`skip_names`, e.g. "THE LLC");
 - one row per associated name (OR, PA, RI): `grouped` names the type column and what each
   type means.
+
+One row per filing (NY all filings): `business.current_by` names the date column whose newest
+row gives the current name, status and addresses; the formation date is then the earliest
+`formed_on` over the entity's rows.
 
 Two ways in (`api`):
 
@@ -112,6 +119,19 @@ class RoleDataset:
     holder: NameSpec
     role_field: str | None
     role_map: Mapping[str, str]
+    key_is_number: bool = False
+    # role_field value -> "principal" | "mailing": that row's address is the entity's (the
+    # newest such row, by newest_by, when the entity row gives none).
+    addresses: Mapping[str, str] = field(default_factory=dict)
+    # role_field values that are only an address: no role holder from these rows.
+    address_only: frozenset[str] = frozenset()
+    newest_by: str | None = None
+    skip_names: frozenset[str] = frozenset()  # upper-cased placeholder names, not holders
+    titles: Mapping[str, str] = field(default_factory=dict)  # role_field value -> title
+
+    @property
+    def key_expr(self) -> str:
+        return f"{self.key}::text" if self.key_is_number else self.key
 
 
 @dataclass(frozen=True)
@@ -190,6 +210,7 @@ class RegistryConfig:
     robots_checked_on: date | None = None
     cost_model: str = "free"
     use_restrictions: tuple[str, ...] = ()
+    current_by: str | None = None  # one row per filing: the newest row is the current one
 
     @property
     def key_expr(self) -> str:
@@ -209,11 +230,22 @@ def load_registry(path: Path) -> RegistryConfig:
     for rd in d.get("role_datasets") or ():
         role_sets.append(RoleDataset(
             dataset=rd["dataset"], key=rd["key"], holder=NameSpec.parse(rd["holder"]),
-            role_field=rd.get("role_field"), role_map=dict(rd.get("role_map") or {}),
+            role_field=rd.get("role_field"),
+            role_map={str(k): v for k, v in (rd.get("role_map") or {}).items()},
+            key_is_number=bool(rd.get("key_is_number", False)),
+            addresses={str(k): v for k, v in (rd.get("addresses") or {}).items()},
+            address_only=frozenset(str(k) for k in rd.get("address_only") or ()),
+            newest_by=rd.get("newest_by"),
+            skip_names=frozenset(" ".join(str(n).upper().split())
+                                 for n in rd.get("skip_names") or ()),
+            titles={str(k): v for k, v in (rd.get("titles") or {}).items()},
         ))  # fmt: skip
         for r in role_sets[-1].role_map.values():
             if r not in ROLES:
                 raise ValueError(f"{path.name}: unknown business role {r!r}")
+        for a in role_sets[-1].addresses.values():
+            if a not in ("principal", "mailing"):
+                raise ValueError(f"{path.name}: unknown address kind {a!r}")
     grouped = None
     if d.get("grouped"):
         g = d["grouped"]
@@ -249,6 +281,7 @@ def load_registry(path: Path) -> RegistryConfig:
         robots_checked_on=d.get("robots_checked_on"),
         cost_model=str(d.get("cost_model", "free")),
         use_restrictions=tuple(sorted(d.get("use_restrictions") or ())),
+        current_by=b.get("current_by"),
     )  # fmt: skip
 
 
@@ -373,10 +406,10 @@ class BusinessRegistryAdapter(Adapter):
                 rows = []
                 for i in range(0, len(keys), 300):
                     ids = ",".join(quote(k) for k in keys[i : i + 300])
-                    rows += self._rows(rd.dataset, f"{rd.key} in ({ids})", rd.key, None)
+                    rows += self._rows(rd.dataset, f"{rd.key_expr} in ({ids})", rd.key_expr, None)
             else:
-                rows = self._rows(rd.dataset, self._range(rd.key, p["lo"], p.get("hi", "")),
-                                  rd.key, None)  # fmt: skip
+                rows = self._rows(rd.dataset, self._range(rd.key_expr, p["lo"], p.get("hi", "")),
+                                  rd.key_expr, None)  # fmt: skip
             body[rd.dataset] = rows
         return Fetched(
             source_id=c.source_id,
@@ -417,12 +450,16 @@ class BusinessRegistryAdapter(Adapter):
         ctx = RecordContext(fetched, c.jurisdiction, key, "business_entity", raw)
         yield ctx.source_record()
         first = rows[0]
+        if (current_by := c.current_by) is not None:  # the newest filing; ties keep the order
+            first = max(rows, key=lambda r: str(r.get(current_by) or ""))
         name = _text(first.get(c.name))
         if name is None:
             yield ctx.fact("data_issue", issue_code="missing_entity_name",
                            target_table="business", detail={"key": key})  # fmt: skip
             return
         formed = _date(first.get(c.formed_on)) if c.formed_on else None
+        if c.current_by and c.formed_on:  # one row per filing: formed by the earliest one
+            formed = min((d for r in rows if (d := _date(r.get(c.formed_on)))), default=None)
         if formed is not None and formed > observed:
             formed = None
         valid_from = formed or observed
@@ -436,13 +473,25 @@ class BusinessRegistryAdapter(Adapter):
                 holders.append((spec.role, spec.title, who, address_of(first, spec.address),
                                 holder_parts(first, spec)))  # fmt: skip
         for rd in c.role_datasets:
-            for r in related.get(rd.dataset, []):
-                who = holder_name(r, rd.holder)
-                if not who:
-                    continue
+            related_rows = related.get(rd.dataset, [])
+            if rd.newest_by:  # newest first, so its address of each kind is the one taken
+                newest_by = rd.newest_by
+                related_rows = sorted(related_rows, key=lambda r: str(r.get(newest_by) or ""),
+                                      reverse=True)  # fmt: skip
+            for r in related_rows:
                 raw_role = _text(r.get(rd.role_field)) if rd.role_field else None
+                kind = rd.addresses.get(raw_role or "")
+                if kind == "principal" and principal is None:
+                    principal = address_of(r, rd.holder.address)
+                elif kind == "mailing" and mailing is None:
+                    mailing = address_of(r, rd.holder.address)
+                if (raw_role or "") in rd.address_only:
+                    continue
+                who = holder_name(r, rd.holder)
+                if not who or who.upper() in rd.skip_names:
+                    continue
                 role = rd.role_map.get(raw_role or "", rd.holder.role)
-                title = raw_role or rd.holder.title
+                title = rd.titles.get(raw_role or "") or raw_role or rd.holder.title
                 holders.append((role, title, who, address_of(r, rd.holder.address),
                                 holder_parts(r, rd.holder)))  # fmt: skip
         if c.grouped is not None:

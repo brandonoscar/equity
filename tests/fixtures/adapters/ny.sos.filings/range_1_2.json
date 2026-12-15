@@ -1,0 +1,16 @@
+{"portal": "https://data.ny.gov", "where": "corpid_num >= '1' AND corpid_num < '2'",
+ "entities": [
+  {"corpid_num": "1000001", "film_num": "190102000001", "date_filed": "2019-01-02T00:00:00.000", "documenttype": "ARTICLES OF ORGANIZATION", "entitytype": "DOMESTIC LIMITED LIABILITY COMPANY", "corp_name": "TESTOWNER OLD NAME LLC", "cnty_prin_ofc": "Albany", "juris": "NY"},
+  {"corpid_num": "1000001", "film_num": "230301000002", "date_filed": "2023-03-01T00:00:00.000", "documenttype": "CERTIFICATE OF AMENDMENT", "entitytype": "DOMESTIC LIMITED LIABILITY COMPANY", "corp_name": "TESTOWNER HOLDINGS LLC", "cnty_prin_ofc": "Albany", "juris": "NY", "amd_corp_name_flag": "X"},
+  {"corpid_num": "1000001", "film_num": "250601000003", "date_filed": "2025-06-01T00:00:00.000", "documenttype": "ARTICLES OF DISSOLUTION", "entitytype": "DOMESTIC LIMITED LIABILITY COMPANY", "corp_name": "TESTOWNER HOLDINGS LLC", "cnty_prin_ofc": "Albany", "juris": "NY"},
+  {"corpid_num": "1000002", "film_num": "200505000004", "date_filed": "2020-05-05T00:00:00.000", "documenttype": "CERTIFICATE OF INCORPORATION", "entitytype": "DOMESTIC BUSINESS CORPORATION", "corp_name": "TESTOWNER BAKERY INC.", "cnty_prin_ofc": "Erie", "juris": "NY"}
+ ],
+ "2tms-hftb": [
+  {"corpid_num": "1000001", "film_num": "190102000001", "date_filed": "2019-01-02T00:00:00.000", "addr_type": "1", "name": "THE LLC", "addr1": "1 TESTOWNER WAY", "city": "ALBANY", "state": "NY", "zip5": "12207"},
+  {"corpid_num": "1000001", "film_num": "190102000001", "date_filed": "2019-01-02T00:00:00.000", "addr_type": "2", "name": "TESTOWNER AGENT SERVICES INC.", "addr1": "9 AGENT PLAZA", "city": "ALBANY", "state": "NY", "zip5": "12210"},
+  {"corpid_num": "1000001", "film_num": "230301000002", "date_filed": "2023-03-01T00:00:00.000", "addr_type": "1", "name": "TESTOWNER JANE Q", "addr1": "22 TESTOWNER LANE", "addr2": "APT 3", "city": "TROY", "state": "NY", "zip5": "12180"},
+  {"corpid_num": "1000001", "film_num": "230301000002", "date_filed": "2023-03-01T00:00:00.000", "addr_type": "3", "name": "TESTOWNER JANE Q", "addr1": "22 TESTOWNER LANE", "addr2": "APT 3", "city": "TROY", "state": "NY", "zip5": "12180"},
+  {"corpid_num": "1000001", "film_num": "190102000001", "date_filed": "2019-01-02T00:00:00.000", "addr_type": "4", "name": "TESTOWNER OLD NAME LLC", "addr1": "5 OLD OFFICE RD", "city": "ALBANY", "state": "NY", "zip5": "12207"},
+  {"corpid_num": "1000001", "film_num": "230301000002", "date_filed": "2023-03-01T00:00:00.000", "addr_type": "4", "name": "TESTOWNER HOLDINGS LLC", "addr1": "7 NEW OFFICE RD", "city": "TROY", "state": "NY", "zip5": "12180"},
+  {"corpid_num": "1000002", "film_num": "200505000004", "date_filed": "2020-05-05T00:00:00.000", "addr_type": "1", "name": "THE CORPORATION", "addr1": "40 TESTOWNER ST", "city": "BUFFALO", "state": "NY", "zip5": "14202"}
+ ]}

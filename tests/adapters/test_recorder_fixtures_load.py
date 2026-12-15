@@ -35,6 +35,7 @@ CLOCK = fixed_clock(datetime(2026, 11, 16, 13, tzinfo=UTC))
         "or.sos.business",
         "ia.sos.business",
         "ri.sos.business",
+        "ny.sos.filings",
     ],
 )
 def test_fixture_rows_load(source_id: str, empty_db: duckdb.DuckDBPyConnection) -> None:

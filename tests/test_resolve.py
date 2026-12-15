@@ -1214,7 +1214,7 @@ def test_list_sources_names_every_source_a_state_reads(
     assert state_sources("NY") == sorted({*STATES["NY"]["debtors"], *STATES["NY"]["owners"],
                                           *STATES["NY"]["record_owners"],
                                           "ny.sos.business", "ny.sos.name_history",
-                                          "ny.nyc.acris.real",
+                                          "ny.sos.filings", "ny.nyc.acris.real",
                                           "ny.nyc.dof.condo_units",
                                           "us.nynb.rss", "us.nysb.rss", "us.nywb.rss",  # NY bankr.
                                           "us.courtlistener.bankruptcy_dockets",

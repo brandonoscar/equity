@@ -45,7 +45,8 @@ def _fixture(source_id: str) -> list[tuple[str, dict[str, Any]]]:
 def test_every_config_loads_and_registers() -> None:
     ids = {c.source_id for c in all_registry_adapters()}
     assert ids == {"ny.sos.business", "co.sos.business", "ct.sos.business", "or.sos.business",
-                   "pa.dos.business", "ia.sos.business", "ri.sos.business"}  # fmt: skip
+                   "pa.dos.business", "ia.sos.business", "ri.sos.business",
+                   "ny.sos.filings"}  # fmt: skip
     for path in BUSINESS_DIR.glob("*.yaml"):
         assert load_registry(path).pii_fields
 
@@ -360,3 +361,39 @@ def test_file_config_errors(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="role_datasets need a socrata"):
         load_registry(tmp_path / "w.yaml")
     assert load_registry(BUSINESS_DIR / "co.yaml").use_restrictions == ()
+
+
+def test_ny_filings_take_the_newest_filing_and_typed_addresses() -> None:
+    rows = _fixture("ny.sos.filings")
+    biz = {r["sos_id"]: r for t, r in rows if t == "business"}
+    old = biz["1000001"]
+    # the newest filing names the entity; the earliest one dates its formation
+    assert (old["name"], str(old["formed_on"]), old["status"]) == (
+        "TESTOWNER HOLDINGS LLC", "2019-01-02", None)  # fmt: skip
+    addrs = {r["address_id"]: r for t, r in rows if t == "address"}
+    # principal = the newest principal executive office (type 4); mailing = newest process
+    assert "NEW OFFICE" in addrs[old["principal_address_id"]]["line1"]
+    assert "22 TESTOWNER" in addrs[old["mailing_address_id"]]["line1"]
+    parties = {r["party_id"]: r["raw_name"] for t, r in rows if t == "party"}
+    roles = sorted((r["sos_id"], r["role"], r["title"], parties[r["party_id"]])
+                   for t, r in rows if t == "business_role")  # fmt: skip
+    # "THE LLC" / "THE CORPORATION" are placeholders; type 4 is an address, not a holder
+    assert roles == [
+        ("1000001", "officer", "CHIEF EXECUTIVE OFFICER", "TESTOWNER JANE Q"),
+        ("1000001", "other", "DOS PROCESS", "TESTOWNER JANE Q"),
+        ("1000001", "registered_agent", "REGISTERED AGENT", "TESTOWNER AGENT SERVICES INC."),
+    ]
+    assert biz["1000002"]["mailing_address_id"] is not None
+
+
+def test_ny_filings_fetch_casts_the_numeric_address_key() -> None:
+    cls = by_source_id("ny.sos.filings")
+    fake = FakeSocrata({"63wc-4exh": [{"corpid_num": "10", "corp_name": "X"}]})
+    cls(fake).fetch(FetchRequest({"lo": "1", "hi": "2"}))  # type: ignore[call-arg]
+    assert [(ds, q["$where"]) for ds, q in fake.queries] == [
+        ("63wc-4exh", "corpid_num >= '1' AND corpid_num < '2'"),
+        ("2tms-hftb", "corpid_num::text >= '1' AND corpid_num::text < '2'"),
+    ]
+    fake = FakeSocrata({"63wc-4exh": [{"corpid_num": "10", "corp_name": "X"}]})
+    cls(fake).fetch(FetchRequest({"lo": "1", "limit": "1"}))  # type: ignore[call-arg]
+    assert fake.queries[1][1]["$where"] == "corpid_num::text in ('10')"
