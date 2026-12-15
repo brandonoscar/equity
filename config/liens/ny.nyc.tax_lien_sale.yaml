@@ -15,6 +15,10 @@ doc_type: TAX_LIEN_STATE
 doc_type_raw: {field: cycle}
 parties: []
 parcel: {kind: nyc_bbl, borough: borough, block: block, lot: lot}
+# Stages: each lien sale notice cycle (90/60/30-day, final) the parcel was noticed in, dated
+# the notice month as the dataset prints it.
+tax_sale_events:
+  - {stage: offered, date: month, status: cycle}
 terms:
   url: https://data.cityofnewyork.us/d/9rz4-mjek
   summary: "NYC Open Data (Socrata), Department of Finance, NYC open data terms of use, free, no login."

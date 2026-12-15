@@ -32,6 +32,10 @@ parties:
   - {role: creditor, const: Delaware County Treasurer}
 parcel: {kind: pin, field: State_PIN, county_fips: "18035"}   # state parcel no., as in.statewide
 extra_pii: [OwnerName, StreetAddr]
+# Stages: the tax sale result as compiled when read (Tax_Sale_Status SOLD, COUNTY, REDEEMED); no
+# sale date is printed per row.
+tax_sale_events:
+  - {stage: certificate_sale, date: listed, status: Tax_Sale_Status}
 terms:
   url: https://www.arcgis.com/home/item.html?id=0b4a16a6d5a34f7499abfefbe99cd656
   summary: "Muncie Land Bank, Inc. (owner z_gullion) public ArcGIS Online layer, free, no login. licenseInfo (read 2026-11-25): compiled by MLB from the public 2026 Delaware County tax sale records, informational only; the compilation 'may not be reproduced or distributed, in whole or in part, without MLB's written permission' (internal use only, no redistribution); underlying records are public at the County Auditor; no accuracy warranty, outcomes can change after the sale (redemption)."

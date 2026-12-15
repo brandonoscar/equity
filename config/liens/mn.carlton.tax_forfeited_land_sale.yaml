@@ -18,6 +18,11 @@ doc_type_raw: Carlton County 2026 tax-forfeited land sale parcel
 parties:
   - {role: creditor, const: State of Minnesota (Carlton County tax-forfeited land)}
 parcel: {kind: pin, field: PARCELID, county_fips: "27017"}   # = mn.statewide.parcels county_pin
+# Stages: forfeited to the State and offered at the 2026 land sale (not archived), as the layer
+# shows it when read.
+tax_sale_events:
+  - {stage: forfeited, date: listed}
+  - {stage: offered, date: listed, when: {archived: "No"}}
 terms:
   url: https://www.arcgis.com/home/item.html?id=1da0b3ab3d1247acafa3040330269446
   summary: "Carlton County MN (owner CarltonCountyGIS) public ArcGIS Online view layer, free, no login; no licenseInfo or use restriction on the item (read 2026-11-25). services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."

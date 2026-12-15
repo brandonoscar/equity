@@ -25,6 +25,11 @@ parties:
   - {role: creditor, const: Cuyahoga County Treasurer}
 parcel: {kind: pin, field: parcel_id, county_fips: "39035"}
 extra_pii: [par_addr_all]
+# Stages: forfeited to the State and offered at the forfeited land sale, as the layer shows it
+# when read, with the net delinquent balance.
+tax_sale_events:
+  - {stage: forfeited, date: listed, amount: total_net_delq_balance}
+  - {stage: offered, date: listed}
 terms:
   url: https://services7.arcgis.com/GXM8JipKyc0m6HBi/arcgis/rest/services/2024_Forfeited_Land_Sale_Update/FeatureServer
   summary: "Cuyahoga County ArcGIS org (owner JAbbott_cuyahoga5), public hosted layer 'Forfeited Land Sale Parcels', no login, token or fee. No licenseInfo (read 2026-11-25); no use restriction found. services7.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."
