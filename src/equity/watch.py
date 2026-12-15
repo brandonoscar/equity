@@ -2,6 +2,7 @@
 
     uv run python -m equity.watch                  # check config/private/watchlist.yaml
     uv run python -m equity.watch --list FILE.yaml
+    uv run python -m equity.watch recheck <claim_uid | lead_id> [--since YYYY-MM-DD] [--json]
 
 A watchlist (git-ignored: it names people; template docs/watchlist-template.yaml) holds
 entries of three kinds:
@@ -11,42 +12,148 @@ entries of three kinds:
     - ref: oh.cuyahoga.liens:<party_id>
     - parcel: 39049-010-001234
 
+and, optionally, an `auto` block that watches open claims without hand-adding each one
+(auto_entries): every claim whose latest contact-log line (equity.lead_export log) is not
+`closed`, and every claim in the latest leads export of the listed runs. Each claim becomes
+one `ref` entry per debtor party and one `parcel` entry per auto-matched parcel:
+
+    auto:
+      contact_log: true
+      exports: [NY]
+
 For each entry the check collects what the index now holds (documents and their type and
 date, court cases and judgments, bankruptcy cases, and for a parcel its owners and the
 documents recorded against it), compares it with the snapshot from the last check
-(data/derived/watch/state.json) and reports what is new. The first check of an entry records
-a baseline and reports nothing. Alerts are written to data/derived/watch/alerts-<date>.md.
-Deterministic: set differences, no scoring.
+(data/derived/watch/state.json) and reports what is new. Each item has a kind (its key's
+first part):
+
+  doc, case, owner, owns, taxdelinq   documents, cases, owners, owned parcels, tax delinquency
+                                      listings (a row of a forced-sale, surplus or payee list
+                                      says which list in its text)
+  sale       forced-sale rows (config/watch.yaml): the tax-sale stages (tax_sale_events) of a
+             watched parcel or of a watched record's parcels, and the rows of forced-sale
+             lists recorded against those parcels
+  surplus    rows of surplus-funds lists on those parcels
+  payee      government payee records (checkbooks, vendor payments, federal awards: the
+             government_receivables category's sources)
+  ucc        UCC filings (config/watch.yaml ucc_doc_types)
+
+A watched record's parcels are those it is the listed owner of and those the matcher linked
+to it automatically (m_matches decision auto). For a `ref` entry, payee, ucc, surplus and
+sale rows of *other* records with the same name in the state are also reported, each with the
+identity grade equity.search.grade_pair gives the pair (C name_only is a lead, never proof;
+rejected pairs are left out). A `name` entry already watches every record of the name.
+
+The first check of an entry records a baseline and reports nothing; so does the first check
+of a kind an older snapshot did not hold. Alerts are written to
+data/derived/watch/alerts-<date>.md. Deterministic: set differences, no scoring.
+
+`recheck` (equity.lead_recheck) lists what changed on one lead since it was exported or first
+logged.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime
+from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
 
 import duckdb
 import yaml
 
-from equity.search import _in, _rows
+from equity.config import CONFIG_DIR
+from equity.search import _in, _rows, grade_pair, pair_names
 from equity.search_index import DEFAULT_DB, connect, not_restricted, restricted_ref
 
 WATCHLIST = Path("config") / "private" / "watchlist.yaml"
+WATCH_CONFIG = CONFIG_DIR / "watch.yaml"
 OUT = Path("data") / "derived" / "watch"
+DERIVED = Path("data") / "derived"
+CONTACT_LOG = DERIVED / "contact_log.jsonl"  # equity.lead_export.CONTACT_LOG
 MAX_NAME_RECORDS = 200  # a name held by more records than this is too common to watch
+CLOSED = "closed"  # a contact-log channel that closes a claim for the auto watch
+STATE_KINDS = "__kinds__"  # the item kinds a snapshot holds (state.json)
+OLD_KINDS = ("doc", "case", "owner", "owns", "taxdelinq")  # before the P20 kinds
+KINDS = (*OLD_KINDS, "sale", "surplus", "payee", "ucc")
+LABELS = {"sale": "forced-sale list", "surplus": "surplus funds list",
+          "payee": "government payee list"}  # fmt: skip
+
+
+@dataclass(frozen=True)
+class Kinds:
+    """Which sources are forced-sale, surplus and payee lists (config/watch.yaml and the
+    opportunity categories it names), the UCC document types, and the creditor-side roles a
+    same-name row is never reported in."""
+
+    lists: Mapping[str, tuple[tuple[str, ...], frozenset[str]]]  # kind -> (globs, debt kinds)
+    ucc_doc_types: tuple[str, ...]
+    exclude_roles: tuple[str, ...]
+    debt_kinds: Mapping[str, str]
+
+    def of(self, source_id: str) -> str | None:
+        """'surplus', 'payee' or 'sale' when the source is such a list, else None."""
+        kind = self.debt_kinds.get(source_id)
+        for name in ("surplus", "payee", "sale"):
+            globs, kinds = self.lists.get(name, ((), frozenset()))
+            if any(fnmatchcase(source_id, g) for g in globs) or (kind and kind in kinds):
+                return name
+        return None
+
+    def label(self, source_id: str) -> str:
+        kind = self.of(source_id)
+        return f"{LABELS[kind]} {source_id}: " if kind else ""
+
+
+def load_kinds(path: Path = WATCH_CONFIG, categories: Path | None = None) -> Kinds:
+    from equity import opportunities
+
+    data = yaml.safe_load(path.read_text()) or {}
+    cfg = opportunities.load(categories)
+
+    def gather(ids: Iterable[str]) -> tuple[tuple[str, ...], frozenset[str]]:
+        globs: set[str] = set()
+        kinds: set[str] = set()
+        for cid in ids:
+            for sel in cfg.category(str(cid)).selectors:
+                if sel.kind == "source_records":
+                    globs |= {str(g) for g in sel.get("sources") or []}
+                    kinds |= {str(k) for k in sel.get("debt_kinds") or []}
+        return tuple(sorted(globs)), frozenset(kinds)
+
+    lists = {
+        "sale": (tuple(str(g) for g in data.get("forced_sale_sources") or []), frozenset()),
+        "surplus": gather(data.get("surplus_categories") or []),
+        "payee": gather(data.get("payee_categories") or []),
+    }
+    return Kinds(lists, tuple(str(t) for t in data.get("ucc_doc_types") or []),
+                 cfg.exclude_roles, opportunities.debt_kinds_map())  # fmt: skip
 
 
 def load(path: Path) -> list[dict[str, Any]]:
     data = yaml.safe_load(path.read_text()) or []
-    entries = data.get("watch", data) if isinstance(data, dict) else data
+    entries = data.get("watch", []) if isinstance(data, dict) else data
     if not isinstance(entries, list):
         raise ValueError(f"{path}: expected a list of entries (or watch: [...])")
     return [e for e in entries if isinstance(e, dict)]
+
+
+def load_auto(path: Path) -> dict[str, Any]:
+    """The watchlist's `auto` block ({} when it has none)."""
+    data = yaml.safe_load(path.read_text()) or []
+    auto = data.get("auto") if isinstance(data, dict) else None
+    if auto is None:
+        return {}
+    if not isinstance(auto, dict) or set(auto) - {"contact_log", "exports"}:
+        raise ValueError(f"{path}: auto takes contact_log (true/false) and exports (runs)")
+    return auto
 
 
 def entry_key(e: dict[str, Any]) -> str:
@@ -54,7 +161,142 @@ def entry_key(e: dict[str, Any]) -> str:
         return f"parcel:{e['parcel']}"
     if e.get("ref"):
         return f"ref:{e['ref']}"
+    if e.get("claim") and not e.get("name"):
+        return f"claim:{e['claim']}"
     return f"name:{str(e.get('state', '')).upper()}:{e.get('name', '')}"
+
+
+def merge(entries: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Entries with one key once, in first-seen order; labels of repeats joined."""
+    out: dict[str, dict[str, Any]] = {}
+    for e in entries:
+        key = entry_key(e)
+        if key not in out:
+            out[key] = dict(e)
+            continue
+        labels = [x for x in str(out[key].get("label") or "").split("; ") if x]
+        new = str(e.get("label") or "")
+        if new and new not in labels:
+            out[key]["label"] = "; ".join([*labels, new])
+    return list(out.values())
+
+
+# -- auto watch: open claims from the contact log and the latest exports -------------------------
+
+
+def open_claims(log_rows: Iterable[Mapping[str, Any]]) -> tuple[list[str], set[str]]:
+    """(claims whose latest contact-log line is not `closed`, claims closed)."""
+    last: dict[str, str] = {}
+    for r in log_rows:
+        if r.get("claim_uid"):
+            last[str(r["claim_uid"])] = str(r.get("channel") or "").strip().lower()
+    closed = {u for u, ch in last.items() if ch == CLOSED}
+    return sorted(set(last) - closed), closed
+
+
+def latest_export(derived: Path, run: str) -> Path | None:
+    """The run's latest leads export (data/derived/<run>/exports/leads_<date>.csv)."""
+    files = sorted((derived / run.lower() / "exports").glob("leads_*.csv"))
+    return files[-1] if files else None
+
+
+def export_claims(path: Path) -> list[str]:
+    with path.open(newline="") as f:
+        return [r["claim_uid"] for r in csv.DictReader(f) if r.get("claim_uid")]
+
+
+def resolve_claims(derived: Path, uids: Iterable[str]) -> dict[str, dict[str, Any]]:
+    """claim_uid -> {run, source_id, debtor_party_ids, parcels} from the match runs' files
+    (data/derived/<run>/claims.parquet; parcels: matches.parquet, decision auto). A claim in
+    several runs takes its parties from the first run (by name) and parcels from all."""
+    want = sorted(set(uids))
+    out: dict[str, dict[str, Any]] = {}
+    if not want:
+        return out
+    con = duckdb.connect()
+    try:
+        for f in sorted(derived.glob("*/claims.parquet")):
+            have = {r[0] for r in con.execute(
+                "DESCRIBE SELECT * FROM read_parquet(?)", [f.as_posix()]).fetchall()}  # fmt: skip
+            if not {"claim_uid", "source_id", "debtor_party_ids"} <= have:
+                continue
+            for uid, src, parties in con.execute(
+                "SELECT claim_uid, source_id, debtor_party_ids FROM read_parquet(?) "
+                "WHERE list_contains(?::VARCHAR[], claim_uid) ORDER BY claim_uid",
+                [f.as_posix(), want]).fetchall():  # fmt: skip
+                out.setdefault(str(uid), {"run": f.parent.name, "source_id": str(src),
+                                          "debtor_party_ids": sorted(parties or []),
+                                          "parcels": set()})  # fmt: skip
+            m = f.parent / "matches.parquet"
+            if not m.exists():
+                continue
+            cols = {r[0] for r in con.execute(
+                "DESCRIBE SELECT * FROM read_parquet(?)", [m.as_posix()]).fetchall()}  # fmt: skip
+            if not {"instrument_uid", "parcel_uid", "decision"} <= cols:
+                continue
+            for uid, parcel in con.execute(
+                "SELECT DISTINCT instrument_uid, parcel_uid FROM read_parquet(?) "
+                "WHERE decision = 'auto' AND parcel_uid IS NOT NULL "
+                "AND list_contains(?::VARCHAR[], instrument_uid)",
+                [m.as_posix(), want]).fetchall():  # fmt: skip
+                if str(uid) in out:
+                    out[str(uid)]["parcels"].add(str(parcel))
+    finally:
+        con.close()
+    for c in out.values():
+        c["parcels"] = sorted(c["parcels"])
+    return out
+
+
+def party_refs(con: duckdb.DuckDBPyConnection, claim: Mapping[str, Any]) -> list[str]:
+    """A resolved claim's debtor parties as index refs (source_id:party_id): the records the
+    index holds under those party ids, else the claim's own source."""
+    pids = [str(p) for p in claim["debtor_party_ids"]]
+    if not pids:
+        return []
+    found: dict[str, list[str]] = {}
+    for src, pid in con.execute(
+        f"SELECT DISTINCT source_id, party_id FROM names WHERE party_id IN {_in(pids)} "  # noqa: S608
+        "ORDER BY ALL").fetchall():  # fmt: skip
+        found.setdefault(str(pid), []).append(str(src))
+    return [f"{s}:{p}" for p in pids for s in found.get(p, [str(claim["source_id"])])]
+
+
+def auto_entries(
+    con: duckdb.DuckDBPyConnection, auto: Mapping[str, Any], derived: Path = DERIVED,
+    contact_log: Path = CONTACT_LOG,
+) -> list[dict[str, Any]]:  # fmt: skip
+    """Watch entries for every open claim (module doc): one `ref` per debtor party and one
+    `parcel` per auto-matched parcel, labelled with the claim; a claim no run holds becomes
+    an entry that only carries that note."""
+    from equity.lead_export import read_log
+
+    opened, closed = open_claims(read_log(contact_log))
+    wanted = set(opened) if auto.get("contact_log") else set()
+    notes: list[dict[str, Any]] = []
+    for run in auto.get("exports") or []:
+        path = latest_export(derived, str(run))
+        if path is None:
+            where = derived / str(run).lower() / "exports"
+            notes.append({"claim": f"export:{run}", "label": f"exports of run {run}",
+                          "note": f"no leads export under {where}"})  # fmt: skip
+            continue
+        wanted |= {u for u in export_claims(path) if u not in closed}
+    claims = resolve_claims(derived, wanted)
+    out: list[dict[str, Any]] = []
+    for uid in sorted(wanted):
+        label = f"claim {uid}"
+        c = claims.get(uid)
+        if c is None:
+            out.append({"claim": uid, "label": label,
+                        "note": "claim not found in any run's claims.parquet"})  # fmt: skip
+            continue
+        out += [{"ref": r, "label": label, "claim": uid} for r in party_refs(con, c)]
+        out += [{"parcel": p, "label": label, "claim": uid} for p in c["parcels"]]
+    return out + notes
+
+
+# -- what the index holds for one entry ---------------------------------------------------------
 
 
 def _parties(
@@ -75,8 +317,211 @@ def _parties(
     return [(str(a), str(b)) for a, b in rows], ""
 
 
-def observe(con: duckdb.DuckDBPyConnection, e: dict[str, Any]) -> dict[str, Any]:
+def _money(amount: Any, sep: str = " ") -> str:
+    return f"{sep}${float(amount):,.0f}" if amount is not None else ""
+
+
+def tax_sales(con: duckdb.DuckDBPyConnection, parcels: Iterable[str], why: str = ""
+              ) -> dict[str, str]:  # fmt: skip
+    """The tax-sale stages (tax_sale_events) of these parcels, as sale items. The key leaves
+    the date out, so a list re-read with a new date is not new."""
+    uids = sorted(set(parcels))
+    items: dict[str, str] = {}
+    if not uids:
+        return items
+    for r in _rows(con, f"""
+        SELECT source_id, parcel_uid, record_key, event, event_date, tax_year, amount,
+               certificate_no, status_raw FROM tax_sale_events
+        WHERE parcel_uid IN {_in(uids)}""", []):  # noqa: S608  # fmt: skip
+        extra = [x for x in (f"tax year {r['tax_year']}" if r["tax_year"] else "",
+                             f"certificate {r['certificate_no']}" if r["certificate_no"] else "",
+                             f"'{r['status_raw']}'" if r["status_raw"] else "") if x]  # fmt: skip
+        items[f"sale:tse:{r['source_id']}:{r['parcel_uid']}:{r['record_key']}:{r['event']}"] = (
+            f"{LABELS['sale']} {r['source_id']}: tax sale {r['event']} {r['event_date']} on "
+            f"{r['parcel_uid']}{_money(r['amount'])}"
+            + (f" ({', '.join(extra)})" if extra else "")
+            + f" [{r['source_id']}:{r['record_key']}]{why}"
+        )
+    return items
+
+
+def debtor_parcels(
+    con: duckdb.DuckDBPyConnection, parties: list[tuple[str, str]]
+) -> dict[str, str]:
+    """parcel_uid -> how it is the watched records': 'owned' (listed owner) or 'matched' (the
+    matcher's auto link, m_matches)."""
+    mine = set(parties)
+    ids = {p for _s, p in parties}
+    out: dict[str, str] = {}
+    if not ids:
+        return out
+    for src, pid, uid in con.execute(f"""
+        SELECT source_id, party_id, parcel_uid FROM owners
+        WHERE party_id IN {_in(ids)}""").fetchall():  # noqa: S608  # fmt: skip
+        if (str(src), str(pid)) in mine and uid:
+            out[str(uid)] = "owned"
+    for (uid,) in con.execute(f"""
+        SELECT DISTINCT parcel_uid FROM m_matches WHERE debtor_party_id IN {_in(ids)}
+          AND decision = 'auto' AND parcel_uid IS NOT NULL""").fetchall():  # noqa: S608  # fmt: skip
+        out.setdefault(str(uid), "matched")
+    return out
+
+
+def parcel_rows(
+    con: duckdb.DuckDBPyConnection, parcels: Mapping[str, str], k: Kinds,
+    skip: Iterable[str] = (),
+) -> dict[str, str]:  # fmt: skip
+    """Forced-sale and surplus rows on a watched record's parcels: list documents recorded
+    against them (not already items, `skip`) and their tax-sale stages."""
+    items: dict[str, str] = {}
+    if not parcels:
+        return items
+    seen = set(skip)
+    why = {"owned": "a parcel the watched record owns",
+           "matched": "a parcel the matcher linked to the watched record"}  # fmt: skip
+    for r in _rows(con, f"""
+        SELECT x.parcel_uid, i.source_id, i.instrument_uid, i.doc_type, i.doc_type_raw,
+               i.recorded_on, i.amount
+        FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
+        WHERE x.parcel_uid IN {_in(parcels)}""", []):  # noqa: S608  # fmt: skip
+        kind = k.of(r["source_id"])
+        if kind not in ("sale", "surplus") or f"doc:{r['source_id']}:{r['instrument_uid']}" in seen:
+            continue
+        items[f"{kind}:{r['source_id']}:{r['instrument_uid']}"] = (
+            f"{k.label(r['source_id'])}{r['doc_type_raw'] or r['doc_type']} recorded "
+            f"{r['recorded_on']} against {r['parcel_uid']}{_money(r['amount'])} "
+            f"[{r['source_id']}:{r['instrument_uid']}] ({why[parcels[r['parcel_uid']]]})"
+        )
+    for p, how in sorted(parcels.items()):
+        items.update(tax_sales(con, [p], f" ({why[how]})"))
+    return items
+
+
+def payees(
+    con: duckdb.DuckDBPyConnection, parties: Iterable[tuple[str, str]], k: Kinds,
+    suffix: Mapping[tuple[str, str], str] | None = None,
+) -> dict[str, str]:  # fmt: skip
+    """Payee items for the records on a payee list: one per payee business (a payee's rows in
+    one partition of the list, equity.adapters.vendor_payments), or the record itself."""
+    pay = {(s, p) for s, p in parties if k.of(s) == "payee"}
+    items: dict[str, str] = {}
+    if not pay:
+        return items
+    ids = {p for _s, p in pay}
+    names = {(str(s), str(p)): str(n) for s, p, n in con.execute(
+        f"SELECT source_id, party_id, raw_name FROM names WHERE party_id IN {_in(ids)}"  # noqa: S608
+    ).fetchall()}  # fmt: skip
+    found: set[tuple[str, str]] = set()
+    for r in _rows(con, f"""
+        SELECT r.source_id, r.party_id, r.sos_id, r.title, b.name, b.formed_on
+        FROM business_roles r LEFT JOIN businesses b USING (source_id, sos_id)
+        WHERE r.party_id IN {_in(ids)}""", []):  # noqa: S608  # fmt: skip
+        key = (r["source_id"], r["party_id"])
+        if key not in pay:
+            continue
+        found.add(key)
+        items[f"payee:{r['source_id']}:{r['sos_id']}"] = (
+            f"{k.label(r['source_id'])}{r['name'] or names.get(key, '')} "
+            f"[{r['source_id']}:{r['sos_id']}]"
+            + (f" ({r['title']})" if r["title"] else "")
+            + (f", from {r['formed_on']}" if r["formed_on"] else "")
+            + (suffix or {}).get(key, "")
+        )
+    for key in sorted(pay - found):
+        items[f"payee:{key[0]}:{key[1]}"] = (
+            f"{k.label(key[0])}{names.get(key, '')} [{key[0]}:{key[1]}]"
+            + (suffix or {}).get(key, "")
+        )
+    return items
+
+
+def _state_of(src_state: Any, addr_state: Any) -> str:
+    return str(addr_state or "US") if src_state == "US" else str(src_state or "")
+
+
+def same_name(con: duckdb.DuckDBPyConnection, ref: str, k: Kinds) -> tuple[dict[str, str], str]:
+    """Payee, ucc, surplus and sale items of other records with the watched record's name in
+    its state, each graded against it (grade_pair; rejected pairs left out), and a note."""
+    src, _, pid = ref.partition(":")
+    me = _rows(con, """
+        SELECT n.name_key, n.name_flag, s.state AS s_state, a.state AS a_state
+        FROM names n JOIN sources s USING (source_id)
+        LEFT JOIN addresses a ON a.address_id = n.address_id
+        WHERE n.source_id = ? AND n.party_id = ?""", [src, pid])  # fmt: skip
+    if not me or not me[0]["name_key"] or me[0]["name_flag"]:
+        return {}, ""
+    state = _state_of(me[0]["s_state"], me[0]["a_state"])
+    rows = _rows(con, f"""
+        SELECT n.source_id, n.party_id, n.raw_name, s.state AS s_state, a.state AS a_state
+        FROM names n JOIN sources s USING (source_id)
+        LEFT JOIN addresses a ON a.address_id = n.address_id
+        WHERE n.name_key = ? {not_restricted("n.source_id")}""", [me[0]["name_key"]])  # noqa: S608  # fmt: skip
+    kin = {(r["source_id"], r["party_id"]): r["raw_name"] for r in rows
+           if (r["source_id"], r["party_id"]) != (src, pid)
+           and _state_of(r["s_state"], r["a_state"]) == state}  # fmt: skip
+    if len(kin) > MAX_NAME_RECORDS:
+        return {}, f"{len(kin)} other records share this name in {state}: not watched by name"
+    if not kin:
+        return {}, ""
+    ids = {p for _s, p in kin}
+    excl = set(k.exclude_roles)
+    found: dict[str, tuple[tuple[str, str], str]] = {}  # item key -> (kin record, text)
+    for r in _rows(con, f"""
+        SELECT ip.source_id, ip.party_id, ip.role, i.instrument_uid, i.doc_type, i.doc_type_raw,
+               i.recorded_on, i.amount
+        FROM instrument_parties ip JOIN instruments i USING (source_id, instrument_uid)
+        WHERE ip.party_id IN {_in(ids)}""", []):  # noqa: S608  # fmt: skip
+        key = (r["source_id"], r["party_id"])
+        if key not in kin or r["role"] in excl:
+            continue
+        ref_ = f"[{r['source_id']}:{r['instrument_uid']}]"
+        doc = r["doc_type_raw"] or r["doc_type"]
+        kind = k.of(r["source_id"])
+        if r["doc_type"] in k.ucc_doc_types:
+            found[f"ucc:{r['source_id']}:{r['instrument_uid']}"] = (key, (
+                f"UCC filing {doc} recorded {r['recorded_on']} ({r['role']})"
+                f"{_money(r['amount'])} {ref_}"))  # fmt: skip
+        elif kind in ("sale", "surplus"):
+            found[f"{kind}:{r['source_id']}:{r['instrument_uid']}"] = (key, (
+                f"{k.label(r['source_id'])}{doc} recorded {r['recorded_on']} ({r['role']})"
+                f"{_money(r['amount'])} {ref_}"))  # fmt: skip
+    for r in _rows(con, f"""
+        SELECT cp.source_id, cp.party_id, cp.role, c.case_uid, c.case_number, c.filed_on
+        FROM case_parties cp JOIN cases c USING (source_id, case_uid)
+        WHERE cp.party_id IN {_in(ids)}""", []):  # noqa: S608  # fmt: skip
+        key = (r["source_id"], r["party_id"])
+        if key in kin and r["role"] not in excl and k.of(r["source_id"]) == "sale":
+            found[f"sale:{r['source_id']}:{r['case_uid']}"] = (key, (
+                f"{k.label(r['source_id'])}case {r['case_number']} filed {r['filed_on']} "
+                f"({r['role']}) [{r['source_id']}:{r['case_uid']}]"))  # fmt: skip
+    named = {key for key, _t in found.values()}
+    for key in sorted(kin):  # on a surplus or sale list with nothing recorded under the name
+        kind = k.of(key[0])
+        if kind in ("sale", "surplus") and key not in named:
+            found[f"{kind}:{key[0]}:{key[1]}"] = (key, f"{k.label(key[0])}named "
+                                                       f"[{key[0]}:{key[1]}]")  # fmt: skip
+    pay = {key for key in kin if k.of(key[0]) == "payee"}
+    graded = {key for key, _t in found.values()} | pay
+    if not graded:
+        return {}, ""
+    refs = [f"{s}:{p}" for s, p in sorted(graded)]
+    names = pair_names(con, [ref, *refs])
+    suffix: dict[tuple[str, str], str] = {}
+    for key in sorted(graded):
+        g = grade_pair(con, ref, f"{key[0]}:{key[1]}", names)
+        if g["grade"] != "reject":
+            suffix[key] = (f"; same name as the watched record: {kin[key]} [{key[0]}:{key[1]}], "
+                           f"grade {g['grade']} ({g['rule']})")  # fmt: skip
+    items = {item: text + suffix[key] for item, (key, text) in found.items() if key in suffix}
+    items.update(payees(con, [x for x in pay if x in suffix], k, suffix))
+    return items, ""
+
+
+def observe(
+    con: duckdb.DuckDBPyConnection, e: dict[str, Any], kinds: Kinds | None = None
+) -> dict[str, Any]:
     """What the index holds now for one entry: {item id: description}, plus a note."""
+    k = kinds or load_kinds()
     items: dict[str, str] = {}
     if e.get("parcel"):
         uid = str(e["parcel"])
@@ -85,18 +530,25 @@ def observe(con: duckdb.DuckDBPyConnection, e: dict[str, Any]) -> dict[str, Any]
             FROM instrument_parcels x JOIN instruments i USING (source_id, instrument_uid)
             WHERE x.parcel_uid = ?""", [uid]):  # fmt: skip
             items[f"doc:{r['source_id']}:{r['instrument_uid']}"] = (
-                f"{r['doc_type']} recorded {r['recorded_on']} against {uid}"
+                k.label(r["source_id"])
+                + ("UCC filing " if r["doc_type"] in k.ucc_doc_types else "")
+                + f"{r['doc_type']} recorded {r['recorded_on']} against {uid}"
                 + (f" (${float(r['amount']):,.0f})" if r["amount"] is not None else "")
             )
         for r in _rows(con, """
             SELECT o.source_id, o.party_id, n.raw_name FROM owners o
             JOIN names n USING (source_id, party_id) WHERE o.parcel_uid = ?""", [uid]):  # fmt: skip
-            items[f"owner:{r['source_id']}:{r['party_id']}"] = f"owner of {uid}: {r['raw_name']}"
+            items[f"owner:{r['source_id']}:{r['party_id']}"] = (
+                f"{k.label(r['source_id'])}owner of {uid}: {r['raw_name']}"
+            )
         for r in _rows(con, "SELECT * FROM tax_delinquencies WHERE parcel_uid = ?", [uid]):
             items[f"taxdelinq:{r['source_id']}:{r['certificate_no']}"] = (
                 f"tax delinquency listing {r['status_raw']} (observed {r['observed_on']}) on {uid}"
             )
+        items.update(tax_sales(con, [uid]))
         return {"items": items, "note": ""}
+    if not (e.get("ref") or e.get("name")):
+        return {"items": items, "note": str(e.get("note") or "nothing to watch")}
     parties, note = _parties(con, e)
     if not parties:
         return {"items": items, "note": note or "no record found"}
@@ -109,7 +561,9 @@ def observe(con: duckdb.DuckDBPyConnection, e: dict[str, Any]) -> dict[str, Any]
         WHERE ip.party_id IN {_in(ids)}""", []):  # noqa: S608  # fmt: skip
         if (r["source_id"], r["party_id"]) in mine:
             items[f"doc:{r['source_id']}:{r['instrument_uid']}"] = (
-                f"{r['doc_type']} recorded {r['recorded_on']} ({r['role']})"
+                k.label(r["source_id"])
+                + ("UCC filing " if r["doc_type"] in k.ucc_doc_types else "")
+                + f"{r['doc_type']} recorded {r['recorded_on']} ({r['role']})"
                 + (f" ${float(r['amount']):,.0f}" if r["amount"] is not None else "")
             )
     for r in _rows(con, f"""
@@ -122,7 +576,8 @@ def observe(con: duckdb.DuckDBPyConnection, e: dict[str, Any]) -> dict[str, Any]
         if (r["source_id"], r["party_id"]) not in mine:
             continue
         key = f"case:{r['source_id']}:{r['case_uid']}"
-        items[key] = f"case {r['case_number']} filed {r['filed_on']} ({r['role']})"
+        items[key] = (f"{k.label(r['source_id'])}case {r['case_number']} filed {r['filed_on']} "
+                      f"({r['role']})")  # fmt: skip
         if r["entered_on"]:
             items[key + ":judgment"] = f"judgment entered {r['entered_on']} in {r['case_number']}"
         if r["chapter"]:
@@ -136,20 +591,34 @@ def observe(con: duckdb.DuckDBPyConnection, e: dict[str, Any]) -> dict[str, Any]
         WHERE o.party_id IN {_in(ids)}""", []):  # noqa: S608  # fmt: skip
         if (r["source_id"], r["party_id"]) in mine:
             items[f"owns:{r['source_id']}:{r['parcel_uid']}"] = f"listed owner of {r['parcel_uid']}"
+    items.update(payees(con, parties, k))
+    items.update(parcel_rows(con, debtor_parcels(con, parties), k, skip=items))
+    if e.get("ref"):
+        more, kin_note = same_name(con, str(e["ref"]), k)
+        items.update({x: t for x, t in more.items() if x not in items})
+        note = "; ".join(x for x in (note, kin_note) if x)
     return {"items": items, "note": note}
 
 
+def _kind(item: str) -> str:
+    return item.split(":", 1)[0]
+
+
 def check(
-    con: duckdb.DuckDBPyConnection, entries: list[dict[str, Any]], state_file: Path
-) -> list[dict[str, Any]]:
+    con: duckdb.DuckDBPyConnection, entries: list[dict[str, Any]], state_file: Path,
+    kinds: Kinds | None = None,
+) -> list[dict[str, Any]]:  # fmt: skip
     """Compare each entry with its last snapshot; save the new snapshot. Returns one result per
-    entry: {key, label, baseline, new: [descriptions], gone: [...], note}."""
+    entry: {key, label, baseline, new: [descriptions], gone: [...], note}. Items of a kind the
+    last snapshot did not hold (one written before the kind existed) are a baseline too."""
     previous = json.loads(state_file.read_text()) if state_file.exists() else {}
-    current: dict[str, Any] = {}
+    known = set(previous.get(STATE_KINDS, OLD_KINDS))
+    k = kinds or load_kinds()
+    current: dict[str, Any] = {STATE_KINDS: list(KINDS)}
     results = []
     for e in entries:
         key = entry_key(e)
-        seen = observe(con, e)
+        seen = observe(con, e, k)
         before = previous.get(key)
         now = seen["items"]
         current[key] = now
@@ -160,8 +629,8 @@ def check(
             continue
         results.append({
             "key": key, "label": e.get("label", ""), "baseline": False,
-            "new": [now[k] for k in sorted(set(now) - set(before))],
-            "gone": [before[k] for k in sorted(set(before) - set(now))],
+            "new": [now[x] for x in sorted(set(now) - set(before)) if _kind(x) in known],
+            "gone": [before[x] for x in sorted(set(before) - set(now))],
             "note": seen["note"], "items": len(now),
         })  # fmt: skip
     state_file.parent.mkdir(parents=True, exist_ok=True)
@@ -178,6 +647,8 @@ def report(results: list[dict[str, Any]], when: datetime) -> str:
         if not (r["new"] or r["gone"] or r["note"]):
             continue
         lines.append(f"## {r['label'] or r['key']}")
+        if r["label"]:
+            lines.append(f"- entry: {r['key']}")
         lines += [f"- NEW: {x}" for x in r["new"]]
         lines += [f"- gone from the index: {x}" for x in r["gone"]]
         if r["note"]:
@@ -193,17 +664,24 @@ def run(
     log: Any = print,
     con: duckdb.DuckDBPyConnection | None = None,
     env: Mapping[str, str] | None = None,
+    derived: Path = DERIVED,
+    contact_log: Path = CONTACT_LOG,
 ) -> list[dict[str, Any]] | None:
     """Check a watchlist file if there is one (None if not) and write the alerts file. Pass
     `con` to reuse an open connection (build does: one process may not open the file twice).
-    When something changed and EQUITY_NOTIFY_URL is set (in `env`, default the process
-    environment), a counts-only alert is pushed (equity.notify)."""
+    The file's `auto` block adds the open claims (auto_entries, read from `derived` and
+    `contact_log`). When something changed and EQUITY_NOTIFY_URL is set (in `env`, default
+    the process environment), a counts-only alert is pushed (equity.notify)."""
     if not watchlist.exists():
         return None
     own = con is None
     con = con or connect(db, read_only=True)
     try:
-        results = check(con, load(watchlist), out / "state.json")
+        entries = load(watchlist)
+        auto = load_auto(watchlist)
+        if auto:
+            entries += auto_entries(con, auto, derived, contact_log)
+        results = check(con, merge(entries), out / "state.json")
     finally:
         if own:
             con.close()
@@ -224,12 +702,19 @@ def run(
 
 
 def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
+    args_in = sys.argv[1:] if argv is None else argv
+    if args_in[:1] == ["recheck"]:
+        from equity import lead_recheck
+
+        return lead_recheck.main(args_in[1:])
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--db", type=Path, default=DEFAULT_DB)
     ap.add_argument("--list", type=Path, default=WATCHLIST)
     ap.add_argument("--out", type=Path, default=OUT)
-    args = ap.parse_args(argv)
-    if run(args.db, args.list, args.out) is None:
+    ap.add_argument("--derived", type=Path, default=DERIVED)
+    args = ap.parse_args(args_in)
+    if run(args.db, args.list, args.out, derived=args.derived,
+           contact_log=args.derived / "contact_log.jsonl") is None:  # fmt: skip
         print(f"no watchlist at {args.list} (template: docs/watchlist-template.yaml)")
         return 1
     return 0
