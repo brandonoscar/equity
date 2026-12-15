@@ -162,7 +162,7 @@ def names_of(notice: Mapping[str, Any]) -> tuple[list[str], list[str]]:
 
 class FortBendConstableSales(Adapter):
     source_id: ClassVar[str] = "tx.fort_bend.constable_sales"
-    adapter_version: ClassVar[str] = "1"
+    adapter_version: ClassVar[str] = "2"  # 2: judgment_obligor (equity.adapters.writ_sales)
     access_method: ClassVar[str] = "html"
 
     def __init__(self, client: PoliteClient | None = None) -> None:

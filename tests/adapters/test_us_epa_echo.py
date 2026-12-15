@@ -249,3 +249,16 @@ def test_fixture_normalizes() -> None:
     assert t["address"] > 0
     src = a.source_row()
     assert src["access_method"] == "bulk" and src["cost_model"] == "free"
+
+
+def test_each_debtor_owes_each_judgment() -> None:
+    defendants = [{"DEFENDANT_NAME": n, "NAMED_IN_SETTLEMENT_FLAG": f}
+                  for n, f in (("TESTOWNER CORP", "Y"), ("TESTOWNER LLC", "Y"),
+                               ("TESTOTHER INC", "N"))]  # fmt: skip
+    got = norm([case(defendants=defendants,
+                     conclusions=[conclusion(), conclusion(ENF_CONCLUSION_ID="12")])])  # fmt: skip
+    names = {p["party_id"]: p["raw_name"] for p in of(got, "party")}
+    pairs = sorted((o["judgment_uid"], names[o["party_id"]]) for o in of(got, "judgment_obligor"))
+    assert pairs == [(f"us.epa.icis:05-2019-0001:{n}", d) for n in ("11", "12")
+                     for d in ("TESTOWNER CORP", "TESTOWNER LLC")]  # fmt: skip
+    assert {o["role"] for o in of(got, "judgment_obligor")} == {"principal"}
