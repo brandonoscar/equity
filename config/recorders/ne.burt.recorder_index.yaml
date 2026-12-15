@@ -1,0 +1,359 @@
+# Burt County, NE: register of deeds index on Nebraska Deeds Online (MIPS Inc.,
+# https://www.nebraskadeedsonline.us/search.aspx?county=31). Read by the generic adapter
+# src/equity/adapters/nebraska_deeds_online.py (platform: nebraska_deeds_online).
+#
+# Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
+# the county's own instrument-type list (317 types). How each was mapped:
+# default 176, excluded 5, hidden 1, lexicon 60, lexicon_neutral 2, ne_rule 67, rule 7
+# (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
+# rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
+# hidden = a death certificate code the list leaves out but searches return).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was checked on Hall County rows for trust deeds, releases and the
+#    state tax lien; construction liens, judgments and lis pendens keep other/other;
+#  - NE: which recorded documents are judgment liens is not settled here (district court
+#    judgments are liens from entry, Neb. Rev. Stat. 25-1504, to confirm); no
+#    judgment_filings.yaml entry until it is;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: nebraska_deeds_online
+source_id: ne.burt.recorder_index
+name: Burt County NE Register of Deeds index (Nebraska Deeds Online)
+county_name: Burt
+county_fips: "31021"
+county_id: 31
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A window is loaded once its last day is this many days old (names are indexed after
+# recording; a built window is not re-read).
+index_lag_days: 14
+span_days: 7
+min_interval_s: 3.0
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.nebraskadeedsonline.us/
+  summary: "Nebraska Deeds Online (MIPS Inc.) has no terms of use on its home, search, advanced search or document pages (checked 2026-12-15), only the footer 'Copyright 2009 MIPS Inc. All rights reserved', not a bar under the owner's 2026-12-15 ruling. Index search is free and works without logging in; no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart; every county is on the one host."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks (no login, no CAPTCHA); 2026-12-15: a bare copyright footer is not a bar"
+codes:
+  "AA": {name: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ABOS": {name: "AMENDED BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "AC": {name: "ACQUISITION CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "ACK": {name: "ACKNOWLEDGEMENT OF DOT", doc_type: OTHER, grantors: other, grantees: other}
+  "ACKDOT": {name: "ACKNOWLEDGEMENT & DEED OF TRUS", doc_type: OTHER, grantors: other, grantees: other}
+  "ADDEN": {name: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "ADOT": {name: "AMEND DOT", doc_type: OTHER, grantors: other, grantees: other}
+  "AFF": {name: "AFFIDAVITS", doc_type: OTHER, grantors: other, grantees: other}
+  "AFFLA": {name: "AFFIDAVIT OF LOST ASSIGNMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFMH": {name: "AFFIDAVIT MOBILE HOME", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFT": {name: "AFF.-TRANSFER OF REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "AGMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGMTPL": {name: "AGREEMENT FOR PRIOR LIEN HOLDE", doc_type: OTHER, grantors: other, grantees: other}
+  "ALC": {name: "AMENDED LAND CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMEND": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMFS": {name: "AMEND FINANCE STMT- DO NOT USE", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOD": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "ANOTS": {name: "AMENDED NTC TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "AOC": {name: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "AOE": {name: "ACCEPTANCE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AOH": {name: "AFFIDAVIT OF HEIRSHIP", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AOI": {name: "ASSIGNMENT OF INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "AOV": {name: "ABSTRACT OF VOTES", doc_type: OTHER, grantors: other, grantees: other}
+  "APPST": {name: "APPOINTMENT OF SUC TR", doc_type: OTHER, grantors: other, grantees: other}
+  "AR": {name: "ASSIGN RENT - MTG", doc_type: OTHER, grantors: other, grantees: other}
+  "ART": {name: "ARTICLES", doc_type: OTHER, grantors: other, grantees: other}
+  "AS": {name: "ADMIN SUBDIVISION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASD": {name: "AMENDED SHERIFF DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "ASDOT": {name: "ASSIGNMENT OF DEED OF TRUST", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "ASR": {name: "ASSIGN. OF RENTS & SECURE AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSEA": {name: "ASSIGNMENT OF EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSI": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "ASSLEA": {name: "ASSIGNMENT OF LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSPP": {name: "ASSIGNMENT OF PERSONAL PROPERT", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSR": {name: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: borrower, grantees: lender}
+  "BCCO": {name: "BURT COUNTY CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "BCD": {name: "BURT COUNTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BCED": {name: "BURT COUNTY EASEMENT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "BCR": {name: "BURT COUNTY RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "BOND": {name: "BOND", doc_type: OTHER, grantors: other, grantees: other}
+  "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "BTD": {name: "BANKRUPTCY TRUSTEES DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CA": {name: "CORRECTED AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CAD": {name: "CORRECTIVE ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "CASSI": {name: "CORRECTED ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "CC": {name: "CERTIFIED COPIES", doc_type: OTHER, grantors: other, grantees: other}
+  "CCL": {name: "CORRECTED CONSTRUCTION LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "CCP": {name: "CORRECTED CERTIFICATE/PROCEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CD": {name: "CORRECTION DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CDOD": {name: "CORRECTED DEED OF DIST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDOT": {name: "CORRECTED DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CDR": {name: "CORRECTED - DEED OF RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "CEMD": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CER": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {name: "CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CFPR": {name: "CONFIRMATORY PART REL", doc_type: OTHER, grantors: other, grantees: other}
+  "CJTWD": {name: "CORP JOINT TENANCY WD", doc_type: OTHER, grantors: other, grantees: other}
+  "CL": {name: "CONST LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "CLAIM": {name: "CLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "CLR": {name: "CONSTRUCTION LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
+  "CM": {name: "CERT MAIL PROOF OF SERVE", doc_type: OTHER, grantors: other, grantees: other}
+  "CND": {name: "CANCELLATION NOTICE OF DEFAUL", doc_type: OTHER, grantors: other, grantees: other}
+  "CNOD": {name: "COR NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "CO": {name: "CERTIFICATION OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
+  "COEAS": {name: "BURT COUNTY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "COM": {name: "CERTIFICATE OF MERGER", doc_type: OTHER, grantors: other, grantees: other}
+  "CON": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDEM": {name: "CONDEMNATION NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "CONMT": {name: "CONSTRUCTION MTG", doc_type: OTHER, grantors: other, grantees: other}
+  "COP": {name: "CERTIFICATE OF PENDENCY", doc_type: OTHER, grantors: other, grantees: other}
+  "CORE": {name: "RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "CORPAS": {name: "CORPORATION ASSIGNMENT OF DOT", doc_type: OTHER, grantors: other, grantees: other}
+  "COS": {name: "CERTIFICATE OF SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "COSD": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "COT": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "COTCO": {name: "CERTIFICATE OF TRUST-COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "COURT": {name: "COURT DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {name: "COVENANT -\"USE\" COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "CP": {name: "CERTIFICATE/PROCEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CPR": {name: "CORRECTED PARTIAL RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CQCD": {name: "CORPORATE QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CQD": {name: "CORRECT QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CR": {name: "COUNTY ROAD", doc_type: OTHER, grantors: other, grantees: other}
+  "CSA": {name: "CANCELL SUBORDINATION AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "CSOT": {name: "CORRECTIVE SUB. OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "CSPWD": {name: "CORP SPECIAL WAR DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CTD": {name: "CORRECTED TRUST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CUP": {name: "CONDITIONAL USE PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CWD": {name: "CORP WARRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DEC": {name: "DECLARATION TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISC": {name: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "DISDOT": {name: "DISCLAIMER AND DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DISS": {name: "DECREE OF DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "DOD": {name: "DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DOH": {name: "DESIGNATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "DOPR": {name: "DEED OF PARTIAL RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "DOR": {name: "DEED OF RECONVEY", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "DOT": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DOTASR": {name: "DEED OF TRUST ASSGN RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DOTNC": {name: "DEED OF TRUST -NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DPOA": {name: "DURABLE POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "DSEV": {name: "DISCHARGE SEVERANCE AGR", doc_type: OTHER, grantors: other, grantees: other}
+  "DUPL": {name: "DUPLEX AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "EAS": {name: "EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ECERT": {name: "ESTOPPEL CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "ED": {name: "EASEMENT DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ES": {name: "ESTOPPEL CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "EXD": {name: "EXECUTORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "FD": {name: "FORECLOSURE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "FE": {name: "FEDERAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "FED": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "FEDDOP": {name: "FED TAX LIEN-DISCHARGE OF PROP", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "FF": {name: "FIXTURE FILINGS", doc_type: FIXTURE_FILING, grantors: other, grantees: other}
+  "FHPA": {name: "FARM HOMESTEAD PROTECTION ACT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSAM": {name: "FINANCE STMT AMEND - DONT USE", doc_type: OTHER, grantors: other, grantees: other}
+  "FSAS": {name: "FINANCE STMT ASSIGN - DONT USE", doc_type: OTHER, grantors: other, grantees: other}
+  "FTR": {name: "FEDERAL TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "FTT": {name: "FEDERAL TAX TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "GD": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "HSPLEN": {name: "HOSPITAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "IND": {name: "INDENTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "IRL": {name: "IRREVOCABLE LICENSE", doc_type: OTHER, grantors: other, grantees: other}
+  "IRTR": {name: "IRREVOCABLE TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "JP": {name: "JUDICIAL PROCEEDINGS", doc_type: OTHER, grantors: other, grantees: other}
+  "JR": {name: "JUDGEMENT RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
+  "JTD": {name: "JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "JTQCD": {name: "JOINT TENANCY QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "JTWD": {name: "JOINT TENANCY WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "JUDG": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LEAS": {name: "LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "LIC": {name: "LICENSE TO FARM", doc_type: OTHER, grantors: other, grantees: other}
+  "LIEN": {name: "LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LLCWD": {name: "LLC WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "LMA": {name: "LOAN MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "LMOD": {name: "LOAN MODIFICATION AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "LP": {name: "LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LPOA": {name: "LIMITED POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "LS&PL": {name: "LOT SPLIT & PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "LSA": {name: "LOT SPLIT APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LSTM": {name: "LOAN STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LTDSUB": {name: "LIMITED SUBORDINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LVT": {name: "LIVING TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "LWD": {name: "LIMITED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MA": {name: "MEMORANDUM AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MAD": {name: "MARSHAL DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MAST": {name: "MASTER DOT", doc_type: OTHER, grantors: other, grantees: other}
+  "MCD": {name: "MASTER COMMISSIONERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MDOT": {name: "MODIFICATION DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "MER": {name: "MEDICAID ESTATE RECORDING", doc_type: OTHER, grantors: other, grantees: other}
+  "MIND": {name: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "ML": {name: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "MLR": {name: "MECHANICS LIEN RELEASE", doc_type: RELEASE, grantors: other, grantees: other}
+  "MOD": {name: "MEMORANDUM OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MOL": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MOLA": {name: "MEMO OF LEASE AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MOR": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "MTG": {name: "MODIFICATION TO GUARANTY", doc_type: OTHER, grantors: other, grantees: other}
+  "NAO": {name: "NOTICE AND ORDER", doc_type: OTHER, grantors: other, grantees: other}
+  "NCC": {name: "NAME CHANGE CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "NCN": {name: "NOTICE OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "NCSL": {name: "NOTICE CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "NDL": {name: "NEBRASKA DEPT LABOR", doc_type: OTHER, grantors: other, grantees: other}
+  "NDLC": {name: "NE DEPARTMENT LABOR CONTINUED", doc_type: OTHER, grantors: other, grantees: other}
+  "NDLR": {name: "NEBR DEPT OF LABOR RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "NLP": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "NOC": {name: "NOTICE OF COMMENCE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOD": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NOE": {name: "NOTICE OF ENCUMBRANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOF": {name: "NOTICE OF FORCLOSURE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOFS": {name: "NOTICE OF FORECLOSURE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOS": {name: "NOTICE OF SUIT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTS": {name: "NTC OF TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NTC": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OPT": {name: "OPTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "ORD": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "ORDE": {name: "ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "PA": {name: "PURCHASE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PARWD": {name: "PARTITION WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "PAT": {name: "PATEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PC": {name: "PROTECTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "PCTWD": {name: "PTNP CO-TRUSTEE WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "PCWD": {name: "PARTNERSHIP CORP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PD": {name: "PARTNERSHIP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PDOR": {name: "PARTIAL DEED OF RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PE": {name: "PERMANENT EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PED": {name: "PERMANENT EASEMENT DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "PENC": {name: "PERMANENT EASEMENT NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PER": {name: "PARTIAL EASEMENT RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PFTLR": {name: "PARTIAL FED TAX LIEN RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PJTWD": {name: "PTNP JT TENANCY WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "PL": {name: "PROPERTY LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "PLA": {name: "PLAT-NO FEES", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "PMOR": {name: "PARTIAL MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "PN": {name: "PROMISSARY NOTE", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "POP": {name: "PROOF OF PUBLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "PR": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PRD": {name: "PERS REP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PRL": {name: "PERS REP LETTERS", doc_type: OTHER, grantors: other, grantees: other}
+  "PTNP": {name: "CERTIFICATE OF PARTNERSHIP", doc_type: OTHER, grantors: other, grantees: other}
+  "PTNPST": {name: "PARTNERSHIP STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "PTRM": {name: "PARTIAL TERMINATION - MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "PWD": {name: "PARTNERSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QCD": {name: "QUIT CLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "QCSD": {name: "QUIT CLAIM SURVIVORSHIP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "RA": {name: "RESCINDING AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RCA": {name: "RELEASE COLLATERAL ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RCDOT": {name: "REVOLVING CREDIT DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "RDOR": {name: "REQUEST FOR DEED OF RECONVEYAN", doc_type: OTHER, grantors: other, grantees: other}
+  "REASLE": {name: "RELEASE OF ASSIGNMENT OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "REL-MO": {name: "RELEASE-MTG.RECORDS", doc_type: OTHER, grantors: other, grantees: other}
+  "REN": {name: "RENUNCIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REQ": {name: "REQUEST FOR NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "RERA": {name: "REAL ESTATE RETENTION AGREEMEN", doc_type: OTHER, grantors: other, grantees: other}
+  "RES": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RES CO": {name: "COUNTY RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESIG": {name: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REV": {name: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REVTOD": {name: "REVOCATION OF DEATH TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
+  "RIDER": {name: "RIDER", doc_type: OTHER, grantors: other, grantees: other}
+  "RLS": {name: "RELEASE -MISC.", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSASS": {name: "RELEASE OF ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSCON": {name: "RELEASE OF CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSDOT": {name: "RELEASE DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "RLSLE": {name: "RELEASE OF LIFE ESTATE", doc_type: OTHER, grantors: other, grantees: other}
+  "RLSLN": {name: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "RLSSUB": {name: "RELEASE SUBORDINATION AGMT.", doc_type: OTHER, grantors: other, grantees: other}
+  "RM": {name: "RESTATED MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "RNLP": {name: "RELEASE NTC LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
+  "ROA": {name: "RELASE OF ASSIGN.-MTG.", doc_type: OTHER, grantors: other, grantees: other}
+  "ROF": {name: "RIGHT OF REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ROM": {name: "RELEASE OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "ROR": {name: "RIGHT OF REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {name: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
+  "RPL": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "RSA": {name: "RELEASE OF SEVERANCE AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "RSBMTG": {name: "RELEASE SUBORDINATE MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "RSLCOL": {name: "RELEASE OF COLLATERAL INTEREST", doc_type: OTHER, grantors: other, grantees: other}
+  "RSLFL": {name: "RELEASE OF FARM LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "RSP": {name: "RELEASE SPECIAL ASSESSMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RTODD": {name: "REVOCABLE TRANSFER/DEATH DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SA": {name: "SUBORDINATION AGREE", doc_type: SUBORDINATION, grantors: lender, grantees: other}
+  "SAFF": {name: "SCRIVENERS AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "SARL": {name: "SAT OF ASSIGN RENT & LEASES", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SB MTG": {name: "SUBORDINATE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "SBA": {name: "SUB APPROVAL", doc_type: OTHER, grantors: other, grantees: other}
+  "SCSA": {name: "SUBORDINATE CHILD SUPP AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "SD": {name: "SHERIFFS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SEA": {name: "SCRIVENERS ERROR AFF", doc_type: OTHER, grantors: other, grantees: other}
+  "SEABC": {name: "SCRIVENERS ERROR AFF-BURT CO", doc_type: OTHER, grantors: other, grantees: other}
+  "SEC": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SEV": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SEVCA": {name: "SEVERENCE AGMT CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "SLA": {name: "SUBORDINATION LEASE AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "SMDOT": {name: "SECOND MTGE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "SOB": {name: "SUGGESTION OF BANKRUPTCY", doc_type: OTHER, grantors: other, grantees: other}
+  "SOL": {name: "SALE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "SOT": {name: "SUBST OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
+  "SP": {name: "SPECIAL ASSESSMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "SPJTWD": {name: "SP JT TENANCY WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPWD": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SQCD": {name: "SURVIVORSHIP QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SSL": {name: "SECRETARY OF STATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "ST&DR": {name: "SBT OF TR & DOR", doc_type: OTHER, grantors: other, grantees: other}
+  "STL": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
+  "STR": {name: "STATE TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
+  "STT": {name: "STATE TAX LIEN TERMS", doc_type: OTHER, grantors: other, grantees: other}
+  "SUP": {name: "SUPPLEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SUR": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "SWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAXD": {name: "TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TAXDCO": {name: "TAX DEED COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "TD": {name: "TRUST DEED", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "TD&AR": {name: "TRUST DEED & ASSGMT.OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "TDA": {name: "TRUST DEED ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "TDM": {name: "TRUST DEED MODICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TDOD": {name: "TRUSTEES DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TDOR": {name: "TRUSTEES DEED OF RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "TE": {name: "TEMPORARY EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "TENC": {name: "TEMPORARY EASEMENT NO CHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "TER": {name: "FEDERAL TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "TERM": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TJTD": {name: "TRUSTEES JT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TNOC": {name: "TERM NTC OF COMM", doc_type: OTHER, grantors: other, grantees: other}
+  "TODD": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TOT": {name: "TERMINATION OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "TPLA": {name: "THIRD PARTY LENDER AGMT.", doc_type: OTHER, grantors: other, grantees: other}
+  "TRM": {name: "TERMINATION MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "TRN": {name: "TRADE NAME", doc_type: OTHER, grantors: other, grantees: other}
+  "TSD": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TSQCD": {name: "TRUSTEES QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TTD": {name: "TREASURERS TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TWD": {name: "TRUSTEES WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "UCCA": {name: "UCC -AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCC": {name: "UCC CONTINUED", doc_type: OTHER, grantors: other, grantees: other}
+  "UCCT": {name: "UCC TERM", doc_type: OTHER, grantors: other, grantees: other}
+  "UFS": {name: "UCC-FINANCE STMNT", doc_type: OTHER, grantors: other, grantees: other}
+  "UL": {name: "UTILITY LIEN", doc_type: STATUTORY_LIEN, grantors: other, grantees: other}
+  "ULR": {name: "UTILITY LIEN REL", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVE": {name: "WAIVER OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "WAIVER": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WDRE": {name: "WARRANTY DEED-RECORDERS ERROR", doc_type: OTHER, grantors: other, grantees: other}
+  "WED": {name: "WARRANTY EASEMENT DEED", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "WILL": {name: "WILL", doc_type: OTHER, grantors: other, grantees: other}
+  "WOD": {name: "WAIVER OF DENSITY", doc_type: OTHER, grantors: other, grantees: other}
+  "WP": {name: "WRITTEN PERMISSION", doc_type: OTHER, grantors: other, grantees: other}
+  "WWSA": {name: "WASTEWATER SERV AGMT", doc_type: OTHER, grantors: other, grantees: other}
+  "ZONE": {name: "ZONING DOCS", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "AFF&DC": "AFFIDAVIT & DEATH CERT."
+  "CONS": "CONSERVATORSHIP"
+  "DC": "DEATH CERTIFICATES"
+  "DCERTD": "DEATH CERTIFICATE FOR DEED"
+  "DCTODD": "DEATH CERT. - TODD"
+  "DEATH": "DEATH CERTIFICATE"  # hidden: not in the type list

@@ -1,0 +1,129 @@
+{
+ "from": "2025-06-02",
+ "pages": 1,
+ "partial": true,
+ "rows": [
+  {
+   "code": "DOT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 0111DD"
+   ],
+   "grantors": [
+    "TESTOWNER DDDE6E LLC"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02079"
+  },
+  {
+   "code": "WD",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER DDDE6E LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 1E269E"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02078"
+  },
+  {
+   "code": "AGMT",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER C85F93 CORP"
+   ],
+   "grantors": [
+    "TESTOWNER EEA3D4"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02076"
+  },
+  {
+   "code": "TEDEED",
+   "filed": "06/06/2025",
+   "grantees": [
+    "TESTOWNER 8017F3",
+    "TESTOWNER 3D07C4"
+   ],
+   "grantors": [
+    "TESTOWNER 33C5FC",
+    "TESTOWNER D18169"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02073"
+  },
+  {
+   "code": "SUBREC",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 3B610F",
+    "TESTOWNER A63CBD",
+    "TESTOWNER 64DB7F"
+   ],
+   "grantors": [
+    "TESTOWNER FF6649",
+    "TESTOWNER 4749D6",
+    "TESTOWNER 136D2B"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION",
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02068"
+  },
+  {
+   "code": "RECON",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 3DF2BC"
+   ],
+   "grantors": [
+    "TESTOWNER 9FD724"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02067"
+  },
+  {
+   "code": "PTREC",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 77A40F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER AC08CF"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02061"
+  },
+  {
+   "code": "RELALR",
+   "filed": "06/05/2025",
+   "grantees": [
+    "TESTOWNER 77A40F LLC"
+   ],
+   "grantors": [
+    "TESTOWNER 4992FE"
+   ],
+   "legal": [
+    "LOT 1 TEST SUBDIVISION"
+   ],
+   "number": "2025-02060"
+  }
+ ],
+ "rows_read": 20,
+ "to": "2025-06-06",
+ "total": 93
+}

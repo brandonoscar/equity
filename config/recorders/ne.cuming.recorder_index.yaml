@@ -1,0 +1,265 @@
+# Cuming County, NE: register of deeds index on Nebraska Deeds Online (MIPS Inc.,
+# https://www.nebraskadeedsonline.us/search.aspx?county=24). Read by the generic adapter
+# src/equity/adapters/nebraska_deeds_online.py (platform: nebraska_deeds_online).
+#
+# Drafted by equity.adapters.nebraska_deeds_scaffold on 2026-12-15 from
+# the county's own instrument-type list (222 types). How each was mapped:
+# default 102, excluded 3, hidden 2, lexicon 58, ne_rule 52, rule 7
+# (ne_rule = a Nebraska name pattern; lexicon = same name in a reviewed Tyler config;
+# rule = a Tyler description pattern; default = OTHER; _neutral = other/other roles;
+# hidden = a death certificate code the list leaves out but searches return).
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - party direction was checked on Hall County rows for trust deeds, releases and the
+#    state tax lien; construction liens, judgments and lis pendens keep other/other;
+#  - NE: which recorded documents are judgment liens is not settled here (district court
+#    judgments are liens from entry, Neb. Rev. Stat. 25-1504, to confirm); no
+#    judgment_filings.yaml entry until it is;
+#  - exclude_codes: vital, family, guardianship, medical and military records are dropped
+#    before anything is stored (data minimization).
+platform: nebraska_deeds_online
+source_id: ne.cuming.recorder_index
+name: Cuming County NE Register of Deeds index (Nebraska Deeds Online)
+county_name: Cuming
+county_fips: "31039"
+county_id: 24
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years
+# A window is loaded once its last day is this many days old (names are indexed after
+# recording; a built window is not re-read).
+index_lag_days: 14
+span_days: 7
+min_interval_s: 3.0
+skip_names: ["PUBLIC", "THE PUBLIC"]
+terms:
+  url: https://www.nebraskadeedsonline.us/
+  summary: "Nebraska Deeds Online (MIPS Inc.) has no terms of use on its home, search, advanced search or document pages (checked 2026-12-15), only the footer 'Copyright 2009 MIPS Inc. All rights reserved', not a bar under the owner's 2026-12-15 ruling. Index search is free and works without logging in; no CAPTCHA. robots.txt is 404 (RFC 9309: no restrictions). Requests are spaced min_interval_s apart; every county is on the one host."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks (no login, no CAPTCHA); 2026-12-15: a bare copyright footer is not a bar"
+codes:
+  "2NDAMD": {name: "SECOND AMD TO DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "AB/MEM": {name: "ABSTRACT/MEMORANDUM AGRMT", doc_type: OTHER, grantors: other, grantees: other}
+  "ACKMIS": {name: "ACKNOWLEDGMENT-MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "ACKMOR": {name: "ACKNOWLEDGMENT-MORTGAGE", doc_type: OTHER, grantors: other, grantees: other}
+  "ADD": {name: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "ADDMTG": {name: "ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
+  "AFD": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFDFIX": {name: "AFFIDAVIT OF AFFIXTURE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFDMTG": {name: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFDTRN": {name: "AFFIDAVIT FOR TRANSFER OF REAL", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFT": {name: "INSTRUMENT OF RENUNCIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "AGMMTG": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGMT": {name: "AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AGMTSE": {name: "SEVERANCE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMCOM": {name: "AMENDED COMPLAINT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDMIS": {name: "AMENDMENT MISC", doc_type: OTHER, grantors: other, grantees: other}
+  "AMDMTG": {name: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AMNTDT": {name: "AMENDED NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPL": {name: "APPLICATION FOR REGISTRATION", doc_type: OTHER, grantors: other, grantees: other}
+  "APPLIC": {name: "APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "APPMTG": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "APPT": {name: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ARTORG": {name: "ARTICLES OF ORGANIZATION", doc_type: OTHER, grantors: other, grantees: other}
+  "ASMT": {name: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee}
+  "ASSIGN": {name: "ASSIGN MTG", doc_type: OTHER, grantors: other, grantees: other}
+  "BOS": {name: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "C DEED": {name: "CORRECTED DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "C DOFD": {name: "CORRECTIVE DEED OF DIST., PR", doc_type: OTHER, grantors: other, grantees: other}
+  "CANCEL": {name: "CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CCRPWD": {name: "CORRECTION CORP. WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CD T": {name: "CORRECTIVE DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CEM D": {name: "CEMETERY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "CERMTG": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERT": {name: "CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTAM": {name: "AMENDED CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTCT": {name: "CERTIFICATE - COURT", doc_type: OTHER, grantors: other, grantees: other}
+  "CERTUS": {name: "CERTIFICATE OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "CERWIL": {name: "CERTIFICATE - WILLS", doc_type: OTHER, grantors: other, grantees: other}
+  "CJTWD": {name: "CORP JOINT TENENCY WARRANTY DE", doc_type: OTHER, grantors: other, grantees: other}
+  "CNTDF": {name: "CANCELLATION NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "COJTWD": {name: "CORRECTION JOINT TENANCY WD", doc_type: OTHER, grantors: other, grantees: other}
+  "CON D": {name: "CONSERVATORS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CON&AM": {name: "CONSENT & AMENDMENT TO COVENAN", doc_type: OTHER, grantors: other, grantees: other}
+  "CONDEC": {name: "CONDOMINIUM DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
+  "CONFQD": {name: "CONFIRMATORY QUITCLAIM DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CONSLT": {name: "CONSTRUCTION LIEN TERMINATION", doc_type: RELEASE, grantors: other, grantees: other}
+  "CONSTL": {name: "CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "CONTR": {name: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "CONTRD": {name: "CONTRACT DEED", doc_type: LAND_CONTRACT, grantors: grantor, grantees: grantee}
+  "CONVEY": {name: "DEED OF CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "COREC": {name: "CORRECTED DEED OF RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "CORQCD": {name: "CORPORATION QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORRAS": {name: "CORRECTIVE ASSIGNMENT OF MORTG", doc_type: OTHER, grantors: other, grantees: other}
+  "CORSUB": {name: "CORRECTED SUBSTITUTION OF TRUS", doc_type: OTHER, grantors: other, grantees: other}
+  "CORSWD": {name: "CORRECTED SURVIVORSHIP WARRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "CORWD": {name: "CORRECTED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CORWOD": {name: "CORRECTIVE WAIVER OF DISTANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "COSPWD": {name: "CORRECTIVE SPECIAL WARRANTY DE", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {name: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "COWD": {name: "COUNTY WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CPR D": {name: "CORRECTED PERS. REPR. DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "CQCD": {name: "CORRECTED QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CRCERT": {name: "CORRECTED CERTIFICATE", doc_type: OTHER, grantors: other, grantees: other}
+  "CSWD": {name: "CORP SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CT CQD": {name: "CORRECTED CORPORATION QUITCLAI", doc_type: OTHER, grantors: other, grantees: other}
+  "CTDEED": {name: "CORRECTIVE TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "CTORD": {name: "COURT ORDER", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "CUP": {name: "CONDITIONAL PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "CWD": {name: "CORPORATE WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "D OF D": {name: "DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "D T": {name: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
+  "DDOT": {name: "DISCHARGE OF DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "DECLAR": {name: "DECLARATION OF RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
+  "DECREE": {name: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "DEED": {name: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "DISCH": {name: "DISCHARGE", doc_type: OTHER, grantors: other, grantees: other}
+  "DSHMST": {name: "DESIGNATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
+  "ESM CO": {name: "EASEMENT - COUNTY", doc_type: OTHER, grantors: other, grantees: other}
+  "ESMT": {name: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESMT D": {name: "EASEMENT DEED", doc_type: EASEMENT, grantors: other, grantees: other}
+  "FEDREL": {name: "FEDERAL TAX RELEASE", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "FEDTAX": {name: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: other, grantees: other, creditor_side: us_government}
+  "FHPA": {name: "FARM HOMESTEAD PROTECTION ACT", doc_type: OTHER, grantors: other, grantees: other}
+  "FIX": {name: "FIXTURE", doc_type: OTHER, grantors: other, grantees: other}
+  "FPTREL": {name: "FEDERAL TAX LIEN PARTIAL RELEA", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "FS": {name: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FS REL": {name: "FIXTURE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "FSAMDT": {name: "FIXTURE AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSASMT": {name: "FIXTURE ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "FSCONT": {name: "FIXTURE CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FSPREL": {name: "FIXTURE, PARTIAL RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "FSTERM": {name: "FIXTURE TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "FTDIS": {name: "FEDERAL TAX LIEN DISCHARGE", doc_type: PARTIAL_RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "FTERM": {name: "FEDERAL TAX LIEN TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: us_government}
+  "GRDEED": {name: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "GWD": {name: "GENERAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "INDEM": {name: "INDEMNITY", doc_type: OTHER, grantors: other, grantees: other}
+  "JTCWD": {name: "JOINT TENANCY CORPORATION WARR", doc_type: OTHER, grantors: other, grantees: other}
+  "JTPRD": {name: "JOINT TENANCY PERSONAL REPRESE", doc_type: OTHER, grantors: other, grantees: other}
+  "JTQCD": {name: "JOINT TENANCY QUITCLAIM", doc_type: OTHER, grantors: other, grantees: other}
+  "JTTD": {name: "JOINT TENANCY TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "JTWD": {name: "JOINT TENENCY WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "JUDG": {name: "JUDGEMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
+  "LIEN": {name: "CONSTRUCTION LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
+  "LIENMT": {name: "REAL ESTATE LIEN", doc_type: OTHER, grantors: other, grantees: other}
+  "LISPEN": {name: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
+  "LLC WD": {name: "LIMITED LIABILITY CO WAR. DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "LSE": {name: "LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "LSE DE": {name: "LEASE DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "LSETER": {name: "LEASE TERMINATION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "LTRUST": {name: "LIVING TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "LTSPAP": {name: "LOT SPLIT APPLICATION", doc_type: OTHER, grantors: other, grantees: other}
+  "LWD": {name: "LIMITED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "M DOFT": {name: "MASTER DEED OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "MAR D": {name: "MARSHALS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MCD": {name: "MASTER COMMISSIONERS DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "MEM LA": {name: "MEMORANDUM OF LAND LEASE AGRMT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEM SL": {name: "MEMORANDUM OF SITE LICENSE ACK", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMAS": {name: "MEMORANDUM OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMLSE": {name: "MEMORANDUM OF LEASE", doc_type: LEASE, grantors: other, grantees: other}
+  "MEMREA": {name: "MEMORANDUM OF REAL ESTATE AGRM", doc_type: OTHER, grantors: other, grantees: other}
+  "MEMTRA": {name: "MEMORANDUM OF TRUST AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MIDEED": {name: "MINERAL INTEREST DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MOD DT": {name: "MODIFICATION", doc_type: MODIFICATION, grantors: borrower, grantees: lender}
+  "MOD ES": {name: "MODIFICATION EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "MODCON": {name: "MODIFICATION OF CONTRACT/DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "MRL D": {name: "QUIT CLAIM MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "MTG": {name: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "NTC": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "NTCCOM": {name: "NOTICE OF COMMENCEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "NTCD": {name: "NOTICE (DEED)", doc_type: OTHER, grantors: other, grantees: other}
+  "NTCDFT": {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  "NTCINC": {name: "NOTICE OF INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
+  "NTCMTG": {name: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "OPT": {name: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
+  "ORD": {name: "ORDINANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "P PUB": {name: "PROOF PUBL.", doc_type: OTHER, grantors: other, grantees: other}
+  "PER": {name: "PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+  "PGUAR": {name: "PERSONAL GUARANTY", doc_type: OTHER, grantors: other, grantees: other}
+  "PLAT": {name: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "POA": {name: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
+  "PRD": {name: "PERSONAL REPRESENTATIVES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PRJTD": {name: "PERSONAL REPRESENTATIVES JOINT", doc_type: OTHER, grantors: other, grantees: other}
+  "PRTQCD": {name: "PARTNERSHIP QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PRTWD": {name: "PARTNERSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "PT REL": {name: "PARTIAL RELEASE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PT TDR": {name: "PARTIAL TRUSTEES DEED RECONVEY", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PTFSRE": {name: "PARTIAL FIXTURE RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "PTRECO": {name: "PARTIAL RECONVEYANCE", doc_type: PARTIAL_RELEASE, grantors: lender, grantees: borrower}
+  "PTRLMD": {name: "PARTIAL RELEASE OF MOD DOT", doc_type: OTHER, grantors: other, grantees: other}
+  "PTTERM": {name: "PARTIAL TERM. OF EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "PWD": {name: "PARTITION WARRANTY DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "QCD": {name: "QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "R&D": {name: "RENUNCIATION & DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "RECON": {name: "DEED OF RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "RECREL": {name: "RECEIPT & RELEASE", doc_type: OTHER, grantors: other, grantees: other}
+  "REF D": {name: "REFEREES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "REL": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "RELASM": {name: "RELEASE OF ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "RELMTG": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "REMTR": {name: "REMOVAL FROM TRUST", doc_type: OTHER, grantors: other, grantees: other}
+  "REN": {name: "RENUNCIATION & DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
+  "RENUN": {name: "RENUNCIATION", doc_type: OTHER, grantors: other, grantees: other}
+  "REQ": {name: "INDEMNITY & REQUEST FOR RECONV", doc_type: OTHER, grantors: other, grantees: other}
+  "REQCPY": {name: "REQUEST COPY NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
+  "REQNOT": {name: "REQUEST FOR NOTICE", doc_type: OTHER, grantors: other, grantees: other}
+  "REQNTS": {name: "REQUEST NOTICE OF SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "REQPRT": {name: "REQUEST FOR PT RECONV", doc_type: OTHER, grantors: other, grantees: other}
+  "REQREC": {name: "REQUEST FOR RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "RES": {name: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESO": {name: "COUNTY RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRS": {name: "RESIGNATION AS TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
+  "REVTOD": {name: "REVOCATION OF TRANS ON DEATH D", doc_type: OTHER, grantors: other, grantees: other}
+  "ROFREF": {name: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
+  "ROWGRT": {name: "RIGHT OF WAY GRANT", doc_type: OTHER, grantors: other, grantees: other}
+  "RPLAT": {name: "REPLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SAT": {name: "SATISFACTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SBT TR": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
+  "SBTRCE": {name: "SUBSTITUTION/RECONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "SCRAFD": {name: "SCRIVENER AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "SCRIV": {name: "SCRIVENENERS ERROR", doc_type: OTHER, grantors: other, grantees: other}
+  "SD": {name: "SURVIVORSHIP DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SEC AG": {name: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SH D": {name: "SHERIFF DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SPAD": {name: "SPECIAL ADMINISTRTORS DEED", doc_type: OTHER, grantors: other, grantees: other}
+  "SPLAT": {name: "SUBDIVISION PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "SPWD": {name: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SQCD": {name: "SURVIVORSHIP QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "STCONT": {name: "CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
+  "STREL": {name: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "STSUB": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
+  "STTAX": {name: "STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: other, grantees: other, creditor_side: nebraska_state}
+  "STTERM": {name: "STATE TAX LIEN TERMINATION", doc_type: RELEASE, grantors: other, grantees: other, creditor_side: nebraska_state}
+  "SUB": {name: "SUBSTITUTION", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBO": {name: "SUBORDINATION", doc_type: SUBORDINATION, grantors: lender, grantees: other}
+  "SUBOMO": {name: "SUBORDINATE MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
+  "SUBORD": {name: "SUBORDINATION BY THE GOVERNMEN", doc_type: OTHER, grantors: other, grantees: other}
+  "SUBS": {name: "SUBSTITUTION OF TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee}
+  "SUR": {name: "SURVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "SWD": {name: "SURVIVORSHIP WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "SWDC": {name: "SPECIAL WARRANTY DEED BY CORPO", doc_type: OTHER, grantors: other, grantees: other}
+  "TERM": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TERMTG": {name: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "TODD": {name: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
+  "TR D R": {name: "TRUSTEES DEED OF RECONVEYANCE", doc_type: RELEASE, grantors: lender, grantees: borrower}
+  "TR DPR": {name: "TRUSTEES DEED OF PART RECONVEY", doc_type: OTHER, grantors: other, grantees: other}
+  "TRQCD": {name: "TRUSTEES QUITCLAIM DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TRS D": {name: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TRS TD": {name: "TREASURERS TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "TRS WD": {name: "TRUSTEES WARRANTY DED", doc_type: OTHER, grantors: other, grantees: other}
+  "TRSJTD": {name: "TRUSTEES JOINT TENANCY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "VAC": {name: "VACATION", doc_type: OTHER, grantors: other, grantees: other}
+  "VACPLT": {name: "VACATION OF PLAT", doc_type: OTHER, grantors: other, grantees: other}
+  "VAR": {name: "CONDITIONAL VARIANCE", doc_type: OTHER, grantors: other, grantees: other}
+  "VC SMI": {name: "VER. CLAIM SEVERED MINERAL INT", doc_type: OTHER, grantors: other, grantees: other}
+  "WD": {name: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
+  "WED": {name: "WARRANTY EASEMENT DEED", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
+  "WVR": {name: "WAIVER", doc_type: OTHER, grantors: other, grantees: other}
+  "ZP": {name: "ZONING PERMIT", doc_type: OTHER, grantors: other, grantees: other}
+exclude_codes:
+  "CONS.": "LETTER OF CONSERVATORSHIP"
+  "DC": "DEATH CERTIFICATE"  # hidden: not in the type list
+  "DCERTD": "DEATH CERT TRANSFER DEED"
+  "DEATH": "DEATH CERTIFICATE"  # hidden: not in the type list
+  "DTHCER": "CERTIFICATE - DEATH"

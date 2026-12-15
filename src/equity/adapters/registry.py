@@ -106,6 +106,7 @@ from equity.adapters.liens import all_lien_adapters
 from equity.adapters.md_baltimore_citations import BaltimoreCitationLiens
 from equity.adapters.md_prince_georges import PrinceGeorgesProperty
 from equity.adapters.ne_douglas_tax_liens import DouglasTaxLiens
+from equity.adapters.nebraska_deeds_online import nebraska_deeds_online_adapters
 from equity.adapters.newvision_browserview import browserview_adapters
 from equity.adapters.nj.union_recorder_index import UnionRecorderIndex
 from equity.adapters.nj_sr1a import NewJerseySR1A
@@ -247,6 +248,7 @@ _ALL: tuple[type[Adapter], ...] = (
     # Vendor-platform recorder indexes: one config per county in config/recorders/
     *browserview_adapters(),  # NewVision BrowserView (Erie County Clerk, NY)
     *recorderworks_adapters(),  # RecorderWorks (San Mateo and Orange, CA)
+    *nebraska_deeds_online_adapters(),  # Nebraska Deeds Online (MIPS), 61 NE counties
     # AcclaimWeb county indexes, one per config/recorders/*.yaml with platform: acclaim
     *all_acclaim_adapters(dedicated=[HamiltonRecorderIndex]),
     *FL_DOR_ROLLS,  # Florida DOR NAL / SDF / NAP county roll files

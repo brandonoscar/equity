@@ -93,8 +93,11 @@ def test_codes_that_only_might_be_one_stay_as_they_were() -> None:
     assert by_code[("tx.dallam.recorder_index.yaml", "AFFNHOME")] == "AFFIDAVIT"  # non-homestead
     assert by_code[("tx.calhoun.recorder_index.yaml", "IB")] == "OTHER"  # indemnity bond
     assert by_code[("tx.mclennan.recorder_index.yaml", "RELRESTRICT")] == "OTHER"
+    assert by_code[("ne.johnson.recorder_index.yaml", "REVTOD")] == "OTHER"  # REV OF a TOD deed
     assert by_code[("tx.wood.recorder_index.yaml", "NHAF")] == "OTHER"  # non-homestead
+    assert by_code[("ne.washington.recorder_index.yaml", "TCOV")] == "OTHER"  # termination
     assert by_code[("tx.lamar.recorder_index.yaml", "WR")] == "OTHER"  # waiver
+    assert by_code[("ne.johnson.recorder_index.yaml", "COVNTC")] == "OTHER"  # not to compete
     # federal tax lien withdrawals and discharges stay releases (lien_status matches RELEASE)
     assert by_code[("tx.williamson.recorder_index.yaml", "WDLFT")] == "RELEASE"
     assert by_code[("tx.williamson.recorder_index.yaml", "CDP")] == "PARTIAL_RELEASE"

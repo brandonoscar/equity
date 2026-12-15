@@ -112,6 +112,67 @@ sources:
   tx.rockwall.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.winkler.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
   tx.wood.recorder_index: recorded_judgment_or_lien   # Tyler Self-Service
+  ne.adams.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.antelope.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.banner.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.boone.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.box_butte.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.boyd.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.brown.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.burt.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.butler.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.cass.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.cedar.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.chase.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.clay.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.colfax.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.cuming.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.dakota.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.dawes.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.dawson.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.fillmore.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.frontier.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.furnas.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.gage.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.garden.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.garfield.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.gosper.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.greeley.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.hall.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.hamilton.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.harlan.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.hitchcock.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.howard.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.jefferson.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.johnson.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.kearney.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.keith.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.knox.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.madison.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.merrick.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.nance.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.nemaha.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.nuckolls.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.pawnee.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.perkins.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.phelps.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.pierce.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.platte.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.red_willow.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.rock.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.saline.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.saunders.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.scotts_bluff.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.seward.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.sioux.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.stanton.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.thayer.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.thurston.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.valley.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.washington.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.wayne.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.webster.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
+  ne.york.recorder_index: recorded_judgment_or_lien   # Nebraska Deeds Online
   de.sussex.recorder_index: recorded_judgment_or_lien
   fl.indian_river.recorder_index: recorded_judgment_or_lien
   fl.martin.recorder_index: recorded_judgment_or_lien
