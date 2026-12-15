@@ -13,6 +13,11 @@ county_fips: "18109"   # Morgan County IN (Martinsville)
 # Tackett' stays one name (splitting at '&' would leave a bare first name). The page lists
 # upcoming sales only, so each poll is kept (append_polls). One EXECUTION per sale; debt kind
 # foreclosure (mostly mortgage foreclosures).
+# Each sale is also a forced_sale row (adapter_version 2): type mortgage_judicial (the page
+# lists each under a mortgage foreclosure judgment), dated the sale date as printed, status
+# cancelled where '----CANCELLED' is printed, else scheduled (a list of upcoming sales). The
+# judgment stays the EXECUTION's amount; no opening bid, case number or parcel is printed.
+adapter_version: "2"
 api: html
 url: https://www.in.gov/sheriffs/morgan/services/sheriff-sales/
 html_blocks:
@@ -26,6 +31,10 @@ uid: [name, street]
 doc_type: EXECUTION
 doc_type_raw: Morgan County IN sheriff sale (mortgage foreclosure judgment)
 amount: judgment
+forced_sale:
+  sale_type: mortgage_judicial
+  date: sale_date
+  status: {field: sale_note, map: {'CANCELL?ED': cancelled}, default: scheduled}
 parties:
   - role: debtor
     name: name

@@ -362,6 +362,39 @@ listing was on it; `amount_change` the difference of the two printed amounts. `o
 false on the first snapshot a listing is missing from after being on the one before; nothing
 says why it dropped. Balances between snapshots are not estimated.
 
+### Forced sales from sale lists (`forced_sale`; config `surplus` or `forced_sale`)
+
+A lien source's list can also write one `forced_sale` row per lien (`equity.adapters.liens`).
+A surplus list (`surplus`) writes the sale whose surplus is held (status `held`, the row's
+amount as `surplus_amount`). A sale list (`forced_sale`, today the Indiana sheriff's sale lists
+of Morgan and Grant counties) writes the sale the list sets, as it prints it:
+
+| Column | Definition |
+|---|---|
+| `sale_uid`, `foreclosed_uid` | the list's own instrument (an `EXECUTION`), whose `principal_amount` is the judgment amount the list prints. The judgment is not copied into the sale |
+| `sale_type` | the config's, from what the list says of its sales: `mortgage_judicial` where the list says each sale is under a mortgage foreclosure judgment (Morgan County IN); `other` where it says only judgment and decree of sale (Grant County IN). Never read from a party's name |
+| `scheduled_on` | the sale date the list prints; the latest one when its rows print several (a reset sale listed again on its new date) |
+| `status` | the list's printed status text mapped by the config: `cancelled` where it prints CANCELLED, `postponed` for a RESET line, otherwise `scheduled` (a list of sales set to be held); `unknown` when the lien's rows map to different statuses. A sale that has dropped off the list is not marked held: the lists do not say |
+| `parcel_uid`, `case_uid`, `opening_bid`, `winning_bid`, `held_on`, surplus columns | only what the list prints; the Indiana lists print no parcel, case number, bid, buyer or surplus, so these are empty |
+
+### Land contracts in the lien stack (`equity.forensic.priority_stack`)
+
+A recorded land contract (doc type `LAND_CONTRACT`: contract for deed, agreement for deed,
+installment land contract, memorandum of land contract, as each source's code table maps it)
+is listed in a parcel's lien stack (`--stack`, MCP `lien_stack`, the title report's
+encumbrances) beside the mortgages and debts.
+
+| Field | Definition |
+|---|---|
+| `kind` | `land_contract` for a `LAND_CONTRACT`; `mortgage` for a mortgage or deed of trust; `debt` for the other debt types |
+| `secured_party` | the contract's vendor: the names its record gives in role `grantor`, as printed |
+| `debtor_side` | the contract's vendee: the names its record gives in role `grantee`, as printed |
+| amount ahead | a land contract ahead of a lien counts at the amount its record states (`principal_amount`, else `max_secured_amount`), like a mortgage at its principal; never its price (`consideration`) and never a computed balance |
+| `land_contracts_ahead_amount_unstated` | land contracts ahead of the lien whose record states no amount: listed, not subtracted, and they do not make the equity unknown (`amount_ahead_unknown` keeps the other unknown items) |
+
+The search index's lead and judgment tables (`senior_items`, `equity_behind_lien`) and the
+matcher are unchanged: `config/doc_types.yaml` does not list `LAND_CONTRACT` as a lien.
+
 ### Document types added in V0051
 
 What a recorded document is, as the recorder's index or the source names it. The type says
