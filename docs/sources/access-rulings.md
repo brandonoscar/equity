@@ -12,6 +12,7 @@ open. Each adapter config repeats the ruling it relies on in its `terms:` block
 | 2026-12-09 | Build under a site's "personal or informational use" terms when nothing in them forbids automated access. | `ut.utah.recorder_index` |
 | 2026-12-11 | Search-form postbacks (an ordinary form POST, no account) and disclaimer click-throughs (accepting a page of terms with a button, no login) are allowed. | Every recorder and court search adapter added on or after this date |
 | 2026-12-11 | New recorder sources load 10 years of history: `first_day: 2016-12-11`. | Every new recorder index (`ut.utah.recorder_index` started at 2016-12-10 under the 2026-12-10 ruling) |
+| 2026-12-15 | Utah County's recorder index starts at 2014-01-01 (`first_day: 2014-01-01`), replacing its 2016-12-10 start. | `ut.utah.recorder_index` |
 
 Adapters still refuse to plan while `first_day` is null, so a source without an owner date never
 fetches history by default.
