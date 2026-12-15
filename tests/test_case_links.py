@@ -198,8 +198,11 @@ def test_hernando_case_number(text: str, number: str | None) -> None:
 
 
 def test_court_suffix_is_removed_before_comparing() -> None:
-    assert case_links.court_number("26001374CAAXMX", HERNANDO) == "26001374CA"
-    assert case_links.court_number("26001374CA", HERNANDO) == "26001374CA"  # nothing to remove
+    # Synthetic case numbers, not keys.
+    court = "26001374CAAXMX"  # pragma: allowlist secret
+    recorded = "26001374CA"  # pragma: allowlist secret
+    assert case_links.court_number(court, HERNANDO) == recorded
+    assert case_links.court_number(recorded, HERNANDO) == recorded  # nothing to remove
     assert case_links.court_number("26-CC-034906", SPEC) == "26-CC-034906"  # no suffix rule
     with pytest.raises(ValueError, match="court_suffix"):
         case_links.parse({"sources": {"zz.rec": {"pattern": r"(?P<year>\d\d)-(?P<num>\d+)",
