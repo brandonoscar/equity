@@ -1,0 +1,156 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "ParcelNumber": "0110-31-00-100-001",
+   "PrimaryName": "TESTOWNER 16891F",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 2,
+   "ParcelNumber": "0110-31-00-200-001",
+   "PrimaryName": "TESTOWNER 16891F",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 3,
+   "ParcelNumber": "0110-31-00-300-002",
+   "PrimaryName": "TESTOWNER EEAD06 LLC",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 4,
+   "ParcelNumber": "0110-31-00-300-004",
+   "PrimaryName": "TESTOWNER F18AFD",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 5,
+   "ParcelNumber": "0110-31-00-300-005",
+   "PrimaryName": "TESTOWNER 92C0AF",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 6,
+   "ParcelNumber": "0110-31-00-300-006",
+   "PrimaryName": "TESTOWNER D5215E",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 7,
+   "ParcelNumber": "0110-31-00-400-001",
+   "PrimaryName": "TESTOWNER 99BA2B",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 8,
+   "ParcelNumber": "0110-31-00-400-002",
+   "PrimaryName": "TESTOWNER EEAD06 LLC",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 9,
+   "ParcelNumber": "0110-32-00-100-001",
+   "PrimaryName": "TESTOWNER 3A408C",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 10,
+   "ParcelNumber": "0110-32-00-100-002",
+   "PrimaryName": "TESTOWNER EEAD06 LLC",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 11,
+   "ParcelNumber": "0110-32-00-200-001",
+   "PrimaryName": "TESTOWNER F2F9A5",
+   "UseCode": 11
+  },
+  {
+   "OBJECTID": 12,
+   "ParcelNumber": "0110-32-00-300-001",
+   "PrimaryName": "TESTOWNER 99BA2B",
+   "UseCode": 11
+  },
+  {
+   "OBJECTID": 13,
+   "ParcelNumber": "0110-33-00-200-001",
+   "PrimaryName": "TESTOWNER B01D60",
+   "UseCode": 11
+  },
+  {
+   "OBJECTID": 14,
+   "ParcelNumber": "0110-33-00-400-002",
+   "PrimaryName": "TESTOWNER 41CD2C",
+   "UseCode": 11
+  },
+  {
+   "OBJECTID": 15,
+   "ParcelNumber": "0110-34-00-100-001",
+   "PrimaryName": "TESTOWNER 349FBE",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 16,
+   "ParcelNumber": "0110-34-00-100-002",
+   "PrimaryName": "TESTOWNER 296AB3",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 17,
+   "ParcelNumber": "0110-34-00-100-004",
+   "PrimaryName": "TESTOWNER FF90B5",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 18,
+   "ParcelNumber": "0110-34-00-100-005",
+   "PrimaryName": "TESTOWNER 296AB3",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 19,
+   "ParcelNumber": "0110-34-00-200-001",
+   "PrimaryName": "TESTOWNER CCC86C",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 20,
+   "ParcelNumber": "0110-34-00-200-006",
+   "PrimaryName": "TESTOWNER 0672F6",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 21,
+   "ParcelNumber": "0110-34-00-200-008",
+   "PrimaryName": "TESTOWNER 1CE401",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 22,
+   "ParcelNumber": "0110-34-00-200-011",
+   "PrimaryName": "TESTOWNER FF90B5",
+   "UseCode": 21
+  },
+  {
+   "OBJECTID": 23,
+   "ParcelNumber": "0110-34-00-200-012",
+   "PrimaryName": "TESTOWNER C8F0DB",
+   "UseCode": 40
+  },
+  {
+   "OBJECTID": 24,
+   "ParcelNumber": "0110-34-00-300-002",
+   "PrimaryName": "TESTOWNER 296AB3",
+   "UseCode": 11
+  },
+  {
+   "OBJECTID": 25,
+   "ParcelNumber": "0110-34-00-300-003",
+   "PrimaryName": "TESTOWNER B67D9B",
+   "UseCode": 21
+  }
+ ],
+ "layer": "https://services6.arcgis.com/nVxsrc8f8eCUeWXM/arcgis/rest/services/REACH_Parcels/FeatureServer/0",
+ "where": "(PrimaryName IS NOT NULL AND PrimaryName <> '' AND PrimaryName <> ' ') AND (1=1)"
+}

@@ -1,0 +1,206 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_1": 1,
+   "owner1_add": "TESTOWNER 2AB009",
+   "owner1_csz": "SPRINGFIELD IL 62711",
+   "owner1_nam": "TESTOWNER 1946E6 LLC",
+   "pin": "07-07-300-003",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 2,
+   "owner1_add": "TESTOWNER DFE682",
+   "owner1_csz": "CHAPIN IL 626284054",
+   "owner1_nam": "TESTOWNER B7768E",
+   "pin": "07-12-400-004",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 3,
+   "owner1_add": "TESTOWNER EA0581",
+   "owner1_csz": "CHAPIN IL 626284084",
+   "owner1_nam": "TESTOWNER 327257",
+   "pin": "07-09-400-003",
+   "site_addre": "TESTOWNER 40A5F6"
+  },
+  {
+   "OBJECTID_1": 4,
+   "owner1_add": "TESTOWNER 3EEEF1",
+   "owner1_csz": "CHAPIN IL 626280000",
+   "owner1_nam": "TESTOWNER 9CAD9B INC",
+   "pin": "07-08-400-002",
+   "site_addre": "TESTOWNER CBF187"
+  },
+  {
+   "OBJECTID_1": 5,
+   "owner1_add": "TESTOWNER 565477",
+   "owner1_csz": "CHAPIN IL 626280000",
+   "owner1_nam": "TESTOWNER 9CAD9B INC",
+   "pin": "07-08-300-005",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 6,
+   "owner1_add": "TESTOWNER D6D447",
+   "owner1_csz": "PETERSBURG IL 62675",
+   "owner1_nam": "TESTOWNER 082EB3",
+   "pin": "07-12-400-001",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 7,
+   "owner1_add": "TESTOWNER A29604",
+   "owner1_csz": "BLUFFS IL 626216002",
+   "owner1_nam": "TESTOWNER CB52E6",
+   "pin": "07-07-301-013",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 8,
+   "owner1_add": "TESTOWNER 1006BC",
+   "owner1_csz": "BLUFFS IL 62621",
+   "owner1_nam": "TESTOWNER E750E5",
+   "pin": "07-08-400-007",
+   "site_addre": "TESTOWNER E79E54"
+  },
+  {
+   "OBJECTID_1": 9,
+   "owner1_add": "TESTOWNER 7940B6",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER C967A3",
+   "pin": "07-07-400-004",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 10,
+   "owner1_add": "TESTOWNER 37D6E5",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 6F7C5B",
+   "pin": "07-09-300-005",
+   "site_addre": "TESTOWNER F9C6E6"
+  },
+  {
+   "OBJECTID_1": 11,
+   "owner1_add": "TESTOWNER 7940B6",
+   "owner1_csz": "CHAPIN IL 626284090",
+   "owner1_nam": "TESTOWNER C967A3",
+   "pin": "07-08-300-004",
+   "site_addre": "TESTOWNER 0CF5DD"
+  },
+  {
+   "OBJECTID_1": 12,
+   "owner1_add": "TESTOWNER 60766C",
+   "owner1_csz": "CHAPIN IL 626280000",
+   "owner1_nam": "TESTOWNER 3FE9C3",
+   "pin": "07-11-400-002",
+   "site_addre": "TESTOWNER 95A604"
+  },
+  {
+   "OBJECTID_1": 13,
+   "owner1_add": "TESTOWNER 9708BA",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER B242ED",
+   "pin": "07-11-300-010",
+   "site_addre": "TESTOWNER 229288"
+  },
+  {
+   "OBJECTID_1": 14,
+   "owner1_add": "TESTOWNER 9F7D16",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 42FD32 LLC",
+   "pin": "07-11-300-008",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 15,
+   "owner1_add": "TESTOWNER 9F7D16",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 42FD32 LLC",
+   "pin": "07-11-300-001",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 16,
+   "owner1_add": "TESTOWNER E51202",
+   "owner1_csz": "BLUFFS IL 62621",
+   "owner1_nam": "TESTOWNER 74E755",
+   "pin": "07-09-300-004",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 17,
+   "owner1_add": "TESTOWNER 5CB443",
+   "owner1_csz": "CHAPIN IL 626284006",
+   "owner1_nam": "TESTOWNER ADECD2",
+   "pin": "07-08-300-007",
+   "site_addre": "TESTOWNER 445392"
+  },
+  {
+   "OBJECTID_1": 18,
+   "owner1_add": "TESTOWNER 4C9270",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 84EE27",
+   "pin": "07-08-300-003",
+   "site_addre": "TESTOWNER 44E88A"
+  },
+  {
+   "OBJECTID_1": 19,
+   "owner1_add": "TESTOWNER C74035",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 5ECE64 LLC",
+   "pin": "07-12-400-003",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 20,
+   "owner1_add": "TESTOWNER D329B3",
+   "owner1_csz": "PETERSBURG IL 62675",
+   "owner1_nam": "TESTOWNER 082EB3",
+   "pin": "07-12-300-002",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 21,
+   "owner1_add": "TESTOWNER DFE682",
+   "owner1_csz": "CHAPIN IL 626284054",
+   "owner1_nam": "TESTOWNER B7768E",
+   "pin": "07-12-300-003",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 22,
+   "owner1_add": "TESTOWNER C74035",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 5ECE64 LLC",
+   "pin": "07-12-300-001",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 23,
+   "owner1_add": "TESTOWNER F2B956",
+   "owner1_csz": "JACKSONVILLE IL 626510132",
+   "owner1_nam": "TESTOWNER EE180C",
+   "pin": "07-11-400-003",
+   "site_addre": " "
+  },
+  {
+   "OBJECTID_1": 24,
+   "owner1_add": "TESTOWNER 9708BA",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 10AAD7",
+   "pin": "07-11-400-001",
+   "site_addre": "TESTOWNER 108014"
+  },
+  {
+   "OBJECTID_1": 25,
+   "owner1_add": "TESTOWNER 9708BA",
+   "owner1_csz": "CHAPIN IL 62628",
+   "owner1_nam": "TESTOWNER 4956B8",
+   "pin": "07-11-300-005",
+   "site_addre": " "
+  }
+ ],
+ "layer": "https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/TaxParcels/FeatureServer/0",
+ "where": "(owner1_nam IS NOT NULL AND owner1_nam <> '' AND owner1_nam <> ' ') AND (1=1)"
+}

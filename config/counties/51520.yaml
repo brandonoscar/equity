@@ -1,0 +1,51 @@
+source_id: va.bristol.parcels
+state: VA
+# City of Bristol (VA) parcels: hosted feature layer 'Parcels_2026_MAR_Att' (layer 0) in the
+# city's ArcGIS Online org (Bristol-VA.maps.arcgis.com, item 00890ec7b3514f3b9f08c572d16e3d10
+# '2026 Parcels MARCH'), parcels joined to the assessment roll, used as 'Parcels' by the city
+# GIS web experience (e3aacb56) that the city Maps page and QuickLinks 'GIS' link. Data last
+# edited 2026-12-09; SALE_DATE runs into 2026 (2,011 sales dated 2024-2026). 13,590 rows on
+# 2026-12-15, OWNER1 filled on 13,438: owner, owner mailing address, property address,
+# property class and zoning. An independent city: its own FIPS 51520, not Washington County.
+# The service name is dated (Parcels_2026_MAR_Att), so the URL may change when the city
+# republishes: point layer_url at the layer the experience's 'Parcels' web map uses.
+# Parcel_No (the map number) is on every owner row and repeats (13,412 distinct on 13,438;
+# multipart shapes): the lowest OBJECTID row wins. Only owner rows are read (the filter), so no
+# parcel loses its owner to a nameless shape. ACCT_No / LRSN (the CAMA account, 9,796
+# distinct) cover several map numbers and are not the key; Parcel_No_ is the same number padded
+# with spaces. No owner row is a retired fabric parcel (RetiredByR blank).
+layer_url: https://services9.arcgis.com/Vhoecg08noPQ7wRF/arcgis/rest/services/Parcels_2026_MAR_Att/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "520"}
+filter: "OWNER1 IS NOT NULL AND OWNER1 <> '' AND OWNER1 <> ' '"
+fields:
+  parcel_id: Parcel_No
+  # OWNER1 is the first owner line; 5 owner rows carry a care-of part, kept as published.
+  # OWNER2 (filled on 5,611 owner rows) is not mapped as owner2: 452 are care-of or ATTN lines
+  # and 3 contain '%', 73 are bare qualifiers ('TRUSTEE', 'ETAL', 'ESTATE' ...), and it often
+  # continues a name list that OWNER1 leaves open with a trailing '&' (671 rows) or adds a
+  # parenthesized note (1,147 start with '('), as in va.mathews.parcels.
+  owner1: OWNER1
+  mail_line1: OWNER_ADD  # filled on 13,426 owner rows; 8 start with a care-of or ATTN line, kept as published
+  mail_city: OWNER_CITY
+  mail_state: OWNER_ST
+  mail_zip: OWNER_ZIP    # 'NNNNN...' on 13,415 owner rows
+  # PROP_ADDR is the street line (filled on 13,437 owner rows; 10,697 start with a house
+  # number, none with a '0' house number; the rest carry only the street name).
+  situs_line1: PROP_ADDR
+  situs_city: PROP_CITY
+  situs_state: PROP_ST   # 'VA' (blank on 52 owner rows, where the config's state is used)
+  situs_zip: PROP_ZIP
+  # Virginia land-use class code ('1' single family urban, '4' commercial/industrial, '74'
+  # ... exempt classes), padded with spaces.
+  land_use_code: PROP_CLASS
+  zoning: ZONING_PRI     # 'R-2', 'R-1', 'R-3', 'B-3', 'R-1A', 'M-2' ...
+value_basis: "LAND_VALUE / BLDG_VALUE / TOTAL_VALU (text) are present but the layer has no tax-year or assessment-year field (the item title and tags say 2026, which is not a field), so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: DEED_BK / DEED_PG (11,335 owner rows) and INST_NUM (7,139) sit beside SALE_DATE (11,178 rows), a sale date written as text 'MM/DD/YYYY' (not a recording date, and not a form the adapter's deed_date reads); 73 sale dates have no book or instrument at all, so no reference is tied to a recording date. SALE_PRICE, ZONING_SEC, NBHD, LEG_DESC, PLAT_BK / PLAT_PG, UPDATE_CHG and the building detail fields are not mapped; created_us / last_edite (editor user names) are never fetched."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=00890ec7b3514f3b9f08c572d16e3d10
+  summary: "City of Bristol, Virginia ArcGIS Online organization (Bristol-VA.maps.arcgis.com), hosted feature service Parcels_2026_MAR_Att (item 00890ec7b3514f3b9f08c572d16e3d10 '2026 Parcels MARCH'), public, query only, free, no login, token or fee. The city Maps page (bristolva.gov/130/Maps) and QuickLinks 'GIS' link the 'City of Bristol, Virginia GIS Web Experience' (e3aacb56) whose 'Parcels' web map (b21a5a31) uses this layer. No licenseInfo or accessInformation on the item and no copyrightText on the layer (read 2026-12-15); the experience disclaimer is accuracy / no-warranty text citing Va. Code 54.1-402 only, with no copy, redistribution or data-sale limits, and the city fees page shows no GIS data sales (research notes county_check29.md). The Maps page also links bristolva.interactivegis.com (login-gated); it is not used. services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); bristolva.gov/robots.txt answers 200 (read in the research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

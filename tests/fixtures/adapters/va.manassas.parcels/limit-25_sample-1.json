@@ -1,0 +1,181 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "OWNER_NAME": "TESTOWNER 6F5849",
+   "PROPERTY_ADDRESS": "1976 TEST ST",
+   "TAXMAP": "    090-17-00-3-64",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 2,
+   "OWNER_NAME": "TESTOWNER E26257",
+   "PROPERTY_ADDRESS": "4083 TEST ST",
+   "TAXMAP": "    090-17-00-3-61",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 3,
+   "OWNER_NAME": "TESTOWNER DAE820",
+   "PROPERTY_ADDRESS": "2594 TEST ST",
+   "TAXMAP": "    090-17-00-3-65",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 4,
+   "OWNER_NAME": "TESTOWNER 32A567",
+   "PROPERTY_ADDRESS": "4600 TEST ST",
+   "TAXMAP": "    090-17-00-3-62",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 5,
+   "OWNER_NAME": "TESTOWNER 2A3DFF",
+   "PROPERTY_ADDRESS": "970 TEST ST",
+   "TAXMAP": "    090-17-00-3-59",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 6,
+   "OWNER_NAME": "TESTOWNER E47163",
+   "PROPERTY_ADDRESS": "6943 TEST ST",
+   "TAXMAP": "    090-17-00-3-56",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 7,
+   "OWNER_NAME": "TESTOWNER C94049",
+   "PROPERTY_ADDRESS": "7071 TEST ST",
+   "TAXMAP": "    090-17-00-3-53",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 8,
+   "OWNER_NAME": "TESTOWNER 022A41",
+   "PROPERTY_ADDRESS": "8997 TEST ST",
+   "TAXMAP": "    090-17-00-3-50",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 9,
+   "OWNER_NAME": "TESTOWNER F222E5",
+   "PROPERTY_ADDRESS": "7184 TEST ST",
+   "TAXMAP": "    090-17-00-3-47",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 10,
+   "OWNER_NAME": "TESTOWNER E74064",
+   "PROPERTY_ADDRESS": "8690 TEST ST",
+   "TAXMAP": "    090-17-00-3-44",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 11,
+   "OWNER_NAME": "TESTOWNER 5A1474",
+   "PROPERTY_ADDRESS": "944 TEST ST",
+   "TAXMAP": "    090-17-00-3-48",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 12,
+   "OWNER_NAME": "TESTOWNER 3386EA",
+   "PROPERTY_ADDRESS": "3525 TEST ST",
+   "TAXMAP": "    090-17-00-3-45",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 13,
+   "OWNER_NAME": "TESTOWNER 1CC09D",
+   "PROPERTY_ADDRESS": "8154 TEST ST",
+   "TAXMAP": "    090-17-00-2-41",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 14,
+   "OWNER_NAME": "TESTOWNER E2C5DE INC",
+   "PROPERTY_ADDRESS": "625 TEST ST",
+   "TAXMAP": "    090-17-00-2-38",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 15,
+   "OWNER_NAME": "TESTOWNER 1CC09D",
+   "PROPERTY_ADDRESS": "1319 TEST ST",
+   "TAXMAP": "    090-17-00-2-42",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 16,
+   "OWNER_NAME": "TESTOWNER E7D528",
+   "PROPERTY_ADDRESS": "2027 TEST ST",
+   "TAXMAP": "    090-17-00-2-39",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 17,
+   "OWNER_NAME": "TESTOWNER 90B862 LLC",
+   "PROPERTY_ADDRESS": "6571 TEST ST",
+   "TAXMAP": "    090-17-00-2-35",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 18,
+   "OWNER_NAME": "TESTOWNER 55B069",
+   "PROPERTY_ADDRESS": "4808 TEST ST",
+   "TAXMAP": "    090-17-00-2-32",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 19,
+   "OWNER_NAME": "TESTOWNER A9BA9F",
+   "PROPERTY_ADDRESS": "6986 TEST ST",
+   "TAXMAP": "    090-17-00-2-28",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 20,
+   "OWNER_NAME": "TESTOWNER E47163",
+   "PROPERTY_ADDRESS": "1822 TEST ST",
+   "TAXMAP": "    090-17-00-2-25",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 21,
+   "OWNER_NAME": "TESTOWNER BC33AC",
+   "PROPERTY_ADDRESS": "4290 TEST ST",
+   "TAXMAP": "    090-17-00-2-26",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 22,
+   "OWNER_NAME": "TESTOWNER 8FAA50",
+   "PROPERTY_ADDRESS": "8506 TEST ST",
+   "TAXMAP": "    090-17-00-1-22",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 23,
+   "OWNER_NAME": "TESTOWNER F0361B",
+   "PROPERTY_ADDRESS": "5325 TEST ST",
+   "TAXMAP": "    090-17-00-1-23",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 24,
+   "OWNER_NAME": "TESTOWNER 3B4405",
+   "PROPERTY_ADDRESS": "3048 TEST ST",
+   "TAXMAP": "    090-17-00-1-19",
+   "ZONING": "R5"
+  },
+  {
+   "OBJECTID": 25,
+   "OWNER_NAME": "TESTOWNER 998F33",
+   "PROPERTY_ADDRESS": "930 TEST ST",
+   "TAXMAP": "    090-17-00-1-20",
+   "ZONING": "R5"
+  }
+ ],
+ "layer": "https://services1.arcgis.com/3wpOgOChiWXPeFWB/arcgis/rest/services/Manassas_Parcels/FeatureServer/0",
+ "where": "(OWNER_NAME IS NOT NULL AND OWNER_NAME <> '' AND OWNER_NAME <> ' ') AND (1=1)"
+}

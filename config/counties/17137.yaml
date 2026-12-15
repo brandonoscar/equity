@@ -1,0 +1,42 @@
+source_id: il.morgan.parcels
+state: IL
+# Morgan County (IL) parcels: hosted feature layer 'tax_parcels' (layer 0 of TaxParcels) in the
+# county's ArcGIS Online org (urlKey morganmaps, accessInformation 'Morgan County GIS'; item
+# a4b77333978b44359dc1065a1e72c8c0 'Tax Parcels', 'Updated on 7/2/2026'), used by the 'Morgan
+# County Digital Tax Map' app and listed on the county Open Data Portal that the county GIS page
+# links. Data last edited 2026-07-02; date_last_ (last sale) runs to 2026-06-26 (382 sales dated
+# 2026), so owners are as of about early July 2026. 22,489 rows on 2026-12-15, owner1_nam
+# filled on 22,457: owner, owner mailing address and site address.
+# pin (the dashed tax-system number) is on every owner row and repeats (22,449 distinct on the
+# 22,457 owner rows; split and multipart shapes): the lowest OBJECTID_1 row wins. The 32
+# polygons without an owner are not read (the filter), so no parcel loses its owner to a
+# nameless shape. objectid is an older id column and is not the key.
+layer_url: https://services3.arcgis.com/95PFahBF8eyGEfuc/arcgis/rest/services/TaxParcels/FeatureServer/0
+order_by: OBJECTID_1
+page_size: 1000          # maxRecordCount 1000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "137"}
+filter: "owner1_nam IS NOT NULL AND owner1_nam <> '' AND owner1_nam <> ' '"
+fields:
+  parcel_id: pin         # four dash-separated digit groups
+  # owner1_nam is the whole owner line ('A & B'); 981 owner rows carry a care-of or ATTN part
+  # and 50 a '%' inside it. There is no other owner field, so it is kept as published (as in
+  # il.fulton.parcels). The layer has no second-owner field.
+  owner1: owner1_nam
+  # owner1_add / owner1_csz are the owner's mailing address: owner1_add is filled on 22,351
+  # owner rows (6 start with a care-of, ATTN or '%' line, kept as published); owner1_csz is
+  # 'CITY ST ZIP' on 22,428 of the 22,447 that have one.
+  mail_line1: owner1_add
+  mail_city_state_zip: owner1_csz
+  # site_addre is the street line (non-blank on 15,265 owner rows, 15,253 of them starting with
+  # a house number, none with a '0' house number; ' ' on the rest). site_csz ('CITY IL ZIP')
+  # has no canonical slot and is not split.
+  situs_line1: site_addre
+  situs_state: {const: IL}
+value_basis: "No values are mapped: total_asse (equalized assessed value) and tax_billed (tax amount) are present but the layer has no tax-year or assessment-year field, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: document_n (the deed number) is filled on 18,368 owner rows but is a bare number with no year in it (13 start with '20', none with '2024'-'2026'), so it cannot be checked against date_last_; date_last_ is a sale date (12,276 owner rows, 1983-08-16 to 2026-06-26), 6,162 numbers have no date and 70 dates no number, so the number and the date are not unambiguously the same last recorded deed (unlike il.coles.parcels and il.woodford.parcels, whose numbers carry the year). tax_code (taxing district), legal, lot_dimens, gross_acre and Link7 are not mapped; the layer has no land-use, zoning or homestead field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a4b77333978b44359dc1065a1e72c8c0
+  summary: "Morgan County, Illinois ArcGIS Online organization (urlKey morganmaps, accessInformation 'Morgan County GIS'), hosted feature service TaxParcels (item a4b77333978b44359dc1065a1e72c8c0, modified 2026-07-02), public, query only, free, no login, token or fee. The county GIS page (morgancounty-il.com/wp/departments/gis-geographic-information-systems/) links morganmaps.net (the org home), the org home and the county Open Data Portal (portal-morganmaps.opendata.arcgis.com); the item backs the web map 'Morgan County Tax Maps' of the app 'Morgan County Digital Tax Map'. Item licenseInfo (read 2026-12-15) is an as-is disclaimer only ('The information provided in this data set is for convenience only and is compiled from recorded deeds, plats, tax maps, surveys, and other public records and data' ... no warranty); no copy, redistribution or data-sale wording on the item or the county GIS page (research notes county_check29.md). No /llms.txt on the open-data hub (404). services3.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); morgancounty-il.com/robots.txt 404 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,40 @@
+source_id: va.manassas.parcels
+state: VA
+# City of Manassas (VA) taxable parcels: hosted feature layer 'Parcels_2026_12_12' (layer 0 of
+# Manassas_Parcels) in the city's ArcGIS Online org (urlKey cityofmanassas, accessInformation
+# 'City of Manassas'; item 3f284bf109364ab98dda9473a907f3dc 'City of Manassas Taxable
+# Parcels'), used by the 'Manassas Parcel & Assessment Finder App' (c4fd75a2) that the city's
+# GeoHub Applications page lists. Data last edited 2026-12-12; SALE_DATE runs into 2026 (2,321
+# sales dated 2024-2026). 13,646 rows on 2026-12-15, OWNER_NAME filled on 13,506: owner,
+# property address and zoning. An independent city: its own FIPS 51683, not Prince William
+# County.
+# The layer is named after its snapshot date and the service may be republished under a new
+# URL: the item id 3f284bf109364ab98dda9473a907f3dc stays the same, so look the current
+# layer up from the item when layer_url stops answering.
+# TAXMAP (the tax map number, padded with leading spaces; parcel ids are compared with
+# whitespace removed) is on every owner row and unique among them (13,506 distinct). Only owner
+# rows are read (the filter). GIS_UID (also unique) is an internal id and is not the key.
+layer_url: https://services1.arcgis.com/3wpOgOChiWXPeFWB/arcgis/rest/services/Manassas_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "683"}
+filter: "OWNER_NAME IS NOT NULL AND OWNER_NAME <> '' AND OWNER_NAME <> ' '"
+fields:
+  parcel_id: TAXMAP
+  # OWNER_NAME is the owner of record (no 'C/O', 'ATTN', 'CARE OF', '%' or '&' in it).
+  # COOWNER_NAME (filled on 154 owner rows) is not mapped as owner2: it repeats OWNER_NAME on
+  # 92 of them and is a bare qualifier on 1, so it is mostly not a second owner.
+  owner1: OWNER_NAME
+  # PROPERTY_ADDRESS is the house number, street and unit ('#N') on every owner row, all
+  # starting with a house number and none with 0 (ST_NUM is never '0'); no city or ZIP in it.
+  situs_line1: PROPERTY_ADDRESS
+  situs_state: {const: VA}
+  zoning: ZONING         # 'R3', 'R2S', 'R5', 'R1', 'R2', 'B3.5', 'PMD', 'B4' ...
+value_basis: "LAND_VALUE / IMPROVEMENT_VALUE / TOTAL_ASSESSED_VALUE are present but the layer has no tax-year or assessment-year field (the date in the layer name is the snapshot date), so no values or tax_year are mapped and no assessment facts are emitted. The layer has no owner mailing address. Deed fields are not mapped: DEED_BOOK_PAGE is filled on every owner row in mixed forms (a single number on most, 'book/page' on 1,717, a '-' form on 11) and sits beside SALE_DATE, a sale date written as text 'MM/DD/YYYY' (not a recording date, and not a form the adapter's deed_date reads). SALE_PRICE, LEGAL_DESCRIPTION, TOTAL_ACRES, MORE_ZONING_INFO and COR_LINK are not mapped; the layer has no land-use or homestead field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=3f284bf109364ab98dda9473a907f3dc
+  summary: "City of Manassas, Virginia ArcGIS Online organization (urlKey cityofmanassas, accessInformation 'City of Manassas'), hosted feature service Manassas_Parcels (item 3f284bf109364ab98dda9473a907f3dc 'City of Manassas Taxable Parcels'), public, query and extract, free, no login, token or fee. The city GIS & Mapping page (manassasva.gov) links the Manassas GeoHub, whose Applications page lists the 'Manassas Parcel & Assessment Finder App' (c4fd75a2; splash is information plus 'Enter', no agreement gate) whose web map uses this layer. Item licenseInfo (read 2026-12-15) is a reference-only disclaimer ('This map is intended for reference purposes only. The City of Manassas does not provide any guarantee of the accuracy or completeness regarding the map information.' plus Va. Code 54.1-402 text); no copy, redistribution or data-sale limits (research notes county_check29.md). gis-cityofmanassas.hub.arcgis.com/llms.txt 404; its robots.txt (200) sets a crawl delay of 60 s (the hub is not queried). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed). The city's older on-prem server manassasgis.manassasva.gov failed its robots.txt fetch (treated as disallow-all) and is not used."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

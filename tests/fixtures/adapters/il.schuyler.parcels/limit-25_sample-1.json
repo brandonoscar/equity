@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "class": 40,
+   "owner1_address1": "813 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER DD920B",
+   "parcel_number": "07-36-177-002"
+  },
+  {
+   "OBJECTID": 2,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER C36CDB",
+   "parcel_number": "05-23-400-001"
+  },
+  {
+   "OBJECTID": 3,
+   "class": 11,
+   "owner1_address1": "4614 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LEES SUMMIT MO 64082    ",
+   "owner1_name": "TESTOWNER E0378C",
+   "parcel_number": "14-35-100-002"
+  },
+  {
+   "OBJECTID": 4,
+   "class": 21,
+   "owner1_address1": "6339 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "WIGGINS MS 39577    ",
+   "owner1_name": "TESTOWNER D88CBE LLC",
+   "parcel_number": "09-18-300-002"
+  },
+  {
+   "OBJECTID": 5,
+   "class": 40,
+   "owner1_address1": "1662 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 57CCC9",
+   "parcel_number": "14-29-300-003"
+  },
+  {
+   "OBJECTID": 6,
+   "class": 40,
+   "owner1_address1": "1249 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "LITTLETON IL 61452    ",
+   "owner1_name": "TESTOWNER 950307",
+   "parcel_number": "07-36-201-004"
+  },
+  {
+   "OBJECTID": 7,
+   "class": 90,
+   "owner1_address1": "6455 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CAMDEN IL 62319    ",
+   "owner1_name": "TESTOWNER 7749D0",
+   "parcel_number": "06-17-354-002"
+  },
+  {
+   "OBJECTID": 8,
+   "class": 40,
+   "owner1_address1": "3102 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 9133DE",
+   "parcel_number": "13-28-400-004"
+  },
+  {
+   "OBJECTID": 9,
+   "class": 21,
+   "owner1_address1": "8548 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 2EE2D6",
+   "parcel_number": "14-25-300-001"
+  },
+  {
+   "OBJECTID": 10,
+   "class": 21,
+   "owner1_address1": "2897 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 86CCDD",
+   "parcel_number": "14-25-400-002"
+  },
+  {
+   "OBJECTID": 11,
+   "class": 40,
+   "owner1_address1": "7069 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "BROOKFIELD IL 60513    ",
+   "owner1_name": "TESTOWNER E99F9A",
+   "parcel_number": "13-25-400-002"
+  },
+  {
+   "OBJECTID": 12,
+   "class": 21,
+   "owner1_address1": "600 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 80AA18",
+   "parcel_number": "14-30-200-003"
+  },
+  {
+   "OBJECTID": 13,
+   "class": 11,
+   "owner1_address1": "6142 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 954BA4",
+   "parcel_number": "14-29-100-004"
+  },
+  {
+   "OBJECTID": 14,
+   "class": 21,
+   "owner1_address1": "1348 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER A05596",
+   "parcel_number": "14-30-200-002"
+  },
+  {
+   "OBJECTID": 15,
+   "class": 21,
+   "owner1_address1": "4684 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 36E7BC",
+   "parcel_number": "16-12-100-002"
+  },
+  {
+   "OBJECTID": 16,
+   "class": 40,
+   "owner1_address1": "4684 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 36E7BC",
+   "parcel_number": "16-12-100-003"
+  },
+  {
+   "OBJECTID": 17,
+   "class": 21,
+   "owner1_address1": "5839 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER C65A2D LLLP",
+   "parcel_number": "13-36-400-004"
+  },
+  {
+   "OBJECTID": 18,
+   "class": 21,
+   "owner1_address1": "5839 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 59C25E LLLP",
+   "parcel_number": "14-31-300-001"
+  },
+  {
+   "OBJECTID": 21,
+   "class": 21,
+   "owner1_address1": "8548 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "FREDERICK IL 62639    ",
+   "owner1_name": "TESTOWNER 2EE2D6",
+   "parcel_number": "14-25-400-003"
+  },
+  {
+   "OBJECTID": 22,
+   "class": 21,
+   "owner1_address1": "5541 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "CHARITON IA 50049    ",
+   "owner1_name": "TESTOWNER 4B5B88 LLC",
+   "parcel_number": "14-29-200-002"
+  },
+  {
+   "OBJECTID": 23,
+   "class": 21,
+   "owner1_address1": "",
+   "owner1_address2": "",
+   "owner1_csz": "  ",
+   "owner1_name": "TESTOWNER 7A11C4",
+   "parcel_number": "15-30-100-002"
+  },
+  {
+   "OBJECTID": 24,
+   "class": 21,
+   "owner1_address1": "5839 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 59C25E LLLP",
+   "parcel_number": "16-15-200-001"
+  },
+  {
+   "OBJECTID": 25,
+   "class": 21,
+   "owner1_address1": "5839 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 59C25E LLLP",
+   "parcel_number": "16-11-400-001"
+  },
+  {
+   "OBJECTID": 26,
+   "class": 40,
+   "owner1_address1": "2525 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER B48B59",
+   "parcel_number": "16-01-100-004"
+  },
+  {
+   "OBJECTID": 27,
+   "class": 40,
+   "owner1_address1": "3097 TEST ST",
+   "owner1_address2": "",
+   "owner1_csz": "RUSHVILLE IL 62681    ",
+   "owner1_name": "TESTOWNER 638C13",
+   "parcel_number": "13-35-300-003"
+  }
+ ],
+ "layer": "https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0",
+ "where": "(owner1_name IS NOT NULL AND owner1_name <> '' AND owner1_name <> ' ') AND (1=1)"
+}

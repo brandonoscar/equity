@@ -1,0 +1,45 @@
+source_id: il.schuyler.parcels
+state: IL
+# Schuyler County (IL) parcels: hosted feature layer 'Staging' (layer 0 of Parcel_Schuyler3)
+# in the county's ArcGIS Online org (scgil.maps.arcgis.com, item
+# fc990ea9d8e549feb814234dcb29d5a2), kept current by the county's GIS vendor Sidwell (item
+# snippet 'Last automated update' 2026-12-02, 'Sidwell Leviathan Sync' log in the description)
+# and used by the Sidwell Portico parcel viewer that the schuylercounty.org homepage links as
+# 'View GIS Maps'. Data last edited 2026-12-02; current_assessment_year is 2026 on every owner
+# row and date_last_sale runs into 2026. 9,129 rows on 2026-12-15, owner1_name filled on 8,988:
+# owner, owner mailing address and property class (same Sidwell schema as il.cumberland.parcels).
+# parcel_number (the dashed tax-system number) is on every owner row and repeats (8,981
+# distinct; split and multipart shapes): the lowest OBJECTID row wins. Only owner rows are read
+# (the filter), so no parcel loses its owner to a nameless shape. PIN is the polygon's own
+# number and is not used.
+layer_url: https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "169"}
+filter: "owner1_name IS NOT NULL AND owner1_name <> '' AND owner1_name <> ' '"
+fields:
+  parcel_id: parcel_number   # four dash-separated digit groups
+  # owner1_name is the owner of record, the whole owner line; 146 owner rows carry a care-of
+  # or ATTN part inside it, kept as published (no other owner field on those rows).
+  owner1: owner1_name
+  # owner2_name (filled on 2,905 owner rows) is not mapped as owner2: it equals mailto_name
+  # (the tax-bill addressee) on 898 of them and 1 is a care-of line, so it mixes second owners
+  # with the mail-to party. owner3_name (504 rows) is not mapped either.
+  # taxbill_name / taxbill_addr* and mailto_name / mailto_address* are the taxpayer and the
+  # tax-bill addressee (each differs from owner1_name on 2,132 owner rows): never owners, not
+  # mapped. install_1/2_paid_by name the people who paid the tax and are never fetched.
+  # owner1_address1 / owner1_address2 / owner1_csz are owner1's own address ('CITY ST ZIP' on
+  # 8,355 owner rows); owner1_address1 starts with a care-of, ATTN or '%' line on 472 rows,
+  # kept as published (owner1_address2 is filled on 568).
+  mail_line1: owner1_address1
+  mail_line2: owner1_address2
+  mail_city_state_zip: owner1_csz
+  land_use_code: class   # Illinois property class without leading zeros: 21, 40, 11, 30, 90 ...
+value_basis: "No values are mapped: the layer splits the 2026 assessment (current_assessment_year 2026 on every owner row) into farm_land, farm_building, non_farm_land and non_farm_building (py_* are the prior year's) with no total, and a total cannot be built from them in a config (as in il.cumberland.parcels). taxbill_year (2025 on every owner row) is the year of the tax bill (tax_billed / taxbill_tax = tax amount, taxbill_rate = rate), not of those values, so it is not mapped either and no assessment facts are emitted. The site address is not mapped: site_address (the street line, filled on 7,719 owner rows) starts with the placeholder house number '0' on 1, and a one-string field cannot drop it. Deed fields are not mapped: date_last_sale (4,057 owner rows) is a sale date written as text 'M/D/YYYY h:mm:ss AM' (not a recording date, and not a form the adapter's deed_date reads); date_of_sale is empty on every owner row; document_no1 (8,563 rows) and owner1_document_book / owner1_document_page (2,053 rows) have no recording date beside them. gross_sale_price / net_sale_price, assessed_last, tax_code, tax_status, the exemption flags (hel_flag ...), legal and the acreage fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=fc990ea9d8e549feb814234dcb29d5a2
+  summary: "Schuyler County, Illinois ArcGIS Online organization (scgil.maps.arcgis.com), hosted feature service Parcel_Schuyler3 kept current by Sidwell, the county's GIS vendor (item fc990ea9d8e549feb814234dcb29d5a2, 'Last automated update' 2026-12-02), public, query only, free, no login, token or fee. The schuylercounty.org homepage 'View GIS Maps' link opens the Sidwell Portico Experience on portico.sidwellco.com (84b4ea1f) whose web maps use this layer. No licenseInfo or accessInformation on the item and no description or copyrightText on the layer (read 2026-12-15); the experience disclaimer is as-is / no-warranty only and the county pages show no GIS data sales, redistribution or bulk-use wording (research notes county_check29.md). No /llms.txt on portico.sidwellco.com (404). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); portico.sidwellco.com/robots.txt 404 (no rules)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

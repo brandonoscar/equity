@@ -1,0 +1,53 @@
+source_id: va.manassas_park.parcels
+state: VA
+# City of Manassas Park (VA) parcels: hosted feature layer 'Parcel_MASTERDATASET' (layer 0 of
+# Parcel_PublicView, item 456fb193774a45ecbb71d26fe6283aa3) in the city's ArcGIS Online org
+# (ManassasPark.maps.arcgis.com), the 'Parcel' layer of the 'City Property Map - Public' web map
+# ('Default map for Tax Assessment/Public GIS Viewer') behind the 'City Property Map' experience
+# (64873535) that the manassasparkva.gov homepage links as 'GIS map'. Data last edited
+# 2026-11-23; SALE_DATE_1 runs to 2026-11-13 (1,022 sales dated 2024 or later). 5,417 rows on
+# 2026-12-15, OWNERS_NAME_1 filled on 5,262: owner, owner mailing address, property address,
+# state class and zoning. An independent city: its own FIPS 51685, not Prince William County.
+# The same experience also carries an older layer, Parcels_2021TaxAssessment (sales to 2021);
+# it is stale and not used.
+# Only current owner rows are read (the filter): 7 owner rows are marked Status 'Retired' or
+# 'Archival'. MAP_BLOCK_LOT__ (the tax map number) is blank on 12 of the 5,255 current owner
+# rows (skipped) and repeats on the rest (5,112 distinct on 5,243): the repeats are separate
+# accounts with different owners on one map number, and the lowest OBJECTID row wins, so 131
+# owner rows are not read. LabelParce / Parcel_int (the label number) is blank on 95 owner rows
+# and repeats too, so it is not the key.
+layer_url: https://services7.arcgis.com/ma9pWVMuT9vmGH9G/arcgis/rest/services/Parcel_PublicView/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "685"}
+filter: "OWNERS_NAME_1 IS NOT NULL AND OWNERS_NAME_1 <> '' AND OWNERS_NAME_1 <> ' ' AND (Status IS NULL OR Status NOT IN ('Retired', 'Archival'))"
+fields:
+  parcel_id: MAP_BLOCK_LOT__
+  # OWNERS_NAME_1 is the first owner line (no 'C/O', 'ATTN', 'CARE OF' or '%' in it).
+  # OWNERS_NAME_2 (filled on 1,572 owner rows) is not mapped as owner2: 29 are care-of or ATTN
+  # lines, 4 bare qualifiers ('TRUSTEE', 'ETAL' ...), and it often continues a name list that
+  # OWNERS_NAME_1 leaves open with a trailing '&' (590 rows), as in va.mathews.parcels.
+  # OWNERS_NAME_3 (114 rows, 5 care-of lines) is not mapped either. OWNERS_NAME_1_1 /
+  # OWNERS_NAME_2_1 (earlier owners) and NOTE_FIELD_1-3 (free text) are never fetched.
+  owner1: OWNERS_NAME_1
+  mail_line1: MAILING_ADDRESS_1   # filled on 5,175 owner rows; 9 start with a care-of or ATTN line, kept as published
+  mail_line2: MAILING_ADDRESS_2   # filled on 78 owner rows
+  mail_city: CITY
+  # A two-letter state on all but 13 of the owner rows that have one (those are blank or
+  # longer, e.g. a country), kept as published.
+  mail_state: STATE_OR_COUNTRY
+  mail_zip: ZIP_CODE     # 'NNNNN...' on 5,168 owner rows
+  # PROPERTY_LOCATION is the street line (filled on 5,166 owner rows; 5,009 start with a house
+  # number, none with a '0' house number; 1 contains a comma).
+  situs_line1: PROPERTY_LOCATION
+  situs_state: {const: VA}
+  land_use_code: STATE_CLASS   # Virginia state class code as published: 10, 20, 30, 40, 69, 50, 74 ...
+  zoning: ZONING         # 'R-1', 'PUD', 'R-2', 'MU-D', 'I-1' ...
+value_basis: "TOTAL_ASSESSED is present but the layer has no tax-year or assessment-year field, so no values or tax_year are mapped and no assessment facts are emitted. Deed fields are not mapped: DEED_BOOK / DEED_PAGE (book above 0 on 4,222 owner rows) sit beside DEED_DATE_1, an integer YYYYMMDD (not a form the adapter's deed_date reads), which is missing on 805 of those rows and is earlier than SALE_DATE_1 (the last sale, also integer YYYYMMDD) on 349 owner rows, so the book and page do not consistently name the last deed. SALE_PRICE_1, VALIDITY_1, YEAR_BUILT, NEIGHBORHOOD and TOTAL_ACRES are not mapped; the layer has no homestead field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=456fb193774a45ecbb71d26fe6283aa3
+  summary: "City of Manassas Park, Virginia ArcGIS Online organization (ManassasPark.maps.arcgis.com), hosted feature service Parcel_PublicView (item 456fb193774a45ecbb71d26fe6283aa3, tagged 'parcel', 'open data'), public, query and extract, free, no login, token or fee. The manassasparkva.gov homepage 'GIS map' link opens the 'City Property Map' experience (64873535) whose web map 'City Property Map - Public' (f062bbce) uses this layer. No licenseInfo, accessInformation or description on the item, web map or experience and no copyrightText on the layer (read 2026-12-15); the experience has no disclaimer text and the homepage footer is a generic site copyright only; no redistribution, mailing-list or data-sale wording found (research notes county_check29.md). services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); www.manassasparkva.gov/robots.txt answers 200 (read in the research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
