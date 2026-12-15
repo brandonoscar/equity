@@ -64,15 +64,15 @@ columns:
   - {header: Appeal result}
   - {header: Registered in other courts}
   - {header: Judge}
-  # Creditor and current holder. Assignments are not read, so the creditor of record is not
-  # reported as the current holder.
+  # Creditor and current holder. The holder of record is the assignee of the latest assignment
+  # loaded (equity.matching.holders); with none loaded it stays blank, never the creditor.
   - {header: Original creditor, field: creditor_names}
   - {header: Original creditor type, field: creditor_class, values: {government: Government}}
   - {header: Original creditor address}
-  - {header: Assignments of record}
-  - {header: Number of assignments}
+  - {header: Assignments of record, field: assignments}
+  - {header: Number of assignments, field: assignment_count}
   - {header: Gap in assignment chain}
-  - {header: Current holder of record}
+  - {header: Current holder of record, field: holder_of_record}
   - {header: Current holder type}
   - {header: Current holder status}
   - {header: Current holder address}

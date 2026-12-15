@@ -103,6 +103,16 @@ def test_intake_writes_every_claim_in_the_template_columns(
     for name in ("open_claims", "more_than_one_home"):
         spec = searches.load(Path(__file__).parents[1] / f"config/searches/{name}.yaml")
         searches.run_search(spec, "zz", tmp_path)
+    # OLD BANK assigned i1 by a recorded assignment (read from the lake at export time).
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "1.parquet", [{"instrument_uid": "a9", "source_id": "zz.debts",
+           "doc_type": "ASSIGNMENT", "recorded_on": "2021-02-01"}])  # fmt: skip
+    _write(d / "instrument_ref" / "1.parquet",
+           [{"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"}])  # fmt: skip
+    _write(d / "party" / "1.parquet", [{"party_id": "c8", "raw_name": "TESTBUYER LLC"}])
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "a9", "party_id": "c9", "role": "assignor"},
+        {"instrument_uid": "a9", "party_id": "c8", "role": "assignee"}])  # fmt: skip
     out = tmp_path / "intake.csv"
     kw = {"derived": tmp_path, "lake": lake, "log": tmp_path / "log.jsonl"}
     assert lead_export.intake("ZZ", out, **kw) == 4  # type: ignore[arg-type]
@@ -122,15 +132,25 @@ def test_intake_writes_every_claim_in_the_template_columns(
     )
     # j1 is the one that was paid: its debtor paid no other claim; i1's debtor paid j1.
     assert (j1["Debtor paid another judgment"], i1["Debtor paid another judgment"]) == ("", "Yes")
-    assert j1["Lead flags"].split("; ") == ["more_than_one_home", "release_found"]
+    assert j1["Lead flags"].split("; ") == [
+        "assignment_found", "more_than_one_home", "release_found"]  # fmt: skip
+    # j1's docket says it was assigned but names no one: no holder of record is reported.
+    assert (j1["Assignments of record"], j1["Number of assignments"]) == (
+        "2020-09-01 assignor not named to assignee not named (docket, judgment_event)",
+        "1",
+    )
+    assert j1["Current holder of record"] == ""
+    assert (i1["Current holder of record"], i1["Number of assignments"]) == ("TESTBUYER LLC", "1")
+    assert i1["Assignments of record"] == "2021-02-01 OLD BANK to TESTBUYER LLC (recorded, a9)"
     assert j1["Satisfaction status"] == ""  # a court release may be a vacatur: flag only
-    assert i1["Lead flags"].split("; ") == ["more_than_one_home", "open_claims"]
+    assert i1["Lead flags"].split("; ") == ["assignment_found", "more_than_one_home", "open_claims"]
     assert i1["Notes"].startswith("ref zz.debts:i1; people cp1; debtor parties d1; "
                                   "creditor registry FDIC:1 inactive; facts ")  # fmt: skip
     assert (i2["Satisfaction status"], i2["Debtor type"]) == ("Satisfied", "Business entity")
     assert (i3["Number of parcels linked"], i3["Real property linked"]) == ("0", "")
     # Never collected here: left blank, not guessed.
-    for col in ("Current holder of record", "Debtor bankruptcy", "Clock status", "Priority"):
+    assert {i2["Current holder of record"], i3["Number of assignments"]} == {""}
+    for col in ("Current holder status", "Debtor bankruptcy", "Clock status", "Priority"):
         assert {r[col] for r in rows.values()} == {""}
     assert lead_export.intake("ZZ", out, min_amount=1000, header=False, **kw) == 2  # type: ignore[arg-type]
     with out.open() as f:

@@ -53,6 +53,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity.matching import holders
 from equity.matching.derived_facts import obligor_classes
 from equity.matching.resolve import DERIVED, LAKE, _view, kind_attributes
 
@@ -236,7 +237,13 @@ INTAKE_FIELDS: dict[str, str] = {
     "instruments and writ rows",
     "entry_method": "judgment_detail.entry_method, where the court source gives it",
     "defendant_represented": "true where the court source names the defendant's lawyer",
-    "creditor_names": "the creditor of record as written (assignments are not read)",
+    "creditor_names": "the creditor of record as written: the original creditor (a later "
+    "holder is in holder_of_record)",
+    "assignments": "each assignment of record, oldest first: date, assignor to assignee, and "
+    "the document or record that says so (equity.matching.holders)",
+    "assignment_count": "how many assignments of record (statements of one assignment merged)",
+    "holder_of_record": "the assignees of the latest assignment of record, when it names them; "
+    "blank when no assignment is loaded (the creditor may have sold it in a record not loaded)",
     "creditor_class": "government: the source's creditors are all government "
     "(config/debt_kinds.yaml) or every creditor name matches the public "
     "class of config/derived_facts.yaml obligor_class",
@@ -260,7 +267,7 @@ INTAKE_FIELDS: dict[str, str] = {
     "release found",
     "claim_class": "commercial when the commercial_judgments search lists the claim",
     "lead_flags": "every saved search whose output lists the claim, one of its people, one "
-    "of its debtor parties or one of its matched parcels, and release_found",
+    "of its debtor parties or one of its matched parcels; release_found; assignment_found",
     "notes": "refs to re-derive the row: source and claim id, people, debtor parties, the "
     "creditor's registry status, contacts logged, derived facts",
 }
@@ -360,15 +367,21 @@ def _split(text: Any) -> list[str]:
 
 def intake_rows(
     con: duckdb.DuckDBPyConnection, folder: Path, sql_summary: str,
-    min_amount: float = 0.0, county: str | None = None,
+    min_amount: float = 0.0, county: str | None = None, lake: Path | None = None,
 ) -> list[dict[str, Any]]:  # fmt: skip
-    """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first."""
+    """One dict of INTAKE_FIELDS per claim of the run (released ones too), largest first.
+    With `lake`, the claims' assignments are read from their sources' stored rows."""
     cols, data = _query(con, sql_summary, "", False, min_amount, county)
     claims = _claims(con)
     attrs, restricted = kind_attributes()
     gov_kinds = {k for k, a in attrs.items() if a.get("creditor") == "government"}
     public = dict(obligor_classes()).get("public")
     flags = _flags(con, folder)
+    sources = sorted({c["source_id"] for c in claims.values() if c["source_id"]})
+    assigned: dict[str, list[dict[str, Any]]] = {}
+    if lake is not None and sources:
+        holders.build(con, lake, sources, "intake_assignment")
+        assigned = holders.by_claim(con, "intake_assignment")
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
@@ -390,6 +403,9 @@ def intake_rows(
                 hits |= flags.get((kind, i), set())
         if c["released"]:
             hits.add("release_found")
+        links = holders.chain(assigned.get(uid, []))
+        if links:
+            hits.add("assignment_found")
         names = c["creditor_names"] or []
         kinds = set(c["debtor_party_kinds"] or [])
         prefix = str(c["source_id"] or "").split(".")[0]
@@ -426,6 +442,9 @@ def intake_rows(
             else None,
             "entry_method": c["entry_method"],
             "defendant_represented": True if c["defendant_represented"] else None,
+            "assignments": "; ".join(holders.describe(x) for x in links),
+            "assignment_count": len(links) or None,
+            "holder_of_record": "; ".join(holders.holder_of_record(assigned.get(uid, []))),
             "creditor_names": "; ".join(names),
             "creditor_class": creditor_class(c["debt_kind"], names, gov_kinds, public),
             "attorney_names": rec["attorney_names"],
@@ -460,7 +479,7 @@ def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
     cols = load_template(template)
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
-    rows = intake_rows(con, folder, sql_summary, min_amount, county)
+    rows = intake_rows(con, folder, sql_summary, min_amount, county, lake)
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as f:
         w = csv.writer(f)
