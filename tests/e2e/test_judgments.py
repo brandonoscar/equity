@@ -156,6 +156,40 @@ def test_unlinked_liens_are_graded_on_their_own_record(tmp_path: Path) -> None:
     assert rows[f"{LIENS}:i1"]["grade"] == "A" and rows[f"{LIENS}:i3"]["grade"] == "A"
 
 
+TAXES = "wv.testdelinquent.taxes"
+LISTING = {"certificate_no": "C-1", "status_raw": "certified", "times_listed": 2,
+           "observed_on": "2026-06-01"}  # fmt: skip
+
+
+def test_delinquent_tax_is_its_own_senior_line(tmp_path: Path) -> None:
+    """A tax delinquency listing on the judgment's parcel is a senior line of its own (kind
+    delinquent_property_tax), at the unknown amount the listing prints (none), so equity
+    behind the lien is unknown; net equity (value minus open mortgages) is not netted by it,
+    and the leads and parcel equity rows show it as a count."""
+    world = dict(WORLD)
+    world[TAXES] = {"tax_delinquency_snapshot": [{"parcel_uid": "39001-0001", **LISTING}]}
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    j = {r["judgment_ref"]: r for r in search.judgments(con, "OH", grades=("A", "B"))}[
+        f"{LIENS}:i1"]  # fmt: skip
+    assert [(s["ref"], s["kind"]) for s in j["senior_items"]] == [
+        (f"{LIENS}:m1", "mortgage"), (f"{TAXES}:C-1", "delinquent_property_tax")]  # fmt: skip
+    tax = j["senior_items"][1]
+    assert (tax["amount"], tax["status_raw"], tax["observed_on"], tax["recorded_on"]) == (
+        None, "certified", date(2026, 6, 1), None)  # fmt: skip
+    assert (j["senior_known"], j["senior_unknown"]) == (50000, 1)
+    assert j["equity_behind_lien"] is None and j["recoverable"] is None
+    checks = {c["check"]: c for c in j["collect_checks"]}
+    assert checks["senior_debt"]["status"] == "unknown"
+    assert "delinquent_property_tax" in checks["senior_debt"]["fact"]
+    lead = con.execute("SELECT net_equity_known, equity_behind_lien, tax_delinquent_parcels "
+                       "FROM leads WHERE debtor_name = ?", [NAME]).fetchone()  # fmt: skip
+    assert lead == (140000, None, 1)  # 200,000 - the 50,000 and 10,000 mortgages, not netted
+    pe = con.execute("SELECT equity_est, tax_delinquency_listings FROM parcel_equity "
+                     "WHERE parcel_uid = '39001-0001'").fetchone()  # fmt: skip
+    assert pe == (140000, 1)
+
+
 def test_no_table_says_so(tmp_path: Path) -> None:
     from equity.search_index import connect
 
@@ -414,6 +448,24 @@ def test_court_judgments(court: Any) -> None:
     jr = court.execute("SELECT grade, grade_rule FROM court_judgments WHERE judgment_ref = ?",
                        [f"{CIV}:c6"]).fetchall()  # fmt: skip
     assert jr == [(None, "no_owner_match")]
+
+
+def test_court_judgment_lists_delinquent_tax_ahead(tmp_path: Path) -> None:
+    """A court judgment's senior items carry the same delinquent-tax line as judgments_ranked."""
+    from equity.court_judgments import store_court_judgments
+
+    world = dict(COURT)
+    world[TAXES] = {"tax_delinquency_snapshot": [{"parcel_uid": "12017-0001", **LISTING}]}
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "c.duckdb")
+    store_court_judgments(con)
+    row = con.execute("SELECT senior_items, senior_unknown, equity_behind_lien FROM "
+                      "court_judgments WHERE judgment_ref = ?",
+                      [f"{CIV}:c1"]).fetchone()  # fmt: skip
+    assert row is not None
+    assert [(s["ref"], s["kind"], s["amount"]) for s in row[0]] == [
+        (f"{TAXES}:C-1", "delinquent_property_tax", None)]  # fmt: skip
+    assert (row[1], row[2]) == (1, None)
 
 
 def test_collect_grade_fails_non_money_cases() -> None:

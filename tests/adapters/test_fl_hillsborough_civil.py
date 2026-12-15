@@ -193,3 +193,20 @@ def test_a_judgment_has_the_court_level_of_its_case_number() -> None:
     # a court code not listed (DR, family) gives no row
     assert detail == {"26-CC-1": ("county", "default"), "26-CA-2": ("circuit", "unknown"),
                       "26-SC-3": ("small_claims", "consent")}  # fmt: skip
+
+
+def test_the_styles_defendant_owes_a_judgment_that_runs_against_the_defendants() -> None:
+    base = {"Style": "TESTCREDIT LLC vs TESTOWNER, ANN et al", "CaseType": "SC Debt",
+            "DtFile": "10/01/2026", "CaseStatus": "Closed",
+            "JudgmentDate": "10/20/2026"}  # fmt: skip
+    out = _norm(HillsboroughCivilCases, [
+        {**base, "CaseNbr": "26-CC-1", "JudgmentCode": "DFJ"},
+        {**base, "CaseNbr": "26-CC-2", "JudgmentCode": "FJ"},  # money not stated: no obligor
+    ])  # fmt: skip
+    names = {r["party_id"]: r["raw_name"] for tb, r in out if tb == "party"}
+    obligors = [r for tb, r in out if tb == "judgment_obligor"]
+    assert [(o["judgment_uid"], names[o["party_id"]], o["role"], o["liability"])
+            for o in obligors] == [("fl.hillsborough:26-CC-1:DFJ:2026-10-20", "TESTOWNER, ANN",
+                                    "principal", "unknown")]  # fmt: skip
+    assert HillsboroughCivilCases.adapter_version == "2"
+    assert HillsboroughCivilFilings.adapter_version == "1"

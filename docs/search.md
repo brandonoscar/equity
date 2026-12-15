@@ -239,7 +239,25 @@ can have hundreds): the right name comes back, and `--state` or `--kind` narrows
   by `compact`) is the latest value minus mortgages and deeds of trust recorded against the
   parcel that no recorded release points at (`instrument_refs`). A mortgage with no amount
   makes `equity_est` NULL (`principal_unknown`). Counties without recorder data get no row:
-  senior debt there is unknown, not zero.
+  senior debt there is unknown, not zero. Net equity stays gross value minus recorded open
+  mortgages: delinquent property tax is shown beside it, never netted from it
+  (`parcel_equity.tax_delinquency_listings`, `leads.tax_delinquent_parcels`: counts of the
+  `tax_delinquencies` listings, which print no amount).
+- **What is ahead of a lien.** `senior_items` (`judgments_ranked`, `court_judgments`) lists
+  each line ahead of the judgment on its parcel, labelled by `kind`: `mortgage` and
+  `recorded_debt` (open, recorded on or before it), `tax_lien` (`TAX_LIEN_STATE`, whatever its
+  date) and `delinquent_property_tax` (a `tax_delinquencies` listing: `ref` is
+  `source_id:certificate_no`, with `status_raw` and `observed_on` as listed and `amount`
+  empty, since the listings print none; no interest or penalty is computed). An item with no
+  amount counts in `senior_unknown`, so `equity_behind_lien` and `recoverable` stay empty
+  for a listed parcel, as in `--stack`; the leads' `equity_behind_lien` follows the same rule.
+  Whether unpaid property tax outranks every lien is `config/rules.yaml`
+  `priority.property_tax_first`, still unset (null): an unknown amount ahead leaves the figure
+  unknown, which holds whichever way it is decided. Code liens (`STATUTORY_LIEN`) keep their
+  recording date's place: no approved rule ranks them ahead of earlier liens (that varies by
+  state and is the owner's rule), so they are not moved to the front. Changed fields
+  (P11): the `kind`, `observed_on` and `status_raw` keys of `senior_items`, `senior_unknown`
+  and `equity_behind_lien` where a listing exists, and the two count columns above.
 
 ## Supplements: lake tables beside the core
 
@@ -252,6 +270,8 @@ only that table, and never re-indexes the core tables.
 | `bankruptcies` | federal bankruptcy court feeds: chapter, petition, discharge, dismissal, conversion | `--show` cases |
 | `bankruptcy_events` | a bankruptcy case's dated events: petition, dismissal, discharge, conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the CM/ECF entry prints them (`docs/definitions.md`, "Bankruptcy events") | `bankruptcy_facts` (filing date) |
 | `judgment_terms` | judgment interest, costs, rate, the lien it was docketed as (rows with any of them) | `--show` cases |
+| `judgment_ids` | every court judgment by its own uid: case, date, principal, type (`judgments` has no uid) | the obligor views |
+| `judgment_obligors` | every party a court source prints as owing a judgment (`judgment_obligor`): role and liability as printed (`docs/definitions.md`) | `--show` cases (`obligors`), `court_judgments.obligors`, `v_judgment_obligors`, `v_creditor_debtor_judgments` |
 | `docket_entries` | case docket text (FL counties, federal courts) | `--show` cases (count) |
 | `tax_delinquencies` | delinquent-tax listings (WV statewide) | `--parcel` |
 | `tax_sale_events` | a parcel's tax-sale stages as a tax-sale list prints them (delinquent, certificate sold or struck off, forfeited, adjudicated, offered, deed, redeemed), dated as printed or as of the list's date; `status_raw` starts with the stage (`docs/definitions.md`) | `--parcel` |
@@ -272,7 +292,7 @@ lists facts and named signs and never concludes fraud, alter ego or identity:
 
 | Command | What |
 |---|---|
-| `--stack <parcel> [--lien <instrument_uid>]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior) |
+| `--stack <parcel> [--lien <instrument_uid>]` | every encumbrance on a parcel by recording date, released or open; for a lien, its rank, senior and junior items, and the equity behind it net of only senior debt (tax liens counted senior, delinquent property tax at an unknown amount). With `--csv PATH`, one row per open position: rank, amounts ahead, equity behind, the parties as printed, `holder_of_record` (the assignees of the latest recorded assignment, `equity.matching.holders` rule; blank when none is loaded or the latest names none, never the creditor of record), `assignments`, `vesting_at_recording` (who the deed chain vests the parcel in on its recording date, with the tenancy printed; blank before the first loaded deed or with no chain built), `release_status` (`partial_release_recorded`, `no_release_linked`, or `source_links_no_releases` when its source links no release to any document), `partial_releases`, and `renewal_links` (`extends` / `re_records` references, `by` a later document or `of` an earlier one). The owner share is the stack's equal split of owners of record (`owner_share_basis`): the index stores no stated shares |
 | `--badges <ref>` | deeds out by the debtor's name from 180 days before the first debt, each with badges: same-name or name-word grantee, grantee organization, grantee run by the debtor (registry role), grantee at the debtor's address, no or nominal consideration (`rules.yaml` threshold, only when set), quitclaim, debtor still listed after, timing; and `facts`: the objective transfer facts of docs/definitions.md (`deed_consideration`, `deed_days_after_judgment`, `grantee_shares_mailing_address`, `grantor_holds_grantee_registry_role`, `grantee_company_age_days`), with no threshold applied |
 | `--ring <ref>` | businesses the name holds a role in, their parcels, formation after the first debt, deeds from the debtor into them (organizations compared by `org_key`: punctuation and legal form ignored) |
 | `--timeline <ref>` | one dated list: documents, cases, judgments, bankruptcy events, business formations, deeds and mortgages on owned parcels |
@@ -300,7 +320,15 @@ judicial cases), one row per parcel of an owner with the debtor's exact name key
 state, graded A (same address), B (same ZIP, or a business on a parcel in the court's county)
 or C (same name in the state). Each row carries the court, case number, case type, status,
 the amount and where it came from (`judgment`, `judgment_terms` or `docket_text`), and the
-first docket entry mentioning a satisfaction or vacatur. `--grades ABC` widens the default
+first docket entry mentioning a satisfaction or vacatur. A partial satisfaction (the entry
+says partial, or "AS TO <one defendant>", not "AS TO ALL") is `partial_satisfied_on` /
+`partial_satisfaction_text` instead: the judgment stands against the others and stays on the
+list. `obligors` lists every party the source prints as owing the case's judgments
+(`judgment_obligors`: ref, name, role, liability), or, for a source that writes none yet, the
+debtor side with an empty role; `released_on` marks the obligor whose name key equals the name
+a partial satisfaction gives after "AS TO" (exact key, else nothing is marked). The text output
+prints them as "owed by ..."; the claim package carries each one's printed role, liability and
+release under question 3. `--grades ABC` widens the default
 `A`; `--court-only` keeps only court judgments. Every row carries the statute dates
 (`enforce_until`, `lien_until`, days left to each, the statute). Leads are flagged, never
 dropped (the buyer's answers Q4, Q10, Q14): rows past the last day to enforce, in
@@ -459,6 +487,8 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_owner_parcels` | owner → parcel → latest value and situs |
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
+| `v_judgment_obligors` | each obligor of a court judgment (`judgment_obligors`): ref, name, name key, role, liability, the judgment's case, date, amount and type, and how many obligors it has. Filter on `party_id`, `name_key` or `case_uid` |
+| `v_creditor_debtor_judgments` | several judgments of one creditor against one debtor: one row per debtor name key, creditor name key and state, with `judgment_count`, `case_count`, `total_amount` (judgments that state one), `judgments_without_amount`, first and last dates and the judgments (judgment and case refs, date, amount). Each judgment counts once per pair however many of its obligors or creditors share the keys. Debtors are the judgment's obligors, else (a source that writes none) the case's debtors, or its defendants on a default, money, deficiency or consent judgment in a case that names no debtor or creditor; creditors are the case's creditors, else its plaintiffs. Same name key is a lead, not proof of one person; two judgments of one case (a judgment and its amended judgment) can be one debt, so read the list. Filter on `debtor_key` or `creditor_key`; `judgment_count >= 2` for repeats |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
 | `v_value_history` | every value of a parcel, one row per value: basis, source, year, `source_field` (roll totals, land and improvement, a period's stated sale price, value estimates; deed prices are added by `--parcel`). Filter on `parcel_uid` (`docs/definitions.md`, "Value history") |
@@ -476,6 +506,11 @@ SELECT debtor_name, debts, debt_amount, doc_types, parcels, parcel_value,
 FROM v_debtor_owner_candidates
 WHERE state = 'OH' AND parcel_value >= 100000 AND parcels <= 5
 ORDER BY debt_amount DESC NULLS LAST LIMIT 50;
+
+-- Every judgment one creditor holds against one debtor name, each counted once
+SELECT creditor_key, state, judgment_count, case_count, total_amount, judgments
+FROM v_creditor_debtor_judgments
+WHERE debtor_key = name_key('Smith, John A') AND judgment_count >= 2;
 
 -- Everything one name owns, across every source
 SELECT * FROM v_owner_parcels WHERE ref IN (

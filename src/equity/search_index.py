@@ -177,6 +177,13 @@ CREATE TABLE IF NOT EXISTS parcel_links (source_id VARCHAR, from_parcel_uid VARC
 CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
     judgment_uid VARCHAR, principal DECIMAL(14,2), interest DECIMAL(14,2),
     costs DECIMAL(14,2), rate DECIMAL(9,6), lien_instrument_uid VARCHAR);
+-- Every court judgment by its own uid (judgments has one row per judgment but no uid), and
+-- every party a court source prints as owing one (judgment_obligor: role and liability as
+-- printed, docs/definitions.md). A judgment's amount is on the judgment, counted once.
+CREATE TABLE IF NOT EXISTS judgment_ids (source_id VARCHAR, case_uid VARCHAR,
+    judgment_uid VARCHAR, entered_on DATE, principal DECIMAL(14,2), judgment_type VARCHAR);
+CREATE TABLE IF NOT EXISTS judgment_obligors (source_id VARCHAR, judgment_uid VARCHAR,
+    party_id VARCHAR, role VARCHAR, liability VARCHAR, liable_amount DECIMAL(14,2));
 CREATE TABLE IF NOT EXISTS owner_types (source_id VARCHAR, party_id VARCHAR,
     parcel_uid VARCHAR, owner_type VARCHAR);
 CREATE TABLE IF NOT EXISTS value_parts (source_id VARCHAR, parcel_uid VARCHAR,
@@ -280,6 +287,72 @@ SELECT cp.source_id, cp.party_id, cp.source_id || ':' || cp.party_id AS ref, n.r
        j.entered_on AS judgment_on, j.principal AS judgment_principal
 FROM case_parties cp JOIN cases c USING (source_id, case_uid)
 JOIN names n USING (source_id, party_id) LEFT JOIN judgments j USING (source_id, case_uid);
+-- Each party a court judgment is owed by (judgment_obligors), with its role and liability as
+-- the source prints them, the judgment's case, date and amount, and the case's creditors
+-- (role creditor, else plaintiff). Filter on party_id, name_key or case_uid.
+CREATE OR REPLACE VIEW v_judgment_obligors AS
+SELECT o.source_id, o.judgment_uid, j.case_uid, o.party_id,
+       o.source_id || ':' || o.party_id AS ref, n.raw_name, n.name_key, o.role, o.liability,
+       o.liable_amount, j.entered_on, j.principal, j.judgment_type,
+       (SELECT count(DISTINCT x.party_id) FROM judgment_obligors x
+         WHERE x.source_id = o.source_id AND x.judgment_uid = o.judgment_uid) AS obligors
+FROM judgment_obligors o
+LEFT JOIN judgment_ids j ON j.source_id = o.source_id AND j.judgment_uid = o.judgment_uid
+LEFT JOIN names n ON n.source_id = o.source_id AND n.party_id = o.party_id;
+-- Several judgments of one creditor against one debtor, by name key (a saved search, not a
+-- conclusion: same name key is a lead, not proof of one person or one creditor). One row per
+-- (debtor name key, creditor name key, state): each court judgment counted once however many
+-- of its obligors or creditors share the keys. The debtors are a judgment's obligors
+-- (judgment_obligors), else, for a source that writes none, its case's debtor parties, or its
+-- defendants when the case names no debtor or creditor and the judgment's type runs against
+-- them (default, money, deficiency, consent: the matcher's rule); the creditors are the case's
+-- creditor parties, else its plaintiffs. total_amount sums the judgments that state an
+-- amount; two judgments of one case (e.g. a judgment and its amended judgment) can be one
+-- debt, so judgments lists each with its case to read. Filter on debtor_key or
+-- creditor_key, and judgment_count >= 2 for repeats.
+CREATE OR REPLACE VIEW v_creditor_debtor_judgments AS
+WITH jd AS (
+    SELECT source_id, case_uid, judgment_uid, entered_on, principal, judgment_type
+    FROM judgment_ids
+), has_obl AS (
+    SELECT DISTINCT source_id, judgment_uid FROM judgment_obligors
+), case_roles AS (
+    SELECT source_id, case_uid, bool_or(role IN ('debtor', 'creditor')) AS named
+    FROM case_parties GROUP BY ALL
+), deb AS (
+    SELECT o.source_id, o.judgment_uid, o.party_id FROM judgment_obligors o
+    UNION
+    SELECT jd.source_id, jd.judgment_uid, cp.party_id
+    FROM jd JOIN case_parties cp USING (source_id, case_uid)
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE NOT EXISTS (SELECT 1 FROM has_obl h WHERE h.source_id = jd.source_id
+                      AND h.judgment_uid = jd.judgment_uid)
+      AND (cp.role = 'debtor'
+           OR (cp.role = 'defendant' AND NOT cr.named
+               AND jd.judgment_type IN ('default', 'money', 'deficiency', 'consent')))
+), cred AS (
+    SELECT cp.source_id, cp.case_uid, cp.party_id FROM case_parties cp
+    JOIN case_roles cr USING (source_id, case_uid)
+    WHERE cp.role = 'creditor' OR (cp.role = 'plaintiff' AND NOT cr.named)
+), pairs AS (
+    SELECT DISTINCT dn.name_key AS debtor_key, cn.name_key AS creditor_key, s.state,
+           jd.source_id, jd.judgment_uid, jd.case_uid, jd.entered_on, jd.principal
+    FROM jd JOIN deb d USING (source_id, judgment_uid)
+    JOIN cred c ON c.source_id = jd.source_id AND c.case_uid = jd.case_uid
+    JOIN names dn ON dn.source_id = d.source_id AND dn.party_id = d.party_id
+    JOIN names cn ON cn.source_id = c.source_id AND cn.party_id = c.party_id
+    JOIN sources s ON s.source_id = jd.source_id
+    WHERE dn.name_key <> '' AND cn.name_key <> ''
+)
+SELECT debtor_key, creditor_key, state, count(*) AS judgment_count,
+       count(DISTINCT source_id || ':' || case_uid) AS case_count,
+       sum(principal) AS total_amount,
+       count(*) FILTER (WHERE principal IS NULL) AS judgments_without_amount,
+       min(entered_on) AS first_entered, max(entered_on) AS last_entered,
+       list({'judgment_ref': source_id || ':' || judgment_uid,
+             'case_ref': source_id || ':' || case_uid, 'entered_on': entered_on,
+             'amount': principal} ORDER BY entered_on, judgment_uid) AS judgments
+FROM pairs GROUP BY debtor_key, creditor_key, state;
 -- One row per name and state: a name on a debt (lien, judgment, lis pendens...) that also
 -- owns parcels in the same state, with the debts and parcels behind it. Each side is
 -- aggregated before the join, so a common name cannot multiply rows. Name-only: these are
@@ -347,7 +420,9 @@ LEFT JOIN mm USING (name_key, state);
 -- Net equity per parcel where recorder data exists: the latest value minus mortgages and
 -- deeds of trust recorded against the parcel that no recorded release points at. Only
 -- counties with recorded mortgages or releases in the index get a row: elsewhere senior
--- debt is unknown, not zero.
+-- debt is unknown, not zero. Delinquent property tax is its own column
+-- (tax_delinquency_listings: the parcel's listings in tax_delinquencies), never netted: the
+-- listings print no amount.
 CREATE OR REPLACE VIEW v_parcel_equity AS
 WITH covered AS (
     SELECT DISTINCT left(x.parcel_uid, 5) AS fips
@@ -376,15 +451,19 @@ WITH covered AS (
            min(o.recorded_on) AS oldest_open_on
     FROM mort m LEFT JOIN open o USING (source_id, instrument_uid)
     GROUP BY m.parcel_uid
+), dtax AS (
+    SELECT parcel_uid, count(DISTINCT (source_id, certificate_no)) AS listings
+    FROM tax_delinquencies GROUP BY parcel_uid
 )
 SELECT v.parcel_uid, v.value, v.tax_year, coalesce(s.mortgages, 0) AS mortgages,
        coalesce(s.open_mortgages, 0) AS open_mortgages, coalesce(s.open_principal, 0)
          AS open_principal, s.oldest_open_on,
        CASE WHEN coalesce(s.open_without_amount, 0) = 0
             THEN v.value - coalesce(s.open_principal, 0) END AS equity_est,
-       coalesce(s.open_without_amount, 0) > 0 AS principal_unknown
+       coalesce(s.open_without_amount, 0) > 0 AS principal_unknown,
+       coalesce(t.listings, 0) AS tax_delinquency_listings
 FROM val v JOIN covered c ON c.fips = left(v.parcel_uid, 5)
-LEFT JOIN mstat s USING (parcel_uid);
+LEFT JOIN mstat s USING (parcel_uid) LEFT JOIN dtax t USING (parcel_uid);
 -- Facts per parcel that anyone applying the written definition to the index gets
 -- (docs/definitions.md, "Parcel facts"). No row decides anything: a screen ("absentee owners
 -- who bought before 2010") is a saved search over these columns.
@@ -628,7 +707,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
              ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
              ("tax_sale_events", "parcel_uid"), ("ownership_sales", "parcel_uid"),
-             ("value_estimates", "parcel_uid"))  # fmt: skip
+             ("value_estimates", "parcel_uid"), ("judgment_ids", "case_uid"),
+             ("judgment_obligors", "party_id"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -1089,6 +1169,10 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                          "value_text", "source_field"), ()),
     "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
                           "chapter_to"), ()),
+    "judgment_ids": ("judgment", ("source_id", "case_uid", "judgment_uid", "entered_on",
+                     "principal", "judgment_type"), ()),
+    "judgment_obligors": ("judgment_obligor", ("source_id", "judgment_uid", "party_id", "role",
+                          "liability", "liable_amount"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
 }  # fmt: skip
@@ -1505,6 +1589,25 @@ def _in_list(values: list[str]) -> str:
 DEBT_TYPES = ("JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS",
               "MECHANICS_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL",
               "COURT_ORDER")  # fmt: skip
+# senior_items (judgments_ranked, court_judgments): what is ahead of a judgment on its parcel,
+# one item per line, labelled by kind so each can be seen separately:
+#   mortgage                 an open MORTGAGE or DEED_OF_TRUST recorded on or before it
+#   tax_lien                 an open TAX_LIEN_STATE, whatever its date (senior by statute)
+#   recorded_debt            another open debt document recorded on or before it
+#   delinquent_property_tax  a tax delinquency listing on the parcel (tax_delinquencies): its
+#                            certificate, status as printed and first-seen date; the listings
+#                            print no amount, so it adds to senior_unknown (never a computed
+#                            amount, interest or penalty) and equity behind the lien stays
+#                            unknown, as in the stack (equity.forensic.priority_stack)
+# Code liens (STATUTORY_LIEN) keep their recording date's place: no approved rule in
+# config/rules.yaml puts them ahead of earlier liens (docs/search.md, "Net equity").
+SENIOR_KIND_SQL = ("CASE WHEN m.doc_type IN ('MORTGAGE', 'DEED_OF_TRUST') THEN 'mortgage' "
+                   "WHEN m.doc_type = 'TAX_LIEN_STATE' THEN 'tax_lien' "
+                   "ELSE 'recorded_debt' END")  # fmt: skip
+SENIOR_ITEMS_SQL = ("list({'ref': ref, 'kind': kind, 'doc_type': doc_type, "
+                    "'recorded_on': recorded_on, 'observed_on': observed_on, "
+                    "'status_raw': status_raw, 'amount': amount} "
+                    "ORDER BY recorded_on NULLS LAST, ref)")  # fmt: skip
 # One ranked row per debtor_owner_candidates row: the identity grade by the matcher's rules
 # (the same order as equity.search.grade_pair, best pair wins), net equity over the owned
 # parcels, homestead, bankruptcy, transfers after the debt, and the debt's age. Ranked by
@@ -1555,14 +1658,20 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
     GROUP BY ALL
+), dtax AS (  -- owned parcels listed delinquent for property tax (no amount printed)
+    SELECT DISTINCT t.parcel_uid FROM tax_delinquencies t
+    WHERE t.parcel_uid IN (SELECT parcel_uid FROM owned)
+      AND t.source_id NOT IN (SELECT source_id FROM restricted_sources)
 ), behind AS (  -- the best lien's equity behind it, net of only what is senior
     SELECT ld.lead_id, count(DISTINCT ld.instrument_uid) AS liens_on_owned_parcels,
-           -- only where the county's mortgages are in the index: elsewhere unknown, not gross
-           max(CASE WHEN coalesce(s.unknown, 0) = 0
+           -- only where the county's mortgages are in the index: elsewhere unknown, not gross;
+           -- delinquent property tax is ahead at an unknown amount: unknown too
+           max(CASE WHEN coalesce(s.unknown, 0) = 0 AND dt.parcel_uid IS NULL
                      AND left(ld.parcel_uid, 5) IN (SELECT fips FROM recorder_counties)
                     THEN pv.value - coalesce(s.known, 0) END) AS equity_behind_lien
     FROM lien_docs ld
     LEFT JOIN senior s USING (lead_id, parcel_uid, instrument_uid)
+    LEFT JOIN dtax dt ON dt.parcel_uid = ld.parcel_uid
     LEFT JOIN (SELECT parcel_uid, max(coalesce(appraised_total, assessed_value)) AS value
                FROM parcel_values GROUP BY parcel_uid) pv USING (parcel_uid)
     GROUP BY ld.lead_id
@@ -1613,8 +1722,10 @@ WITH c AS (  -- one state (and name bucket) at a time; lead ids are global (ever
     SELECT lp.lead_id, count(*) AS owned_parcels,
            count(pe.equity_est) AS equity_known,
            sum(pe.equity_est) AS net_equity_known,
-           sum(pe.open_principal) AS open_mortgage_principal
+           sum(pe.open_principal) AS open_mortgage_principal,
+           count(dtax.parcel_uid) AS tax_delinquent_parcels  -- shown, never netted
     FROM lp LEFT JOIN parcel_equity pe USING (parcel_uid)
+    LEFT JOIN dtax USING (parcel_uid)
     GROUP BY lp.lead_id
 ), hv AS (
     SELECT owned.lead_id, bool_or(v.homestead) AS homestead_any,
@@ -1679,7 +1790,8 @@ SELECT c.lead_id, c.state, c.debtor_name, c.name_key,
        date_diff('day', c.last_debt_on, current_date) AS last_debt_age_days,
        c.parcels, c.parcel_value, hv.value_tax_year, eq.owned_parcels,
        eq.equity_known AS parcels_with_net_equity, eq.net_equity_known,
-       eq.open_mortgage_principal, coalesce(behind.liens_on_owned_parcels, 0)
+       eq.open_mortgage_principal, coalesce(eq.tax_delinquent_parcels, 0)
+         AS tax_delinquent_parcels, coalesce(behind.liens_on_owned_parcels, 0)
          AS liens_on_owned_parcels, behind.equity_behind_lien,
        coalesce(hv.homestead_any, false) AS homestead_any,
        coalesce(occ.owner_occupied_any, false) AS owner_occupied_any,
@@ -1782,12 +1894,10 @@ dp AS (
     FROM rec JOIN m_matches m ON m.debtor_party_id = rec.pid
     JOIN op ON op.lead_id = rec.lead_id AND op.pid = m.owner_party_id
     GROUP BY ALL
-), senior AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
-    SELECT p.lead_id, p.instrument_uid,
-           list({'ref': m.source_id || ':' || m.instrument_uid, 'doc_type': m.doc_type,
-                 'recorded_on': m.recorded_on, 'amount': m.amount}
-                ORDER BY m.recorded_on, m.instrument_uid) AS items,
-           sum(m.amount) AS known, count(*) FILTER (WHERE m.amount IS NULL) AS unknown
+), senior_rows AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
+    SELECT p.lead_id, p.instrument_uid, m.source_id || ':' || m.instrument_uid AS ref,
+           __SENIOR_KIND__ AS kind, m.doc_type, m.recorded_on,
+           CAST(NULL AS DATE) AS observed_on, CAST(NULL AS VARCHAR) AS status_raw, m.amount
     FROM on_parcel p JOIN jd USING (lead_id, instrument_uid)
     JOIN instrument_parcels mx ON mx.parcel_uid = p.parcel_uid
     JOIN instruments m ON m.source_id = mx.source_id AND m.instrument_uid = mx.instrument_uid
@@ -1799,7 +1909,16 @@ dp AS (
                       AND r.to_uid = m.instrument_uid
                       AND r.ref_type IN ('releases', 'satisfies_judgment'))
       AND coalesce(m.doc_type_raw, '') NOT LIKE '%(satisfied)'  -- marked paid
-    GROUP BY ALL
+    UNION ALL  -- property tax listed delinquent on the parcel (no amount printed)
+    SELECT DISTINCT p.lead_id, p.instrument_uid, t.source_id || ':' || t.certificate_no,
+           'delinquent_property_tax', CAST(NULL AS VARCHAR), CAST(NULL AS DATE), t.observed_on,
+           t.status_raw, CAST(NULL AS DOUBLE)
+    FROM on_parcel p JOIN tax_delinquencies t ON t.parcel_uid = p.parcel_uid
+    WHERE t.source_id NOT IN (SELECT source_id FROM restricted_sources)
+), senior AS (
+    SELECT lead_id, instrument_uid, __SENIOR_ITEMS__ AS items,
+           sum(amount) AS known, count(*) FILTER (WHERE amount IS NULL) AS unknown
+    FROM senior_rows GROUP BY ALL
 ), pv AS (  -- the parcel's latest value: appraised, else assessed, with its year
     SELECT parcel_uid,
            arg_max(coalesce(appraised_total, assessed_value), tax_year) AS value,
@@ -1884,6 +2003,8 @@ LEFT JOIN _j_sol sol ON sol.state = l.state
 """.replace("__DEBT__", ", ".join(f"'{t}'" for t in DEBT_TYPES)).replace(
     "__GOV__", GOVERNMENT + "|\\bTAXING UNITS?\\b"
 )
+JUDGMENTS_SQL = JUDGMENTS_SQL.replace("__SENIOR_KIND__", SENIOR_KIND_SQL)
+JUDGMENTS_SQL = JUDGMENTS_SQL.replace("__SENIOR_ITEMS__", SENIOR_ITEMS_SQL)
 
 
 def _candidates_macro() -> str:

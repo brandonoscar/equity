@@ -350,3 +350,13 @@ def test_default_preferred_keys_come_from_the_fjc_file(
                         lambda self: ("cv88on-x", frozenset({"k"})))  # fmt: skip
     assert _fjc_direct_keys() == ("us.fjc.idb.direct.civil_judgments:cv88on-x", frozenset({"k"}))
     assert FJCCivilJudgments().preferred is _fjc_direct_keys
+
+
+def test_the_named_defendant_owes_the_judgment() -> None:
+    got = norm([row(plaintiff="TESTCREDIT CO", defendant="TESTOWNER, ANN, ET AL")])
+    (j,) = of(got, "judgment")
+    debtor = next(cp["party_id"] for cp in of(got, "case_party") if cp["role"] == "debtor")
+    (o,) = of(got, "judgment_obligor")
+    assert (o["judgment_uid"], o["party_id"]) == (j["judgment_uid"], debtor)
+    assert (o["role"], o["liability"], o["liable_amount"]) == ("principal", "unknown", None)
+    assert of(norm([row(defendant="  ")]), "judgment_obligor") == []  # no defendant named

@@ -53,7 +53,7 @@ Facts (loaded from sources, with provenance and both clocks):
 | Table | What it holds |
 |---|---|
 | `record_coverage` | per source, county and record class: years loaded, complete or not, last refresh. "No release found" counts only where releases were covered. |
-| `judgment_obligor` | every party who owes a judgment, with role (principal, guarantor, co-defendant, spouse, successor) and liability (joint and several, several, partial). The debt counts once. |
+| `judgment_obligor` | every party who owes a judgment, with role (principal, guarantor, co-defendant, spouse, successor) and liability (joint and several, several, partial, unknown) as printed. The debt counts once. Written by every loaded court source that emits judgments (docs/definitions.md) |
 | `judgment_lien_filing` | each docketing, certified copy, abstract, certificate, renewal, revival, registration, assignment or satisfaction, by county, in court and in land records separately |
 | `clock_event` | events that may toll or extend a judgment's clocks (renewal motions, stays, appeals, death, registration elsewhere) |
 | `claim_holder` | who holds each claim, from when, how they got it, holder type, attorney of record |

@@ -14,7 +14,9 @@ under the eight questions:
 
   1 owned           what the claim is: type, date, amount (as the source states it), case
   2 who_enforces    the creditor of record and each recorded assignment (assignor, assignee)
-  3 against_whom    every obligor on the record, with the identity grade of the parcel match
+  3 against_whom    every obligor on the record, with the identity grade of the parcel match;
+                    on a court judgment, the role and liability the court prints for each
+                    (judgment_obligor) and the date a partial satisfaction released that one
   4 what_defeats    release or satisfaction, vacatur, the enforcement clock, bankruptcy,
                     homestead, transfers after the debt, death, the action gate
   5 evidence        every ref the package cites
@@ -299,6 +301,13 @@ def package(
                 for d in pointing if d["ref_type"] != "assigns"]  # fmt: skip
     creditor_roles = ("creditor", "plaintiff", "petitioner")
     obligors = [p for p in parties if p["role"] not in creditor_roles]
+    # what the court source prints about each (judgment_obligor: role, liability, and a
+    # release of that one obligor by a partial satisfaction), on a court judgment's row
+    printed = {o["ref"]: o for o in r.get("obligors") or [] if o.get("role")}
+    for o in obligors:
+        if o["ref"] in printed:
+            o.update({k: printed[o["ref"]].get(k) for k in ("liability", "released_on")},
+                     obligor_role=printed[o["ref"]]["role"])  # fmt: skip
     homestead = sheet["state_law"]["homestead"]
     property_ = sheet["property"]
 
@@ -376,6 +385,8 @@ def package(
         "4_what_defeats": {
             "releases_or_satisfactions": releases,
             "satisfied_on": r.get("satisfied_on"),
+            "partial_satisfied_on": r.get("partial_satisfied_on"),
+            "partial_satisfaction_text": r.get("partial_satisfaction_text"),
             "vacated_on": r.get("vacated_on"),
             "clock": clock,
             "bankruptcy": {
@@ -460,7 +471,11 @@ def markdown(p: dict[str, Any]) -> str:
     ]
     lines += [f"- Attorney: {a['name']} (`{a['ref']}`)" for a in who["attorneys"]]
     lines += ["", "## 3. Against whom", ""]
-    lines += [f"- {o['name'] or '?'} ({o['role']}, `{o['ref']}`)" for o in whom["obligors"]]
+    lines += [f"- {o['name'] or '?'} ({o['role']}"
+              + (f", owes as {o['obligor_role']}, liability {o.get('liability') or '?'}"
+                 if o.get("obligor_role") else "")
+              + (f", released {o['released_on']}" if o.get("released_on") else "")
+              + f", `{o['ref']}`)" for o in whom["obligors"]]  # fmt: skip
     lines.append(f"- Identity grade {whom['identity_grade'] or 'none'} "
                  f"({whom['identity_rule'] or '-'}); {whom['name_records_in_state']} records "
                  "with this name in the state")  # fmt: skip
