@@ -157,7 +157,7 @@ types:
   "MECHANICS LIEN AMENDMENT": {doc_type: OTHER, party1: creditor, party2: debtor}
   "MECHANICS LIEN SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
   "MECHANICS LIEN - PARTIAL RELEASE": {doc_type: PARTIAL_RELEASE, party1: creditor, party2: debtor}
-  "MECHANICS LIEN SURETY BOND": {doc_type: OTHER, party1: creditor, party2: debtor}
+  "MECHANICS LIEN SURETY BOND": {doc_type: LIEN_RELEASE_BOND, party1: creditor, party2: debtor}
   "MECHANICS & CONDO LIEN SATISFACTION": {doc_type: RELEASE, party1: creditor, party2: debtor}
   "CONDO LIEN": {doc_type: HOA_LIEN, party1: creditor, party2: debtor}
   "CONDO LIEN - AMENDMENT": {doc_type: OTHER, party1: creditor, party2: debtor}
@@ -192,6 +192,8 @@ types:
   "LEASE AGREEMENT": {doc_type: LEASE, party1: other, party2: other}
   "SUBLEASE": {doc_type: LEASE, party1: other, party2: other}
   "ASSIGNMENT OF LEASE": {doc_type: LEASE, party1: other, party2: other}
+  "RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
+  "HCG RESTRICTIONS": {doc_type: RESTRICTIVE_COVENANT, party1: other, party2: other}
 # Types read as OTHER (parties role other) without a data_issue. Any type in neither list
 # loads as OTHER with an unknown_doc_code data_issue.
 other_types:
@@ -216,7 +218,6 @@ other_types:
   - HCG PLAT - OTHER THAN LEGAL SIZE
   - HCG PROBATE FIDUCIARY LETTER
   - HCG PROBATE FIDUCIARY LETTER REVOCATION
-  - HCG RESTRICTIONS
   - MANUFACTURED HOME TITLE RETIREMENT
   - MASTER DEED
   - MECHANICS LIEN - SEP. AFF. OF SERVICE
@@ -240,7 +241,6 @@ other_types:
   - PROBATE FIDUCIARY LETTER (CHARGE)
   - PROBATE FIDUCIARY LETTER REVOCATION (CHARGE)
   - RELEASE - DEED BOOK
-  - RESTRICTIONS
   - REVOCATION OF RELEASE
   - SATISFACTION - DEED BOOK
   - SATISFACTION OF METER CONSERVATION

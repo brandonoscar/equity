@@ -87,7 +87,7 @@ codes:
   "AFFCOR": {desc: "AFFIDAVIT OF CORRECTION", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFDBTMS": {desc: "AFF OF NOTICE OF DBTR & AFF OF MILI STAT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFDEM": {desc: "AFFIDAVIT OF DEMISE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "AFFDESHOM": {desc: "AFFIDAVIT OF DESIGNATION OF HOMESTEAD", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFDESHOM": {desc: "AFFIDAVIT OF DESIGNATION OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "AFFFACT": {desc: "AFFIDAVIT OF FACT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFFACTS": {desc: "AFF OF FACTS CONCERNING/IDENTITY OF HRS", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFFORCLOS": {desc: "AFFIDAVIT OF FORECLOSURE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
@@ -95,7 +95,7 @@ codes:
   "AFFHEIRWILL": {desc: "AFFIVAVIT OF HEIRSHIP W/ WILL ATTACHED", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFIDEN": {desc: "AFFIDAVIT OF IDENTITY", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFIDHEIR": {desc: "AFF OF FACT CONC THE ID OF HRS WILL ATT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
-  "AFFIXATION": {desc: "AFFIX. AFFID. REGARDING MANUF. HOUSE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
+  "AFFIXATION": {desc: "AFFIX. AFFID. REGARDING MANUF. HOUSE", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
   "AFFLOST": {desc: "AFFIDAVIT OF LOST ASSIGNMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFMECHLIEN": {desc: "AFFIDAVIT FOR MECHANIC'S & MATERIALMAN'S LIEN", doc_type: MECHANICS_LIEN, grantors: other, grantees: other}
   "AFFNOHOM": {desc: "AFFIDAVIT OF NON HOMESTEAD", doc_type: AFFIDAVIT, grantors: other, grantees: other}
@@ -251,7 +251,7 @@ codes:
   "CORTRDEED": {desc: "CORRECTION TRUSTEES DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "CORWDVLVL": {desc: "CORRECTION WARRANTY DEED W/VENDOR'S LIEN", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "COSSF": {desc: "CERTIFICATION OF OSSF", doc_type: OTHER, grantors: other, grantees: other}
-  "COVNONDIS": {desc: "COVENANT OF NONDISCRIMINATION", doc_type: OTHER, grantors: other, grantees: other}
+  "COVNONDIS": {desc: "COVENANT OF NONDISCRIMINATION", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "COWNMERG": {desc: "CERTIFICATE OF OWNERSHIP AND MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "CPETALTRES": {desc: "CERTIFICATION OF PET TO ALTER RESTRICTIO", doc_type: OTHER, grantors: other, grantees: other}
   "CPOA": {desc: "CERTIFIED COPY POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
@@ -279,7 +279,7 @@ codes:
   "DECEASEMENTSEASEMENTS": {desc: "DECLARATION OF EASEMENTS", doc_type: EASEMENT, grantors: other, grantees: other}
   "DECLARATION": {desc: "DECLARATION OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
   "DECLARATIONOFTRUST": {desc: "DECLARATION OF LIVING TRUST", doc_type: OTHER, grantors: other, grantees: other}
-  "DECOFETC": {desc: "DECLARATION OF COVENANTS, COND & RESTRIC", doc_type: OTHER, grantors: other, grantees: other}
+  "DECOFETC": {desc: "DECLARATION OF COVENANTS, COND & RESTRIC", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDAGCONEASE": {desc: "DEED/AGRICULTURAL CONSERVATION EASEMENT", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
   "DEEDDISB": {desc: "DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -288,14 +288,14 @@ codes:
   "DEEDMINW": {desc: "DEED OF MINERALS WITHOUT WARRANTY", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DEEDRECON": {desc: "DEED OF RECONVEYANCE", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DEEDRELREL": {desc: "DEED OF RELEASE", doc_type: OTHER, grantors: grantor, grantees: grantee}
-  "DEEDRES": {desc: "DEED RESTRICTIONS", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "DEEDRES": {desc: "DEED RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: grantor, grantees: grantee}
   "DEEDSUBTRST": {desc: "DEED BY SUBSTITUTE TRUSTEE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDTRANS": {desc: "DEED TRANSFER (TRANSFER OF DEED)", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDWOW": {desc: "DEED WITHOUT WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEFAULT": {desc: "NOTICE OF DEFAULT AND CANCELLATION", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "DEJUDG": {desc: "DEFAULT JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "DEMORDER": {desc: "DEMOLITION ORDER", doc_type: OTHER, grantors: other, grantees: other}
-  "DESHOMAFFNO": {desc: "DESIGNATION HOMESTEAD AFF NON", doc_type: OTHER, grantors: other, grantees: other}
+  "DESHOMAFFNO": {desc: "DESIGNATION HOMESTEAD AFF NON", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "DESIGNATION": {desc: "DESIGNATION OF.......", doc_type: OTHER, grantors: other, grantees: other}
   "DG": {desc: "DEED OF GIFT", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DGPA": {desc: "DURABLE GENERAL POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
@@ -377,11 +377,11 @@ codes:
   "HOMEEQ": {desc: "HOME EQUITY", doc_type: OTHER, grantors: other, grantees: other}
   "HOMEEQDT": {desc: "HOME EQUITY CONVERSION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "HOMEEQUITYDT": {desc: "HOME EQUITY DEED/TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "HOMESTEADAFF": {desc: "HOMESTEAD AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "HOMESTEADAFF": {desc: "HOMESTEAD AFFIDAVIT", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "HSCIA": {desc: "HAZARDOUS SUBS CERT&INDEMNITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "HSDESAFF": {desc: "HOMESTEAD DESIGNATION & AFFID. NON-HMSTD", doc_type: OTHER, grantors: other, grantees: other}
+  "HSDESAFF": {desc: "HOMESTEAD DESIGNATION & AFFID. NON-HMSTD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "HSDT": {desc: "HOMESTEAD LIEN CONTRACT & D/T", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "HSNDES": {desc: "HOMESTEAD/NON-HOMESTEAD DESIGNAITON", doc_type: OTHER, grantors: other, grantees: other}
+  "HSNDES": {desc: "HOMESTEAD/NON-HOMESTEAD DESIGNAITON", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "INCTRUST": {desc: "INCOME TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "INDEMAFF": {desc: "INDEMNITY AND AFFIDAVIT AS TO DEBTS AND LIENS CONTRACTOR", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "INDEPEXEDEED": {desc: "INDEPENDENT EXECUTOR'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -415,7 +415,7 @@ codes:
   "LPAFFAFF": {desc: "LIEN PAID AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "LWD": {desc: "LIMITED WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "MA": {desc: "MARKETING AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "MANHOMEAFF": {desc: "MANUFACTURED HOME AFFIDAVIT OF AFFIXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MANHOMEAFF": {desc: "MANUFACTURED HOME AFFIDAVIT OF AFFIXATION", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
   "MD": {desc: "MARRIAGE DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "MECHLIEN": {desc: "MECHANICS LIEN", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
   "MECHLIENW": {desc: "MECHANIC'S LIEN WAIVER", doc_type: OTHER, grantors: other, grantees: other}
@@ -435,7 +435,7 @@ codes:
   "MEMOTRUSTTRUST": {desc: "MEMORANDUM OF TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "MERGER": {desc: "MERGER", doc_type: OTHER, grantors: other, grantees: other}
   "MFGHOINSTRPT": {desc: "MANUFACTURED HOME INSTALLATION REPORT", doc_type: OTHER, grantors: other, grantees: other}
-  "MFGHOMEAFF": {desc: "MANUFACTURED HOME AFFIDAVIT OF AFFIXATION", doc_type: OTHER, grantors: other, grantees: other}
+  "MFGHOMEAFF": {desc: "MANUFACTURED HOME AFFIDAVIT OF AFFIXATION", doc_type: AFFIDAVIT_OF_AFFIXATION, grantors: other, grantees: other}
   "MINERALDEED": {desc: "MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "MINTRSF": {desc: "MINERAL & ROYALTY TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "MLDT": {desc: "MECHANIC'S LIEN CONTRACT & DEED OF TRUST", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
@@ -458,7 +458,7 @@ codes:
   "NOIARERE": {desc: "NOTICE IMPROVEMENT ATTACH TO REAL ESTATE", doc_type: OTHER, grantors: other, grantees: other}
   "NOL": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "NOMILAFF": {desc: "NON-MILITARY AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
-  "NONAFFDESHM": {desc: "NON-HOMESTEAD AFFT/DESIGNATION HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "NONAFFDESHM": {desc: "NON-HOMESTEAD AFFT/DESIGNATION HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTAFF": {desc: "NOTICE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCHANGETRUSTEE": {desc: "NOTICE OF CHANGE OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
@@ -581,7 +581,7 @@ codes:
   "REVDT": {desc: "REVOLVING CREDIT DEED OF TRUST, SECURITY AGREEMENT, ASSIGNMENT OF RENTS AND LEASES AND FIXTURE FILIN", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "REVLIVINGTRS": {desc: "REVOCABLE LIVING TRUST AGREEMT", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATIONPOAPOA": {desc: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
-  "REVTRANSDD": {desc: "REVOCBALE TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "REVTRANSDD": {desc: "REVOCBALE TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "RHEDT": {desc: "RELEASE OF HOME EQUITY DEED /TRUST LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RIGHTOFREF": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "RLS": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
@@ -591,7 +591,7 @@ codes:
   "ROWQ": {desc: "ROWQ", doc_type: OTHER, grantors: other, grantees: other}
   "ROYALTYDEED": {desc: "ROYALTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "RSLTN": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "RSTCTN": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RSTCTN": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RVC": {desc: "REINSTATEMENT OF VETERAN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SALEPROPPROP": {desc: "SALE OF PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
@@ -659,7 +659,7 @@ codes:
   "TEXASHOMEEQUITY": {desc: "TEXAS HOME EQUITY SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TEXASSTATELIEN": {desc: "TEXAS STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: debtor, grantees: creditor, creditor_side: texas_state}
   "TFRA": {desc: "TRUSTEE'S FINAL REPORT AND ACCOUNT", doc_type: OTHER, grantors: other, grantees: other}
-  "THDA": {desc: "TEXAS HOMESTEAD DESIGNATION AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
+  "THDA": {desc: "TEXAS HOMESTEAD DESIGNATION AFFIDAVIT", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "THEAFFA": {desc: "TEXAS HOME EQUITY AFFIDAVIT & AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "THECAAA": {desc: "TX HOME EQUITY CLOSING AFF AND AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "THEDT": {desc: "TEXAS HOME EQUITY DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
@@ -671,7 +671,7 @@ codes:
   "TL": {desc: "TRANSFER OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "TRANS": {desc: "TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "TRANSASSIGN": {desc: "TRANSFER AND ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "TRANSDDEED": {desc: "TRANSFER ON DEATH DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "TRANSDDEED": {desc: "TRANSFER ON DEATH DEED", doc_type: TRANSFER_ON_DEATH_DEED, grantors: grantor, grantees: grantee}
   "TRMSA": {desc: "THIRD RESTATED MORTGAGE&SECURITY AGREEMN", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "TRUSTEEDISTMIND": {desc: "TRUSTEE'S DISTRIBUTION MINERAL DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "TRUSTEESDEED": {desc: "TRUSTEES DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -695,7 +695,7 @@ codes:
   "UNANCON": {desc: "UNANIMOUS CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "UPA": {desc: "UTILITY PAD AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "UTLEEASE": {desc: "UTIL EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
-  "VDH": {desc: "VOLUNTARY DESIG OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
+  "VDH": {desc: "VOLUNTARY DESIG OF HOMESTEAD", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "VOID": {desc: "VOID", doc_type: OTHER, grantors: other, grantees: other}
   "VOLUNTARY": {desc: "VOLUNTARY DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "WD": {desc: "WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}

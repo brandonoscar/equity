@@ -67,6 +67,7 @@ doc_types:
   AFFIDAVIT: {doc_type: AFFIDAVIT, direct: other, reverse: other}
   POWER OF ATTORNEY: {doc_type: POWER_OF_ATTORNEY, direct: other, reverse: other}
   EASEMENT: {doc_type: EASEMENT, direct: grantor, reverse: grantee}
+  RESTRICTIONS: {doc_type: RESTRICTIVE_COVENANT, direct: other, reverse: other}
   TERMINATION: {doc_type: OTHER, direct: other, reverse: other}
   NOTICE OF COMMENCEMENT: {doc_type: OTHER, direct: other, reverse: other}
   NOTICE CONTEST OF LIEN: {doc_type: OTHER, direct: other, reverse: other}

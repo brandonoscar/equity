@@ -216,7 +216,7 @@ codes:
   "RESCISSION": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "RESIGNATION": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "RESOLUTION": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "RESTRICT": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "RESTRICT": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "RETURNSVBOND": {desc: "RETURN SERVICE BOND", doc_type: OTHER, grantors: other, grantees: other}
   "REVFEDLN": {desc: "REVOCATION FEDERAL LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "REVOCATION": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}

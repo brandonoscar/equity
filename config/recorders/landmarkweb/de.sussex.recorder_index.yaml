@@ -48,7 +48,7 @@ parcel_pattern: "^\\d{3}-\\d{1,2}\\.\\d{2}-\\d{1,4}\\.\\d{2}$"
 exclude: [DEATH CERTIFICATE, MILITARY DISCHARGE, CIVIL UNION]
 doc_types:
   DEEDS-D: {doc_type: DEED, direct: grantor, reverse: grantee}
-  TRANSFER ON DEATH-D: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  TRANSFER ON DEATH-D: {doc_type: TRANSFER_ON_DEATH_DEED, direct: grantor, reverse: grantee}
   MTG-M: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
   SATISFACTION-S: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
   ASSIGNMENT-M: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}

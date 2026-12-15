@@ -85,7 +85,7 @@ codes:
   "CON": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "CONDEM": {desc: "CONDEMNATION", doc_type: OTHER, grantors: other, grantees: other}
   "COR": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "COV": {desc: "DECLARATION OF RESTRICTIVE COVENANTS", doc_type: OTHER, grantors: other, grantees: other}
+  "COV": {desc: "DECLARATION OF RESTRICTIVE COVENANTS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "CPS": {desc: "SHERIFF'S CERTIFICATE OF PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "CTF": {desc: "CERTIFICATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -141,7 +141,7 @@ codes:
   "REG": {desc: "TITLE REGISTRY TRANSFER", doc_type: OTHER, grantors: other, grantees: other}
   "REL": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RES": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REST": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REV": {desc: "REVOCATION OF POWER OF ATTORNEY", doc_type: OTHER, grantors: other, grantees: other}
   "RFTL": {desc: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
   "RL": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
