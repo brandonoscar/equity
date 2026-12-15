@@ -283,16 +283,16 @@ def test_kendo_record_date_day_with_book_page_keys_and_parcels() -> None:
     assert set(inst) == {f"{sid}:{k}" for k in ("D-5155-1", "MTG-5155-2", "LN-5155-3",
                                                  "LN-5155-4", "D-5155-7", "D-5155-8")}  # fmt: skip
     deed = inst[f"{sid}:D-5155-1"]
-    assert deed["doc_type"] == "DEED" and deed["consideration"] == 550000.0
+    assert deed["doc_type"] == "DEED" and deed["consideration"] == "550000.0"
     assert deed["principal_amount"] is None and deed["amount_source"] == "index"
     assert deed["instrument_number"] is None and deed["book_type"] == "D"
     assert (deed["book"], deed["page"], deed["recorded_seq"]) == ("5155", "1", None)
     assert deed["legal_desc_raw"] == "LOT 7 TEST" and deed["recorded_on"] == date(2026, 12, 1)
     mtg = inst[f"{sid}:MTG-5155-2"]
-    assert mtg["doc_type"] == "MORTGAGE" and mtg["principal_amount"] == 412500.0
+    assert mtg["doc_type"] == "MORTGAGE" and mtg["principal_amount"] == "412500.0"
     assert mtg["consideration"] is None and mtg["amount_source"] == "index"
     lien = inst[f"{sid}:LN-5155-3"]
-    assert lien["doc_type"] == "TAX_LIEN_FEDERAL" and lien["principal_amount"] == 128921.0
+    assert lien["doc_type"] == "TAX_LIEN_FEDERAL" and lien["principal_amount"] == "128921.0"
     assert _roles(out, f"{sid}:LN-5155-3") == {"creditor": ["TESTOWNER AGENCY"],
                                                 "debtor": ["TESTOWNER C"]}  # fmt: skip
     assert _roles(out, f"{sid}:MTG-5155-2") == {"borrower": ["TESTOWNER B LLC"],
@@ -406,8 +406,8 @@ def test_record_date_day_with_instrument_numbers_and_case_exclusions() -> None:
     assert jud["doc_type"] == "JUDGMENT_LIEN" and jud["recorded_seq"] == 2026 * 10**7 + 62301
     assert _roles(out, jud["instrument_uid"]) == {"creditor": ["TESTOWNER BANK NA"],
                                                   "debtor": ["TESTOWNER A"]}  # fmt: skip
-    assert inst["202662306"]["principal_amount"] == 351200.0
-    assert inst["202662309"]["consideration"] == 439000.0
+    assert inst["202662306"]["principal_amount"] == "351200.0"
+    assert inst["202662309"]["consideration"] == "439000.0"
     assert inst["202662305"]["doc_type"] == "JUDGMENT_LIEN"
     assert inst["202662305"]["principal_amount"] is None  # judgments carry no amount here
     assert not _issues(out)

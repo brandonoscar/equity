@@ -44,6 +44,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal
 from functools import cache
 from pathlib import Path
 from typing import Any, ClassVar
@@ -822,7 +823,8 @@ class AcclaimRecorderIndex(Adapter):
         series8 = [e["series8"] for e in doc if e.get("series8")]
         legal = legals[0] if legals else (f"8TH SERIES {series8[0]}" if series8 else None)
         value = r.get("consideration")
-        value = value if isinstance(value, int | float) and value > 0 else None
+        # money goes to the loader as a string (schema.load refuses floats)
+        value = str(Decimal(str(value))) if isinstance(value, int | float) and value > 0 else None
         price = value if spec.doc_type in cfg.consideration_doc_types else None
         principal = value if spec.doc_type in cfg.amount_doc_types else None
         uid = self.instrument_uid(key)
