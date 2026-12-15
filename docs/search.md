@@ -18,6 +18,7 @@ uv run python -m equity.search_index compact                 # sort the lookup t
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
+uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
                                                        # (skipped if already current; --cache DIR
                                                        # reuses unchanged parts; ~34 GB billed)
@@ -26,8 +27,11 @@ uv run python -m equity.search_index refresh           # all of it, unattended: 
 ```
 
 `export` writes every table, sorted by its lookup key, as zstd Parquet parts of at most 40 MB
-under `_search_index/` in the lake bucket (the bucket takes 50 MB per object), with a manifest
-of the source versions it holds, including the matcher tables (`m_*`). Each table's local copy
+under `_search_index/` in the store `config/index_store.yaml` names (the Supabase lake bucket,
+which takes 50 MB per object and bills egress, or a Cloudflare R2 bucket, which does not;
+`equity.r2_store`), with a manifest of the source versions it holds, including the matcher
+tables (`m_*`), and each part's SHA-256. `copy-index` moves an export from the lake bucket to
+the configured store once, adding the hashes. Each table's local copy
 is deleted once uploaded, and `pull` loads one table at a time, so neither needs twice the
 index's disk. `pull` downloads them and loads a fresh local index, so the
 data and cross-linking sessions can search without rebuilding; a later `build --remote`
@@ -229,6 +233,7 @@ only that table, and never re-indexes the core tables.
 | Table | From | Shown in |
 |---|---|---|
 | `bankruptcies` | federal bankruptcy court feeds: chapter, petition, discharge, dismissal, conversion | `--show` cases |
+| `bankruptcy_events` | a bankruptcy case's dated events: petition, dismissal, discharge, conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the CM/ECF entry prints them (`docs/definitions.md`, "Bankruptcy events") | `bankruptcy_facts` (filing date) |
 | `judgment_terms` | judgment interest, costs, rate, the lien it was docketed as (rows with any of them) | `--show` cases |
 | `docket_entries` | case docket text (FL counties, federal courts) | `--show` cases (count) |
 | `tax_delinquencies` | delinquent-tax listings (WV statewide) | `--parcel` |
@@ -432,6 +437,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
+| `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |

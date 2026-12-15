@@ -1,0 +1,9 @@
+# The buyer's buy box, as Trey's emails and documents state it (read 2026-12-15; Brandon asked
+# for it to rank the intake sheet: "Use the buy box"). It ranks rows; it never drops one.
+# Expired, bankrupt, homestead and satisfied claims stay on the sheet, flagged (Trey's answer
+# to Q23). Rank: how many of the flags below a row meets, then its amount (largest first),
+# then its entry date (oldest first).
+schema_version: 1
+states: [FL, OH, LA, NY, NJ, IN, MI, GA, AL, TX, CA, NC, SC, PA]
+min_amount: 30000          # dollars; "minimum $30K"
+sweet_spot: [100000, 250000]  # "typically $100K-$250K"

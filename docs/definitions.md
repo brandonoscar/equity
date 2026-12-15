@@ -46,6 +46,17 @@ claim against the tenant: eviction sources store no tenant names and read no mat
 NYC's marshal evictions, which name no party. Never used for tenant screening or any housing
 decision (FCRA; CLAUDE.md "Scoring").
 
+Debt kinds `special_assessment` and `utility_lien` (legal form `municipal_charge`, government
+creditor, attached to the property): a charge placed against a parcel on the property tax roll
+or duplicate. `special_assessment` is a levy for a local improvement or service district
+(lighting, sewer, water, road, stormwater, flood or vector control); a row says the levy was
+placed, not that it is unpaid (`ca.los_angeles.special_assessment_liens` is the current secured
+roll, `oh.clermont.special_assessments` the auditor's assessments by tax year).
+`utility_lien` is an unpaid water, sewer, stormwater or trash charge placed against the parcel
+served: certified to the tax roll or duplicate, offered in a lien sale, or recorded as a lien,
+as the source config says (`oh.clermont.delinquent_utility_assessments`: certified to the
+duplicate). Neither kind carries a priority or a deadline; those wait on the owner.
+
 `restricted_kinds`: kinds in a privacy category (child support, medical); now
 `child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
 searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
@@ -367,6 +378,29 @@ stay `OTHER`.
 These are not in `config/doc_types.yaml` `notice_doc_types`, so they are not encumbrances in
 the temporal views: a notice is rarely released of record and would read as open forever.
 
+### Document types added in V0057
+
+What a recorded document is, as the recorder's index names it. The type says nothing about
+whether the owner has died, the lien was bonded off, the homestead claim holds, the home is
+real property or the covenant binds a given parcel. Each recorder code mapped to one of these
+is listed in its `config/recorders/` file; a revocation, release, amendment or correction of
+one stays `OTHER`, and so does a code that only might be one (a bare `HOMESTEAD`, `BOND` or
+`INDEMNITY BOND`, `DECLARATION` or `WITHDRAWAL`).
+
+| `doc_type` | Definition |
+|---|---|
+| `TRANSFER_ON_DEATH_DEED` | a deed by which an owner names who takes the property on the owner's death (transfer on death deed, beneficiary deed); it conveys nothing before the death and can be revoked until then, so it is not a `DEED`. Its revocation is `OTHER` |
+| `LIEN_RELEASE_BOND` | a bond recorded to release real property from a recorded lien, the lien claim then running against the bond instead of the property: a Texas bond to indemnify against a lien, a mechanic's lien surety bond, a bond to release a mechanic's lien. The bond is not itself a release: no `instrument_ref` ends the lien |
+| `HOMESTEAD_DECLARATION` | an owner's recorded declaration, designation, notice or affidavit naming the property claimed as homestead (a Texas designation of homestead, a Florida notice of homestead under Fla. Stat. 222.01), including a designation of homestead combined with an affidavit that other property is not the homestead. An affidavit that only says a property is not a homestead stays `AFFIDAVIT` |
+| `AFFIDAVIT_OF_AFFIXATION` | an affidavit that a manufactured home is permanently affixed to land and is to be treated as real property (an affidavit of affixation; a Kentucky affidavit of conversion to real estate). Its severance from the land is not this type |
+| `RESTRICTIVE_COVENANT` | a recorded covenant, restriction or declaration of covenants, conditions and restrictions limiting or governing the use of land (deed restrictions, subdivision restrictions, a covenant of nondiscrimination). A deed that carries restrictions stays `DEED`; a condominium declaration stays `OTHER` |
+| `NOTICE_TO_PRESERVE_INTEREST` | a notice recorded under a state marketable record title act to preserve an interest in land that the act would otherwise extinguish (an Ohio preservation notice, R.C. 5301.51; a Florida notice under Fla. Stat. 712.05). No loaded index prints one yet: the type is there for the recorders that will |
+
+Federal tax lien withdrawals, certificates of release and certificates of discharge keep their
+types (`RELEASE`, `PARTIAL_RELEASE`): lien status reads `RELEASE` to close a lien. A right of
+way is `EASEMENT` (V0051). None of these types is in `config/doc_types.yaml`, so none is a lien
+or an encumbrance in the temporal views.
+
 ### Chain of title from the deed indexes (`ownership_period`; search index `ownership_periods`)
 Rule `chain_of_title.deed_chain` v1 (`equity.chain_of_title`). One chain per parcel and source:
 the source's DEED instruments tied to the parcel (`instrument_parcel`) with a recording date.
@@ -494,6 +528,43 @@ owner" or "long tenure" are saved searches over them.
 | `owner_mailing_in_state` | yes/no | yes when an owner's address is in the state of the parcel's source; no when owner addresses with a state are known and none is; empty otherwise |
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
+
+### Bankruptcy events (`bankruptcy_event.event`)
+Dated by the CM/ECF RSS entry (`equity.adapters.federal.ecf_rss`) or the CourtListener docket
+(petition = filing date, closed = termination date). The RSS item gives the CM/ECF event name,
+not the docket text, so an event is stored only when that name prints it:
+| Event | The entry type prints |
+|---|---|
+| `petition` | "Voluntary Petition" / "Involuntary Petition" with a chapter |
+| `dismissed`, `discharged`, `converted` | an order dismissing the case, an order of discharge, an order converting it to chapter N (a motion is not an order) |
+| `stay_relief` | an order granting (or for) relief from the stay or automatic stay, an order terminating, lifting, annulling or modifying it, or "relief from stay granted"; a co-debtor stay is not the debtor's stay |
+| `reopened` | an order reopening the case, granting a motion to reopen, or "case reopened" |
+| `abandonment` | an order granting, authorizing, approving or compelling abandonment, an order of / for / to abandon, or "property abandoned" |
+| `lien_avoided` | an order avoiding a lien, granting a motion to avoid one, an order to avoid lien, or "lien avoided" |
+For the last four, "Order on Motion for ..." (outcome not printed), a BNC certificate of
+mailing, and any entry saying denying, vacating, proposed, reconsider or "motion for order" are
+no event. `claims_bar_date`, `stay_began`, `stay_ended`, `schedules_filed` and
+`trustee_sale_motion` have no free source: the RSS entry gives no bar date, and CourtListener's
+`search_bankruptcyinformation` (chapter, conversion, dismissal, claims bar dates, trustee) is in
+its schema but not in its bulk export (checked 2026-12-15).
+
+### Bankruptcy facts (search index `bankruptcy_facts`)
+Stored by `compact` (and `pull`) per state in one pass (`equity.bankruptcy_facts`, rule version 1),
+shown by `--show` as `bankruptcy_facts` and in fact sheets. A state's bankruptcy cases are the
+cases of its bankruptcy courts (`config/courts.yaml`) from every source; a case's filing date
+is the earliest of its docket filing date, petition entry and petition event. Names compare as
+the bankruptcy screen compares them: `person_name` (no organization, same name key, two or more
+words) or `org_name` (both organizations, same `org_key`), named at the end of the rule_id;
+every same-name link is a lead, never proof. An alias in a caption ("AKA") is not split.
+| Fact | Subject × related | Value | Definition |
+|---|---|---|---|
+| `prior_bankruptcy_filings` | case × party | number | bankruptcy cases of the state filed before this one (strictly earlier date) under the same debtor name; only when one or more |
+| `days_since_prior_bankruptcy_filing` | case × case | number | days from the latest earlier filing of the same debtor name to this one |
+| `bankruptcy_trustee` | case × party | text | the trustee as the RSS item prints it |
+| `holder_in_bankruptcy` | instrument or case × case | yes | a debt document or judgment case of the state names, as the party owed (document roles other than debtor, borrower, grantor; case plaintiff, creditor, petitioner), a name that is the debtor of a bankruptcy case of the state |
+| `company_officer_in_bankruptcy` | party × case | text (the role) | an organization debtor of the state (debt document debtor, borrower or grantor; judgment defendant) whose registered business (same `org_key`, same state) has a person in a role whose name is the debtor of a bankruptcy case of the state: the reverse of the screen's `bankruptcy_affiliates` |
+Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
+`derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
 
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):

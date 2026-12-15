@@ -113,7 +113,7 @@ codes:
   "CPS": {desc: "COMMUNITY PROPERTY SETTLEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "CSL": {desc: "CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "CTRT": {desc: "CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
-  "CVNT": {desc: "COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "CVNT": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "D": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DECL": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "DEDI": {desc: "DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -128,7 +128,7 @@ codes:
   "DISS": {desc: "DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "DIV": {desc: "DIVISION ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "DOR": {desc: "DEED OF RELEASE", doc_type: OTHER, grantors: grantor, grantees: grantee}
-  "DR": {desc: "DEED RESTRICTIONS", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "DR": {desc: "DEED RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: grantor, grantees: grantee}
   "DRT": {desc: "DEED TO REVOCABLE TRUST", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DST": {desc: "DECLINATION TO SERVE AS TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
@@ -145,7 +145,7 @@ codes:
   "FS": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
   "GIFT": {desc: "GIFT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "HMST": {desc: "HOMESTEAD/NON-HOMESTEAD DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
+  "HMST": {desc: "HOMESTEAD/NON-HOMESTEAD DESIGNATION", doc_type: HOMESTEAD_DECLARATION, grantors: other, grantees: other}
   "HOSP": {desc: "HOSPITAL LIEN", doc_type: OTHER, grantors: creditor, grantees: debtor}
   "INC": {desc: "INCORPORATION", doc_type: OTHER, grantors: other, grantees: other}
   "INJ": {desc: "INJUNCTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -209,7 +209,7 @@ codes:
   "RELL": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "REPT": {desc: "REPORT", doc_type: OTHER, grantors: other, grantees: other}
   "REQ": {desc: "REQUEST", doc_type: OTHER, grantors: other, grantees: other}
-  "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "REST": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "REVO": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "ROFRTP": {desc: "RIGHT OF FIRST REFUSAL TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
   "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}

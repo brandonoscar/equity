@@ -1,0 +1,70 @@
+# EPA administrative final orders that assess a federal civil penalty or order response costs
+# repaid to the United States, from the ICIS-FE&C federal enforcement and compliance download
+# on ECHO (the same case_downloads.zip as us.epa.echo.judicial_cases). Read by
+# src/equity/adapters/federal/epa_echo.py (EPAAdministrativeOrders). Backlog item P36
+# (environmental liens).
+#
+# case_downloads.zip (81,923,719 bytes, Last-Modified 2026-12-12, refreshed weekly): 22 CSVs.
+# CASE_ENFORCEMENTS.csv holds 128,279 administrative - formal (ACTIVITY_TYPE_CODE AFR) cases,
+# every one led by EPA. Field definitions:
+# https://echo.epa.gov/tools/data-downloads/icis-fec-download-summary
+#
+# Kept: AFR cases with at least one conclusion (CASE_ENFORCEMENT_CONCLUSIONS.csv) whose
+# ENF_CONCLUSION_ACTION_CODE is one of order_types below, that has an entered date
+# (SETTLEMENT_ENTERED_DATE) and a federal penalty (FED_PENALTY_ASSESSED_AMT: "for
+# administrative enforcement actions, ... the penalty assessed in the Consent/Final Order") or
+# a cost recovery (COST_RECOVERY_AWARDED_AMT) above zero. In the 2026-12-12 file: 59,442 AFR
+# conclusions carry a penalty or cost recovery, 57,938 of them with an entered date (1978-2026);
+# 57,890 of those are of a kept order type, in 57,758 cases (stored as one 70.6 MB JSON
+# document: the download is one partition, as for the judicial cases). The data
+# dictionary defines SETTLEMENT_ENTERED_DATE for civil judicial cases; ICIS fills it for
+# administrative orders too, and it is read here as the date the final order was entered.
+#
+# Model: one instrument per kept order, doc_type COURT_ORDER (as tx.tceq.administrative_orders
+# carries the TCEQ's penalty orders), instrument_number = the ICIS case number, recorded_on =
+# the entered date, principal_amount = federal penalty + cost recovery (what the order requires
+# paid to the United States), an instrument_fact penalty_imposed = the federal penalty alone.
+# State and local penalties (STATE_LOCAL_PENALTY_AMT) are owed to the state and left out.
+# Parties: each respondent named in a settlement (NAMED_IN_SETTLEMENT_FLAG Y) is a debtor, other
+# respondents 'other' (all are debtors when none is flagged); the creditor is creditor_name.
+# ICIS has no respondent mailing address; a facility's street address goes on the debtor whose
+# name is the facility's, or on the only debtor of a one-facility case (the judicial rule).
+# DOJ_DOCKET_NMBR (the Regional Hearing Clerk's docket number) is blank on all but 34 of the
+# 128,279 AFR cases and STATE_CODE on all of them, so the jurisdiction is the facilities' state
+# (when they are in one state) or 'us'. Debt kind: administrative_order (config/debt_kinds.yaml).
+# TODO(Brandon): an administrative order is not a lien or a court judgment; an unpaid penalty
+# is referred to the Department of Justice for collection. The penalty is the amount assessed,
+# not what is still owed (PENALTY_COLLECTED_AMT in CASE_PENALTIES is mostly blank): leads to
+# verify, not balances.
+# TODO(Brandon): an order binds the respondents named in it, but ICIS does not tie a
+# conclusion to particular respondents; every settling respondent of the case is a debtor of
+# every order of the case here.
+source_id: us.epa.echo.administrative_orders
+download_page: https://echo.epa.gov/tools/data-downloads
+file_url: https://echo.epa.gov/files/echodownloads/case_downloads.zip
+activity_types: ["AFR"]
+creditor_name: UNITED STATES ENVIRONMENTAL PROTECTION AGENCY
+# ENF_CONCLUSION_ACTION_CODE -> the label written in doc_type_raw (the data dictionary's own
+# "Final Order Type"; CAF and ECR are not in the dictionary and keep their code). Counts are
+# the 2026-12-12 AFR conclusions with a penalty or cost recovery. Left out: PSA "Proposed
+# Administrative Settlement" (17: proposed, not final), NPM "Non-Lead Participant in
+# Multi-Regional Case" (26: another region's case leads) and FFC "Federal Facility Compliance
+# Agreement" (5: the respondent is a federal agency).
+order_types:
+  APO: administrative penalty order                                  # 55,819
+  FCT: field citation                                                # 1,551
+  AOC: Superfund administrative order for cost recovery              # 1,443
+  ACO: administrative compliance order                               # 393
+  CAF: administrative order (ICIS code CAF)                          # 140
+  AAO: amendment to administrative order or consent agreement        # 29
+  ECI: Customs import enforcement action                             # 6
+  EFO: enforceable final order                                       # 5
+  SPA: stipulated penalty assessed against previous action           # 4
+  NOD: notice of determination                                       # 3
+  ECR: administrative order (ICIS code ECR)                          # 1
+terms:
+  url: https://www.epa.gov/web-policies-and-procedures/epa-disclaimers
+  summary: "ECHO ICIS-FE&C case download: published by the US Environmental Protection Agency, free, no login; US government data in the public domain. EPA disclaims completeness and timeliness (data come from EPA program offices and are refreshed weekly). echo.epa.gov/robots.txt (Crawl-delay 10) does not disallow /files/echodownloads/ or /tools/data-downloads/."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

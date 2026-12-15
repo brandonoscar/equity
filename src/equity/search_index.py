@@ -51,7 +51,7 @@ from typing import Any
 import duckdb
 import yaml
 
-from equity import chain_of_title
+from equity import bankruptcy_facts, chain_of_title
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -164,6 +164,11 @@ CREATE TABLE IF NOT EXISTS tax_delinquencies (source_id VARCHAR, parcel_uid VARC
     certificate_no VARCHAR, status_raw VARCHAR, times_listed INTEGER, observed_on DATE);
 CREATE TABLE IF NOT EXISTS docket_entries (source_id VARCHAR, case_uid VARCHAR,
     entry_no INTEGER, entry_date DATE, text VARCHAR);
+-- A bankruptcy case's dated events (bankruptcy_event): petition, dismissal, discharge,
+-- conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the
+-- CM/ECF entry prints them (equity.adapters.federal.ecf_rss).
+CREATE TABLE IF NOT EXISTS bankruptcy_events (source_id VARCHAR, case_uid VARCHAR,
+    event VARCHAR, event_date DATE, chapter_to VARCHAR);
 CREATE TABLE IF NOT EXISTS parcel_links (source_id VARCHAR, from_parcel_uid VARCHAR,
     to_parcel_uid VARCHAR, link_type VARCHAR, detail VARCHAR);
 CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
@@ -560,7 +565,8 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
-             ("instrument_facts", "instrument_uid"), ("tax_sale_events", "parcel_uid"))  # fmt: skip
+             ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"),
+             ("tax_sale_events", "parcel_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -801,6 +807,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         con.execute(SCHEMA)
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
         sync_restricted(con)
+        bankruptcy_facts.sync_courts(con)  # the facts read it: today's config/courts.yaml
         _load_nicknames(con)
         con.execute(VIEWS)
         con.execute(CANDIDATES_MACRO)
@@ -1014,6 +1021,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
     "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
                          "value_text", "source_field"), ()),
+    "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
+                          "chapter_to"), ()),
     "tax_sale_events": ("tax_sale_event", ("source_id", "parcel_uid", "record_key", "event",
                         "event_date", "tax_year", "amount", "certificate_no", "status_raw"), ()),
 }  # fmt: skip
@@ -2098,6 +2107,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "party_names":
                 build_party_names(con)
                 continue
+            if table == "bankruptcy_facts":
+                bankruptcy_facts.store(con, log=print)
+                continue
             if table in STORED_VIEWS:
                 store_view(con, table, log=print)
                 continue
@@ -2116,6 +2128,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
+    bankruptcy_facts.store(con)
     store_view(con, "ownership_periods")
     store_view(con, "chain_facts")
     store_recorder_coverage(con)
@@ -2262,6 +2275,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     chain_of_title.sync_subtypes(con)
     for table in STORED_VIEWS:
         store_view(con, table)
+    bankruptcy_facts.store(con, log)
     store_recorder_coverage(con)
     store_leads(con, log)
     store_judgments(con)
@@ -2280,6 +2294,7 @@ def refresh(
     log: Any = print,
     source: Any = None,
     store: Any = None,
+    share: Any = None,
 ) -> int:
     """The unattended cycle: pull the shared index if there is no local one, build from the
     bucket (changed sources, matcher output, supplements, then the watchlist), and when
@@ -2296,12 +2311,16 @@ def refresh(
             return False
         return True
 
+    # store: the lake bucket the build reads; share: where the index export is pulled from
+    # and pushed to (config/index_store.yaml; the same store when a test passes one)
+    if share is None:
+        share = store if store is not None else (_index_store() if source is None else None)
     store = store if store is not None else (_store() if source is None else None)
-    if not db.exists() and store is not None:
+    if not db.exists() and share is not None:
         if not room("pull"):
             return 1
         try:
-            log(f"pulled {pull(store, db, Path('data/work/search_index_pull'), log)} sources")
+            log(f"pulled {pull(share, db, Path('data/work/search_index_pull'), log)} sources")
         except Exception as exc:  # no shared export yet: build from scratch instead
             log(f"no shared index to pull ({type(exc).__name__}); building from scratch")
     if not room("build"):
@@ -2325,14 +2344,14 @@ def refresh(
             compact(con)
     finally:
         con.close()
-    if changed and store is not None:
+    if changed and share is not None:
         ro = connect(db, read_only=True)
         try:
-            log(f"exported {export(ro, store, db.parent / 'search_index_export', log)} files")
+            log(f"exported {export(ro, share, db.parent / 'search_index_export', log)} files")
         finally:
             ro.close()
         # db is now the stored export: a later pull here need not download it again
-        manifest_path(db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
+        manifest_path(db).write_bytes(share.download(f"{SHARE_PREFIX}/manifest.json"))
     return 0
 
 
@@ -2343,6 +2362,32 @@ def status(con: duckdb.DuckDBPyConnection) -> str:
         c = con.execute(f"SELECT count(*) FROM {t}").fetchone()  # noqa: S608
         lines.append(f"  {t:20} {c[0] if c else 0:>14,}")
     return "\n".join(lines)
+
+
+def _index_store() -> Any:  # pragma: no cover - network
+    from equity.r2_store import index_store
+
+    return index_store()
+
+
+def copy_index(src: Any, dst: Any, log: Any = print) -> int:
+    """Copy the export at src to dst (moving it between stores), adding each part's SHA-256
+    to the manifest when it lacks them. The manifest goes last, so a pull from dst never sees
+    a manifest whose parts are not all there. Returns the number of parts copied."""
+    manifest = json.loads(src.download(f"{SHARE_PREFIX}/manifest.json"))
+    hashes: dict[str, str] = dict(manifest.get("sha256") or {})
+    n = 0
+    for t, files in manifest["tables"].items():
+        for name in files:
+            data = src.download(f"{SHARE_PREFIX}/{t}/{name}")
+            dst.upload(f"{SHARE_PREFIX}/{t}/{name}", data)
+            hashes[f"{t}/{name}"] = hashlib.sha256(data).hexdigest()
+            n += 1
+        log(f"copied {t}: {len(files)} parts")
+    manifest["sha256"] = hashes
+    dst.upload(f"{SHARE_PREFIX}/manifest.json",
+               json.dumps(manifest, indent=1, sort_keys=True).encode())  # fmt: skip
+    return n
 
 
 def _store() -> Any:  # pragma: no cover - network
@@ -2367,6 +2412,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     c.add_argument("--only", nargs="*", help="re-sort just these tables")
     sub.add_parser("status")
     sub.add_parser("export", help="upload the index to object storage (for other machines)")
+    sub.add_parser("copy-index", help="copy the export from the Supabase lake bucket to the "
+                   "store config/index_store.yaml names (once, when moving it)")  # fmt: skip
     p = sub.add_parser("pull", help="replace the local index with the exported one "
                        "(skipped when it already is that export)")  # fmt: skip
     p.add_argument("--cache", type=Path, help="keep parts here and reuse unchanged ones "
@@ -2378,8 +2425,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     args = ap.parse_args(argv)
     if args.cmd == "refresh":
         return refresh(args.db, args.workers, args.min_free_gb)
+    if args.cmd == "copy-index":
+        print(f"copied {copy_index(_store(), _index_store())} parts")
+        return 0
     if args.cmd == "pull":
-        n = pull(_store(), args.db, Path("data/work/search_index_pull"), cache=args.cache,
+        n = pull(_index_store(), args.db, Path("data/work/search_index_pull"), cache=args.cache,
                  force=args.force)  # fmt: skip
         print(f"pulled {n} sources into {args.db}")
         return 0
@@ -2402,7 +2452,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     elif args.cmd == "compact":
         compact(con, args.only)
     elif args.cmd == "export":
-        store = _store()
+        store = _index_store()
         print(f"uploaded {export(con, store, Path('data/work/search_index_export'))} files")
         manifest_path(args.db).write_bytes(store.download(f"{SHARE_PREFIX}/manifest.json"))
     print(status(con))

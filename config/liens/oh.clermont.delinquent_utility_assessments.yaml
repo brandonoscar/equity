@@ -1,0 +1,35 @@
+source_id: oh.clermont.delinquent_utility_assessments
+state: OH
+county_fips: "39025"
+# Clermont County Auditor 'Non-TIF Special Assessments', the 'COUNTY DELQ UTILITY' (project
+# 11111) and 'COUNTY DELQ UTIL BATAVIA VILL' (11110) rows: unpaid county water and sewer
+# charges certified to the auditor and placed on the tax duplicate as a special assessment
+# against the parcel served (ORC 6103.02 and 6117.02 [UNVERIFIED which section the county
+# uses]). 9,758 rows on 2026-12-15, tax years 2016-2025, owner(s) and parcel; the amount column
+# prints 0.00 on every one of these rows, so no amount is stored (zero_amount_is_blank): the
+# certified sum is not in this dataset. parid + taxyr + projno is unique. Debt kind
+# utility_lien.
+portal: https://internal.opendata.clermontauditor.org
+dataset: 77ey-nevf
+where: "projnam LIKE 'COUNTY DELQ UTIL%'"
+select: [parid, taxyr, projno, projnam, amount, calcamt, own1, own2, authority_code,
+         authority_description]
+order_by: [":id"]
+partition: none
+year_dates: [taxyr]
+date_field: taxyr
+uid: [parid, taxyr, projno]
+doc_type: STATUTORY_LIEN
+doc_type_raw: {field: projnam}
+amount: amount
+zero_amount_is_blank: true
+parties:
+  - {role: debtor, name: own1}
+  - {role: debtor, name: own2}
+  - {role: creditor, name: authority_description, person_names: false}
+parcel: {kind: pin, field: parid, county_fips: "39025"}   # same parid as oh.clermont.parcels
+terms:
+  url: https://internal.opendata.clermontauditor.org/d/77ey-nevf
+  summary: "Clermont County, OH Auditor open data (Socrata); license Public Domain. robots.txt (read 2026-12-15) disallows only browse/catalog facet URLs and asks Crawl-delay: 1."
+  checked_on: 2026-12-15
+  cost_model: free

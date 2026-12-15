@@ -104,7 +104,7 @@ codes:
   "140": {desc: "CONVEYANCE", doc_type: OTHER, grantors: other, grantees: other}
   "141": {desc: "COPY", doc_type: OTHER, grantors: other, grantees: other}
   "142": {desc: "CORRECTION", doc_type: OTHER, grantors: other, grantees: other}
-  "143": {desc: "COVENANT", doc_type: OTHER, grantors: other, grantees: other}
+  "143": {desc: "COVENANT", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "144": {desc: "DECLARATION", doc_type: OTHER, grantors: other, grantees: other}
   "145": {desc: "DECLINATION", doc_type: OTHER, grantors: other, grantees: other}
   "146": {desc: "DECREE", doc_type: COURT_ORDER, grantors: other, grantees: other}
@@ -191,7 +191,7 @@ codes:
   "229": {desc: "RESCISSION", doc_type: OTHER, grantors: other, grantees: other}
   "230": {desc: "RESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
   "231": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
-  "232": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
+  "232": {desc: "RESTRICTIONS", doc_type: RESTRICTIVE_COVENANT, grantors: other, grantees: other}
   "233": {desc: "RETURN", doc_type: OTHER, grantors: other, grantees: other}
   "234": {desc: "REVISION", doc_type: OTHER, grantors: other, grantees: other}
   "235": {desc: "REVIVOR", doc_type: OTHER, grantors: other, grantees: other}
