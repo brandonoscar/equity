@@ -1,0 +1,40 @@
+source_id: nv.lincoln.parcels
+state: NV
+# Lincoln County (NV) tax parcels: hosted feature layer 'Tax Parcels' (layer 0 of
+# Tax_Parcels_Viewer) in the county's ArcGIS Online org (LC-NV-Planning, item
+# a2058c43f7154fa68637f51d5ba40a43, 'A service for the Lincoln County Tax Parcels Layers'),
+# the search source of the Parcel Viewer experience (ccf13816) that the lincolncountynv.org
+# Assessor's Office page links. Data last edited 2026-12-15; the sale date dos runs to
+# 2026-12-01 (613 owner rows dated 2024 or later). 5,195 rows on 2026-12-15, owner_name
+# ('Owner Name') filled on 5,193: owner, owner mailing address, site address and land use.
+# dsp_strap (the dashed APN 'NNN-NNN-NN'; APN is the same number without dashes) is on every
+# owner row and repeats once (5,192 distinct on 5,193): the lowest OBJECTID_12 row wins. Only
+# owner rows are read (the filter); status_cd is 'A' on all of them.
+layer_url: https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0
+order_by: OBJECTID_12
+page_size: 1000          # layer maxRecordCount 2000, service maxRecordCount 1000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "017"}
+filter: "owner_name IS NOT NULL AND owner_name <> '' AND owner_name <> ' '"
+fields:
+  parcel_id: dsp_strap
+  # owner_name is the owner of record, the whole owner line ('LAST, FIRST M. & FIRST'); 7 owner
+  # rows carry a care-of part inside it, kept as published. The layer has no second-owner field.
+  owner1: owner_name
+  # owner_addr ('Mailing Address', 4,969 owner rows) is one string 'STREET CITY ST ZIP' with no
+  # comma after the street (9 have ', ST ZIP'), so the adapter keeps it whole as the street line;
+  # 26 hold a care-of part, kept as published.
+  mail_full: owner_addr
+  # site_addr ('Site Address', 2,574 owner rows) is the street line only ('NNNN STREET SUFFIX';
+  # none with a '0' house number, no city or ZIP).
+  situs_line1: site_addr
+  situs_state: {const: NV}
+  land_use_code: use_cd   # Nevada land use code: 100, 200, 600, 236, 220, 280 ...
+  land_use_desc: use_dscr # 'Single Family Residence', 'Manufactured Home Converted to Real Property' ...
+value_basis: "No values are mapped: bxcm_val ('Market Value'), adj_cap_val ('Assessed Value'), cap_val, ex_val ('Exempt Value'), tax_val ('Total Assessed') and tax are present but the layer has no tax-year or roll-year field (last_rev_dt is a review date), so no assessment facts are emitted. Deed fields are not mapped: the sale date is stored as dos, text 'MM-DD-YYYY', and dos_timestamp, an integer of Unix seconds (not epoch milliseconds), neither a form the adapter's deed_date reads, and DOCNUM is filled on only 1,180 owner rows; price / adj_price (sale price), sale_this_year / sale_last_year, homestead (0 on every owner row), the market-area, neighbourhood, review and QC columns and Comments are not mapped; Creator / Editor are never fetched."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a2058c43f7154fa68637f51d5ba40a43
+  summary: "Lincoln County, Nevada ArcGIS Online organization (LC-NV-Planning), hosted feature service Tax_Parcels_Viewer (item a2058c43f7154fa68637f51d5ba40a43), public, query only, free, no login, token or fee. The lincolncountynv.org Assessor's Office 'Parcel Viewer' link opens the experience ccf13816 whose search uses this layer; its disclaimer says the GIS information 'is in the public domain and may be copied without permission; citations for all sources are appreciated' (read 2026-12-15), with no fee, licence or redistribution limit. No licenseInfo or accessInformation on the item and no description or copyrightText on the layer. services7.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

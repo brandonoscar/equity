@@ -1,5 +1,5 @@
 # Why a state has no adapter, or what its adapters lack. Shown in docs/coverage.md.
-AK: "No statewide layer. Boroughs: Anchorage, Mat-Su (internal use only), Fairbanks, Kenai, Juneau. Ketchikan's public layer has shifted columns: to do."
+AK: "No statewide layer. Boroughs: Anchorage, Mat-Su (internal use only), Fairbanks, Kenai, Juneau, Ketchikan Gateway (new Sidwell layer; the old shifted-column layer is no longer linked), Kodiak Island."
 AR: "State CAMP layer has no owner mailing address; the Pulaski county layer adds it. Benton's server resets connections (robots.txt unreachable): to do."
 AZ: "ADWR per-county layers carry OWNER_NAME but their use terms (azwater.gov) are unread; Maricopa/Pima county layers: to do."
 CA: "No statewide layer; CA counties publish values but redact owner names. Checked 2026-11-25 (Shasta, Butte, Humboldt, Mendocino, Placer, Tulare, Kern, Stanislaus, Merced, El Dorado, Lassen): no county-published owner layer, only third-party copies or subsets."

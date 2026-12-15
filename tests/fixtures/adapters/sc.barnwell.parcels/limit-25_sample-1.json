@@ -1,0 +1,256 @@
+{
+ "attributes": [
+  {
+   "Address_1": "171 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "031-01-02-023",
+   "Name": "TESTOWNER 260975",
+   "OBJECTID": 1,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "5162 TEST ST",
+   "Address_2": "Williston SC",
+   "Map_Number": "031-01-02-025",
+   "Name": "TESTOWNER BE6622",
+   "OBJECTID": 2,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298530000"
+  },
+  {
+   "Address_1": "263 TEST ST",
+   "Address_2": "Augusta GA",
+   "Map_Number": "037-00-00-007",
+   "Name": "TESTOWNER 3BF952",
+   "OBJECTID": 3,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "309090000"
+  },
+  {
+   "Address_1": "2489 TEST ST",
+   "Address_2": "Williston SC",
+   "Map_Number": "037-00-00-057",
+   "Name": "TESTOWNER CB5B3C LLC",
+   "OBJECTID": 5,
+   "Street_Name_E911": "TESTOWNER FB453F",
+   "Street_Number_E911": null,
+   "Zip_Code": "298530000"
+  },
+  {
+   "Address_1": "8175 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "037-00-00-072",
+   "Name": "TESTOWNER 1A4FCD",
+   "OBJECTID": 6,
+   "Street_Name_E911": "TESTOWNER 0DD449",
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "1931 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "069-00-00-067",
+   "Name": "TESTOWNER 239BCF",
+   "OBJECTID": 7,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "4537 TEST ST",
+   "Address_2": "OLAR  SC",
+   "Map_Number": "056-00-00-066",
+   "Name": "TESTOWNER F57C9B",
+   "OBJECTID": 8,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298430000"
+  },
+  {
+   "Address_1": "5320 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "127-08-03-030",
+   "Name": "TESTOWNER 017E43",
+   "OBJECTID": 9,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "6598 TEST ST",
+   "Address_2": "Olar SC",
+   "Map_Number": "130-00-00-030",
+   "Name": "TESTOWNER E45319",
+   "OBJECTID": 10,
+   "Street_Name_E911": "TESTOWNER 7D1285",
+   "Street_Number_E911": "TESTOWNER 0BA55C",
+   "Zip_Code": "298430000"
+  },
+  {
+   "Address_1": "1428 TEST ST",
+   "Address_2": "Mount Pleasant SC",
+   "Map_Number": "122-00-00-077",
+   "Name": "TESTOWNER 25079F",
+   "OBJECTID": 11,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "294640000"
+  },
+  {
+   "Address_1": "7105 TEST ST",
+   "Address_2": "Las Vegas NV",
+   "Map_Number": "068-00-00-034",
+   "Name": "TESTOWNER 5572F9",
+   "OBJECTID": 12,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "891290000"
+  },
+  {
+   "Address_1": "7694 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "091-06-08-001",
+   "Name": "TESTOWNER 1B62DE",
+   "OBJECTID": 13,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "3154 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "072-13-06-008",
+   "Name": "TESTOWNER 98BDF6",
+   "OBJECTID": 14,
+   "Street_Name_E911": "TESTOWNER 8897C3",
+   "Street_Number_E911": "TESTOWNER A7FEED",
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "4859 TEST ST",
+   "Address_2": "Blackville SC",
+   "Map_Number": "088-00-00-001",
+   "Name": "TESTOWNER A64859",
+   "OBJECTID": 15,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298170000"
+  },
+  {
+   "Address_1": "5162 TEST ST",
+   "Address_2": "Williston SC",
+   "Map_Number": "031-01-02-025",
+   "Name": "TESTOWNER BE6622",
+   "OBJECTID": 16,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298530000"
+  },
+  {
+   "Address_1": "6038 TEST ST",
+   "Address_2": "RALEIGH NC",
+   "Map_Number": "094-00-00-094",
+   "Name": "TESTOWNER 6BEE04",
+   "OBJECTID": 17,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "276140000"
+  },
+  {
+   "Address_1": "7597 TEST ST",
+   "Address_2": "Aiken SC",
+   "Map_Number": "123-03-09-010",
+   "Name": "TESTOWNER A39BAC",
+   "OBJECTID": 18,
+   "Street_Name_E911": "TESTOWNER 08EAC0",
+   "Street_Number_E911": "TESTOWNER A6533A",
+   "Zip_Code": "298030000"
+  },
+  {
+   "Address_1": "1148 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "091-02-01-009",
+   "Name": "TESTOWNER 048DDE",
+   "OBJECTID": 19,
+   "Street_Name_E911": "TESTOWNER 8897C3",
+   "Street_Number_E911": "TESTOWNER 50E5D7",
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "1148 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "091-02-01-009",
+   "Name": "TESTOWNER 048DDE",
+   "OBJECTID": 20,
+   "Street_Name_E911": "TESTOWNER 8897C3",
+   "Street_Number_E911": "TESTOWNER 50E5D7",
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "6602 TEST ST",
+   "Address_2": "Blackville SC",
+   "Map_Number": "123-03-01-006",
+   "Name": "TESTOWNER B43192",
+   "OBJECTID": 21,
+   "Street_Name_E911": "TESTOWNER B4995F",
+   "Street_Number_E911": "TESTOWNER 2485FE",
+   "Zip_Code": "298170000"
+  },
+  {
+   "Address_1": "839 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "066-03-02-001",
+   "Name": "TESTOWNER CC5CAB",
+   "OBJECTID": 22,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "2766 TEST ST",
+   "Address_2": "Allendale SC",
+   "Map_Number": "113-00-00-046",
+   "Name": "TESTOWNER 4ABED5",
+   "OBJECTID": 23,
+   "Street_Name_E911": "TESTOWNER 7D1285",
+   "Street_Number_E911": null,
+   "Zip_Code": "298100000"
+  },
+  {
+   "Address_1": "6107 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "143-01-00-003",
+   "Name": "TESTOWNER 066A14 LLC",
+   "OBJECTID": 24,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "6107 TEST ST",
+   "Address_2": "Barnwell SC",
+   "Map_Number": "143-01-00-003",
+   "Name": "TESTOWNER 066A14 LLC",
+   "OBJECTID": 25,
+   "Street_Name_E911": null,
+   "Street_Number_E911": null,
+   "Zip_Code": "298120000"
+  },
+  {
+   "Address_1": "2929 TEST ST",
+   "Address_2": "BEECH ISLAND SC",
+   "Map_Number": "046-00-00-006",
+   "Name": "TESTOWNER BC2A88",
+   "OBJECTID": 26,
+   "Street_Name_E911": "TESTOWNER 72DC7E",
+   "Street_Number_E911": null,
+   "Zip_Code": "298420000"
+  }
+ ],
+ "layer": "https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0",
+ "where": "(Real_MH = 'R' AND Name IS NOT NULL AND Name <> '' AND Name <> ' ') AND (1=1)"
+}

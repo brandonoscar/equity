@@ -1,0 +1,55 @@
+source_id: nv.white_pine.parcels
+state: NV
+# White Pine County (NV) parcels joined to the Assessor's roll: hosted feature layer
+# 'TaxParcelJoined_WhitePineNV_polygons' (layer 0 of TaxParcelJoined_WhitePineNV) in the
+# county Assessor's ArcGIS Online org (item owner WPASSESSOR, item
+# 8a9f1fced6664b548bddaabfd3b32843), kept current by Sidwell, the county's GIS vendor (snippet
+# 'Last automated update' 2026-12-11, a Sidwell sync log in the description), the results layer
+# of the Sidwell Portico experience (8eef2bad) that the whitepinecounty.net 'GIS' link opens.
+# Data last edited 2026-12-11; last_year_assessed is 2027 on every owner row. 7,774 rows on
+# 2026-12-15, TSC_legal_name filled on 7,739: owner, owner mailing address, site address, land
+# use and the 2027 roll's assessed and taxable values.
+# Owner vs taxpayer: the experience's results card reads 'Owner Name : {TSC_legal_name}' and
+# its search 'Find a Parcel by Owner, Address, or Parcel ID' searches TSC_legal_name (read
+# 2026-12-15). TSC_assess_name equals TSC_legal_name on every owner row and is not used.
+# GIS_Parcel_Number (the 8-digit APN; TSC_Parcel_Number is the same number as an integer
+# without leading zeros) is on every owner row and repeats (7,694 distinct on 7,739; split and
+# multipart shapes): the lowest OBJECTID row wins. Only owner rows are read (the filter); the
+# 35 nameless polygons carry last_year_assessed 0.
+layer_url: https://services9.arcgis.com/ihyPHe2KRRmOsTPa/arcgis/rest/services/TaxParcelJoined_WhitePineNV/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "033"}
+filter: "TSC_legal_name IS NOT NULL AND TSC_legal_name <> '' AND TSC_legal_name <> ' '"
+fields:
+  parcel_id: GIS_Parcel_Number
+  # TSC_legal_name is the owner of record, the whole owner line; 2 owner rows carry a care-of
+  # part inside it, kept as published. The layer has no second-owner field.
+  owner1: TSC_legal_name
+  # TSC_address1 / TSC_address2 are the owner's mailing lines (TSC_address1 on 7,737 owner
+  # rows, TSC_address2 on 683): where TSC_address2 is filled, TSC_address1 is a care-of or
+  # second name line ('C/O ...' on 192 owner rows, kept as published) and TSC_address2 the
+  # street. TSC_mcity is 'CITY, ST' (7,738 owner rows) and TSC_mzip 'NNNNN-' plus the ZIP + 4
+  # or blanks (7,732), joined into 'CITY, ST ZIP' for the adapter. TSC_Owner1_Address is the
+  # same block run together and is not mapped.
+  mail_line1: TSC_address1
+  mail_line2: TSC_address2
+  mail_city_state_zip: {join: [TSC_mcity, TSC_mzip]}
+  # TSC_Site_Address is the street line (5,145 owner rows; none starts with a '0' house number,
+  # also where Loc1, the house number column, is 0; no city or ZIP).
+  situs_line1: TSC_Site_Address
+  situs_state: {const: NV}
+  land_use_code: TSC_Land_Use_Code   # Nevada land use code: 200, 120, 600, 190, 236, 280 ...
+  land_value: TV_land
+  bldg_value: TV_improvement
+  total_value: TV_net
+  assessed_value: TSC_net_assessed_value
+  tax_year: last_year_assessed       # 2027 on every owner row
+value_basis: "TV_land / TV_improvement / TV_net = the Assessor's taxable values (Nevada: land at market, improvements at replacement cost less depreciation; TV_net = TV_land + TV_improvement on every owner row checked); TSC_net_assessed_value = the assessed value, 35% of taxable (NRS 361.225: it is within $1 of 0.35 x TV_net on the owner rows checked, and equals TSC_land_value + improv_value, the assessed components, on every owner row; those components are not mapped). tax_year = last_year_assessed, the roll year, 2027 on every owner row on 2026-12-15; valid_from follows the project default (Jan 1 of that year), as for Lyon and Washoe. Deed fields are not mapped: deed_number has no date beside it. reappraisal_year, the exemption class, zoning columns Z1-Z4 (not documented), TSC_Subdivision, TSC_Property_Name (empty), the acreage, building and utility columns, tax_district, master_plan_code and neighborhood are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=8a9f1fced6664b548bddaabfd3b32843
+  summary: "White Pine County, Nevada Assessor's ArcGIS Online organization (item owner WPASSESSOR), hosted feature service TaxParcelJoined_WhitePineNV kept current by Sidwell, the county's GIS vendor (item 8a9f1fced6664b548bddaabfd3b32843, 'Last automated update' 2026-12-11), public, query only, free, no login, token or fee. The whitepinecounty.net homepage and Assessor page 'GIS' link opens the Sidwell Portico experience 8eef2bad (portico.sidwellco.com) whose parcel search and results card use this layer. No licenseInfo, accessInformation or tags on the item and no description or copyrightText on the layer (read 2026-12-15); the experience disclaimer is as-is / no-warranty only, and no fee, data-sale, copyright or redistribution wording was found on the county site (research notes county_check31.md). services9.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

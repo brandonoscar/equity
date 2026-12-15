@@ -2262,7 +2262,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "pa.washington.parcels", "pa.york.parcels", "pa.cumberland.parcels",
                       "pa.luzerne.parcels", "pa.northampton.parcels",
                       "pa.lebanon.parcels", "pa.pike.parcels", "pa.huntingdon.parcels",
-                      "pa.cameron.parcels", "pa.forest.parcels"],
+                      "pa.cameron.parcels", "pa.forest.parcels", "pa.perry.parcels"],
            "parcel_on_lien": True, "courts": FEDERAL_COURTS, "street_town": True,
            # Philadelphia RTT: mortgages and satisfactions on OPA lots (42101-<opa>), netted
            # by the owner-approved paid rules in equity.py; also the deed source for transfers.
@@ -2371,7 +2371,8 @@ STATES: dict[str, dict[str, Any]] = {
     "NV-COUNTIES": {"debtors": ["nv.las_vegas.foreclosure_notices_2020",
                     "nv.clark.delinquent_taxes_fy2026"], "courts": FEDERAL_COURTS,
                     "parcel_on_lien": True,
-                    "owners": ["nv.clark.parcels", "nv.lyon.parcels", "nv.carson_city.parcels"],
+                    "owners": ["nv.clark.parcels", "nv.lyon.parcels", "nv.carson_city.parcels",
+                               "nv.lander.parcels", "nv.lincoln.parcels", "nv.white_pine.parcels"],
                     "deeds": ["nv.clark.property_sales"],
                     "record_owners": ["nv.las_vegas.abandoned_property_registry"]},
     # County parcel layers with owner names in states (or counties) with no county debt list
@@ -2381,7 +2382,8 @@ STATES: dict[str, dict[str, Any]] = {
            "parcel_on_lien": True,
            "owners": ["ak.anchorage.parcels", "ak.fairbanks_north_star.parcels",
                       "ak.juneau.parcels", "ak.kenai_peninsula.parcels",
-                      "ak.matanuska_susitna.parcels"]},
+                      "ak.matanuska_susitna.parcels", "ak.ketchikan_gateway.parcels",
+                      "ak.kodiak_island.parcels"]},
     "AL": {"debtors": ["al.dor.state_held_tax_land"], "courts": FEDERAL_COURTS,
            "parcel_on_lien": True,
            "owners": ["al.blount.parcels", "al.cullman.parcels", "al.dekalb.parcels",
@@ -2539,7 +2541,7 @@ STATES: dict[str, dict[str, Any]] = {
                       "sc.spartanburg.parcels", "sc.york.parcels", "sc.beaufort.parcels",
                       "sc.berkeley.parcels", "sc.dorchester.parcels", "sc.pickens.parcels",
                       "sc.sumter.parcels", "sc.oconee.parcels", "sc.orangeburg.parcels",
-                      "sc.laurens.parcels", "sc.darlington.parcels"],
+                      "sc.laurens.parcels", "sc.darlington.parcels", "sc.barnwell.parcels"],
            "deeds": ["sc.spartanburg.last_deed", "sc.york.last_deed"]},
     # South Dakota's business-tax delinquents (a lien filed on each) against county owners.
     "SD": {"debtors": ["sd.dor.top_delinquent_business"], "courts": FEDERAL_COURTS,

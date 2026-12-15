@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "OBJECTID_12": 1,
+   "dsp_strap": "005-031-02",
+   "owner_addr": null,
+   "owner_name": "TESTOWNER 3BA57B",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  },
+  {
+   "OBJECTID_12": 2,
+   "dsp_strap": "005-031-03",
+   "owner_addr": "TESTOWNER 89D1D6",
+   "owner_name": "TESTOWNER 0E2E0A LLC",
+   "site_addr": "TESTOWNER 3DD503",
+   "use_cd": 310,
+   "use_dscr": "Two Single Family Units"
+  },
+  {
+   "OBJECTID_12": 3,
+   "dsp_strap": "005-081-01",
+   "owner_addr": null,
+   "owner_name": "TESTOWNER 3BA57B",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  },
+  {
+   "OBJECTID_12": 4,
+   "dsp_strap": "005-141-11",
+   "owner_addr": "TESTOWNER 739B5C",
+   "owner_name": "TESTOWNER D11033",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 5,
+   "dsp_strap": "005-121-08",
+   "owner_addr": "TESTOWNER 001176",
+   "owner_name": "TESTOWNER BA908B",
+   "site_addr": "TESTOWNER 973D34",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 6,
+   "dsp_strap": "005-121-02",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": "TESTOWNER C3518B",
+   "use_cd": 692,
+   "use_dscr": "Agricultural Deferred with Residence"
+  },
+  {
+   "OBJECTID_12": 7,
+   "dsp_strap": "005-121-04",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 8,
+   "dsp_strap": "005-131-13",
+   "owner_addr": "TESTOWNER 25B7E2",
+   "owner_name": "TESTOWNER 4C89EA",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 9,
+   "dsp_strap": "005-121-06",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": "TESTOWNER DA3EB7",
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 10,
+   "dsp_strap": "005-121-12",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 7F5C3A LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 11,
+   "dsp_strap": "005-131-14",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 434CE3 LLC",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 12,
+   "dsp_strap": "005-161-03",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 434CE3 LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 13,
+   "dsp_strap": "005-171-17",
+   "owner_addr": "TESTOWNER 363C54",
+   "owner_name": "TESTOWNER A1EE2B",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 14,
+   "dsp_strap": "005-181-03",
+   "owner_addr": "TESTOWNER A023C8",
+   "owner_name": "TESTOWNER 8738E6",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  },
+  {
+   "OBJECTID_12": 15,
+   "dsp_strap": "005-161-23",
+   "owner_addr": "TESTOWNER 363C54",
+   "owner_name": "TESTOWNER A1EE2B",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 16,
+   "dsp_strap": "005-271-04",
+   "owner_addr": "TESTOWNER 08F70E",
+   "owner_name": "TESTOWNER 22C69B LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 17,
+   "dsp_strap": "005-271-01",
+   "owner_addr": "TESTOWNER 08F70E",
+   "owner_name": "TESTOWNER 22C69B LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 18,
+   "dsp_strap": "005-171-13",
+   "owner_addr": "TESTOWNER 3BA78A",
+   "owner_name": "TESTOWNER 434CE3 LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 19,
+   "dsp_strap": "005-171-25",
+   "owner_addr": "TESTOWNER 25B7E2",
+   "owner_name": "TESTOWNER 4C89EA",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 20,
+   "dsp_strap": "005-171-30",
+   "owner_addr": "TESTOWNER 08F70E",
+   "owner_name": "TESTOWNER 22C69B LLC",
+   "site_addr": null,
+   "use_cd": 600,
+   "use_dscr": "Agricultural Qualified per NRS 361A - Vacant"
+  },
+  {
+   "OBJECTID_12": 21,
+   "dsp_strap": "005-171-28",
+   "owner_addr": "TESTOWNER 739B5C",
+   "owner_name": "TESTOWNER DF1E5E",
+   "site_addr": null,
+   "use_cd": 695,
+   "use_dscr": "Agricultural Deferred with Improvements but no Residences"
+  },
+  {
+   "OBJECTID_12": 22,
+   "dsp_strap": "005-221-09",
+   "owner_addr": "TESTOWNER 169863",
+   "owner_name": "TESTOWNER FE109B",
+   "site_addr": "TESTOWNER DC922E",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 23,
+   "dsp_strap": "005-251-17",
+   "owner_addr": "TESTOWNER 86EA0B",
+   "owner_name": "TESTOWNER 9F66C6",
+   "site_addr": "TESTOWNER C950EC",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 24,
+   "dsp_strap": "005-231-36",
+   "owner_addr": "TESTOWNER 789D5E",
+   "owner_name": "TESTOWNER AA6CAF",
+   "site_addr": "TESTOWNER 3B4478",
+   "use_cd": 200,
+   "use_dscr": "Single Family Residence"
+  },
+  {
+   "OBJECTID_12": 25,
+   "dsp_strap": "005-251-11",
+   "owner_addr": "TESTOWNER 4F10F6",
+   "owner_name": "TESTOWNER DA750D",
+   "site_addr": null,
+   "use_cd": 100,
+   "use_dscr": "Vacant - Unknown/Other"
+  }
+ ],
+ "layer": "https://services7.arcgis.com/zEd0UM6DWpfqnURg/arcgis/rest/services/Tax_Parcels_Viewer/FeatureServer/0",
+ "where": "(owner_name IS NOT NULL AND owner_name <> '' AND owner_name <> ' ') AND (1=1)"
+}

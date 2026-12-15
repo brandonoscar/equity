@@ -1,0 +1,59 @@
+source_id: pa.perry.parcels
+state: PA
+# Perry County (PA) 'Perry_County_Web_Map_WFL1' hosted feature service on ArcGIS Online, layer 2
+# 'Parcels' (item b22a03f7bf66413cbd612ea6b900652b, 'Perry County Web Map_WFL1', in the county's
+# PerryCountyPA organization), shown as 'Parcels' in the web map 3e9d6651 of the 'Perry County
+# Web Mapping' Experience cee3d225 that the perryco.org GIS page links as 'Interactive Mapping'.
+# Data last edited 2026-11-02; SLH_SALE_D runs to 2026-10-02 (3,209 owner rows on or after
+# 2024-01-01). 22,489 rows on 2026-12-15, SLH_DEEDED filled on 22,460: owner, owner mailing
+# address, site address and the last deed book and page.
+# PIN ('NNN,NNN.NN-NNN.NNN') is on every owner row and never repeats (22,489 distinct on 22,489
+# rows); the lowest OBJECTID would win a repeat. REM_GIS_ID (the short PIN) and REM_ACCT_N (the
+# control number) are not mapped. Only owner rows are read (the filter).
+layer_url: https://services.arcgis.com/b1rOZp0BNgsXJwyv/arcgis/rest/services/Perry_County_Web_Map_WFL1/FeatureServer/2
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0       # shared *.arcgis.com host: at least 10 s between requests
+county: {constant: "099"}
+filter: "SLH_DEEDED IS NOT NULL AND SLH_DEEDED <> '' AND SLH_DEEDED <> ' '"
+# SLH_BOOK holds the last deed's reference in two forms: a zero-padded 'BBBBB-PPPPP' deed book
+# and page on 20,305 owner rows (sales up to 2025-04-25; 2024 sales are all in books '02...',
+# 1900s sales in '00...' and '01...'), and since 2025 a 9-digit instrument number that starts
+# with the recording year ('2026NNNNN' on 1,025 of the 1,029 2026 sales; 1,930 owner rows in
+# all). Only the book-and-page form is read back: the book must carry its leading zero (which
+# also keeps out 2 'YYYY-...' references) and book and page must be non-zero numbers. The
+# instrument numbers, the 204 other zero-led references without a dash and the 15 other dashed
+# forms get no reference.
+deed_ref_pattern: '^(?P<book>0+[1-9]\d*)-(?P<page>0*[1-9]\d*)$'
+fields:
+  parcel_id: PIN
+  # SLH_DEEDED is the owner the county shows: the web map popup labels it 'OWNER' (the
+  # Experience has no popup of its own). It is the whole owner line ('LAST, FIRST M & FIRST M');
+  # 2 owner rows carry a care-of part, kept as published, and 252 end with '&'. The layer has no
+  # second-owner field, so owner2 is not mapped.
+  owner1: SLH_DEEDED
+  # MAD_MAIL_A / MAD_MAIL_1 are the mailing lines ('ADDRESS 1' / 'ADDRESS 2' in the popup):
+  # MAD_MAIL_A is filled on 21,575 owner rows and MAD_MAIL_1 on 2,039; on 341 of those MAD_MAIL_A
+  # is a care-of or ATTN line and MAD_MAIL_1 the street (347 MAD_MAIL_A care-of lines in all,
+  # kept as published). MAD_MAIL_C / MAD_MAIL_S / MAD_MAIL_Z are city, state (2 letters on
+  # 22,455 owner rows) and ZIP ('NNNNN' on 22,143, 'NNNNN-NNNN' on 305).
+  mail_line1: MAD_MAIL_A
+  mail_line2: MAD_MAIL_1
+  mail_city: MAD_MAIL_C
+  mail_state: MAD_MAIL_S
+  mail_zip: MAD_MAIL_Z
+  # REM_PRCL_L ('Physical Address') is the street line, filled on every owner row: 19,461 start
+  # with a house number, none with '0'; the rest carry only the road name. No city or ZIP in it.
+  situs_line1: REM_PRCL_L
+  situs_state: {const: PA}
+  deed_ref: SLH_BOOK
+  deed_date: {date_of: SLH_SALE_D}
+deed_date_min: "1900-01-02"   # 1900-01-01 is the layer's blank date (699 owner rows)
+deed_label: "last deed of record (SLH_BOOK deed book and page; dated by SLH_SALE_D, the last sale date)"
+value_basis: "PRC_TTL_AP / PRC_TTL_AS / PRC_TTL__1 / PRC_TTL__2 ('Land', 'House', 'Outbuilding' and 'Total Assessed Value' in the web map popup) and PRC_TTL__3 / PRC_TTL__4 (Clean and Green land and total values) are present, but the layer has no tax-year or assessment-year field, so no values or tax_year are mapped and no assessment facts are emitted. PRC_ALT_AP (Clean and Green enrolled) is not mapped for want of an assessment row. The deed reference is written as an instrument dated by SLH_SALE_D ('SALE DATE' in the popup; epoch ms, no future dates) only for the zero-padded book-and-page form, used for sales up to April 2025: 2024 sales are all in books 02xxx and 1900s sales in 00xxx-01xxx, so book, page and date describe one transfer. The 9-digit instrument numbers used since 2025 are not read (the adapter has no field to tell them from book and page). SLH_PRICE (sale price), PRX_USRFLD / PRX_USRF_1 (free-text land descriptions), REM_LEGAL_ (deeded acreage), REM_USRFLD (municipality), PRC_PF_05_ / PRC_PF_06_ (sewer, water) and the shape columns are not mapped; the layer has no land-use code, zoning or homestead field."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=b22a03f7bf66413cbd612ea6b900652b
+  summary: "Perry County, Pennsylvania ArcGIS Online organization (PerryCountyPA), hosted feature service Perry_County_Web_Map_WFL1 (item b22a03f7bf66413cbd612ea6b900652b, snippet 'Perry County Parcel Viewer'), public, query only, free, no login, token or fee. The perryco.org GIS page links the 'Perry County Web Mapping' Experience (cee3d225) whose web map (3e9d6651) shows this layer as 'Parcels'. No licenseInfo, accessInformation or description on the items and no description or copyrightText on the layer (read 2026-12-15); the Experience's 'Web Mapping Disclaimer' is as-is, no-warranty and indemnity wording only, with no redistribution, resale or copyright clause, and no county GIS data-sale page was found (research notes county_check32.md, entry 42099). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed; 2026-12-15); www.arcgis.com/robots.txt allows the item pages; perryco.org/robots.txt allows the GIS page (Crawl-delay 3)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,56 @@
+source_id: ak.kodiak_island.parcels
+state: AK
+# Kodiak Island Borough parcels: hosted feature layer 'KIB_Parcels' (layer 0, item
+# c032e29955d845659772b8d06765cca6, 'Kodiak Island Borough tax parcels by ownership',
+# accessInformation 'Kodiak Island Borough'), parcels joined to the borough's PACS appraisal data
+# (PACS_Data_*) and its 2025 Certified Tax Roll values (CertifiedRoll2025_*). It is the
+# 'Parcels' layer of the web map (e6029dfc) of the borough's Lands Viewer experience (775cc79c),
+# which kodiakak.us links as 'See a Map of Property in the Borough' and through its Map Center
+# hub. Data last edited 2026-06-18; CertifiedRoll2025_Value_Year is 2025 on every owner row.
+# 8,739 rows on 2026-12-15, PACS_Data_file_as_name filled on 8,530: owner, owner mailing
+# address, property use, zoning and the 2025 certified values.
+# PACS_Data_geo_id (the borough parcel number, a letter and 10 digits) is on every owner row and
+# repeats (6,843 distinct on 8,530 owner rows): 232 parcel numbers have 2 to many polygons, all
+# with the same roll record except one (two property ids). The lowest OBJECTID row wins.
+# Parcels_prop_id (the PACS property id) repeats the same way and is not the key. Only owner
+# rows are read (the filter).
+layer_url: https://services1.arcgis.com/R5BNizttyFKxRSMm/arcgis/rest/services/KIB_Parcels/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "150"}
+filter: "PACS_Data_file_as_name IS NOT NULL AND PACS_Data_file_as_name <> '' AND PACS_Data_file_as_name <> ' '"
+fields:
+  parcel_id: PACS_Data_geo_id
+  # PACS_Data_file_as_name is the owner of record as the roll files it, the whole owner line
+  # (co-owners joined with '&'); 3 owner rows carry a care-of or ATTN part, kept as published.
+  # PACS_Data_first_name / PACS_Data_last_name split the same name and are not mapped. The
+  # layer has no second-owner field.
+  owner1: PACS_Data_file_as_name
+  # PACS_Data_Mail_Line_1 / Mail_Line_2 are the mailing lines (Mail_Line_1 on 8,529 owner rows,
+  # Mail_Line_2 on 1,652): where both are filled, Mail_Line_1 is often a care-of or ATTN line
+  # (338 owner rows) or a second name line and Mail_Line_2 the street. Kept as published.
+  # Mail_City on every owner row; Mail_Zip 'NNNNN' on 7,959 and 'NNNNN-NNNN' on 566.
+  mail_line1: PACS_Data_Mail_Line_1
+  mail_line2: PACS_Data_Mail_Line_2
+  mail_city: PACS_Data_Mail_City
+  mail_state: PACS_Data_Mail_State
+  mail_zip: PACS_Data_Mail_Zip
+  # No site address is mapped: PACS_Data_Street_Num (filled on 5,378 owner rows) is the
+  # placeholder 'NHN' (no house number) on 499 of them, so joining it with
+  # PACS_Data_Street_Name (8,495) would put a placeholder house number on those lines, and
+  # PACS_Data_Street_Direction holds unit letters ('A'..'G'), 'NHN' and a number as well as
+  # directions. There is no situs city or ZIP field.
+  land_use_code: PACS_Data_Usage   # 'VAC', 'RES', 'BUS/COMM', 'VAC/ ACS', 'RES/BUS', 'SFR' ...
+  zoning: PACS_Data_Zone_Type      # 'C', 'R1', 'R2', 'RR1', 'R3', 'B', 'WH', 'PL', 'I' ...
+  land_value: CertifiedRoll2025_Land_Value
+  bldg_value: CertifiedRoll2025_Build_Value
+  total_value: CertifiedRoll2025_Total_Value
+  tax_year: CertifiedRoll2025_Value_Year   # 2025 on every owner row (a double: 2025.0)
+value_basis: "CertifiedRoll2025_Land_Value / Build_Value / Total_Value = Kodiak Island Borough Certified Tax Roll land, building and total value for CertifiedRoll2025_Value_Year, the roll year, 2025 on every owner row on 2026-12-15 (Alaska assesses at full and true value as of Jan 1, AS 29.45.110). Land_Value + Build_Value = Total_Value on every owner row; Total_Value > 0 on 7,755. PACS_Data_Exempt_Code_1 (exemption code, 'EX' ...), PACS_Data_TCA (tax code area), PACS_Data_S, PACS_Data_Legal_Description, the acreage and land-unit fields and the HTML popup fields are not mapped. The layer has no deed, sale or recording date, so no deed fields are mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=c032e29955d845659772b8d06765cca6
+  summary: "Kodiak Island Borough ArcGIS Online organization, hosted feature service KIB_Parcels (item c032e29955d845659772b8d06765cca6, accessInformation 'Kodiak Island Borough'; values 'originate from the Kodiak Island Borough Certified Tax Roll'), public, query only, free, no login, token or fee. kodiakak.us links the borough's Lands Viewer experience (775cc79c) whose web map (e6029dfc) shows this layer as 'Parcels'. licenseInfo is empty and the item description carries only a no-warranty clause and a liability waiver, with no redistribution, resale or copyright clause; no copyrightText or description on the layer (read 2026-12-15). No splash on the experience and no GIS data fee found; the kodiakak.us footer's 'All rights reserved' covers website content, not this data (research notes county_check33.md). services1.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); kodiakak.us/robots.txt allows these pages (Crawl-delay 10; research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,60 @@
+source_id: ak.ketchikan_gateway.parcels
+state: AK
+# Ketchikan Gateway Borough parcels: hosted feature layer 'Parcel_Sept25' (layer 0 of
+# Parcel_Ketchikan, item ac5a42d03eb54e43a1f8878e007dd540, 'Sidwell Leviathan Sync'), kept
+# current by the borough's GIS vendor Sidwell (last automated update 2026-10-26) and used by the
+# web map (e89e6697) of the Sidwell Portico experience (79fd0f3f) that the borough's 'GIS Maps'
+# and 'GIS Viewer' pages (kgbak.us/196, /432) link. Data last edited 2026-10-26; Asse_Year1 is
+# 2026 on every owner row. 8,448 rows on 2026-12-15, Owner_Name filled on 8,340: owner, owner
+# mailing address, site address, property use, zoning and the 2026 appraised values.
+# The older KetchikanAKFeatures layer (7,575 rows, edited 2025-01-22, no longer linked) has its
+# attributes shifted by a varying number of columns from row to row and is not used.
+# Parcel_Num (12 digits, sometimes followed by a letters-and-digit suffix) is on every owner row
+# and repeats (8,333 distinct on 8,340 owner rows): the lowest OBJECTID row wins.
+# PARCELNO repeats far more (7,497 distinct) and is not the key. Only owner rows are read (the
+# filter).
+layer_url: https://services2.arcgis.com/65jtiGuzdaRB5FxF/arcgis/rest/services/Parcel_Ketchikan/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "130"}
+filter: "Owner_Name IS NOT NULL AND Owner_Name <> '' AND Owner_Name <> ' '"
+fields:
+  parcel_id: Parcel_Num
+  # Owner_Name is the current owner of record, the whole first owner line (no 'C/O', 'ATTN',
+  # 'CARE OF' or '%' in it); 145 owner rows end with '&' and continue in Owner_2, kept as
+  # published. Owner_2 (filled on 949 owner rows) is mostly a second owner, but 127 of them are
+  # care-of or ATTN lines, so it is not mapped as owner2. NLAST / NFIRST / NMID split the same
+  # name. Owner_1_1 .. Owner_1_5 are the owners of record for each year of the five-year value
+  # history (previous owners on 316 rows): never owners, never fetched.
+  owner1: Owner_Name
+  # Address / CITY / STATE / ZIP are the owner's mailing address (Address on 8,292 owner rows,
+  # none a care-of or ATTN line; ZIP 'NNNNN' on 8,284). Address_full is the composite
+  # 'LINE, CITY, ST ZIP' of the same parts and is not mapped.
+  mail_line1: Address
+  mail_city: CITY
+  mail_state: STATE
+  mail_zip: ZIP
+  # Location is the site street line written street first, house number last ('STREET SUFFIX
+  # NUMBER', sometimes 'NUMBER/NUMBER'), filled on 8,339 owner rows and kept as published: no
+  # value starts with a digit and none carries a '0' house number. LOC_STNO is 0 on 2,328 owner
+  # rows (no site number), so the parts LOC_STNO / LOC_STNAME / LOC_SUFFIX are not joined.
+  # LOC_CITY and LOC_ZIP (5 digits) are filled on 8,155 owner rows; LOC_STATE is 'AK' there and
+  # blank elsewhere.
+  situs_line1: Location
+  situs_city: LOC_CITY
+  situs_state: {const: AK}
+  situs_zip: LOC_ZIP
+  land_use_desc: PropUse  # 'RES SFR', 'VACANT', 'REMOTE VACANT', 'RES 2-3', 'CONDO', 'COMM' ...
+  zoning: Zoning_Typ      # 'RL', 'RM', 'CG', 'FD', 'RH' ... ('NO DATA' on 264 owner rows, as published)
+  land_value: Apr_Land_V
+  bldg_value: Apr_Imps
+  total_value: Total_Appr
+  tax_year: Asse_Year1    # 2026 on every owner row
+value_basis: "Apr_Land_V / Apr_Imps / Total_Appr = Ketchikan Gateway Borough Assessor appraised (full and true) land, improvement and total value for Asse_Year1, the assessment year, 2026 on every owner row on 2026-12-15 (Alaska assesses at full and true value as of Jan 1, AS 29.45.110). Apr_Land_V + Apr_Imps = Total_Appr on every owner row, and the three equal the year-1 history columns Apr_Land1 / Apr_Imps1 / Total_Apr1 on all but one owner row. Total_Appr > 0 on 8,255 owner rows. Total_Asse (= Total_Appr - Total_Exem on every owner row, the value after exemptions) and Total_Exem, the Asd_* parts, the exemption codes and amounts (Exempt_1..3, Exempt_*_L / _I) and the prior years' values (Asse_Year2..5 with Apr_*/Total_*) are not mapped. Deed fields are not mapped: D_Ref_Date is text in mixed forms ('DD-MON-YY' with a two-digit year on 6,525 owner rows, 'M/D/YYYY' on 1,140, other on the rest of the 8,069), which the adapter's deed_date readers do not read, so Deed_Ref (8,131 owner rows, book-page and document-number forms) has no reliable recording date beside it. Prop_Type, Legal_Desc, Land_Acres, Year_Built, the building and garage fields, ScanLink / LLink / Map_Link and the survey and subdivision fields are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=ac5a42d03eb54e43a1f8878e007dd540
+  summary: "Ketchikan Gateway Borough parcel layer published by Sidwell, the borough's GIS vendor, as hosted feature service Parcel_Ketchikan (item ac5a42d03eb54e43a1f8878e007dd540, 'Sidwell Leviathan Sync', last automated update 2026-10-26), public, query and extract, free, no login, token or fee. The borough's kgbak.us 'GIS Maps' and 'GIS Viewer' pages link the Sidwell Portico experience (79fd0f3f) whose web map (e89e6697) uses this layer. No licenseInfo or terms in the item description; the layer's copyrightText 'Ketchikan Gateway Borough GIS' is a credit line with no ownership or redistribution clause, and its description only names the area covered (read 2026-12-15). The experience's welcome window says 'By using this map, you agree to the disclaimer' but no disclaimer text is configured; no GIS data fee schedule found (research notes county_check33.md). services2.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed); kgbak.us/robots.txt allows these pages (Crawl-delay 10; research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

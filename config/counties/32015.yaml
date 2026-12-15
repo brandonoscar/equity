@@ -1,0 +1,74 @@
+source_id: nv.lander.parcels
+state: NV
+# Lander County (NV) parcels joined to the Assessor's roll: hosted feature layer 'Parcel_June26'
+# (layer 0 of Parcel_LanderNV) in the ArcGIS Online org of Sidwell, the county's GIS vendor
+# (item 5cf6e3dd6c86450e818bd5e4d34ccac7, tagged 'Lander NV'), the search and results layer of
+# the Sidwell experience (8cc4cc07) that the landercountynv.org Assessor 'GIS Interactive Map'
+# page opens (results card 'Owner Name : {Owner1}'). Data last edited 2026-08-24; TaxYear is
+# 2027 on every owner row but one (2026) and DocDate runs into 2026 (1,592 owner rows dated
+# 2024 or later). 7,845 rows on 2026-12-15, Owner1 filled on 7,821: owner, owner mailing
+# address, situs street, land use, zoning, the roll's net assessed value and the vesting deed.
+# A widget in the experience says this Portico version is being phased out for a newer Sidwell
+# one: the URL may change; point layer_url at the layer the county's map uses for owner search.
+# ASSESSED / IN_CARE_OF / MAILING / CITYSTATE / ZIP / NUM / STREET (aliases PANAME, PMADD1 ...)
+# are an older roll copy filled on a few hundred rows and are not used.
+# dsp_strap (the dashed APN 'NNN-NNN-NN'; APN is the same number without dashes, Parcel_Number
+# an integer form that is blank on 49 owner rows) repeats (7,802 distinct on 7,821 owner
+# rows; split and multipart shapes): the lowest OBJECTID row wins. Only owner rows are read (the
+# filter).
+layer_url: https://services.arcgis.com/4YineAQdtmx0tv46/arcgis/rest/services/Parcel_LanderNV/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "015"}
+filter: "Owner1 IS NOT NULL AND Owner1 <> '' AND Owner1 <> ' '"
+fields:
+  parcel_id: dsp_strap
+  # Owner1 is the owner of record ('LAST, FIRST M & FIRST M'); no owner row carries a care-of
+  # part or ends with '&'.
+  owner1: Owner1
+  # Owner2 (593 owner rows) is not mapped as owner2: 163 are care-of lines ('C/O', 'ATTN',
+  # 'CARE OF', '%'), so it mixes second owners with care-of lines. IN_CARE_OF (alias PMADD1,
+  # 66 owner rows) is the older roll's first mailing line: never an owner, not mapped.
+  # addr1 / addr2 are the owner's mailing lines (addr1 on 7,266 owner rows, 5 of them care-of
+  # lines; addr2 on 699, 8 care-of), kept as published. city_State is 'CITY,ST' (7,242 of the
+  # 7,276 filled end with a two-letter state) and zip_1 the ZIP ('NNNNN' on 6,319,
+  # 'NNNNN-NNNN' on 905), joined into 'CITY,ST ZIP' for the adapter.
+  mail_line1: addr1
+  mail_line2: addr2
+  mail_city_state_zip: {join: [city_State, zip_1]}
+  # str_full is the situs street line ('NNN STREET SUFFIX', 6,368 owner rows). str_num is 0 on
+  # 3,990 owner rows (no house number) and str_full then carries the street alone: no str_full
+  # starts with a '0' house number. city is the situs town (3,670 owner rows). Address, which
+  # the experience labels 'Site Address', is the mailing block run together
+  # ('addr1  city_State zip'), not the property address, and is not mapped.
+  situs_line1: str_full
+  situs_city: city
+  situs_state: {const: NV}
+  land_use_code: LandUseCd   # Nevada land use code: 100, 120, 800, 600, 190, 200 ...
+  zoning: zone_cd1           # 'A3', 'R1', 'A2', 'A1', 'C1' ... ('0' on 51 owner rows, kept as published)
+  assessed_value: Asd_NetValue
+  tax_year: TaxYear          # 2027 on every owner row but one (2026)
+  # VestingDocNum is the recorder's document number of the owner's vesting deed (6,280 owner
+  # rows) and DocDate (an ArcGIS DateOnly field, ISO 'YYYY-MM-DD') its date; DocBk / DocPg are
+  # the book and page of older vesting deeds (2,674 owner rows). DocDate tracks the document
+  # number month by month (November 2024 315592-315729, December 2024 315736-316099, February
+  # 2025 316230-316659, June 2025 317450-317970, December 2025 319628-319909, January 2026
+  # 320100-320345; a few outliers only: 2 rows dated 2024 below 311000, 1 dated 2025 below
+  # 316000, 1 dated January 2025 at 320312) and DocYr, its two-digit year, agrees with it, so
+  # the date is read as the recording date.
+  # DocDate is 1900-01-01 on 1,415 owner rows with no deed (deed_date_min), and 2 owner rows
+  # carry a date later than the fetch date (one is 2926-05-29, a typo): no instrument.
+  deed_number: VestingDocNum
+  deed_book: DocBk
+  deed_page: DocPg
+  deed_date: DocDate
+deed_date_min: "1900-01-02"   # 1900-01-01 is the layer's blank date
+deed_label: "last deed of record (vesting document VestingDocNum or DocBk / DocPg, dated by DocDate)"
+value_basis: "Asd_NetValue = the net assessed value (Nevada assessed value is 35% of taxable value, NRS 361.225) for TaxYear, the roll year (2027 on every owner row but one on 2026-12-15; valid_from follows the project default, Jan 1 of that year, as for Lyon and Washoe). It equals LandValue + ImprovementValue - ExValue on 6,439 of 7,821 owner rows, so those components are assessed values too and are not mapped as appraised; Ag_landValue, ExValue (exemptions), the New_* and PP* (personal property) columns are not mapped. Current_TaxesBilled / Current_PenIntAmt / Current_Balance and the Prior_* tax columns, CurrentEff_TaxRate, ex_cd / EXNRSNum (exemption code), SpecialPropCd, previousParcel / parcelChangeDate, MAPDocument_*, Remark and CorrectionReq (free text), the subdivision, lot and block, acreage, building and water-right columns are not mapped."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=5cf6e3dd6c86450e818bd5e4d34ccac7
+  summary: "Lander County, Nevada parcels hosted on ArcGIS Online by Sidwell, the county's GIS vendor (hosted feature service Parcel_LanderNV, item 5cf6e3dd6c86450e818bd5e4d34ccac7), public, query only, free, no login, token or fee. The landercountynv.org Assessor 'GIS Interactive Map' page opens the Sidwell experience 8cc4cc07 whose owner search and results card use this layer. No licenseInfo, accessInformation or description on the item and no description or copyrightText on the layer (read 2026-12-15); the experience item carries only Esri's Apache-2.0 template text, and no county terms, data-sale, redistribution or bulk-use wording were found on the Assessor or GIS pages (research notes county_check31.md). services.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

@@ -1,0 +1,54 @@
+source_id: sc.barnwell.parcels
+state: SC
+# Barnwell County (SC) parcels joined to the Assessor's CAMA file: hosted feature layer
+# 'Parcel_Data_Cama' (layer 0, a Join Features output) in the county's ArcGIS Online org
+# (BarnwellCountySC, item 1c9d56a2b0ed44d2b0177e90e1c5a164), the parcel layer of the web map
+# (21166e10) of the instant app (41016e97) that barnwellcountysc.us 'Barnwell County GIS'
+# links. Data last edited 2026-12-02; Instrmnt_Dt_YYYYMMDD runs to 2026-10-31 (2,581 rows dated
+# 2024 or later). 16,761 rows on 2026-12-15, Name filled on every row: owner, owner mailing
+# address and E911 property address.
+# Every CAMA column appears twice, from two joins: the plain names (Name, Name_2, Address_1 ...,
+# the set the web map's popup shows) and a copy with a _1 suffix (Name_1, Name_2_1 ...). Only
+# the plain set is used. The two agree on all but 303 rows' Name (on 156 of those the _1 copy's
+# previous owner is the plain set's owner, on 47 the reverse, so each copy is newer on some
+# rows); Zip_Code_1 is an integer that drops leading zeros, and the plain set alone has
+# Map_Number.
+# Only real-property rows are read (the filter): Real_MH 'M' marks 655 mobile-home accounts,
+# whose map numbers are not shared with any real-property row; they are not land parcels.
+# Map_Number (the tax map number 'NNN-NN-NN-NNN', equal to TaxPIN on every row) repeats
+# (15,532 distinct on 16,104 real-property rows; split and multipart shapes, and Curr_Next 'N'
+# rows, 188, whose meaning is not documented): the lowest OBJECTID row wins.
+layer_url: https://services8.arcgis.com/qqnlHdXochyJPfSY/arcgis/rest/services/Parcel_Data_Cama/FeatureServer/0
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2000; supportsPagination true
+min_interval_s: 10.0
+county: {constant: "011"}
+filter: "Real_MH = 'R' AND Name IS NOT NULL AND Name <> '' AND Name <> ' '"
+fields:
+  parcel_id: Map_Number
+  # Name is the owner of record, the whole first owner line; 5 real-property rows carry a
+  # care-of part inside it, kept as published, and 1,250 end with '&' (the list goes on in
+  # Name_2).
+  owner1: Name
+  # Name_2 (filled on 4,392 real-property rows) is not mapped as owner2: it continues the Name
+  # line on many rows (161 start with '&', 65 hold 'ETAL') and 89 are care-of lines ('C/O',
+  # 'ATTN', 'CARE OF', '%'), so it mixes second owners with care-of lines.
+  # Address_1 is the first mailing line (15,931 real-property rows): a street or PO box on most,
+  # a care-of line on 1,356 ('C/O ...', 1,324 of them also carry a number; kept as
+  # published). Address_2 is 'CITY ST' (16,002 of the 16,004 filled end with a two-letter
+  # word) and Zip_Code the ZIP, 9 digits with no dash on 15,986 (ZIP + 4, '0000' on 15,607),
+  # 5 on 17; joined into 'CITY ST ZIP' for the adapter.
+  mail_line1: Address_1
+  mail_city_state_zip: {join: [Address_2, Zip_Code]}
+  # Street_Number_E911 + Street_Name_E911 are the E911 property address (number on 6,394
+  # real-property rows, none '0'; street name, with its suffix, on 7,091, 697 of them without a
+  # number). Zip_Code_E911 is above 0 on only 12 rows and is not mapped.
+  situs_line1: [Street_Number_E911, Street_Name_E911]
+  situs_state: {const: SC}
+value_basis: "No values are mapped: Tot_Assesd_Value (total assessed value), Tot_Agri_Use_Value, Tot_Tax_Cap_Appr and MH_Fair_Mkt_Val are present but the layer has no tax-year or assessment-year field (the app splash says only that assessment information is from the last certified tax roll), so no assessment facts are emitted. Deed fields are not mapped: Deed_Book / Deed_Page sit beside two dates, Instrmnt_Dt_YYYYMMDD (2,581 rows dated 2024 or later) and Deed_Ref_Dt_YYYYMMDD (682), both stored as integers YYYYMMDD (a form the adapter's deed_date does not read), and the layer does not say which of them dates the book and page, so the reference is not written. Consideration__ (price), Prev_Owner / Prev_Deed_Ref (the previous owner and deed; never fetched), Use_Class (blank on all but 1 real-property row), Owner_Occupied, the district, neighbourhood, class, building, acreage and mobile-home columns, the legal description and remarks are not mapped; Creator / Editor / EditName are never fetched."
+terms:
+  url: https://www.arcgis.com/home/item.html?id=1c9d56a2b0ed44d2b0177e90e1c5a164
+  summary: "Barnwell County, South Carolina ArcGIS Online organization (BarnwellCountySC), hosted feature service Parcel_Data_Cama (item 1c9d56a2b0ed44d2b0177e90e1c5a164, snippet 'Output generated from Join Features'), public, query only, free, no login, token or fee. barnwellcountysc.us 'Barnwell County GIS' (/250) links the instant app (41016e97) whose web map (21166e10) shows this layer. No licenseInfo, accessInformation or tags on the item and no description or copyrightText on the layer (read 2026-12-15); the app splash disclaims warranties only (no agree button) and the county site footer is the generic CivicPlus copyright line, with no data-sale, redistribution or bulk-use wording (research notes county_check31.md). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free
