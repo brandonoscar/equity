@@ -45,7 +45,7 @@ AREA_MEASURES: tuple[str, ...] = (
     "safmr_0br", "safmr_1br", "safmr_2br", "safmr_3br", "safmr_4br",
     "eviction_filings",
     "qoz_designated", "qoz_contiguous_tract", "qoz_eligibility_acs_end_year",
-    "qoz_rural_tract",  # V0054
+    "qoz_rural_tract",  # V0055
 )  # fmt: skip
 
 # V0040: environmental sites, site boundaries, wetlands, and the polygon a parcel point lies in.
@@ -439,6 +439,7 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "release_party_in_assignment_chain",
         "lis_pendens_names_prior_holder",
         "release_matches_no_lien",
+        "mortgage_same_day_as_deed_to_borrower",
         "owner_mailing_address_is_situs",
         "parcel_census_tract",
         "nearest_power_plant_km",

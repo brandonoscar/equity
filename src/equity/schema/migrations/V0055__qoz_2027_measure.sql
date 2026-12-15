@@ -4,7 +4,7 @@
 --
 -- DuckDB cannot alter a CHECK constraint: rebuild area_fact with the wider measure list
 -- (columns and every other constraint unchanged from V0040).
-CREATE TABLE area_fact_v54 (
+CREATE TABLE area_fact_v55 (
     row_id             VARCHAR PRIMARY KEY,
     geo_type           VARCHAR NOT NULL CHECK (geo_type IN (
                            'state', 'county', 'tract', 'zcta', 'zip', 'hud_fmr_area')),
@@ -53,6 +53,6 @@ CREATE TABLE area_fact_v54 (
     superseded_at    TIMESTAMPTZ,
     CHECK (superseded_at IS NULL OR superseded_at >= ingested_at)
 );
-INSERT INTO area_fact_v54 SELECT * FROM area_fact;
+INSERT INTO area_fact_v55 SELECT * FROM area_fact;
 DROP TABLE area_fact;
-ALTER TABLE area_fact_v54 RENAME TO area_fact;
+ALTER TABLE area_fact_v55 RENAME TO area_fact;

@@ -19,7 +19,7 @@ stored coordinates. Every column, code and value is defined in `docs/definitions
 | `env_site_boundary` | published NPL site polygon | EPA's site, operable-unit and extent-of-contamination polygons, rings as JSON (WGS84, 6 decimals) with a bounding box; `site_uid` joins `env_site`. Domain key `boundary_uid` = `EPA_ID:OBJECTID` |
 | `wetland_area` | NWI polygon | Cowardin `attribute`, `wetland_type`, `acres`, rings as JSON (WGS84); domain key `wetland_uid` (the layer's GlobalID) |
 | `tract_relationship` | 2020 tract x 2010 tract that share area | the Census Bureau's relationship file, areas in square meters as published |
-| `area_fact` (V0039, extended) | QOZ tract x measure | `qoz_designated`, `qoz_contiguous_tract`, `qoz_eligibility_acs_end_year`, `qoz_rural_tract` (V0054, 2027 list); unit `flag` (0 or 1, checked) |
+| `area_fact` (V0039, extended) | QOZ tract x measure | `qoz_designated`, `qoz_contiguous_tract`, `qoz_eligibility_acs_end_year`, `qoz_rural_tract` (V0055, 2027 list); unit `flag` (0 or 1, checked) |
 | `point_in_env_area` (derived) | parcel point x containing polygon, per layer | rule `env.point_in_polygon` v1 (`equity.env_points`): the even-odd index of `equity.flood_zones`; layers `npl_site_boundary` and `nwi_wetland`; cites the `parcel_geometry` row and the polygon row |
 
 Source kinds `environmental` and `designation` are added to `source.kind`. V0040 rebuilds
@@ -120,7 +120,7 @@ the repo does not have (a plain-Python inverse Albers is possible; not built).
 
 ## Follow-ups
 1. **QOZ 2.0 (the 2027 designations):** loaded as `us.treasury.qoz_2027` (`qoz_designated` and
-   `qoz_rural_tract`, vintage `qoz_2027`, V0054). CDFI also hosts
+   `qoz_rural_tract`, vintage `qoz_2027`, V0055). CDFI also hosts
    `final_oz2_designations.xlsx`; not read.
 2. **NWI code table:** FWS publishes the Cowardin code key; load it so `attribute` decodes
    (system, class, water regime, modifiers) without a hand-written mapping.
