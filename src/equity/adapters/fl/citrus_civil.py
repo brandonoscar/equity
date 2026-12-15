@@ -33,10 +33,19 @@ Release of one defendant: "SATISFACTION OF JUDGMENT AS TO <one defendant> [ONLY]
 judgment_event partial_satisfaction (below); the event has no party column, so which defendant
 it names stays in the docket entry's text (the search index reads it: search.md).
 
-Clock events: a docket entry dated on or after a judgment that records a suggestion of
-bankruptcy, relief from or lifting of a stay, a notice of appeal or a stay of execution is
-a clock_event of each of the case's judgments (config clock_events; requests and denials are
-not events). A bankruptcy notice before the judgment stayed the suit, not the judgment.
+Docket events (config docket_events, read by equity.docket_events; the same table classifies
+the stored entries again in the search index table docket_events):
+
+    clock_event       a docket entry dated on or after a judgment that records a suggestion of
+                      bankruptcy, relief from or lifting of a stay, a notice of appeal, a stay
+                      of execution or an appellate decision (appeal_decided) is a clock_event
+                      of each of the case's judgments (requests and denials are not events). A
+                      bankruptcy notice before the judgment stayed the suit, not the judgment.
+    judgment_event    an enforcement rule with a judgment_event (WRIT OF EXECUTION ISSUED ->
+                      execution_issued), tied like the events below
+    judgment_detail   vacate_motion_on, vacate_result, appeal_filed_on and appeal_result from
+                      the entries tied to the judgment (its case's only judgment entered on or
+                      before the entry); a column no entry states stays NULL
 
 Recorded judgments: a judgment entry with the clerk's Official Records reference is a
 judgment_lien_filing in Citrus County's land records (config or_recorded_filing_kind), with
@@ -63,15 +72,16 @@ judgment_events rules (first match wins, on the upper-cased text without its OR 
     clock_event renewal_motion_filed     COMPLAINT / MOTION / PETITION ... RENEW ... JUDGMENT
     clock_event revival_motion_filed     COMPLAINT / MOTION / PETITION ... REVIVE ... JUDGMENT
 
-Left unmapped (docket_entry only): satisfactions and vacaturs of garnishment judgments and
-writs (the garnishee's judgment, not the debtor's), motions and orders that do not grant
-(MOTION TO VACATE, ORDER ON ... MOTION, ORDER DENYING), orders setting aside a dismissal or a
-clerk's default, ASSIGNMENT OF BID / OF MORTGAGE, attorney and judge "ASSIGNED" lines,
-SATISFACTION OF PARTIAL FINAL JUDGMENT, SATISFACTION AND RELEASE OF LIEN, RE-RECORDED
-foreclosure judgments (a correction, not a renewal). The config lists the texts and counts
-seen. An event is tied to the case's judgment only when the case has exactly one judgment
-entered on or before the entry's date; otherwise one data_issue 'judgment_event_unattached'
-per case lists the entries, and nothing is guessed.
+Left unmapped as judgment_events: satisfactions and vacaturs of garnishment judgments and
+writs (the garnishee's judgment, not the debtor's; docket_events reads them as enforcement
+events: garnishment_satisfied, garnishment_judgment_vacated, execution_satisfied), motions
+and orders that do not grant (MOTION TO VACATE, ORDER ON ... MOTION, ORDER DENYING), orders
+setting aside a dismissal or a clerk's default, ASSIGNMENT OF BID / OF MORTGAGE, attorney and
+judge "ASSIGNED" lines, SATISFACTION OF PARTIAL FINAL JUDGMENT, SATISFACTION AND RELEASE OF
+LIEN, RE-RECORDED foreclosure judgments (a correction, not a renewal). The config lists the
+texts and counts seen. An event is tied to the case's judgment only when the case has exactly
+one judgment entered on or before the entry's date; otherwise one data_issue
+'judgment_event_unattached' per case lists the entries, and nothing is guessed.
 
 The form is a Livewire page: GET it (session cookie + CSRF token + component snapshot),
 then POST the form's update with a call to submitForm; the JSON answer holds the zip,
@@ -104,6 +114,10 @@ from equity.adapters.obligors import AGAINST_DEFENDANTS, obligor_rows
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.state_parcels import normalized_address, parse_full_address
 from equity.config import CONFIG_DIR
+from equity.docket_events import Table as DocketTable
+from equity.docket_events import classify as docket_classify
+from equity.docket_events import clock_of, detail_fields
+from equity.docket_events import parse as parse_docket_events
 from equity.matching.orgs import classify, clean
 from equity.schema.ids import stable_id
 
@@ -135,6 +149,10 @@ REVIVE REVIVING SATISFACTION SET SETTING STAY STAYING STIPULATED STIPULATION SUG
 THE TO UNIFORM VACATE VACATING WITH WRIT
 AFFIRMATIVE COUNTERCLAIM DEFENDANT'S DEFENSES ENTERED NOT POSTED PROOF PUBLICATION RETURN SERVED
 SERVICE UNSERVED
+ALIAS AFFIRMED AFFIRMING APPELLATE BONA DISSOLVE DISSOLVED DISSOLVING DISMISSAL FOUND FUNDS
+GARNISHEE GARNISHEE'S INDEBTED ISSUANCE ISSUED LEVY MANDATE MODIFIED NO NULLA OPINION PAID
+PLURIES PROPERTY RELEASE RETURNED REVERSED SATISFIED SHERIFF SHERIFF'S UNSATISFIED VOLUNTARY
+WITHDRAWAL
 """
 DOCKET_WORDS = frozenset(_DOCKET_VOCABULARY.split())
 _OR_REF = re.compile(r"\(OR\.(\d+)\.(\d+)\.?\s*/\s*(\d+)\)")
@@ -163,8 +181,7 @@ class CitrusConfig:
     not_judgment: re.Pattern[str]
     judgment_types: tuple[tuple[re.Pattern[str], str], ...]
     disposition_judgments: Mapping[str, str]
-    clock_events: tuple[tuple[re.Pattern[str], str], ...]
-    clock_not: re.Pattern[str]
+    docket: DocketTable | None
     or_recorded_filing_kind: str
     party_roles: Mapping[str, str]
     terms: Mapping[str, Any]
@@ -208,10 +225,6 @@ def load_config() -> CitrusConfig:
     kinds = VOCABULARIES[("judgment_lien_filing", "filing_kind")]
     if d["or_recorded_filing_kind"] not in kinds:
         raise ValueError(f"{CONFIG}: or_recorded_filing_kind must be one of {kinds}")
-    bad = sorted(set(map(str, d["clock_events"].values()))
-                 - set(VOCABULARIES[("clock_event", "event")]))  # fmt: skip
-    if bad:
-        raise ValueError(f"{CONFIG}: clock_events names unknown events {bad}")
     bad = sorted(set(map(str, d["court_levels"].values()))
                  - set(VOCABULARIES[("judgment_detail", "court_level")]))  # fmt: skip
     bad += sorted(set(map(str, d["entry_methods"].values()))
@@ -231,8 +244,7 @@ def load_config() -> CitrusConfig:
         not_judgment=re.compile(d["not_judgment"]),
         judgment_types=tuple((re.compile(k), str(v)) for k, v in d["judgment_types"].items()),
         disposition_judgments=dict(d["disposition_judgments"]),
-        clock_events=tuple((re.compile(k), str(v)) for k, v in d["clock_events"].items()),
-        clock_not=re.compile(d["clock_not"]),
+        docket=parse_docket_events(d["docket_events"], CONFIG) if d.get("docket_events") else None,
         or_recorded_filing_kind=str(d["or_recorded_filing_kind"]),
         party_roles=dict(d["party_roles"]),
         terms=dict(d["terms"]),
@@ -292,6 +304,19 @@ def service_facts(rules: ServiceRules | None, entries: Iterable[tuple[date, str]
     return method, served_on, appeared
 
 
+def only_judgment(found: Mapping[str, tuple[date, str, str | None]], on: date) -> str | None:
+    """The key of the case's only judgment entered on or before `on`, else None (none, or
+    several: which one an entry is about is not stated)."""
+    before = [k for k, (entered, _, _) in found.items() if entered <= on]
+    return before[0] if len(before) == 1 else None
+
+
+def tied(found: Mapping[str, tuple[date, str, str | None]], entries: Iterable[tuple[date, str]],
+         key: str) -> list[tuple[date, str]]:  # fmt: skip
+    """The docket entries whose case's only judgment entered on or before them is `key`."""
+    return sorted(e for e in entries if only_judgment(found, e[0]) == key)
+
+
 def defendant_names(cfg: CitrusConfig, party_rows: Iterable[Mapping[str, str]]) -> list[str]:
     """The case's PRIMARY party rows whose Description is a defendant role, one name per
     distinct cleaned name (AKA rows are other names of a party already counted)."""
@@ -311,12 +336,9 @@ def defendants(cfg: CitrusConfig, party_rows: Iterable[Mapping[str, str]]) -> in
 
 # -- parsing helpers -----------------------------------------------------------------------
 def clock_event(cfg: CitrusConfig, text: str) -> str | None:
-    """The clock event a docket entry records (config clock_events), or None: a request or
-    response (clock_not) records none."""
-    t = text.upper()
-    if cfg.clock_not.search(t):
-        return None
-    return next((e for pat, e in cfg.clock_events if pat.search(t)), None)
+    """The clock event a docket entry records (config docket_events: clock, or an appeal
+    decision), or None: a request, response or denial records none."""
+    return clock_of(cfg.docket, text)
 
 
 def iso_date(value: str | None) -> date | None:
@@ -468,8 +490,9 @@ def default_client() -> ExportClient:
 
 class CitrusCivil(Adapter):
     source_id: ClassVar[str] = "fl.citrus.civil"
-    # 2: service and appearance from the docket; 3: judgment_obligor for every defendant
-    adapter_version: ClassVar[str] = "3"
+    # 2: service and appearance from the docket; 3: docket_events (vacate, appeal, writs);
+    # 4: judgment_obligor for every defendant
+    adapter_version: ClassVar[str] = "4"
     access_method: ClassVar[str] = "bulk"
     pii_fields: ClassVar[tuple[str, ...]] = PII_FIELDS
 
@@ -675,8 +698,8 @@ class CitrusCivil(Adapter):
                     **dict(zip(("service_method", "served_on", "defendant_appeared"),
                                service_facts(cfg.service if one_defendant else None,
                                              entries, when), strict=True)),
-                    defendant_represented=None, vacate_motion_on=None, vacate_result=None,
-                    appeal_filed_on=None, appeal_result=None,
+                    defendant_represented=None,
+                    **detail_fields(cfg.docket, tied(found, entries, key), when),
                 )  # fmt: skip
             if jtype in AGAINST_DEFENDANTS:
                 yield from obligor_rows(ctx, f"{uid}:{key}", owing)
@@ -701,15 +724,17 @@ class CitrusCivil(Adapter):
         entries: set[tuple[date, str]],
         found: Mapping[str, tuple[date, str, str | None]],
     ) -> Iterator[NormalizedRow]:
-        """judgment_event / clock_event rows for docket entries the config's rules take, each
-        tied to the case's only judgment entered on or before it; the rest go to one
-        data_issue."""
+        """judgment_event / clock_event rows for docket entries the config's judgment_events
+        rules (or a docket_events rule with a judgment_event) take, each tied to the case's
+        only judgment entered on or before it; the rest go to one data_issue."""
         events: set[tuple[str, str, date]] = set()
         clocks: set[tuple[str, str, date]] = set()
         loose: list[dict[str, str]] = []
         for when, text in sorted(entries):
             rule = judgment_event_of(cfg, text)
-            if rule is None:
+            writ = next((h.judgment_event for h in docket_classify(cfg.docket, text)
+                         if h.judgment_event is not None), None)  # fmt: skip
+            if rule is None and writ is None:
                 continue
             before = sorted(k for k, (entered, _, _) in found.items() if entered <= when)
             if len(before) != 1:
@@ -717,10 +742,12 @@ class CitrusCivil(Adapter):
                               "judgments_before": str(len(before))})  # fmt: skip
                 continue
             judgment_uid = f"{uid}:{before[0]}"
-            if rule.event is not None:
+            if rule is not None and rule.event is not None:
                 events.add((judgment_uid, rule.event, when))
-            if rule.clock is not None:
+            if rule is not None and rule.clock is not None:
                 clocks.add((judgment_uid, rule.clock, when))
+            if writ is not None:
+                events.add((judgment_uid, writ, when))
         for judgment_uid, event, when in sorted(events):
             yield ctx.fact("judgment_event", judgment_uid=judgment_uid, event=event,
                            event_date=when, amount=None)  # fmt: skip

@@ -626,3 +626,50 @@ def test_every_primary_defendant_owes_a_judgment_that_runs_against_the_defendant
     out = _norm(_fetched([CASE], parties, [_docket("2026-06-02", "FINAL JUDGMENT E - RECORDED")]))
     assert [j["judgment_type"] for j in _of(out, "judgment")] == ["other"]
     assert _of(out, "judgment_obligor") == []
+
+
+def test_vacate_and_appeal_fields_from_the_docket() -> None:
+    """judgment_detail's vacate and appeal columns from entries after the case's only
+    judgment; an appellate decision is also the clock event appeal_decided."""
+    dockets = [*DOCKETS[:2],
+               _docket("2026-10-20", "DEFENDANTS MOTION TO VACATE DEFAULT FINAL JUDGMENT"),
+               _docket("2026-11-02", "ORDER DENYING DEFENDANTS MOTION TO VACATE FINAL JUDGMENT"),
+               _docket("2026-11-05", "NOTICE OF APPEAL"),
+               _docket("2026-11-20", "MANDATE - AFFIRMED")]  # fmt: skip
+    out = _norm(_fetched([CASE], PARTIES, dockets))
+    (d,) = _of(out, "judgment_detail")
+    assert (d["vacate_motion_on"], d["vacate_result"], d["appeal_filed_on"],
+            d["appeal_result"]) == (date(2026, 10, 20), "denied", date(2026, 11, 5),
+                                    "affirmed")  # fmt: skip
+    clocks = sorted((c["event"], c["event_date"]) for c in _of(out, "clock_event"))
+    assert clocks == [("appeal_decided", date(2026, 11, 20)),
+                      ("appeal_filed", date(2026, 11, 5))]  # fmt: skip
+    # no vacate or appeal entry: the columns stay NULL (never 'pending')
+    (d0,) = _of(_norm(_fetched([CASE], PARTIES, DOCKETS[:2])), "judgment_detail")
+    assert (d0["vacate_motion_on"], d0["vacate_result"], d0["appeal_filed_on"],
+            d0["appeal_result"]) == (None,) * 4  # fmt: skip
+
+
+def test_a_writ_of_execution_issued_is_a_judgment_event() -> None:
+    dockets = [*DOCKETS[:2],
+               _docket("2026-11-02", "WRIT OF EXECUTION ISSUED"),
+               _docket("2026-11-03", "ALIAS WRIT OF EXECUTION"),  # issue not printed
+               _docket("2026-12-01", "WRIT OF EXECUTION RETURNED UNSATISFIED"),
+               _docket("2026-11-04", "WRIT OF EXECUTION ISSUED", "X9")]  # fmt: skip
+    other = {**CASE, "UniformCaseNumber": "X9", "Disposition": "DISPOSED BY JUDGE"}
+    out = _norm(_fetched([CASE, other], PARTIES, dockets))
+    (j,) = _of(out, "judgment")
+    events = [(e["judgment_uid"], e["event"], e["event_date"]) for e in _of(out, "judgment_event")]
+    assert events == [(j["judgment_uid"], "execution_issued", date(2026, 11, 2))]
+    # the case with no judgment: nothing guessed, the entry is listed in a data_issue
+    (issue,) = _of(out, "data_issue")
+    assert issue["detail"]["case_uid"] == "fl.citrus:X9"
+    assert issue["detail"]["entries"][0]["text"] == "WRIT OF EXECUTION ISSUED"
+
+
+def test_new_docket_words_survive_the_fixture_scrub() -> None:
+    for word in ("ISSUED", "RETURNED", "UNSATISFIED", "NULLA", "BONA", "GARNISHEE", "MANDATE",
+                 "AFFIRMED", "REVERSED", "DISSOLVING"):  # fmt: skip
+        assert word in DOCKET_WORDS
+    assert load_config().docket_keep.search("SHERIFF'S RETURN - NULLA BONA")
+    assert load_config().docket_keep.search("MANDATE")
