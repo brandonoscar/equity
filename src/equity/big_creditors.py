@@ -106,12 +106,21 @@ def build(min_assets: int, fetch: Fetch = _fetch, today: str | None = None) -> d
         banks.append({"cert": b["CERT"], "name": b["NAME"], "assets_thousands": b.get("ASSET"),
                       "keys": sorted(keys - shared - {""}),
                       "shared": sorted(keys & shared)})  # fmt: skip
+    # Only the outside names that can decide a match are kept: those sharing their first
+    # MIN_PREFIX characters with a listed name (the cut-name rule asks whether one begins with
+    # a cut name of at least that length) or written the same as one but for spacing.
+    listed = {k for b in banks for k in b["keys"]}
+    heads = {k[:MIN_PREFIX] for k in listed}
+    unspaced = {k.replace(" ", "") for k in listed}
+    near = {k for k in taken - {""}
+            if (len(k) >= MIN_PREFIX and k[:MIN_PREFIX] in heads)
+            or k.replace(" ", "") in unspaced}  # fmt: skip
     return {
         "as_of": today or datetime.now(UTC).date().isoformat(),
         "source": API,
         "min_assets_thousands": min_assets,
         "banks": banks,
-        "outside": sorted(taken - {""}),
+        "outside": sorted(near),
     }
 
 
