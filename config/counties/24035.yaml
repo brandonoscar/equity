@@ -1,0 +1,44 @@
+source_id: md.queen_annes.parcels
+state: MD
+# Queen Anne's County (MD) parcel polygons carrying SDAT real property fields: layer 3
+# 'Parcels' of the QAC_PUBLIC/QAC_Basemap map service on the county's own ArcGIS Server
+# (gis.qac.org), used by the county Property Viewer (gis.qac.org/propertyviewer) that
+# qac.org/912/GIS-Data-Download links. 28,030 rows on 2026-12-15, OWNNAME1 filled on 27,795;
+# TRADATE (the last transfer) runs into 2026 (5,343 owner rows dated 2024-2026): owner names,
+# owner mailing address, land use and zoning. md.statewide.parcels has no owner names; ACCTID
+# is the same SDAT account id ('18' Queen Anne's + district + account).
+# Only owner rows with an SDAT account are read (the filter): 9 owner rows carry the
+# placeholder ACCTID 'HOLE'. 27,786 rows pass on 2026-12-15, one per ACCTID. 235 of them are
+# county-edited polygons (ChangeDate set, 234 in 2026) with an owner name but no SDAT
+# attributes yet (no mailing address, land use or assessment date).
+layer_url: https://gis.qac.org/arcgis/rest/services/QAC_PUBLIC/QAC_Basemap/MapServer/3
+order_by: OBJECTID
+page_size: 2000          # maxRecordCount 2500; supportsPagination true
+min_interval_s: 3.1      # county server: at least 3.1 s between requests
+county: {constant: "035"}
+filter: "OWNNAME1 IS NOT NULL AND OWNNAME1 <> '' AND OWNNAME1 <> ' ' AND ACCTID LIKE '18%'"
+fields:
+  parcel_id: ACCTID      # 10 digits: SDAT county 18 + district + account
+  # OWNNAME1 is the first SDAT owner line (no care-of or ATTN in it on any owner row), kept
+  # as published (the fields are space-padded; the adapter trims them).
+  owner1: OWNNAME1
+  # OWNNAME2 (filled on 14,848 owner rows) is not mapped as owner2: 23 are care-of lines (22
+  # start with 'C/O'), and elsewhere it is a co-owner or the continuation of OWNNAME1, which
+  # the adapter cannot tell apart row by row.
+  # OWNADD1 / OWNADD2 are the owner's mailing lines (OWNADD1 on 27,533 owner rows, 424 with a
+  # care-of or ATTN part, kept as published; OWNADD2 on 2,023). OWNCITY / OWNSTATE / OWNERZIP
+  # (5 digits) on 27,551 owner rows; OWNZIP2 (the ZIP+4 add-on) is not needed.
+  mail_line1: OWNADD1
+  mail_line2: OWNADD2
+  mail_city: OWNCITY
+  mail_state: OWNSTATE
+  mail_zip: OWNERZIP
+  land_use_code: LU      # SDAT land use: 'R', 'A', 'U', 'C', 'CC', 'E', 'CR', 'EC', 'M' ... (DESCLU holds the same codes)
+  zoning: ZONING         # 'AG', 'NC-20', 'NC-1', 'NC-15', 'SMPD', 'CS', 'UR', 'R-2' ... (blank on 979 owner rows)
+value_basis: "NFMLNDVL / NFMIMPVL / NFMTTLVL (SDAT new full market values) are present but the only date beside them is LASTASSD, the reassessment cycle date written MMYYYY ('012024', '012025', '012026'), not a tax year, so no values or tax_year are mapped and no assessment facts are emitted (as in md.wicomico.parcels). OOI (owner-occupancy code: 'H' 17,009, 'N' 9,474, 'D' 1,066 owner rows) and HOMQLDAT are not mapped since there is no assessment row to carry them. The premises address is not mapped: PREMSNUM is the placeholder '0' on 2,986 owner rows (2,962 with a street name), ADDRESS starts with '0 ' on 2,934 and STRTNUM is '0' on 504, which would put a false house number on the line (as in md.washington.parcels). Deed fields are not mapped: DR1LIBER / DR1FOLIO sit beside TRADATE, the last transfer date as text MMDDYYYY, which is not a form the adapter's deed_date reads, so the reference cannot be dated as one recorded deed. GRNTNAM1 (the grantor, i.e. the previous owner) and its GR1* deed fields, NAMEKEY, TRANSNO1, CONVEY1, CONSIDR1 / MORTGAG1 (amounts), the legal, subdivision, plat, structure, census and preservation fields, and SDATWEBADR (SDAT link) are not mapped; ChangeUser (an editor username) is never fetched. The layer has no taxpayer or payer field."
+terms:
+  url: https://gis.qac.org/arcgis/rest/services/QAC_PUBLIC/QAC_Basemap/MapServer
+  summary: "Queen Anne's County, Maryland GIS map service QAC_PUBLIC/QAC_Basemap on the county's own ArcGIS Server (gis.qac.org), public MapServer, query only, free, no login, token or fee; it feeds the county Property Viewer (Geocortex, gis.qac.org/propertyviewer) that qac.org/912/GIS-Data-Download links. The service copyrightText is 'Queen Anne's County GIS' (a credit line, not a licence), and the county's ArcGIS Online items carry a disclaimer-only licence (made available as a public service, created for internal use by county staff, for reference purposes only, provided as-is; read 2026-12-15) with no copying, redistribution, mailing-list or data-sale clause. The separate GIS data download page asks for an 'Accept' to a warranty disclaimer before file downloads; this REST layer and the viewer are not behind it (research notes county_check38.md, entry 24035). gis.qac.org/robots.txt answers 404 (no rules; 2026-12-15) and has no /llms.txt; qac.org/robots.txt allows the GIS data page (research pass)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

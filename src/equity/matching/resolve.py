@@ -2632,7 +2632,8 @@ STATES: dict[str, dict[str, Any]] = {
                     "md.st_marys.tax_sale"], "courts": FEDERAL_COURTS,
                     "owners": ["md.anne_arundel.parcels", "md.baltimore_county.parcels",
                                "md.charles.parcels", "md.montgomery.parcels", "md.st_marys.parcels",
-                               "md.washington.parcels", "md.wicomico.parcels"],
+                               "md.washington.parcels", "md.wicomico.parcels", "md.cecil.parcels",
+                               "md.queen_annes.parcels"],
                    "parcel_on_lien": True},
     # NJ wage-theft lists name employers; Monmouth's parcel layer names owners (SR-1A is blank).
     # Hawaii: statewide parcels plus Honolulu's owner tables; no state debt list is loaded,

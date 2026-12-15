@@ -1,0 +1,281 @@
+{
+ "attributes": [
+  {
+   "ACCTID": "0801001817",
+   "DESCLU": "Agricultural",
+   "OBJECTID": 1,
+   "OWNADD1": "TESTOWNER 1DA94A",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 4F0964",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000020",
+   "DESCLU": "Commercial",
+   "OBJECTID": 2,
+   "OWNADD1": "TESTOWNER 396619",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER FFA92E LLC",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000039",
+   "DESCLU": "Commercial Residential",
+   "OBJECTID": 3,
+   "OWNADD1": "TESTOWNER 9C4B05",
+   "OWNADD2": null,
+   "OWNCITY": "WORTON",
+   "OWNERZIP": "21678",
+   "OWNNAME1": "TESTOWNER ED68DE",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000047",
+   "DESCLU": "Commercial Residential",
+   "OBJECTID": 4,
+   "OWNADD1": "TESTOWNER 9C4B05",
+   "OWNADD2": null,
+   "OWNCITY": "WORTON",
+   "OWNERZIP": "21678",
+   "OWNNAME1": "TESTOWNER ED68DE",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000055",
+   "DESCLU": "Residential",
+   "OBJECTID": 5,
+   "OWNADD1": "TESTOWNER 1B8907",
+   "OWNADD2": null,
+   "OWNCITY": "EARLEVILLE",
+   "OWNERZIP": "21919",
+   "OWNNAME1": "TESTOWNER 41CF51",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000071",
+   "DESCLU": "Residential",
+   "OBJECTID": 7,
+   "OWNADD1": "TESTOWNER CC5D14",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER AE59C6",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000098",
+   "DESCLU": "Residential",
+   "OBJECTID": 8,
+   "OWNADD1": "TESTOWNER 6B5B50",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER AF0281",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000101",
+   "DESCLU": "Residential",
+   "OBJECTID": 9,
+   "OWNADD1": "TESTOWNER 7C3E1C",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 9BDEE8",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000128",
+   "DESCLU": "Commercial",
+   "OBJECTID": 10,
+   "OWNADD1": "TESTOWNER 396619",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER FFA92E LLC",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000179",
+   "DESCLU": "Residential",
+   "OBJECTID": 13,
+   "OWNADD1": "TESTOWNER C5CE33",
+   "OWNADD2": null,
+   "OWNCITY": "EARLEVILLE",
+   "OWNERZIP": "21919",
+   "OWNNAME1": "TESTOWNER 23F991 LLC",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000195",
+   "DESCLU": "Residential",
+   "OBJECTID": 14,
+   "OWNADD1": "TESTOWNER DDAFBB",
+   "OWNADD2": null,
+   "OWNCITY": "GOLTS",
+   "OWNERZIP": "21637",
+   "OWNNAME1": "TESTOWNER DAB7EE LLC",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000209",
+   "DESCLU": "Residential",
+   "OBJECTID": 15,
+   "OWNADD1": "TESTOWNER 81DD60",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 51037E",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000217",
+   "DESCLU": "Residential",
+   "OBJECTID": 16,
+   "OWNADD1": "TESTOWNER 2FF919",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 0B97BD",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000241",
+   "DESCLU": "Residential",
+   "OBJECTID": 18,
+   "OWNADD1": "TESTOWNER BC978D",
+   "OWNADD2": "TESTOWNER E2CABC",
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER B06D17",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000276",
+   "DESCLU": "Residential",
+   "OBJECTID": 20,
+   "OWNADD1": "TESTOWNER 749D2F",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER C4B268",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000284",
+   "DESCLU": "Residential",
+   "OBJECTID": 21,
+   "OWNADD1": "TESTOWNER 69CBC5",
+   "OWNADD2": "TESTOWNER B6B289",
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 361962",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000357",
+   "DESCLU": "Residential",
+   "OBJECTID": 26,
+   "OWNADD1": "TESTOWNER 99AC96",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 693E83",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000365",
+   "DESCLU": "Exempt",
+   "OBJECTID": 27,
+   "OWNADD1": "TESTOWNER 27F9FB",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER F56735",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000373",
+   "DESCLU": "Residential",
+   "OBJECTID": 28,
+   "OWNADD1": "TESTOWNER 712491",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 8F81E0",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000462",
+   "DESCLU": "Residential",
+   "OBJECTID": 31,
+   "OWNADD1": "TESTOWNER 94D697",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER D88198",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000624",
+   "DESCLU": "Residential",
+   "OBJECTID": 35,
+   "OWNADD1": "TESTOWNER 2CA605",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 59515A",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000632",
+   "DESCLU": "Commercial",
+   "OBJECTID": 36,
+   "OWNADD1": "TESTOWNER 2CA605",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 59515A",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000640",
+   "DESCLU": "Residential",
+   "OBJECTID": 37,
+   "OWNADD1": "TESTOWNER 2CA605",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 59515A",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000659",
+   "DESCLU": "Residential",
+   "OBJECTID": 38,
+   "OWNADD1": "TESTOWNER 2CA605",
+   "OWNADD2": null,
+   "OWNCITY": "CECILTON",
+   "OWNERZIP": "21913",
+   "OWNNAME1": "TESTOWNER 59515A",
+   "OWNSTATE": "MD"
+  },
+  {
+   "ACCTID": "0801000675",
+   "DESCLU": "Residential",
+   "OBJECTID": 39,
+   "OWNADD1": "TESTOWNER 46F5D5",
+   "OWNADD2": null,
+   "OWNCITY": "DARCY",
+   "OWNERZIP": null,
+   "OWNNAME1": "TESTOWNER 9F85D7",
+   "OWNSTATE": "BC"
+  }
+ ],
+ "layer": "https://cecilmaps.org/arcgis/rest/services/ConsolidatedWebService/MapServer/60",
+ "where": "(OWNNAME1 IS NOT NULL AND OWNNAME1 <> '' AND OWNNAME1 <> ' ' AND ACCTID LIKE '08%') AND (1=1)"
+}
