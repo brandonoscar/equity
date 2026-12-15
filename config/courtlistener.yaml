@@ -17,8 +17,14 @@ limits:
 entry_kinds:
   - kind: satisfaction
     pattern: '\bsatisf(?:action|ied)\b'
+  # A judgment by its own heading ("CLERK'S JUDGMENT ...") wins over what its body goes on to
+  # mention (post-judgment interest, a writ, a motion), so it is tried right after satisfaction;
+  # it reads only the entry's own description.
+  - kind: judgment
+    entry_only: true  # a motion's attachment may be titled "Default Judgment"
+    pattern: '^\W*(?:(?:amended|final|default|clerk.?s|consent|summary|partial|agreed)\s+)*judgment\b(?!\s+(?:debtor|creditor)s?\b)'
   - kind: assignment
-    pattern: '\bassignment\b|\bassignee\b|\bsubstitut(?:e|ion|ing) (?:of )?(?:the )?(?:party|plaintiff|judgment creditor)'
+    pattern: '\bassignment of (?:the |this |said )?(?:judgment|claim|debt|interest|rights?)\b|\bassign(?:ed|s|ing) (?:the |its |all |said )?(?:(?:right, title and )?interest|judgment|claim|rights?)\b|\bassignee\b|\bsubstitut(?:e|ion|ing) (?:of )?(?:the )?(?:party|plaintiff|judgment creditor)'
   - kind: bankruptcy
     pattern: '\bbankruptcy\b|\bautomatic stay\b'
   - kind: registration

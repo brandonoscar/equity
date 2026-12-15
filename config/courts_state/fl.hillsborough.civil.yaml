@@ -33,3 +33,18 @@ filing_party_roles:
   Defendant: defendant
   Petitioner: plaintiff
   Respondent: defendant
+# Docket events (src/equity/docket_events.py; docs/definitions.md "Docket events") for the
+# garnishment file's docket entries: each is a date column of the weekly file written as the
+# text above ("WRIT OF GARNISHMENT ISSUED: <garnishee>"), so the table maps those texts.
+# The file has no judgment rows, so these stay in the search index table docket_events (no
+# judgment_event: the writ is one of garnishment, not of execution).
+# Left out: RETURN OF NON-SERVICE (the column does not say whose service: the writ's on the
+# garnishee or the suit's on the defendant).
+docket_events:
+  source_ids: [fl.hillsborough.garnishment]
+  enforcement:
+    rules:
+      - pattern: "^WRIT OF GARNISHMENT FILED\\b"
+        event: garnishment_writ_filed
+      - pattern: "^WRIT OF GARNISHMENT ISSUED\\b"
+        event: garnishment_writ_issued
