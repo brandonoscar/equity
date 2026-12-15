@@ -1,0 +1,59 @@
+# People who run a debtor company and own parcels in their own name (docs/definitions.md
+# "Searches"): a company debtor linked to its registry entity (debtor_companies, link_rules
+# and decisions settings; an ambiguous name, one that names several entities, only with
+# include_ambiguous), a role holder of that entity in roles (registered agent, member,
+# manager, officer, director by default), and the parcels that role holder owns: the run's
+# officer_owner link (same person name, filing address = the owner's mailing or property
+# address, or its building) and the owner's owns edge (graph_edges). Hub agents are left out:
+# a role holder whose name is the registered agent of more than max_agent_entities entities
+# in the run's registries (agent_entities, a count by name key) is a commercial agent
+# service or a law firm, not the debtor's insider. The company's debt is not the role
+# holder's: every row is a lead (a nominee owner, a personal guarantee, a transfer to check).
+name: registered_agent_owns_parcels
+description: Registered agents and officers of debtor companies who own parcels, hub agents left out
+requires: [debtor_companies, company_people, graph_edges, claims]
+params:
+  roles: [registered_agent, member, manager, officer, director]
+  link_rules: [org_name_registry, org_name_registry_loose]
+  decisions: [auto]
+  include_ambiguous: false
+  max_agent_entities: 10
+sql: |
+  WITH dc AS (
+      SELECT DISTINCT debtor_party_id, debtor_name, sos_id, business_name, ambiguous
+      FROM debtor_companies
+      WHERE list_contains($link_rules, rule_id) AND list_contains($decisions, decision)
+        AND ($include_ambiguous OR NOT ambiguous)
+  ), holder AS (
+      SELECT sos_id, party_id AS officer_party_id, any_value(name) AS officer_name,
+             any_value(name_key) AS name_key,
+             list(DISTINCT role ORDER BY role) AS roles
+      FROM company_people WHERE list_contains($roles, role)
+      GROUP BY sos_id, party_id
+  ), agent_load AS (
+      SELECT name_key, count(DISTINCT sos_id) AS agent_entities FROM company_people
+      WHERE role = 'registered_agent' AND name_key IS NOT NULL GROUP BY name_key
+  ), owns AS (
+      SELECT substr(o.src, 9) AS officer_party_id, substr(o.dst, 7) AS owner_party_id,
+             substr(p.dst, 8) AS parcel_uid
+      FROM graph_edges o
+      JOIN graph_edges p ON p.src = o.dst AND p.link = 'owns' AND starts_with(p.dst, 'parcel:')
+      WHERE o.link = 'officer_owner' AND starts_with(o.src, 'officer:')
+  ), own AS (
+      SELECT party_id, count(*) AS open_claims, sum(amount) AS open_amount
+      FROM (SELECT unnest(debtor_party_ids) AS party_id, amount
+            FROM claims WHERE is_claim AND NOT released)
+      GROUP BY party_id
+  )
+  SELECT dc.debtor_party_id, dc.debtor_name, dc.sos_id, dc.business_name, dc.ambiguous,
+         h.officer_party_id, h.officer_name, h.roles,
+         coalesce(g.agent_entities, 0) AS agent_entities, w.owner_party_id, w.parcel_uid,
+         coalesce(o.open_claims, 0) AS debtor_open_claims,
+         CAST(o.open_amount AS DOUBLE) AS debtor_open_amount
+  FROM dc JOIN holder h USING (sos_id)
+  JOIN owns w ON w.officer_party_id = h.officer_party_id
+  LEFT JOIN agent_load g ON g.name_key = h.name_key
+  LEFT JOIN own o ON o.party_id = dc.debtor_party_id
+  WHERE coalesce(g.agent_entities, 0) <= $max_agent_entities
+  ORDER BY o.open_amount DESC NULLS LAST, dc.debtor_party_id, dc.sos_id, h.officer_party_id,
+           w.parcel_uid, w.owner_party_id
