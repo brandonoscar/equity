@@ -525,7 +525,50 @@ previous grantee printed `TESTOWNER ALPHA AND BETA` as one party have different 
 
 | Column | Definition |
 |---|---|
-| `instrument_case.*` | derived (rule `case_link.exact_case_number` v1, `equity.case_links`): a recorded judgment (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed) matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded judgment with no link is not evidence that it has no case |
+| `instrument_case.*` | derived (rule `case_link.exact_case_number` v3, `equity.case_links`): a recorded document of the recorder read by the rule (an instrument whose `doc_type_raw` `config/judgment_filings.yaml` lists for its recorder: a recorded judgment, or a judgment's renewal, revival or assignment; or one of doc_type `LIS_PENDENS` (v2), `RELEASE`, `PARTIAL_RELEASE`, `ASSIGNMENT`, `EXTENSION` (v3)) whose index text (`legal_desc_raw`, upper-cased, spaces collapsed), or one of its ` \| `-separated lines (v3), matches the recorder's `pattern` in `config/case_links.yaml` whole, giving a case number in the court's form (`case_number_norm`), linked to each current `court_case` of a listed court of the county with exactly that `case_number_norm` and `filed_on` on or before `recorded_on` (or unknown). Where the recorder's spec has a `court_suffix` (v3; Hernando: the court's trailing division code `AXMX`, which the index never prints) that trailing code is removed from the court's `case_number_norm` before comparing, and `case_number_norm` here is the number without it. `case_number_text` is the index text read. Both rows are cited (`instrument_row_id`, `case_row_id`); no name, amount or party is compared. A recorded document with no link is not evidence that it has no case. `python -m equity.case_links numbers` lists every number read, linked or not |
+| `judgment_lien_filing` (land records, `equity.judgment_filings` v2) | a recorded judgment (a recording kind: `docketed`, `certified_copy`, `abstract`, `certificate`, `transcript`, `foreign_registration`) is a filing of itself (`judgment_uid` = `instrument_uid`). A renewal, revival or assignment of a judgment (v2: a code the recorder's published doc-type list names as one of a judgment) is a filing of the judgment it cites only: the recorded judgment its own `instrument_ref` names (`extends` for renewal and revival, `assigns` for assignment), `judgment_uid` = that cited record and `instrument_uid` = the renewal or assignment; one that cites nothing gives no row |
+
+### Court record beside land record (`rule_output`, `equity.court_land`; V0007 table)
+Rows of the generic `rule_output` table (`subject_kind` judgment, `subject_id` the court
+judgment_uid, `result` JSON, `citations` JSON list of `table:id` refs), written to
+`data/lake/<court source>/rule_output/court_land.parquet`. `run_id` is
+`<rule_id>@<version>:<computed on>`. Which recorded documents are a court judgment's:
+its **recorded judgments** are the judgment row's `lien_instrument_uid`, its land-records
+`judgment_lien_filing` rows of a recording kind (with an `instrument_uid`) and, when it is the
+only judgment of its case, the recorded judgments whose printed case number links them to the
+case (`instrument_case`); a **recorded satisfaction** is a dated recorded document that
+releases, satisfies or vacates one of those (`equity.matching.claim_events`, basis recorded:
+`instrument_ref` releases, an index-text citation, a land satisfaction / release / vacated
+filing), a land satisfaction or release filing of the judgment itself, or (only judgment of the
+case) a `RELEASE` linked to the case by case number; a **recorded renewal** is a land renewal or
+revival filing of the judgment or of one of its recorded judgments, or (only judgment of the
+case) an `EXTENSION` linked to the case by case number. A **court satisfaction** is a dated
+`judgment_event` `satisfied` or court `judgment_lien_filing` `satisfaction`; a **court
+renewal** a dated `judgment_event` `renewed` / `revived`, `clock_event` `renewal_granted` /
+`revived`, or court `judgment_lien_filing` `renewal` / `revival`.
+
+| Rule | Subject | Result | Definition |
+|---|---|---|---|
+| `court_land.satisfaction_dates` v1 | judgment | dates, counts, uids | written when the judgment has a recorded satisfaction, or has a court satisfaction and at least one recorded judgment. `court_satisfied_on` and `land_satisfied_on`: the earliest of each side, empty when that side has none loaded; `land_minus_court_days` when both; `court_satisfactions`, `land_satisfactions` (counts), `land_instrument_uids`, `recorded_judgment_uids`; `court_source_satisfied_events`: how many `satisfied` events the judgment's court source holds in all (0: that source loads no satisfactions, so an empty court date says nothing about the court). No word says which side is right or whether the gap matters: a saved search compares the dates |
+| `court_land.renewal_pair` v1 | judgment | dates | one row per court renewal and recorded renewal of the same judgment: `court_event`, `court_on`, `land_instrument_uid`, `land_on`, `land_minus_court_days`, `land_link` (`judgment_lien_filing` or `instrument_case`: how the document is the judgment's) |
+
+### Tax list row ↔ recorded instrument (`rule_output`, `equity.tax_list_links`; V0007 table)
+Rule `tax_list_link.name_amount_date` v1 (`config/tax_list_links.yaml`), written to
+`data/lake/<list source>/rule_output/tax_list_links.parquet`, `subject_kind` instrument,
+`subject_id` the list row's instrument_uid, citations both instruments and both debtor parties.
+A list row (a current instrument of a listed tax-warrant or top-delinquent list with a
+five-digit county, an amount above zero and a date) links to a current recorded instrument of
+one of the list's recorder sources, of a listed doc_type, in the same county, when a debtor of
+each has the same name key (upper-cased, punctuation as spaces, the filler words and suffixes of
+`equity.tax_list_links.STOP` removed, repeats dropped, words sorted; two or more words), the
+same generational suffixes (none on both counts as the same), `principal_amount` equal to the
+cent, and the list's date rule: `same_day` (recording date = the list's filing date) or
+`on_or_before` (recording date on or before a list that prints only an as-of date). `result`:
+`recorder_instrument_uid`, `recorder_source_id`, `county_fips`, `name_key`, `amount`,
+`list_date`, `recorded_on`, `date_rule`, `candidates` (how many recorded instruments link to
+the list row: more than one is stated, never resolved). No fuzzy or partial name is compared;
+a list row with no link may be recorded under another name or amount, or where no index with
+amounts is loaded.
 
 ### Parcel facts (search index `parcel_facts`)
 Stored by `compact` for every parcel in the index (view `v_parcel_facts`), shown by `--parcel`
