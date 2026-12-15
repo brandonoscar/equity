@@ -189,6 +189,18 @@ def check(con: duckdb.DuckDBPyConnection, e: dict[str, Any], cfg: Path,
             if not _same(got, want):
                 out.append(f"parcel {x['parcel']}.{path}: got {got!r}, want {want!r}")
         return out
+    if kind == "show":  # one party's record (search --show), fields by dotted path
+        e = search.show(con, x["ref"])
+        if e is None:
+            return [f"show {x['ref']}: not found"]
+        out = []
+        for path, want in x.get("fields", {}).items():
+            got: Any = asdict(e)
+            for part in path.split("."):
+                got = got.get(part) if isinstance(got, dict) else None
+            if not _same(got, want):
+                out.append(f"show {x['ref']}.{path}: got {got!r}, want {want!r}")
+        return out
     if kind == "chain":  # the deed chain (equity.chain_of_title) through --parcel and the report
         return _check_chain(con, x)
     if kind == "name_flag":
