@@ -56,3 +56,13 @@ Each is a `TODO(Brandon)` in the config or a source held out of the build.
   reCAPTCHA off on 2026-12-11. robots.txt is 404. The generic BrowserView adapter
   (`src/equity/adapters/newvision_browserview.py`) raises on these flags, so a Bergen config
   would refuse every run until the county turns them off.
+- **Bay and St. Johns FL LandmarkWeb** (`records2.baycoclerk.com/Recording`,
+  `apps.stjohnsclerk.com/Landmark`): not built. Both disclaimers are warranty and liability text
+  only, and neither robots.txt bars the search (Bay 404; St. Johns' redirects to the clerk site,
+  which disallows WordPress admin and a bot-trap path). But the record-date search page, read
+  2026-12-15 after the disclaimer, loads reCAPTCHA: Bay `ReCaptchaSiteKeyV3Active = 'True'` with
+  `api.js?render=<key>`, St. Johns a reCAPTCHA v2 widget with a real `data-sitekey` on every
+  search form (as `src/equity/adapters/landmarkweb.py` recorded on 2026-12-11).
+- **Pecos and Upshur TX Tyler Self-Service**: not built. Their disclaimer pages now load
+  reCAPTCHA (`recaptcha/api.js`, a `g-recaptcha` widget and `data-sitekey`, read 2026-12-15); the
+  sweep listed both among the no-CAPTCHA Tyler hosts.
