@@ -1,0 +1,67 @@
+source_id: tx.matagorda.excess_proceeds
+state: TX
+county_fips: "48321"   # Matagorda County
+# Matagorda County District Clerk 'Excess Tax Proceeds' list (PDF, 'November 2026', 10 pages
+# and 108 rows on 2026-12-15): money left over after a sheriff's sale of property under a tax
+# judgment and held in the court's registry for the former owner and other claimants until
+# the court orders it paid out (Tax Code 34.03-34.04): cause number ('T16,945'; one row prints
+# 'T17.330', kept as printed), style ('Matagorda County v. OWNER, et al'), source of the sale
+# (MCSO, the sheriff, on every row), excess from the sale, sale date, the date the payment was
+# recorded and the date notice was mailed; a partial payout is noted under the excess
+# ('Withdrawal on 12/16/24 of $1,301.39', 'Balance - $13,013.92'). The page is printed
+# sideways (read rotated) and a run can cross columns, so fields are read by pattern from each
+# row's text: the excess is the first dollar figure, the amount held the balance after a
+# withdrawal when one is noted (else the excess), and the three dates follow the excess
+# (M/D/YY, newer rows M/D/YYYY; 2 of 108 rows print no sale date and one only its month,
+# '09/2026', read as none). The style wraps onto up to three more lines, read from the left
+# of the page. SURPLUS FUNDS: no doc type holds money owed back to an owner, so each row is
+# OTHER (amount = the amount held); the style's defendant is named with role 'other' (a
+# possible claimant, not a debtor). Dated by the payment recorded date, printed on every row.
+# No parcel is printed. A new file each month ('Excess Proceeds List - November 2026.pdf'),
+# listed on the District Clerk's page in no date order, so the latest month's link is taken.
+api: pdf
+url: https://www.matagordatx.gov/upload/page/0086/Excess%20Proceeds%20List%20-%20November%202026.pdf
+link_from:
+  page: https://www.matagordatx.gov/page/District.Clerk
+  pattern: 'Excess Proceeds List - ([A-Z][a-z]+ [0-9]{4})\.pdf$'
+  pick: latest
+header: Cause
+pdf_blocks:
+  rotate: true
+  start: '^T[0-9]{2}[,.][0-9]{3}'
+  # page footers ('Page 2 of 10', 'November 2026'), the repeated column heads, and the clerk's
+  # letterhead on page 1 (stored last in the file, so it would join the last row): her name and
+  # the title in capitals, 'Matagorda County District Clerk' and the office address. Styles are
+  # printed in mixed case.
+  drop: '^Page [0-9]+ of [0-9]+$|^[A-Z][a-z]+ [0-9]{4}$|^CauseStyle of Case|^NumberFunds from|^SaleRecorded$|^[A-Z][A-Z.]*(?: [A-Z][A-Z.]*)+$|District Clerk$|, Texas [0-9]{5}$'
+  line_sep: ' // '
+  regions:
+    left: [0, 400]
+  fields:
+    cause_number: '^(T[0-9]{2}[,.][0-9]{3})'
+    style: {region: left, pattern: '^T[0-9]{2}[,.][0-9]{3}(.+?)(?:MCSO\$\S*)?(?: // (.+?))?(?: // (.+?))?(?: // (.+?))?$'}
+    excess_funds: '^[^$]*(\$[0-9,]+\.[0-9]{2})'
+    amount_held: '^(?!.*Balance)[^$]*(\$[0-9,]+\.[0-9]{2})|Balance[\s/-]*(\$[0-9,]+\.[0-9]{2})'
+    sale_date: '^[^$]*\$[0-9,]+\.[0-9]{2}([0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2}))(?:[0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2})){2}(?![0-9])'
+    payment_recorded: '^[^$]*\$[0-9,]+\.[0-9]{2}(?:[0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2}))?([0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2}))(?:[0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2}))(?![0-9])'
+    notice_mailed: '^[^$]*\$[0-9,]+\.[0-9]{2}(?:[0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2})){1,2}([0-9]{1,2}/(?:[0-9]{1,2}/)?(?:[0-9]{4}|[0-9]{2}))(?![0-9])'
+  require: [cause_number, style, excess_funds, amount_held, payment_recorded]
+us_short_dates: [sale_date, payment_recorded, notice_mailed]
+date_field: payment_recorded
+uid: [cause_number, payment_recorded, excess_funds]
+doc_type: OTHER
+doc_type_raw: Matagorda County District Clerk tax sale excess proceeds
+amount: amount_held
+caption_field: style
+# Each row is also a forced_sale (sheriff's tax sale, excess in the court registry).
+surplus: {sale_type: tax_deed, holder: court_registry}
+parties:
+  - {role: other, name: caption_defendant}
+  - {role: other, const: Matagorda County District Clerk, person_names: false}
+extra_pii: [style, caption_plaintiff, caption_defendant]
+terms:
+  url: https://www.matagordatx.gov/page/District.Clerk
+  summary: "Matagorda County TX District Clerk public PDFs, one a month, linked under 'Excess Proceeds' on the District Clerk's page on matagordatx.gov, free, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file (read 2026-12-15). matagordatx.gov/robots.txt answers 404, which means no rules (docs/ops/robots_policy.md)."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

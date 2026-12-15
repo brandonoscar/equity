@@ -1359,6 +1359,7 @@ def judgments(
         batch = add_clock([r for r in (dict(zip(cols, row, strict=True)) for row in rows)
                            if not suppressed(r["debtor_name"], keys)], as_of)  # fmt: skip
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
+        flag_creditor_is_debtor(con, batch)
         out += [r for r in add_collect_grade(con, batch)
                 if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
     return label_amounts(out[:limit])
@@ -1429,6 +1430,23 @@ def judgment_totals(con: duckdb.DuckDBPyConnection,
             "claims_with_amount": len(claims) - unknown, "amount_total": total,
             "claims_amount_unknown": unknown, "amount_basis": dict(sorted(basis.items())),
             "merged": sorted(ref for ref in by_ref if root(ref) != ref)}  # fmt: skip
+
+
+def flag_creditor_is_debtor(con: duckdb.DuckDBPyConnection, rows: list[dict[str, Any]]) -> None:
+    """Flag a record whose creditor and debtor cannot be told apart: one of its creditors has
+    the debtor's name key (two or more words; the matcher's name_key). Flagged, never dropped
+    and never resolved by guessing which side is which (the buyer's answers Q20)."""
+    names = {str(n) for r in rows for n in [r.get("debtor_name"), *(r.get("creditors") or [])]
+             if n}  # fmt: skip
+    keys = dict(con.execute("SELECT n, name_key(n) FROM unnest(?::VARCHAR[]) t(n)",
+                            [sorted(names)]).fetchall()) if names else {}  # fmt: skip
+    for r in rows:
+        own = keys.get(str(r.get("debtor_name") or ""))
+        r["creditor_is_debtor"] = (
+            bool(own)
+            and len(str(own).split()) >= 2
+            and any(keys.get(str(c)) == own for c in r.get("creditors") or [])
+        )
 
 
 def _not_live(r: dict[str, Any]) -> bool:

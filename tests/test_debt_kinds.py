@@ -24,7 +24,7 @@ def test_every_kind_has_its_attributes() -> None:
     assert attrs["court_judgment"] == {"legal_form": "court_judgment", "creditor": "any",
                                        "attaches_to": "person"}  # fmt: skip
     assert attrs["tax_delinquency"]["legal_form"] == "compiled_list"
-    assert restricted == frozenset({"child_support_warrant"})
+    assert restricted == frozenset({"child_support_warrant", "medical_lien"})
 
 
 def test_kind_attributes_reject_gaps(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
