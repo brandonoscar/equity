@@ -560,6 +560,12 @@ def test_claim_package(tmp_path: Path) -> None:
         {"instrument_uid": "a9", "party_id": "c2", "role": "assignee"},
     ]
     liens["instrument_ref"].append({"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"})
+    # the debtor deeds 39001-0001 away after the judgment (2025-03-01): m1 ($50,000) is open
+    # then, m2 is recorded later, the 2025 appraisal is $200,000
+    liens["instrument"].append({"instrument_uid": "k9", "doc_type": "DEED",
+                                "recorded_on": "2025-03-01", "consideration": 10})  # fmt: skip
+    liens["instrument_party"].append({"instrument_uid": "k9", "party_id": "d1", "role": "grantor"})
+    liens["instrument_parcel"].append({"instrument_uid": "k9", "parcel_uid": "39001-0001"})
     write_sources(tmp_path / "lake", world)
     con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
     p = cp.package(con, f"{LIENS}:i1", date(2026, 1, 15))
@@ -586,9 +592,23 @@ def test_claim_package(tmp_path: Path) -> None:
     assert {f"{LIENS}:i1", f"{LIENS}:a9", f"{LIENS}:d1", f"{LIENS}:m1", "39001-0001"} <= ev
     assert any(s.startswith("the documents themselves") for s in q["6_first_step"])
     assert not any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    roll = q["8_alternatives"]["asset_rollup"]
+    assert [x["parcel_uid"] for x in roll["owned"]] == ["39001-0001", "39003-0001"]
+    assert roll["owned"][0]["obligors"] == [f"{LIENS}:d1"]
+    assert roll["owned_value_known"] == 300000
+    (t,) = roll["transferred_after_judgment"]
+    assert (t["deed"], t["parcel_uid"], t["days_after_judgment"]) == (
+        f"{LIENS}:k9",
+        "39001-0001",
+        411,
+    )
+    assert t["value_at_transfer"]["value"] == 200000
+    assert [m["ref"] for m in t["open_mortgages_at_transfer"]["mortgages"]] == [f"{LIENS}:m1"]
+    assert t["equity_at_transfer"] == 150000
     md = cp.write(p, tmp_path / "out")
     text = md.read_text()
     assert "## 8. Alternatives" in text and "TESTOWNER BUYER LLC" in text
+    assert "equity at transfer $150,000" in text
     assert (tmp_path / "out" / f"{LIENS}_i1_2026-01-15.json").exists()
     assert cp.package(con, f"{LIENS}:nope") is None
 
@@ -605,3 +625,44 @@ def test_claim_package_of_a_court_judgment(court: Any) -> None:
     assert any(s.startswith("no recorded assignment") for s in q["6_first_step"])
     c5 = cp.package(court, f"{CIV}:c5")
     assert c5 is not None and str(c5["questions"]["4_what_defeats"]["satisfied_on"]) == "2025-01-10"
+
+
+def test_amount_labels_and_totals_count_each_claim_once(tmp_path: Path) -> None:
+    """Each row says whether its amount is stated or unknown (never estimated), and the
+    headline total counts a corrected or re-recorded judgment once, at its latest amount."""
+    world = {k: {t: list(v) for t, v in s.items()} for k, s in WORLD.items()}
+    liens = world[LIENS]
+    liens["instrument"].append(
+        {
+            "instrument_uid": "i7",
+            "doc_type": "JUDGMENT_LIEN",
+            "recorded_on": "2024-05-01",
+            "principal_amount": 26000,
+        }
+    )
+    liens["instrument_party"].append({"instrument_uid": "i7", "party_id": "d1", "role": "debtor"})
+    liens["instrument_parcel"].append({"instrument_uid": "i7", "parcel_uid": "39001-0001"})
+    liens["instrument_ref"].append({"from_uid": "i7", "to_uid": "i1", "ref_type": "corrects"})
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    rows = search.judgments(con, "OH", grades=("A", "B"))
+    by = {r["judgment_ref"]: r for r in rows}
+    assert (by[f"{LIENS}:i4"]["amount_label"], by[f"{LIENS}:i4"]["amount_basis"]) == (
+        "unknown", None)  # fmt: skip
+    assert (by[f"{LIENS}:i1"]["amount_label"], by[f"{LIENS}:i1"]["amount_basis"]) == (
+        "actual", "recorded_index")  # fmt: skip
+    assert {r["amount_label"] for r in rows} <= {"actual", "unknown"}
+    t = search.judgment_totals(con, rows)
+    assert t["rows"] == len(rows) == 5 and t["claims"] == 4
+    assert t["merged"] == [f"{LIENS}:i7"]
+    # i1 and its correction i7 count once at i7's amount; i3 and i6 as stated; i4 unknown
+    assert t["amount_total"] == 26000 + 7000 + 5000
+    assert (t["claims_with_amount"], t["claims_amount_unknown"]) == (3, 1)
+    assert t["amount_basis"] == {"recorded_index": 3}
+    con.close()
+    out = mcp_server.call(
+        "judgments",
+        {"state": "OH", "grades": ["A", "B"], "with_totals": True},
+        tmp_path / "i.duckdb",
+    )
+    assert out["totals"]["claims"] == 4 and len(out["rows"]) == 5

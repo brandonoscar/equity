@@ -37,6 +37,17 @@ blank, never guessed (INTAKE_FIELDS says how each filled column is read). Liens 
 claim and the equity behind it are worked out per claim (equity.matching.liens_ahead), beside
 the debtor-wide equity_est that `export` keeps.
     uv run python -m equity.lead_export intake --run NY [--min-amount 30000] [--no-header]
+                                               [--keep statistics_only ...]
+
+Before writing, the intake screens (config/intake_screens.yaml, equity.intake_screen) take
+out rows the buyer cannot use, into intake_<date>_excluded.csv with the reason first:
+placeholder debtors (Schedule A sellers, Does), intellectual-property cases, debtors that
+are active FDIC-insured banks or SEC reporting companies (exact name match), consumer claims
+below the configured minimum, and rows only the FJC statistics file states (no docket: no
+award, no satisfaction; their amount moves to Amount source and they are flagged
+needs_docket). `--keep <reason>` keeps a reason's rows in the main sheet, flagged. A
+bankruptcy whose debtor has the debtor's name (the run's bankruptcy_flags) fills the
+bankruptcy columns as a name match to review.
 
 Output names people: it goes under data/derived/ (git-ignored) and nowhere else.
 """
@@ -56,6 +67,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import big_creditors, buy_box, forensic, intake_docket, intake_liens, intake_screen
 from equity.matching import holders, liens_ahead
 from equity.matching.derived_facts import obligor_classes
 from equity.matching.resolve import DERIVED, LAKE, STATES, _view, kind_attributes
@@ -274,18 +286,33 @@ INTAKE_FIELDS: dict[str, str] = {
     "attorney_names": "the attorney of record, where the court source names one",
     "debtor_names": "the people the claim names (people.parquet)",
     "debtor_kind": "person or org when every debtor party of the claim is that kind",
-    "amount": "the claim's amount as the source states it",
+    "amount": "the claim's amount as the source states it; blank for a statistics-file row "
+    "(the FJC figure is in amount_source, not the award)",
+    "amount_source": "where amount comes from; for an FJC statistics-file row, its figure and "
+    "that it is not the award (equity.intake_screen)",
+    "bankruptcy": "a bankruptcy case whose debtor has the claim debtor's name "
+    "(bankruptcy_flags.parquet): a name match to review, never a confirmed filing",
+    "bankruptcy_case": "court and case of each name-matched bankruptcy",
+    "bankruptcy_chapter": "chapter of each name-matched bankruptcy, where the docket gives it",
+    "bankruptcy_filed": "filing date of each name-matched bankruptcy",
+    "bankruptcy_outcome": "dismissed, discharged, closed or open, from the bankruptcy docket",
     "satisfaction": "satisfied: a recorded release of the instrument was found (a court "
     "judgment's release may be a satisfaction or a vacatur: see lead_flags)",
     "lien_recorded": "true for a recorded lien (legal form recorded_lien)",
     "first_lien_date": "a recorded lien's recording date",
-    "parcels": "auto-matched parcels (parcel ids, county FIPS first)",
+    "parcels": "auto-matched parcels only (parcel ids, county FIPS first): the debt names the "
+    "parcel, or the debtor's name with the owner's address (or a business name with its ZIP); "
+    "review-grade matches are a lead flag and a note, never a link, and a name alone is "
+    "never either",
     "parcels_matched": "how many auto-matched parcels",
     "homestead": "true when derived fact homestead_exemption_parcels is above 0 for one of "
     "the claim's people",
     "liens_ahead": "each open lien dated on or before the claim on one of its auto-matched "
     "parcels, oldest first: date, type, holder, stated amount, parcels, the reasons it looks "
-    "unperfected, ref (equity.matching.liens_ahead: the run's open claims and open mortgages)",
+    "unperfected, ref (equity.matching.liens_ahead: the run's open claims and open mortgages); "
+    "with --index, followed by each linked parcel's lien stack in the search index (open "
+    "encumbrances and delinquent tax listings ahead of the claim's date: equity.intake_liens), "
+    "and the parcel's value less them, when every amount is stated, in equity_basis",
     "equity_behind": "the claim's parcels' values less every lien ahead at its stated amount, "
     "in recorded order; blank with no value, or where mortgages were not checked "
     "(equity.matching.liens_ahead)",
@@ -303,12 +330,30 @@ INTAKE_FIELDS: dict[str, str] = {
     "date, whether a release was found, and the claim id",
     "paid_another": "true when another claim of the run naming one of the same people has a "
     "release found",
-    "claim_class": "commercial when the commercial_judgments search lists the claim",
+    "claim_class": "commercial when the commercial_judgments search lists the claim; consumer "
+    "when the debtor is a person and a creditor is a consumer lender or debt buyer "
+    "(config/intake_screens.yaml)",
     "lead_flags": "every saved search whose output lists the claim, one of its people, one "
-    "of its debtor parties or one of its matched parcels; release_found; assignment_found",
-    "notes": "refs to re-derive the row: source and claim id, people, debtor parties, the "
-    "creditor's registry status, contacts logged, derived facts",
+    "of its debtor parties or one of its matched parcels; release_found; assignment_found; "
+    "the intake screens' flags (needs_docket, name_cut, consumer_creditor) and, on a kept "
+    "row, the screen reasons it was kept despite",
+    "notes": "the buy-box flags the row meets, then refs to re-derive the row: source and "
+    "claim id, people, debtor parties, the creditor's registry status, contacts logged, "
+    "derived facts, and the docket read for a statistics-file row",
+    "docket_url": "a statistics-file row's docket on CourtListener (equity.intake_docket)",
+    "case_filed_on": "the docket's filing date, where its docket was pulled",
+    "documents_pulled": "which docket entries CourtListener holds (it rarely holds all)",
+    "satisfaction_date": "the date of a docket entry whose text says satisfaction",
+    "execution_status": "docket entries whose text says writ, garnishment, registration in "
+    "another court or post-judgment discovery",
+    "last_enforcement_on": "the latest of those entries' dates",
+    "last_docket_entry_on": "CourtListener's date of the docket's last filing",
+    "priority": "1-based rank by the buy box (config/buy_box.yaml: flags met, then amount, "
+    "then oldest); a rank, never a reason to drop a row",
 }
+DOCKET_FIELDS = ("docket_url", "case_filed_on", "documents_pulled", "satisfaction_date",
+                 "execution_status", "last_enforcement_on", "last_docket_entry_on",
+                 "priority")  # fmt: skip
 _COLUMN_KEYS = {"header", "field", "values"}
 
 
@@ -399,6 +444,37 @@ def _split(text: Any) -> list[str]:
     return [x for x in str(text or "").split("; ") if x]
 
 
+def _bankruptcies(folder: Path) -> dict[str, list[dict[str, Any]]]:
+    """person_id -> the run's name-matched bankruptcy cases (bankruptcy_flags.parquet), or
+    nothing when the run read no bankruptcy source."""
+    path = folder / "bankruptcy_flags.parquet"
+    if not path.exists():
+        return {}
+    con = duckdb.connect()
+    cur = con.execute("SELECT DISTINCT person_id, court_id, case_uid, chapter, filed_on, status "
+                      "FROM read_parquet(?) ORDER BY filed_on, case_uid", [str(path)])  # fmt: skip
+    names = [d[0] for d in cur.description]
+    out: dict[str, list[dict[str, Any]]] = {}
+    for r in cur.fetchall():
+        rec = dict(zip(names, r, strict=True))
+        out.setdefault(str(rec["person_id"]), []).append(rec)
+    con.close()
+    return out
+
+
+def _review_parcels(con: duckdb.DuckDBPyConnection) -> dict[str, list[str]]:
+    """Parcels the matcher matched at review grade (name with ZIP, county or a near address:
+    equity.matching.resolve), by claim, each with its rule. Never counted as linked."""
+    rows = con.execute(
+        "SELECT instrument_uid, parcel_uid, rule_id FROM matches "
+        "WHERE decision = 'review' AND parcel_uid IS NOT NULL "
+        "ORDER BY instrument_uid, parcel_uid, rule_id").fetchall()  # fmt: skip
+    out: dict[str, list[str]] = {}
+    for uid, parcel, rule in rows:
+        out.setdefault(str(uid), []).append(f"{parcel} ({rule})")
+    return out
+
+
 def _companies(con: duckdb.DuckDBPyConnection) -> defaultdict[str, dict[str, list[str]]]:
     """debtor party -> {entities, assets, property}: its auto-linked registry entities
     (asset registries apart, by ASSET_IDS) and the parcels they own, each as text."""
@@ -455,6 +531,8 @@ def intake_rows(
     homestead = {r[0] for r in con.execute(
         "SELECT DISTINCT subject_id FROM derived_fact "
         "WHERE fact = 'homestead_exemption_parcels' AND value_num > 0").fetchall()}  # fmt: skip
+    bankrupt = _bankruptcies(folder)
+    review = _review_parcels(con)
     by_person: dict[str, list[str]] = {}
     for uid, c in claims.items():
         for pid in c["person_ids"] or []:
@@ -493,6 +571,7 @@ def intake_rows(
         case = [x for x in (c["case_type"], f"NOS {c['nature_of_suit']}"
                             if c["nature_of_suit"] else None) if x]  # fmt: skip
         la = ahead.get(uid) or {"liens": [], "values": []}
+        bk = list({b["case_uid"]: b for p in people for b in bankrupt.get(p, [])}.values())
         notes = [f"ref {c['source_id'] or rec['source_id']}:{uid}"]
         notes += [f"people {'; '.join(people)}"] if people else []
         notes += [f"debtor parties {'; '.join(parties)}"] if parties else []
@@ -502,6 +581,10 @@ def intake_rows(
             notes.append(f"contacts {rec['contacts']} (last {rec['last_contact_on']})")
         if rec["reasons"]:
             notes.append(f"facts {rec['reasons']}")
+        if review.get(uid):
+            hits.add("property_review_match")
+            notes.append("review-grade parcel matches, not linked (check before relying): "
+                         + "; ".join(review[uid]))  # fmt: skip
         rows.append({
             "claim_uid": uid,
             "source_id": rec["source_id"],
@@ -526,6 +609,13 @@ def intake_rows(
             "debtor_kind": kinds.pop() if len(kinds) == 1 and kinds <= {"person", "org"}
             else None,
             "amount": rec["amount"],
+            "amount_source": None,
+            "nature_of_suit": c["nature_of_suit"],
+            "bankruptcy": "name match (review)" if bk else None,
+            "bankruptcy_case": "; ".join(f"{b['court_id']} {b['case_uid']}" for b in bk),
+            "bankruptcy_chapter": "; ".join(str(b["chapter"]) for b in bk if b["chapter"]),
+            "bankruptcy_filed": "; ".join(str(b["filed_on"]) for b in bk if b["filed_on"]),
+            "bankruptcy_outcome": "; ".join(str(b["status"]) for b in bk if b["status"]),
             "satisfaction": "satisfied" if c["released"] and c["claim_kind"] == "instrument"
             else None,
             "lien_recorded": True if recorded else None,
@@ -544,33 +634,146 @@ def intake_rows(
             "claim_class": "commercial" if "commercial_judgments" in hits else None,
             "lead_flags": "; ".join(sorted(hits)),
             "notes": "; ".join(notes),
+            **dict.fromkeys(DOCKET_FIELDS),
         })  # fmt: skip
     return rows
+
+
+def apply_screens(rows: list[dict[str, Any]], screens: intake_screen.Screens,
+                  solvent: intake_screen.Solvent, keep: frozenset[str] = frozenset(),
+                  dockets: dict[str, dict[str, Any]] | None = None,
+                  big: big_creditors.BigCreditors | None = None,
+                  ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:  # fmt: skip
+    """(kept rows, screened-out rows) after config/intake_screens.yaml. A screened-out row
+    carries `excluded_because`; a row kept despite a reason (`keep`) shows it in lead_flags.
+    Every row's amount, amount source, flags and class follow the screen's verdict.
+
+    A statistics-file row whose pulled docket (`dockets`, equity.intake_docket) holds a
+    judgment entry is filled from the docket and is no longer statistics_only; its docket's
+    defendants are screened in place of the file's cut names. `fjc_figure` keeps the file's
+    figure, which ranks the docket queue."""
+    kept, out = [], []
+    for r in rows:
+        stats = r["source_id"] in screens.statistics_sources
+        r["fjc_figure"] = r["amount"] if stats else None
+        facts = intake_docket.facts_for(r, dockets) if stats and dockets else None
+        backed = intake_docket.has_judgment(facts)
+        if facts is not None and backed:
+            r["amount"] = None  # the file's figure is not the award
+            intake_docket.merge(r, facts)
+        docket_amount = (r["amount"], r.get("amount_source"))
+        v = intake_screen.screen(r, screens, solvent, big)
+        if backed:
+            v.reasons[:] = [x for x in v.reasons if x != "statistics_only"]
+            v.flags[:] = [x for x in v.flags if x not in ("needs_docket", "name_cut")]
+            v.amount, v.amount_source = docket_amount
+        elif facts is not None:
+            v.notes.append(f"docket pulled ({facts.get('status')}): no judgment entry held")
+        r["amount"], r["amount_source"] = v.amount, v.amount_source
+        if "consumer_creditor" in v.flags and r["claim_class"] is None:
+            r["claim_class"] = "consumer"
+        blocking = [x for x in v.reasons if x in screens.exclude and x not in keep]
+        flags = [*_split(r["lead_flags"]), *v.flags,
+                 *(x for x in v.reasons if x not in blocking)]  # fmt: skip
+        r["lead_flags"] = "; ".join(sorted(set(flags)))
+        r["notes"] = "; ".join([*_split(r["notes"]), *v.notes])
+        if blocking:
+            r["excluded_because"] = "; ".join(blocking)
+            out.append(r)
+        else:
+            kept.append(r)
+    return kept, out
+
+
+def _write_intake(path: Path, cols: list[dict[str, Any]], rows: list[dict[str, Any]],
+                  header: bool, lead: tuple[str, str] | None = None) -> None:  # fmt: skip
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as f:
+        w = csv.writer(f)
+        if header:
+            w.writerow(([lead[0]] if lead else []) + [c["header"] for c in cols])
+        for r in rows:
+            w.writerow(([r[lead[1]]] if lead else [])
+                       + [_cell(r[c["field"]], c.get("values")) if c.get("field") else ""
+                          for c in cols])  # fmt: skip
+
+
+def excluded_path(out: Path) -> Path:
+    """Where intake writes the rows its screens took out of `out`."""
+    return out.with_name(f"{out.stem}_excluded{out.suffix}")
+
+
+def _fill_liens(rows: list[dict[str, Any]], index: Path) -> int:
+    """Liens ahead from the search index's lien stack (equity.intake_liens)."""
+    if not index.exists():
+        raise FileNotFoundError(f"no search index at {index}")
+    con = duckdb.connect(index.as_posix(), read_only=True)
+    try:
+        n = intake_liens.fill(rows, lambda p: forensic.priority_stack(con, p))
+    finally:
+        con.close()
+    for r in rows:
+        if r.get("net_equity"):
+            net = f"net of liens ahead: {r['net_equity']}"
+            r["equity_basis"] = "; ".join(x for x in (r["equity_basis"], net) if x)
+    return n
+
+
+def queue_path(out: Path) -> Path:
+    """Where intake writes the statistics-file rows whose dockets to pull, in pull order."""
+    return out.with_name(f"{out.stem}_docket_queue{out.suffix}")
 
 
 def intake(run: str, out: Path, *, derived: Path = DERIVED, lake: Path = LAKE,
            min_amount: float = 0.0, county: str | None = None,
            registry: list[str] | None = None, log: Path = CONTACT_LOG,
            template: Path = TEMPLATE, header: bool = True,
-           mortgage_sources: list[str] | None = None) -> int:  # fmt: skip
-    """Write the run's claims in the intake template's columns to `out` as CSV; returns the
-    row count. Lenders are read from `mortgage_sources` (default: the run's state's recorder
-    sources in resolve.STATES)."""
+           mortgage_sources: list[str] | None = None,
+           screens: Path = intake_screen.CONFIG, keep: frozenset[str] = frozenset(),
+           dockets: Path = intake_docket.DOCKETS, box: Path = buy_box.CONFIG,
+           index: Path | None = None,
+           report: dict[str, Any] | None = None) -> int:  # fmt: skip
+    """Write the run's claims in the intake template's columns to `out` as CSV, after the
+    intake screens, in buy-box order; the rows they take out go to excluded_path(out) with
+    the reason first. Rows out only for being statistics-file rows go, in buy-box order by
+    the file's figure, to queue_path(out) for `equity.docket_pull pull --intake`. Lenders of
+    the mortgages ahead are read from `mortgage_sources` (default: the run's state's recorder
+    sources in resolve.STATES). Returns the main sheet's row count; `report` (if given) gets
+    the counts per reason, the docket-backed and queued counts and the screen registries the
+    lake lacked."""
     cols = load_template(template)
+    sc = intake_screen.load(screens)
+    bb = buy_box.load(box)
     folder = derived / run.lower()
     con, sql_summary = _open(folder, lake, registry or [], log)
     if mortgage_sources is None:
         mortgage_sources = list(STATES.get(run.upper(), {}).get("mortgages", []))
     rows = intake_rows(con, folder, sql_summary, min_amount, county, lake, mortgage_sources)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="") as f:
-        w = csv.writer(f)
-        if header:
-            w.writerow([c["header"] for c in cols])
-        for r in rows:
-            w.writerow([_cell(r[c["field"]], c.get("values")) if c.get("field") else ""
-                        for c in cols])  # fmt: skip
-    return len(rows)
+    solvent = intake_screen.solvent_names(lake, sc)
+    big = big_creditors.load(cut_at=sc.name_cut_length)
+    kept, dropped = apply_screens(rows, sc, solvent, keep, intake_docket.load_facts(dockets), big)
+    stats = frozenset(sc.statistics_sources)
+    kept = buy_box.rank(kept, bb, stats)
+    stacked = _fill_liens(kept, index) if index is not None else 0
+    for r in kept:
+        r["notes"] = "; ".join(x for x in (f"buy box {r['buy_box']}", r["notes"]) if x)
+    queue = buy_box.rank([r for r in dropped if r["excluded_because"] == "statistics_only"],
+                         bb, stats, amount=lambda r: r.get("fjc_figure"))  # fmt: skip
+    _write_intake(out, cols, kept, header)
+    _write_intake(excluded_path(out), cols, dropped, header, ("Excluded because",
+                                                             "excluded_because"))  # fmt: skip
+    _write_intake(queue_path(out), cols, queue, header, ("Pull order", "priority"))
+    if report is not None:
+        counts: dict[str, int] = {}
+        for r in dropped:
+            for x in _split(r["excluded_because"]):
+                counts[x] = counts.get(x, 0) + 1
+        backed = sum("docket_pulled" in _split(r["lead_flags"]) for r in kept)
+        report.update(liens_checked=stacked if index is not None else "no --index")
+        report.update(excluded=len(dropped), reasons=counts, not_checked=solvent.missing,
+                      out_excluded=excluded_path(out).as_posix(), docket_backed=backed,
+                      docket_queue=len(queue), out_queue=queue_path(out).as_posix())  # fmt: skip
+    return len(kept)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -594,6 +797,12 @@ def main(argv: list[str] | None = None) -> int:
     it.add_argument("--no-header", action="store_true", help="rows only, to paste under the "
                     "sheet's own header")  # fmt: skip
     it.add_argument("--template", type=Path, default=TEMPLATE)
+    it.add_argument("--keep", action="append", default=[], choices=intake_screen.REASONS,
+                    help="keep this screen reason's rows in the main sheet, flagged")  # fmt: skip
+    it.add_argument("--index", type=Path, help="search index for liens ahead "
+                    "(data/search_index.duckdb)")  # fmt: skip
+    it.add_argument("--dockets", type=Path, default=intake_docket.DOCKETS,
+                    help="equity.docket_pull's output folder")  # fmt: skip
     it.add_argument("--derived", type=Path, default=DERIVED)
     it.add_argument("--lake", type=Path, default=LAKE)
     lg = sub.add_parser("log", help="the private contact log")
@@ -617,13 +826,16 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "intake":
         out = args.out or args.derived / args.run.lower() / "exports" / f"intake_{today}.csv"
         try:
+            report: dict[str, Any] = {}
             n = intake(args.run, out, derived=args.derived, lake=args.lake,
                        min_amount=args.min_amount, county=args.county, registry=args.registry,
-                       template=args.template, header=not args.no_header)  # fmt: skip
+                       template=args.template, header=not args.no_header,
+                       keep=frozenset(args.keep), dockets=args.dockets, index=args.index,
+                       report=report)  # fmt: skip
         except (FileNotFoundError, ValueError) as e:
             print(e, file=sys.stderr)
             return 1
-        print(json.dumps({"run": args.run.upper(), "rows": n, "out": out.as_posix()}))
+        print(json.dumps({"run": args.run.upper(), "rows": n, "out": out.as_posix(), **report}))
         return 0
     out = args.out or args.derived / args.run.lower() / "exports" / f"leads_{today}.csv"
     try:

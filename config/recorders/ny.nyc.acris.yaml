@@ -10,7 +10,8 @@
 #  - TLS (tax lien sale certificate) is OTHER for now; the lien sale list is loaded separately.
 #  - FTL (federal lien, other) and LOCC (condo common charges) are STATUTORY_LIEN.
 #  - WFL (withdrawal of federal tax lien notice) is treated as a release.
-#  - TODD (transfer-on-death deed) is OTHER: it moves nothing until death.
+#  - TODD (transfer-on-death deed) is TRANSFER_ON_DEATH_DEED, not DEED: it moves nothing until
+#    death. RTOD (its revocation) is OTHER.
 #  - document_amt 0 is read as 'amount not stated' (zero_amount_is_unknown).
 zero_amount_is_unknown: true
 boroughs:  # ACRIS borough -> county FIPS and NYS SWIS (from the NYS tax parcel layer)
@@ -631,7 +632,7 @@ codes:
   "TODD":
     description: "TRANSFER ON DEATH DEED"
     class: "DEEDS AND OTHER CONVEYANCES"
-    doc_type: OTHER
+    doc_type: TRANSFER_ON_DEATH_DEED
     parties: ["TRANSFEROR", "DESGNTD BENEFICIARY"]
   "TOLCC":
     description: "TERM OF LIEN OF COMMON CHARGES"

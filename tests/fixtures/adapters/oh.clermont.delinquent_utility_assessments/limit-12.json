@@ -1,0 +1,140 @@
+{
+ "dataset": "77ey-nevf",
+ "rows": [
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 4E9F63",
+   "parid": "012002D234.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER DE5C38",
+   "parid": "012005B042.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER F353FA LLC",
+   "parid": "012007D017.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 401955",
+   "own2": "TESTOWNER 237C0B",
+   "parid": "012008E028.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 495E6A",
+   "parid": "012008F160.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 50623E",
+   "parid": "012008F189.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER D37408",
+   "parid": "012009B026.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER CAF6DA",
+   "parid": "012009B031.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 56A834",
+   "own2": "TESTOWNER 028F2C INC",
+   "parid": "012009C107.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER EDCF85",
+   "parid": "012010B075.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 101DA3",
+   "parid": "012010B084.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  },
+  {
+   "amount": "0",
+   "authority_code": "00",
+   "authority_description": "CLERMONT COUNTY",
+   "calcamt": "0",
+   "own1": "TESTOWNER 85E1FA",
+   "parid": "012010B089.",
+   "projnam": "COUNTY DELQ UTILITY",
+   "projno": "11111",
+   "taxyr": "2016"
+  }
+ ],
+ "where": "(projnam LIKE 'COUNTY DELQ UTIL%')"
+}

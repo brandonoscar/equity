@@ -18,6 +18,7 @@ uv run python -m equity.search_index compact                 # sort the lookup t
 uv run python -m equity.search_index compact --only addresses # re-sort one table
 uv run python -m equity.search_index status
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
+uv run python -m equity.search_index copy-index        # once: lake bucket -> config/index_store.yaml
 uv run python -m equity.search_index pull              # another machine: load the shared index
                                                        # (skipped if already current; --cache DIR
                                                        # reuses unchanged parts; ~34 GB billed)
@@ -26,8 +27,11 @@ uv run python -m equity.search_index refresh           # all of it, unattended: 
 ```
 
 `export` writes every table, sorted by its lookup key, as zstd Parquet parts of at most 40 MB
-under `_search_index/` in the lake bucket (the bucket takes 50 MB per object), with a manifest
-of the source versions it holds, including the matcher tables (`m_*`). Each table's local copy
+under `_search_index/` in the store `config/index_store.yaml` names (the Supabase lake bucket,
+which takes 50 MB per object and bills egress, or a Cloudflare R2 bucket, which does not;
+`equity.r2_store`), with a manifest of the source versions it holds, including the matcher
+tables (`m_*`), and each part's SHA-256. `copy-index` moves an export from the lake bucket to
+the configured store once, adding the hashes. Each table's local copy
 is deleted once uploaded, and `pull` loads one table at a time, so neither needs twice the
 index's disk. `pull` downloads them and loads a fresh local index, so the
 data and cross-linking sessions can search without rebuilding; a later `build --remote`
@@ -61,7 +65,13 @@ uv run python -m equity.search --bench 60
 
 `--parcel` shows each source's record of a parcel (situs, latest value, homestead), its
 owners, and every document recorded against it with its parties (`instrument_parcels`:
-deeds, mortgages, liens, lis pendens).
+deeds, mortgages, liens, lis pendens). `value_summary` lists every value the index holds for
+the parcel, each with its basis, source and year: each source's latest `appraised` and
+`assessed` value, and the stated price (`sale_price`) of each deed that conveys this parcel
+alone. Per basis it gives the count, low, high, average and spread (high minus low). Bases are
+never mixed, and no value is adjusted, converted or indexed. `acres` is the acreage each
+geometry source states (`parcel_acres`, from `parcel_geometry`; empty until a source with
+parcel geometry is re-indexed).
 
 `--network` walks a party's links outward, breadth first: parcels and their other owners,
 documents and their other parties, cases, businesses and their officers, parties at the same
@@ -223,6 +233,7 @@ only that table, and never re-indexes the core tables.
 | Table | From | Shown in |
 |---|---|---|
 | `bankruptcies` | federal bankruptcy court feeds: chapter, petition, discharge, dismissal, conversion | `--show` cases |
+| `bankruptcy_events` | a bankruptcy case's dated events: petition, dismissal, discharge, conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the CM/ECF entry prints them (`docs/definitions.md`, "Bankruptcy events") | `bankruptcy_facts` (filing date) |
 | `judgment_terms` | judgment interest, costs, rate, the lien it was docketed as (rows with any of them) | `--show` cases |
 | `docket_entries` | case docket text (FL counties, federal courts) | `--show` cases (count) |
 | `tax_delinquencies` | delinquent-tax listings (WV statewide) | `--parcel` |
@@ -277,6 +288,15 @@ bankruptcy, assigned or on a homestead are shown with the flag (`--hide-expired`
 `hide_expired`, leaves out the expired on request). Court judgments with a recorded
 satisfaction or vacatur stay off the list unless MCP `include_satisfied`. `--as-of DATE`
 moves the clock. Rebuild with `search_index compact --only court_judgments` (about 5 minutes).
+
+Every row has an `amount_label`: `actual` when the source states the amount (`amount_basis`
+says where: a court row's `judgment`, `judgment_terms` or `docket_text`, a recorded row's
+`recorded_index`), or `unknown` when it states none. No amount is estimated. The text output
+opens with a totals line that counts each claim once: rows with the same `judgment_ref` are one
+claim, and a recorded judgment that corrects or re-records another listed one joins it, at the
+latest member's stated amount (`--totals --json` gives `{"totals", "rows"}`; MCP
+`with_totals`). Recorded judgments are not yet tied to their court cases in the index, so an
+abstract and the court judgment it abstracts can count as two claims.
 
 ### Collect grade (A-F, DRAFT)
 
@@ -416,6 +436,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
+| `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |

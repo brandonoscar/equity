@@ -1,0 +1,78 @@
+source_id: ia.dnr.ust_liens
+state: IA
+county_fips: "19"   # statewide; each lien's county is read from its County column
+# Iowa Department of Natural Resources, 'Iowa Underground Storage Tank Fund Program (Iowa Code
+# 455G) Liens Filed': the environmental liens the UST Fund program has filed against
+# properties for costs it recovers (P36, environmental liens). One text PDF, "Updated
+# 10/23/2026" (Last-Modified 2026-10-26, 83,905 bytes), linked as /media/8397/download; it
+# cites "LIEN REFERENCE: SECTION 424.11, CODE 2016". Three liens on 2026-12-15, each with the
+# lien number, county, site number, claim number, site address, property owner, cost recovery
+# letter date, lien amount, the date filed and renewed ('2/16/2007; renewed 1/9/2017') and the
+# book and page (or roll and image) where it was recorded.
+#
+# Layout: every row's cells are centered vertically, so a wrapped cell prints its first line
+# ABOVE the lien number's line ('Marvin G.' over the surname, '100 Jacobs' over 'St.,
+# Chelsea'). Read as pdf_blocks: a row starts at the line printing the filed date with its
+# semicolon (the tallest cell of every row: filed; renewed date), and each column is read from
+# its x range (regions, from the header words' positions) across the row's lines.
+# TODO(Brandon): a row printed on one line (a lien never renewed, so its date cell does not
+# wrap) would start no block and be read into the row above it; all three rows on the
+# 2026-10-23 list are renewed. Recheck the layout when the list changes (health still passes).
+#
+# Model: one STATUTORY_LIEN per lien number, dated by the first filing date (the renewal date
+# and the book and page stay in the raw row), amount = the lien amount, the property owner as
+# debtor and the program as creditor; no parcel number is printed, so the site address is the
+# property (property_address: '100 Jacobs St., Chelsea' -> street and city; 'Tenville IA',
+# with no street, stays line1). Debt kind: statutory_lien.
+api: pdf
+url: https://www.iowadnr.gov/media/8397/download
+header: "Lien #"
+pdf_blocks:
+  start: '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4};'
+  drop: '^LIEN REFERENCE'
+  regions:
+    c_lien: [55, 100]
+    c_county: [100, 160]
+    c_site: [160, 200]
+    c_claim: [200, 244]
+    c_address: [244, 302]
+    c_owner: [302, 358]
+    c_letter: [358, 405]
+    c_amount: [405, 462]
+    c_filed: [462, 510]
+    c_book: [510, 600]
+  run_sep: " "
+  fields:
+    lien_no: {region: c_lien, pattern: '\b([0-9]{7})\b'}
+    county: {region: c_county, pattern: '^([A-Za-z][A-Za-z .''-]*)$'}
+    site_no: {region: c_site, pattern: '\b([0-9]+)\b'}
+    claim_no: {region: c_claim, pattern: '\b([0-9]+)\b'}
+    site_address: {region: c_address, pattern: '^(.+)$'}
+    owner: {region: c_owner, pattern: '^(.+)$'}
+    cost_recovery_letter: {region: c_letter, pattern: '([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    lien_amount: {region: c_amount, pattern: '(\$[0-9,]+\.[0-9]{2})'}
+    filed: {region: c_filed, pattern: '^([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    renewed: {region: c_filed, pattern: 'renewed\s+([0-9]{1,2}/[0-9]{1,2}/[0-9]{4})'}
+    book_page: {region: c_book, pattern: '^(.+)$'}
+  require: [lien_no, county, owner, lien_amount, filed]
+us_dates: [cost_recovery_letter, filed, renewed]
+single_partition: true
+date_field: filed
+uid: lien_no
+doc_type: STATUTORY_LIEN
+doc_type_raw: Iowa UST Fund program environmental lien (Iowa Code 455G; cites Iowa Code 424.11)
+amount: lien_amount
+county_name_field: county
+address_split: {field: site_address, prefix: site_, form: street_city}
+property_address: {line1: site_line1, city: site_city, state_const: IA}
+parties:
+  - role: debtor
+    name: owner
+  - {role: creditor, const: Iowa Underground Storage Tank Fund Program, person_names: false}
+extra_pii: [site_address]
+terms:
+  url: https://www.iowa.gov/policies
+  summary: "Iowa DNR 'Iowa Underground Storage Tank Fund Program (Iowa Code 455G) Liens Filed' PDF on www.iowadnr.gov, free, no login, CAPTCHA or fee (served through Cloudflare with no challenge to the project's agent). www.iowadnr.gov/robots.txt (no Crawl-delay) disallows only Drupal core, admin, search and user paths, not /media/. The State of Iowa site policies (iowa.gov/policies) disclaim warranties and say public records under Iowa Code chapter 22 may be posted for electronic access; no use restriction."
+  checked_on: 2026-12-15
+  robots_checked_on: 2026-12-15
+  cost_model: free

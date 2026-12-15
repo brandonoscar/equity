@@ -46,6 +46,17 @@ claim against the tenant: eviction sources store no tenant names and read no mat
 NYC's marshal evictions, which name no party. Never used for tenant screening or any housing
 decision (FCRA; CLAUDE.md "Scoring").
 
+Debt kinds `special_assessment` and `utility_lien` (legal form `municipal_charge`, government
+creditor, attached to the property): a charge placed against a parcel on the property tax roll
+or duplicate. `special_assessment` is a levy for a local improvement or service district
+(lighting, sewer, water, road, stormwater, flood or vector control); a row says the levy was
+placed, not that it is unpaid (`ca.los_angeles.special_assessment_liens` is the current secured
+roll, `oh.clermont.special_assessments` the auditor's assessments by tax year).
+`utility_lien` is an unpaid water, sewer, stormwater or trash charge placed against the parcel
+served: certified to the tax roll or duplicate, offered in a lien sale, or recorded as a lien,
+as the source config says (`oh.clermont.delinquent_utility_assessments`: certified to the
+duplicate). Neither kind carries a priority or a deadline; those wait on the owner.
+
 `restricted_kinds`: kinds in a privacy category (child support, medical); now
 `child_support_warrant`. Shown on a parcel's lien list only; never in exports, letters or
 searches across people: `resolve.restricted_filter` keeps their debts out of every people run,
@@ -336,6 +347,29 @@ stay `OTHER`.
 These are not in `config/doc_types.yaml` `notice_doc_types`, so they are not encumbrances in
 the temporal views: a notice is rarely released of record and would read as open forever.
 
+### Document types added in V0057
+
+What a recorded document is, as the recorder's index names it. The type says nothing about
+whether the owner has died, the lien was bonded off, the homestead claim holds, the home is
+real property or the covenant binds a given parcel. Each recorder code mapped to one of these
+is listed in its `config/recorders/` file; a revocation, release, amendment or correction of
+one stays `OTHER`, and so does a code that only might be one (a bare `HOMESTEAD`, `BOND` or
+`INDEMNITY BOND`, `DECLARATION` or `WITHDRAWAL`).
+
+| `doc_type` | Definition |
+|---|---|
+| `TRANSFER_ON_DEATH_DEED` | a deed by which an owner names who takes the property on the owner's death (transfer on death deed, beneficiary deed); it conveys nothing before the death and can be revoked until then, so it is not a `DEED`. Its revocation is `OTHER` |
+| `LIEN_RELEASE_BOND` | a bond recorded to release real property from a recorded lien, the lien claim then running against the bond instead of the property: a Texas bond to indemnify against a lien, a mechanic's lien surety bond, a bond to release a mechanic's lien. The bond is not itself a release: no `instrument_ref` ends the lien |
+| `HOMESTEAD_DECLARATION` | an owner's recorded declaration, designation, notice or affidavit naming the property claimed as homestead (a Texas designation of homestead, a Florida notice of homestead under Fla. Stat. 222.01), including a designation of homestead combined with an affidavit that other property is not the homestead. An affidavit that only says a property is not a homestead stays `AFFIDAVIT` |
+| `AFFIDAVIT_OF_AFFIXATION` | an affidavit that a manufactured home is permanently affixed to land and is to be treated as real property (an affidavit of affixation; a Kentucky affidavit of conversion to real estate). Its severance from the land is not this type |
+| `RESTRICTIVE_COVENANT` | a recorded covenant, restriction or declaration of covenants, conditions and restrictions limiting or governing the use of land (deed restrictions, subdivision restrictions, a covenant of nondiscrimination). A deed that carries restrictions stays `DEED`; a condominium declaration stays `OTHER` |
+| `NOTICE_TO_PRESERVE_INTEREST` | a notice recorded under a state marketable record title act to preserve an interest in land that the act would otherwise extinguish (an Ohio preservation notice, R.C. 5301.51; a Florida notice under Fla. Stat. 712.05). No loaded index prints one yet: the type is there for the recorders that will |
+
+Federal tax lien withdrawals, certificates of release and certificates of discharge keep their
+types (`RELEASE`, `PARTIAL_RELEASE`): lien status reads `RELEASE` to close a lien. A right of
+way is `EASEMENT` (V0051). None of these types is in `config/doc_types.yaml`, so none is a lien
+or an encumbrance in the temporal views.
+
 ### Chain of title from the deed indexes (`ownership_period`; search index `ownership_periods`)
 Rule `chain_of_title.deed_chain` v1 (`equity.chain_of_title`). One chain per parcel and source:
 the source's DEED instruments tied to the parcel (`instrument_parcel`) with a recording date.
@@ -384,10 +418,10 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `new_mortgage_after_deed_out` | lien × parcel | text | lender of the first mortgage recorded on the parcel after that deed; no row when none |
 | `judgment_recorded_in_parcel_county` | judgment × parcel | yes/no | the judgment has a docketing, certified copy, abstract, certificate, transcript, renewal, revival or registration recorded in the parcel's county; written for counties whose land-record filings the judgment's source loads; elsewhere yes only where a recorded judgment names the judgment's case by case number and the case has that one judgment (`instrument_case`), otherwise unknown, no row |
 | `parcel_acquired_days_after_judgment_recorded` | judgment × parcel | number | days from the judgment's recording in the county to the debtor's deed into the parcel |
-| `surplus_minus_junior_liens` | sale | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien |
-| `junior_liens_without_surplus_claim` | sale | number | count of liens junior to the foreclosed lien whose holder filed no claim on the surplus |
-| `days_to_surplus_deadline` | sale | number | surplus claim deadline minus as-of date |
-| `winning_bid_minus_debt` | sale | number | winning bid minus the amount of the lien or judgment foreclosed |
+| `surplus_minus_junior_liens` | sale (× instrument) | number | surplus amount minus the recorded amounts of liens junior to the foreclosed lien: liens on the sale's parcel (`lien_status`) recorded after the enforced lien and on or before the sale, not released by a release recorded on or before it (a lien whose releases are not loaded counts); only where the sale names the enforced lien, its parcel and its date, and every junior lien states an amount; related: the enforced lien |
+| `junior_liens_without_surplus_claim` | sale (× instrument) | number | count of liens junior to the foreclosed lien (as above) on which no printed surplus claim rests (`surplus_claim.basis_uid`); only for sales whose list prints claims (a `surplus_claim` row from the same source) |
+| `days_to_surplus_deadline` | sale | number | surplus claim deadline minus as-of date; only a deadline the source prints (`deadline_basis = document`), never one from a rule set |
+| `winning_bid_minus_debt` | sale (× instrument) | number | winning bid minus the amount of the lien or judgment foreclosed (its `lien_status` amount, else the instrument's principal); related: the enforced lien |
 
 ### People and companies
 | Fact | Subject | Value | Definition |
@@ -464,6 +498,43 @@ owner" or "long tenure" are saved searches over them.
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
 
+### Bankruptcy events (`bankruptcy_event.event`)
+Dated by the CM/ECF RSS entry (`equity.adapters.federal.ecf_rss`) or the CourtListener docket
+(petition = filing date, closed = termination date). The RSS item gives the CM/ECF event name,
+not the docket text, so an event is stored only when that name prints it:
+| Event | The entry type prints |
+|---|---|
+| `petition` | "Voluntary Petition" / "Involuntary Petition" with a chapter |
+| `dismissed`, `discharged`, `converted` | an order dismissing the case, an order of discharge, an order converting it to chapter N (a motion is not an order) |
+| `stay_relief` | an order granting (or for) relief from the stay or automatic stay, an order terminating, lifting, annulling or modifying it, or "relief from stay granted"; a co-debtor stay is not the debtor's stay |
+| `reopened` | an order reopening the case, granting a motion to reopen, or "case reopened" |
+| `abandonment` | an order granting, authorizing, approving or compelling abandonment, an order of / for / to abandon, or "property abandoned" |
+| `lien_avoided` | an order avoiding a lien, granting a motion to avoid one, an order to avoid lien, or "lien avoided" |
+For the last four, "Order on Motion for ..." (outcome not printed), a BNC certificate of
+mailing, and any entry saying denying, vacating, proposed, reconsider or "motion for order" are
+no event. `claims_bar_date`, `stay_began`, `stay_ended`, `schedules_filed` and
+`trustee_sale_motion` have no free source: the RSS entry gives no bar date, and CourtListener's
+`search_bankruptcyinformation` (chapter, conversion, dismissal, claims bar dates, trustee) is in
+its schema but not in its bulk export (checked 2026-12-15).
+
+### Bankruptcy facts (search index `bankruptcy_facts`)
+Stored by `compact` (and `pull`) per state in one pass (`equity.bankruptcy_facts`, rule version 1),
+shown by `--show` as `bankruptcy_facts` and in fact sheets. A state's bankruptcy cases are the
+cases of its bankruptcy courts (`config/courts.yaml`) from every source; a case's filing date
+is the earliest of its docket filing date, petition entry and petition event. Names compare as
+the bankruptcy screen compares them: `person_name` (no organization, same name key, two or more
+words) or `org_name` (both organizations, same `org_key`), named at the end of the rule_id;
+every same-name link is a lead, never proof. An alias in a caption ("AKA") is not split.
+| Fact | Subject × related | Value | Definition |
+|---|---|---|---|
+| `prior_bankruptcy_filings` | case × party | number | bankruptcy cases of the state filed before this one (strictly earlier date) under the same debtor name; only when one or more |
+| `days_since_prior_bankruptcy_filing` | case × case | number | days from the latest earlier filing of the same debtor name to this one |
+| `bankruptcy_trustee` | case × party | text | the trustee as the RSS item prints it |
+| `holder_in_bankruptcy` | instrument or case × case | yes | a debt document or judgment case of the state names, as the party owed (document roles other than debtor, borrower, grantor; case plaintiff, creditor, petitioner), a name that is the debtor of a bankruptcy case of the state |
+| `company_officer_in_bankruptcy` | party × case | text (the role) | an organization debtor of the state (debt document debtor, borrower or grantor; judgment defendant) whose registered business (same `org_key`, same state) has a person in a role whose name is the debtor of a bankruptcy case of the state: the reverse of the screen's `bankruptcy_affiliates` |
+Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
+`derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
+
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
 `started_on`, `deadline` under the cited rule (`rule_ref`), and `days_to_deadline` = deadline
@@ -524,10 +595,10 @@ SELECT over a run's tables), run by `equity.rules.searches` into
 | Split or limited title | auto-matched debtor parcels whose `owner_tenancy` is in `tenancy_forms` (setting: life estate, tenancy in common) (`split_title_debtor_parcels`) |
 | Commercial judgment | unpaid court judgment of `min_amount` or more (setting, $30K) whose debtor is a business (`debtor_party_kinds` has `org`), or whose `case_type` / `nature_of_suit` as the court prints them match `commercial_text_regex` or `commercial_nos` (FJC contract codes 110-196) and not `consumer_text_regex`, outside `exclude_court_levels` (small claims, justice); optionally any judgment of `large_consumer_min` or more. Each test is its own column (`commercial_judgments`; every list and pattern a setting, no stored label) |
 | Default judgment on owned land | unpaid court judgment with `entry_method = default` (from `judgment_detail`) and an auto-matched parcel, largest first, with `defendant_represented` (`default_judgments_on_owned_land`; `min_amount` a setting) |
-| Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; a continuation the source does not load can have moved the date; `min_days_past_lapse` a setting) |
+| Lapsed UCC filing | UCC financing statement past the lapse date its filing office states, not terminated, with the same debtor's open claims where the run links the debtor to a person (`lapsed_ucc_filings` over `ucc_filings`; the latest lapse date any loaded row of the filing prints, so a continuation counts once a row printing the moved date is loaded: CT prints the current date on every row and is rebuilt weekly, OR's current secured-party list is polled; a continuation filed after the last fetch can still have moved it; a termination counts only where loaded (CT UCC terminations and releases, CO); `min_days_past_lapse` a setting) |
 | Review queue by value | review-only matches (`likely`), largest parcel value first, then lien amount (`review_by_value`; `min_value` a setting) |
 | One owner owes on shared title | `owner_tenancy` in (entireties, spouses, joint_survivorship, community) and `co_owner_on_same_judgment = false` (`one_owner_owes_on_shared_title`) |
 | Renewal deadline coming up | `days_to_deadline` between 0 and 180 |
-| Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline > 0` |
+| Surplus with an unclaimed junior | `junior_liens_without_surplus_claim > 0` and `days_to_surplus_deadline` ≥ `min_days_left` (setting, 1), with `surplus_minus_junior_liens` (`surplus_with_junior_of_record`) |
 | Lead minimum | `people.open_claim_amount` ≥ $30,000 (a search setting, not stored; `lead_minimum`) |
 | Involuntary-bankruptcy inputs | `open_claim_count` ≥ N and `open_claim_amount` ≥ the 11 U.S.C. 303(b) amount, with judgment counts (`involuntary_bankruptcy_inputs`) |

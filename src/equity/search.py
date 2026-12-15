@@ -39,6 +39,7 @@ import argparse
 import json
 import re
 import sys
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
@@ -123,6 +124,10 @@ class Entity:
     matcher: dict[str, Any] = field(default_factory=dict)
     # Opportunity categories its records fall in, each with the rule (equity.opportunities).
     categories: list[dict[str, Any]] = field(default_factory=list)
+    # Stored bankruptcy facts (equity.bankruptcy_facts) about this record, its cases or its
+    # documents: earlier filings, days between filings, trustee, a holder or officer in
+    # bankruptcy. Same-name links are leads, as the rule_id says.
+    bankruptcy_facts: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -157,6 +162,40 @@ def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     """Whether the index has this table (one built by an older version may lack it)."""
     row = con.execute("SELECT count(*) FROM duckdb_tables() WHERE table_name = ?", [table])
     return bool(row.fetchone()[0])  # type: ignore[index]
+
+
+def value_summary(recs: list[dict[str, Any]], docs: list[dict[str, Any]],
+                  lots: dict[tuple[str, str], int]) -> dict[str, Any]:  # fmt: skip
+    """Every value the index holds for one parcel, each with its basis, source and year, as
+    the source gives it: each source's latest appraisal and assessment, and the stated price
+    of each deed that conveys this parcel alone (`lots`: parcels per deed). Per basis, the
+    count, low, high, average and spread (high minus low) of those values. Bases are never
+    mixed, and no value is adjusted, converted or indexed (the buyer's answers Q16)."""
+    values: list[dict[str, Any]] = []
+    for r in recs:
+        for basis, col in (("appraised", "appraised_total"), ("assessed", "assessed_value")):
+            if r.get(col) is not None:
+                values.append({"basis": basis, "source_id": r["source_id"],
+                               "year": r.get("tax_year"), "value": float(r[col])})  # fmt: skip
+    for d in docs:
+        key = (d["source_id"], d["instrument_uid"])
+        price = d.get("consideration")
+        if d.get("doc_type") == "DEED" and price and price > 0 and lots.get(key) == 1:
+            on = d.get("recorded_on")
+            values.append({"basis": "sale_price", "source_id": d["source_id"],
+                           "year": on.year if on else None, "value": float(price),
+                           "recorded_on": on, "ref": f"{key[0]}:{key[1]}"})  # fmt: skip
+    by_basis: dict[str, dict[str, Any]] = {}
+    for basis in ("appraised", "assessed", "sale_price"):
+        got = [v["value"] for v in values if v["basis"] == basis]
+        if got:
+            by_basis[basis] = {
+                "count": len(got), "low": min(got), "high": max(got),
+                "average": round(sum(got) / len(got), 2), "spread": max(got) - min(got),
+                "years": sorted({v["year"] for v in values
+                                 if v["basis"] == basis and v["year"] is not None}),
+            }  # fmt: skip
+    return {"values": values, "by_basis": by_basis}
 
 
 def _doc_table(con: duckdb.DuckDBPyConnection) -> str:
@@ -683,6 +722,11 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     from equity.opportunities import entity_categories
 
     e.categories = entity_categories(con, ref)
+    from equity.bankruptcy_facts import facts_for
+
+    ids = {ref, *(c["case_uid"] for c in e.cases),
+           *(f"{source_id}:{d['instrument_uid']}" for d in e.documents)}  # fmt: skip
+    e.bankruptcy_facts = facts_for(con, ids) or []
     return e
 
 
@@ -901,6 +945,16 @@ def show_parcel(
         SELECT parcel_uid, source_id, tax_year, appraised_total, assessed_value, valid_from
         FROM value_history WHERE parcel_uid IN {_in(uids)} ORDER BY tax_year DESC, source_id
     """, []) if uids else []  # noqa: S608  # fmt: skip
+    sales = {(d["source_id"], d["instrument_uid"]) for d in docs
+             if d.get("doc_type") == "DEED" and (d.get("consideration") or 0) > 0}  # fmt: skip
+    lsql = f"""SELECT source_id, instrument_uid, count(DISTINCT parcel_uid)
+               FROM instrument_parcels WHERE instrument_uid IN {_in({u for _, u in sales})}
+               GROUP BY ALL"""  # noqa: S608
+    lots = {(str(a), str(b)): int(n) for a, b, n in con.execute(lsql).fetchall()} if sales else {}
+    acres = _rows(con, f"""
+        SELECT DISTINCT parcel_uid, source_id, acres FROM parcel_acres
+        WHERE parcel_uid IN {_in(uids)} AND acres IS NOT NULL ORDER BY source_id
+    """, []) if uids and _has(con, "parcel_acres") else []  # noqa: S608  # fmt: skip
     equity = _equity_rows(con, uids)
     pfacts = _parcel_facts(con, uids)
     past = owners_as_of(con, uids, as_of) if as_of and uids else {}
@@ -921,6 +975,9 @@ def show_parcel(
         r["documents"] = [d for d in docs if d["parcel_uid"] == uid]
         r["value_history"] = [v for v in values if v["parcel_uid"] == uid
                               and v["source_id"] == r["source_id"]]  # fmt: skip
+        r["value_summary"] = value_summary([x for x in found if x["parcel_uid"] == uid],
+                                           r["documents"], lots)  # fmt: skip
+        r["acres"] = [a for a in acres if a["parcel_uid"] == uid]
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])
@@ -1298,7 +1355,74 @@ def judgments(
         batch = [r for r in batch if not hide_expired or (r.get("enforce_days_left") or 0) >= 0]
         out += [r for r in add_collect_grade(con, batch)
                 if (r["collect_grade"] in wanted if wanted else not _not_live(r))]  # fmt: skip
-    return out[:limit]
+    return label_amounts(out[:limit])
+
+
+# Instrument references that make two recorded judgments one claim: a correction or a
+# re-recording of a judgment records the same debt again, never a second one.
+SAME_CLAIM_REFS = ("corrects", "re_records")
+
+
+def label_amounts(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Each judgment row's amount_label: 'actual' when its source states an amount, with
+    amount_basis naming where (a court row's judgment, judgment_terms or docket_text; a
+    recorded row's 'recorded_index', the amount on the recorded instrument's index entry), or
+    'unknown' when the source states none. No amount is estimated (Trey's Q11)."""
+    for r in rows:
+        if r.get("amount") is None:
+            r["amount_label"], r["amount_basis"] = "unknown", None
+        else:
+            r["amount_label"] = "actual"
+            r["amount_basis"] = r.get("amount_basis") or "recorded_index"
+    return rows
+
+
+def judgment_totals(con: duckdb.DuckDBPyConnection,
+                    rows: list[dict[str, Any]]) -> dict[str, Any]:  # fmt: skip
+    """Headline totals over judgment rows (as judgments() returns them, so over the rows
+    shown), each claim counted once. Rows with one judgment_ref are one claim (a judgment
+    listed for several leads or parcels), and a recorded judgment that corrects or re-records
+    another listed one (instrument_refs SAME_CLAIM_REFS, same source) joins its claim. A
+    claim's amount is that of its latest-recorded member that states one; a claim no member
+    of which states an amount is counted in claims_amount_unknown and never valued. Recorded
+    judgments are not tied to court cases here (instrument_case is not in the index), so an
+    abstract and the court judgment it abstracts can be two claims."""
+    label_amounts(rows)
+    by_ref = {r["judgment_ref"]: r for r in rows}
+    parent = {ref: ref for ref in by_ref}
+
+    def root(ref: str) -> str:
+        while parent[ref] != ref:
+            parent[ref] = parent[parent[ref]]
+            ref = parent[ref]
+        return ref
+
+    if by_ref and _has(con, "instrument_refs"):
+        uid = {(r["source_id"], r["judgment_ref"][len(r["source_id"]) + 1 :]): ref
+               for ref, r in by_ref.items()}  # fmt: skip
+        sql = f"""SELECT source_id, from_uid, to_uid FROM instrument_refs
+                  WHERE ref_type IN {_in(SAME_CLAIM_REFS)}
+                    AND source_id IN {_in({sid for sid, _ in uid})}"""  # noqa: S608
+        for sid, a, b in con.execute(sql).fetchall():
+            if (sid, a) in uid and (sid, b) in uid:
+                parent[root(uid[(sid, a)])] = root(uid[(sid, b)])
+    claims: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for ref in sorted(by_ref):
+        claims[root(ref)].append(by_ref[ref])
+    total, unknown = 0.0, 0
+    basis: defaultdict[str, int] = defaultdict(int)
+    for members in claims.values():
+        stated = [m for m in members if m["amount"] is not None]
+        if not stated:
+            unknown += 1
+            continue
+        last = max(stated, key=lambda m: (str(m.get("recorded_on") or ""), m["judgment_ref"]))
+        total += float(last["amount"])
+        basis[last["amount_basis"]] += 1
+    return {"rows": len(rows), "claims": len(claims),
+            "claims_with_amount": len(claims) - unknown, "amount_total": total,
+            "claims_amount_unknown": unknown, "amount_basis": dict(sorted(basis.items())),
+            "merged": sorted(ref for ref in by_ref if root(ref) != ref)}  # fmt: skip
 
 
 def _not_live(r: dict[str, Any]) -> bool:
@@ -1316,7 +1440,14 @@ def _not_live(r: dict[str, Any]) -> bool:
     return bool(status) and re.search(rubric()["dismissed_status"], status, re.I) is not None
 
 
-def _print_judgments(rows: list[dict[str, Any]]) -> None:
+def _print_judgments(rows: list[dict[str, Any]], totals: dict[str, Any] | None = None) -> None:
+    if totals is not None:
+        print(
+            f"{totals['claims']} claims in {totals['rows']} rows: "
+            f"{totals['claims_with_amount']} with stated amounts, "
+            f"{_money(totals['amount_total']) or '$0'} counted once; "
+            f"{totals['claims_amount_unknown']} amounts unknown"
+        )
     for r in rows:
         seniors = len(r["senior_items"] or [])
         print(
@@ -1587,6 +1718,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
     )
     ap.add_argument("--min-amount", type=float)
     ap.add_argument("--min-value", type=float, help="with --judgments: minimum parcel value")
+    ap.add_argument(
+        "--totals",
+        action="store_true",
+        help="with --judgments --json: {totals, rows}, each claim counted once",
+    )
     ap.add_argument("--grades", default="A", help="with --judgments: grades, e.g. ABC")
     ap.add_argument(
         "--court-only", action="store_true", help="with --judgments: court money judgments only"
@@ -1693,9 +1829,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - CLI
             print(e, file=sys.stderr)
             return 1
         if not args.json:
-            _print_judgments(rows)
+            _print_judgments(rows, judgment_totals(con, rows))
             return 0
-        out = rows
+        out = {"totals": judgment_totals(con, rows), "rows": rows} if args.totals else rows
     elif args.docket:
         try:
             out = docket_search(con, args.docket, args.state, args.limit)
