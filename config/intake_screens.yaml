@@ -93,7 +93,7 @@ consumer_creditors:
   - '\bMARINER\s+FINANCE\b'
   - '\bSECURITY\s+FINANCE\b'
 # Below this amount a consumer claim is screened out (`consumer_below_minimum`). The buyer
-# said "only if very large" and named no figure: owner to confirm.
+# said "only if very large" and named no figure; owner confirmed $100,000 on 2026-12-15.
 consumer_min_amount: 100000
 
 # Reasons screened out of the main sheet by default.
