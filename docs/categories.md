@@ -190,7 +190,7 @@ A judgment past its confirmed time limit in a state whose confirmed rule allows 
 
 | Rule | Kind | Status | Sources | States |
 |---|---|---|---|---|
-| `expired_in_renewable_state` | gate_block | ok | — | CA, FL, GA, IL, MI, NY, OH, PA, TX |
+| `expired_in_renewable_state` | gate_block | ok | — | CA, FL, GA, IA, IL, MI, NY, OH, PA, TX, UT |
 | `renewal_seen` | gate_block | ok | — | AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NJ, NM, NV, NY, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY |
 
 States whose config/sol.yaml renewable is null are not selected by expired_in_renewable_state (TODO(Brandon) per state). Whether a lapsed lien can still be revived is a legal question; the rule lists the dates and the state's confirmed rule only.
