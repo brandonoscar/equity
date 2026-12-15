@@ -464,3 +464,54 @@ def test_judgment_screens(court: Any) -> None:
            "government_debtor": False, "national_defendant_min_circuits": None}  # fmt: skip
     assert screen_reasons({**gov, "recorded_on": date(1980, 1, 1), "debtor_circuits": 9}, off,
                           today) == []  # fmt: skip
+
+
+FJC, CL = "us.fjc.idb.direct.civil_judgments", "us.courtlistener.dockets"
+DOCKET = {"court_id": "us.flmd", "case_number_norm": "8:24-00123", "nature_of_suit": "190",
+          "filed_on": "2024-01-10"}  # fmt: skip
+FEDERAL: dict[str, dict[str, list[dict[str, Any]]]] = {
+    "fl.testcounty.parcels": {
+        "party": [{"party_id": "o1", "raw_name": "TESTOWNER HOTEL PROPERTIES LLC",
+                   "party_kind": "org", "address_id": "a1"}],
+        "owner_snapshot": [{"party_id": "o1", "parcel_uid": "12017-0001"}],
+        "parcel": [{"parcel_uid": "12017-0001", "jurisdiction": "12017",
+                    "situs_address_id": "a1"}],
+        "parcel_assessment": [{"parcel_uid": "12017-0001", "tax_year": 2025,
+                               "appraised_total": 400000}],
+        "address": [{"address_id": "a1", "line1": "1 ELM TEST ST", "zip5": "34450", **ZIP}],
+    },
+    FJC: {  # the IDB names the defendant cut at about 30 characters
+        "party": [{"party_id": "f1", "raw_name": "TESTOWNER HOTEL PROPERT", "party_kind": "org"},
+                  {"party_id": "f2", "raw_name": "TESTOWNER LENDER BANK", "party_kind": "org"}],
+        "court_case": [{"case_uid": "k1", "case_number_raw": "8:24-cv-00123", **DOCKET}],
+        "case_party": [{"case_uid": "k1", "party_id": "f1", "role": "defendant"},
+                       {"case_uid": "k1", "party_id": "f2", "role": "plaintiff"}],
+        "judgment": [{"judgment_uid": "fj1", "case_uid": "k1", "entered_on": "2024-06-01",
+                      "principal": 250000, "judgment_type": "default"}],
+    },
+    CL: {  # the same docket in CourtListener, with the full name and no judgment of its own
+        "party": [{"party_id": "n1", "raw_name": "TESTOWNER HOTEL PROPERTIES LLC",
+                   "party_kind": "org"},
+                  {"party_id": "n2", "raw_name": "TESTOWNER LENDER BANK", "party_kind": "org"}],
+        "court_case": [{"case_uid": "q1", "case_number_raw": "8:24-cv-00123", **DOCKET}],
+        "case_party": [{"case_uid": "q1", "party_id": "n1", "role": "defendant"},
+                       {"case_uid": "q1", "party_id": "n2", "role": "plaintiff"}],
+    },
+}  # fmt: skip
+
+
+def test_court_judgment_takes_the_docket_full_name(tmp_path: Path) -> None:
+    """An FJC judgment whose defendant name is cut matches an owner by the full name that
+    CourtListener's record of the same docket (court_id + case_number_norm) gives; the debtor
+    ref cites the CourtListener party, and the cut name stays as its own row."""
+    from equity.court_judgments import store_court_judgments
+
+    write_sources(tmp_path / "lake", FEDERAL)
+    con = _index(tmp_path / "lake", tmp_path / "f.duckdb")
+    store_court_judgments(con)
+    rows = con.execute("SELECT judgment_ref, debtor_ref, debtor_name, grade, parcel_uid "
+                       "FROM court_judgments ORDER BY debtor_ref").fetchall()  # fmt: skip
+    assert rows == [
+        (f"{FJC}:k1", f"{CL}:n1", "TESTOWNER HOTEL PROPERTIES LLC", "C", "12017-0001"),
+        (f"{FJC}:k1", f"{FJC}:f1", "TESTOWNER HOTEL PROPERT", None, None),
+    ]

@@ -103,7 +103,8 @@ CREATE TABLE IF NOT EXISTS instrument_parties (
     source_id VARCHAR, instrument_uid VARCHAR, party_id VARCHAR, role VARCHAR);
 CREATE TABLE IF NOT EXISTS cases (
     source_id VARCHAR, case_uid VARCHAR, court_id VARCHAR, case_number VARCHAR,
-    case_type VARCHAR, nature_of_suit VARCHAR, filed_on DATE, closed_on DATE, status VARCHAR);
+    case_type VARCHAR, nature_of_suit VARCHAR, filed_on DATE, closed_on DATE, status VARCHAR,
+    case_number_norm VARCHAR);
 CREATE TABLE IF NOT EXISTS case_parties (
     source_id VARCHAR, case_uid VARCHAR, party_id VARCHAR, role VARCHAR);
 CREATE TABLE IF NOT EXISTS judgments (
@@ -439,6 +440,9 @@ INDEXED: dict[str, tuple[str, dict[str, str], bool]] = {
             "filed_on": "filed_on",
             "closed_on": "closed_on",
             "status": "status",
+            # the court's own docket key (federal: office:docket core), so two sources'
+            # records of one case join on court_id + case_number_norm
+            "case_number_norm": "case_number_norm",
         },
         True,
     ),
@@ -735,6 +739,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         _migrate(con)
         con.execute(SCHEMA)
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
+        con.execute("ALTER TABLE cases ADD COLUMN IF NOT EXISTS case_number_norm VARCHAR")
         sync_restricted(con)
         _load_nicknames(con)
         con.execute(VIEWS)

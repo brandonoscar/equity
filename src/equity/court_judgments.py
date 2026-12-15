@@ -8,7 +8,10 @@ judgment is a case, so its debtors never reach leads. This table covers every so
 kind's legal_form is court_judgment (config/debt_kinds.yaml) and that has judgment rows.
 
 Per judgment (one row per matched parcel, or one row with no parcel):
-  debtor        the case's debtor parties, or its defendants when it names no debtor
+  debtor        the case's debtor parties, or its defendants when it names no debtor; for a
+                money judgment, also the defendants of the same case in a docket-name source
+                (CourtListener: full names for the FJC's cut ones), by court_id +
+                case_number_norm, with debtor_ref pointing at that source's record
   creditors     the other side (creditor, plaintiff); creditor_type government when a name is
                 flagged government or matches search_index.GOVERNMENT, else private
   amount        the judgment's principal; else the judgment terms' principal; else the largest
@@ -86,10 +89,33 @@ SELECT p.source_id, p.case_uid, p.party_id,
        CASE WHEN p.role = 'debtor' OR (p.role = 'defendant' AND NOT p.has_debtor) THEN 'debtor'
             WHEN p.role IN ('creditor', 'plaintiff') THEN 'creditor' END AS side,
        n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
-       n.address_id, name_suffix(n.raw_name) AS suffix
+       n.address_id, name_suffix(n.raw_name) AS suffix, p.source_id AS party_source
 FROM p JOIN names n ON n.source_id = p.source_id AND n.party_id = p.party_id
 LEFT JOIN addresses a ON a.address_id = n.address_id
-WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff');
+WHERE p.role IN ('debtor', 'defendant', 'creditor', 'plaintiff')
+UNION ALL
+-- The same case in a docket-name source (CourtListener's docket for an FJC judgment, whose
+-- own names stop at about 30 characters): its defendants owe the judgment too, joined on
+-- court_id + case_number_norm as equity.matching.resolve does (DOCKET_NAME_SOURCES). The
+-- judgment's own parties stay; party_source says whose record the name is.
+SELECT j.source_id, j.case_uid, cp.party_id, 'debtor' AS side,
+       n.raw_name, n.name_key, n.party_kind, n.org_form, n.name_flag, a.street_key, a.zip5,
+       n.address_id, name_suffix(n.raw_name) AS suffix, cp.source_id AS party_source
+FROM (SELECT DISTINCT source_id, case_uid FROM judgments
+      WHERE source_id IN (SELECT source_id FROM _cj_src)
+        AND judgment_type IN ('default', 'money', 'deficiency', 'consent')) j
+JOIN cases jc ON jc.source_id = j.source_id AND jc.case_uid = j.case_uid
+JOIN cases nc ON nc.court_id = jc.court_id AND nc.case_number_norm = jc.case_number_norm
+ AND nc.source_id IN (SELECT source_id FROM _cj_names_src) AND nc.source_id <> j.source_id
+JOIN case_parties cp ON cp.source_id = nc.source_id AND cp.case_uid = nc.case_uid
+ AND cp.role IN ('defendant', 'debtor')
+JOIN names n ON n.source_id = cp.source_id AND n.party_id = cp.party_id
+LEFT JOIN addresses a ON a.address_id = n.address_id
+-- a name the judgment's own record already gives in full adds nothing
+WHERE NOT EXISTS (SELECT 1 FROM p JOIN names n2 ON n2.source_id = p.source_id
+                  AND n2.party_id = p.party_id
+                  WHERE p.source_id = j.source_id AND p.case_uid = j.case_uid
+                    AND p.role IN ('debtor', 'defendant') AND n2.name_key = n.name_key);
 
 CREATE OR REPLACE TEMP TABLE _cj_debtors AS
 SELECT DISTINCT d.*, cj.state FROM _cj_parties d JOIN _cj cj USING (source_id, case_uid)
@@ -150,14 +176,14 @@ WITH cred AS (
            bool_or(name_flag = 'government' OR regexp_matches(upper(raw_name), $gov)) AS gov
     FROM _cj_parties WHERE side = 'creditor' GROUP BY ALL
 ), rows AS (  -- matched parcels; a name on too many parcels keeps one row without them
-    SELECT d.source_id, d.case_uid, d.party_id, d.raw_name, d.name_key,
+    SELECT d.source_id, d.case_uid, d.party_id, d.party_source, d.raw_name, d.name_key,
            d.street_key, d.zip5, m.parcel_uid, m.level, m.at_situs, m.owner_refs,
            m.owned_parcels
     FROM _cj_debtors d JOIN _cj_match m USING (source_id, case_uid, party_id)
     WHERE m.owned_parcels <= $max_parcels
     UNION ALL
-    SELECT d.source_id, d.case_uid, d.party_id, d.raw_name, d.name_key, d.street_key, d.zip5,
-           NULL, NULL, NULL, NULL, max(m.owned_parcels)
+    SELECT d.source_id, d.case_uid, d.party_id, d.party_source, d.raw_name, d.name_key,
+           d.street_key, d.zip5, NULL, NULL, NULL, NULL, max(m.owned_parcels)
     FROM _cj_debtors d LEFT JOIN _cj_match m USING (source_id, case_uid, party_id)
     GROUP BY ALL HAVING max(m.owned_parcels) IS NULL OR max(m.owned_parcels) > $max_parcels
 ), senior AS (
@@ -209,7 +235,7 @@ SELECT r.source_id || ':' || r.case_uid AS judgment_ref,
        CAST(cj.amount AS DOUBLE) AS amount, c.creditors,
        CASE WHEN c.gov THEN 'government' WHEN c.creditors IS NOT NULL THEN 'private'
             ELSE 'unknown' END AS creditor_type,
-       r.source_id || ':' || r.party_id AS debtor_ref, r.raw_name AS debtor_name, r.name_key,
+       r.party_source || ':' || r.party_id AS debtor_ref, r.raw_name AS debtor_name, r.name_key,
        nf.name_records_in_state,
        CASE r.level WHEN 3 THEN 'A' WHEN 2 THEN 'B' WHEN 1 THEN 'B' WHEN 0 THEN 'C' END
          AS grade,
@@ -289,6 +315,10 @@ def store_court_judgments(con: duckdb.DuckDBPyConnection, log: Any = lambda _m: 
     if srcs:
         con.executemany("INSERT INTO _cj_src VALUES (?, ?)", [list(s) for s in srcs])
     fips = sorted({(c.state_fips, c.state) for c in counties()})
+    from equity.matching.resolve import DOCKET_NAME_SOURCES
+
+    con.execute("CREATE OR REPLACE TEMP TABLE _cj_names_src (source_id VARCHAR)")
+    con.executemany("INSERT INTO _cj_names_src VALUES (?)", [[s] for s in DOCKET_NAME_SOURCES])
     con.execute("CREATE OR REPLACE TEMP TABLE _cj_fips (fips VARCHAR, state VARCHAR)")
     con.executemany("INSERT INTO _cj_fips VALUES (?, ?)", [list(f) for f in fips])
     con.execute("CREATE OR REPLACE TEMP TABLE _j_sol (state VARCHAR, years DOUBLE)")
