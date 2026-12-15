@@ -99,7 +99,7 @@ A run writes one decision per match (`equity.matching.decisions`): a rule's `aut
 | `title_vesting.share_stated` | the deed or owner string states the owner's share ("1/2 INT", "UND 1/3", "25%"); `share_pct` is empty otherwise (never an assumed equal split) |
 | `debtor_summary.equity_share_est` | `equity_est` times `stated_share_pct`: the share every parcel the debtor is matched to states for the matched owner (latest roll); empty when any parcel states none or the shares differ (never an assumed split) |
 | `instrument_terms.amount_basis` | `actual`: the amount is printed in the record; `estimated`: computed from printed numbers, method in `amount_method`; `unknown`: no amount printed |
-| `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge); on eviction sources (debt kind `eviction`) `hearing_status` is the court case status, `hearing_result` the judgment-for party or the disposition, and `compliance_status` the Sheriff's status of the warrant or writ (Received, Executed, Cancelled - Paid, Served...), each as published. On sales files and transfer declarations (V0043): `sale_qualified` (the source's own qualified, arm's-length or valid indicator: Q/U, Yes/No, T/F), `sale_validity` (the source's sale validity or qualification code or text, e.g. 'H-UNQUALIFIED - FORCED SALE', 'LOVE AND AFFECTION SALE'), `parcels_in_sale` (number of parcels the source says the sale conveyed), `multi_parcel_sale` (the source's Y/N flag), `outstanding_mortgage` (Illinois PTAX-203 line 15: dollars of mortgage the property stays subject to, as declared; stored only above 0.00), and `related_party_sale`, `court_ordered_sale`, `sale_in_lieu_of_foreclosure` (PTAX-203 boxes 10b, 10d, 10e; stored only when checked, so no row means unchecked). None says a sale was or was not at arm's length, only what the source said; codes are each source's own and are not mapped to one scale. On building permits, rental licences and short-term rental registrations (V0047): `permit_status` (the permit's, licence's or registration's status: issued, finaled, expired, active...), `work_class` (the source's class or type of work: new, alteration, roof, HVAC...), `square_feet`, `dwelling_units`, `units_added` and `units_removed` (numbers as the source gives them for the work or the registration; `source_field` names the column, e.g. a total, added or project square footage). A 0 the source prints is stored as 0; a blank writes no row. Status and work words are each source's own, not mapped to one list |
+| `instrument_fact.fact` | a status the source publishes about the instrument, copied as given from `source_field`: `hearing_status` and `hearing_result` (the tribunal's case status and decision), `penalty_imposed` and `paid_amount` (dollars), `compliance_status` (e.g. paid in full, docketed), `charge_description` (the first charge); on eviction sources (debt kind `eviction`) `hearing_status` is the court case status, `hearing_result` the judgment-for party or the disposition, and `compliance_status` the Sheriff's status of the warrant or writ (Received, Executed, Cancelled - Paid, Served...), each as published. On sales files and transfer declarations (V0048): `sale_qualified` (the source's own qualified, arm's-length or valid indicator: Q/U, Yes/No, T/F), `sale_validity` (the source's sale validity or qualification code or text, e.g. 'H-UNQUALIFIED - FORCED SALE', 'LOVE AND AFFECTION SALE'), `parcels_in_sale` (number of parcels the source says the sale conveyed), `multi_parcel_sale` (the source's Y/N flag), `outstanding_mortgage` (Illinois PTAX-203 line 15: dollars of mortgage the property stays subject to, as declared; stored only above 0.00), and `related_party_sale`, `court_ordered_sale`, `sale_in_lieu_of_foreclosure` (PTAX-203 boxes 10b, 10d, 10e; stored only when checked, so no row means unchecked). None says a sale was or was not at arm's length, only what the source said; codes are each source's own and are not mapped to one scale. On building permits, rental licences and short-term rental registrations (V0049): `permit_status` (the permit's, licence's or registration's status: issued, finaled, expired, active...), `work_class` (the source's class or type of work: new, alteration, roof, HVAC...), `square_feet`, `dwelling_units`, `units_added` and `units_removed` (numbers as the source gives them for the work or the registration; `source_field` names the column, e.g. a total, added or project square footage). A 0 the source prints is stored as 0; a blank writes no row. Status and work words are each source's own, not mapped to one list |
 | `instrument.legal_desc_raw` (eviction sources) | the premises the case or notice is about, as printed (`property_address` in the source config: street, city, state and ZIP joined); a block-level address ('700 Block Of ...') is kept as text only, with no address row. The tenant living there is never stored |
 | `value_estimate.basis` | `assessed`, `appraised`, `market_estimate`, `sale_price`, `broker_opinion`, as the source labels it; never converted or adjusted |
 | `judgment_detail.entry_method` | as the docket states it: `default`, `consent`, `agreed`, `summary`, `trial`, `arbitration_award`, `confession`, `other`, `unknown` |
@@ -331,6 +331,37 @@ means the institution is exempt from reporting the field.
 | `dataset` | `ffiec_data_browser`: the Data Browser's current dataset for the year |
 | `mortgage_loan_candidate.*` | derived (rule `hmda.loan_candidate` v1, `equity.hmda_candidates`): for each current MORTGAGE or DEED_OF_TRUST whose `jurisdiction` is the county and with at least one lender or beneficiary party, every loaded `hmda_loan` of the county that passes every test: (1) `activity_year` is the year of `executed_on` when the document states it, else of `recorded_on`, or the year before when recorded in January or February (only years loaded for the county are searched: `years_searched`); (2) `lender_key(respondent_name)` equals `lender_key` of a lender or beneficiary party's `raw_name` (`lender_keys`), where `lender_key` = upper case, a trailing `NATIONAL ASSOCIATION` made `NA`, then the matcher's `org_key` and `org_loose`; (3) when `principal_amount` is above zero, `loan_amount` = floor(principal_amount / 10,000) x 10,000 + 5,000; (4) when a parcel of the document (`instrument_parcel`) has a `point_in_area` tract of the vintage the loan's year uses, the loan's `census_tract` is one of them (2018-2021: the parcel's tiger2010 tract, else a 2010 tract the Census relationship file pairs with its 2020 tract), and a loan with no tract fails. `tract_basis` is the weakest test used over the years searched (`tract`, `tract_2010_overlap`, `county` = no tract test); `parcel_tracts` lists the parcel tracts as `vintage:geoid`. One row per (document, candidate) for 1 to 10 candidates, with the HMDA row cited (`loan_row_id`, `loan_uid`) and its terms copied; one row with no loan for 0 or more than 10. `candidates` counts the loans that pass; `loan_candidate_of` counts the documents of the run a listed loan passes for. A candidate is never a fact about the borrower or the document |
 
+### Tax-sale stages (`tax_sale_event`; V0006)
+
+What a tax-sale list loaded as a lien source (`tax_sale_events` in its `config/liens/` file,
+`equity.adapters.tax_sale_events`) prints about where a parcel stands in the tax-sale process.
+One row per stage the list prints, per parcel, per distinct date, tax year, certificate and
+printed status of the list's row (`record_key`). Nothing is computed: no date from a year, no
+deadline from a statute, no balance from interest rules.
+
+| Column | Definition |
+|---|---|
+| `status_raw` | the stage, then `: ` and the list's own status text when it prints one (`certificate_sale: REDEEMED`, `offered: 90 Day Notice`, `adjudicated: AJ`). Stages: `delinquent` (on a delinquent tax list or defaulted roll), `certified` (certified delinquent), `certificate_sale` (a tax lien certificate sold to a bidder, or the list's sale result), `struck_off` (no bid: the certificate or parcel struck off to the county or state), `deed_application` (a tax deed applied for), `deed_sale` (the parcel sold at a tax deed or forfeited land sale), `deed_issued` (a tax deed issued, to a buyer or the state), `redeemed`, `forfeited` (forfeited to the county, state or treasurer), `adjudicated` (adjudicated to a Louisiana parish or city), `offered` (on the list for an upcoming lien, deed or land sale) |
+| `event` | `listed_delinquent`, `certified_to_auditor`, `sold`, `deed_issued`, `redeemed` when the list prints the stage's own date; `status_reported` when it prints none (the row is dated the list's own date, or the day it was read: the list, as of that date, shows the parcel at that stage; `delinquent` keeps `listed_delinquent`) and for stages with no event value of their own (`struck_off`, `deed_application`, `forfeited`, `adjudicated`, `offered`) |
+| `event_date` | the stage's date as printed; a bare year is not a date, so a list printing only a sale year writes no dated sale. Never after the day the list was read |
+| `amount` | the amount the list prints with the stage, as printed: owed or redeemable (`delinquent`, `forfeited`, `offered`, `struck_off` face amount), paid by the buyer (`certificate_sale`), paid to redeem (`redeemed`). Los Angeles County's defaulted roll: `Redemption_Amount`, the amount to redeem as the roll computes it for its `Compute_MonthYear` |
+| `tax_year` | the tax year the list prints for the stage |
+| `certificate_no` | the certificate, sale or bid number the list prints |
+
+No loaded list prints a redemption deadline per row. A migration would give `tax_sale_event`
+the event values `forfeited`, `adjudicated`, `offered`, `struck_off` and columns
+`redemption_deadline` (as printed), `redemption_amount` and `amount_as_of`, so these can move
+out of `status_raw` and `amount`.
+
+### Tax balance history (`data/derived/tax_balances/`, `equity.tax_balances`)
+
+The amount each delinquent-tax or tax-lien listing (debt kind `tax_delinquency` or
+`tax_lien`) showed in each dated snapshot of its source: `amount` is `principal_amount` as
+printed on that snapshot date; `previous_amount` the source's snapshot just before, when the
+listing was on it; `amount_change` the difference of the two printed amounts. `on_list` is
+false on the first snapshot a listing is missing from after being on the one before; nothing
+says why it dropped. Balances between snapshots are not estimated.
+
 ### Document types added in V0051
 
 What a recorded document is, as the recorder's index or the source names it. The type says
@@ -469,12 +500,19 @@ One row per fact, subject and run. Values are numbers, dates or yes/no.
 | `release_matches_no_lien` | instrument (× instrument) | yes/no | a recorded RELEASE that no lien_status row and no debt names as its matched release; related: the instrument it cites, if any; rule_id ends with cites_none, cites_loaded or cites_unloaded (V0047) |
 | `mortgage_same_day_as_deed_to_borrower` | instrument × instrument | yes/no | a recorded mortgage and a DEED recorded the same day on one of its lots to a grantee with a borrower's name (the printed pattern of a purchase-money loan; no legal finding) (V0052) |
 
-### Chain of title (search index `chain_facts`)
+### Chain of title (search index `chain_facts`, lake `derived_fact`; V0058)
 Rule `chain_of_title.<fact>` v1, in `derived_fact`'s columns (subject, related, value, as_of,
-citations as `source_id:instrument_uid`). Stored in the search index only: `derived_fact`'s
-CHECK lists its fact names, so writing them there needs a migration that adds these five.
+citations as `source_id:instrument_uid`). Stored in the search index (`chain_facts`) and, by
+`python -m equity.chain_of_title lake`, in the lake as `derived_fact` rows
+(`data/lake/<source>/derived_fact/deed_chain.parquet`, one file per deed source; V0058 adds the
+five names). In the lake, run_id is `chain_of_title@1:<as_of>:<first 12 hex of sha256(source_id)>`
+with as_of the source's latest, and row_id the first 32 hex of sha256 of run, rule, fact,
+subject, related record and text value (as the match run's). The lake holds no parcel roll per
+deed source, so `parcel_no_deed_loaded` is in the search index only.
 as_of is the latest recording date in the deed's chain (for `parcel_no_deed_loaded`, in the
-parcel's county).
+parcel's county). A chain key compares whole names: a grantor printed `TESTOWNER ALPHA` and a
+previous grantee printed `TESTOWNER ALPHA AND BETA` as one party have different keys, so
+`deed_grantor_not_prior_grantee` is yes for them.
 | Fact | Subject | Value | Definition |
 |---|---|---|---|
 | `deed_grantor_not_prior_grantee` | deed × previous deed of the chain | yes/no | yes when no grantor of the deed has the chain key of a grantee of the previous deed, no when one has; no row when either deed names nobody |
@@ -546,6 +584,45 @@ every same-name link is a lead, never proof. An alias in a caption ("AKA") is no
 | `company_officer_in_bankruptcy` | party × case | text (the role) | an organization debtor of the state (debt document debtor, borrower or grantor; judgment defendant) whose registered business (same `org_key`, same state) has a person in a role whose name is the debtor of a bankruptcy case of the state: the reverse of the screen's `bankruptcy_affiliates` |
 Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
 `derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
+
+### Docket events (search index `docket_events`; `clock_event`, `judgment_event`, `judgment_detail`)
+A docket entry is classified only by what its text prints, by the keyword table of its court's
+config (`docket_events` in `config/courts_state/<court>.yaml`, read by `equity.docket_events`,
+rule version 1): within a family the first matching rule wins, a family's `exclude` keeps
+requests, responses and (where set) denials out of it, and an entry no rule takes is a docket
+entry only. No event is ever read from the absence of an entry. Tables exist for the courts
+whose dockets are loaded with text: `fl.citrus.civil` (every family) and
+`fl.hillsborough.garnishment` (writs of garnishment filed and issued). The loaded TX and IN
+court sources write no docket entries (Harris District and JP extracts carry the case's
+disposition and an undated status; the Hamilton judgment books carry judgments only), so they
+have no table. Stored by `compact` and `pull` in the search index table `docket_events` (one row
+per entry and family: `family`, `event`, `judgment_event`, `judgments_before` = the case's
+judgments in the index entered on or before the entry, `config`, `rule_version`, `text`) and
+shown by `--show` as `docket_events`.
+| Family | Event | The entry prints |
+|---|---|---|
+| clock | `clock_event.event` values | a suggestion or notice of bankruptcy (`bankruptcy_stay_began`), relief from or lifting of a stay (`stay_lifted`), a notice of appeal (`appeal_filed`), an order staying execution (`enforcement_stayed`); an appellate decision (family appeal) is also `appeal_decided`. Fl.citrus.civil writes them as `clock_event` rows of each judgment of the case entered on or before the entry |
+| enforcement | `execution_writ` | a writ of execution (alias, pluries), with no word that it issued |
+| | `execution_writ_issued` | a writ of execution issued; fl.citrus.civil also writes `judgment_event` `execution_issued` for the case's only judgment entered on or before it |
+| | `execution_returned` | a return of a writ of execution, outcome not printed |
+| | `execution_returned_unsatisfied` | an execution entry that says unsatisfied, nulla bona or no property found |
+| | `execution_returned_satisfied` | a return of execution that says satisfied or paid in full |
+| | `execution_satisfied` | a satisfaction of a writ of execution |
+| | `levy` | a (sheriff's) notice of levy |
+| | `garnishment_writ`, `garnishment_writ_filed`, `garnishment_writ_issued` | a writ of (continuing) garnishment; filed or issued when the entry says so (a prejudgment writ and a motion for a writ are not taken) |
+| | `garnishment_answer` | the garnishee's answer to the writ |
+| | `garnishment_answer_nothing_held` | a garnishee's answer that says not indebted, no funds, no money, holds nothing, not employed or no property |
+| | `garnishment_judgment` | a final judgment of or in garnishment, or against the garnishee |
+| | `garnishment_judgment_vacated` | an order vacating or setting aside a judgment of garnishment |
+| | `garnishment_dismissed` | an order dissolving, dismissing or releasing a writ of garnishment (or granting a motion to), a writ dissolved or dismissed, a notice of dismissal or release of the garnishment |
+| | `garnishment_satisfied` | a satisfaction of a judgment or writ of garnishment |
+| vacate | `vacate_motion_filed` | a motion to vacate or set aside a judgment (not a clerk's default) -> `judgment_detail.vacate_motion_on`, the first one on or after the judgment |
+| | `vacate_granted`, `vacate_denied`, `vacate_withdrawn` | an order granting the motion or vacating the judgment, an order denying it (or "... - DENIED"), a notice withdrawing it -> `judgment_detail.vacate_result` `granted` / `denied` / `withdrawn`, the latest one |
+| appeal | `appeal_affirmed`, `appeal_reversed`, `appeal_modified`, `appeal_dismissed` | a mandate, opinion or appeal entry that says affirmed, reversed, affirmed or reversed in part or modified, or the appeal dismissed -> `judgment_detail.appeal_result`, the latest one; `appeal_filed_on` is the first clock `appeal_filed` |
+`judgment_detail`'s vacate and appeal columns are filled only from entries tied to the
+judgment (its case's only judgment entered on or before the entry) and dated on or after it; a
+column no entry states stays empty, never `pending`. The enforcement events have no lake table
+with that vocabulary (no migration adds one), so they live in the search index only.
 
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):

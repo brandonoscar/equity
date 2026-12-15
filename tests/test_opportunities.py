@@ -213,9 +213,13 @@ def test_config_has_the_eighteen_categories_and_is_sound() -> None:
     assert cfg.ids() == IDS
     assert validate(cfg) == []
     assert cfg.status == "draft"
-    # unset owner parameters stay null, never filled by code
+    # the owner's values (2026-12-15); a parameter left null stays null, never filled by code
     dormant = cfg.category("dormant_mortgages").selectors[0]
-    assert dormant.params == {"min_years": None} and dormant.unset() == ["min_years"]
+    assert dormant.params == {"min_years": 12} and dormant.unset() == []
+    ratio = next(x for x in cfg.category("overpaid_property_taxes").selectors
+                 if x.rule == "assessed_above_town_ratio")  # fmt: skip
+    assert ratio.params == {"min_gap_points": 10} and ratio.unset() == []
+    assert _unset_dormancy(cfg).category("dormant_mortgages").selectors[0].unset() == ["min_years"]
 
 
 def test_validate_reports_every_kind_of_mistake() -> None:
@@ -295,13 +299,31 @@ def test_state_name_and_limit_filters(idx: duckdb.DuckDBPyConnection) -> None:
         category_rows(idx, "no_such_category")
 
 
+def _unset_dormancy(cfg: Config) -> Config:
+    """The config with dormant_mortgages' min_years back at null (every owner parameter in
+    the real config is set)."""
+    cat = cfg.category("dormant_mortgages")
+    sel = dataclasses.replace(cat.selectors[0], spec={**cat.selectors[0].spec,
+                                                      "params": {"min_years": None}})  # fmt: skip
+    return dataclasses.replace(cfg, categories=tuple(
+        dataclasses.replace(cat, selectors=(sel,)) if c.id == cat.id else c
+        for c in cfg.categories))  # fmt: skip
+
+
 def test_an_unset_parameter_is_reported_not_filled(idx: duckdb.DuckDBPyConnection) -> None:
-    out = category_rows(idx, "dormant_mortgages")
+    out = category_rows(idx, "dormant_mortgages", cfg=_unset_dormancy(load()))
     assert out["rows"] == []
     reason = "parameter not set: min_years (TODO(Brandon) in config/opportunity_categories.yaml)"
     assert out["skipped"] == [{"rule": "open_mortgage_older_than", "reason": reason}]
-    over = category_rows(idx, "overpaid_property_taxes")
-    assert {s["rule"] for s in over["skipped"]} >= {"assessed_above_town_ratio"}
+
+
+def test_the_owners_dormancy_age_selects(idx: duckdb.DuckDBPyConnection) -> None:
+    """min_years 12 (the owner's): mt1 (2001, on P1) is dormant on 2026-12-01; mt2 (2024) is
+    too recent."""
+    out = category_rows(idx, "dormant_mortgages", as_of=date(2026, 12, 1))
+    assert out["skipped"] == []
+    assert [(r["parcel_uid"], r["ref"], r["date"]) for r in out["rows"]] == [
+        ("39001-P1", f"{PAR}:o1", date(2001, 5, 1))]  # fmt: skip
 
 
 def test_a_set_parameter_selects_by_it(idx: duckdb.DuckDBPyConnection) -> None:
@@ -374,7 +396,9 @@ def test_coverage_counts_sources_states_and_gaps() -> None:
     assert rows["charged_off_business_loans"].states == ("US",)
     assert rows["money_judgments"].sources == ("fl.hillsborough.or",)
     assert {x.status for x in rows["mechanics_liens"].selectors} == {"no source yet"}
-    assert rows["dormant_mortgages"].selectors[0].status == "parameter not set: min_years"
+    assert rows["dormant_mortgages"].selectors[0].status == "no source yet"  # no MORTGAGE here
+    unset = {r.id: r for r in coverage(_unset_dormancy(cfg), reg)}
+    assert unset["dormant_mortgages"].selectors[0].status == "parameter not set: min_years"
     renew = {x.rule: x.states for x in rows["revivable_liens"].selectors}
     assert renew == {"expired_in_renewable_state": ("CA",), "renewal_seen": ("CA", "NY", "OH")}
     estate = next(x for x in rows["inherited_property"].selectors

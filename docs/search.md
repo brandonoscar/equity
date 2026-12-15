@@ -237,6 +237,7 @@ only that table, and never re-indexes the core tables.
 | `judgment_terms` | judgment interest, costs, rate, the lien it was docketed as (rows with any of them) | `--show` cases |
 | `docket_entries` | case docket text (FL counties, federal courts) | `--show` cases (count) |
 | `tax_delinquencies` | delinquent-tax listings (WV statewide) | `--parcel` |
+| `tax_sale_events` | a parcel's tax-sale stages as a tax-sale list prints them (delinquent, certificate sold or struck off, forfeited, adjudicated, offered, deed, redeemed), dated as printed or as of the list's date; `status_raw` starts with the stage (`docs/definitions.md`) | `--parcel` |
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
@@ -441,6 +442,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_party_cases` | party → court case → judgment |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
 | `bankruptcy_facts` | stored by `compact` and `pull` (one national pass, per state): earlier filings under the same debtor name, days between filings, the trustee, a debt's holder that is a bankruptcy debtor, an organization debtor's officer who is one (`docs/definitions.md`, "Bankruptcy facts"); `--show` lists those of the record, its cases and documents |
+| `docket_events` | stored by `compact` and `pull`: each docket entry of a court with a `docket_events` table in its config (Citrus and Hillsborough garnishment, FL), classified as printed: clock events, writs of execution and garnishment and their returns, answers and outcomes, motions to vacate and their results, appellate decisions (`docs/definitions.md`, "Docket events"); `--show` lists those of the record's cases |
 | `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |

@@ -128,6 +128,9 @@ class Entity:
     # documents: earlier filings, days between filings, trustee, a holder or officer in
     # bankruptcy. Same-name links are leads, as the rule_id says.
     bankruptcy_facts: list[dict[str, Any]] = field(default_factory=list)
+    # Stored docket events (equity.docket_events) of its cases: clock, enforcement (writs,
+    # returns, garnishment outcomes), vacate and appeal entries, as the docket prints them.
+    docket_events: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -727,6 +730,9 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     ids = {ref, *(c["case_uid"] for c in e.cases),
            *(f"{source_id}:{d['instrument_uid']}" for d in e.documents)}  # fmt: skip
     e.bankruptcy_facts = facts_for(con, ids) or []
+    from equity.docket_events import events_for
+
+    e.docket_events = events_for(con, [c["case_uid"] for c in e.cases]) or []
     return e
 
 
@@ -996,8 +1002,8 @@ def show_parcel(
 def _parcel_extras(
     con: duckdb.DuckDBPyConnection, uids: set[str]
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    """Per parcel: tax delinquency listings, links to other parcels (splits, merges, condo
-    units), land and building values, and owner types."""
+    """Per parcel: tax delinquency listings, tax-sale stages, links to other parcels (splits,
+    merges, condo units), land and building values, and owner types."""
     if not uids:
         return {}
     q = {
@@ -1013,6 +1019,9 @@ def _parcel_extras(
         "owner_types": "SELECT parcel_uid, source_id, source_id || ':' || party_id AS ref, "
                        "owner_type FROM owner_types WHERE parcel_uid IN {u}",
     }  # fmt: skip
+    if _has(con, "tax_sale_events"):  # indexes built before it lack the table
+        q["tax_sale_events"] = ("SELECT * FROM tax_sale_events WHERE parcel_uid IN {u} "
+                                "ORDER BY event_date DESC, source_id, status_raw")  # fmt: skip
     out: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for key, sql in q.items():
         by: dict[str, list[dict[str, Any]]] = {}

@@ -23,6 +23,10 @@ parties:
   - {role: creditor, const: City of Shreveport}
 parcel: {kind: pin, field: GEOG_NUMBER, county_fips: "22017"}
 extra_pii: [PROP_ADDRESS, MAIL_ADDRESS]
+# Stages: adjudicated to the City (ADJUDICATED Y), as the layer shows it when read, with TOWN_TAX
+# as printed.
+tax_sale_events:
+  - {stage: adjudicated, date: listed, status: TOWN_TAX, when: {ADJUDICATED: "Y"}}
 terms:
   url: https://www.arcgis.com/home/item.html?id=0a2eff234c4c44998c5f7608f95bf06d
   summary: "City of Shreveport (owner Nikolas.Holt@shreveportla.gov, the City's ArcGIS Online org) public layer, free, no login; no licenseInfo or use restriction on the item (read 2026-11-25). services3.arcgis.com/robots.txt answers 403 (RFC 9309: no rules)."

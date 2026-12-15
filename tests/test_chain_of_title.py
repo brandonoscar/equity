@@ -256,7 +256,7 @@ def _lake(tmp: Path) -> Path:
 def test_lake_writer_writes_checked_ownership_periods(tmp_path: Path) -> None:
     lake = _lake(tmp_path)
     assert ct.deed_sources(lake) == [SRC]
-    assert ct.run(lake, log=lambda _m: None) == {SRC: 5}
+    assert ct.run(lake, log=lambda _m: None) == {SRC: {"periods": 5, "facts": 6}}
     out = lake / SRC / "ownership_period" / ct.LAKE_FILE
     rows = ct._rows(duckdb.connect(), f"SELECT * FROM '{out}' ORDER BY valid_from, owner_seq")
     assert [
@@ -290,3 +290,34 @@ def test_lake_writer_leaves_an_adapters_history_alone(tmp_path: Path) -> None:
     seen: list[str] = []
     assert ct.run(lake, log=seen.append) == {}
     assert "skipped" in seen[0]
+
+
+def test_lake_writer_writes_the_chain_facts_as_derived_facts(tmp_path: Path) -> None:
+    lake = _lake(tmp_path)
+    ct.run(lake, log=lambda _m: None)
+    out = lake / SRC / "derived_fact" / ct.LAKE_FILE
+    rows = ct._rows(duckdb.connect(), f"SELECT * FROM '{out}'")
+    got = sorted((r["fact"], r["subject_id"], r["related_id"], r["value_bool"], r["value_num"],
+                  r["value_text"]) for r in rows)  # fmt: skip
+    assert got == sorted([
+        ("deed_grantor_not_prior_grantee", "d2", "d1", False, None, None),
+        ("deed_grantor_not_prior_grantee", "d3", "d2", True, None, None),
+        ("deed_grantor_not_prior_grantee", "d4", "d3", False, None, None),
+        ("deed_co_owners_changed", "d2", "d1", None, None, "added"),
+        ("grantor_prior_conveyance_days", "d3", "d1", None, 3287.0, None),
+        ("chain_owner_unknown", "d4", PARCEL, True, None, None),
+    ])  # fmt: skip
+    assert {r["run_id"] for r in rows} == {ct.fact_run_id(SRC, date(2012, 1, 1))}
+    assert {str(r["as_of"]) for r in rows} == {"2012-01-01"}
+    assert all(r["rule_id"] == "chain_of_title." + r["fact"] for r in rows)
+    gap = next(r for r in rows if r["subject_id"] == "d3" and r["fact"].startswith("deed_g"))
+    assert gap["citations"] == '["zz.rec:d3","zz.rec:d2"]'
+    first = out.read_bytes()
+    ct.run(lake, log=lambda _m: None)
+    assert out.read_bytes() == first  # the same lake gives the same file
+
+
+def test_lake_writer_removes_facts_when_none_remain(tmp_path: Path) -> None:
+    lake = _lake(tmp_path)
+    out = lake / SRC / "derived_fact" / ct.LAKE_FILE
+    assert ct.write_facts([], out) == 0 and not out.exists()

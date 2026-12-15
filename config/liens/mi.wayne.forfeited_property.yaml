@@ -62,6 +62,9 @@ parties:
   - {role: creditor, const: Wayne County Treasurer, person_names: false}
 parcel: {kind: pin, field: property_number, county_fips: "26163"}
 extra_pii: [address, parties]
+# Stages: forfeited to the Treasurer and unredeemed, dated the notice's printed publication date.
+tax_sale_events:
+  - {stage: forfeited, date: published}
 terms:
   url: https://www.waynecountymi.gov/Government/Elected-Officials/Treasurer/Property-Tax-Information/Forfeited-Property-List-with-Interested-Parties
   summary: "Wayne County MI Treasurer's statutory notice of forfeited property with interested parties (Public Act 123 of 1999 publication), free PDFs linked from the Treasurer's 'Forfeited Property List with Interested Parties' page on waynecountymi.gov, no login, CAPTCHA or fee; no license or reuse restriction stated. waynecountymi.gov/robots.txt disallows only listed engagement, redirect, payment-option and archive paths, none of these. The site's CDN refuses some browser-like user agents (HTTP 403) but serves the project's own identifying agent."

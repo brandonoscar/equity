@@ -21,6 +21,11 @@ parties:
   - {role: creditor, const: Lucas County Treasurer}
 parcel: {kind: pin, field: parid, county_fips: "39095"}
 extra_pii: [property_address]
+# Stages: forfeited to the State and offered at the forfeited land sale, as the layer shows it
+# when read, with the taxes owed.
+tax_sale_events:
+  - {stage: forfeited, date: listed, amount: taxesowed}
+  - {stage: offered, date: listed}
 terms:
   url: https://www.arcgis.com/home/item.html?id=cbe31ec000e64924b4cbf5750701d268
   summary: "Lucas County Auditor public ArcGIS Online layer, free, no login. licenseInfo (read 2026-11-23): not for conveyances, not a legal survey, no warranty; no use restriction."

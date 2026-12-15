@@ -18,6 +18,8 @@ Cadence and mode per source come from config/refresh.yaml. `start` prepares a so
                                ("previous"); synced with the state, read by health_history
   _snapshots/<date>.json       row counts per table that day: the source's history
   _snapshots/<date>/<t>.parquet  listing mode only: the listing table as it stood that day
+  _snapshots/<date>/tax_balance.parquet  other delinquent-tax and tax-lien sources: each open
+                               listing's amount that day (equity.tax_balances)
 `gate` (equity.change_gate) reads each due source's published edit marker first: a source
 whose markers all equal those of its last build (made within REBUILD_AT_LEAST, 28 days) is
 not rebuilt but carried: the refresh is
@@ -40,7 +42,7 @@ from typing import Any
 
 import duckdb
 
-from equity import change_gate
+from equity import change_gate, tax_balances
 from equity.config import _load
 
 LAKE = Path("data") / "lake"
@@ -223,6 +225,8 @@ def finish(source_id: str, lake: Path, now: datetime, rule: Rule) -> dict[str, A
             duckdb.connect().execute(
                 f"COPY ({query}) TO '{dest.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)"
             )
+    elif source_id in tax_balances.tax_sources():  # amounts per snapshot (equity.tax_balances)
+        tax_balances.snapshot(src, day)
     (src / REFRESHED).write_text(json.dumps(record, indent=1, sort_keys=True))
     (src / BEFORE).unlink(missing_ok=True)
     return record

@@ -23,6 +23,14 @@ amount: SaleAmount
 released_on: RedemptionDate
 parties: []
 parcel: {kind: pin, field: GPN, county_fips: "19113"}   # = ia.linn.parcels GPN
+# Stages: the certificate sale on its CertificateDate (amount SaleAmount, status SaleStatus as
+# printed) and the redemption on its RedemptionDate (amount RedemptionAmount). A DEEDED status
+# prints no deed date, so it stays in status_raw.
+tax_sale_events:
+  - {stage: certificate_sale, date: CertificateDate, amount: SaleAmount,
+     certificate: CertificateNumber, status: SaleStatus}
+  - {stage: redeemed, date: RedemptionDate, amount: RedemptionAmount,
+     certificate: CertificateNumber}
 terms:
   url: https://www.arcgis.com/home/item.html?id=1b9a081644a6419b8ece6d6f5918d2e8
   summary: "Linn County, Iowa GIS (owner lc.ago.user, org of ia.linn.parcels), public hosted layer, no login, token or fee. licenseInfo (read 2026-11-25): 'No person shall sell, give, reproduce, or receive for the purpose of selling or offering for sale, any portion of the data provided herein', plus a no-warranty clause: internal use, never resold. services.arcgis.com/robots.txt answers 4xx (RFC 9309: no rules)."

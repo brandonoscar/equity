@@ -21,6 +21,11 @@ amount: defaultamt
 released_on: redeemed_date
 parties: []
 parcel: {kind: pin, field: feeparcel, county_fips: "06097"}
+# Stages: the default on its printed default_date (amount defaultamt) and the redemption on
+# its printed redeemed_date.
+tax_sale_events:
+  - {stage: delinquent, date: default_date, tax_year: taxyear, amount: defaultamt}
+  - {stage: redeemed, date: redeemed_date, tax_year: taxyear}
 terms:
   url: https://data.sonomacounty.ca.gov/d/bp8v-uax7
   summary: "Sonoma County open data (Socrata), attribution 'County of Sonoma Auditor-Controller-Treasurer-Tax Collector', no license stated, free, no login. Mailing address columns are not fetched."
