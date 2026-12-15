@@ -25,6 +25,7 @@ sql: |
   LEFT JOIN age a ON a.subject_id = l.lien_uid
   LEFT JOIN maturity m ON m.subject_id = l.lien_uid
   WHERE l.status = 'no_release_found' AND NOT l.restricted
+    AND l.legal_form = 'recorded_mortgage'
     AND (m.value_num > $min_days_past_maturity
          OR (m.value_num IS NULL AND a.value_num > $min_lien_age_days))
   ORDER BY coalesce(m.value_num, a.value_num) DESC, l.lien_uid, l.parcel_uid

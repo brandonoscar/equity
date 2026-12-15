@@ -138,8 +138,8 @@ types:
   "BLANKET ASSIGNMENT - MORTGAGE BOOK": {doc_type: ASSIGNMENT, party1: assignor, party2: assignee}
   "SUBORDINATION AGREEMENT - MORTGAGE BOOK": {doc_type: SUBORDINATION, party1: other, party2: other}
   "SUBORDINATION AGREEMENT - DEED BOOK": {doc_type: SUBORDINATION, party1: other, party2: other}
-  "ASSIGNMENT OF LEASE, RENTS AND PROFITS - MORTGAGE BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
-  "ASSIGNMENT OF LEASE, RENTS AND PROFITS - DEED BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
+  "ASSIGNMENT OF LEASE, RENTS AND PROFITS - MORTGAGE BOOK": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
+  "ASSIGNMENT OF LEASE, RENTS AND PROFITS - DEED BOOK": {doc_type: ASSIGNMENT_OF_RENTS, party1: borrower, party2: lender}
   "ASSIGNMENT OF LEASE, RENTS AND PROFITS SATISFACTION - MORTGAGE BOOK": {doc_type: OTHER, party1: borrower, party2: lender}
   # federal and state liens (the lien book)
   "TAX LIENS - FEDERAL": {doc_type: TAX_LIEN_FEDERAL, party1: creditor, party2: debtor}

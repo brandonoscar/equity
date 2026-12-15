@@ -1,6 +1,6 @@
 name: refresh
 
-# Recurring refreshes (config/refresh.yaml, equity.refresh): every 2 hours, polls the court RSS
+# Recurring refreshes (config/refresh.yaml, equity.refresh): every 6 hours, polls the court RSS
 # feeds, takes the daily sale-listing snapshots and rebuilds a few weekly lists that are due,
 # then records a dated snapshot of each and pushes it back to object storage. Rebuilt sources
 # are mirrored (stored parts the new build did not make are deleted). The lake workflow only
@@ -16,7 +16,8 @@ name: refresh
 
 on:
   schedule:
-    - cron: "47 */2 * * *"   # every 2 hours
+    - cron: "47 */6 * * *"   # every 6 hours: each run downloads state and parts from the
+                             # bucket, and bucket egress is billed (was every 2 hours)
   workflow_dispatch:
 
 permissions:

@@ -70,7 +70,7 @@ codes:
   "AJ": {desc: "ABSTRACT OF JUDGMENT", doc_type: ABSTRACT_OF_JUDGMENT, grantors: creditor, grantees: debtor}
   "AMD": {desc: "AMENDMENT", doc_type: OTHER, grantors: other, grantees: other}
   "APPST": {desc: "APPOINTMENT OF SUBSTITUTE TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
-  "AR": {desc: "ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "AR": {desc: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "AS": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASNNAME": {desc: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
   "ASSM": {desc: "ASSUMED NAME", doc_type: OTHER, grantors: other, grantees: other}
@@ -100,7 +100,7 @@ codes:
   "DS": {desc: "SHERIFF'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DTS": {desc: "TAX SALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "EA": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EA": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EST": {desc: "ESTATE DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "EXTL": {desc: "EXTENSION OF LIEN", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
@@ -122,7 +122,7 @@ codes:
   "MTG": {desc: "MORTGAGE", doc_type: MORTGAGE, grantors: borrower, grantees: lender}
   "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTE": {desc: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTTS": {desc: "NOTICE OF TRUSTEE SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTTS": {desc: "NOTICE OF TRUSTEE SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "OATH": {desc: "OATH", doc_type: OTHER, grantors: other, grantees: other}
   "OGM": {desc: "OIL, GAS, MINERAL DOCUMENT", doc_type: OTHER, grantors: other, grantees: other}
   "OPT": {desc: "OPTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -146,7 +146,7 @@ codes:
   "RFTL": {desc: "RELEASE OF FEDERAL TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: us_government}
   "RL": {desc: "RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RLS": {desc: "RELEASE OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ROW": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "RSTL": {desc: "RELEASE OF STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
   "SAT": {desc: "SATISFACTION OF MORTGAGE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "SI": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}

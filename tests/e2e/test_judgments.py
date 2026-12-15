@@ -539,3 +539,69 @@ def test_holder_check_before_assignments_were_loaded() -> None:
     [r] = add_collect_grade(con, [{"judgment_ref": f"{LIENS}:i1", "state": "OH",
                                    "grade": "A", "doc_type": "JUDGMENT_LIEN"}])  # fmt: skip
     assert _holder(r)["fact"] == "assignments of judgment not collected"
+
+
+def test_claim_package(tmp_path: Path) -> None:
+    """One judgment's claim package: the eight questions, the recorded assignment naming the
+    holder the record shows, the other judgments against the same debtor record, every ref
+    cited, the gaps named; a court judgment carries its case, parties and docket."""
+    import copy
+
+    from equity import claim_package as cp
+
+    world = copy.deepcopy(WORLD)
+    liens = world[LIENS]
+    liens["party"].append({"party_id": "c2", "raw_name": "TESTOWNER BUYER LLC",
+                           "address_id": "a2"})  # fmt: skip
+    liens["instrument"].append({"instrument_uid": "a9", "doc_type": "ASSIGNMENT",
+                                "recorded_on": "2025-02-01"})  # fmt: skip
+    liens["instrument_party"] += [
+        {"instrument_uid": "a9", "party_id": "c1", "role": "assignor"},
+        {"instrument_uid": "a9", "party_id": "c2", "role": "assignee"},
+    ]
+    liens["instrument_ref"].append({"from_uid": "a9", "to_uid": "i1", "ref_type": "assigns"})
+    write_sources(tmp_path / "lake", world)
+    con = _index(tmp_path / "lake", tmp_path / "i.duckdb")
+    p = cp.package(con, f"{LIENS}:i1", date(2026, 1, 15))
+    assert p is not None
+    q = p["questions"]
+    assert list(q) == ["1_owned", "2_who_enforces", "3_against_whom", "4_what_defeats",
+                       "5_evidence", "6_first_step", "7_net", "8_alternatives"]  # fmt: skip
+    assert (q["1_owned"]["amount"], str(q["1_owned"]["dated"])) == (25000, "2024-01-15")
+    who = q["2_who_enforces"]
+    assert who["creditors_of_record"] == ["TESTOWNER CREDIT LLC"]
+    assert who["assignments"] == [{"ref": f"{LIENS}:a9", "recorded_on": date(2025, 2, 1),
+                                   "assignors": ["TESTOWNER CREDIT LLC"],
+                                   "assignees": ["TESTOWNER BUYER LLC"]}]  # fmt: skip
+    assert q["3_against_whom"]["obligors"] == [
+        {"ref": f"{LIENS}:d1", "role": "debtor", "name": "TESTOWNER ALPHA SMITH"}
+    ]
+    assert q["4_what_defeats"]["releases_or_satisfactions"] == []
+    assert q["7_net"]["money"][0]["recoverable"] == 25000
+    assert q["7_net"]["collect_grade"]["label"].startswith("DRAFT")
+    others = {o["judgment_ref"] for o in q["8_alternatives"]["other_judgments_same_debtor_record"]}
+    assert {f"{LIENS}:i3", f"{LIENS}:i4", f"{LIENS}:i6"} <= others
+    assert f"{LIENS}:i1" not in others
+    ev = set(q["5_evidence"])
+    assert {f"{LIENS}:i1", f"{LIENS}:a9", f"{LIENS}:d1", f"{LIENS}:m1", "39001-0001"} <= ev
+    assert any(s.startswith("the documents themselves") for s in q["6_first_step"])
+    assert not any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    md = cp.write(p, tmp_path / "out")
+    text = md.read_text()
+    assert "## 8. Alternatives" in text and "TESTOWNER BUYER LLC" in text
+    assert (tmp_path / "out" / f"{LIENS}_i1_2026-01-15.json").exists()
+    assert cp.package(con, f"{LIENS}:nope") is None
+
+
+def test_claim_package_of_a_court_judgment(court: Any) -> None:
+    from equity import claim_package as cp
+
+    p = cp.package(court, f"{CIV}:c2")
+    assert p is not None
+    q = p["questions"]
+    case = q["1_owned"]["case"]
+    assert case is not None and case["ref"] == f"{CIV}:c2"
+    assert any(p["role"] != "plaintiff" for p in q["3_against_whom"]["obligors"])
+    assert any(s.startswith("no recorded assignment") for s in q["6_first_step"])
+    c5 = cp.package(court, f"{CIV}:c5")
+    assert c5 is not None and str(c5["questions"]["4_what_defeats"]["satisfied_on"]) == "2025-01-10"

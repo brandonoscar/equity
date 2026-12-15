@@ -39,6 +39,9 @@ date_field: ISSUE_DATE
 uid: PERMIT_ID
 doc_type: OTHER
 doc_type_raw: {field: PERMIT_SUBTYPE_NAME}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: APPLICATION_STATUS_NAME
 parties:
   - role: owner
     name: OWNER_NAME

@@ -7,7 +7,8 @@ DOC_TYPES: tuple[str, ...] = (
     "SUBORDINATION", "RELEASE", "PARTIAL_RELEASE", "SUBSTITUTE_TRUSTEE", "TRUSTEE_REPORT",
     "JUDGMENT_LIEN", "ABSTRACT_OF_JUDGMENT", "EXECUTION", "LIS_PENDENS", "MECHANICS_LIEN",
     "HOA_LIEN", "STATUTORY_LIEN", "TAX_LIEN_STATE", "TAX_LIEN_FEDERAL", "FIXTURE_FILING",
-    "LAND_CONTRACT", "LEASE", "POWER_OF_ATTORNEY", "COURT_ORDER", "AFFIDAVIT", "OTHER",
+    "LAND_CONTRACT", "LEASE", "POWER_OF_ATTORNEY", "COURT_ORDER", "AFFIDAVIT",
+    "NOTICE_OF_DEFAULT", "NOTICE_OF_SALE", "ASSIGNMENT_OF_RENTS", "EASEMENT", "OTHER",
 )  # fmt: skip
 
 REF_TYPES: tuple[str, ...] = (
@@ -52,6 +53,9 @@ ENV_LAYERS: tuple[str, ...] = ("npl_site_boundary", "nwi_wetland")
 # oil_gas_well, parcel_well_distance (V0041); docs/definitions.md defines each.
 WELL_ORPHAN_LISTS: tuple[str, ...] = ("orphaned", "abandoned")
 WELL_LOCATION_METHODS: tuple[str, ...] = ("service_point",)
+# hmda_loan, mortgage_loan_candidate (V0050); docs/definitions.md defines each.
+HMDA_TRACT_VINTAGES: tuple[str, ...] = ("2010", "2020")
+LOAN_CANDIDATE_TRACT_BASES: tuple[str, ...] = ("tract", "tract_2010_overlap", "county")
 
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
@@ -428,6 +432,11 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "deed_between_judgment_filings",
         "lien_recorded_days_before_petition",
         "deed_days_before_petition",
+        "mers_named",
+        "assignment_names_assignee",
+        "release_party_in_assignment_chain",
+        "lis_pendens_names_prior_holder",
+        "release_matches_no_lien",
     ),
     # V0029: published status facts about an instrument (NYC OATH judgments first).
     ("instrument_fact", "fact"): (
@@ -437,6 +446,22 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "paid_amount",
         "compliance_status",
         "charge_description",
+        # V0048: what a sales file or transfer declaration says about the sale.
+        "sale_qualified",
+        "sale_validity",
+        "parcels_in_sale",
+        "multi_parcel_sale",
+        "outstanding_mortgage",
+        "related_party_sale",
+        "court_ordered_sale",
+        "sale_in_lieu_of_foreclosure",
+        # V0049: what a permit, licence or registration says about the work or the units.
+        "permit_status",
+        "work_class",
+        "square_feet",
+        "dwelling_units",
+        "units_added",
+        "units_removed",
     ),
     # V0037: where a parcel's point came from (adapters/parcel_location.py).
     ("parcel_geometry", "location_method"): LOCATION_METHODS,
@@ -467,4 +492,8 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
     ("oil_gas_well", "location_method"): WELL_LOCATION_METHODS,
     ("parcel_well_distance", "point_method"): LOCATION_METHODS,
     ("parcel_well_distance", "nearest_listed_list"): WELL_ORPHAN_LISTS,
+    # V0050: HMDA loans and the candidate link from a recorded mortgage.
+    ("hmda_loan", "tract_vintage"): HMDA_TRACT_VINTAGES,
+    ("mortgage_loan_candidate", "doc_type"): ("MORTGAGE", "DEED_OF_TRUST"),
+    ("mortgage_loan_candidate", "tract_basis"): LOAN_CANDIDATE_TRACT_BASES,
 }

@@ -63,6 +63,8 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Look up / dossier on <name or ref>" | skill `debtor-dossier` |
 | "Find leads in <state> with <criteria>" | skill `lead-scan` (shortlist), then the saved workflow `verify-leads` for many leads at once |
 | "What's on parcel <id>?" | skill `parcel-dossier` |
+| "Title report on <parcel>" (optionally as of a date) | `uv run python -m equity.title_report <parcel> [--as-of YYYY-MM-DD]` (writes `data/derived/title_reports/`) |
+| "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited (writes `data/derived/claim_packages/`) |
 | "Write SQL for ..." | skill `ontology-sql` |
 | "Build / refresh / share the index" | skill `search-index-ops` |
 | "Score / rank <lead> for recovery" | `uv run python -m equity.facts <lead_id>` (fact sheet), then skill `score-rubric` |
@@ -83,7 +85,10 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 Three sessions share this repo: **data** (sources, lake builds), **cross-linking** (the
 matcher, entity links) and **search** (this tooling). Use separate branches; the lake bucket
 is shared. Get the index with `uv run python -m equity.search_index pull` instead of
-rebuilding it.
+rebuilding it, and only when the task needs it (search, leads, dossiers, scoring): each pull
+downloads about 34 GB of billed bucket egress. Source, adapter, schema and test work does not
+need it. A second pull of the same export downloads nothing; on a machine that keeps its disk,
+add `--cache data/search_index_parts` so later exports download only the parts that changed.
 
 ## Checks
 

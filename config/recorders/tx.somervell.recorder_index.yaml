@@ -97,7 +97,7 @@ codes:
   "DESIG": {desc: "DESIGNATION/DISSOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "DISCH": {desc: "DISCHARGE OF DEBTOR", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "ESMT": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ESMT": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FORFEIT": {desc: "FORFEIT", doc_type: OTHER, grantors: other, grantees: other}
   "FS": {desc: "FINANCING STATEMENT", doc_type: OTHER, grantors: other, grantees: other}

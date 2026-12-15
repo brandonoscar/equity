@@ -22,6 +22,7 @@ ON = date(2026, 12, 14)
 def _inst(n: str, text: str | None, raw: str = "JUD", on: date | None = date(2026, 6, 1),
           county: str = "99001") -> dict[str, Any]:  # fmt: skip
     return {"row_id": f"ir{n}", "instrument_uid": f"zz.rec:{n}", "doc_type_raw": raw,
+            "doc_type": "LIS_PENDENS" if raw == "LP" else "JUDGMENT_LIEN",
             "recorded_on": on, "legal_desc_raw": text, "source_id": "zz.rec",
             "jurisdiction": county}  # fmt: skip
 
@@ -82,6 +83,8 @@ def test_links_exact_number_in_a_listed_court_filed_before_recording() -> None:
         _inst("5", "26CC034906", on=None),  # no recording date: no link
         _inst("6", "26CC111111", on=date(2026, 1, 1)),  # case filed after the recording
         _inst("7", "26CC222222"),
+        _inst("8", "26CC222222", raw="LP"),  # a lis pendens printing its case number
+        _inst("9", "L 1 B 2 SUBD", raw="LP"),  # a legal description: no link
     ]
     cases = [
         _case("a", "26-CC-034906", filed=date(2026, 2, 1)),
@@ -95,6 +98,7 @@ def test_links_exact_number_in_a_listed_court_filed_before_recording() -> None:
         ("zz.rec:1", "case:a", "zz.court"),
         ("zz.rec:1", "case:b", "zz.garnish"),
         ("zz.rec:7", "case:e", "zz.court"),
+        ("zz.rec:8", "case:e", "zz.court"),
     ]
     first = got[0]
     assert (first["county_fips"], first["case_number_text"], first["case_number_norm"]) == (
@@ -108,7 +112,7 @@ def test_links_exact_number_in_a_listed_court_filed_before_recording() -> None:
         case_links.RULE_VERSION,
         ON,
     )
-    assert len({r["row_id"] for r in got}) == 3
+    assert len({r["row_id"] for r in got}) == 4
 
 
 def _parquet(path: Path, rows: list[dict[str, Any]], types: dict[str, str]) -> None:

@@ -2,7 +2,8 @@
 # prints (equity.case_links, rule case_link.exact_case_number, table instrument_case).
 #
 # sources: {recorder source_id: spec}. A spec reads the index text (instrument.legal_desc_raw)
-# of the source's recorded judgments (the doc types config/judgment_filings.yaml lists for it):
+# of the source's recorded judgments (the doc types config/judgment_filings.yaml lists for it)
+# and lis pendens (doc_type LIS_PENDENS; most print a legal description, not a case number):
 #   pattern    a regex the whole text must match (upper-cased, trimmed), with named groups
 #   format     the court's case_number_norm built from the groups; {yy} is the last two digits
 #              of group `year`, {num:0>6} the group `num` padded with zeros

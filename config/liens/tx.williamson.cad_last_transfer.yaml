@@ -22,6 +22,8 @@ first_year: 1930
 uid: [propertyid, deeddate]
 doc_type: DEED
 doc_type_raw: {field: transfervaliditycode}
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: transfervaliditycode}
 parties: []   # no names in the table
 parcel: {kind: pin, field: propertyid, county_fips: "48491"}   # = tx.williamson.parcels parcel_id
 terms:

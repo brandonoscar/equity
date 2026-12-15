@@ -108,8 +108,8 @@ codes:
   ASSIGN: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   ASSUBTE: {doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   SUB TEE: {doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
-  ND: {doc_type: OTHER, grantors: trustee, grantees: borrower}
-  N TEE S: {doc_type: OTHER, grantors: trustee, grantees: borrower}
+  ND: {doc_type: NOTICE_OF_DEFAULT, grantors: trustee, grantees: borrower}
+  N TEE S: {doc_type: NOTICE_OF_SALE, grantors: trustee, grantees: borrower}
   # judgments
   J LN: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
   J DEF: {doc_type: JUDGMENT_LIEN, grantors: debtor, grantees: creditor}
@@ -194,7 +194,7 @@ codes:
   NI: {doc_type: OTHER, grantors: other, grantees: other}
   FARM: {doc_type: OTHER, grantors: other, grantees: other}
   EAS: {doc_type: OTHER, grantors: other, grantees: other}
-  R/W EAS: {doc_type: OTHER, grantors: other, grantees: other}
+  R/W EAS: {doc_type: EASEMENT, grantors: other, grantees: other}
   BLA: {doc_type: OTHER, grantors: other, grantees: other}
   AGR: {doc_type: OTHER, grantors: other, grantees: other}
   DECL TR: {doc_type: OTHER, grantors: other, grantees: other}

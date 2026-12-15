@@ -1215,6 +1215,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "judgment_not_recorded_where_owned": 0,  # j1 is recorded where the court loads filings
         "involuntary_bankruptcy_inputs": 0,
         "lead_minimum": 0,
+        "lis_pendens_by_lien_holder": 0,  # no lis pendens in this lake
         "lender_not_active": 1,
         "lien_may_have_survived_sale": 1,
         "more_than_one_home": 1,
@@ -1233,6 +1234,7 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "ucc_secured_party_related": 0,  # no UCC filing in this lake
         "unmatched_by_amount": 1,
         "unmatched_instruments": 1,
+        "unmatched_releases": 0,  # R1 is matched to M1
     }
     with pytest.raises(SystemExit):
         searches.main(["--run", "ZZ", "--search", "nope", "--derived", str(derived)])
@@ -1728,3 +1730,155 @@ def test_deeds_and_debts_timed_against_judgment_recordings_and_a_petition(
     # i1 is open on JOHN A SMITH's three parcels (j1 is satisfied, so released: not listed).
     assert got["rows"] == len(rows) == 3
     assert rows == [("i1", "zzb:1", p, 456.0) for p in ("36047-3", "36061-1", "36061-2")]
+
+
+def test_recorded_judgment_liens_get_a_lien_status(
+    lake: Path, tmp_path: Path, config: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from equity.matching import resolve
+
+    monkeypatch.setattr(resolve, "debt_kinds", derived_facts.debt_kinds)
+    # j1 is satisfied (2021-03-15); j2, entered later in the same case, has no release, and
+    # the court states releases from before it, so "no release found" means something.
+    _write(lake / "zz.court" / "judgment" / "1.parquet", [
+        {"judgment_uid": "j2", "case_uid": "c1", "source_id": "zz.court",
+         "entered_on": "2021-05-01", "principal": 8000.0, "jurisdiction": "36061",
+         "judgment_type": "default"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rows = duckdb.connect().execute(
+        "SELECT lien_uid, lien_kind, parcel_uid, status, release_uid, release_problem, "
+        "legal_form, CAST(amount AS DOUBLE), CAST(citations AS VARCHAR) "
+        f"FROM '{(out / 'lien_status.parquet').as_posix()}' "
+        "WHERE legal_form = 'court_judgment' ORDER BY ALL").fetchall()  # fmt: skip
+    lots = ("36047-3", "36061-1", "36061-2")
+    assert rows == [
+        ("j1", "judgment", p, "release_matched", None, False, "court_judgment", 5000.0, '["j1"]')
+        for p in lots
+    ] + [
+        ("j2", "judgment", p, "no_release_found", None, False, "court_judgment", 8000.0,
+         '["j2"]') for p in lots
+    ]  # fmt: skip
+    # A run without mortgage sources still states its judgment liens.
+    bare = tmp_path / "bare"
+    run(lake, bare, ["zz.debts"], ["zz.parcels"], court_sources=["zz.court"])
+    got = (
+        duckdb.connect()
+        .execute(
+            "SELECT lien_uid, status, count(*) FROM "
+            f"'{(bare / 'lien_status.parquet').as_posix()}' GROUP BY ALL ORDER BY ALL"
+        )
+        .fetchall()
+    )
+    assert got == [("j1", "release_matched", 3), ("j2", "no_release_found", 3)]
+
+
+def test_a_mortgages_assignment_chain(lake: Path, tmp_path: Path, config: None) -> None:
+    # FIRST BANK assigns M1 to MERS (A1); MERS records an assignment naming no assignee (A2).
+    # FIRST BANK, M1's own lender, signs its release (R1): inside the chain.
+    r = lake / "zz.recorder"
+    _write(r / "instrument" / "1.parquet", [
+        _inst("A1", "zz.recorder", "ASSIGNMENT", "2021-02-01"),
+        _inst("A2", "zz.recorder", "ASSIGNMENT", "2021-03-01")])  # fmt: skip
+    _write(
+        r / "instrument_ref" / "1.parquet",
+        [{"from_uid": a, "to_uid": "M1", "ref_type": "assigns"} for a in ("A1", "A2")],
+    )
+    _write(r / "party" / "1.parquet", [
+        _party("AM", "MORTGAGE ELECTRONIC REGISTRATION SYSTEMS INC", "org",
+               "MORTGAGE ELECTRONIC REGISTRATION SYSTEMS")])  # fmt: skip
+    _write(r / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "A1", "party_id": "LM1", "role": "assignor"},
+        {"instrument_uid": "A1", "party_id": "AM", "role": "assignee"},
+        {"instrument_uid": "A2", "party_id": "AM", "role": "assignor"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    facts = {
+        r
+        for r in _facts(out)
+        if r[0] in ("mers_named", "assignment_names_assignee", "release_party_in_assignment_chain")
+    }
+    assert facts == {
+        F("mers_named", ("instrument", "M1"), None, "mers_named", text="assignee; assignor",
+          cites=("M1", "A1", "A2")),
+        F("assignment_names_assignee", ("instrument", "M1"), ("instrument", "A1"),
+          "assignment_names_assignee", yes=True, cites=("M1", "A1")),
+        F("assignment_names_assignee", ("instrument", "M1"), ("instrument", "A2"),
+          "assignment_names_assignee", yes=False, cites=("M1", "A2")),
+        F("release_party_in_assignment_chain", ("instrument", "M1"), ("instrument", "R1"),
+          "release_party_in_assignment_chain", yes=True, cites=("M1", "R1")),
+    }  # fmt: skip
+
+
+def test_a_lis_pendens_naming_an_earlier_holder_on_the_parcel(
+    lake: Path, tmp_path: Path, config: None
+) -> None:
+    # A lis pendens against JOHN A SMITH names OLD BANK (creditor of his tax lien i1, and
+    # lender of M0 on 36061-2) and FIRST BANK (lender of M1 and M3). M2's lender is not named.
+    d = lake / "zz.debts"
+    _write(d / "instrument" / "1.parquet",
+           [_inst("lp1", "zz.debts", "LIS_PENDENS", "2021-06-01")])  # fmt: skip
+    _write(d / "party" / "1.parquet", [_party("f1", "FIRST BANK", "org", "FIRST BANK")])
+    _write(d / "instrument_party" / "1.parquet", [
+        {"instrument_uid": "lp1", "party_id": "d1", "role": "debtor"},
+        {"instrument_uid": "lp1", "party_id": "c9", "role": "other"},
+        {"instrument_uid": "lp1", "party_id": "f1", "role": "other"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    facts = {r for r in _facts(out) if r[0] == "lis_pendens_names_prior_holder"}
+    rule = "lis_pendens_names_prior_holder"
+
+    def row(uid: str, on: str, doc: str, lot: str) -> tuple[Any, ...]:
+        return F(rule, ("instrument", "lp1"), ("instrument", uid), f"{rule}.{doc}",
+                 num=_days(on, "2021-06-01"), cites=("lp1", uid, lot))  # fmt: skip
+
+    assert facts == {
+        row("M0", "2018-01-01", "mortgage", "36061-2"),
+        row("M1", "2021-01-15", "mortgage", "36061-2"),
+        row("M3", "2021-05-20", "mortgage", "36061-2"),
+        # i1 is on each of his parcels; the first parcel is cited
+        row("i1", "2020-01-01", "tax_lien_state", "36047-3"),
+    }
+    spec = _search("lis_pendens_by_lien_holder")
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "lis_pendens_by_lien_holder.parquet").as_posix()
+    got = (
+        duckdb.connect()
+        .execute(f"SELECT lis_pendens_uid, lien_uid, lien_doc_type, days_after_lien FROM '{found}'")
+        .fetchall()
+    )
+    assert got == [("lp1", "i1", "tax_lien_state", 517.0)]
+
+
+def test_releases_matched_to_no_lien(lake: Path, tmp_path: Path, config: None) -> None:
+    # R1 releases M1 (matched: no row). R2 cites nothing and names no borrower, so no party
+    # rule ties it; R3 cites a mortgage that is not loaded; R4 cites X1, a modification.
+    r = lake / "zz.recorder"
+    dated = (("R2", "2022-01-01"), ("R3", "2022-02-01"), ("R4", "2022-03-01"))
+    _write(r / "instrument" / "1.parquet",
+           [_inst(u, "zz.recorder", "RELEASE", on) for u, on in dated])  # fmt: skip
+    lots = [{"instrument_uid": u, "parcel_uid": "36061-2"} for u, _ in dated]
+    _write(r / "instrument_parcel" / "1.parquet", lots)
+    _write(r / "instrument_ref" / "1.parquet", [
+        {"from_uid": "R3", "to_uid": "GONE", "ref_type": "releases"},
+        {"from_uid": "R4", "to_uid": "X1", "ref_type": "releases"}])  # fmt: skip
+    out = tmp_path / "out"
+    _run(lake, out)
+    rule = "release_matches_no_lien"
+    facts = {f for f in _facts(out) if f[0] == rule}
+    assert facts == {
+        F(rule, ("instrument", "R2"), None, f"{rule}.cites_none", yes=True, cites=("R2",)),
+        F(rule, ("instrument", "R3"), ("instrument", "GONE"), f"{rule}.cites_unloaded",
+          yes=True, cites=("R3", "GONE")),
+        F(rule, ("instrument", "R4"), ("instrument", "X1"), f"{rule}.cites_loaded", yes=True,
+          cites=("R4", "X1")),
+    }  # fmt: skip
+    spec = _search("unmatched_releases")
+    assert searches.run_search(spec, "out", tmp_path)["rows"] == 3
+    only = {**spec, "params": {"cites": "cites_unloaded"}}
+    assert searches.run_search(only, "out", tmp_path)["rows"] == 1
+    found = (out / "searches" / "unmatched_releases.parquet").as_posix()
+    got = (
+        duckdb.connect().execute(f"SELECT release_uid, cites, cited_uid FROM '{found}'").fetchall()
+    )
+    assert got == [("R3", "cites_unloaded", "GONE")]
