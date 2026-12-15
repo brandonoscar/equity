@@ -24,6 +24,15 @@
 # schema defines but the bulk export does not include (no such object in bulk-data/, listed
 # 2026-12-02). So a docket gives filed / terminated only, and the screen calls a terminated
 # case 'closed', never 'discharged' or 'dismissed'.
+# Rechecked 2026-12-15 (backlog P21; bucket robots.txt still 404): the full bulk-data/ listing
+# (1,111 objects) has no bankruptcy-information file; schema-2026-09-30.sql still defines
+# search_bankruptcyinformation (chapter, date_converted, date_last_to_file_claims,
+# date_last_to_file_govt, date_debtor_dismissed, trustee_str) and is the latest schema. The
+# one bankruptcy object, bulk-data/randoms/bankruptcy-dockets-2022-09-19.csv.bz2 (1,347,654,605
+# bytes), is a 2022 docket extract with the same docket columns (18, no chapter, no discharge);
+# randoms/nywb-petitions*.zip are 2009 WDNY petition PDFs (schedules: PACER documents, out of
+# scope). recap/*.docket.xml are per-case RECAP dockets (parties with addresses and partial SSNs,
+# entries), one object per case: not a bulk file, and not loaded.
 #
 # Model: one court_case per bankruptcy case (case_type 'bk', court_id the PACER court id used
 # in config/courts.yaml), case_uid <court>:<office>:<yy>-bk-<number>, the same uid the RSS

@@ -50,6 +50,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from equity import bankruptcy_facts
 from equity.matching.resolve import DEBT_KINDS, STOP
 from equity.matching.review import WORDS
 
@@ -155,6 +156,11 @@ CREATE TABLE IF NOT EXISTS tax_delinquencies (source_id VARCHAR, parcel_uid VARC
     certificate_no VARCHAR, status_raw VARCHAR, times_listed INTEGER, observed_on DATE);
 CREATE TABLE IF NOT EXISTS docket_entries (source_id VARCHAR, case_uid VARCHAR,
     entry_no INTEGER, entry_date DATE, text VARCHAR);
+-- A bankruptcy case's dated events (bankruptcy_event): petition, dismissal, discharge,
+-- conversion, closing, and stay relief, reopening, abandonment and lien avoidance where the
+-- CM/ECF entry prints them (equity.adapters.federal.ecf_rss).
+CREATE TABLE IF NOT EXISTS bankruptcy_events (source_id VARCHAR, case_uid VARCHAR,
+    event VARCHAR, event_date DATE, chapter_to VARCHAR);
 CREATE TABLE IF NOT EXISTS parcel_links (source_id VARCHAR, from_parcel_uid VARCHAR,
     to_parcel_uid VARCHAR, link_type VARCHAR, detail VARCHAR);
 CREATE TABLE IF NOT EXISTS judgment_terms (source_id VARCHAR, case_uid VARCHAR,
@@ -537,7 +543,7 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("tax_delinquencies", "parcel_uid"), ("parcel_links", "from_parcel_uid"),
              ("judgment_terms", "case_uid"), ("house_prices", "geo_id"),
              ("assessment_ratios", "geo_id"), ("business_addresses", "sos_id"),
-             ("instrument_facts", "instrument_uid"))  # fmt: skip
+             ("instrument_facts", "instrument_uid"), ("bankruptcy_events", "case_uid"))  # fmt: skip
 LAKE_TABLES = ("party", "owner_snapshot", "parcel", "parcel_assessment", "address", "instrument",
                "instrument_party",
     "instrument_parcel",
@@ -778,6 +784,7 @@ def connect(db: Path | str = DEFAULT_DB, read_only: bool = False) -> duckdb.Duck
         con.execute(SCHEMA)
         con.execute("ALTER TABLE names ADD COLUMN IF NOT EXISTS name_flag VARCHAR")
         sync_restricted(con)
+        bankruptcy_facts.sync_courts(con)  # the facts read it: today's config/courts.yaml
         _load_nicknames(con)
         con.execute(VIEWS)
         con.execute(CANDIDATES_MACRO)
@@ -990,6 +997,8 @@ SUPPLEMENTS: dict[str, tuple[str, tuple[str, ...], tuple[str, ...]]] = {
                            "mailing_address_id"), ("principal_address_id", "mailing_address_id")),
     "instrument_facts": ("instrument_fact", ("source_id", "instrument_uid", "fact", "value_num",
                          "value_text", "source_field"), ()),
+    "bankruptcy_events": ("bankruptcy_event", ("source_id", "case_uid", "event", "event_date",
+                          "chapter_to"), ()),
 }  # fmt: skip
 LEGACY_SUPPLEMENTS = ("assessment_ratios", "house_prices", "bankruptcies", "tax_delinquencies",
                       "docket_entries", "parcel_links", "judgment_terms", "owner_types",
@@ -2063,6 +2072,9 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
             if table == "party_names":
                 build_party_names(con)
                 continue
+            if table == "bankruptcy_facts":
+                bankruptcy_facts.store(con, log=print)
+                continue
             if table in STORED_VIEWS:
                 store_view(con, table, log=print)
                 continue
@@ -2081,6 +2093,7 @@ def compact(con: duckdb.DuckDBPyConnection, only: Iterable[str] | None = None) -
     store_view(con, "debtor_owner_candidates")
     store_view(con, "parcel_equity")
     store_view(con, "parcel_facts")
+    bankruptcy_facts.store(con)
     store_recorder_coverage(con)
     store_leads(con)
     build_doc_parties(con)
@@ -2224,6 +2237,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print, cache: Path | None 
     shutil.rmtree(work, ignore_errors=True)
     for table in STORED_VIEWS:
         store_view(con, table)
+    bankruptcy_facts.store(con, log)
     store_recorder_coverage(con)
     store_leads(con, log)
     store_judgments(con)

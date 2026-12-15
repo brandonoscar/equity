@@ -423,6 +423,43 @@ owner" or "long tenure" are saved searches over them.
 | `deeds_loaded` | number | DEED documents tied to the parcel in the index: the sources loaded, not every deed ever recorded (a "last sale" file gives one) |
 | `last_deed_on` | date | the latest recording date of those deeds; how long the owner has held the parcel is the as-of date minus this, worked out by the search that asks |
 
+### Bankruptcy events (`bankruptcy_event.event`)
+Dated by the CM/ECF RSS entry (`equity.adapters.federal.ecf_rss`) or the CourtListener docket
+(petition = filing date, closed = termination date). The RSS item gives the CM/ECF event name,
+not the docket text, so an event is stored only when that name prints it:
+| Event | The entry type prints |
+|---|---|
+| `petition` | "Voluntary Petition" / "Involuntary Petition" with a chapter |
+| `dismissed`, `discharged`, `converted` | an order dismissing the case, an order of discharge, an order converting it to chapter N (a motion is not an order) |
+| `stay_relief` | an order granting (or for) relief from the stay or automatic stay, an order terminating, lifting, annulling or modifying it, or "relief from stay granted"; a co-debtor stay is not the debtor's stay |
+| `reopened` | an order reopening the case, granting a motion to reopen, or "case reopened" |
+| `abandonment` | an order granting, authorizing, approving or compelling abandonment, an order of / for / to abandon, or "property abandoned" |
+| `lien_avoided` | an order avoiding a lien, granting a motion to avoid one, an order to avoid lien, or "lien avoided" |
+For the last four, "Order on Motion for ..." (outcome not printed), a BNC certificate of
+mailing, and any entry saying denying, vacating, proposed, reconsider or "motion for order" are
+no event. `claims_bar_date`, `stay_began`, `stay_ended`, `schedules_filed` and
+`trustee_sale_motion` have no free source: the RSS entry gives no bar date, and CourtListener's
+`search_bankruptcyinformation` (chapter, conversion, dismissal, claims bar dates, trustee) is in
+its schema but not in its bulk export (checked 2026-12-15).
+
+### Bankruptcy facts (search index `bankruptcy_facts`)
+Stored by `compact` (and `pull`) per state in one pass (`equity.bankruptcy_facts`, rule version 1),
+shown by `--show` as `bankruptcy_facts` and in fact sheets. A state's bankruptcy cases are the
+cases of its bankruptcy courts (`config/courts.yaml`) from every source; a case's filing date
+is the earliest of its docket filing date, petition entry and petition event. Names compare as
+the bankruptcy screen compares them: `person_name` (no organization, same name key, two or more
+words) or `org_name` (both organizations, same `org_key`), named at the end of the rule_id;
+every same-name link is a lead, never proof. An alias in a caption ("AKA") is not split.
+| Fact | Subject × related | Value | Definition |
+|---|---|---|---|
+| `prior_bankruptcy_filings` | case × party | number | bankruptcy cases of the state filed before this one (strictly earlier date) under the same debtor name; only when one or more |
+| `days_since_prior_bankruptcy_filing` | case × case | number | days from the latest earlier filing of the same debtor name to this one |
+| `bankruptcy_trustee` | case × party | text | the trustee as the RSS item prints it |
+| `holder_in_bankruptcy` | instrument or case × case | yes | a debt document or judgment case of the state names, as the party owed (document roles other than debtor, borrower, grantor; case plaintiff, creditor, petitioner), a name that is the debtor of a bankruptcy case of the state |
+| `company_officer_in_bankruptcy` | party × case | text (the role) | an organization debtor of the state (debt document debtor, borrower or grantor; judgment defendant) whose registered business (same `org_key`, same state) has a person in a role whose name is the debtor of a bankruptcy case of the state: the reverse of the screen's `bankruptcy_affiliates` |
+Each row also carries `state`, `match_key` and `case_filed_on`. These names are not in
+`derived_fact`'s CHECK list: moving them there needs a migration that adds the five.
+
 ### Judgment clocks (`judgment_clock`)
 One row per judgment and clock (`judgment_life`, `lien_life` per county, `execution`):
 `started_on`, `deadline` under the cited rule (`rule_ref`), and `days_to_deadline` = deadline

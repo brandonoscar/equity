@@ -123,6 +123,10 @@ class Entity:
     matcher: dict[str, Any] = field(default_factory=dict)
     # Opportunity categories its records fall in, each with the rule (equity.opportunities).
     categories: list[dict[str, Any]] = field(default_factory=list)
+    # Stored bankruptcy facts (equity.bankruptcy_facts) about this record, its cases or its
+    # documents: earlier filings, days between filings, trustee, a holder or officer in
+    # bankruptcy. Same-name links are leads, as the rule_id says.
+    bankruptcy_facts: list[dict[str, Any]] = field(default_factory=list)
 
 
 def query_key(con: duckdb.DuckDBPyConnection, name: str) -> str:
@@ -683,6 +687,11 @@ def show(con: duckdb.DuckDBPyConnection, ref: str) -> Entity | None:
     from equity.opportunities import entity_categories
 
     e.categories = entity_categories(con, ref)
+    from equity.bankruptcy_facts import facts_for
+
+    ids = {ref, *(c["case_uid"] for c in e.cases),
+           *(f"{source_id}:{d['instrument_uid']}" for d in e.documents)}  # fmt: skip
+    e.bankruptcy_facts = facts_for(con, ids) or []
     return e
 
 
