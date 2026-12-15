@@ -28,7 +28,7 @@ Sources are the registered sources that feed a rule; states are their two-letter
 ## Gaps
 
 - `dormant_mortgages` (parameter not set): "Paid but never released" cannot be read from the records: no payoff data is loaded. The rule lists unreleased mortgages by age only, in counties with recorder data.
-- `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
+- `patents_trademarks` (no source yet): Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three products). Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
 - `overpaid_property_taxes.assessed_above_town_ratio` (parameter not set: min_gap_points)
 
 ## 1. Money judgments (`money_judgments`)
@@ -224,4 +224,4 @@ A trademark the debtor owns or a patent assigned to or by the debtor.
 |---|---|---|---|---|
 | `uspto_record` | source_records | no source yet | — | — |
 
-Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded. Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
+Adapters exist (src/equity/adapters/federal/uspto.py: us.uspto.trademark_owners, us.uspto.patent_assignments, us.uspto.trademark_assignments) and fetch the daily files through the data.uspto.gov /ui/ file route (owner approved 2026-12-09), but are not registered yet: on 2026-12-09 the route answered this project's client with the portal's HTML page instead of the JSON file link, so no fixture could be recorded (rechecked 2026-12-15: the same HTML page, "Error from cloudfront", for all three products). Register them once a fixture is recorded (or a daily zip is saved by hand into data/manual/<source_id>/).
