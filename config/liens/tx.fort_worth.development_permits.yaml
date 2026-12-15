@@ -24,6 +24,11 @@ first_year: 2001
 uid: Unique_ID   # 5 repeats of 1,626,021
 doc_type: OTHER
 doc_type_raw: {field: Permit_Type}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: Current_Status
+  square_feet: SqFt
+  dwelling_units: Units
 extra_pii: [B1_WORK_DESC, Addr_No, Street_Name, Full_Street_Address, B1_LEGAL_DESC]
 parties:
   - {role: other, name: Owner_Full_Name}

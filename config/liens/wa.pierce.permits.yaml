@@ -23,6 +23,12 @@ uid: applicationnumber
 doc_type: OTHER
 doc_type_raw: {field: applicationtype}
 consideration: projectvalue
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: applicationstatus
+  work_class: worktype
+  square_feet: sqfttotal
+  dwelling_units: dwellingunits
 extra_pii: [siteaddress]
 parties: []
 parcel: {kind: pin, field: parcelnumber, county_fips: "53053"}

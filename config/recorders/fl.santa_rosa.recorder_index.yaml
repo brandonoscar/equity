@@ -127,7 +127,7 @@ types:
   "CERTIFICATE OF TITLE": {doc_type: DEED, party1: grantor, party2: grantee}
   "TRANSFER": {doc_type: DEED, party1: grantor, party2: grantee}
   "AGREEMENT/CONTRACT FOR DEED": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
-  "EASEMENT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "EASEMENT": {doc_type: EASEMENT, party1: grantor, party2: grantee}
   # mortgages (MTG), assignments (ASG), modifications (MOD)
   "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
   "MORTGAGE/NO DOC": {doc_type: MORTGAGE, party1: borrower, party2: lender}

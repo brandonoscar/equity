@@ -20,6 +20,9 @@ first_year: 1900
 uid: permit_nbr
 doc_type: OTHER
 doc_type_raw: {field: permit_type}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: status_desc
 extra_pii: [primary_address]
 parties: []
 parcel: {kind: pin, field: apn, county_fips: "06037"}   # = ca.losangeles.parcels AIN

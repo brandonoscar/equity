@@ -1,0 +1,44 @@
+source_id: md.worcester.excess_proceeds
+state: MD
+county_fips: "24047"   # Worcester County
+# Worcester County Treasurer 'Excess Proceeds List' (PDF, 'Last updated: 12/10/2026', 2 pages
+# on 2026-12-10): money left over after a tax sale certificate holder foreclosed the right of
+# redemption and paid the balance of the bid, held for the former owner and other parties of
+# interest who claim it (MD Tax-Property 14-818): account number, tax sale date, the owner at
+# the time of the sale, a property description, the date the deed was acquired, the
+# foreclosure case number and the current excess. SURPLUS FUNDS: no doc type holds money owed
+# back to an owner, so each row is OTHER (amount = the current excess); the owner at the sale
+# is named with role 'other' (a possible claimant, not a debtor). The account number
+# (district + account, '08007438') is rewritten to the SDAT ACCTID (county code 23 + district
+# + account) that the md.sdat sources key. Dated by the tax sale date. A new file each update
+# (the date in its name), linked from the Treasurer's tax sale page.
+api: pdf
+url: https://www.worcestermd.gov/sites/default/files/Excess_Proceeds_List_121026.pdf
+link_from:
+  page: https://worcestermd.gov/departments/treasurer/sale
+  pattern: 'Excess_Proceeds_List_[0-9]+\.pdf'
+header: Item
+pdf_columns:
+  names: [item_no, account_no, tax_sale_date, owner_at_sale, description, deed_acquired,
+          case_no, excess_proceeds]
+  cuts: [35, 105, 175, 300, 485, 585, 670]
+  require: {account_no: '^[0-9]{8}$', case_no: '^C-23-', excess_proceeds: '[0-9]\.[0-9]{2}$'}
+text_dates: [tax_sale_date, deed_acquired]
+date_field: tax_sale_date
+uid: [account_no, case_no]
+doc_type: OTHER
+doc_type_raw: Worcester County tax sale excess proceeds
+amount: excess_proceeds
+# Each row is also a forced_sale (tax sale certificate foreclosed, excess held by the county).
+surplus: {sale_type: tax_lien_certificate, holder: county}
+parties:
+  - {role: other, name: owner_at_sale, split: [" & ", " AND "]}
+  - {role: other, const: Worcester County Treasurer, person_names: false}
+parcel: {kind: pin, field: account_no, county_fips: "24047", rewrite: {pattern: '^([0-9]{8})$', replace: '23\1'}}
+extra_pii: [owner_at_sale, description]
+terms:
+  url: https://worcestermd.gov/departments/treasurer/sale
+  summary: "Worcester County MD Treasurer's excess proceeds list, a free PDF linked from the Treasurer's tax sale page on worcestermd.gov, no login, CAPTCHA or fee; no license or reuse restriction stated on the page or in the file (read 2026-12-10). worcestermd.gov/robots.txt disallows only Drupal system paths (/core/, /profiles/, README files and the like)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

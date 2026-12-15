@@ -20,6 +20,8 @@ uid: [ParcelID, SaleDateYMD1]
 doc_type: DEED
 doc_type_raw: {field: SaleValidityDescription1}
 consideration: SalePrice1
+# what the source says about the sale, as instrument_fact rows (V0048)
+facts: {sale_validity: SaleValidityDescription1}
 parties: []   # the layer names the current owner, not the parties to the sale
 parcel: {kind: pin, field: ParcelID, county_fips: "51161"}   # = va.roanoke_county.parcels parcel_id
 terms:

@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "case_number": "07-DCV-158159",
+   "comment": "TESTOWNER 590713",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$477.60",
+   "fbcad_account": "4600000371170907",
+   "payor": "TESTOWNER 43BBBC",
+   "receipt_date": "2013-02-07",
+   "style": "TESTOWNER E5F6A8"
+  },
+  {
+   "case_number": "11-DCV-187701",
+   "comment": "TESTOWNER 7613EA",
+   "court": "268th Judicial District Court",
+   "ending_balance": "$234.54",
+   "fbcad_account": "0058039700000908",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2013-05-09",
+   "style": "TESTOWNER F4D4B0"
+  },
+  {
+   "case_number": "11-DCV-192496",
+   "comment": "TESTOWNER FCBEF0",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$2,725.58",
+   "fbcad_account": "4600005583050907",
+   "payor": "TESTOWNER B63F26",
+   "receipt_date": "2014-02-24",
+   "style": "TESTOWNER 1F1918"
+  },
+  {
+   "case_number": "11-DCV-192585",
+   "comment": "TESTOWNER 0D5648",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$14,223.86",
+   "fbcad_account": "0058043600000908",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2014-04-29",
+   "style": "TESTOWNER 5FB361"
+  },
+  {
+   "case_number": "12-DCV-199715",
+   "comment": "TESTOWNER 103C8C",
+   "court": "400th Judicial District Court",
+   "ending_balance": "$15,806.10",
+   "fbcad_account": "4600000292060907",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2014-05-12",
+   "style": "TESTOWNER 4895D5"
+  },
+  {
+   "case_number": "12-DCV-198446",
+   "comment": "TESTOWNER DCA910",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$2,137.33",
+   "fbcad_account": "0057007700000908",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2014-09-08",
+   "style": "TESTOWNER 3C201B"
+  },
+  {
+   "case_number": "13-DCV-204537",
+   "comment": "TESTOWNER 5709DD",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$310.00",
+   "fbcad_account": "7835000200120901",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2014-10-03",
+   "style": "TESTOWNER 3844F1"
+  },
+  {
+   "case_number": "14-DCV-215843",
+   "comment": "TESTOWNER C7913B",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$501.54",
+   "fbcad_account": "0406000010063914",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2015-08-11",
+   "style": "TESTOWNER 9B602B"
+  },
+  {
+   "case_number": "14-DCV-215057",
+   "comment": "TESTOWNER F68B9C",
+   "court": "400th Judicial District Court",
+   "ending_balance": "$2,210.71",
+   "fbcad_account": "4600000292370907",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2015-11-02",
+   "style": "TESTOWNER BBBEB0"
+  },
+  {
+   "case_number": "13-DCV-204516",
+   "comment": "TESTOWNER 550286",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$4,945.02",
+   "fbcad_account": "",
+   "payor": "TESTOWNER 7A2F40 LLP",
+   "receipt_date": "2016-04-11",
+   "style": "TESTOWNER A77C67"
+  },
+  {
+   "case_number": "12-DCV-201964",
+   "comment": "TESTOWNER 5EE4DC",
+   "court": "268th Judicial District Court",
+   "ending_balance": "$2,079.76",
+   "fbcad_account": "7620010120050901",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2016-05-05",
+   "style": "TESTOWNER 4CD246"
+  },
+  {
+   "case_number": "15-DCV-221634",
+   "comment": "TESTOWNER B503DF",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$8,297.58",
+   "fbcad_account": "",
+   "payor": "TESTOWNER 7A2F40 LLP",
+   "receipt_date": "2016-06-07",
+   "style": "TESTOWNER B91655"
+  },
+  {
+   "case_number": "14-DCV-215001",
+   "comment": "TESTOWNER BB5AA1",
+   "court": "434th Judicial District Court",
+   "ending_balance": "$15,900.01",
+   "fbcad_account": "0057003700001908",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2016-08-09",
+   "style": "TESTOWNER 5D3741"
+  },
+  {
+   "case_number": "14-DCV-217752",
+   "comment": "TESTOWNER DE4AFF",
+   "court": "268th Judicial District Court",
+   "ending_balance": "$4,098.37",
+   "fbcad_account": "",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2017-01-26",
+   "style": "TESTOWNER BF828E"
+  },
+  {
+   "case_number": "15-DCV-225829",
+   "comment": "TESTOWNER E8DB5F",
+   "court": "240th Judicial District Court",
+   "ending_balance": "$23,847.97",
+   "fbcad_account": "6400000311300907",
+   "payor": "TESTOWNER DBC43F LLP",
+   "receipt_date": "2017-05-01",
+   "style": "TESTOWNER B26305"
+  }
+ ],
+ "url": "https://odysseyreport.fortbendcountytx.gov/District_Clerk/ExcessProceedsFromTaxSale.pdf"
+}

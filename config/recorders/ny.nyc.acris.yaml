@@ -51,7 +51,7 @@ codes:
   "AL&R":
     description: "ASSIGNMENT OF LEASES AND RENTS"
     class: "MORTGAGES & INSTRUMENTS"
-    doc_type: OTHER
+    doc_type: ASSIGNMENT_OF_RENTS
     parties: ["ASSIGNOR", "ASSIGNEE"]
   "AMFL":
     description: "AMENDMENT OF FEDERAL LIEN"
@@ -300,7 +300,7 @@ codes:
   "EASE":
     description: "EASEMENT"
     class: "DEEDS AND OTHER CONVEYANCES"
-    doc_type: OTHER
+    doc_type: EASEMENT
     parties: ["GRANTOR/SELLER", "GRANTEE/BUYER"]
   "ESRM":
     description: "ESTOPPAL REMOVAL OFFICE USE ON"
