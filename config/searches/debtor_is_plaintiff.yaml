@@ -1,0 +1,42 @@
+# Debts owed to the debtor through the courts (docs/definitions.md "Searches"): a court
+# judgment in the run whose creditor or plaintiff of record has a debtor's name (derived fact
+# debtor_named_as_creditor, role creditor_of_record: a court judgment's creditors, or, in a
+# court that records only plaintiff and defendant, its plaintiffs). A judgment the debtor won
+# may be reachable by garnishment or assignment. The match is by name only (an organization
+# by its normalized name, a person by a name key of two or more words), so every row is a
+# lead to check against the docket. Only judgments in the run's own debts are here: a case
+# with no judgment against a debtor of the run is not in its tables (the search index's
+# --show lists every case a party is plaintiff in, as held_as_creditor).
+# Satisfied judgments are left out unless include_released is true.
+name: debtor_is_plaintiff
+description: Debtors named as the judgment creditor or plaintiff on a court judgment in the run
+requires: [derived_fact, claims, person_of]
+params:
+  include_released: false
+  min_amount: 0
+sql: |
+  WITH r AS (
+      SELECT subject_id AS debtor_party_id, related_id AS judgment_uid
+      FROM derived_fact
+      WHERE fact = 'debtor_named_as_creditor' AND subject_kind = 'party'
+        AND contains(value_text, 'creditor_of_record')
+  ), own AS (
+      SELECT party_id, count(*) AS own_open_claims, sum(amount) AS own_open_amount
+      FROM (SELECT unnest(debtor_party_ids) AS party_id, amount
+            FROM claims WHERE is_claim AND NOT released)
+      GROUP BY party_id
+  )
+  SELECT r.debtor_party_id, po.person_id, r.judgment_uid, j.source_id, j.debt_kind,
+         j.case_type, j.nature_of_suit, CAST(j.amount AS DOUBLE) AS judgment_amount,
+         j.claim_on AS judgment_on, j.released AS judgment_released,
+         j.debtor_party_ids AS judgment_debtor_party_ids, j.creditor_names,
+         coalesce(o.own_open_claims, 0) AS own_open_claims,
+         CAST(o.own_open_amount AS DOUBLE) AS own_open_amount
+  FROM r JOIN claims j ON j.claim_uid = r.judgment_uid
+  LEFT JOIN own o ON o.party_id = r.debtor_party_id
+  LEFT JOIN person_of po ON po.party_id = r.debtor_party_id
+  WHERE (j.claim_kind = 'judgment' OR j.legal_form = 'court_judgment')
+    AND ($include_released OR NOT coalesce(j.released, false))
+    AND coalesce(j.amount, 0) >= $min_amount
+  ORDER BY j.amount DESC NULLS LAST, o.own_open_amount DESC NULLS LAST, r.debtor_party_id,
+           r.judgment_uid, po.person_id

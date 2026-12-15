@@ -1,0 +1,137 @@
+name: commercial_judgments_business_debtor_kept
+doc: 'The commercial_judgments search keeps an unpaid judgment against a business even when
+  the case reads as consumer, and leaves out a person''s judgment of the same amount in the
+  same kind of case unless the owner sets large_consumer_min; each test is its own column.'
+sources:
+  oh.testcounty.parcels:
+    party:
+    - party_id: o1
+      raw_name: TESTOWNER BETA HOLDINGS LLC
+      party_kind: org
+      address_id: a1
+    owner_snapshot:
+    - party_id: o1
+      parcel_uid: 39001-0001
+    parcel:
+    - parcel_uid: 39001-0001
+      jurisdiction: '39001'
+      situs_address_id: a1
+    parcel_assessment:
+    - parcel_uid: 39001-0001
+      tax_year: 2025
+      appraised_total: 300000
+    address:
+    - address_id: a1
+      line1: 1 ELM TEST ST
+      city: TESTVILLE
+      state: OH
+      zip5: '43001'
+  oh.testcounty.court:
+    party:
+    - party_id: cp1
+      raw_name: TESTOWNER BETA HOLDINGS LLC
+      party_kind: org
+    - party_id: cp2
+      raw_name: TESTOWNER ALPHA SMITH
+      party_kind: person
+    - party_id: cp3
+      raw_name: TESTOWNER CREDIT LLC
+      party_kind: org
+    court_case:
+    - case_uid: c1
+      court_id: testcounty
+      case_number_raw: 24-CV-1
+      case_type: DEBT/CONTRACT - CONSUMER/DTPA
+      filed_on: '2023-06-01'
+    - case_uid: c2
+      court_id: testcounty
+      case_number_raw: 24-CV-2
+      case_type: DEBT/CONTRACT - CONSUMER/DTPA
+      filed_on: '2023-07-01'
+    case_party:
+    - case_uid: c1
+      party_id: cp1
+      role: defendant
+    - case_uid: c1
+      party_id: cp3
+      role: plaintiff
+    - case_uid: c2
+      party_id: cp2
+      role: defendant
+    - case_uid: c2
+      party_id: cp3
+      role: plaintiff
+    judgment:
+    - judgment_uid: j1
+      case_uid: c1
+      entered_on: '2024-01-15'
+      principal: 50000
+    - judgment_uid: j2
+      case_uid: c2
+      entered_on: '2024-02-01'
+      principal: 50000
+derived:
+  oh:
+    claims:
+    - claim_uid: j1
+      source_id: oh.testcounty.court
+      claim_kind: judgment
+      is_claim: true
+      released: false
+      amount: 50000
+      claim_on: '2024-01-15'
+      court_level: district
+      case_type: DEBT/CONTRACT - CONSUMER/DTPA
+      nature_of_suit: null
+      debtor_party_kinds: [org]
+      creditor_has_org: true
+      person_ids: [e1]
+      debtor_party_ids: [cp1]
+      creditor_names: [TESTOWNER CREDIT LLC]
+    - claim_uid: j2
+      source_id: oh.testcounty.court
+      claim_kind: judgment
+      is_claim: true
+      released: false
+      amount: 50000
+      claim_on: '2024-02-01'
+      court_level: district
+      case_type: DEBT/CONTRACT - CONSUMER/DTPA
+      nature_of_suit: null
+      debtor_party_kinds: [person]
+      creditor_has_org: true
+      person_ids: [e2]
+      debtor_party_ids: [cp2]
+      creditor_names: [TESTOWNER CREDIT LLC]
+    matches:
+    - debtor_party_id: cp1
+      instrument_uid: j1
+      owner_party_id: o1
+      parcel_uid: 39001-0001
+      rule_id: org_name
+      decision: auto
+      key: k1
+expect:
+- saved_search:
+    name: commercial_judgments
+    run: oh
+    rows: [j1]
+    on:
+      j1:
+        business_debtor: true
+        commercial_case_text: true
+        consumer_case_text: true
+        excluded_court_level: false
+        parcels_matched: 1
+- saved_search:
+    name: commercial_judgments
+    run: oh
+    params:
+      large_consumer_min: 50000
+    rows: [j1, j2]
+    on:
+      j2:
+        business_debtor: false
+        commercial_case_text: true
+        consumer_case_text: true
+        parcels_matched: 0
