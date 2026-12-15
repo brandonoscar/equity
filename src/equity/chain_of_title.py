@@ -47,13 +47,16 @@ county), so a re-run on the same rows gives the same facts. Citations: source_id
 Where they live: the search index stores `ownership_periods` and `chain_facts` (compact, per
 state chunk; equity.search_index.STORED_VIEWS) and `lake` writes the periods to the lake as
 ownership_period rows (data/lake/<source>/ownership_period/deed_chain.parquet), each carrying
-its opening deed's provenance. derived_fact has a CHECK list of fact names, so the facts stay in
-the index until a migration adds these five (docs/definitions.md says which).
+its opening deed's provenance, and its facts as derived_fact rows (V0058;
+data/lake/<source>/derived_fact/deed_chain.parquet) but for parcel_no_deed_loaded, which needs
+the county's parcel roll (index only).
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 from collections.abc import Iterable, Iterator, Mapping
@@ -462,46 +465,97 @@ def _current(files: list[str]) -> str:
             "WHERE superseded_at IS NULL)")  # fmt: skip
 
 
-def lake_rows(lake: Path, source_id: str, config_dir: Path | None = None) -> list[dict[str, Any]]:
-    """ownership_period rows (V0003 columns, loader columns left out) from one lake source's
-    deeds: the macros above over an in-memory index of the source's current rows, each period
-    with its opening deed's provenance, book and page."""
+def _lake_index(lake: Path, source_id: str,
+                config_dir: Path | None = None) -> duckdb.DuckDBPyConnection | None:  # fmt: skip
+    """An in-memory search index holding one lake source's current deeds, parties, parcel
+    links and names (the tables the macros read); None when the source lacks one of them."""
     from equity.search_index import connect
 
     files = {t: _files(lake, source_id, t) for t in LAKE_TABLES}
     if not all(files.values()):
-        return []
+        return None
     con = connect(":memory:")
+    con.execute(f"""INSERT INTO names (source_id, party_id, raw_name, name_key, name_flag)
+        SELECT source_id, party_id, raw_name, name_key(raw_name), name_flag(raw_name)
+        FROM {_current(files["party"])}""")  # noqa: S608  # fmt: skip
+    con.execute(f"""INSERT INTO instruments (source_id, instrument_uid, doc_type, doc_type_raw,
+            recorded_on, consideration)
+        SELECT source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, consideration
+        FROM {_current(files["instrument"])}""")  # noqa: S608  # fmt: skip
+    con.execute(f"""INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid,
+            method)
+        SELECT source_id, instrument_uid, parcel_uid, method
+        FROM {_current(files["instrument_parcel"])}""")  # noqa: S608  # fmt: skip
+    con.execute(f"""INSERT INTO instrument_parties (source_id, instrument_uid, party_id, role)
+        SELECT source_id, instrument_uid, party_id, role
+        FROM {_current(files["instrument_party"])}""")  # noqa: S608  # fmt: skip
+    sync_subtypes(con, config_dir)
+    return con
+
+
+def _period_rows(con: duckdb.DuckDBPyConnection, lake: Path,
+                 source_id: str) -> list[dict[str, Any]]:  # fmt: skip
+    inst = _current(_files(lake, source_id, "instrument"))
+    prov = ", ".join(f"i.{c} AS {c}" for c in PROV if c != "source_id")
+    return _rows(con, f"""
+        SELECT o.parcel_uid, o.party_id, o.owner_seq::INTEGER AS owner_seq,
+               NULL::DECIMAL(7,4) AS pct_owned,
+               CASE WHEN o.tenancy = 'life_estate' THEN true END AS life_estate,
+               CASE WHEN o.tenancy = 'joint_survivorship' THEN true END AS survivorship,
+               NULL::VARCHAR AS marital_status_raw, i.book AS deed_book,
+               i.page AS deed_page, i.consideration::DECIMAL(14,2) AS sale_price,
+               o.deed_subtype AS warranty_type,
+               o.valid_from, o.valid_to, o.source_id, {prov}
+        FROM ownership_periods_for('') o
+        JOIN {inst} i ON i.source_id = o.source_id AND i.instrument_uid = o.opened_by
+        ORDER BY o.parcel_uid, o.valid_from, o.owner_seq""")  # noqa: S608  # fmt: skip
+
+
+def lake_rows(lake: Path, source_id: str, config_dir: Path | None = None) -> list[dict[str, Any]]:
+    """ownership_period rows (V0003 columns, loader columns left out) from one lake source's
+    deeds: the macros above over an in-memory index of the source's current rows, each period
+    with its opening deed's provenance, book and page."""
+    con = _lake_index(lake, source_id, config_dir)
+    if con is None:
+        return []
     try:
-        con.execute(f"""INSERT INTO names (source_id, party_id, raw_name, name_key, name_flag)
-            SELECT source_id, party_id, raw_name, name_key(raw_name), name_flag(raw_name)
-            FROM {_current(files["party"])}""")  # noqa: S608  # fmt: skip
-        con.execute(f"""INSERT INTO instruments (source_id, instrument_uid, doc_type, doc_type_raw,
-                recorded_on, consideration)
-            SELECT source_id, instrument_uid, doc_type, doc_type_raw, recorded_on, consideration
-            FROM {_current(files["instrument"])}""")  # noqa: S608  # fmt: skip
-        con.execute(f"""INSERT INTO instrument_parcels (source_id, instrument_uid, parcel_uid,
-                method)
-            SELECT source_id, instrument_uid, parcel_uid, method
-            FROM {_current(files["instrument_parcel"])}""")  # noqa: S608  # fmt: skip
-        con.execute(f"""INSERT INTO instrument_parties (source_id, instrument_uid, party_id, role)
-            SELECT source_id, instrument_uid, party_id, role
-            FROM {_current(files["instrument_party"])}""")  # noqa: S608  # fmt: skip
-        sync_subtypes(con, config_dir)
-        prov = ", ".join(f"i.{c} AS {c}" for c in PROV if c != "source_id")
-        return _rows(con, f"""
-            SELECT o.parcel_uid, o.party_id, o.owner_seq::INTEGER AS owner_seq,
-                   NULL::DECIMAL(7,4) AS pct_owned,
-                   CASE WHEN o.tenancy = 'life_estate' THEN true END AS life_estate,
-                   CASE WHEN o.tenancy = 'joint_survivorship' THEN true END AS survivorship,
-                   NULL::VARCHAR AS marital_status_raw, i.book AS deed_book,
-                   i.page AS deed_page, i.consideration::DECIMAL(14,2) AS sale_price,
-                   o.deed_subtype AS warranty_type,
-                   o.valid_from, o.valid_to, o.source_id, {prov}
-            FROM ownership_periods_for('') o
-            JOIN {_current(files["instrument"])} i
-              ON i.source_id = o.source_id AND i.instrument_uid = o.opened_by
-            ORDER BY o.parcel_uid, o.valid_from, o.owner_seq""")  # noqa: S608  # fmt: skip
+        return _period_rows(con, lake, source_id)
+    finally:
+        con.close()
+
+
+def fact_run_id(source_id: str, as_of: date | None) -> str:
+    """The derived_fact run_id of one source's chain facts: rule, version, the latest as_of and
+    a digest of the source read (as equity.matching.derived_facts.run_id)."""
+    digest = hashlib.sha256(source_id.encode()).hexdigest()[:12]
+    return f"chain_of_title@{RULE_VERSION}:{as_of or 'none'}:{digest}"
+
+
+def _fact_rows(con: duckdb.DuckDBPyConnection, source_id: str) -> list[dict[str, Any]]:
+    """derived_fact rows (V0058) of the chain facts of the source's deeds. The lake index holds
+    no parcel roll, so parcel_no_deed_loaded, which needs one, has no row here (the search
+    index's chain_facts has it)."""
+    rows = _rows(con, "SELECT * EXCLUDE (parcel_uid, source_id) FROM chain_facts_for('')")
+    if not rows:
+        return []
+    run = fact_run_id(source_id, max(r["as_of"] for r in rows))
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        related = f"{r['related_kind']}:{r['related_id']}" if r["related_kind"] else ""
+        key = "|".join([run, r["rule_id"], r["fact"], f"{r['subject_kind']}:{r['subject_id']}",
+                        related, r["value_text"] or ""])  # fmt: skip
+        out.append({**r, "row_id": hashlib.sha256(key.encode()).hexdigest()[:32],
+                    "run_id": run, "citations": json.dumps(list(r["citations"]))})  # fmt: skip
+    return sorted({r["row_id"]: r for r in out}.values(), key=lambda r: r["row_id"])
+
+
+def lake_facts(lake: Path, source_id: str, config_dir: Path | None = None) -> list[dict[str, Any]]:
+    """The chain facts of one lake source's deeds as derived_fact rows (_fact_rows)."""
+    con = _lake_index(lake, source_id, config_dir)
+    if con is None:
+        return []
+    try:
+        return _fact_rows(con, source_id)
     finally:
         con.close()
 
@@ -541,19 +595,58 @@ def deed_sources(lake: Path) -> list[str]:
                   and all(_files(lake, p.name, t) for t in LAKE_TABLES))  # fmt: skip
 
 
-def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print) -> dict[str, int]:
-    """Write each source's deed chain as ownership_period rows. A source whose
+def write_facts(rows: list[dict[str, Any]], out: Path) -> int:
+    """Check derived_fact rows against the schema and write one zstd Parquet file, replacing an
+    earlier run's; no rows: no file."""
+    from equity.schema.bulk import load_bulk
+    from equity.schema.clock import system_clock
+    from equity.schema.migrate import migrate
+
+    if not rows:
+        out.unlink(missing_ok=True)
+        return 0
+    con = duckdb.connect()
+    try:
+        migrate(con, system_clock)
+        load_bulk(con, "derived_fact", rows, system_clock)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(".parquet.tmp")
+        con.execute("COPY (SELECT * FROM derived_fact ORDER BY row_id) "  # noqa: S608
+                    f"TO '{tmp.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")  # fmt: skip
+        tmp.replace(out)
+        n = con.execute("SELECT count(*) FROM derived_fact").fetchone()
+    finally:
+        con.close()
+    return int(n[0]) if n else 0
+
+
+def run(lake: Path = LAKE, only: list[str] | None = None, log: Any = print,
+        config_dir: Path | None = None) -> dict[str, dict[str, int]]:  # fmt: skip
+    """Write each source's deed chain as ownership_period rows and its chain facts as
+    derived_fact rows (<source>/derived_fact/deed_chain.parquet). A source whose
     ownership_period folder holds other files (an adapter's own transfer history) is left
     alone: its periods are the source's, not this rule's."""
-    written: dict[str, int] = {}
+    written: dict[str, dict[str, int]] = {}
     for source_id in only or deed_sources(lake):
         folder = lake / source_id / "ownership_period"
         others = [p.name for p in folder.glob("*.parquet") if p.name != LAKE_FILE]
         if others:
             log(f"{source_id}: skipped, ownership_period already holds {len(others)} file(s)")
             continue
-        written[source_id] = write(lake_rows(lake, source_id), folder / LAKE_FILE)
-        log(f"{source_id}: {written[source_id]} ownership periods from deeds")
+        con = _lake_index(lake, source_id, config_dir)
+        if con is None:
+            log(f"{source_id}: skipped, no deeds with parties and parcels")
+            continue
+        try:
+            periods_, facts = _period_rows(con, lake, source_id), _fact_rows(con, source_id)
+        finally:
+            con.close()
+        written[source_id] = {
+            "periods": write(periods_, folder / LAKE_FILE),
+            "facts": write_facts(facts, lake / source_id / "derived_fact" / LAKE_FILE),
+        }
+        log(f"{source_id}: {written[source_id]['periods']} ownership periods, "
+            f"{written[source_id]['facts']} chain facts")  # fmt: skip
     return written
 
 

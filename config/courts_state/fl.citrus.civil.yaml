@@ -23,8 +23,9 @@ court_types: [CA, CAM, CC, SC]
 first_month: 2006-01
 # Docket rows kept at fetch time (case-insensitive regex): what bears on a judgment, and the
 # service, answer and default entries `service` reads. The rest of the docket (notices of
-# hearing, "JUDGE X: ASSIGNED"...) is dropped to keep raw files small.
-docket_keep: "JUDG(?:E?MENT|METN)|SATISF|GARNISH|\\bWRIT\\b|EXECUTION|\\bLEVY\\b|BANKRUPT|VACAT|SET ASIDE|APPEAL|\\bSTAY|RENEW|REVIV|RETURN OF SERVICE|OF PUBLICATION|\\bANSWER\\b|\\bDEFAULT\\b"
+# hearing, "JUDGE X: ASSIGNED"...) is dropped to keep raw files small. MANDATE, AFFIRM, REVERS
+# and NULLA BONA were added 2026-12-15 (docket_events): exports fetched before keep no such row.
+docket_keep: "JUDG(?:E?MENT|METN)|SATISF|GARNISH|\\bWRIT\\b|EXECUTION|\\bLEVY\\b|BANKRUPT|VACAT|SET ASIDE|APPEAL|\\bSTAY|RENEW|REVIV|RETURN OF SERVICE|OF PUBLICATION|\\bANSWER\\b|\\bDEFAULT\\b|MANDATE|AFFIRM|REVERS|NULLA BONA"
 # A docket entry is a judgment when its text (upper-cased) carries the clerk's recording
 # marker ("... E - RECORDED (OR.book.page / instrument)", or a bare trailing "E"), contains
 # one of judgment_words and one of judgment_kinds, and none of not_judgment. Its type is the first match of
@@ -114,15 +115,121 @@ judgment_types:
 # 2026-12-14). Fla. Stat. 55.10(1) makes it a lien only with the creditor's address on it,
 # which is not checked: the filing is a fact, the lien is not claimed.
 or_recorded_filing_kind: certified_copy
-# Docket entries that start or stop a judgment's clock (clock_event), dated on or after the
-# judgment's entry: regex (upper-cased text) -> event, first match wins. Requests and filings
-# that only ask for something (clock_not) are never events.
-clock_events:
-  "SUGGESTION OF BANKRUPTCY|NOTICE OF (?:FILING (?:OF )?)?BANKRUPTCY": bankruptcy_stay_began
-  "RELIEF FROM (?:THE )?(?:AUTOMATIC )?STAY|ORDER LIFTING (?:THE )?STAY|STAY (?:IS )?LIFTED": stay_lifted
-  "NOTICE OF (?:CROSS[- ])?APPEAL": appeal_filed
-  "ORDER (?:GRANTING )?STAY(?:ING)? (?:OF )?(?:EXECUTION|ENFORCEMENT)|STAY OF (?:EXECUTION|ENFORCEMENT) (?:GRANTED|ENTERED)": enforcement_stayed
-clock_not: "MOTION|REQUEST|PROPOSED|RESPONSE|OBJECTION|DENY|DENIED"
+# Docket events (src/equity/docket_events.py; docs/definitions.md "Docket events"): what a
+# docket entry says happened to a judgment, by family; within a family the first matching
+# rule wins (regex on the upper-cased text, spaces collapsed); a family's `exclude` keeps an
+# entry out of all its rules. An entry no rule takes stays a docket_entry only, and nothing is
+# read from the absence of an entry.
+#   clock        clock_event of each of the case's judgments entered on or before the entry
+#                (a bankruptcy notice before the judgment stayed the suit, not the judgment);
+#                requests, responses and denials are never events
+#   enforcement  writs of execution and garnishment, their returns, answers and outcomes as
+#                printed (search index docket_events); a rule's judgment_event is also written
+#                as a judgment_event of the case's only judgment entered on or before it
+#   vacate       judgment_detail.vacate_motion_on / vacate_result, and appeal decisions
+#   appeal       judgment_detail.appeal_result (and clock_event appeal_decided); appeal_filed_on
+#                is the first clock appeal_filed. Both only for the case's only judgment
+#                entered on or before the entry.
+# Seen in the samples (2012, 2018, 2024 and 2026-10 dispositions): SUGGESTION OF BANKRUPTCY,
+# NOTICE OF APPEAL, WRIT OF GARNISHMENT, CONTINUING WRIT OF GARNISHMENT AGAINST <garnishee>,
+# ANSWER TO WRIT OF GARNISHMENT, [DEFENDANTS] MOTION TO VACATE JUDGMENT, ORDER GRANTING
+# DEFENDANTS MOTION TO VACATE JUDGMENT, ORDER TO VACATE JUDGMENT, SATISFACTION OF [FINAL]
+# JUDGMENT OF/IN GARNISHMENT, SATISFACTION OF WRIT OF EXECUTION, ORDER VACATING FINAL JUDGMENT
+# OF GARNISHMENT. Not yet seen, taken only when the text says so: writs of execution issued
+# or returned (unsatisfied, nulla bona, satisfied), garnishee answers that hold nothing,
+# dissolved or dismissed writs, denials and withdrawals of motions to vacate, appellate
+# decisions (mandates and opinions: affirmed, reversed, affirmed in part, dismissed).
+# Left out on purpose: motions and requests for writs (MOTION FOR WRIT OF GARNISHMENT),
+# prejudgment writs, notices to the defendant (NOTICE IN GARNISHMENT), motions to vacate a
+# clerk's default (no JUDGMENT in the text), ORDER DISMISSING BANKRUPTCY CASE (the stay's end
+# is the law's effect, not the entry's words).
+# TODO(Brandon): a bare "WRIT OF EXECUTION" line is execution_writ, not execution_issued: the
+# text does not say the writ issued. Confirm, or give that rule judgment_event execution_issued.
+docket_events:
+  source_ids: [fl.citrus.civil]
+  clock:
+    exclude: "MOTION|REQUEST|PROPOSED|RESPONSE|OBJECTION|DENY|DENIED"
+    rules:
+      - pattern: "SUGGESTION OF BANKRUPTCY|NOTICE OF (?:FILING (?:OF )?)?BANKRUPTCY"
+        event: bankruptcy_stay_began
+      - pattern: "RELIEF FROM (?:THE )?(?:AUTOMATIC )?STAY|ORDER LIFTING (?:THE )?STAY|STAY (?:IS )?LIFTED"
+        event: stay_lifted
+      - pattern: "NOTICE OF (?:CROSS[- ])?APPEAL"
+        event: appeal_filed
+      - pattern: "ORDER (?:GRANTING )?STAY(?:ING)? (?:OF )?(?:EXECUTION|ENFORCEMENT)|STAY OF (?:EXECUTION|ENFORCEMENT) (?:GRANTED|ENTERED)"
+        event: enforcement_stayed
+  enforcement:
+    exclude: "REQUEST|PROPOSED|RESPONSE|OBJECTION|MEMORANDUM|REPLY|NOTICE OF HEARING"
+    rules:
+      - pattern: "^(?=.*\\bEXECUTION\\b)(?=.*(?:\\bUNSATISFIED\\b|\\bNULLA BONA\\b|\\bNO PROPERTY FOUND\\b))"
+        exclude: "MOTION"
+        event: execution_returned_unsatisfied
+      - pattern: "^(?=.*\\bEXECUTION\\b)(?=.*\\bRETURN(?:ED)?\\b)(?=.*\\b(?:SATISFIED|PAID IN FULL)\\b)"
+        exclude: "MOTION|UNSATISFIED"
+        event: execution_returned_satisfied
+      - pattern: "^(?:(?:SHERIFF'?S?|AMENDED) )*RETURN (?:OF|ON) (?:THE )?(?:(?:ALIAS|PLURIES) )?WRIT OF EXECUTION\\b|\\bWRIT OF EXECUTION (?:IS |WAS )?RETURNED\\b"
+        exclude: "MOTION"
+        event: execution_returned
+      - pattern: "\\bSATISFACTION OF (?:THE )?(?:(?:ALIAS|PLURIES) )?(?:WRIT OF )?EXECUTION\\b"
+        exclude: "MOTION"
+        event: execution_satisfied
+      - pattern: "\\bWRIT OF EXECUTION (?:IS |WAS )?ISSUED\\b|\\bISSU(?:ED|ING) (?:AN? )?(?:(?:ALIAS|PLURIES) )?WRIT OF EXECUTION\\b"
+        exclude: "MOTION|\\bORDER\\b|RETURN"
+        event: execution_writ_issued
+        judgment_event: execution_issued
+      - pattern: "^(?:(?:ALIAS|PLURIES|AMENDED) )*WRIT OF EXECUTION\\b"
+        exclude: "MOTION"
+        event: execution_writ
+      - pattern: "^(?:SHERIFF'?S? )?NOTICE OF LEVY\\b"
+        exclude: "MOTION"
+        event: levy
+      - pattern: "^(?=.*\\bANSWER\\b)(?=.*\\bGARNISH)(?=.*\\b(?:NOT INDEBTED|NO FUNDS|NO MONIES|NO MONEY|HOLDS NO|HOLDING NO|NOT EMPLOYED|NO PROPERTY)\\b)"
+        exclude: "MOTION|COUNTERCLAIM"
+        event: garnishment_answer_nothing_held
+      - pattern: "^(?:(?:GARNISHEE'?S?|AMENDED) )*ANSWER (?:OF|TO|BY) (?:THE )?(?:GARNISHEE|(?:CONTINUING )?WRIT OF (?:CONTINUING )?GARNISHMENT)\\b|\\bGARNISHEE'?S? (?:AMENDED )?ANSWER\\b"
+        exclude: "MOTION|COUNTERCLAIM"
+        event: garnishment_answer
+      - pattern: "^(?:AGREED )?ORDER (?:VACATING|SETTING ASIDE|TO VACATE|TO SET ASIDE)\\b(?=.*\\bJUDGE?MENT\\b)(?=.*\\bGARNISH)"
+        exclude: "DENY|DENIED"
+        event: garnishment_judgment_vacated
+      - pattern: "\\bSATISFACTION OF (?:(?:THE|FINAL|CONTINUING) )*(?:(?:JUDGE?MENT|WRIT) (?:OF|IN) (?:CONTINUING )?)?GARNISHMENT\\b"
+        exclude: "MOTION"
+        event: garnishment_satisfied
+      - pattern: "^(?:(?:AGREED|DEFAULT|FINAL) )*JUDGE?MENT (?:OF|IN|ON) (?:THE )?(?:CONTINUING )?(?:WRIT OF )?GARNISH|^(?:(?:AGREED|DEFAULT|FINAL) )*JUDGE?MENT AGAINST (?:THE )?GARNISHEE\\b"
+        exclude: "MOTION|SATISF|VACAT"
+        event: garnishment_judgment
+      - pattern: "^(?:AGREED )?ORDER (?:DISSOLVING|DISMISSING|RELEASING|GRANTING (?:[A-Z']+ )*MOTION TO (?:DISSOLVE|DISMISS))\\b(?=.*\\bGARNISH)|\\bWRIT OF (?:CONTINUING )?GARNISHMENT (?:IS )?(?:DISSOLVED|DISMISSED|RELEASED)\\b|^NOTICE OF (?:VOLUNTARY )?(?:DISMISSAL|RELEASE) OF (?:THE )?(?:CONTINUING )?(?:WRIT OF )?GARNISH"
+        exclude: "DENY|DENIED"
+        event: garnishment_dismissed
+      - pattern: "\\bWRIT OF (?:CONTINUING )?GARNISHMENT (?:IS |WAS )?ISSUED\\b|\\bISSU(?:ED|ING) (?:AN? )?(?:CONTINUING )?WRIT OF GARNISHMENT\\b"
+        exclude: "MOTION|\\bORDER\\b|RETURN"
+        event: garnishment_writ_issued
+      - pattern: "^(?:CONTINUING |ALIAS |AMENDED )*WRIT OF (?:CONTINUING )?GARNISHMENT\\b"
+        exclude: "MOTION|RETURN|ANSWER"
+        event: garnishment_writ
+  vacate:
+    exclude: "GARNISH"
+    rules:
+      - pattern: "^(?:AGREED )?ORDER (?:GRANTING (?:[A-Z',]+ )*MOTION TO (?:VACATE|SET ASIDE)|VACATING|TO VACATE|SETTING ASIDE|TO SET ASIDE)(?: AND (?:SETTING ASIDE|SET ASIDE))? (?:(?:THE|DEFAULT|FINAL|SUMMARY|CONSENT|AGREED|STIPULATED|DEFICIENCY) )*JUDGE?MENT\\b"
+        exclude: "DENY|DENIED"
+        event: vacate_granted
+      - pattern: "^(?:AGREED )?ORDER (?:DENYING (?:[A-Z',]+ )*MOTION TO (?:VACATE|SET ASIDE)|ON (?:[A-Z',]+ )*MOTION TO (?:VACATE|SET ASIDE)(?=.*\\bDENIED\\b))(?=.*\\bJUDGE?MENT\\b)"
+        event: vacate_denied
+      - pattern: "^NOTICE OF (?:WITHDRAWAL|WITHDRAWING) (?:OF )?(?:[A-Z',]+ )*MOTION TO (?:VACATE|SET ASIDE)(?=.*\\bJUDGE?MENT\\b)"
+        event: vacate_withdrawn
+      - pattern: "^(?:(?:THE|DEFENDANTS?'?S?|PLAINTIFFS?'?S?|AMENDED|EMERGENCY|VERIFIED|RENEWED|SWORN) )*MOTION TO (?:VACATE|SET ASIDE)(?: AND (?:SET ASIDE|VACATE))? (?:(?:THE|DEFAULT|FINAL|SUMMARY|CONSENT|AGREED|STIPULATED|DEFICIENCY) )*JUDGE?MENT\\b"
+        event: vacate_motion_filed
+  appeal:
+    exclude: "MOTION|REQUEST|PROPOSED|RESPONSE|OBJECTION|DENY|DENIED|NOTICE OF (?:CROSS[- ])?APPEAL"
+    rules:
+      - pattern: "\\bAPPEAL (?:IS |HEREBY |BE )?DISMISSED\\b|\\bDISMISS(?:ING|AL OF) (?:THE )?(?:[A-Z]+ )?APPEAL\\b"
+        event: appeal_dismissed
+      - pattern: "^(?=.*\\b(?:MANDATE|OPINION|APPEAL|APPELLATE)\\b)(?=.*\\b(?:AFFIRMED IN PART|REVERSED IN PART|MODIFIED)\\b)"
+        event: appeal_modified
+      - pattern: "^(?=.*\\b(?:MANDATE|OPINION|APPEAL|APPELLATE)\\b)(?=.*\\bREVERS(?:ED|ING)\\b)"
+        event: appeal_reversed
+      - pattern: "^(?=.*\\b(?:MANDATE|OPINION|APPEAL|APPELLATE)\\b)(?=.*\\bAFFIRM(?:ED|ING|ANCE)\\b)"
+        event: appeal_affirmed
 # When a case's docket has no judgment entry, its disposition can still say a judgment was
 # entered (older cases, or dockets the export lacks): disposition -> judgment_type, entered
 # on the disposition date.

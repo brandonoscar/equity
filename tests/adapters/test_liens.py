@@ -1650,7 +1650,9 @@ def test_us_short_date_reads_two_digit_years() -> None:
     assert us_short_date("01/15/27", today) == "2027-01-15"  # within a year of today
     assert us_short_date("03/04/98", today) == "1998-03-04"  # 2098 is past: 1998
     assert us_short_date("02/30/21", today) is None
-    assert us_short_date("2/2/2021", today) is None  # four digits: us_dates
+    assert us_short_date("2/2/2021", today) == "2021-02-02"  # four digits: as printed
+    assert us_short_date("9/23/2098", today) == "2098-09-23"  # never moved back a century
+    assert us_short_date("2/2/202", today) is None
     assert us_short_date(None, today) is None
 
 

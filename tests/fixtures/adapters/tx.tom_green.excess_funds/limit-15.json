@@ -1,0 +1,95 @@
+{
+ "rows": [
+  {
+   "case_number": "C-20-0109-TAX",
+   "excess_funds": "10,028.01",
+   "release_date": "6/19/25",
+   "sale_date": "2023-06-19"
+  },
+  {
+   "case_number": "D-22-0099-TAX",
+   "excess_funds": "9,162.75",
+   "release_date": "11/29/25",
+   "sale_date": "2023-11-29"
+  },
+  {
+   "case_number": "A-14-0223-TAX",
+   "excess_funds": "21,866.64",
+   "release_date": "11/29/25",
+   "sale_date": "2023-11-29"
+  },
+  {
+   "case_number": "A-20-0125-TAX",
+   "excess_funds": "11,549.12",
+   "release_date": "11/29/25",
+   "sale_date": "2023-11-29"
+  },
+  {
+   "case_number": "B-20-0088-TAX",
+   "excess_funds": "19,145.09",
+   "release_date": "11/29/25",
+   "sale_date": "2023-11-29"
+  },
+  {
+   "case_number": "D-21-0043-TAX",
+   "excess_funds": "26,874.66",
+   "release_date": "11/29/25",
+   "sale_date": "2023-11-29"
+  },
+  {
+   "case_number": "A-22-0214-TAX",
+   "excess_funds": "82,375.06",
+   "release_date": "5/21/26",
+   "sale_date": "2024-05-21"
+  },
+  {
+   "case_number": "B-22-0014-TAX",
+   "excess_funds": "9,610.82",
+   "release_date": "5/21/26",
+   "sale_date": "2024-05-21"
+  },
+  {
+   "case_number": "C-17-0053-TAX",
+   "excess_funds": "1,279.65",
+   "release_date": "8/27/26",
+   "sale_date": "2024-08-27"
+  },
+  {
+   "case_number": "B-19-0093-TAX",
+   "excess_funds": "6,066.36",
+   "release_date": "8/27/26",
+   "sale_date": "2024-08-27"
+  },
+  {
+   "case_number": "C-22-0076-TAX",
+   "excess_funds": "16,772.89",
+   "release_date": "8/27/26",
+   "sale_date": "2024-08-27"
+  },
+  {
+   "case_number": "D-20-0065-TAX",
+   "excess_funds": "391.00",
+   "release_date": "8/27/26",
+   "sale_date": "2024-08-27"
+  },
+  {
+   "case_number": "C-22-0139-TAX",
+   "excess_funds": "41,122.16",
+   "release_date": "9/11/26",
+   "sale_date": "2024-09-11"
+  },
+  {
+   "case_number": "C-22-0109-TAX",
+   "excess_funds": "39,776.25",
+   "release_date": "3/17/27",
+   "sale_date": "2025-03-17"
+  },
+  {
+   "case_number": "D-22-0164-TAX",
+   "excess_funds": "20,219.44",
+   "release_date": "3/17/27",
+   "sale_date": "2025-03-17"
+  }
+ ],
+ "url": "https://www.tomgreencountytx.gov/upload/page/0085/docs/2026/ExcessFundsList11192026.pdf"
+}

@@ -27,6 +27,9 @@ parties:
   - {role: creditor, const: Kalamazoo County Treasurer}
 parcel: {kind: pin, field: PELNUMBER, county_fips: "26077"}
 extra_pii: [OERCAREOF, PCOMBINED]
+# Stages: forfeited to the County Treasurer and unredeemed, as the layer shows it when read.
+tax_sale_events:
+  - {stage: forfeited, date: listed}
 terms:
   url: https://www.arcgis.com/home/item.html?id=71606af08b264317a9dcb091949abbd0
   summary: "Kalamazoo County Treasurer's ArcGIS Online item '2026 Forfeited Parcels _ 7_27_26_WFL1' (owner trwhit_kalcounty, public), no login, token or fee. No licenseInfo (read 2026-11-25); no use restriction found. services3.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."

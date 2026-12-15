@@ -29,6 +29,10 @@ parties:
     address: {line1: PROPERTY_ADDRESS, city_const: BALTIMORE, state_const: MD}   # the property
   - {role: creditor, const: Mayor and City Council of Baltimore, person_names: false}
 parcel: {kind: pin, field: BLOCKLOT, county_fips: "24510"}
+# Stages: the redemption on its printed REDEMPTION_DATE. The sale itself prints only its year
+# (TAX_SALE_YEAR), not a day, so no sale event is written.
+tax_sale_events:
+  - {stage: redeemed, date: REDEMPTION_DATE}
 terms:
   url: https://www.arcgis.com/home/item.html?id=efaf11a277fd417bbc15887fc3d627ca
   summary: "City of Baltimore ArcGIS Online item 'Tax Lien Certificate Sale Properties' (owner baltimore_city, Open Baltimore), public, no login, token or fee; last edited 2023-06-30 (the 2024+ sales are not in it). No licenseInfo (read 2026-11-25); no use restriction found. services1.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."

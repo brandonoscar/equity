@@ -18,14 +18,10 @@ def _deed(uid: str, on: str, price: float | None, parcel: str) -> dict[str, obje
             "recorded_on": on, "consideration": price, "parcel": parcel}  # fmt: skip
 
 
-def test_deeds_after_a_debt_are_flagged_with_nominee_companies(
-    lake: Path,  # noqa: F811 (the pytest fixture from test_resolve)
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: 100.0)
-    # The fixture lake: d1 JOHN A SMITH owes i1 (2025-01-01) and is auto-matched to p1.
-    # d3 MARY JONES owes i3 in county 36001 (jurisdiction) and matches nothing automatically.
+def _add_deeds(lake: Path) -> None:  # noqa: F811 (the fixture lake, passed in)
+    """Deeds out on the fixture lake: d1 JOHN A SMITH owes i1 (2025-01-01) and is auto-matched
+    to p1; d3 MARY JONES owes i3 in county 36001 (jurisdiction) and matches nothing
+    automatically."""
     inst = lake / "zz.debts" / "instrument" / "0.parquet"
     rows = duckdb.connect().execute(f"SELECT * FROM '{inst.as_posix()}'").fetchall()
     cols = [c[0] for c in duckdb.connect().execute(f"DESCRIBE SELECT * FROM '{inst}'").fetchall()]
@@ -61,6 +57,15 @@ def test_deeds_after_a_debt_are_flagged_with_nominee_companies(
         {"instrument_uid": "k3", "party_id": "g3", "role": "grantor"},
         {"instrument_uid": "k3", "party_id": "g4", "role": "grantee"},
         {"instrument_uid": "k4", "party_id": "g1", "role": "grantor"}])  # fmt: skip
+
+
+def test_deeds_after_a_debt_are_flagged_with_nominee_companies(
+    lake: Path,  # noqa: F811 (the pytest fixture from test_resolve)
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: 100.0)
+    _add_deeds(lake)
     reg = lake / "zz.sos"
     _write(
         reg / "business" / "0.parquet",
@@ -99,3 +104,64 @@ def test_the_nominal_flag_stays_unknown_while_the_threshold_is_unset(tmp_path: P
     (tmp_path / "rules.yaml").write_text("transfer_flags:\n  nominal_consideration_max: 100\n")
     assert transfers.nominal_max(tmp_path) == 100.0
     assert transfers.nominal_max() == 100.0  # the repo's rules.yaml: Brandon set it 2026-11-28
+
+
+def test_a_deed_out_shortly_before_the_debtors_petition_is_badged(
+    lake: Path,  # noqa: F811 (the pytest fixture from test_resolve)
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(transfers, "nominal_max", lambda config_dir=None: 100.0)
+    _add_deeds(lake)
+    # JOHN A SMITH files two petitions: one before his deed k1 (2025-06-01), which does not
+    # count, and one 92 days after it. MARY JONES files none.
+    bk = lake / "us.zzb.rss"
+    _write(bk / "court_case" / "0.parquet", [
+        {"case_uid": "zzb:1", "court_id": "zzb", "case_type": "bk",
+         "nature_of_suit": "chapter 7", "filed_on": "2025-09-01"},
+        {"case_uid": "zzb:0", "court_id": "zzb", "case_type": "bk",
+         "nature_of_suit": "chapter 13", "filed_on": "2025-02-01"}])  # fmt: skip
+    _write(bk / "party" / "0.parquet", [
+        {"party_id": "b1", "raw_name": "Smith John A", "party_kind": "person",
+         "org_name_norm": None}])  # fmt: skip
+    _write(bk / "case_party" / "0.parquet", [
+        {"case_uid": "zzb:1", "party_id": "b1", "role": "debtor"},
+        {"case_uid": "zzb:0", "party_id": "b1", "role": "debtor"}])  # fmt: skip
+
+    def flags(lookback: int | None) -> dict[str, tuple[object, ...]]:
+        monkeypatch.setattr(transfers, "petition_lookback_days",
+                            lambda config_dir=None: lookback)  # fmt: skip
+        out = tmp_path / f"out{lookback}"
+        run(lake, out, ["zz.debts"], ["zz.parcels"], deed_sources=["zz.deeds"],
+            bankruptcy_sources=["us.zzb.rss"])  # fmt: skip
+        return {r[0]: r[1:] for r in duckdb.connect().execute(
+            "SELECT deed_uid, days_before_petition, petition_case_uid, before_petition "
+            f"FROM '{out.as_posix()}/transfer_flags.parquet'").fetchall()}  # fmt: skip
+
+    # 2025-06-01 to 2025-09-01 is 92 days.
+    assert flags(730) == {"k1": (92, "zzb:1", True), "k3": (None, None, False)}
+    assert flags(90) == {"k1": (92, "zzb:1", False), "k3": (None, None, False)}
+    # Unset: the days are still given, the badge is unknown, never a default.
+    assert flags(None) == {"k1": (92, "zzb:1", None), "k3": (None, None, None)}
+
+
+def test_no_bankruptcy_source_leaves_the_petition_badge_unknown(
+    lake: Path,  # noqa: F811 (the pytest fixture from test_resolve)
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(transfers, "petition_lookback_days", lambda config_dir=None: 730)
+    _add_deeds(lake)
+    out = tmp_path / "out"
+    run(lake, out, ["zz.debts"], ["zz.parcels"], deed_sources=["zz.deeds"])
+    got = duckdb.connect().execute(
+        "SELECT DISTINCT days_before_petition, petition_case_uid, before_petition "
+        f"FROM '{out.as_posix()}/transfer_flags.parquet'").fetchall()  # fmt: skip
+    assert got == [(None, None, None)]
+
+
+def test_the_petition_lookback_is_unset_until_the_owner_adds_it(tmp_path: Path) -> None:
+    (tmp_path / "rules.yaml").write_text("transfer_flags:\n  nominal_consideration_max: 100\n")
+    assert transfers.petition_lookback_days(tmp_path) is None  # absent counts as unset
+    (tmp_path / "rules.yaml").write_text("transfer_flags:\n  petition_lookback_days: 730\n")
+    assert transfers.petition_lookback_days(tmp_path) == 730

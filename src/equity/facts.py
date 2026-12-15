@@ -8,9 +8,13 @@ and labels facts, it does not weigh them. Every fact carries the ref it came fro
 A sheet has the lead row, identity grades for its debtor-owner pairs (grade_pair), the debts
 with whether a release points at them, each owned parcel's value, equity, homestead, tax
 delinquency, house-price estimate and deeds after the debt, the debtor's cases (judgment
-terms, bankruptcy), the state's judgment-lien law (confirmed: config/sol.yaml; proposed and
-unverified: config/sol_proposed.yaml, labelled so), the scoring factors named as in
-config/scoring.yaml, and `gaps`: what is unknown, so no reader mistakes a gap for a zero.
+terms, bankruptcy), the stored bankruptcy facts (equity.bankruptcy_facts), debts owed to the
+debtor (`held_as_creditor`: documents and cases where a party under the debtor record's name
+key is creditor, lender, assignee or plaintiff, as `--show` lists them; a same-name lead
+until the record is read, each cited by the party's ref and the record's uid), the state's
+judgment-lien law (confirmed: config/sol.yaml; proposed and unverified:
+config/sol_proposed.yaml, labelled so), the scoring factors named as in config/scoring.yaml,
+and `gaps`: what is unknown, so no reader mistakes a gap for a zero.
 
 Sheets name people: files go under data/derived/scores/facts/ (git-ignored).
 """
@@ -43,7 +47,7 @@ from equity.search_index import DEFAULT_DB, connect, not_restricted_refs
 
 OUT = Path("data") / "derived" / "scores" / "facts"
 MAX_PAIRS = 5  # debtor and owner refs graded per side
-SHEET_VERSION = "1"
+SHEET_VERSION = "3"  # 2: bankruptcy_facts; 3: held_as_creditor
 
 
 def _ref(ref: str) -> tuple[str, str]:
@@ -157,10 +161,19 @@ def fact_sheet(
                 gaps.append(f"{uid}: homestead status not in the source")
 
     cases = []
+    bk_facts: dict[tuple[Any, ...], dict[str, Any]] = {}
+    # Debts owed to the debtor, keyed by (kind, party ref, record): debtor records under the
+    # same name key list the same rows, so each is kept once, with the first record's ref.
+    owed: dict[tuple[str, str, str], dict[str, Any]] = {}
     for ref in debtors[:MAX_PAIRS]:
         e = show(con, ref)
         if e is not None:
             cases += [{"debtor_ref": ref, **c} for c in e.cases]
+            bk_facts.update({(f["fact"], f["subject_id"], f["related_id"]): f
+                             for f in e.bankruptcy_facts})  # fmt: skip
+            for h in e.held_as_creditor:
+                owed.setdefault((h["kind"], h["ref"], h["record_uid"]),
+                                {"debtor_ref": ref, **h, "match": "same_name_key"})  # fmt: skip
     state = str(lead["state"])
     law = _law(state, config_dir)
     if not law["confirmed"].get("judgment_enforceable_years"):
@@ -196,6 +209,10 @@ def fact_sheet(
         "debts": debts,
         "parcels": parcels,
         "cases": cases,
+        # equity.bankruptcy_facts on the debtor records, their cases and documents
+        "bankruptcy_facts": [bk_facts[k] for k in sorted(bk_facts, key=str)],
+        # search.held_as_creditor on the debtor records, in --show's order
+        "held_as_creditor": list(owed.values()),
         "law": law,
         "factors": factors,
         "gaps": sorted(set(gaps)),

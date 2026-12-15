@@ -22,6 +22,10 @@ parties:
     name: OWNERNAME
   - {role: creditor, const: Coconino County Treasurer}
 parcel: {kind: pin, field: APN, county_fips: "04005"}
+# Stages: a state-held lien offered for purchase, dated the printed LAST_UPDATE, with the
+# purchase amount (its printed VALID_THRU date stays in the source record).
+tax_sale_events:
+  - {stage: offered, date: LAST_UPDATE, amount: PURCHASE_AMOUNT}
 terms:
   url: https://www.arcgis.com/home/item.html?id=d2cc2f00b19b4ce5af03aac0dd2f030d
   summary: "Coconino County GIS public hosted layer used by the county's Tax Lien Sale Viewer, no login, token or fee. licenseInfo (read 2026-11-25): no warranty as to accuracy, reliability or completeness; no use restriction. services1.arcgis.com/robots.txt answers 403 (RFC 9309: 4xx = no rules, allowed)."

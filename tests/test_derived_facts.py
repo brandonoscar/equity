@@ -1226,6 +1226,8 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "bankruptcy_dismissed_open_claims": "missing bankruptcy_flags",  # no bankruptcy run
         "claims_by_creditor": 1,  # OLD BANK, creditor of record on i1
         "creditors_per_debtor": 0,  # one creditor of record per debtor
+        "days_left_bands": 0,  # run ZZ is no state with a clock in config/sol.yaml
+        "debtor_is_plaintiff": 0,  # no debtor is a judgment's creditor or plaintiff
         "commercial_judgments": 0,  # j1 is satisfied and under $30K
         "debtor_holds_receivable": 0,  # no debtor is named as the one owed
         "default_judgments_on_owned_land": 0,  # the court loads no judgment_detail
@@ -1247,8 +1249,10 @@ def test_the_cli_runs_every_search(lake: Path, tmp_path: Path, config: None,
         "paid_once_still_owes": 1,  # JOHN A SMITH: j1 satisfied, i1 unpaid
         "possible_successor_company": 3,
         "prepetition_lien_after_discharge": "missing bankruptcy_flags",  # no bk feed
+        "registered_agent_owns_parcels": 0,  # ACME's agent and member own no parcel
         "review_by_value": 0,  # every match in this run is auto
         "same_lender_refinance": 1,
+        "seniors_likely_lower": 0,  # M0 is senior to i1 but young; M2's partial release is junior
         "split_title_debtor_parcels": 0,  # no life estate or tenancy in common
         "transfer_then_resale": 1,
         "transfer_to_related_party": 1,
