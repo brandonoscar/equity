@@ -25,6 +25,11 @@ won it. This module reads every stored statement that a claim was sold or transf
     chain(rows)            the statements in order, one per assignment (see `chain`)
     holder_of_record(rows) the assignees of the latest assignment, if it names them
 
+    compute(con, lake, sources)  the run table claim_assignment (equity.matching.resolve):
+        `build`'s rows for the run's claims (claims.claim_uid), plus case_uid, the court case
+        of a judgment claim, so the search index's case-level rows (court_judgments) find
+        them; the index loads it as m_claim_assignment for the collect grade's holder check
+
 A claim with no statement loaded has no holder here: its creditor may have sold it in a
 record that is not loaded, so the creditor of record is never reported as the holder.
 """
@@ -89,6 +94,27 @@ def build(
         WHERE h.via IN ({via}) AND p.raw_name IS NOT NULL
         GROUP BY h.claim_uid, h.held_from, h.via, h.via_uid
     """)  # noqa: S608
+
+
+TABLES = ["claim_assignment"]
+JUDGMENT_COLS = {"judgment_uid": V, "case_uid": V}
+
+
+def compute(con: duckdb.DuckDBPyConnection, lake: Path, sources: list[str],
+            config_dir: Path | None = None) -> None:  # fmt: skip
+    """Temp table claim_assignment (module docstring) for the claims in temp table `claims`."""
+    from equity.matching.resolve import _view
+
+    build(con, lake, sources, "ca_all", config_dir)
+    _view(con, "ca_judgment", lake, sorted(set(sources)), "judgment", JUDGMENT_COLS)
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE claim_assignment AS
+        SELECT a.*, j.case_uid
+        FROM ca_all a
+        LEFT JOIN (SELECT judgment_uid, min(case_uid) AS case_uid FROM ca_judgment
+                   GROUP BY judgment_uid) j ON j.judgment_uid = a.uid
+        WHERE a.uid IN (SELECT claim_uid FROM claims)
+    """)
 
 
 def by_claim(con: duckdb.DuckDBPyConnection, out: str = "claim_assignment"

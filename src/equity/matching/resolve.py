@@ -167,6 +167,9 @@ Output (Parquet under data/derived/<state>/, which is git-ignored: it names peop
                     sources, debt or not: filing and lapse dates as the filing office states
                     them, whether the lapse date is before the run's as_of, debtor and secured
                     party names, people where the debtor is one (see UCC_SQL)
+  claim_assignment.parquet  each claim's assignments of record: the statement, its date,
+                    basis and document, assignors and assignees as the record names them, and
+                    a judgment claim's case (see .holders); the search index's holder check
   coverage.parquet  what the run's sources hold, per source, county and record type: first
                     and last dates and record count (loaded, not complete; see coverage())
   review_queue.parquet     evidence and labels for review-only matches (see .review)
@@ -1863,6 +1866,7 @@ def run(
         entities,
         equity,
         graph,
+        holders,
         lien_status,
         review,
         transfers,
@@ -1913,6 +1917,8 @@ def run(
     tables.append("ucc_filings")
     coverage(con, lake, run_sources, court_sources or [])
     tables.append("coverage")
+    holders.compute(con, lake, run_sources)  # reads claims
+    tables.extend(holders.TABLES)
     # last: it reads every step's links (and identifiers from every source the run reads)
     graph.compute(con, lake, run_sources)
     tables.extend(graph.TABLES)
