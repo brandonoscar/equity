@@ -125,8 +125,8 @@ codes:
   # lis pendens and foreclosure notices
   NP: {name: "NTC OF PENDING ACTION - LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
   NW: {name: "NTC WITHDRAWAL OF LIS PENDENS", doc_type: RELEASE, grantors: other, grantees: other}
-  ND: {name: "NOTICE OF DEFAULT", doc_type: OTHER, grantors: other, grantees: other}
-  NT: {name: "NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+  ND: {name: "NOTICE OF DEFAULT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
+  NT: {name: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
 terms:
   url: https://apps.smcacre.org/recorderworks/
   summary: "San Mateo County Assessor-County Clerk-Recorder RecorderWorks search: free index search, no login; no CAPTCHA on the search page or in search answers (2026-12-11; CAPTCHAs exist only on the paid copy order and download pages, which are not used; the adapter raises if one appears). Landing disclaimer: 'Online information is for reference only. The San Mateo Assessor-County Clerk-Recorder's Office presents the information on this Web site as a service to the public ... makes no warranty or guarantee concerning the accuracy or reliability'. smcgov.org endorsement and disclaimers page: 'information presented on this web site is considered in the public domain. It may be distributed or copied as permitted by law'; smcacre.gov privacy policy: 'Unauthorized attempts to upload or modify information in any way are forbidden'. No clause on automated access, robots, scraping or data mining found. robots.txt: apps.smcacre.org/robots.txt is a 404 (no restrictions); www.smcacre.gov/robots.txt disallows only Drupal core and admin paths. Searches are spaced 3 s apart, one recording day at a time, 100 rows a page."

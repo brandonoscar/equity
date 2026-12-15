@@ -78,7 +78,7 @@ codes:
   "DEP": {desc: "DEPUTATION", doc_type: OTHER, grantors: other, grantees: other}
   "DR": {desc: "DEED RELATED DOCUMENT", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "EAS": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EAS": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "EST": {desc: "ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
   "FRD": {desc: "FRADULENT DOCUMENT FILED", doc_type: OTHER, grantors: other, grantees: other}
   "FTL": {desc: "FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}

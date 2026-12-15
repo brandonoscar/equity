@@ -19,6 +19,8 @@ uv run python -m equity.search_index compact --only addresses # re-sort one tabl
 uv run python -m equity.search_index status
 uv run python -m equity.search_index export            # share: sorted Parquet parts in storage
 uv run python -m equity.search_index pull              # another machine: load the shared index
+                                                       # (skipped if already current; --cache DIR
+                                                       # reuses unchanged parts; ~34 GB billed)
 uv run python -m equity.search_index refresh           # all of it, unattended: pull if missing,
                                                        # build, compact and export when changed
 ```
@@ -213,6 +215,7 @@ only that table, and never re-indexes the core tables.
 | `parcel_links` | splits, merges, condo units (HI, NYC) | `--parcel` |
 | `value_parts` | land and building value, tax class | `--parcel` |
 | `owner_types` | owner type where the source gives one (person, trust, LLC...) | `--parcel` |
+| `instrument_facts` | what a source publishes about a document beyond its columns, as given: a sale's qualified flag, validity code and parcel count; an Illinois PTAX-203 declaration's outstanding mortgage and related-party, court-ordered and in-lieu-of-foreclosure boxes; a building permit's or rental registration's status, work class, square feet and units; an administrative judgment's status (`docs/definitions.md`) | `--parcel` (each document's `facts`); a declared mortgage is never netted from equity |
 | `house_prices` | FHFA house price index by ZIP and tract | reference only (SQL): never applied to a parcel's value (the buyer's answers Q16) |
 | `business_addresses` | a registered business's principal and mailing address ids | `--ring`: `registered_at_debtor_address` |
 | `assessment_ratios` | NY and CT published assessment ratios (assessed / market) | reference only: never applied to a parcel's value (Q16); read by the `assessment_ratio` category rule, which compares two published numbers |
@@ -399,6 +402,7 @@ The catalog keeps `name_key()` and `street_norm()` as macros, plus these views:
 | `v_party_documents` | party → recorded document or debt-list item |
 | `v_party_cases` | party → court case → judgment |
 | `v_parcel_equity` / `parcel_equity` | net equity per parcel where recorder data exists |
+| `v_parcel_facts` / `parcel_facts` | per parcel: owner mailing address is the situs (yes/no), owner mailing address in the parcel's state (yes/no), deeds loaded, last deed date (`docs/definitions.md`, "Parcel facts"); stored by `compact` |
 | `leads` | stored by `compact`: one ranked row per debtor_owner_candidates row with the identity grade (best debtor-owner pair by the matcher's rules: `lien_names_parcel`, `matcher_auto`, `name_address`, `matcher_review`, `name_zip`, `name_only`), net equity over owned parcels where recorder data exists, open mortgage principal, homestead, deeds recorded after the first debt, the matcher's bankruptcy flags and same-name bankruptcy cases, and the debt's age. Ranked by grade, known net equity, then debt amount |
 | `v_debtor_owner_candidates` | one row per name and state: debtor-side parties (debtor, borrower, grantor) on a judgment, lien or lis pendens whose exact name also owns parcels in the same state, with debts and parcels aggregated (name-only leads; on Ohio, Kentucky and Louisiana: 53,252 names, about 2 s) |
 

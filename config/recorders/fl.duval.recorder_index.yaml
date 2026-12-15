@@ -129,7 +129,7 @@ types:
   "TAX DEED (CITY REDEEMED)": {doc_type: OTHER, party1: grantor, party2: grantee}
   "TRANSFER": {doc_type: DEED, party1: grantor, party2: grantee}
   "AGMT/CONT/DEED": {doc_type: LAND_CONTRACT, party1: grantor, party2: grantee}
-  "EASEMENT": {doc_type: OTHER, party1: grantor, party2: grantee}
+  "EASEMENT": {doc_type: EASEMENT, party1: grantor, party2: grantee}
   # mortgages (MTG), assignments (ASG), modifications (MOD)
   "MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}
   "CREDIT UNION MORTGAGE": {doc_type: MORTGAGE, party1: borrower, party2: lender}

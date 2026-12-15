@@ -1,0 +1,23 @@
+{
+ "rows": [
+  {
+   "apn": "052-0103-001-0000",
+   "auction_date": "2026-02-23",
+   "claims_due": "2027-03-26",
+   "excess_proceeds": "$ 40,312.42"
+  },
+  {
+   "apn": "078-0180-016-0000",
+   "auction_date": "2026-02-23",
+   "claims_due": "2027-03-26",
+   "excess_proceeds": "$ 107,289.89"
+  },
+  {
+   "apn": "206-0251-012-0000",
+   "auction_date": "2026-02-23",
+   "claims_due": "2027-03-26",
+   "excess_proceeds": "$ 245,602.22"
+  }
+ ],
+ "url": "https://finance.saccounty.gov/content/dam/finance/docs/tax/sales/Excess%20Proceeds%20-%20Final%20February%202026.pdf"
+}

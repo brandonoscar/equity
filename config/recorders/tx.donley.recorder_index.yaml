@@ -84,7 +84,7 @@ codes:
   "APPT": {desc: "APPOINTMENT/RESIGNATION OF SUB TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
   "APT": {desc: "APPOINTMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASGN": {desc: "ASSIGNMENT", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
-  "ASR": {desc: "ASSIGNMENT OF RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASR": {desc: "ASSIGNMENT OF RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASSN": {desc: "ASSIGNMENT/TRANSFER", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ASW": {desc: "ASSIGN/ASSUMP WIND ENERGY LEASE/AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "AUT": {desc: "AUTHORIZATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -133,11 +133,11 @@ codes:
   "DST": {desc: "DECLINATION TO SERVE AS TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "EAP": {desc: "EMERGENCY ACTION PLAN", doc_type: OTHER, grantors: other, grantees: other}
-  "EASE": {desc: "EASEMENT OR RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "EASE": {desc: "EASEMENT OR RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "EDT": {desc: "EXT/REN/MOD DEED OF TRUST", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "ELSE": {desc: "EXT/REN/MOD LEASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ESMT": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ESMTROW": {desc: "EASEMENT AND RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ESMT": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ESMTROW": {desc: "EASEMENT AND RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FJ": {desc: "FINAL JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "FOR": {desc: "FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
@@ -212,7 +212,7 @@ codes:
   "REST": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "REVO": {desc: "REVOCATION", doc_type: OTHER, grantors: other, grantees: other}
   "ROFRTP": {desc: "RIGHT OF FIRST REFUSAL TO PURCHASE", doc_type: OTHER, grantors: other, grantees: other}
-  "ROW": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SAGRE": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SECA": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SETT": {desc: "SETTLEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}

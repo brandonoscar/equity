@@ -130,7 +130,7 @@ bulk data or offers none.
   the event files. SFTP on port 22 probably will not pass the HTTPS agent proxy. Confirm the
   browser download path before planning the load.
 
-### Pennsylvania (unverified; data.pa.gov not reachable from here)
+### Pennsylvania (built: `pa.dos.business`; probed 2026-12-14 from outside the cloud proxy)
 - **Source.** data.pa.gov `xvd7-5r2c`, "Registered Businesses in PA Current by County Department
   of State".
 - **Fields.** Third-party sources (a public gist and vendors) say there is one row per officer
@@ -145,7 +145,7 @@ bulk data or offers none.
   Next.js site rather than data.
 - **License.** CC BY 4.0, active entities only. The catalog text says the RA name and address
   and the principal office are included, but a third-party README says the RA was removed.
-- **Access.** The proxy blocks `idh-be.iowa.gov`, so the columns could not be checked.
+- **Access.** This environment's proxy blocks `idh-be.iowa.gov`; the GitHub Actions lake job reaches it. Built as `ia.sos.business` (351,617 entities); a probe from outside the proxy on 2026-12-14 confirmed the registered agent name and address columns.
 - **Robots.** `data.iowa.gov` robots.txt allows `*` but blocks AI crawlers (`ClaudeBot`,
   `anthropic-ai`) and sets `ai-train=no`. Use a plain client User-Agent for data pulls and
   respect that line.

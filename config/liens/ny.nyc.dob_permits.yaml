@@ -19,6 +19,10 @@ first_year: 2016
 uid: [job_filing_number, work_permit, sequence_number]
 doc_type: OTHER
 doc_type_raw: {field: work_type}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: permit_status
+  work_class: work_type
 parties:
   - role: owner
     name: owner_name

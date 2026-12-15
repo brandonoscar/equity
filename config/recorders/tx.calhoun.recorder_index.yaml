@@ -100,7 +100,7 @@ codes:
   "DISC": {desc: "DISCLAIMER", doc_type: OTHER, grantors: other, grantees: other}
   "DIST": {desc: "DISTRIBUTION", doc_type: OTHER, grantors: other, grantees: other}
   "DT": {desc: "DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "EM": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EM": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ETA": {desc: "ESTATE TAX AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "EXT": {desc: "EXTENSION", doc_type: EXTENSION, grantors: borrower, grantees: lender, ref: extends}
   "FOR": {desc: "FORECLOSURE", doc_type: OTHER, grantors: other, grantees: other}
@@ -131,7 +131,7 @@ codes:
   "PLAT": {desc: "PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "PNE": {desc: "PUBLIC NOTICE OF ESTRAY", doc_type: OTHER, grantors: other, grantees: other}
   "PNM": {desc: "PUBLIC NOTICE OF MEETING", doc_type: OTHER, grantors: other, grantees: other}
-  "PNTS": {desc: "PUBLIC NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "PNTS": {desc: "PUBLIC NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "POA": {desc: "POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "PRCSL": {desc: "PARTIAL REL CHILD SUPPORT LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "PRFTL": {desc: "PARTIAL REL FED TAX LIEN", doc_type: PARTIAL_RELEASE, grantors: creditor, grantees: debtor, creditor_side: us_government}
@@ -152,7 +152,7 @@ codes:
   "RL": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
   "RLQ": {desc: "RELINQUISHMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ROAT": {desc: "REMOVE AND/OR APPOINT TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
-  "ROW": {desc: "RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "ROW": {desc: "RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "RS": {desc: "RESTRICTIONS", doc_type: OTHER, grantors: other, grantees: other}
   "RSTL": {desc: "RELEASE STATE TAX LIEN", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases, creditor_side: texas_state}
   "SEC": {desc: "SECURITY INSTRUMENT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}

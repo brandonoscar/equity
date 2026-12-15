@@ -77,7 +77,7 @@ codes:
   "ADJRATE": {desc: "ADJUSTABLE RATE HOME EQUITY CONVERSION DT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "ADL": {desc: "ASSIGNMENT OF LIEN", doc_type: ASSIGNMENT, grantors: assignor, grantees: assignee, ref: assigns}
   "ADMIND": {desc: "ADMINISTRATOR'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "AELA": {desc: "ACCESS EASEMENT AND LICENSE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "AELA": {desc: "ACCESS EASEMENT AND LICENSE AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "AFDVT": {desc: "AFFIDAVIT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFACC": {desc: "AFFIDAVIT OF ACCEPTANCE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "AFFAGG": {desc: "AFFIDAVIT & AGREEMENT", doc_type: AFFIDAVIT, grantors: other, grantees: other}
@@ -131,7 +131,7 @@ codes:
   "ASSAGREE": {desc: "ASSUMPTION AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSAGREEREL": {desc: "ASSUMPTION AGREEMENT W/RELEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSGPER": {desc: "ASSIGNMENT OF PERMIT TO APPROPRIATE", doc_type: OTHER, grantors: other, grantees: other}
-  "ASSGRENT": {desc: "ASSIGNMENT RENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "ASSGRENT": {desc: "ASSIGNMENT RENTS", doc_type: ASSIGNMENT_OF_RENTS, grantors: other, grantees: other}
   "ASSIGN": {desc: "ASSINGMENT", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNASSUMPGL": {desc: "ASSIGNMENT & ASSUMPTION OF GROUND LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "ASSIGNCON": {desc: "ASSIGNMENT OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
@@ -154,7 +154,7 @@ codes:
   "ASSUMDT": {desc: "ASSUMPTION DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "ASSUMWDVL": {desc: "ASSUMPTION WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "ATSA": {desc: "ADDENDUM TO SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "BILLAEREASE": {desc: "BILLBOARD AERIAL EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "BILLAEREASE": {desc: "BILLBOARD AERIAL EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "BLDRMECHLN": {desc: "BUILDER'S & MECHANIC'S LIEN CONTRACT", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
   "BONDAGREE": {desc: "BOUNDARY LINE AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "BOS": {desc: "BILL OF SALE", doc_type: OTHER, grantors: other, grantees: other}
@@ -199,7 +199,7 @@ codes:
   "COMAFFHOM": {desc: "COMPLETION AFFIDAVIT CONCERNING HOME IMPROVEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "COMAFFSUBT": {desc: "COMPOSITE AFFIDAVIT FOR SUCCESSOR SUB TRUSTEE", doc_type: AFFIDAVIT, grantors: other, grantees: other}
   "COMMDTSAFF": {desc: "COMMERCIAL DEED OF TRUST, SECURITY AGREEMENT, AND FIXTURE FILING", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "COMMEASEEASE": {desc: "COMMUNICATIONS FACILITY EASEMENT AGREEMENT AND ASSIGNMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "COMMEASEEASE": {desc: "COMMUNICATIONS FACILITY EASEMENT AGREEMENT AND ASSIGNMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "COMMITMENT": {desc: "FOR TITLE INSURANCE", doc_type: OTHER, grantors: other, grantees: other}
   "COMMREALDT": {desc: "COMMERCIAL REAL ESTATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "CONAGREE": {desc: "CONSENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
@@ -276,12 +276,12 @@ codes:
   "CWILL": {desc: "CERTIFIED COPY OF WILL", doc_type: OTHER, grantors: other, grantees: other}
   "CWTWVL": {desc: "CERTIFIED COPY WAR.DEED W/VENDOR'S LIEN", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "DEAGREE": {desc: "DEFAULT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "DECEASEMENTSEASEMENTS": {desc: "DECLARATION OF EASEMENTS", doc_type: OTHER, grantors: other, grantees: other}
+  "DECEASEMENTSEASEMENTS": {desc: "DECLARATION OF EASEMENTS", doc_type: EASEMENT, grantors: other, grantees: other}
   "DECLARATION": {desc: "DECLARATION OF DEDICATION", doc_type: OTHER, grantors: other, grantees: other}
   "DECLARATIONOFTRUST": {desc: "DECLARATION OF LIVING TRUST", doc_type: OTHER, grantors: other, grantees: other}
   "DECOFETC": {desc: "DECLARATION OF COVENANTS, COND & RESTRIC", doc_type: OTHER, grantors: other, grantees: other}
   "DEED": {desc: "DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DEEDAGCONEASE": {desc: "DEED/AGRICULTURAL CONSERVATION EASEMENT", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "DEEDAGCONEASE": {desc: "DEED/AGRICULTURAL CONSERVATION EASEMENT", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
   "DEEDDISB": {desc: "DEED OF DISTRIBUTION", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDFOREFORE": {desc: "DEED IN LIEU OF FORECLOSURE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDIAGRMT": {desc: "DEED IN LIEU OF AGREEMENT", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -292,7 +292,7 @@ codes:
   "DEEDSUBTRST": {desc: "DEED BY SUBSTITUTE TRUSTEE", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDTRANS": {desc: "DEED TRANSFER (TRANSFER OF DEED)", doc_type: DEED, grantors: grantor, grantees: grantee}
   "DEEDWOW": {desc: "DEED WITHOUT WARRANTY", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "DEFAULT": {desc: "NOTICE OF DEFAULT AND CANCELLATION", doc_type: OTHER, grantors: other, grantees: other}
+  "DEFAULT": {desc: "NOTICE OF DEFAULT AND CANCELLATION", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "DEJUDG": {desc: "DEFAULT JUDGMENT", doc_type: COURT_ORDER, grantors: other, grantees: other}
   "DEMORDER": {desc: "DEMOLITION ORDER", doc_type: OTHER, grantors: other, grantees: other}
   "DESHOMAFFNO": {desc: "DESIGNATION HOMESTEAD AFF NON", doc_type: OTHER, grantors: other, grantees: other}
@@ -319,10 +319,10 @@ codes:
   "DTSECASS": {desc: "DEED TRUST/SEC ASSUMPT", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "DURABLEPOA": {desc: "DURABLE POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "DWVLVL": {desc: "DEED WITH VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "EASEAGREE": {desc: "EASEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "EASEROWAGREE": {desc: "EASEMENT & RIGHT IF WAY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "EASEUTIL": {desc: "EASEMENT-UTIL", doc_type: OTHER, grantors: other, grantees: other}
-  "EASMT": {desc: "EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "EASEAGREE": {desc: "EASEMENT AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEROWAGREE": {desc: "EASEMENT & RIGHT IF WAY AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASEUTIL": {desc: "EASEMENT-UTIL", doc_type: EASEMENT, grantors: other, grantees: other}
+  "EASMT": {desc: "EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ED": {desc: "ED", doc_type: OTHER, grantors: other, grantees: other}
   "ENHANLEDEED": {desc: "ENHANCED LIFE ESTATE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "EQUITYLIENLIEN": {desc: "EQUITY LIEN CONTRACT ON HOMSTEAD PROP.", doc_type: OTHER, grantors: other, grantees: other}
@@ -362,7 +362,7 @@ codes:
   "GIFTWARRDEED": {desc: "GIFT WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "GPA": {desc: "GENERAL POWER OF ATTORNEY", doc_type: POWER_OF_ATTORNEY, grantors: other, grantees: other}
   "GRANTD": {desc: "GRANT DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "GRANTPE": {desc: "GRANT OF PERPETUAL EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "GRANTPE": {desc: "GRANT OF PERPETUAL EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "GUARDDEED": {desc: "GUARDIAN'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "GWD": {desc: "GENERAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "GWDVL": {desc: "GENERAL WARRANTY DEED W/1 & 2 VEND LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -462,7 +462,7 @@ codes:
   "NOT": {desc: "NOTICE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTAFF": {desc: "NOTICE AFFIDAVIT", doc_type: OTHER, grantors: other, grantees: other}
   "NOTCHANGETRUSTEE": {desc: "NOTICE OF CHANGE OF TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTDEFAULTCONTRACT": {desc: "NOTICE OF DEFAULT AND CANCELLATION OF CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTDEFAULTCONTRACT": {desc: "NOTICE OF DEFAULT AND CANCELLATION OF CONTRACT", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTE": {desc: "NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTEMODAGREE": {desc: "NOTE MODIFICATION AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "NOTFEDLIEN": {desc: "NOTICE OF FEDERAL TAX LIEN", doc_type: TAX_LIEN_FEDERAL, grantors: creditor, grantees: debtor, creditor_side: us_government}
@@ -470,19 +470,19 @@ codes:
   "NOTICECANCELCANCEL": {desc: "NOTICE OF CANCELLATION OF DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "NOTICEOFCHILD": {desc: "NOTICE CHILD SUPPORT LIEN", doc_type: STATUTORY_LIEN, grantors: creditor, grantees: debtor, creditor_side: attorney_general}
   "NOTICESTATE": {desc: "NOTICE OF STATE TAX LIEN", doc_type: TAX_LIEN_STATE, grantors: creditor, grantees: debtor, creditor_side: texas_state}
-  "NOTICESTS": {desc: "NOTICE OF SUBSTITUTE TRUSTEES SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTICESTS": {desc: "NOTICE OF SUBSTITUTE TRUSTEES SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTLEASELEASE": {desc: "NOTIFICATION OF LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "NOTLEVY": {desc: "NOTICE OF LEVY", doc_type: OTHER, grantors: other, grantees: other}
   "NOTLIENLIEN": {desc: "NOTICE OF LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "NOTLISPEN": {desc: "NOTICE OF LIS PENDENS", doc_type: LIS_PENDENS, grantors: other, grantees: other}
-  "NOTOFACCEL": {desc: "NOTICE OF ACCELERATION AND NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTOFACCEL": {desc: "NOTICE OF ACCELERATION AND NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTOFASSIGNMENT": {desc: "NOTICE OF TERMINATION OF ASSIGNMENT AND CHILD SUPPORT SERVICES", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTOFCANCEL": {desc: "NOTICE OF DEFAULT AND CANCELLATION OF", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTOFCANCEL": {desc: "NOTICE OF DEFAULT AND CANCELLATION OF", doc_type: NOTICE_OF_DEFAULT, grantors: other, grantees: other}
   "NOTPURCUSP": {desc: "NOTICE TO PURCHASER OF UTILITY SERV PROV", doc_type: OTHER, grantors: other, grantees: other}
   "NOTRESGTRUSTEE": {desc: "NOTICE OF RESIGNATION OF TRUSTEE AND APPOINTMENT OF SUCCESSOR TRUSTEE", doc_type: SUBSTITUTE_TRUSTEE, grantors: lender, grantees: trustee, ref: substitutes_trustee}
   "NOTRIGHTLEGION": {desc: "NOTICE OF RIGHT OR CLAIM BY THE AMERICAN LEGION DEPARTMENT OF TEXAS", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTSALESUBT": {desc: "NOTICE OF SALE BY SUBSTITUTE TRUSTEE", doc_type: OTHER, grantors: other, grantees: other}
-  "NOTTRUSTSALE": {desc: "NOTICE OF TRUSTEE'S SALE", doc_type: OTHER, grantors: other, grantees: other}
+  "NOTSALESUBT": {desc: "NOTICE OF SALE BY SUBSTITUTE TRUSTEE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
+  "NOTTRUSTSALE": {desc: "NOTICE OF TRUSTEE'S SALE", doc_type: NOTICE_OF_SALE, grantors: other, grantees: other}
   "NOTUSIUSI": {desc: "NOTICE OF UTILITY SECURITY INSTRUMENT AFFECT RPROP", doc_type: OTHER, grantors: other, grantees: other}
   "NOVATION": {desc: "NOVATION", doc_type: OTHER, grantors: other, grantees: other}
   "NTP": {desc: "NOTICE TO PURCHASER", doc_type: OTHER, grantors: other, grantees: other}
@@ -537,7 +537,7 @@ codes:
   "RATIFICATION": {desc: "RATIFICATION OF OIL, GAS & MINERAL LEASE", doc_type: OTHER, grantors: other, grantees: other}
   "RCTN": {desc: "RECONVEYANCE OF COLLATERALLY TRANSFERRED NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "RE": {desc: "RELEASE OF EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "REA": {desc: "ROAD EASEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "REA": {desc: "ROAD EASEMENT AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "RECAST": {desc: "RECAST", doc_type: OTHER, grantors: other, grantees: other}
   "RECASTAGREE": {desc: "RECASTING AGREEMTN", doc_type: OTHER, grantors: other, grantees: other}
   "RECASTING": {desc: "RECASTING", doc_type: OTHER, grantors: other, grantees: other}
@@ -586,8 +586,8 @@ codes:
   "RIGHTOFREF": {desc: "RIGHT OF FIRST REFUSAL", doc_type: OTHER, grantors: other, grantees: other}
   "RLS": {desc: "RELEASE", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "RMSI": {desc: "RESTATED MORTGAGE & SECURITY AGREEMENT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
-  "ROWAGRMT": {desc: "RIGHT OF WAY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "ROWE": {desc: "RIGHT OF WAY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "ROWAGRMT": {desc: "RIGHT OF WAY AGREEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
+  "ROWE": {desc: "RIGHT OF WAY EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "ROWQ": {desc: "ROWQ", doc_type: OTHER, grantors: other, grantees: other}
   "ROYALTYDEED": {desc: "ROYALTY DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
   "RSLTN": {desc: "RESOLUTION", doc_type: OTHER, grantors: other, grantees: other}
@@ -595,7 +595,7 @@ codes:
   "RVC": {desc: "REINSTATEMENT OF VETERAN CONTRACT", doc_type: OTHER, grantors: other, grantees: other}
   "SA": {desc: "SECURITY AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SALEPROPPROP": {desc: "SALE OF PROPERTY", doc_type: OTHER, grantors: other, grantees: other}
-  "SANCONEASE": {desc: "SANITARY CONTROL EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "SANCONEASE": {desc: "SANITARY CONTROL EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "SATBULDMECHLIEN": {desc: "SATISFACTION OF BUILDER'S & MECHANIC'S LIEN CONTRACT", doc_type: RELEASE, grantors: creditor, grantees: debtor, ref: releases}
   "SATISDTDT": {desc: "SATISFACTION OF DEED OF TRUST", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "SATISSECINS": {desc: "SATISFACTION OF SECURITY INSTRUMENT", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
@@ -611,7 +611,7 @@ codes:
   "SECLNL": {desc: "SECOND LIEN MECHANIC'S LIEN CONTRACT", doc_type: MECHANICS_LIEN, grantors: debtor, grantees: creditor}
   "SECMODDT": {desc: "SECND MODIFICATION TO DT, SEC AGRMT", doc_type: MODIFICATION, grantors: borrower, grantees: lender, ref: modifies}
   "SECONDARDTARDT": {desc: "SECOND ADJUSTABLE RATE DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
-  "SERWRW": {desc: "SUPPLEMENTAL EASEMENT/RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "SERWRW": {desc: "SUPPLEMENTAL EASEMENT/RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SETTAGREE": {desc: "SETTLEMENT AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SEVDEED": {desc: "SEVERANCE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SHERIFFDEED": {desc: "SHERIFF'S TAX DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -638,7 +638,7 @@ codes:
   "SUBRELLIEN": {desc: "SUBSTITUTE RELEASE OF LIEN", doc_type: RELEASE, grantors: lender, grantees: borrower, ref: releases}
   "SUBTRDEED": {desc: "SUBSTITUTE TRUSTEE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
   "SUCCESSORSTDSTD": {desc: "SUCCESOR SUBSTITUTE TRUSTEE'S DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "SUPEROW": {desc: "SUPPLEMENTAL EASEMENT AND RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "SUPEROW": {desc: "SUPPLEMENTAL EASEMENT AND RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "SURVEY": {desc: "SURVEY PLAT", doc_type: OTHER, grantors: other, grantees: other}
   "SUVIVOR": {desc: "SUVIVORSHIP AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
   "SWD": {desc: "SPECIAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -651,7 +651,7 @@ codes:
   "TAXLIENDOT": {desc: "TAX LIEN DEED OF TRUST", doc_type: DEED_OF_TRUST, grantors: borrower, grantees: lender}
   "TAXLN": {desc: "TAX LIEN", doc_type: OTHER, grantors: other, grantees: other}
   "TAXREDEED": {desc: "TAX RESALE DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "TEMPEASE": {desc: "TEMPORARY EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "TEMPEASE": {desc: "TEMPORARY EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "TERM": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "TERMINATION": {desc: "TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
   "TEXASGENERALGENERAL": {desc: "TEXAS GENERAL WARRANTY DEED", doc_type: DEED, grantors: grantor, grantees: grantee}
@@ -689,12 +689,12 @@ codes:
   "UCC3ADDENDUM": {desc: "UCC FINANCING STMT AMENDMENT ADDENDUM", doc_type: OTHER, grantors: other, grantees: other}
   "UCCCONCON": {desc: "UCC F/S CONTINUATION", doc_type: OTHER, grantors: other, grantees: other}
   "UCCTERM": {desc: "UCC TERMINATION", doc_type: OTHER, grantors: other, grantees: other}
-  "UECA": {desc: "UTILITY EASEMENT AND CONVENANT OF ACCESS", doc_type: OTHER, grantors: other, grantees: other}
-  "UEROW": {desc: "UTILITY EASEMENT & RIGHT OF WAY", doc_type: OTHER, grantors: other, grantees: other}
+  "UECA": {desc: "UTILITY EASEMENT AND CONVENANT OF ACCESS", doc_type: EASEMENT, grantors: other, grantees: other}
+  "UEROW": {desc: "UTILITY EASEMENT & RIGHT OF WAY", doc_type: EASEMENT, grantors: other, grantees: other}
   "UFN": {desc: "UNUSED FILE NUMBER", doc_type: OTHER, grantors: other, grantees: other}
   "UNANCON": {desc: "UNANIMOUS CONSENT", doc_type: OTHER, grantors: other, grantees: other}
   "UPA": {desc: "UTILITY PAD AGREEMENT", doc_type: OTHER, grantors: other, grantees: other}
-  "UTLEEASE": {desc: "UTIL EASEMENT", doc_type: OTHER, grantors: other, grantees: other}
+  "UTLEEASE": {desc: "UTIL EASEMENT", doc_type: EASEMENT, grantors: other, grantees: other}
   "VDH": {desc: "VOLUNTARY DESIG OF HOMESTEAD", doc_type: OTHER, grantors: other, grantees: other}
   "VOID": {desc: "VOID", doc_type: OTHER, grantors: other, grantees: other}
   "VOLUNTARY": {desc: "VOLUNTARY DESIGNATION", doc_type: OTHER, grantors: other, grantees: other}
@@ -706,7 +706,7 @@ codes:
   "WDWV": {desc: "WDWV", doc_type: OTHER, grantors: other, grantees: other}
   "WDWVL": {desc: "WARRANT DEED WITH VENDORS LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WDWVLVL": {desc: "WARRANTY DEED WITH VENDOR'S LIEN", doc_type: DEED, grantors: grantor, grantees: grantee}
-  "WED": {desc: "WARRANTY EASEMENT DEED", doc_type: OTHER, grantors: grantor, grantees: grantee}
+  "WED": {desc: "WARRANTY EASEMENT DEED", doc_type: EASEMENT, grantors: grantor, grantees: grantee}
   "WRAP": {desc: "WRAPAROUND REAL ESTATE LIEN NOTE", doc_type: OTHER, grantors: other, grantees: other}
   "WRAPWDVL": {desc: "WRAPAROUND WARRANTY DEED WITH V/L", doc_type: DEED, grantors: grantor, grantees: grantee}
   "WRITCON": {desc: "WRITTEN CONSENT", doc_type: OTHER, grantors: other, grantees: other}

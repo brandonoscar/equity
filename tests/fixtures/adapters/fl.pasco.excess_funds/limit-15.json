@@ -1,0 +1,155 @@
+{
+ "rows": [
+  {
+   "actual_balance": "1150.45",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2026-06-25",
+   "original_owner": "TESTOWNER ABE818",
+   "parcel_id": "16-25-17-0100-16200-0050",
+   "tda": "2023-0145"
+  },
+  {
+   "actual_balance": "16641.06",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-05-28",
+   "original_owner": "TESTOWNER 2AB4F9",
+   "parcel_id": "22-25-16-076G-00001-3720",
+   "tda": "2024-0125"
+  },
+  {
+   "actual_balance": "10799.67",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-05-28",
+   "original_owner": "TESTOWNER 7D752F",
+   "parcel_id": "23-23-21-0020-00J00-0010",
+   "tda": "2024-0147"
+  },
+  {
+   "actual_balance": "16787.63",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-05-29",
+   "original_owner": "TESTOWNER 92D071",
+   "parcel_id": "19-24-17-0010-00000-0053",
+   "tda": "2024-0150"
+  },
+  {
+   "actual_balance": "3845.7",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-06-10",
+   "original_owner": "TESTOWNER E99EB9",
+   "parcel_id": "10-25-16-0520-00000-0440",
+   "tda": "2024-0153"
+  },
+  {
+   "actual_balance": "3253.58",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-05-29",
+   "original_owner": "TESTOWNER 6D247E",
+   "parcel_id": "15-25-17-0100-18300-0110",
+   "tda": "2024-0157"
+  },
+  {
+   "actual_balance": "3403.3",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-05-29",
+   "original_owner": "TESTOWNER 9E8528",
+   "parcel_id": "15-25-17-0100-18300-0090",
+   "tda": "2024-0158"
+  },
+  {
+   "actual_balance": "5940.63",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-29",
+   "original_owner": "TESTOWNER 349DB9",
+   "parcel_id": "16-25-17-0090-14000-0710",
+   "tda": "2024-0170"
+  },
+  {
+   "actual_balance": "1974.9",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-29",
+   "original_owner": "TESTOWNER D1D576",
+   "parcel_id": "17-25-17-0030-02300-0440",
+   "tda": "2024-0173"
+  },
+  {
+   "actual_balance": "7856.46",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-29",
+   "original_owner": "TESTOWNER DF0119",
+   "parcel_id": "16-25-17-0080-12000-0190",
+   "tda": "2024-0175"
+  },
+  {
+   "actual_balance": "411.19",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-29",
+   "original_owner": "TESTOWNER 299F51",
+   "parcel_id": "16-25-17-0090-13900-0190",
+   "tda": "2024-0176"
+  },
+  {
+   "actual_balance": "972.38",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-29",
+   "original_owner": "TESTOWNER D936AF",
+   "parcel_id": "15-25-17-0100-16800-0010",
+   "tda": "2024-0177"
+  },
+  {
+   "actual_balance": "1296.41",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-16",
+   "original_owner": "TESTOWNER 41A0FD",
+   "parcel_id": "09-25-17-0020-00600-0270",
+   "tda": "2024-0179"
+  },
+  {
+   "actual_balance": "2756.75",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-29",
+   "original_owner": "TESTOWNER B4F6D0",
+   "parcel_id": "15-25-17-0100-17600-0310",
+   "tda": "2024-0180"
+  },
+  {
+   "actual_balance": "5510.61",
+   "amount_paid": "",
+   "balance": "",
+   "date_paid": "",
+   "date_received": "2025-07-28",
+   "original_owner": "TESTOWNER 1DE5E5",
+   "parcel_id": "16-25-17-0080-11900-0050",
+   "tda": "2024-0181"
+  }
+ ],
+ "url": "http://app.pascoclerk.com/public_records/tax-deeds/Unclaimed%20Tax%20Deed%20Surplus%2020261130.xlsx"
+}

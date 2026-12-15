@@ -22,6 +22,9 @@ first_year: 1920
 uid: [permitid, quickrefid]
 doc_type: OTHER
 doc_type_raw: {field: permittypedescription}
+# what the source says about the work or the units, as instrument_fact rows (V0049)
+facts:
+  permit_status: permitstatusdescription
 extra_pii: [situsaddress, permitdesc]
 parties:
   - role: other

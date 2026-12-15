@@ -1,0 +1,47 @@
+# HMDA loan records loaded by us.ffiec.hmda_lar (src/equity/adapters/federal/hmda_lar.py,
+# docs/sources/hmda.md): every county below, every activity year from first_year to
+# last_year, originated loans only, loan-term columns only.
+#
+# The counties are those whose loaded recorder index names the lender on a mortgage or deed
+# of trust (the lender / beneficiary party role), so equity.hmda_candidates has a recorded
+# document to propose candidates for. A county with no such recorder gains nothing from its
+# HMDA rows. Add a county here when its recorder starts naming lenders.
+#
+# last_year: the latest year the Data Browser serves (2025 on 2026-12-14; a year's data
+# appears there in the following spring or summer).
+first_year: 2018
+last_year: 2025
+counties:
+  - "06059"   # CA Orange (ca.orange.recorder_index)
+  - "06081"   # CA San Mateo (ca.san_mateo.recorder_index)
+  - "12031"   # FL Duval (fl.duval.recorder_index)
+  - "12053"   # FL Hernando (fl.hernando.or)
+  - "12057"   # FL Hillsborough (fl.hillsborough.or)
+  - "12107"   # FL Putnam (fl.putnam.or)
+  - "12113"   # FL Santa Rosa (fl.santa_rosa.recorder_index)
+  - "21067"   # KY Fayette (ky.fayette.recorder)
+  - "28033"   # MS DeSoto (ms.desoto.recorder_index)
+  - "34039"   # NJ Union (nj.union.recorder_index)
+  - "36005"   # NY Bronx (ny.nyc.acris)
+  - "36029"   # NY Erie (ny.erie.clerk_index)
+  - "36047"   # NY Kings (ny.nyc.acris)
+  - "36061"   # NY New York (ny.nyc.acris)
+  - "36081"   # NY Queens (ny.nyc.acris)
+  - "36085"   # NY Richmond (ny.nyc.acris)
+  - "39061"   # OH Hamilton (oh.hamilton.recorder_index)
+  - "42101"   # PA Philadelphia (pa.philadelphia.rtt)
+  - "45051"   # SC Horry (sc.horry.recorder_index)
+  - "48007"   # TX Aransas
+  - "48053"   # TX Burnet
+  - "48057"   # TX Calhoun
+  - "48065"   # TX Carson
+  - "48089"   # TX Colorado
+  - "48111"   # TX Dallam
+  - "48119"   # TX Delta
+  - "48129"   # TX Donley
+  - "48201"   # TX Harris (tx.harris.clerk.rp)
+  - "48309"   # TX McLennan
+  - "48425"   # TX Somervell
+  - "48441"   # TX Taylor
+  - "48491"   # TX Williamson
+  - "49049"   # UT Utah (ut.utah.recorder_index)

@@ -18,7 +18,8 @@
 #
 # Every refresh writes _snapshots/<date>.json (row counts per table): the source's history.
 rules:
-  # Court RSS: the feeds hold about a day of entries, so they are polled every 2 hours.
+  # Court RSS: the feeds hold about a day of entries, so they are due on every run of the
+  # refresh workflow (every 6 hours; it was every 2 until bucket egress went over the plan).
   - match: ["us.*.rss"]
     every_hours: 2
     mode: append
@@ -79,17 +80,26 @@ rules:
   - match: [az.phoenix.eviction_filings]
     every_hours: 168
     mode: append
-  # Erie County in rem lists and Wayne County forfeited-property lists: each page links the
-  # current proceeding's or year's list and drops or archives older ones, so they are polled
-  # weekly in append mode (one file per proceeding or year, rows already stored dropped).
-  - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property]
+  # Erie County in rem lists, Wayne County forfeited-property lists, Sacramento, Stanislaus
+  # and Fresno County excess proceeds lists and King County WA excess funds lists: each page
+  # links the current proceeding's, year's or auction's list and drops or archives older ones,
+  # so they are polled weekly in append mode (one file per proceeding, year or auction, rows
+  # already stored dropped).
+  - match: [ny.erie.in_rem_delinquent_taxes, mi.wayne.forfeited_property,
+            ca.sacramento.excess_proceeds, ca.stanislaus.excess_proceeds,
+            ca.fresno.excess_proceeds, wa.king.excess_proceeds]
     every_hours: 168
     mode: append
   # Delinquent tax, tax sale and excess funds lists replaced in place on the same page or
   # address (Sedgwick KS real estate and personal property, North Bergen NJ, Gwinnett GA
-  # excess funds): a weekly dated snapshot.
+  # excess funds, Dallas TX excess funds, a new file monthly, Fort Bend TX excess proceeds,
+  # Clayton GA excess funds, Worcester MD excess proceeds, Pasco FL tax deed surplus,
+  # Athens-Clarke GA excess funds, Kitsap WA tax foreclosure surplus, updated daily): a weekly
+  # dated snapshot.
   - match: [ks.sedgwick.delinquent_real_estate, ks.sedgwick.delinquent_personal_property,
-            nj.north_bergen.tax_sale, ga.gwinnett.excess_funds]
+            nj.north_bergen.tax_sale, ga.gwinnett.excess_funds, tx.dallas.excess_funds,
+            tx.fort_bend.excess_proceeds, ga.clayton.excess_funds, md.worcester.excess_proceeds,
+            fl.pasco.excess_funds, ga.clarke.excess_funds, wa.kitsap.excess_proceeds]
     every_hours: 168
     mode: listing
     listing_table: instrument
@@ -183,6 +193,12 @@ rules:
             ca.calgem.wells, mi.egle.wells, ky.kgs.wells, mt.bogc.wells, ut.dogm.wells,
             us.usgs.orphan_wells]
     every_hours: 720
+    mode: rebuild
+  # HMDA loan records (config/hmda.yaml, docs/sources/hmda.md): a year's records appear in
+  # the spring or summer after it and are revised when the one-year and three-year datasets
+  # replace the snapshot; checked quarterly. equity.hmda_candidates reruns per county after.
+  - match: [us.ffiec.hmda_lar]
+    every_hours: 2160
     mode: rebuild
   # Federal Register realty / surplus / lease-sale notices: new ones most business days.
   - match: [us.federalregister.realty_notices, us.federalregister.loan_sales]
