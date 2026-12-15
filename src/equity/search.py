@@ -159,6 +159,40 @@ def _has(con: duckdb.DuckDBPyConnection, table: str) -> bool:
     return bool(row.fetchone()[0])  # type: ignore[index]
 
 
+def value_summary(recs: list[dict[str, Any]], docs: list[dict[str, Any]],
+                  lots: dict[tuple[str, str], int]) -> dict[str, Any]:  # fmt: skip
+    """Every value the index holds for one parcel, each with its basis, source and year, as
+    the source gives it: each source's latest appraisal and assessment, and the stated price
+    of each deed that conveys this parcel alone (`lots`: parcels per deed). Per basis, the
+    count, low, high, average and spread (high minus low) of those values. Bases are never
+    mixed, and no value is adjusted, converted or indexed (the buyer's answers Q16)."""
+    values: list[dict[str, Any]] = []
+    for r in recs:
+        for basis, col in (("appraised", "appraised_total"), ("assessed", "assessed_value")):
+            if r.get(col) is not None:
+                values.append({"basis": basis, "source_id": r["source_id"],
+                               "year": r.get("tax_year"), "value": float(r[col])})  # fmt: skip
+    for d in docs:
+        key = (d["source_id"], d["instrument_uid"])
+        price = d.get("consideration")
+        if d.get("doc_type") == "DEED" and price and price > 0 and lots.get(key) == 1:
+            on = d.get("recorded_on")
+            values.append({"basis": "sale_price", "source_id": d["source_id"],
+                           "year": on.year if on else None, "value": float(price),
+                           "recorded_on": on, "ref": f"{key[0]}:{key[1]}"})  # fmt: skip
+    by_basis: dict[str, dict[str, Any]] = {}
+    for basis in ("appraised", "assessed", "sale_price"):
+        got = [v["value"] for v in values if v["basis"] == basis]
+        if got:
+            by_basis[basis] = {
+                "count": len(got), "low": min(got), "high": max(got),
+                "average": round(sum(got) / len(got), 2), "spread": max(got) - min(got),
+                "years": sorted({v["year"] for v in values
+                                 if v["basis"] == basis and v["year"] is not None}),
+            }  # fmt: skip
+    return {"values": values, "by_basis": by_basis}
+
+
 def _doc_table(con: duckdb.DuckDBPyConnection) -> str:
     """The parties-by-document table: doc_parties (sorted by instrument_uid) when the index
     has it, else instrument_parties (sorted by party: a lookup by document scans it)."""
@@ -897,6 +931,16 @@ def show_parcel(
         SELECT parcel_uid, source_id, tax_year, appraised_total, assessed_value, valid_from
         FROM value_history WHERE parcel_uid IN {_in(uids)} ORDER BY tax_year DESC, source_id
     """, []) if uids else []  # noqa: S608  # fmt: skip
+    sales = {(d["source_id"], d["instrument_uid"]) for d in docs
+             if d.get("doc_type") == "DEED" and (d.get("consideration") or 0) > 0}  # fmt: skip
+    lsql = f"""SELECT source_id, instrument_uid, count(DISTINCT parcel_uid)
+               FROM instrument_parcels WHERE instrument_uid IN {_in({u for _, u in sales})}
+               GROUP BY ALL"""  # noqa: S608
+    lots = {(str(a), str(b)): int(n) for a, b, n in con.execute(lsql).fetchall()} if sales else {}
+    acres = _rows(con, f"""
+        SELECT DISTINCT parcel_uid, source_id, acres FROM parcel_acres
+        WHERE parcel_uid IN {_in(uids)} AND acres IS NOT NULL ORDER BY source_id
+    """, []) if uids and _has(con, "parcel_acres") else []  # noqa: S608  # fmt: skip
     equity = _equity_rows(con, uids)
     pfacts = _parcel_facts(con, uids)
     past = owners_as_of(con, uids, as_of) if as_of and uids else {}
@@ -913,6 +957,9 @@ def show_parcel(
         r["documents"] = [d for d in docs if d["parcel_uid"] == uid]
         r["value_history"] = [v for v in values if v["parcel_uid"] == uid
                               and v["source_id"] == r["source_id"]]  # fmt: skip
+        r["value_summary"] = value_summary([x for x in found if x["parcel_uid"] == uid],
+                                           r["documents"], lots)  # fmt: skip
+        r["acres"] = [a for a in acres if a["parcel_uid"] == uid]
         r["equity"] = equity.get(uid)
         r["parcel_facts"] = pfacts.get(uid)
         r["categories"] = tags.get(uid, [])

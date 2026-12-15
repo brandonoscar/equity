@@ -23,6 +23,7 @@ Tables (every row keeps its source_id; full rows stay in the lake under the same
   owners           party_id -> parcel_uid (owner_snapshot)
   parcels          parcel_uid, situs_address_id, land use, zoning
   parcel_values    latest assessment per parcel and source
+  parcel_acres     the acreage a parcel's geometry source states (parcel_geometry.acres)
   addresses        address_id -> line1, city, state, zip5, street_key (content-addressed)
   instruments      recorded documents and debt-list items (doc_type, date, amount)
   instrument_parcels  which parcel a document is recorded against (deed, mortgage, lien)
@@ -82,6 +83,8 @@ CREATE TABLE IF NOT EXISTS parcels (
 CREATE TABLE IF NOT EXISTS parcel_values (
     source_id VARCHAR, parcel_uid VARCHAR, tax_year INTEGER, appraised_total DOUBLE,
     assessed_value DOUBLE, homestead BOOLEAN);
+CREATE TABLE IF NOT EXISTS parcel_acres (
+    source_id VARCHAR, parcel_uid VARCHAR, acres DOUBLE);
 CREATE TABLE IF NOT EXISTS value_history (
     source_id VARCHAR, parcel_uid VARCHAR, tax_year INTEGER, appraised_total DOUBLE,
     assessed_value DOUBLE, valid_from DATE);
@@ -430,6 +433,11 @@ INDEXED: dict[str, tuple[str, dict[str, str], bool]] = {
         },
         True,
     ),
+    "parcel_acres": (
+        "parcel_geometry",
+        {"source_id": "source_id", "parcel_uid": "parcel_uid", "acres": "acres"},
+        True,
+    ),
     "instruments": (
         "instrument",
         {
@@ -526,7 +534,7 @@ SORT_KEYS = (("names", "name_key"), ("name_words", "word"), ("owners", "party_id
              ("instrument_parties", "party_id"), ("case_parties", "party_id"),
              ("business_roles", "party_id"), ("businesses", "name_key"),
              ("parcels", "parcel_uid"), ("parcel_values", "parcel_uid"),
-             ("instruments", "instrument_uid"),
+             ("parcel_acres", "parcel_uid"), ("instruments", "instrument_uid"),
     ("instrument_parcels", "parcel_uid"),
     ("instrument_refs", "to_uid"),
     ("owner_history", "parcel_uid"),
