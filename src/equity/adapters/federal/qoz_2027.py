@@ -1,5 +1,5 @@
 """The 2027 list of designated Qualified Opportunity Zones (IRC 1400Z-1, as amended in 2025),
-by 2020 census tract, as area_fact rows (V0040, V0050).
+by 2020 census tract, as area_fact rows (V0040, V0054).
 
 Read from the U.S. Treasury Office of Tax Policy data-transparency page, which links the
 workbook OZ2-Designations-2027-Data-Transparency-<MMDDYYYY>.xlsx (6,576 tracts in the

@@ -1,13 +1,13 @@
 -- Derived facts for parcels linked to a person at confirmed level:
 --   owner_mailing_address_is_situs  the listed owner mails to the parcel's own situs address
 --   parcel_census_tract             the 2020 census tract the Census geocoder places the situs in
---   nearest_power_plant_km          great-circle distance to the nearest EIA-860 plant (V0049)
+--   nearest_power_plant_km          great-circle distance to the nearest EIA-860 plant (V0053)
 --   parcel_tract_in_qoz_2027        that tract is on Treasury's 2027 Opportunity Zone list
 --                                   (area_fact, vintage qoz_2027)
 -- related_kind gains 'facility' (the plant).
 
 -- DuckDB cannot alter a CHECK constraint: rebuild derived_fact with the wider fact list.
-CREATE TABLE derived_fact_v0051 (
+CREATE TABLE derived_fact_v0055 (
     row_id       VARCHAR PRIMARY KEY,
     run_id       VARCHAR NOT NULL CHECK (run_id <> ''),
     rule_id      VARCHAR NOT NULL CHECK (rule_id <> ''),
@@ -27,6 +27,6 @@ CREATE TABLE derived_fact_v0051 (
     CHECK ((value_num IS NOT NULL)::INT + (value_bool IS NOT NULL)::INT
            + (value_date IS NOT NULL)::INT + (value_text IS NOT NULL)::INT = 1)
 );
-INSERT INTO derived_fact_v0051 SELECT * FROM derived_fact;
+INSERT INTO derived_fact_v0055 SELECT * FROM derived_fact;
 DROP TABLE derived_fact;
-ALTER TABLE derived_fact_v0051 RENAME TO derived_fact;
+ALTER TABLE derived_fact_v0055 RENAME TO derived_fact;

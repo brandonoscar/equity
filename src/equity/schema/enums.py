@@ -45,7 +45,7 @@ AREA_MEASURES: tuple[str, ...] = (
     "safmr_0br", "safmr_1br", "safmr_2br", "safmr_3br", "safmr_4br",
     "eviction_filings",
     "qoz_designated", "qoz_contiguous_tract", "qoz_eligibility_acs_end_year",
-    "qoz_rural_tract",  # V0050
+    "qoz_rural_tract",  # V0054
 )  # fmt: skip
 
 # V0040: environmental sites, site boundaries, wetlands, and the polygon a parcel point lies in.

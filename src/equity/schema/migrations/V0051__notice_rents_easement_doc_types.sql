@@ -1,5 +1,5 @@
 -- Four document types for records the recorder indexes already carry but that loaded as OTHER
--- (docs/definitions.md, 'Document types added in V0047'):
+-- (docs/definitions.md, 'Document types added in V0051'):
 --   NOTICE_OF_DEFAULT    a recorded notice that a deed of trust, mortgage or land contract is in
 --                        default (California and Nevada notice of default / breach and election
 --                        to sell, Utah notice of default, Texas notice of default and
