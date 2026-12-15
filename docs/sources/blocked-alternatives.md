@@ -479,3 +479,49 @@ already built there.
 | dos.fl.gov Sunbiz | information pages reachable; downloads need the published shared login | not used (owner: stay phase 1) |
 | api.us.socrata.com catalog | reachable | discovery only |
 | catalog.data.gov | host reachable; `/api/3/action/package_search` now answers 404 | discovery only; the catalog API path has moved |
+
+### Special-assessment and utility liens (2026-12-15, backlog P29)
+
+New debt kinds `special_assessment` and `utility_lien` (config/debt_kinds.yaml,
+docs/definitions.md). Discovery: the Socrata discovery API (`water lien`, `sewer lien`,
+`utility lien`, `water liens`, `delinquent water`, `lien water sewer`, `solid waste lien`,
+`trash lien`, `special assessment`, `sewer charges`, `water shutoff`, `water delinquent
+accounts`, `assessment liens`, `direct assessments`, `lien certification`, `municipal liens`),
+ArcGIS Online item search (`water lien`, `sewer lien`, `utility lien(s)`, `delinquent
+utility`, `solid waste lien`, `stormwater lien`) and web search, for the buy states FL, OH,
+LA, NY, NJ, IN, MI, GA, AL, TX, CA, NC, SC, PA. Each candidate's robots.txt was read first
+with the project's user agent, one request at a time. None of the built sources is in a
+match run (that is `matching/resolve.py`, the cross-linking session's).
+
+Built:
+
+| source_id | Publisher | Rows on 2026-12-15 | Debt kind |
+|---|---|---|---|
+| `ca.los_angeles.special_assessment_liens` | LA County Treasurer and Tax Collector, "TTC Secured Property Taxes Liens" (ArcGIS Online `Liens Secured Tax Roll`, weekly) | 2,431,389 parcels on the current secured roll, up to 25 direct assessments each, summed (AIN, agency, account, amount; no owner) | `special_assessment` |
+| `oh.clermont.special_assessments` | Clermont County Auditor, Non-TIF Special Assessments (Socrata `77ey-nevf`, Public Domain) | 126,401 parcel-year-project rows, tax years 2016-2025 (owners, authority, amount) | `special_assessment` |
+| `oh.clermont.delinquent_utility_assessments` | the same dataset, projects 'COUNTY DELQ UTILITY' and 'COUNTY DELQ UTIL BATAVIA VILL' | 9,758 rows, 2016-2025 (owners, parcel; amount printed 0.00, so none stored) | `utility_lien` |
+
+Already in the lake inside a broader source (not split, to avoid counting a lien twice and
+because both sources feed match runs):
+
+| Where | Utility rows | Note |
+|---|---|---|
+| `ny.nyc.tax_lien_sale` (Socrata `9rz4-mjek`) | 89,037 notices with `water_debt_only` YES/Y (of 264,142) | NYC DEP water and sewer charges noticed for the lien sale. Splitting them into a `utility_lien` source means a `where` on this source and a change to the NY-NYC-LIENSALE run: for the owner and the cross-linking session. Last updated 2025-12-01; a data.gov copy of the listing calls it deprecated [UNVERIFIED on the portal]. |
+| `pa.allegheny.tax_liens` (WPRDC) | 11,809 liens with `lien_description` 'Pgh Water & Sewer Tax Lien' ($7.9M face) | PWSA municipal claims docketed with the Department of Court Records; the description already says which. Same split question (PA run). |
+
+Not built:
+
+| State | Candidate | Reason |
+|---|---|---|
+| OH | Erie County Auditor special-assessment PDFs (`auditor.eriecounty.oh.gov/media/Publications/Special Assessments/...`, e.g. Sandusky water-sewer-storm and County delinquent water and sewer) | robots.txt `Disallow: /Media` (ISSG auditor site): read as covering `/media/` and not used. One file was fetched in the same command as robots.txt, before the rule was read, and deleted: a scanned certification letter. |
+| OH | Muskingum County Auditor "Certified Special Assessments" PDFs (`/media/Special Assessments/`) | same ISSG robots.txt, `Disallow: /Media`: not fetched. |
+| OH | Kent (Portage County) ordinance 2026-76 certifying delinquent water, wastewater, storm water and recycling charges | a council ordinance scanned to PDF (OCR text layer; its Exhibit A lists the properties), one new file a year: not a machine-readable list. |
+| OH | Ashtabula County commissioners' resolution packets certifying delinquent sewer and water charges (ORC 6117.33) | one packet per resolution, no stable list or index; not fetched. |
+| OH | Hamilton County Auditor settlement distribution (`2025_Municipalities.pdf`) | totals per special-assessment project, no parcels. |
+| IN | Bloomington Utilities 'CBU Customer Delinquent Account Dataset' (Socrata `bzzd-26re`) | monthly counts and dollar totals only, no accounts or parcels. |
+| IN | County tax-sale notices (Cass, Wabash, Randolph) | the certified list is on sriservices.com or by request, per the notices; not checked here. |
+| PA | Philadelphia Water Revenue Bureau water liens | a name lookup on the city site, no bulk list; liens are docketed in the Common Pleas Locality In Rem index (court search). |
+| FL | City utility liens (Port St. Lucie, Winter Springs, Tallahassee, North Miami, Sanford and others) | lien-search request services (fee per parcel), no published list; recorded utility liens are in the clerks' official records indexes, where loaded. |
+| NY | NYC water-only lien-sale notices | already in `ny.nyc.tax_lien_sale` (above). |
+| CA | Other counties' secured-roll direct assessments (sewer, trash and weed-abatement charges) | none found as open data beyond LA County by these searches. |
+| LA, NJ, MI, GA, AL, TX, NC, SC | — | no machine-readable list of water, sewer or trash liens found by the searches above. In NJ and MI unpaid municipal utility charges are generally collected through the municipal tax sale or the tax roll [UNVERIFIED], so they may already sit inside tax-sale lists where built (`nj.north_bergen.tax_sale`, `mi.wayne.forfeited_property`) without being broken out. |

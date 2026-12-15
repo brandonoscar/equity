@@ -1,0 +1,42 @@
+source_id: ca.los_angeles.special_assessment_liens
+state: CA
+county_fips: "06037"
+# Los Angeles County Treasurer and Tax Collector "TTC Secured Property Taxes Liens" (layer
+# "Liens Secured Tax Roll", 2,431,389 rows on 2026-12-15, updated weekly per the item): the
+# direct assessments (special assessments and fixed charges: stormwater, flood control, vector
+# control, lighting and park districts, sewer service charges and similar) that agencies
+# placed as liens on the current secured roll, one row per parcel with up to 25 of them
+# (Fn_AGENCY_NAME, Fn_LIEN_ACCT_NBR, Fn_LIEN_AMT, Fn_PRORATED_LIEN). When a parcel has more,
+# F25 holds 'COMBINEDLIENS' (account 99999) with the total of the rest and COMBINED_LIEN_KEY is
+# '1' (item description), so the amount is the sum of F1..F25_LIEN_AMT. PARCEL_YEAR_SEQUENCE
+# is the roll year and sequence ('26000': 2,394,255 rows; prior years' sequences such as
+# '25000' also appear); PARCEL_NUMBER + PARCEL_YEAR_8900S + PARCEL_YEAR_SEQUENCE is unique
+# (checked 2026-12-15). No owner name and no per-row date: the parcel's owner of record owes
+# it, and each row is dated the day it was fetched (a current roll). One lien per row; the
+# per-agency lines stay in the raw record (source_record). A levy on the current roll is not
+# a delinquency: paid or not is not published here (delinquent periods are
+# ca.los_angeles.defaulted_tax). Debt kind special_assessment.
+api: arcgis
+layer_url: https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Liens%20Secured%20Tax%20Roll/FeatureServer/0
+order_by: [OBJECTID]
+partition: oid
+oid_window: 50000
+listed_on: listed_on
+date_field: listed_on
+uid: [PARCEL_NUMBER, PARCEL_YEAR_8900S, PARCEL_YEAR_SEQUENCE]
+doc_type: STATUTORY_LIEN
+doc_type_raw: Los Angeles County secured roll direct assessments
+amount: [F1_LIEN_AMT, F2_LIEN_AMT, F3_LIEN_AMT, F4_LIEN_AMT, F5_LIEN_AMT, F6_LIEN_AMT,
+         F7_LIEN_AMT, F8_LIEN_AMT, F9_LIEN_AMT, F10_LIEN_AMT, F11_LIEN_AMT, F12_LIEN_AMT,
+         F13_LIEN_AMT, F14_LIEN_AMT, F15_LIEN_AMT, F16_LIEN_AMT, F17_LIEN_AMT, F18_LIEN_AMT,
+         F19_LIEN_AMT, F20_LIEN_AMT, F21_LIEN_AMT, F22_LIEN_AMT, F23_LIEN_AMT, F24_LIEN_AMT,
+         F25_LIEN_AMT]
+parties:
+  - role: creditor
+    const: Los Angeles County Treasurer and Tax Collector (direct assessments)
+parcel: {kind: pin, field: PARCEL_NUMBER, county_fips: "06037"}   # = ca.losangeles.parcels AIN
+terms:
+  url: https://www.arcgis.com/home/item.html?id=cf5daf22fcfc42b383c3940efd456e49
+  summary: "Los Angeles County Treasurer and Tax Collector 'TTC Secured Property Taxes Liens' (County of Los Angeles ArcGIS Online org, access public), free, no login. No licenseInfo on the item (read 2026-12-15); the county's eGIS Hub terms of use apply to its open data. Internal use, not redistributed. services.arcgis.com/robots.txt answers 403 (RFC 9309: no rules); www.arcgis.com/robots.txt has no Disallow."
+  checked_on: 2026-12-15
+  cost_model: free
