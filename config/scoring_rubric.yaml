@@ -12,7 +12,7 @@
 # weights are set it scores without Claude; this rubric can then be calibrated against it.
 
 schema_version: 1
-version: draft-1
+version: draft-2
 status: draft            # draft | approved
 approved_by: null
 approved_on: null
@@ -48,11 +48,11 @@ factors:
       - {when: "best pair grade B", points: 10}
   reachable_equity:
     max: 35
-    reads: parcels[].equity.equity_est, parcels[].homestead, law.proposed_unverified.homestead, factors.open_amount
+    reads: parcels[].equity.equity_est, factors.open_amount
     method: >-
-      net equity known = sum of equity_est over owned parcels with recorder data; subtract the
-      state's homestead exemption on a parcel flagged homestead (proposed amount, label it
-      unverified); ratio = that / open_amount.
+      net equity known = sum of equity_est over owned parcels with recorder data; ratio =
+      that / open_amount. No homestead exemption is subtracted (draft-2, answers Q29: never
+      compute a protected amount); a homestead parcel is named in the score's red flags.
     bands:
       - {when: "ratio >= 1.5", points: 35}
       - {when: "ratio >= 1.0", points: 28}

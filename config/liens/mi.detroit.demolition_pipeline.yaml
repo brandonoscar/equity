@@ -1,0 +1,30 @@
+source_id: mi.detroit.demolition_pipeline
+state: MI
+county_fips: "26163"   # Wayne County
+# City of Detroit "City of Detroit Demolition Pipeline" (ArcGIS Online
+# city_demolition_pipeline/0, 30 properties on 2026-12-11): buildings the City has queued for
+# demolition (emergency and contracted), with the case id, contract group, commercial and
+# emergency flags and the parcel id. No date per row: each row is dated the day it was read
+# (listed_on) and the list is polled in append mode (a property leaves it once demolished).
+# OTHER instruments on the parcel, in no match run.
+api: arcgis
+layer_url: https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/city_demolition_pipeline/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, case_id, address, is_commercial_demolition, is_emergency_demolition,
+         demolition_contract_group, zip_code, parcel_id]
+listed_on: listed_on
+date_field: listed_on
+partition: none
+append_polls: true
+uid: case_id
+doc_type: OTHER
+doc_type_raw: Detroit demolition pipeline
+parties: []
+parcel: {kind: pin, field: parcel_id, county_fips: "26163"}
+extra_pii: [address]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=eea371f30f264bf6b49c65b9dc493dcf
+  summary: "City of Detroit open data (ArcGIS Online), public hosted layer, free, no login; no licenseInfo on the item (read 2026-12-11). services2.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

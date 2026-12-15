@@ -1,0 +1,156 @@
+{
+ "layer": "https://gis1.georgetowncountysc.org/portal/rest/services/GCGIS_OpenData/FeatureServer/7",
+ "rows": [
+  {
+   "OBJECTID": 8,
+   "ParcelID": "01-0101-007-01-00",
+   "SaleDate": 1764633600000,
+   "SalePrice": 219000
+  },
+  {
+   "OBJECTID": 37,
+   "ParcelID": "01-0101-039-00-00",
+   "SaleDate": 1738108800000,
+   "SalePrice": 12500
+  },
+  {
+   "OBJECTID": 45,
+   "ParcelID": "01-0101-048-00-00",
+   "SaleDate": 1750204800000,
+   "SalePrice": 45000
+  },
+  {
+   "OBJECTID": 47,
+   "ParcelID": "01-0101-049-00-00",
+   "SaleDate": 1750204800000,
+   "SalePrice": 45000
+  },
+  {
+   "OBJECTID": 49,
+   "ParcelID": "01-0101-050-00-00",
+   "SaleDate": 1750204800000,
+   "SalePrice": 45000
+  },
+  {
+   "OBJECTID": 52,
+   "ParcelID": "01-0101-051-00-00",
+   "SaleDate": 1750204800000,
+   "SalePrice": 45000
+  },
+  {
+   "OBJECTID": 64,
+   "ParcelID": "01-0101-061-00-00",
+   "SaleDate": 1761696000000,
+   "SalePrice": 30000
+  },
+  {
+   "OBJECTID": 65,
+   "ParcelID": "01-0101-062-00-00",
+   "SaleDate": 1761696000000,
+   "SalePrice": 30000
+  },
+  {
+   "OBJECTID": 66,
+   "ParcelID": "01-0101-063-00-00",
+   "SaleDate": 1761696000000,
+   "SalePrice": 30000
+  },
+  {
+   "OBJECTID": 106,
+   "ParcelID": "01-0101-114-00-00",
+   "SaleDate": 1766102400000,
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 127,
+   "ParcelID": "01-0101-147-00-00",
+   "SaleDate": 1750723200000,
+   "SalePrice": 195000
+  },
+  {
+   "OBJECTID": 145,
+   "ParcelID": "01-0101-168-00-00",
+   "SaleDate": 1743638400000,
+   "SalePrice": 265000
+  },
+  {
+   "OBJECTID": 157,
+   "ParcelID": "01-0102-003-00-00",
+   "SaleDate": 1758153600000,
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 201,
+   "ParcelID": "01-0104-003-00-00",
+   "SaleDate": 1765584000000,
+   "SalePrice": 5
+  },
+  {
+   "OBJECTID": 205,
+   "ParcelID": "01-0104-008-00-00",
+   "SaleDate": 1765584000000,
+   "SalePrice": 10000
+  },
+  {
+   "OBJECTID": 214,
+   "ParcelID": "01-0104-020-00-00",
+   "SaleDate": 1750809600000,
+   "SalePrice": 239999
+  },
+  {
+   "OBJECTID": 217,
+   "ParcelID": "01-0104-023-00-00",
+   "SaleDate": 1765584000000,
+   "SalePrice": 10000
+  },
+  {
+   "OBJECTID": 222,
+   "ParcelID": "01-0104-032-00-00",
+   "SaleDate": 1765584000000,
+   "SalePrice": 10000
+  },
+  {
+   "OBJECTID": 223,
+   "ParcelID": "01-0104-033-00-00",
+   "SaleDate": 1765584000000,
+   "SalePrice": 10000
+  },
+  {
+   "OBJECTID": 236,
+   "ParcelID": "01-0104-046-00-00",
+   "SaleDate": 1765584000000,
+   "SalePrice": 10000
+  },
+  {
+   "OBJECTID": 246,
+   "ParcelID": "01-0105-013-00-00",
+   "SaleDate": 1739664000000,
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 277,
+   "ParcelID": "01-0105-036-00-00",
+   "SaleDate": 1742860800000,
+   "SalePrice": 5
+  },
+  {
+   "OBJECTID": 278,
+   "ParcelID": "01-0105-038-00-00",
+   "SaleDate": 1750291200000,
+   "SalePrice": 5
+  },
+  {
+   "OBJECTID": 290,
+   "ParcelID": "01-0105A-006-01-00",
+   "SaleDate": 1750982400000,
+   "SalePrice": 2200000
+  },
+  {
+   "OBJECTID": 292,
+   "ParcelID": "01-0105A-006-02-01",
+   "SaleDate": 1765411200000,
+   "SalePrice": 10
+  }
+ ],
+ "where": "(ParcelID IS NOT NULL) AND SaleDate >= DATE '2025-01-01' AND SaleDate < DATE '2026-01-01'"
+}

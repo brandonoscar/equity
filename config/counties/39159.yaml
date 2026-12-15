@@ -6,6 +6,7 @@ state: OH
 # filled on 37,601): owner names, owner postal address, property address, class code.
 layer_url: https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer/3
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "159"}

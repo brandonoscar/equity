@@ -5,6 +5,7 @@ state: SD
 # address, situs, land use, owner-occupied status. City parcels only, no values.
 layer_url: https://gis.siouxfalls.gov/arcgis/rest/services/Data/Property/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 filter: "COUNTY = 'MINNEHAHA'"
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0

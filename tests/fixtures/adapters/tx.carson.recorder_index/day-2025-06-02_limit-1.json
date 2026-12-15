@@ -1,0 +1,157 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 8,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Grantee": {
+     "count": 3,
+     "values": [
+      "TESTOWNER 56EDE2 CO",
+      "TESTOWNER 7E8B92",
+      "TESTOWNER C7CF59"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER ECFA38",
+      "TESTOWNER D0A1BF",
+      "TESTOWNER DF3E9C"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:01 PM"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOC901S7",
+   "number": "2025-00000552",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER ECFA38",
+      "TESTOWNER D0A1BF"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 830B79",
+      "TESTOWNER C4D58F"
+     ]
+    },
+    "Legal Description": {
+     "count": 2,
+     "values": [
+      "LOT 1 TEST SUBDIVISION",
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 04:01 PM"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED",
+   "docid": "DOC901S6",
+   "number": "2025-00000551",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER DB381D",
+      "TESTOWNER 856652"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 335BB0 NA"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "NO LEGAL"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:51 AM"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LEASE",
+   "docid": "DOC901S3",
+   "number": "2025-00000546",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  },
+  {
+   "cols": {
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 5462F0 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 3,
+     "values": [
+      "TESTOWNER F02002",
+      "TESTOWNER FDA12B",
+      "TESTOWNER 8101AF"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "NO LEGAL"
+     ]
+    },
+    "Recording Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025 10:43 AM"
+     ]
+    }
+   },
+   "desc": "STATE TAX LIEN",
+   "docid": "DOC901S2",
+   "number": "2025-00000545",
+   "related": null,
+   "stamp": null,
+   "volref": null
+  }
+ ],
+ "search_id": "DOCSEARCH757S3",
+ "total": 8
+}

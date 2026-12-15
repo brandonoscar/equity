@@ -5,6 +5,7 @@ state: VA
 # The county redacts selected attributes or records in this public copy ('redacted_parcels').
 layer_url: https://services2.arcgis.com/khVz7mitcPJHUnlM/arcgis/rest/services/redacted_parcels/FeatureServer/0
 order_by: u_id
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "003"}

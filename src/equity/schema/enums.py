@@ -22,6 +22,38 @@ JUDGMENT_EVENTS: tuple[str, ...] = (
 )  # fmt: skip
 
 
+# parcel_geometry.location_method (V0037); docs/definitions.md defines each.
+LOCATION_METHODS: tuple[str, ...] = ("server_centroid", "ring_centroid", "source_point")
+
+# flood_zone_point (V0038); docs/definitions.md defines each.
+FLOOD_SUBJECT_KINDS: tuple[str, ...] = ("parcel", "building")
+FLOOD_POINT_METHODS: tuple[str, ...] = (*LOCATION_METHODS, "building_centroid")
+
+# area_fact, area_boundary, point_in_area (V0039); docs/definitions.md defines each.
+AREA_GEO_TYPES: tuple[str, ...] = ("state", "county", "tract", "zcta", "zip", "hud_fmr_area")
+BOUNDARY_GEO_TYPES: tuple[str, ...] = ("tract", "hud_fmr_area")
+AREA_UNITS: tuple[str, ...] = ("count", "usd", "usd_per_month", "usd_per_year", "year", "flag")
+AREA_MEASURES: tuple[str, ...] = (
+    "population", "median_household_income", "median_gross_rent", "median_home_value",
+    "median_year_built", "housing_units", "occupied_units", "vacant_units",
+    "owner_occupied_units", "renter_occupied_units", "vacant_for_rent",
+    "vacant_rented_not_occupied", "vacant_for_sale", "vacant_sold_not_occupied",
+    "vacant_seasonal", "vacant_migrant_workers", "vacant_other", "poverty_status_determined",
+    "below_poverty_level",
+    "fmr_0br", "fmr_1br", "fmr_2br", "fmr_3br", "fmr_4br",
+    "safmr_0br", "safmr_1br", "safmr_2br", "safmr_3br", "safmr_4br",
+    "eviction_filings",
+    "qoz_designated", "qoz_contiguous_tract", "qoz_eligibility_acs_end_year",
+    "qoz_rural_tract",  # V0050
+)  # fmt: skip
+
+# V0040: environmental sites, site boundaries, wetlands, and the polygon a parcel point lies in.
+ENV_PROGRAMS: tuple[str, ...] = ("superfund_npl", "brownfield_acres", "echo_facility")
+ENV_LAYERS: tuple[str, ...] = ("npl_site_boundary", "nwi_wetland")
+# oil_gas_well, parcel_well_distance (V0041); docs/definitions.md defines each.
+WELL_ORPHAN_LISTS: tuple[str, ...] = ("orphaned", "abandoned")
+WELL_LOCATION_METHODS: tuple[str, ...] = ("service_point",)
+
 # V0025 vocabularies as reshaped by V0026, by (table, column). tests/test_enums.py checks
 # each against SQL; docs/definitions.md defines every value.
 VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
@@ -385,10 +417,6 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "company_formed_after_debt",
         "debtor_address_at_company_parcel",
         "homestead_exemption_on_parcel",
-        "owner_mailing_address_is_situs",
-        "parcel_census_tract",
-        "nearest_power_plant_km",
-        "parcel_tract_in_qoz_2027",
         "grantee_resold_days_after",
         "company_control_people",
         "obligor_class",
@@ -396,6 +424,21 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "holder_registry_status",
         "index_document_mismatch",
         "instrument_unmatched",
+        "debtor_named_as_creditor",
+        "debtor_borrower_not_owner",
+        "lender_took_title_days_after",
+        "deed_between_judgment_filings",
+        "lien_recorded_days_before_petition",
+        "deed_days_before_petition",
+        "mers_named",
+        "assignment_names_assignee",
+        "release_party_in_assignment_chain",
+        "lis_pendens_names_prior_holder",
+        "release_matches_no_lien",
+        "owner_mailing_address_is_situs",
+        "parcel_census_tract",
+        "nearest_power_plant_km",
+        "parcel_tract_in_qoz_2027",
     ),
     # V0029: published status facts about an instrument (NYC OATH judgments first).
     ("instrument_fact", "fact"): (
@@ -406,4 +449,33 @@ VOCABULARIES: dict[tuple[str, str], tuple[str, ...]] = {
         "compliance_status",
         "charge_description",
     ),
+    # V0037: where a parcel's point came from (adapters/parcel_location.py).
+    ("parcel_geometry", "location_method"): LOCATION_METHODS,
+    # V0038: the subject and point of a flood zone assignment (equity.flood_zones).
+    ("flood_zone_point", "subject_kind"): FLOOD_SUBJECT_KINDS,
+    ("flood_zone_point", "point_method"): FLOOD_POINT_METHODS,
+    ("flood_hazard_area", "coord_datum"): ("NAD83", "WGS84"),
+    ("flood_map_panel", "coord_datum"): ("NAD83", "WGS84"),
+    # V0039: area-level facts, boundaries and the area a parcel point lies in.
+    ("area_fact", "geo_type"): AREA_GEO_TYPES,
+    ("area_fact", "measure"): AREA_MEASURES,
+    ("area_fact", "unit"): AREA_UNITS,
+    ("area_boundary", "geo_type"): BOUNDARY_GEO_TYPES,
+    ("area_boundary", "coord_datum"): ("NAD83", "WGS84"),
+    ("point_in_area", "subject_kind"): ("parcel",),
+    ("point_in_area", "point_method"): LOCATION_METHODS,
+    ("point_in_area", "geo_type"): BOUNDARY_GEO_TYPES,
+    # V0040: EPA sites, NPL boundaries, NWI wetlands, and point_in_env_area.
+    ("env_site", "program"): ENV_PROGRAMS,
+    ("env_site", "coord_datum"): ("NAD83", "WGS84"),
+    ("env_site_boundary", "coord_datum"): ("NAD83", "WGS84"),
+    ("wetland_area", "coord_datum"): ("NAD83", "WGS84"),
+    ("point_in_env_area", "subject_kind"): ("parcel",),
+    ("point_in_env_area", "point_method"): LOCATION_METHODS,
+    ("point_in_env_area", "layer"): ENV_LAYERS,
+    # V0041: oil and gas wells and the parcel-to-well distance.
+    ("oil_gas_well", "orphan_list"): WELL_ORPHAN_LISTS,
+    ("oil_gas_well", "location_method"): WELL_LOCATION_METHODS,
+    ("parcel_well_distance", "point_method"): LOCATION_METHODS,
+    ("parcel_well_distance", "nearest_listed_list"): WELL_ORPHAN_LISTS,
 }

@@ -6,6 +6,7 @@ state: VA
 # mailing street and ZIP, property address, values for TaxYearForValue (2026).
 layer_url: https://services1.arcgis.com/VlZ73DcE2ya6FnSK/arcgis/rest/services/Parcels_Hosted/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "161"}

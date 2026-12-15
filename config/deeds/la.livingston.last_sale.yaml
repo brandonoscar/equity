@@ -1,0 +1,31 @@
+source_id: la.livingston.last_sale
+state: LA
+county_fips: "22063"
+# Livingston Parish LA parcel layer (the layer la.livingston.parcels reads; 83,119 rows, 65,119
+# with SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it. SaleDate is
+# text in SQL Server's default form ('May 15 2017 12:00AM'; blank on the rest), so the layer is
+# read in object id windows. Book / Page / DeedNumber are the conveyance book, page and
+# instrument number. No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, the price as consideration (0 or blank = none), linked to
+# 22063-<ParcelNumb>: the la.livingston.parcels key.
+api: arcgis
+layer_url: https://services6.arcgis.com/mSEzdNclc2tW7uJE/arcgis/rest/services/Livingston_Parish_Parcels/FeatureServer/0
+where: "SaleDate > ' '"
+order_by: [OBJECTID]
+select: [OBJECTID, ParcelNumb, SaleDate, SalesPrice, Book, Page, DeedNumber]
+date_field: SaleDate
+date_format: {SaleDate: mon d yyyy}
+partition: oid       # a text date with no year window: object id windows
+oid_window: 2000
+uid: [ParcelNumb, SaleDate]
+doc_type: DEED
+doc_type_raw: Livingston Parish LA assessor last sale
+consideration: SalesPrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: ParcelNumb, county_fips: "22063"}   # = la.livingston.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a579c81e17314605b69abfee454152fb
+  summary: "Livingston Parish Government public hosted table on ArcGIS Online (item owner LivParishGov), no login, token or fee. Item snippet, description, licenseInfo and accessInformation are empty (read 2026-11-25); no use-constraint text found. services6.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: 4xx = no rules, allowed)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

@@ -1,0 +1,29 @@
+source_id: mn.statewide.last_sale
+state: MN
+# MnGeo "Parcels, Compiled from Opt-In Open Data Counties" (the layer mn.statewide.parcels
+# reads; 2,714,537 rows, 1,020,097 with a sale_date and 970,668 with sale_value > 0 on
+# 2026-12-10): each parcel's most recent sale as the county reports it under the MN GAC parcel
+# standard: sale_date (date) and sale_value (dollars, from the certificate of real estate
+# value). No seller or buyer is published. One DEED instrument per parcel and sale date, no
+# parties, the price as consideration, linked to <co_code>-<county_pin>: the
+# mn.statewide.parcels key (county_from reads co_code, a 5-digit FIPS, as that layer does).
+api: arcgis
+layer_url: https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/MapServer/0
+order_by: [objectid]
+select: [objectid, co_code, county_pin, sale_date, sale_value]
+date_field: sale_date
+partition: year
+first_year: 1900
+uid: [co_code, county_pin, sale_date]
+doc_type: DEED
+doc_type_raw: Minnesota county last sale (MnGeo open parcels)
+consideration: sale_value
+county_from: mn.statewide.parcels
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: county_pin}   # = mn.statewide.parcels parcel_id
+terms:
+  url: https://gisdata.mn.gov/dataset/plan-parcels-open
+  summary: "MnGeo 'Parcels, Compiled from Opt-In Open Data Counties' (the mn.statewide.parcels layer), free REST, no login, token or fee; metadata access constraint 'None', no license specified; the State makes no warranties for use or reuse. enterprise.gisdata.mn.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-12-10
+  robots_checked_on: 2026-12-10
+  cost_model: free

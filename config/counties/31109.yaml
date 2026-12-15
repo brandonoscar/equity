@@ -6,6 +6,7 @@ state: NE
 # address, site address, class. ne.statewide.parcels has no owner names.
 layer_url: https://gis.lincoln.ne.gov/public/rest/services/Assessor/TaxParcels/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 10000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "109"}

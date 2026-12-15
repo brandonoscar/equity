@@ -1,0 +1,29 @@
+source_id: mi.grand_traverse.last_sale
+state: MI
+county_fips: "26055"
+# Grand Traverse County MI parcel layer (the layer mi.grand_traverse.parcels reads; 56,797
+# rows, 38,945 with Last_Sale_Date on 2026-12-10): each parcel's latest sale as the layer
+# carries it. Last_Sale_Liber_page is the Register of Deeds liber/page or document number. The
+# layer also keeps the sale before it (Last2_*), not read in this batch. No seller or buyer is
+# published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 26055-<PARCELID>: the mi.grand_traverse.parcels
+# key.
+api: arcgis
+layer_url: https://gis.gtcountymi.gov/arcgis/rest/services/Public_Services/Tax_Parcel_Public/MapServer/0
+order_by: [OBJECTID]
+select: [OBJECTID, PARCELID, Last_Sale_Date, Last_Sale_Price, Last_Sale_Liber_page]
+date_field: Last_Sale_Date
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCELID, Last_Sale_Date]
+doc_type: DEED
+doc_type_raw: Grand Traverse County MI assessor last sale
+consideration: Last_Sale_Price
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCELID, county_fips: "26055"}   # = mi.grand_traverse.parcels parcel_id
+terms:
+  url: https://gis.gtcountymi.gov/arcgis/rest/services/Public_Services/Tax_Parcel_Public/MapServer
+  summary: "Grand Traverse County (MI) GIS ArcGIS Server, Public_Services/Tax_Parcel_Public (copyright and accessInformation 'GTC GIS'; 'intended to be used for public facing web maps and web applications'); public MapServer, no login, token or fee. No licence or use-restriction text (read 2026-11-25). gis.gtcountymi.gov/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-25
+  robots_checked_on: 2026-11-25
+  cost_model: free

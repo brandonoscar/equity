@@ -1,0 +1,75 @@
+# Sussex County (DE) Recorder of Deeds, LandmarkWeb official-records search
+# (deeds.sussexcountyde.gov/LandmarkWeb, LandmarkWeb 1.5.93.0). Read by
+# src/equity/adapters/landmarkweb.py (one record-date search per day; the module docstring has
+# the flow).
+#
+# Read live on 2026-12-11: the 2026-12-01 record-date search returned 246 documents (the
+# search offers "Show first 100 / 500 / 1000 / 2000 records"); grid paging 50 + 28 rows
+# reproduced a 78-row search exactly. The search page has no reCAPTCHA section (the
+# Search/ShowCaptcha endpoint answers "True", but the page's script only asks it when a
+# reCAPTCHA section exists, and searches run without one).
+#
+# The grid's Doc Type column holds the doc type's description ("MTG-M", "DEEDS-D"), which is
+# what the keys below are. Only descriptions seen on 2026-12-01 and in a 2026-10-01..12-01
+# search for liens and judgments are mapped; any other loads as OTHER with the description kept
+# in doc_type_raw (and an unknown_doc_code data_issue). Delaware judgments are entered by the
+# Prothonotary (Superior Court), not here: no judgment rows were seen in two months.
+#
+# Directions, read from the rows: deeds direct = grantor, reverse = grantee; mortgages direct
+# = borrower, reverse = lender; satisfactions direct = the lender, reverse = the borrower, with
+# DocLinks naming the mortgage satisfied ("M 14187 / 90"); assignments direct = assignor
+# (MERS), reverse = assignee; financing statements direct = debtor, reverse = secured party;
+# terminations and partial releases of financing statements direct = secured party; federal tax
+# liens direct = taxpayer, reverse = the IRS; federal tax releases direct = the IRS, reverse =
+# taxpayer; LIEN-M direct = owner, reverse = lienor.
+#
+# The legal column carries the tax parcel number (PIN, "134-18.00-279.00", the de.sussex.parcels
+# PIN) before any free text, so documents link to parcels directly.
+#
+# TODO(Brandon): confirm every mapping. In particular:
+#  - LIEN-M is STATUTORY_LIEN: it holds HOA and condominium assessment liens, Sussex County
+#    liens (rehabilitation agreements, the constable) and some federal liens, and the index
+#    does not tell them apart.
+#  - TERMINATION OF FS - UCC and SATISFACTION-S release what their DocLinks name.
+#  - exclude: vital records (death certificates, military discharges, civil unions) are not
+#    loaded at all (data minimization).
+source_id: de.sussex.recorder_index
+platform: landmarkweb
+# Live-verified on 2026-12-11 and a scrubbed fixture recorded.
+enabled: true
+county_fips: "10005"
+base_url: https://deeds.sussexcountyde.gov/LandmarkWeb
+first_day: 2016-12-11  # Owner decision 2026-12-11: load 10 years (same as ut.utah.recorder_index)
+# The largest "Show first N records" option of the record-date search; a day that reaches it
+# is stored with a day_capped data_issue.
+record_count: 2000
+page_size: 500
+parcel_pattern: "^\\d{3}-\\d{1,2}\\.\\d{2}-\\d{1,4}\\.\\d{2}$"
+exclude: [DEATH CERTIFICATE, MILITARY DISCHARGE, CIVIL UNION]
+doc_types:
+  DEEDS-D: {doc_type: DEED, direct: grantor, reverse: grantee}
+  TRANSFER ON DEATH-D: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  MTG-M: {doc_type: MORTGAGE, direct: borrower, reverse: lender}
+  SATISFACTION-S: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  ASSIGNMENT-M: {doc_type: ASSIGNMENT, direct: assignor, reverse: assignee, ref: assigns}
+  FINANCING STATEMENT: {doc_type: FIXTURE_FILING, direct: debtor, reverse: creditor}
+  TERMINATION OF FS - UCC: {doc_type: RELEASE, direct: creditor, reverse: debtor, ref: releases}
+  PARTIAL RELEASE OF FS: {doc_type: PARTIAL_RELEASE, direct: creditor, reverse: debtor,
+                          ref: partial_release}
+  FEDERAL TAX LIEN: {doc_type: TAX_LIEN_FEDERAL, direct: debtor, reverse: creditor}
+  FEDERAL TAX RELEASE: {doc_type: RELEASE, direct: creditor, reverse: debtor}
+  LIEN-M: {doc_type: STATUTORY_LIEN, direct: debtor, reverse: creditor}
+  EASEMENT: {doc_type: OTHER, direct: grantor, reverse: grantee}
+  ASSIGNMENT OF LEASE: {doc_type: OTHER, direct: other, reverse: other}
+  MISCELLANEOUS-I: {doc_type: OTHER, direct: other, reverse: other}
+  AGREEMENT-D: {doc_type: OTHER, direct: other, reverse: other}
+  CODE OF REGULATIONS-D: {doc_type: OTHER, direct: other, reverse: other}
+  DECLARATION-D: {doc_type: OTHER, direct: other, reverse: other}
+  PLOT-P: {doc_type: OTHER, direct: other, reverse: other}
+terms:
+  url: https://deeds.sussexcountyde.gov/LandmarkWeb
+  summary: "Sussex County Recorder of Deeds LandmarkWeb search, no login, no fee, no CAPTCHA. Disclaimer (accepted by the site's Accept button, a POST to Search/SetDisclaimer): 'In no event shall Sussex County, Sussex County Recorder of Deeds and participating agencies be liable to users for data or services obtained through internet access. The Sussex County Recorder of Deeds Office presents the information on this web site as a service. ... assessing accuracy and reliable information is the responsibility of the user. ... The Recorder of Deeds and Sussex County make no warranty or guarantee concerning the accuracy or reliability of the content at this site'; nothing forbids automated access, data mining or bulk download. deeds.sussexcountyde.gov/robots.txt: 404 (no rules), re-read 2026-12-11. One request every 3 seconds."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free
+  owner_decision: "2026-12-11: owner allowed search-form postbacks and disclaimer click-throughs (no login, no CAPTCHA)"

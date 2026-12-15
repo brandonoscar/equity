@@ -328,7 +328,7 @@ def test_lien_status_of_recorded_mortgages(lake: Path, tmp_path: Path) -> None:
     assert result["lien_status_release_problems"] == 0
     sql = f"SELECT DISTINCT run_id FROM '{out.as_posix()}/lien_status.parquet'"
     run_ids = duckdb.connect().execute(sql).fetchall()
-    assert len(run_ids) == 1 and run_ids[0][0].startswith("lien_status.recorded_mortgage@2:")
+    assert len(run_ids) == 1 and run_ids[0][0].startswith("lien_status.recorded_mortgage@3:")
 
 
 def test_lien_status_prefers_record_coverage_and_flags_early_releases(

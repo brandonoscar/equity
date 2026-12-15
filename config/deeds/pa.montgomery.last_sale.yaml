@@ -1,0 +1,29 @@
+source_id: pa.montgomery.last_sale
+state: PA
+county_fips: "42091"
+# Montgomery County PA parcel layer (the layer pa.montgomery.parcels reads; 310,164 rows,
+# 302,343 with SALE_DATE_ on 2026-12-10): each parcel's latest sale as the layer carries it.
+# SALE_DATE_ is the sale date as a date field (SALE_DATE the same as text); 1900-01-01 marks no
+# date (windows start in 1901). CONSIDERAT is the consideration, DEED_BOOK / DEED_PAGE the deed
+# book and page. No seller or buyer is published. One DEED instrument per parcel and sale date,
+# no parties, the price as consideration (0 or blank = none), linked to 42091-<PARCEL>: the
+# pa.montgomery.parcels key.
+api: arcgis
+layer_url: https://services1.arcgis.com/kOChldNuKsox8qZD/arcgis/rest/services/Montgomery_County_Parcels/FeatureServer/6
+order_by: [OBJECTID]
+select: [OBJECTID, PARCEL, SALE_DATE_, CONSIDERAT, DEED_BOOK, DEED_PAGE]
+date_field: SALE_DATE_
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PARCEL, SALE_DATE_]
+doc_type: DEED
+doc_type_raw: Montgomery County PA assessor last sale
+consideration: CONSIDERAT
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PARCEL, county_fips: "42091"}   # = pa.montgomery.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=228cad7975554088a350bee4caf3ca45
+  summary: "Montgomery County PA GIS (Montco_GIS), 'Parcel boundaries and property assessment information ... a download from the county's assessment database and is updated monthly'. Free, no login, 310,164 rows on 2026-11-16. licenseInfo: 'Montgomery County provides this data as a free and open resource ... All data is provided as is without warranties of any kind ... it should not be construed or used as a legal description.' No commercial-use or mailing-list restriction stated."
+  checked_on: 2026-11-16
+  robots_checked_on: 2026-11-16
+  cost_model: free

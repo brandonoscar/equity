@@ -6,6 +6,7 @@ state: OR
 # information." This public layer carries OWNERNAME / OWNERADDR / OWNERCSZ anyway.
 layer_url: https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "047"}

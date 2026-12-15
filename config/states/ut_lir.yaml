@@ -33,6 +33,7 @@ layers:
   - {url: "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/Parcels_Wayne_LIR/FeatureServer/0", county: {constant: "055"}}  # Wayne
   - {url: "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/Parcels_Weber_LIR/FeatureServer/0", county: {constant: "057"}}  # Weber
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 # Required key; every layer above sets its own county constant, which takes precedence.

@@ -16,6 +16,7 @@ from equity.adapters.deeds import (
     deed_adapter_for,
     load_deed_config,
     mdy_date,
+    text_date,
     ymd_date,
 )
 from equity.adapters.liens import LienConfigError
@@ -57,11 +58,35 @@ def test_date_formats() -> None:
     assert mdy_date("2012-07-02") is None and mdy_date(None) is None
 
 
+def test_read_whole_text_dates() -> None:
+    """Baltimore City's MMDDYYYY, York County PA's DD-MON-YYYY and Livingston Parish's SQL
+    Server text; impossible dates and other forms are no date."""
+    assert text_date("05222023", "mmddyyyy") == "2023-05-22"
+    assert text_date("00000000", "mmddyyyy") is None and text_date("2023-05-22", "mmddyyyy") is None
+    assert text_date("22-DEC-1999", "dd-mon-yyyy") == text_date("22-Dec-1999", "dd-mon-yyyy")
+    assert text_date("6-AUG-2025", "dd-mon-yyyy") == "2025-08-06"
+    assert text_date("31-FEB-2025", "dd-mon-yyyy") is None
+    assert text_date("May 15 2017 12:00AM", "mon d yyyy") == "2017-05-15"
+    assert text_date("Jul  9 2011", "mon d yyyy") == "2011-07-09"
+    assert text_date(" ", "mon d yyyy") is None and text_date(None, "mon d yyyy") is None
+
+
+def test_read_whole_formats_are_parsed_on_rows(tmp_path: Path) -> None:
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, date_format={"rec": "mmddyyyy"}, partition="oid", rewrite={},
+        parcel={"kind": "pin", "field": "span", "county_fips": "24510"})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "05222023", "span": "0001 001", "price": 250000},
+            {"doc": "D2", "rec": "", "span": "0001 002", "price": 1}]  # fmt: skip
+    (inst,) = [r for t, r in _facts(cls, rows) if t == "instrument"]  # D2 has no date
+    assert inst["recorded_on"] == date(2023, 5, 22)
+
+
 @pytest.mark.parametrize(
     ("over", "message"),
     [
         ({"date_format": {"rec": "dmy"}}, "date_format"),
-        ({"date_format": {"rec": "mdy"}}, "mdy date windows"),
+        ({"date_format": {"rec": "mdy"}, "partition": "month"}, "mdy date windows"),
+        ({"date_format": {"rec": "mmddyyyy"}}, "read the source whole"),
         ({"rewrite": {"span": {"pattern": "x"}}}, "pattern and replace"),
     ],
 )
@@ -80,6 +105,9 @@ def test_windows_query_the_raw_date(tmp_path: Path) -> None:
         tmp_path, api="socrata", portal="https://p.test", dataset="abcd-1234",
         date_format={"rec": "mdy"})))  # fmt: skip
     assert mdy().where(window) == "(rec LIKE '%/2015 %' OR rec LIKE '%/2015')"
+    # An ArcGIS layer's M/D/YYYY text field is windowed the same way (co.statewide.last_sale).
+    arcgis_mdy = deed_adapter_for(load_deed_config(_cfg(tmp_path, date_format={"rec": "mdy"})))
+    assert arcgis_mdy().where(window) == "(rec LIKE '%/2015 %' OR rec LIKE '%/2015')"
     plain = deed_adapter_for(load_deed_config(_cfg(tmp_path, date_format={})))
     assert plain().where(window) == "rec >= DATE '2015-01-01' AND rec < DATE '2016-01-01'"
 
@@ -133,6 +161,41 @@ def _walk(obj: object, fields: tuple[str, ...], keep: frozenset[str] = frozenset
     if isinstance(obj, list):
         return [b for v in obj for b in _walk(v, fields, keep)]
     return []
+
+
+def test_oid_partitions_window_the_layer_by_object_id(tmp_path: Path) -> None:
+    from collections.abc import Mapping
+
+    from equity.adapters.http import PoliteClient
+
+    stats = json.dumps({"features": [{"attributes": {"LO": 3, "HI": 4500}}]}).encode()
+    seen: list[str] = []
+
+    def transport(url: str, headers: Mapping[str, str], timeout: float) -> tuple[int, bytes, str]:
+        seen.append(url)
+        return (404, b"", "") if url.endswith("robots.txt") else (200, stats, "")
+
+    client = PoliteClient(min_interval_s=0, transport=transport, sleep=lambda s: None)
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, partition="oid", oid_window=2000, order_by=["OBJECTID"])))  # fmt: skip
+    parts = list(cls(client).partitions())
+    assert parts == [{"oid_min": "3", "oid_max": "2003"}, {"oid_min": "2003", "oid_max": "4003"},
+                     {"oid_min": "4003", "oid_max": "6003"}]  # fmt: skip
+    assert "outStatistics" in seen[-1]
+    assert cls().where(parts[0]) == "OBJECTID >= 3 AND OBJECTID < 2003"
+
+
+def test_county_from_reads_the_county_as_the_parcel_layer_does(tmp_path: Path) -> None:
+    """co.statewide.parcels maps countyFips '37' and '037' alike to Eagle (08037); a code the
+    layer does not map gives no lot."""
+    cls = deed_adapter_for(load_deed_config(_cfg(
+        tmp_path, state="CO", county_from="co.statewide.parcels", date_format={},
+        rewrite={}, parcel={"kind": "pin", "field": "span"})))  # fmt: skip
+    rows = [{"doc": "D1", "rec": "2025-01-07", "span": "P1", "countyFips": "37", "price": 5},
+            {"doc": "D2", "rec": "2025-01-08", "span": "P2", "countyFips": "037"},
+            {"doc": "D3", "rec": "2025-01-09", "span": "P3", "countyFips": "999"}]  # fmt: skip
+    lots = sorted(r["parcel_uid"] for t, r in _facts(cls, rows) if t == "instrument_parcel")
+    assert lots == ["08037-P1", "08037-P2"]
 
 
 def test_deed_fixtures_are_pseudonymized_and_order_free() -> None:

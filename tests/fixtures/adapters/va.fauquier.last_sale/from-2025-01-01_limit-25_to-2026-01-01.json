@@ -1,0 +1,181 @@
+{
+ "layer": "https://services.arcgis.com/oAoeYJ1kqmAwcEC2/arcgis/rest/services/Tax_Parcels_DL/FeatureServer/0",
+ "rows": [
+  {
+   "Deed_Type": "DEED",
+   "FID": 19,
+   "LASTSALEDA": "2025-03-12",
+   "LASTSALEPR": "625000",
+   "PARCELID": "7817-38-2416-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 29,
+   "LASTSALEDA": "2025-09-04",
+   "LASTSALEPR": "370000",
+   "PARCELID": "6927-34-2572-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 36,
+   "LASTSALEDA": "2025-12-19",
+   "LASTSALEPR": "750000",
+   "PARCELID": "6969-66-1685-000"
+  },
+  {
+   "Deed_Type": "D/G",
+   "FID": 43,
+   "LASTSALEDA": "2025-12-16",
+   "LASTSALEPR": "0",
+   "PARCELID": "7836-15-2200-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 46,
+   "LASTSALEDA": "2025-09-22",
+   "LASTSALEPR": "965000",
+   "PARCELID": "6965-48-8326-000"
+  },
+  {
+   "Deed_Type": "CNFD",
+   "FID": 53,
+   "LASTSALEDA": "2025-12-05",
+   "LASTSALEPR": "0",
+   "PARCELID": "6984-67-3300-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 58,
+   "LASTSALEDA": "2025-07-31",
+   "LASTSALEPR": "5050000",
+   "PARCELID": "6899-14-1748-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 84,
+   "LASTSALEDA": "2025-01-31",
+   "LASTSALEPR": "0",
+   "PARCELID": "7826-76-3802-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 85,
+   "LASTSALEDA": "2025-05-05",
+   "LASTSALEPR": "637500",
+   "PARCELID": "7829-80-3736-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 92,
+   "LASTSALEDA": "2025-12-30",
+   "LASTSALEPR": "569493",
+   "PARCELID": "6889-75-1281-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 100,
+   "LASTSALEDA": "2025-06-02",
+   "LASTSALEPR": "0",
+   "PARCELID": "7905-63-8423-000"
+  },
+  {
+   "Deed_Type": "C/D",
+   "FID": 105,
+   "LASTSALEDA": "2025-07-31",
+   "LASTSALEPR": "730000",
+   "PARCELID": "6960-77-3543-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 111,
+   "LASTSALEDA": "2025-12-30",
+   "LASTSALEPR": "744999",
+   "PARCELID": "6889-64-5861-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 115,
+   "LASTSALEDA": "2025-07-31",
+   "LASTSALEPR": "5050000",
+   "PARCELID": "6899-14-7826-000"
+  },
+  {
+   "Deed_Type": "D/G",
+   "FID": 122,
+   "LASTSALEDA": "2025-04-21",
+   "LASTSALEPR": "0",
+   "PARCELID": "6994-68-4344-000"
+  },
+  {
+   "Deed_Type": "WD",
+   "FID": 130,
+   "LASTSALEDA": "2025-05-12",
+   "LASTSALEPR": "2050000",
+   "PARCELID": "6980-39-0038-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 135,
+   "LASTSALEDA": "2025-08-15",
+   "LASTSALEPR": "600000",
+   "PARCELID": "7924-81-1693-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 164,
+   "LASTSALEDA": "2025-10-27",
+   "LASTSALEPR": "385000",
+   "PARCELID": "6011-04-3399-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 176,
+   "LASTSALEDA": "2025-02-27",
+   "LASTSALEPR": "0",
+   "PARCELID": "6983-16-3468-000"
+  },
+  {
+   "Deed_Type": "WD",
+   "FID": 179,
+   "LASTSALEDA": "2025-08-27",
+   "LASTSALEPR": "500000",
+   "PARCELID": "6984-97-2160-000"
+  },
+  {
+   "Deed_Type": "D/G",
+   "FID": 183,
+   "LASTSALEDA": "2025-05-14",
+   "LASTSALEPR": "0",
+   "PARCELID": "7835-38-4499-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 214,
+   "LASTSALEDA": "2025-12-30",
+   "LASTSALEPR": "405000",
+   "PARCELID": "6887-17-5158-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 226,
+   "LASTSALEDA": "2025-09-10",
+   "LASTSALEPR": "515000",
+   "PARCELID": "7906-22-7333-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 251,
+   "LASTSALEDA": "2025-05-01",
+   "LASTSALEPR": "0",
+   "PARCELID": "6956-56-9766-000"
+  },
+  {
+   "Deed_Type": "DEED",
+   "FID": 279,
+   "LASTSALEDA": "2025-02-28",
+   "LASTSALEPR": "10750000",
+   "PARCELID": "7002-77-2298-000"
+  }
+ ],
+ "where": "LASTSALEDA >= '2025-01-01' AND LASTSALEDA < '2026-01-01'"
+}

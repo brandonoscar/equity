@@ -1,0 +1,32 @@
+source_id: ri.portsmouth.last_sale
+state: RI
+county_fips: "44005"
+# Portsmouth RI parcel layer (the layer ri.portsmouth.parcels reads; 9,574 rows, 9,544 with
+# SALE_DATE on 2026-12-10): each parcel's latest sale as the layer carries it. SALE_DATE is ISO
+# text padded with spaces, PRICE text, Book the deed book-page ('2078-93'). The parcel id is
+# CamaFullNumber with the town prefix 'PO ' put before it, as ri.portsmouth.parcels does
+# (parcel_id_prefix). No seller or buyer is published. One DEED instrument per parcel and sale
+# date, no parties, the price as consideration (0 or blank = none), linked to
+# 44005-<CamaFullNumber>: the ri.portsmouth.parcels key.
+api: arcgis
+layer_url: https://services8.arcgis.com/eBM1JW3Jf2fRLgz7/arcgis/rest/services/AxisGISDataSync/FeatureServer/0
+order_by: [OBJECTID1]
+select: [OBJECTID1, CamaFullNumber, SALE_DATE, PRICE, Book]
+date_field: SALE_DATE
+date_is_text: true   # ISO text: year windows compare strings
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+rewrite:   # ri.portsmouth.parcels parcel_id_prefix
+  CamaFullNumber: {pattern: "^", replace: "PO "}
+uid: [CamaFullNumber, SALE_DATE]
+doc_type: DEED
+doc_type_raw: Portsmouth RI assessor last sale
+consideration: PRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: CamaFullNumber, county_fips: "44005"}   # = ri.portsmouth.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=a9be0d1adf3b4c94b0611f312dbb3d44
+  summary: "Town of Portsmouth ArcGIS Online account (user alindo_PortsmouthRI) public hosted feature service 'AxisGISDataSync' ('Parcels with AxisGIS derived attributes'; accessInformation 'CAI Technologies'; 'Parcel boundaries are piled up with all property addresses coming from the CAMA system. CAI runs a process to periodically refresh this data from the AxisGIS servers'), free, no login, token or fee; item modified 2025-08-04, data 2026-11-30. No licenseInfo and no use, resale, redistribution, commercial-use or mailing-list clause on the item or service (read 2026-12-02). The public viewer axisgis.com is NOT used (its robots.txt allows only named search engines). services8.arcgis.com/robots.txt answers HTTP 403 (RFC 9309: no rules)."
+  checked_on: 2026-12-02
+  robots_checked_on: 2026-12-02
+  cost_model: free

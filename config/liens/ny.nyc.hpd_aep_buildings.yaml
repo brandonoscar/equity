@@ -1,0 +1,28 @@
+source_id: ny.nyc.hpd_aep_buildings
+state: NY
+county_fips: "36061"
+# NYC HPD "Buildings Selected for the Alternative Enforcement Program (AEP)"
+# (data.cityofnewyork.us hcir-3275, 4,387 selections on 2026-12-11): multiple dwellings HPD put in
+# its enforcement program for distressed buildings (NYC Admin. Code 27-2153), with the round,
+# start date, count of class B and C violations at start, current status, discharge date,
+# units and BBL. OTHER instruments on the BBL, in no match run.
+portal: https://data.cityofnewyork.us
+dataset: hcir-3275
+order_by: [building_id, aep_round]
+select: [building_id, boro, phn, street_address, total_units, aep_start_date,
+         of_b_c_violations_at_start, current_status, discharge_date, aep_round, postcode, bbl]
+date_field: aep_start_date
+single_partition: true
+uid: [building_id, aep_round]
+doc_type: OTHER
+doc_type_raw: {field: current_status}
+parties:
+  - {role: creditor, const: "NYC DEPARTMENT OF HOUSING PRESERVATION AND DEVELOPMENT", person_names: false}
+parcel: {kind: nyc_bbl10, field: bbl}
+extra_pii: [phn, street_address]
+terms:
+  url: https://data.cityofnewyork.us/d/hcir-3275
+  summary: "NYC Open Data (Socrata), HPD, free, no login; NYC Open Data terms of use (no license field on the dataset, views API read 2026-12-11). data.cityofnewyork.us/robots.txt answers 200 and allows /resource/ (Crawl-delay: 1)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

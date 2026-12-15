@@ -7,6 +7,7 @@ state: LA
 # the city/state/ZIP parser reads that as a plain ZIP.
 layer_url: https://lucity.sbpg.net/arcgis/rest/services/ComDev/Parcels3/FeatureServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "087"}

@@ -1,0 +1,28 @@
+source_id: ia.scott.last_sale
+state: IA
+county_fips: "19163"
+# Scott County IA parcel layer (the layer ia.scott.parcels reads; 75,501 rows, 34,234 with
+# SaleDate on 2026-12-10): each parcel's latest sale as the layer carries it. Instr_Number
+# ('2026-002839') and DeedDoc are the Recorder's document numbers. The DeedHold fields name the
+# current deed holder (the owner layer's owner), not the seller, and are not read. No seller or
+# buyer is published. One DEED instrument per parcel and sale date, no parties, the price as
+# consideration (0 or blank = none), linked to 19163-<PIN>: the ia.scott.parcels key.
+api: arcgis
+layer_url: https://services.arcgis.com/ovln19YRWV44nBqV/arcgis/rest/services/Cadastral/FeatureServer/3
+order_by: [OBJECTID]
+select: [OBJECTID, PIN, SaleDate, SalePrice, Instr_Number, DeedDoc]
+date_field: SaleDate
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [PIN, SaleDate]
+doc_type: DEED
+doc_type_raw: Scott County IA assessor last sale
+consideration: SalePrice
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: PIN, county_fips: "19163"}   # = ia.scott.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=09c82cc24dd24af6beb2ebf85bd6fa30
+  summary: "Scott County, Iowa GIS item 'Cadastral', public, no token, 75,501 parcel rows on 2026-11-18 (DeedHold filled on 75,010). Item licenseInfo, description and copyrightText carry no license or restriction text; the county's general GIS disclaimer page was not reachable from here. No commercial or resale clause found. services*.arcgis.com /robots.txt answers HTTP 403 'Invalid URL' (RFC 9309: 4xx = no rules, allowed; PoliteClient allows it, docs/ops/robots_policy.md)."
+  checked_on: 2026-11-18
+  robots_checked_on: 2026-11-18
+  cost_model: free

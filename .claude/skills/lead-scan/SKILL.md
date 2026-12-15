@@ -22,10 +22,9 @@ description: Shortlist debtors who own property in a state from the stored, rank
      AND debt_amount >= 10000          -- buyer's minimum
      AND parcel_value >= 50000         -- gross, before mortgages
      AND owned_parcels <= 5            -- big portfolios are usually creditors or agencies
-     AND NOT homestead_any             -- homestead protection cuts reachable equity
-     -- owner_occupied_any: an owner record is mailed at the parcel itself (a homestead
-     -- stand-in where the source has no homestead flag; check the state's exemption)
-     AND matcher_bankruptcy IS NULL
+     -- homestead_any, owner_occupied_any (owner mailed at the parcel), matcher_bankruptcy
+     -- and gate_blocks are flags to report on each lead, never filters (answers Q10, Q14,
+     -- Q29): what a homestead protects or a bankruptcy changes is the buyer's call
    ORDER BY grade, net_equity_known DESC NULLS LAST, debt_amount DESC NULLS LAST
    LIMIT 50;
    ```
@@ -39,8 +38,7 @@ description: Shortlist debtors who own property in a state from the stored, rank
    `same_name_bankruptcies` is the same name on a bankruptcy case in the state: a lead to
    check, not a match. `gate_eligible` / `gate_blocks` are the action gate's verdict
    (`equity.matching.gate`; NULL when no gate has run for the state): blocks list every
-   reason not to act yet, and an unknown blocks. Report them; never drop a block by
-   judgment. `deceased_flag` means a debtor record's name is on a death list (a name match
+   reason not to act yet, and an unknown blocks. Report them; never drop a lead for a block. `deceased_flag` means a debtor record's name is on a death list (a name match
    from `equity.matching.deaths`, not a confirmed identity): say so on the lead. If `leads` is missing, run `uv run python -m equity.search_index
    compact` (or `compact --only leads`). Buyer criteria live in `config/private/queries/`
    when the owner has set them; use them.

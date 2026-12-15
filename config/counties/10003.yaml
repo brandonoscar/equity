@@ -5,6 +5,7 @@ state: DE
 # county parcel number. The server rejects paged queries, so objectid windows are read whole.
 layer_url: https://gis.nccde.org/agsserver/rest/services/BaseMaps/Base_Layers/MapServer/0
 order_by: NEW_OID      # the server fails range queries on ESRI_OID; NEW_OID windows work
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 paginate: false
 min_interval_s: 1.0

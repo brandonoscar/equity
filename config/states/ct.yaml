@@ -3,6 +3,7 @@ state: CT
 # CT OPM / CT GIS Office seamless parcels joined to town CAMA (one row per parcel polygon).
 layer_url: https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/ArcGIS/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

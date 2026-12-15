@@ -13,6 +13,7 @@ state: HI
 # published each year (2018-2026 items exist): repoint layer_url when the 2027 one appears.
 layer_url: https://services3.arcgis.com/fsrDo0QMPlK9CkZD/arcgis/rest/services/Maui_County_Certified_Parcels_2026/FeatureServer/7
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "009"}

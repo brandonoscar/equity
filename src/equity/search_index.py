@@ -1038,14 +1038,7 @@ def index_matcher(
                 con.execute(f"DELETE FROM {table} WHERE state = ?", [state])  # noqa: S608
                 if stem not in files:
                     continue
-                have = {r[0] for r in con.execute(
-                    "SELECT column_name FROM information_schema.columns WHERE table_name = ?",
-                    [table]).fetchall()}  # fmt: skip
-                desc = con.execute("DESCRIBE SELECT * FROM read_parquet(?)", [files[stem]]
-                                   ).fetchall()  # fmt: skip
-                for name, typ, *_ in desc:
-                    if name not in have:
-                        con.execute(f'ALTER TABLE {table} ADD COLUMN "{name}" {typ}')
+                add_missing_columns(con, table, files[stem])
                 con.execute(f"INSERT INTO {table} BY NAME SELECT ? AS state, * "  # noqa: S608
                             "FROM read_parquet(?)", [state, files[stem]])  # fmt: skip
                 counts[stem] = int(con.execute(
@@ -1566,9 +1559,11 @@ dp AS (
 ), op AS (
     SELECT lead_id, split_part(r, ':', 1) AS src, r[length(split_part(r, ':', 1)) + 2:] AS pid
     FROM (SELECT lead_id, unnest(owner_refs) AS r FROM l)
-), owned AS (
-    SELECT DISTINCT op.lead_id, o.parcel_uid
+), owned_by AS (
+    SELECT DISTINCT op.lead_id, op.src, op.pid, o.parcel_uid
     FROM op JOIN owners o ON o.source_id = op.src AND o.party_id = op.pid
+), owned AS (
+    SELECT DISTINCT lead_id, parcel_uid FROM owned_by
 ), j AS (  -- the debtor records' open judgment documents
     SELECT DISTINCT dp.lead_id, dp.src || ':' || dp.pid AS debtor_ref, i.source_id,
            i.instrument_uid, i.doc_type, i.doc_type_raw, i.recorded_on, i.amount
@@ -1595,6 +1590,39 @@ dp AS (
     GROUP BY ALL
 ), rec_on_parcel AS (  -- debtor records with some judgment on an owned parcel
     SELECT DISTINCT jd.lead_id, jd.debtor_ref FROM jd JOIN on_parcel USING (lead_id, instrument_uid)
+), rec AS (  -- each judgment's own debtor record, graded on its own evidence below (a lead
+             -- pools every record of a name in the state: its grade may come from another one)
+    SELECT DISTINCT lead_id, debtor_ref, split_part(debtor_ref, ':', 1) AS src,
+           debtor_ref[length(split_part(debtor_ref, ':', 1)) + 2:] AS pid
+    FROM jd
+), rdn AS (
+    SELECT rec.lead_id, rec.debtor_ref, n.address_id, a.zip5, name_suffix(n.raw_name) AS sfx
+    FROM rec JOIN names n ON n.source_id = rec.src AND n.party_id = rec.pid
+    LEFT JOIN addresses a ON a.address_id = n.address_id
+), oaddr AS (  -- owners' mailing addresses and owned parcels' property addresses (as leads)
+    SELECT op.lead_id, n.address_id, name_suffix(n.raw_name) AS sfx
+    FROM op JOIN names n ON n.source_id = op.src AND n.party_id = op.pid
+    WHERE n.address_id IS NOT NULL
+    UNION
+    SELECT ob.lead_id, p.situs_address_id, name_suffix(n.raw_name) FROM owned_by ob
+    JOIN parcels p ON p.source_id = ob.src AND p.parcel_uid = ob.parcel_uid
+    JOIN names n ON n.source_id = ob.src AND n.party_id = ob.pid
+    WHERE p.situs_address_id IS NOT NULL
+), raddr AS (  -- this record's address is an owner's mailing or property address
+    SELECT DISTINCT rdn.lead_id, rdn.debtor_ref FROM rdn JOIN oaddr USING (lead_id, address_id)
+    WHERE rdn.sfx IS NULL OR oaddr.sfx IS NULL OR rdn.sfx = oaddr.sfx
+), ozip AS (
+    SELECT DISTINCT oaddr.lead_id, a.zip5, oaddr.sfx
+    FROM oaddr JOIN addresses a USING (address_id) WHERE a.zip5 IS NOT NULL
+), rzip AS (  -- this record's ZIP is an owner address's ZIP
+    SELECT DISTINCT rdn.lead_id, rdn.debtor_ref FROM rdn JOIN ozip USING (lead_id, zip5)
+    WHERE rdn.sfx IS NULL OR ozip.sfx IS NULL OR rdn.sfx = ozip.sfx
+), rmm AS (  -- the matcher's decisions pairing this record with an owner of the lead
+    SELECT rec.lead_id, rec.debtor_ref, bool_or(m.decision = 'auto') AS auto,
+           bool_or(m.decision <> 'auto') AS review
+    FROM rec JOIN m_matches m ON m.debtor_party_id = rec.pid
+    JOIN op ON op.lead_id = rec.lead_id AND op.pid = m.owner_party_id
+    GROUP BY ALL
 ), senior AS (  -- open encumbrances ahead of it on that parcel (same rules as leads)
     SELECT p.lead_id, p.instrument_uid,
            list({'ref': m.source_id || ':' || m.instrument_uid, 'doc_type': m.doc_type,
@@ -1645,13 +1673,21 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
        CASE WHEN c.creditor_named_government OR k.creditor = 'government' THEN 'government'
             WHEN k.creditor = 'private' THEN 'private' ELSE 'unknown' END AS creditor_type,
        jd.debtor_ref, l.debtor_name, l.name_key, nf.name_records_in_state,
-       -- on the debtor's own parcel: A for this judgment; another judgment of the same debtor
-       -- record on an owned parcel: A by that record; else the lead's (name-level) grade
+       -- graded on this judgment's own debtor record, never on another record of the lead:
+       -- on the debtor's own parcel, or another judgment of the record is: A; the record's
+       -- matcher pair or address: A; its matcher review or ZIP: B; else C, a name-only lead
+       -- (the rule names the lead's grade rule, earned by some other record of the name)
        CASE WHEN p.parcel_uid IS NOT NULL OR rp.debtor_ref IS NOT NULL THEN 'A'
-            ELSE l.grade END AS grade,
+            WHEN rm.auto OR ra.debtor_ref IS NOT NULL THEN 'A'
+            WHEN rm.review OR rz.debtor_ref IS NOT NULL THEN 'B'
+            ELSE 'C' END AS grade,
        CASE WHEN p.parcel_uid IS NOT NULL THEN 'lien_names_parcel'
             WHEN rp.debtor_ref IS NOT NULL THEN 'same_record_lien_on_parcel'
-            ELSE 'lead_' || l.grade_rule END AS grade_rule,
+            WHEN rm.auto THEN 'same_record_matcher_auto'
+            WHEN ra.debtor_ref IS NOT NULL THEN 'same_record_name_address'
+            WHEN rm.review THEN 'same_record_matcher_review'
+            WHEN rz.debtor_ref IS NOT NULL THEN 'same_record_name_zip'
+            ELSE 'name_only_lead_' || l.grade_rule END AS grade_rule,
        p.parcel_uid, pv.value AS parcel_value, pv.value_basis, pv.value_tax_year,
        pv.homestead, coalesce(s.items, []) AS senior_items, coalesce(s.known, 0) AS senior_known,
        coalesce(s.unknown, 0) AS senior_unknown,
@@ -1677,6 +1713,9 @@ SELECT jd.source_id || ':' || jd.instrument_uid AS judgment_ref, l.state, l.lead
 FROM jd JOIN l USING (lead_id)
 LEFT JOIN on_parcel p USING (lead_id, instrument_uid)
 LEFT JOIN rec_on_parcel rp ON rp.lead_id = jd.lead_id AND rp.debtor_ref = jd.debtor_ref
+LEFT JOIN rmm rm ON rm.lead_id = jd.lead_id AND rm.debtor_ref = jd.debtor_ref
+LEFT JOIN raddr ra ON ra.lead_id = jd.lead_id AND ra.debtor_ref = jd.debtor_ref
+LEFT JOIN rzip rz ON rz.lead_id = jd.lead_id AND rz.debtor_ref = jd.debtor_ref
 LEFT JOIN senior s USING (lead_id, instrument_uid)
 LEFT JOIN pv ON pv.parcel_uid = p.parcel_uid
 LEFT JOIN cred c USING (lead_id, instrument_uid)
@@ -2027,6 +2066,23 @@ def export(con: duckdb.DuckDBPyConnection, store: Any, work: Path, log: Any = pr
     return sent + 1
 
 
+def add_missing_columns(con: duckdb.DuckDBPyConnection, table: str,
+                        parquet: str | list[str]) -> list[str]:  # fmt: skip
+    """Add to table every column the Parquet file(s) have and it lacks (matcher output and
+    exported tables can carry columns beyond SCHEMA's core ones), so an INSERT ... BY NAME
+    from them binds. Returns the names added."""
+    have = {r[0] for r in con.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name = ?",
+        [table]).fetchall()}  # fmt: skip
+    added = []
+    for name, typ, *_ in con.execute("DESCRIBE SELECT * FROM read_parquet(?)",
+                                     [parquet]).fetchall():  # fmt: skip
+        if name not in have:
+            con.execute(f'ALTER TABLE {table} ADD COLUMN "{name}" {typ}')
+            added.append(str(name))
+    return added
+
+
 def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     """Download an exported index and load it into a new local file at db (replacing it).
     Returns the number of sources in it."""
@@ -2045,8 +2101,10 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
             (work / t / name).write_bytes(store.download(f"{SHARE_PREFIX}/{t}/{name}"))
         con.execute(f"DELETE FROM {t}")  # noqa: S608
         if files:
+            paths = [str(work / t / f) for f in files]
+            add_missing_columns(con, t, paths)  # an export can carry columns SCHEMA lacks
             con.execute(f"INSERT INTO {t} BY NAME SELECT * FROM read_parquet(?)",  # noqa: S608
-                        [[str(work / t / f) for f in files]])  # fmt: skip
+                        [paths])  # fmt: skip
         shutil.rmtree(work / t)
         log(f"pulled {t}: {len(files)} parts")
     n = int(con.execute("SELECT count(*) FROM sources").fetchone()[0])  # type: ignore[index]
@@ -2054,7 +2112,7 @@ def pull(store: Any, db: Path, work: Path, log: Any = print) -> int:
     for table in STORED_VIEWS:
         store_view(con, table)
     store_recorder_coverage(con)
-    store_leads(con)
+    store_leads(con, log)
     store_judgments(con)
     _store_court_judgments(con)
     con.close()

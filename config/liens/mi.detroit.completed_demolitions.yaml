@@ -1,0 +1,31 @@
+source_id: mi.detroit.completed_demolitions
+state: MI
+county_fips: "26163"   # Wayne County
+# City of Detroit "City of Detroit Completed Demolitions" (ArcGIS Online
+# city_completed_demolitions/0, 31,959 demolitions 2014-01 to 2026-12 on 2026-12-11): every
+# demolition the City completed (residential, commercial, emergency), with the case id,
+# demolition date, contract group, contractor, price paid, funding flags and the parcel id.
+# The price is the City's contract price, not an amount stated to be owed by the owner, so
+# it is kept in the raw row only. OTHER instruments on the parcel, in no match run.
+api: arcgis
+layer_url: https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/city_completed_demolitions/FeatureServer/0
+order_by: [ObjectId]
+select: [ObjectId, case_id, address, demolition_date, demolition_contract_group,
+         demolition_contractor, amt_demolition_price, is_hhf_funded_demolition,
+         is_bond_funded_demolition, is_commercial_demolition, is_emergency_demolition,
+         zip_code, parcel_id]
+date_field: demolition_date
+partition: year
+first_year: 2014
+uid: case_id
+doc_type: OTHER
+doc_type_raw: Detroit city demolition
+parties: []
+parcel: {kind: pin, field: parcel_id, county_fips: "26163"}   # same parcel_id as mi.wayne.parcels ('21050029.')
+extra_pii: [address]
+terms:
+  url: https://www.arcgis.com/home/item.html?id=6bd9b9844af64d03b7ae14ca8494593b
+  summary: "City of Detroit open data (ArcGIS Online), public hosted layer, free, no login; no licenseInfo on the item (read 2026-12-11). services2.arcgis.com robots.txt on the host answers 4xx (RFC 9309: no rules)."
+  checked_on: 2026-12-11
+  robots_checked_on: 2026-12-11
+  cost_model: free

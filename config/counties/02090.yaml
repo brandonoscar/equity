@@ -4,6 +4,7 @@ state: AK
 # A second FNSB copy (Tax_Parcel_Info_FNSB, 59,021 rows) has the same tax fields but is older.
 layer_url: https://services.arcgis.com/f4rR7WnIfGBdVYFd/arcgis/rest/services/FNSB_Parcels_with_Taxroll_Information/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "090"}

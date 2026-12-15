@@ -44,13 +44,30 @@ FACT_TABLES: dict[str, FactTable] = {
         FactTable("business", ("sos_id", "valid_from"), interval=True),
         FactTable("business_role", ("sos_id", "party_id", "role", "valid_from"), interval=True),
         FactTable("parcel", ("parcel_uid",)),
-        FactTable("parcel_geometry", ("parcel_uid", "valid_from"), interval=True),
+        # One current location per (source, parcel); valid_from = first observed (V0037).
+        FactTable("parcel_geometry", ("parcel_uid",), interval=True, unhashed=("valid_from",)),
         FactTable("zoning_district", ("zone_uid",)),
-        FactTable("facility", ("facility_uid", "valid_from"), interval=True),
-        FactTable("tract_designation", ("list_name", "tract_geoid", "designation"), interval=True),
+        FactTable("facility", ("facility_uid", "valid_from"), interval=True),  # V0049
         FactTable("code_link", ("jurisdiction_uid",)),
         FactTable("parcel_link", ("from_parcel_uid", "link_type")),
         FactTable("house_price_index", ("geo_level", "geo_id", "year", "period")),
+        FactTable("building_footprint", ("building_uid",)),
+        # V0038: FEMA National Flood Hazard Layer polygons (us.fema.nfhl).
+        FactTable("flood_hazard_area", ("area_uid",)),
+        FactTable("flood_map_panel", ("panel_uid",)),
+        # V0039: area-level statistics (ACS, HUD FMR/SAFMR, LSC) and area boundaries.
+        FactTable(
+            "area_fact",
+            ("geo_type", "geoid", "parent_geoid", "measure", "period_start", "period_end"),
+        ),
+        FactTable("area_boundary", ("geo_type", "geoid", "vintage")),
+        # V0040: EPA sites and boundaries, NWI wetlands, Census 2010-2020 tract relationship.
+        FactTable("tract_relationship", ("tract_2020", "tract_2010", "relationship_vintage")),
+        FactTable("env_site", ("site_uid",)),
+        FactTable("env_site_boundary", ("boundary_uid",)),
+        FactTable("wetland_area", ("wetland_uid",)),
+        # V0041: oil and gas wells as each regulator publishes them (config/wells/).
+        FactTable("oil_gas_well", ("well_uid",)),
         FactTable(
             "assessment_ratio", ("geo_level", "geo_id", "year", "property_class", "ratio_kind")
         ),
@@ -195,6 +212,16 @@ OTHER_TABLES: dict[str, str] = {
     "judgment_clock": "row_id",
     "derived_fact": "row_id",  # V0026: replaces flag
     "match_decision": "decision_id",
+    # V0038: the flood zone of a parcel point or building centroid (equity.flood_zones).
+    "flood_zone_point": "row_id",
+    # V0039: the area (census tract, HUD FMR area) a parcel point lies in (equity.area_points).
+    "point_in_area": "row_id",
+    # V0040: the NPL site boundary or NWI wetland a parcel point lies in (equity.env_points).
+    "point_in_env_area": "row_id",
+    # V0041: distance from a parcel point to the nearest well in its county (equity.well_distance).
+    "parcel_well_distance": "row_id",
+    # V0042: a recorded document's court case, by its printed case number (equity.case_links).
+    "instrument_case": "row_id",
 }
 
 

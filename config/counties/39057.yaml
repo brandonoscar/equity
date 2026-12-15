@@ -4,6 +4,7 @@ state: OH
 # 77,822): owner, tax mailing address, situs, appraised and assessed values for tax year 2025.
 layer_url: https://gis.greenecountyohio.gov/webgis2/rest/services/OpenData/OpenData/MapServer/1
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "057"}

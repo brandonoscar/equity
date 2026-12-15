@@ -2,6 +2,7 @@ source_id: nc.statewide.parcels
 state: NC
 layer_url: https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/1
 order_by: objectid
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

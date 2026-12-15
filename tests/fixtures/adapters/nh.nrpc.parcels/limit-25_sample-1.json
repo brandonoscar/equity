@@ -1,0 +1,231 @@
+{
+ "attributes": [
+  {
+   "OBJECTID": 1,
+   "ParLat_DD": 42.75583329,
+   "ParLon_DD": -71.33113611,
+   "accountunique": "359|529",
+   "ownername": "TESTOWNER EEABA4",
+   "siteaddress": "5182 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 2,
+   "ParLat_DD": 42.75601779,
+   "ParLon_DD": -71.33043886,
+   "accountunique": "359|530",
+   "ownername": "TESTOWNER C5D5F7",
+   "siteaddress": "2055 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 3,
+   "ParLat_DD": 42.76037677,
+   "ParLon_DD": -71.31705112,
+   "accountunique": "359|561",
+   "ownername": "TESTOWNER EA3F44",
+   "siteaddress": "8803 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 4,
+   "ParLat_DD": 42.75965595,
+   "ParLon_DD": -71.31719836,
+   "accountunique": "359|562",
+   "ownername": "TESTOWNER 32E4C6",
+   "siteaddress": "1083 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 5,
+   "ParLat_DD": 42.75890246,
+   "ParLon_DD": -71.31697843,
+   "accountunique": "359|563",
+   "ownername": "TESTOWNER 320E8D",
+   "siteaddress": "4197 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 6,
+   "ParLat_DD": 42.75839464,
+   "ParLon_DD": -71.31777791,
+   "accountunique": "359|564",
+   "ownername": "TESTOWNER 90FF3A",
+   "siteaddress": "2449 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 7,
+   "ParLat_DD": 42.73283813,
+   "ParLon_DD": -71.33055141,
+   "accountunique": "359|1766",
+   "ownername": "TESTOWNER BB4976",
+   "siteaddress": "8813 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 8,
+   "ParLat_DD": 42.73255392,
+   "ParLon_DD": -71.33125195,
+   "accountunique": "359|1767",
+   "ownername": "TESTOWNER DF6081",
+   "siteaddress": "2000 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 9,
+   "ParLat_DD": 42.73210447,
+   "ParLon_DD": -71.33192376,
+   "accountunique": "359|1769",
+   "ownername": "TESTOWNER 59E636",
+   "siteaddress": "7539 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 10,
+   "ParLat_DD": 42.73133158,
+   "ParLon_DD": -71.33150252,
+   "accountunique": "359|1770",
+   "ownername": "TESTOWNER 07DA83",
+   "siteaddress": "1552 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 11,
+   "ParLat_DD": 42.73093741,
+   "ParLon_DD": -71.33207615,
+   "accountunique": "359|1771",
+   "ownername": "TESTOWNER 9E3540",
+   "siteaddress": "7883 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 12,
+   "ParLat_DD": 42.73458532,
+   "ParLon_DD": -71.33400693,
+   "accountunique": "359|1803",
+   "ownername": "TESTOWNER 5E0AAC",
+   "siteaddress": "6052 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 13,
+   "ParLat_DD": 42.73418088,
+   "ParLon_DD": -71.33325428,
+   "accountunique": "359|1804",
+   "ownername": "TESTOWNER C6FBED",
+   "siteaddress": "404 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 14,
+   "ParLat_DD": 42.74275084,
+   "ParLon_DD": -71.32294684,
+   "accountunique": "359|1089",
+   "ownername": "TESTOWNER 2E91E7",
+   "siteaddress": "3768 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 15,
+   "ParLat_DD": 42.74304674,
+   "ParLon_DD": -71.32156622,
+   "accountunique": "359|1090",
+   "ownername": "TESTOWNER 386391",
+   "siteaddress": "2199 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 16,
+   "ParLat_DD": 42.74371389,
+   "ParLon_DD": -71.32137494,
+   "accountunique": "359|1091",
+   "ownername": "TESTOWNER 4BA630",
+   "siteaddress": "2278 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 17,
+   "ParLat_DD": 42.74490158,
+   "ParLon_DD": -71.32830937,
+   "accountunique": "359|835",
+   "ownername": "TESTOWNER 8E14AC",
+   "siteaddress": "4866 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 18,
+   "ParLat_DD": 42.74462123,
+   "ParLon_DD": -71.3277112,
+   "accountunique": "359|836",
+   "ownername": "TESTOWNER 84BEC3",
+   "siteaddress": "194 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 19,
+   "ParLat_DD": 42.74458033,
+   "ParLon_DD": -71.32703093,
+   "accountunique": "359|837",
+   "ownername": "TESTOWNER FA5A23",
+   "siteaddress": "4317 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 20,
+   "ParLat_DD": 42.74434716,
+   "ParLon_DD": -71.3264052,
+   "accountunique": "359|838",
+   "ownername": "TESTOWNER 55067A",
+   "siteaddress": "6248 TEST ST",
+   "sitecity": "PELHAM"
+  },
+  {
+   "OBJECTID": 21,
+   "ParLat_DD": 42.72159527,
+   "ParLon_DD": -71.47366983,
+   "accountunique": "315|39391",
+   "ownername": "TESTOWNER 4BAC20",
+   "siteaddress": "7473 TEST ST",
+   "sitecity": "NASHUA"
+  },
+  {
+   "OBJECTID": 22,
+   "ParLat_DD": 42.72322196,
+   "ParLon_DD": -71.4853842,
+   "accountunique": "315|39392",
+   "ownername": "TESTOWNER 4E1940",
+   "siteaddress": "3746 TEST ST",
+   "sitecity": "NASHUA"
+  },
+  {
+   "OBJECTID": 23,
+   "ParLat_DD": 42.7086397,
+   "ParLon_DD": -71.46152763,
+   "accountunique": "315|39393",
+   "ownername": "TESTOWNER 9E73EC",
+   "siteaddress": "8742 TEST ST",
+   "sitecity": "NASHUA"
+  },
+  {
+   "OBJECTID": 24,
+   "ParLat_DD": 42.71343247,
+   "ParLon_DD": -71.47188215,
+   "accountunique": "315|39394",
+   "ownername": "TESTOWNER 9E73EC",
+   "siteaddress": "7051 TEST ST",
+   "sitecity": "NASHUA"
+  },
+  {
+   "OBJECTID": 25,
+   "ParLat_DD": 42.8640074,
+   "ParLon_DD": -71.4633218,
+   "accountunique": "263|00001800007900ESMT01",
+   "ownername": "TESTOWNER FE4049",
+   "siteaddress": "8772 TEST ST",
+   "sitecity": "LITCHFIELD"
+  }
+ ],
+ "layer": "https://services6.arcgis.com/2ZriDy2NFXltCIFR/arcgis/rest/services/NRPCOpenData/FeatureServer/8",
+ "where": "1=1"
+}

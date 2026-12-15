@@ -205,6 +205,11 @@ def test_state_config_against_fixture(path: Path) -> None:
     assert len(parcels) >= 5, "fixture should yield at least 5 parcels"
     assert all(r["parcel_uid"].startswith(state_fips(cfg.state)) for r in parcels)
     assert any(t == "owner_snapshot" for t, _ in out) or "owner1" not in cfg.fields
+    # A fixture recorded with locations (shapes, or point columns) gives one to most parcels.
+    located = {r["parcel_uid"] for t, r in out if t == "parcel_geometry"}
+    shaped = any(b'"shapes"' in fx.read_bytes() for fx in fixtures)
+    if shaped or {"lat", "point"} & set(cfg.fields):
+        assert len(located) >= len(parcels) // 2, f"{len(located)} of {len(parcels)} located"
 
 
 def test_all_configs_load() -> None:

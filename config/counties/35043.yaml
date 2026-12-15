@@ -3,6 +3,7 @@ state: NM
 # Sandoval County Assessor parcels (SCMapping, item f4a88ddb93324ec2b9f83ce8233071ec).
 layer_url: https://services3.arcgis.com/CkhxOCyQmitz4nLa/arcgis/rest/services/Sandoval_County_Parcels/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "043"}

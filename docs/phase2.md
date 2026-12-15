@@ -36,6 +36,8 @@ being guessed into ownership intervals.
   (~65K parcels), far too slow for 150M US parcels. National scale needs a set-based loader
   (normalize to Parquet, then supersede with one SQL anti-join per table). That's the next
   engineering step before adding more states.
-- County ArcGIS parcel layer (geometry) not built yet; the statewide table covers attributes.
-  Geometry needs the DuckDB spatial extension, whose download host isn't reachable here.
+- Parcel locations (`parcel_geometry`, V0037): ArcGIS parcel configs fetch a centroid (or the
+  rings, centroid computed in plain Python) and Socrata/table sources map their point columns;
+  no spatial extension needed. Coverage and the sources without geometry:
+  `docs/sources/parcel-geometry.md`.
 - Golden-file pass rate: n/a (0 cases).

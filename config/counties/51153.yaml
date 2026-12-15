@@ -5,6 +5,7 @@ state: VA
 # Table 80 'Parcel Ownership' in the same service is empty (0 rows) on 2026-11-18.
 layer_url: https://gisweb.pwcva.gov/arcgis/rest/services/OpenData/OpenData/MapServer/0
 order_by: objectid
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 min_interval_s: 1.0
 county: {constant: "153"}

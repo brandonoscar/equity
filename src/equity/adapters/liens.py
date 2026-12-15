@@ -115,9 +115,20 @@ Config keys:
                       "line1, city, ST 12345", slash "line1 / CITY ST 12345", city_state_zip
                       "City, ST 12345", city_st_zip "CITY ST 12345" (no street),
                       street_zip "1 Main St. 40210" (no city or state),
-                      street_city "line1, CITY" (no state or zip), into
+                      street_city "line1, CITY" (no state or zip),
+                      street_city_state "line1, City, ST, 12345, USA" or "line1, CITY ST"
+                      (a geocoder's comma-separated parts: the zip and a trailing country
+                      are optional), into
                       <prefix>line1/city/state/zip (the whole text stays line1 when it does
                       not split that way)
+  property_address    {line1: field|[fields], city | city_const, state | state_const, zip,
+                      address_row (default true)}: the property the record is about when no
+                      parcel id is published and no named party lives there (an eviction's
+                      premises, whose tenant is not stored). The text, as printed, goes in
+                      the instrument's legal_desc_raw and, unless address_row is false (a
+                      block-level address such as '700 Block Of Post Street'), a normalized
+                      address row is written for a later address join, as hud_reo does. Its
+                      line1 fields are pseudonymized in recorded fixtures
   zip_member          file apis: the download is a zip; read this member (matched on its file
                       name, any case; shell wildcards allowed for a name that carries the
                       issue date, e.g. 'OpenCertificates*.xlsx': the first match in name order) as
@@ -129,12 +140,21 @@ Config keys:
                       in the page or document text (html, pdf) is put in `field` on every row
   select              optional field list: fetch only these (keeps free text out)
   date_field          the lien date (docketed / filed); rows without it are skipped
-  partition           year (default) or month windows on date_field, from first_year
+  partition           year (default) or month windows on date_field, from first_year; or,
+                      arcgis only, oid: windows of oid_window (default 2000) object ids
+                      (the first order_by field) from the layer's lowest to its highest id,
+                      for a layer whose date field is unindexed text, where a date window
+                      pages by offset over a full scan (MassGIS took about 50 seconds a
+                      page at offset 5,000 on 2026-12-10; an id window about 2)
   uid                 field (or list of fields joined with '-') unique within the dataset
   doc_type            instrument doc_type (JUDGMENT_LIEN, TAX_LIEN_STATE, ...), or
                       {field, map: {VALUE: DOC_TYPE}, default} to map a row's value
-  doc_type_raw        constant label, or {field: name}
+  doc_type_raw        constant label, or {field: name}, or {label, flags: [fields]}: the label
+                      followed by the names of the flag fields the row marks true
+                      ('SF Rent Board eviction notice: nuisance, owner_move_in')
   amount              field holding the amount owed (principal_amount), or a list summed
+  zero_amount_is_blank true: an amount of 0.00 is stored as no amount (a case list that
+                      prints 0.00 until a judgment is entered)
   amount_in_text      true: the amount is the first dollar figure inside the field's text
                       ('$12,882.00 Guaranty Fund Award' -> 12882.00)
   consideration       deeds and sales: field holding the price paid (instrument consideration)
@@ -158,8 +178,9 @@ Config keys:
                                separator, or a list of them: one field holding several names,
                                e.g. ' | '), strip (optional characters trimmed from each
                                name, e.g. '"' around '"DOE, JANE","ROE, JOHN"'), cut_at
-                               (optional text: keep only what comes before it in each name,
-                               e.g. ',' for 'DOE LLC, 1 MAIN ST, CANTON OH;'),
+                               (optional text, or a list of them: keep only what comes
+                               before it in each name, e.g. ',' for 'DOE LLC, 1 MAIN ST,
+                               CANTON OH;'),
                                address: {line1: field|[fields], city | city_const, state |
                                state_const, zip}, when (optional {field: value}: the party
                                is read only from rows whose field has that value, e.g. a
@@ -179,6 +200,11 @@ Config keys:
   county_fips         jurisdiction when no parcel names a county (5 digits)
   county_name_field   optional field holding the county name (mapped to FIPS in `state`)
   county_aliases      optional {name in the data: county name}, e.g. {DADE: MIAMI-DADE}
+  county_from         optional source_id of a parcel layer config (config/states or
+                      config/counties): the row's county is read from the same field, the
+                      same way (fips3, code_map, ...), as that layer reads it, so a list cut
+                      from the layer (its last-sale columns) keys lots exactly as the layer
+                      does; the field must be in `select`
   skip_names          name values that are separators, not parties (e.g. AND/OR)
   extra_pii           more fields pseudonymized in recorded fixtures (e.g. an apartment address)
   link_from           file apis: {page, pattern}: the file's address changes with each issue
@@ -197,6 +223,10 @@ Config keys:
                       default one (it still names this project; robots.txt is still obeyed)
   terms               {url, summary, checked_on, cost_model, robots_checked_on (default
                       checked_on), use_restrictions}
+  terms_approved      optional: present and not true (null, with a TODO(Brandon) question
+                      in the terms) while the owner has not ruled on a site's terms: the
+                      adapter refuses to plan (partitions raise) and health reports it held
+                      without a request; fetch and normalize work as usual (fixtures, tests)
   use_restrictions    optional tags (internal_use_only, no_redistribution, ...), top level or
                       under terms, written into the source row's terms summary as
                       RESTRICTED[...], as parcel configs do
@@ -237,7 +267,12 @@ from equity.adapters.pdf_table import Text, page_texts, pdf_engine, pdf_table, p
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.adapters.sale_listings import PARSERS, json_rows
 from equity.adapters.socrata import SocrataQuery, fetch_all
-from equity.adapters.state_parcels import norm_parcel_id, normalized_address
+from equity.adapters.state_parcels import (
+    county_from_spec,
+    norm_parcel_id,
+    normalized_address,
+    parcel_config,
+)
 from equity.config import CONFIG_DIR
 from equity.geo import counties, norm_county_name
 from equity.matching.orgs import classify, clean
@@ -298,6 +333,7 @@ class LienConfig:
             if p.get("person_names", True):
                 out |= set(_fields(p.get("name")))
             out |= set(_fields((p.get("address") or {}).get("line1")))
+        out |= set(_fields((self.data.get("property_address") or {}).get("line1")))
         return tuple(sorted(out | set(self.data.get("extra_pii") or ())))
 
 
@@ -320,8 +356,10 @@ def load_lien_config(path: Path) -> LienConfig:
     missing = [k for k in need if k not in data]
     if missing:
         raise LienConfigError(f"{path.name}: missing {missing}")
-    if data.get("partition", "year") not in ("year", "month", "none"):
-        raise LienConfigError(f"{path.name}: partition must be year or month")
+    if data.get("partition", "year") not in ("year", "month", "none", "oid"):
+        raise LienConfigError(f"{path.name}: partition must be year, month, none or oid")
+    if data.get("partition") == "oid" and (api != "arcgis" or "layer_url" not in data):
+        raise LienConfigError(f"{path.name}: partition oid needs api arcgis and layer_url")
     kind = (data.get("parcel") or {}).get("kind")
     if kind not in (None, "nyc_bbl", "nyc_bbl10", "pin"):
         raise LienConfigError(f"{path.name}: unknown parcel kind {kind!r}")
@@ -497,7 +535,7 @@ def table_rows(table: list[list[str]]) -> list[dict[str, str]]:
 def csv_table(content: bytes, delimiter: str = ",") -> list[list[str]]:
     """A delimited text file as rows of cell text (a UTF-8 byte-order mark is dropped)."""
     text = content.decode("utf-8-sig", errors="replace")
-    return [list(r) for r in csv.reader(io.StringIO(text), delimiter=delimiter)]
+    return [list(r) for r in csv.reader(io.StringIO(text, newline=""), delimiter=delimiter)]
 
 
 class _TableParser(HTMLParser):
@@ -844,6 +882,10 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         line, city = full.rsplit(",", 1)
         if line.strip() and city.strip():
             return {"line1": line.strip(), "city": city.strip(), "state": None, "zip": None}
+    if form == "street_city_state" and full and "," in full:
+        got = _street_city_state(full)
+        if got is not None:
+            return got
     if form == "city_state_zip" and full and "," in full:
         city, rest = full.rsplit(",", 1)
         m = ADDRESS_TAIL.match(rest.strip().upper())
@@ -855,6 +897,34 @@ def split_address(text: str | None, form: str = "comma") -> dict[str, str | None
         return {"line1": full, "city": None, "state": None, "zip": None}
     return {"line1": ", ".join(parts[:-2]), "city": parts[-2], "state": tail["state"],
             "zip": tail["zip"]}  # fmt: skip
+
+
+COUNTRY = re.compile(r"^(USA|US|UNITED STATES(?: OF AMERICA)?)$")
+STATE_ZIP = re.compile(r"^(?P<state>[A-Z]{2})\.?(?:\s+(?P<zip>[0-9]{5})(?:-?[0-9]{4})?)?$")
+CITY_STATE = re.compile(r"^(?P<city>.*?[^\s,])\s+(?P<state>[A-Z]{2})\.?"
+                        r"(?:\s+(?P<zip>[0-9]{5})(?:-?[0-9]{4})?)?$")  # fmt: skip
+
+
+def _street_city_state(full: str) -> dict[str, str | None] | None:
+    """A geocoder's comma-separated address: 'line1, City, ST, 12345, USA',
+    'line1, City, ST 12345' or 'line1, CITY  ST' (zip and country optional). None when the
+    text does not end in a two-letter state."""
+    parts = [" ".join(p.split()) for p in full.split(",") if p.strip()]
+    if parts and COUNTRY.match(parts[-1].upper()):
+        parts = parts[:-1]
+    zip5 = None
+    if len(parts) >= 3 and re.fullmatch(r"[0-9]{5}(?:-?[0-9]{4})?", parts[-1]):
+        zip5 = parts[-1][:5]
+        parts = parts[:-1]
+    if len(parts) >= 3 and (m := STATE_ZIP.match(parts[-1].upper())):
+        line = ", ".join(parts[:-2])
+        return {"line1": line, "city": parts[-2], "state": m["state"],
+                "zip": m["zip"] or zip5}  # fmt: skip
+    if len(parts) >= 2 and (c := CITY_STATE.match(parts[-1].upper())):
+        city = parts[-1][: c.end("city")].strip()
+        return {"line1": ", ".join(parts[:-1]), "city": city, "state": c["state"],
+                "zip": c["zip"] or zip5}  # fmt: skip
+    return None
 
 
 class LienAdapter(Adapter):
@@ -906,7 +976,15 @@ class LienAdapter(Adapter):
             return f"{self.config['carto']}?table={self.config['table']}"
         return f"{self.config['portal']}/resource/{self.config['dataset']}.json"
 
+    @property
+    def held(self) -> bool:
+        """True while the config waits on the owner's ruling on the site's terms."""
+        return self.config.get("terms_approved", True) is not True  # absent: no question
+
     def partitions(self) -> Iterator[dict[str, str]]:
+        if self.held:
+            raise LienConfigError(f"{self.source_id}: terms_approved is not set (owner "
+                                  "decision pending: see the TODO in its terms)")  # fmt: skip
         if self.api == "arcgis" and self.config.get("layer_urls"):
             for i in range(len(self.config["layer_urls"])):
                 yield {"layer": str(i)}  # one partition per layer, the whole layer
@@ -925,6 +1003,9 @@ class LienAdapter(Adapter):
         if self.api in FILE_APIS or self.config.get("single_partition"):
             yield {"file": "all"}  # one file or dataset, replaced in full each update
             return
+        if self.api == "arcgis" and self.config.get("partition") == "oid":
+            yield from self.oid_windows()
+            return
         first = int(self.config.get("first_year", 1990))
         last = datetime.now(UTC).year
         for y in range(first, last + 1):
@@ -935,6 +1016,24 @@ class LienAdapter(Adapter):
             else:
                 yield {"from": f"{y}-01-01", "to": f"{y + 1}-01-01"}
 
+    def oid_windows(self) -> Iterator[dict[str, str]]:
+        """Half-open object id windows covering the layer (partition: oid)."""
+        oid = str((self.config.get("order_by") or ["OBJECTID"])[0])
+        stats = json.dumps([
+            {"statisticType": "min", "onStatisticField": oid, "outStatisticFieldName": "lo"},
+            {"statisticType": "max", "onStatisticField": oid, "outStatisticFieldName": "hi"},
+        ])  # fmt: skip
+        body = get_json(self.client, str(self.config["layer_url"]) + "/query",
+                        {"where": self.config.get("where") or "1=1", "outStatistics": stats,
+                         "f": "json"})  # fmt: skip
+        feats = body.get("features") or [{}]
+        attrs = {str(k).lower(): v for k, v in (feats[0].get("attributes") or {}).items()}
+        if attrs.get("lo") is None or attrs.get("hi") is None:
+            raise LienConfigError(f"{self.source_id}: no object id range: {body}")
+        step = int(self.config.get("oid_window", 2000))
+        for start in range(int(attrs["lo"]), int(attrs["hi"]) + 1, step):
+            yield {"oid_min": str(start), "oid_max": str(start + step)}
+
     @property
     def ckan(self) -> bool:
         return self.api == "ckan"
@@ -942,7 +1041,11 @@ class LienAdapter(Adapter):
     def where(self, params: Mapping[str, str]) -> str:
         clauses = [f"({self.config['where']})"] if self.config.get("where") else []
         f = self.config["date_field"]
-        if "from" in params and self.api == "arcgis":
+        if "oid_min" in params and self.api == "arcgis":
+            oid = str((self.config.get("order_by") or ["OBJECTID"])[0])
+            first, end = int(params["oid_min"]), int(params["oid_max"])
+            clauses.append(f"{oid} >= {first} AND {oid} < {end}")
+        elif "from" in params and self.api == "arcgis":
             lo, hi = (
                 (f"'{params['from']}'", f"'{params['to']}'")
                 if self.config.get("date_is_text")
@@ -1426,6 +1529,13 @@ class LienAdapter(Adapter):
             hit = BOROUGHS.get(str(row.get(spec["field"]) or "")[:1])
             if hit:
                 return hit[0]
+        layer = self.config.get("county_from")
+        if layer:
+            cfg = parcel_config(str(layer))
+            try:
+                return county_from_spec(cfg.state, cfg.county_spec(0), row).fips5
+            except KeyError:
+                pass  # no county field or an unmapped code: no county, so no lot
         field = self.config.get("county_name_field")
         if field:
             name = str(row.get(field) or "").strip()
@@ -1474,15 +1584,15 @@ class LienAdapter(Adapter):
             ctx = RecordContext(fetched, county or self._county(first), uid_raw, "lien",
                                 rows[0] if len(rows) == 1 else {"rows": rows})  # fmt: skip
             uid = stable_id(self.source_id, "lien", uid_raw)
-            raw_type = cfg["doc_type_raw"]
-            doc_raw = (_text(first.get(raw_type["field"])) if isinstance(raw_type, dict)
-                       else str(raw_type)) or self._doc_type(first)  # fmt: skip
+            doc_raw = self._doc_type_raw(first)
             flag = cfg.get("satisfied_flag")
             done = tuple(v.lower() for v in cfg.get("satisfied_values") or SATISFIED)
             if flag and any(str(r.get(flag)).strip().lower() in done for r in rows):
                 doc_raw += " (satisfied)"  # no satisfaction date is published: marked only
             amounts = [a for a in (self._row_amount(r) for r in rows) if a is not None]
             amount = amounts[0] if amounts else None
+            if amount == 0 and cfg.get("zero_amount_is_blank"):
+                amount = None  # 0.00 printed for 'no judgment yet', not a judgment of $0
             lapse_field = cfg.get("lapse_date")
             lapse = _date(first.get(lapse_field)) if lapse_field else None
             if lapse is not None and lapse.year >= 9999:
@@ -1491,14 +1601,17 @@ class LienAdapter(Adapter):
             price = _amount(first.get(price_field)) if price_field else None
             if price is not None and price <= 0:
                 price = None
+            premises, premises_row = self._property(first)
             yield ctx.source_record()
+            if premises_row is not None:
+                yield NormalizedRow("address", premises_row)
             yield ctx.fact(
                 "instrument", instrument_uid=uid, instrument_number=uid_raw, book_type=None,
                 book=None, page=None, doc_type_raw=doc_raw, doc_type=self._doc_type(first),
                 recorded_on=recorded, recorded_seq=None, executed_on=None, consideration=price,
                 principal_amount=amount, max_secured_amount=None, maturity_date=lapse,
                 amount_source="index" if amount is not None or price is not None else None,
-                legal_desc_raw=None,
+                legal_desc_raw=premises,
             )  # fmt: skip
             for parcel_uid, _county in lots:
                 yield ctx.fact("instrument_parcel", instrument_uid=uid, parcel_uid=parcel_uid,
@@ -1537,6 +1650,37 @@ class LienAdapter(Adapter):
                 yield ctx.fact("instrument_ref", from_uid=rel_uid, to_uid=uid,
                                ref_type="releases", scope_parcel_uid=None,
                                method="index_xref")  # fmt: skip
+
+    def _doc_type_raw(self, row: Mapping[str, Any]) -> str:
+        """The configured label: a constant, a field's value, or a label followed by the
+        flag fields the row marks true; the doc type when that is blank."""
+        spec = self.config["doc_type_raw"]
+        if isinstance(spec, dict) and "flags" in spec:
+            on = [str(f) for f in spec["flags"]
+                  if str(row.get(f)).strip().lower() in SATISFIED]  # fmt: skip
+            label = str(spec.get("label") or "")
+            return f"{label}: {', '.join(on)}" if on else label or self._doc_type(row)
+        if isinstance(spec, dict):
+            return _text(row.get(spec["field"])) or self._doc_type(row)
+        return str(spec) or self._doc_type(row)
+
+    def _property(self, row: Mapping[str, Any]) -> tuple[str | None, dict[str, Any] | None]:
+        """(text as printed, normalized address row) of config property_address, or Nones."""
+        spec = self.config.get("property_address")
+        if not spec:
+            return None, None
+        line1 = _join(row, spec.get("line1"))
+        city = _text(row.get(spec["city"])) if spec.get("city") else _text(spec.get("city_const"))
+        state = (_text(row.get(spec["state"])) if spec.get("state")
+                 else _text(spec.get("state_const")))  # fmt: skip
+        zipc = _text(row.get(spec["zip"])) if spec.get("zip") else None
+        zip5 = zipc[:5] if zipc and re.fullmatch(r"[0-9]{5}", zipc[:5]) else None
+        text = ", ".join(p for p in (line1, city, " ".join(x for x in (state, zip5) if x)) if p)
+        if not line1:
+            return None, None  # no street: nothing names the property
+        if spec.get("address_row", True) is False:
+            return text, None
+        return text, normalized_address(line1, city, state, zip5)
 
     def _facts(
         self, ctx: RecordContext, uid: str, rows: list[Mapping[str, Any]]
@@ -1628,8 +1772,9 @@ class LienAdapter(Adapter):
                 names = [n.strip() for n in re.split(splitter, raw)] if raw and seps else [raw]
                 if p.get("strip"):  # quote marks around each name: '"DOE, JANE"'
                     names = [n.strip(str(p["strip"])).strip() if n else n for n in names]
-                if p.get("cut_at"):  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
-                    names = [n.split(str(p["cut_at"]), 1)[0].strip() if n else n for n in names]
+                cuts = p.get("cut_at") or []  # 'DOE LLC, 1 MAIN ST, CANTON OH' -> 'DOE LLC'
+                for cut in cuts if isinstance(cuts, list) else [cuts]:
+                    names = [n.split(str(cut), 1)[0].strip() if n else n for n in names]
                 a = p.get("address") or {}
                 zipc = _text(row.get(a["zip"])) if a.get("zip") else None
                 zip5 = zipc[:5] if zipc and re.fullmatch(r"[0-9]{5}", zipc[:5]) else None
@@ -1670,6 +1815,8 @@ class LienAdapter(Adapter):
         """Up or not, with the field names (shape) and, where the API counts, the row count:
         equity.health_history compares both with the previous day."""
         now = datetime.now(UTC)
+        if self.held:  # not read until the owner rules on the site's terms
+            return HealthReport(self.source_id, False, now, "held: terms_approved not set")
         if self.api == "arcgis":  # the row count over every layer, filtered like the fetch
             # (one layer per year: an old year's layer can empty out once its bills are paid)
             layers = [str(u) for u in self.config.get("layer_urls") or [self.config["layer_url"]]]

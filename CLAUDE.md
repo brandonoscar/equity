@@ -33,9 +33,12 @@ say so.
      suffixes (JR vs SR), the creditor itself (cities, treasurers, the state).
    Same name or same address in `--network` is a lead, never proof. Get the grade from the
    code, not by eye: `uv run python -m equity.search --grade <debtor_ref> <owner_ref>`.
-3. **Equity is gross until netted:** parcel value (say whether appraised or assessed, and
-   the tax year), minus recorded mortgages still open, minus homestead protection. Flag
-   transfers after the debt date (`src/equity/matching/transfers.py` lists the badges).
+3. **Equity is gross until netted:** parcel value as the source gives it (say whether
+   appraised or assessed, and the tax year; never adjusted by an index or a ratio), minus
+   recorded mortgages still open. A homestead is flagged, never subtracted: what it protects
+   is the buyer's call (answers Q17, Q29). Flag transfers after the debt date
+   (`src/equity/matching/transfers.py` lists the badges). Leads are never dropped for being
+   expired, bankrupt, assigned or on a homestead: they are shown with the flag.
 4. **Cite every fact** by ref (`source_id:party_id`, `parcel_uid`, `instrument_uid`) so it
    can be re-derived.
 
@@ -60,6 +63,8 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Look up / dossier on <name or ref>" | skill `debtor-dossier` |
 | "Find leads in <state> with <criteria>" | skill `lead-scan` (shortlist), then the saved workflow `verify-leads` for many leads at once |
 | "What's on parcel <id>?" | skill `parcel-dossier` |
+| "Title report on <parcel>" (optionally as of a date) | `uv run python -m equity.title_report <parcel> [--as-of YYYY-MM-DD]` (writes `data/derived/title_reports/`) |
+| "Claim package / file note on <judgment>" | `uv run python -m equity.claim_package <judgment_ref> [--as-of YYYY-MM-DD]`: the eight questions, cited (writes `data/derived/claim_packages/`) |
 | "Write SQL for ..." | skill `ontology-sql` |
 | "Build / refresh / share the index" | skill `search-index-ops` |
 | "Score / rank <lead> for recovery" | `uv run python -m equity.facts <lead_id>` (fact sheet), then skill `score-rubric` |
@@ -68,6 +73,7 @@ research output under `data/derived/` (git-ignored). Test fixtures are pseudonym
 | "Trace assets / hidden property / fraudulent transfer / forensic dossier on <debtor>" | skill `forensic-trace`; saved workflow `asset-trace` for a full dossier |
 | "Find <category> opportunities (surplus funds, tax deeds, unclaimed property, zombie seconds...)" | `uv run python -m equity.search --category <id> --state XX` (`--categories` lists the 18; coverage in `docs/categories.md`) |
 | "Whose judgments should we buy in <state>?" | `uv run python -m equity.forensic --portfolios <STATE>` |
+| "Export the leads / log a contact" | `uv run python -m equity.lead_export export --run <STATE>` (CSV under `data/derived/<run>/exports/`); `... log add --claim <uid> --channel phone --note "..."` (private, append-only) |
 | Verify one lead independently | subagent `lead-verifier` |
 | "Golden cases" / "verify cases with the verifier" | skill `golden-session` (docs/golden-cases.md) |
 | "Did a search change break anything?" | `uv run pytest tests/e2e` (every rule, synthetic) and `uv run python -m equity.search_golden` (owner's private cases) |

@@ -4,6 +4,7 @@ state: AK
 # parcels merged with Property Appraisal CAMA, "updated daily (except weekends)".
 layer_url: https://services2.arcgis.com/Ce3DhLRthdwbHlfF/arcgis/rest/services/PropertyInformation_Hosted/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "020"}

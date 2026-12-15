@@ -11,6 +11,7 @@ state: MO
 # ParcelPolygon2 on the same host has the same columns with paging, but its queries fail (HTTP 400).
 layer_url: https://greenecountyassessor.org/arcgis/rest/services/ParcelPublicAccessAug242026/MapServer/10
 order_by: FID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000
 paginate: false
 min_interval_s: 1.0

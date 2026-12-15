@@ -2,6 +2,7 @@ source_id: ne.statewide.parcels
 state: NE
 layer_url: https://gis.ne.gov/Enterprise/rest/services/StatewideParcelsExternal/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000
 min_interval_s: 1.0
 county_window: 20000      # each county in 20k-id windows, so one fetch fits a short session

@@ -1,0 +1,156 @@
+{
+ "layer": "https://services.arcgis.com/iCGWaR7ZHc5saRIl/arcgis/rest/services/Nightly_OpenData_Update/FeatureServer/1",
+ "rows": [
+  {
+   "OBJECTID": 25,
+   "PIN": "001-030-10",
+   "SALEDATE": "05/09/2025",
+   "SALEPRICE": 555000
+  },
+  {
+   "OBJECTID": 41,
+   "PIN": "001-041-22",
+   "SALEDATE": "04/18/2025",
+   "SALEPRICE": 543000
+  },
+  {
+   "OBJECTID": 46,
+   "PIN": "001-041-29",
+   "SALEDATE": "11/17/2025",
+   "SALEPRICE": 525000
+  },
+  {
+   "OBJECTID": 87,
+   "PIN": "001-042-02",
+   "SALEDATE": "02/26/2025",
+   "SALEPRICE": 470000
+  },
+  {
+   "OBJECTID": 96,
+   "PIN": "001-051-15",
+   "SALEDATE": "08/29/2025",
+   "SALEPRICE": 639500
+  },
+  {
+   "OBJECTID": 166,
+   "PIN": "001-071-01",
+   "SALEDATE": "12/05/2025",
+   "SALEPRICE": 350000
+  },
+  {
+   "OBJECTID": 169,
+   "PIN": "001-071-04",
+   "SALEDATE": "06/11/2025",
+   "SALEPRICE": 339000
+  },
+  {
+   "OBJECTID": 171,
+   "PIN": "001-071-06",
+   "SALEDATE": "07/31/2025",
+   "SALEPRICE": 315000
+  },
+  {
+   "OBJECTID": 175,
+   "PIN": "001-071-10",
+   "SALEDATE": "06/24/2025",
+   "SALEPRICE": 320000
+  },
+  {
+   "OBJECTID": 186,
+   "PIN": "001-072-04",
+   "SALEDATE": "04/18/2025",
+   "SALEPRICE": 290000
+  },
+  {
+   "OBJECTID": 216,
+   "PIN": "001-081-04",
+   "SALEDATE": "03/04/2025",
+   "SALEPRICE": 350000
+  },
+  {
+   "OBJECTID": 251,
+   "PIN": "001-082-06",
+   "SALEDATE": "03/28/2025",
+   "SALEPRICE": 410000
+  },
+  {
+   "OBJECTID": 289,
+   "PIN": "001-092-03",
+   "SALEDATE": "02/10/2025",
+   "SALEPRICE": 480000
+  },
+  {
+   "OBJECTID": 299,
+   "PIN": "001-093-04",
+   "SALEDATE": "04/25/2025",
+   "SALEPRICE": 450000
+  },
+  {
+   "OBJECTID": 306,
+   "PIN": "001-094-04",
+   "SALEDATE": "06/06/2025",
+   "SALEPRICE": 620000
+  },
+  {
+   "OBJECTID": 313,
+   "PIN": "001-095-06",
+   "SALEDATE": "02/18/2025",
+   "SALEPRICE": 530000
+  },
+  {
+   "OBJECTID": 330,
+   "PIN": "001-102-04",
+   "SALEDATE": "01/31/2025",
+   "SALEPRICE": 439000
+  },
+  {
+   "OBJECTID": 369,
+   "PIN": "001-105-07",
+   "SALEDATE": "02/21/2025",
+   "SALEPRICE": 487100
+  },
+  {
+   "OBJECTID": 373,
+   "PIN": "001-105-11",
+   "SALEDATE": "11/12/2025",
+   "SALEPRICE": 545000
+  },
+  {
+   "OBJECTID": 405,
+   "PIN": "001-113-05",
+   "SALEDATE": "10/20/2025",
+   "SALEPRICE": 312987
+  },
+  {
+   "OBJECTID": 411,
+   "PIN": "001-113-11",
+   "SALEDATE": "05/29/2025",
+   "SALEPRICE": 552000
+  },
+  {
+   "OBJECTID": 446,
+   "PIN": "001-122-15",
+   "SALEDATE": "10/08/2025",
+   "SALEPRICE": 600000
+  },
+  {
+   "OBJECTID": 447,
+   "PIN": "001-122-16",
+   "SALEDATE": "09/04/2025",
+   "SALEPRICE": 475000
+  },
+  {
+   "OBJECTID": 473,
+   "PIN": "001-123-26",
+   "SALEDATE": "10/15/2025",
+   "SALEPRICE": 615000
+  },
+  {
+   "OBJECTID": 520,
+   "PIN": "001-132-22",
+   "SALEDATE": "11/07/2025",
+   "SALEPRICE": 442000
+  }
+ ],
+ "where": "(SALEDATE LIKE '%/2025 %' OR SALEDATE LIKE '%/2025')"
+}

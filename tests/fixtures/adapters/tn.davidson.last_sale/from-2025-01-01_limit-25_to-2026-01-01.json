@@ -1,0 +1,181 @@
+{
+ "layer": "https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Parcels_view/FeatureServer/0",
+ "rows": [
+  {
+   "OBJECTID": 7,
+   "OwnDate": 1744088400000,
+   "OwnInstr": "QC-20250414 0027679",
+   "STANPAR": "151090A11800CO",
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 16,
+   "OwnDate": 1758535200000,
+   "OwnInstr": "QC-20251003 0078888",
+   "STANPAR": "151100A22300CO",
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 18,
+   "OwnDate": 1746766800000,
+   "OwnInstr": "QC-20250514 0038009",
+   "STANPAR": "151100A22700CO",
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 34,
+   "OwnDate": 1746525600000,
+   "OwnInstr": "DB-20250506 0035321",
+   "STANPAR": "105112D04900CO",
+   "SalePrice": 398000
+  },
+  {
+   "OBJECTID": 36,
+   "OwnDate": 1747994400000,
+   "OwnInstr": "DB-20250603 0043586",
+   "STANPAR": "105074S00100CO",
+   "SalePrice": 850000
+  },
+  {
+   "OBJECTID": 51,
+   "OwnDate": 1738130400000,
+   "OwnInstr": "DB-20250131 0007618",
+   "STANPAR": "083041C00200CO",
+   "SalePrice": 740000
+  },
+  {
+   "OBJECTID": 91,
+   "OwnDate": 1746007200000,
+   "OwnInstr": "DB-20250502 0034155",
+   "STANPAR": "119160B09400CO",
+   "SalePrice": 550000
+  },
+  {
+   "OBJECTID": 92,
+   "OwnDate": 1737525600000,
+   "OwnInstr": "DB-20250127 0005812",
+   "STANPAR": "119160B06400CO",
+   "SalePrice": 2120000
+  },
+  {
+   "OBJECTID": 93,
+   "OwnDate": 1737525600000,
+   "OwnInstr": "DB-20250127 0005812",
+   "STANPAR": "119160B06500CO",
+   "SalePrice": 2120000
+  },
+  {
+   "OBJECTID": 95,
+   "OwnDate": 1751277600000,
+   "OwnInstr": "DB-20250703 0052815",
+   "STANPAR": "119160B02600CO",
+   "SalePrice": 489999
+  },
+  {
+   "OBJECTID": 99,
+   "OwnDate": 1740744000000,
+   "OwnInstr": "DB-20250305 0016513",
+   "STANPAR": "119160B08300CO",
+   "SalePrice": 599999
+  },
+  {
+   "OBJECTID": 100,
+   "OwnDate": 1766145600000,
+   "OwnInstr": "DB-20251231 0104607",
+   "STANPAR": "119160B08900CO",
+   "SalePrice": 7420057
+  },
+  {
+   "OBJECTID": 104,
+   "OwnDate": 1754024400000,
+   "OwnInstr": "DB-20250804 0061658",
+   "STANPAR": "119160B02100CO",
+   "SalePrice": 487499
+  },
+  {
+   "OBJECTID": 105,
+   "OwnDate": 1766145600000,
+   "OwnInstr": "DB-20251231 0104607",
+   "STANPAR": "119160B08100CO",
+   "SalePrice": 7420057
+  },
+  {
+   "OBJECTID": 107,
+   "OwnDate": 1766145600000,
+   "OwnInstr": "DB-20251231 0104607",
+   "STANPAR": "119160B02800CO",
+   "SalePrice": 7420057
+  },
+  {
+   "OBJECTID": 127,
+   "OwnDate": 1762430400000,
+   "OwnInstr": "QC-20251112 0089784",
+   "STANPAR": "15003038200",
+   "SalePrice": null
+  },
+  {
+   "OBJECTID": 176,
+   "OwnDate": 1765972800000,
+   "OwnInstr": "QC-20251230 0103557",
+   "STANPAR": "15005016200",
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 193,
+   "OwnDate": 1763359200000,
+   "OwnInstr": "QC-20251124 0093436",
+   "STANPAR": "093061J24000CO",
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 200,
+   "OwnDate": 1762344000000,
+   "OwnInstr": "QC-20251106 0088370",
+   "STANPAR": "118021K20800CO",
+   "SalePrice": null
+  },
+  {
+   "OBJECTID": 202,
+   "OwnDate": 1757930400000,
+   "OwnInstr": "DB-20250916 0073878",
+   "STANPAR": "118021K30500CO",
+   "SalePrice": 335000
+  },
+  {
+   "OBJECTID": 231,
+   "OwnDate": 1753869600000,
+   "OwnInstr": "DB-20250807 0062772",
+   "STANPAR": "072092U00200CO",
+   "SalePrice": 710000
+  },
+  {
+   "OBJECTID": 313,
+   "OwnDate": 1765800000000,
+   "OwnInstr": "DB-20260106 0001136",
+   "STANPAR": "06103000500",
+   "SalePrice": 320000
+  },
+  {
+   "OBJECTID": 351,
+   "OwnDate": 1766037600000,
+   "OwnInstr": "DB-20260106 0001112",
+   "STANPAR": "122150A15100CO",
+   "SalePrice": 135000
+  },
+  {
+   "OBJECTID": 366,
+   "OwnDate": 1753869600000,
+   "OwnInstr": "QC-20250801 0061183",
+   "STANPAR": "126150A16400CO",
+   "SalePrice": 0
+  },
+  {
+   "OBJECTID": 372,
+   "OwnDate": 1754560800000,
+   "OwnInstr": "DB-20250808 0063200",
+   "STANPAR": "126150A18100CO",
+   "SalePrice": 480000
+  }
+ ],
+ "where": "OwnDate >= DATE '2025-01-01' AND OwnDate < DATE '2026-01-01'"
+}

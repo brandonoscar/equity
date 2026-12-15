@@ -5,6 +5,7 @@ state: OR
 # Measure 50 assessed value, last deed and sale.
 layer_url: https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Multnomah_County_Taxlot_Parcels/FeatureServer/0
 order_by: OBJECTID_1
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "051"}

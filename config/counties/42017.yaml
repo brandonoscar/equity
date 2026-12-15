@@ -5,6 +5,7 @@ state: PA
 # address with no city or ZIP, so no mailing address is mapped. CARE_OF is not mapped.
 layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BucksCounty/MapServer/17
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 1000          # maxRecordCount 1000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "017"}

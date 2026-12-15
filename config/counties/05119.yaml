@@ -8,6 +8,7 @@ state: AR
 # There is no mailing city column.
 layer_url: https://maps.littlerock.gov/server/rest/services/Tax_Parcel_Boundary/MapServer/0
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 20000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "119"}

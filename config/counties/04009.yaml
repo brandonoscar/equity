@@ -6,6 +6,7 @@ state: AZ
 # SITE_CITY is not mapped: besides Safford/Thatcher/Pima it holds the placeholder 'County'.
 layer_url: https://services.arcgis.com/C34zQ7veRS0V1t04/arcgis/rest/services/Parcels/FeatureServer/4
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "009"}

@@ -5,6 +5,7 @@ state: GA
 # owner mailing address, from the Tax Assessors' roll.
 layer_url: https://www.bartowgis.org/arcgis/rest/services/AGOServices/BartowLand/FeatureServer/2
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "015"}

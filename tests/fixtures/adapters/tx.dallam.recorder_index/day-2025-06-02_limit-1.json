@@ -1,0 +1,184 @@
+{
+ "day": "2025-06-02",
+ "limited": true,
+ "listed": 8,
+ "pages": 1,
+ "rows": [
+  {
+   "cols": {
+    "Document Date": {
+     "count": 1,
+     "values": [
+      "06/02/2025"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 02C07B",
+      "TESTOWNER EA6416"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 3F193B",
+      "TESTOWNER 53811F"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "AFFIDAVIT",
+   "docid": "DOCC242771-1",
+   "number": "00000182331",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR"
+  },
+  {
+   "cols": {
+    "Document Date": {
+     "count": 1,
+     "values": [
+      "05/08/2025"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 21C1B3",
+      "TESTOWNER 4A3000"
+     ]
+    },
+    "Grantor": {
+     "count": 0,
+     "values": []
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "RELEASE OF LIEN",
+   "docid": "DOCC242770-1",
+   "number": "00000182330",
+   "related": [],
+   "stamp": null,
+   "volref": "B: OPR"
+  },
+  {
+   "cols": {
+    "Document Date": {
+     "count": 1,
+     "values": [
+      "05/02/2025"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 6F3AC7 LLC"
+     ]
+    },
+    "Grantor": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2C2121"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "FEDERAL TAX LIEN",
+   "docid": "DOCC242767-1",
+   "number": "00000182327",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR"
+  },
+  {
+   "cols": {
+    "Document Date": {
+     "count": 1,
+     "values": [
+      "05/28/2025"
+     ]
+    },
+    "Grantee": {
+     "count": 1,
+     "values": [
+      "TESTOWNER 2429E7 NA"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6823F0",
+      "TESTOWNER C4B5C8"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "DEED OF TRUST",
+   "docid": "DOCC242766-1",
+   "number": "00000182326",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR"
+  },
+  {
+   "cols": {
+    "Document Date": {
+     "count": 1,
+     "values": [
+      "05/28/2025"
+     ]
+    },
+    "Grantee": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 6823F0",
+      "TESTOWNER C4B5C8"
+     ]
+    },
+    "Grantor": {
+     "count": 2,
+     "values": [
+      "TESTOWNER 8F3C6F",
+      "TESTOWNER 0D2F95"
+     ]
+    },
+    "Legal Description": {
+     "count": 1,
+     "values": [
+      "LOT 1 TEST SUBDIVISION"
+     ]
+    }
+   },
+   "desc": "WARRANTY DEED W/VENDOR LIEN",
+   "docid": "DOCC242764-1",
+   "number": "00000182324",
+   "related": null,
+   "stamp": null,
+   "volref": "B: OPR"
+  }
+ ],
+ "search_id": "DOCSEARCH476S1",
+ "total": 8
+}

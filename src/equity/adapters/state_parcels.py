@@ -42,6 +42,19 @@ The last recorded document (deed) of a parcel:
   deed_label: doc_type_raw for a config without deed_type (default 'last deed of record').
   deed_date_min: ISO date; earlier dates are the source's placeholder (Henrico's 1800-01-01)
     and write nothing. A number, book or page of only zeros ('0', '0000') is no reference.
+
+Parcel location (one parcel_geometry row per parcel; methods in adapters/parcel_location.py,
+coverage in docs/sources/parcel-geometry.md). Either
+  location: server_centroid   polygon FeatureServer that answers returnCentroid=true: one
+                              point per parcel, no polygon downloaded (the cheap default)
+  location: rings             polygon layer without returnCentroid (MapServers): the rings are
+                              fetched (geometryPrecision 7) and the centroid computed here;
+                              keep_polygon: true also stores the polygon as WKB
+  location: point             point layer: the feature's own point
+or, for a table with coordinates in its columns, fields.lat + fields.lon (decimal degrees) or
+fields.point (a GeoJSON / Socrata point column). A parcel published as several rows takes the
+point of the row whose attributes are used (lowest order_by); with rings, the rings of all its
+rows.
 """
 
 from __future__ import annotations
@@ -51,6 +64,7 @@ import re
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from functools import cache
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -62,6 +76,14 @@ from equity.adapters.base import Fetched, FetchRequest, HealthReport, Normalized
 from equity.adapters.building import PARCEL_COLUMNS as BUILDING_COLUMNS
 from equity.adapters.building import parcel_facts
 from equity.adapters.http import PoliteClient
+from equity.adapters.parcel_location import (
+    LOCATION_MODES,
+    location,
+    parse_point,
+    point_of,
+    ring_centroid,
+    shape_of,
+)
 from equity.adapters.rows import RecordContext, canonical_json
 from equity.config import CONFIG_DIR
 from equity.geo import County, counties_in, county_by_fips, county_by_name, state_fips
@@ -78,8 +100,8 @@ CANONICAL = (
     "total_value", "assessed_value", "tax_year", "deed_book", "deed_page", "deed_ref",
     "deed_number", "deed_date", "deed_type", "situs_line1", "situs_full", "situs_city",
     "situs_state", "situs_zip", "owner_type", "homestead", "land_use_code", "land_use_desc",
-    "zoning", "year_built", "effective_year_built", "living_sqft", "building_count",
-    "residential_units", "land_sqft", "census_block",
+    "zoning", "lat", "lon", "point", "year_built", "effective_year_built", "living_sqft",
+    "building_count", "residential_units", "land_sqft", "census_block",
 )  # fmt: skip
 VALUE_FIELDS = ("land_value", "bldg_value", "total_value", "assessed_value")
 # Situs addresses are often the owner's home: pseudonymized in fixtures like mailing addresses.
@@ -247,6 +269,10 @@ class StateConfig:
     deed_types: Mapping[str, tuple[str, str]] = field(default_factory=dict)
     deed_label: str = "last deed of record"
     deed_date_min: date | None = None
+    # Parcel location from the layer's geometry: server_centroid | rings | point (module
+    # docstring); None = none requested (or lat/lon/point columns, which need no request).
+    location: str | None = None
+    keep_polygon: bool = False
 
     def layer(self, index: int) -> LayerSpec:
         return self.layers[index] if self.layers else LayerSpec(self.layer_url)
@@ -341,6 +367,7 @@ def load_config(path: Path) -> StateConfig:
         if not {"book", "page"} <= set(re.compile(pattern).groupindex):
             raise StateConfigError(f"{path.name}: deed_ref_pattern needs named groups book, page")
     deed_types = _deed_types(path.name, data)
+    _check_location(path.name, data)
     _check_deed_date(path.name, data["fields"].get("deed_date"))
     county = data["county"]
     if not ("constant" in county or ("field" in county and "format" in county)):
@@ -377,7 +404,24 @@ def load_config(path: Path) -> StateConfig:
         deed_types=deed_types,
         deed_label=str(data.get("deed_label", "last deed of record")),
         deed_date_min=_iso_date(path.name, data.get("deed_date_min")),
+        location=data.get("location"),
+        keep_polygon=bool(data.get("keep_polygon", False)),
     )
+
+
+def _check_location(name: str, data: Mapping[str, Any]) -> None:
+    mode, fields = data.get("location"), data["fields"]
+    columns = {"lat", "lon", "point"} & set(fields)
+    if mode is not None and mode not in LOCATION_MODES:
+        raise StateConfigError(f"{name}: location must be one of {LOCATION_MODES}")
+    if mode is not None and columns:
+        raise StateConfigError(f"{name}: location and fields.{sorted(columns)} are exclusive")
+    if ("lat" in fields) != ("lon" in fields):
+        raise StateConfigError(f"{name}: fields.lat and fields.lon go together")
+    if "point" in fields and "lat" in fields:
+        raise StateConfigError(f"{name}: fields.point or fields.lat/lon, not both")
+    if data.get("keep_polygon") and mode != "rings":
+        raise StateConfigError(f"{name}: keep_polygon needs location: rings")
 
 
 def _deed_types(name: str, data: Mapping[str, Any]) -> dict[str, tuple[str, str]]:
@@ -508,25 +552,7 @@ class StateParcelAdapter(ArcGISCountyAdapter):
 
     # -- partitioning -------------------------------------------------------------------
     def county_of(self, attrs: Mapping[str, Any], layer: int = 0) -> County:
-        spec = self.config.county_spec(layer)
-        st = self.config.state
-        if "constant" in spec:
-            return county_by_fips(st, str(spec["constant"]))
-        raw = attrs.get(str(spec["field"]))
-        text = _text(raw)
-        if text is None:
-            raise KeyError("county field is empty")
-        fmt = spec["format"]
-        if fmt in ("fips3", "fips5", "int"):
-            return county_by_fips(st, text.split(".")[0])
-        if fmt == "name":
-            return county_by_name(st, text)
-        if fmt == "code_map":
-            code_map = {str(k): str(v) for k, v in spec["code_map"].items()}
-            if text not in code_map:
-                raise KeyError(f"county code {text!r} not in code_map")
-            return county_by_fips(st, code_map[text])
-        raise StateConfigError(f"unknown county format {fmt!r}")
+        return county_from_spec(self.config.state, self.config.county_spec(layer), attrs)
 
     def where(self, request: FetchRequest) -> str:
         """Partition clause, ANDed with the config's fixed filter when there is one."""
@@ -668,13 +694,20 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         url = self.config.layer(index).url
         limit = request.params.get("limit")
         page = int(limit) if limit is not None else self.config.page_size
+        mode = self.config.location
         q = ArcGISQuery(url, self.where(request), self.fields, self.order_by, page,
+                        return_geometry=mode in ("rings", "point"),
+                        return_centroid=mode == "server_centroid",
+                        geometry_precision=7 if mode else None,
                         paginate=self.config.paginate)  # fmt: skip
         features, responses = fetch_all(
             self.client, q, max_pages=1 if limit else 10_000, sample=limit is not None
         )
-        body = canonical_json({"layer": url, "where": q.where,
-                               "attributes": [f["attributes"] for f in features]})  # fmt: skip
+        doc: dict[str, Any] = {"layer": url, "where": q.where,
+                               "attributes": [f["attributes"] for f in features]}  # fmt: skip
+        if mode:
+            doc["shapes"] = [shape_of(f, mode) for f in features]
+        body = canonical_json(doc)
         return Fetched(self.source_id, f"{url}/query?where={q.where}",
                        responses[-1].retrieved_at, 200, body, "application/json")  # fmt: skip
 
@@ -742,16 +775,20 @@ class StateParcelAdapter(ArcGISCountyAdapter):
         cfg = self.config
         layer = self.layer_of(fetched)
         observed = fetched.retrieved_at.astimezone(UTC).date()
-        groups: dict[str, list[Mapping[str, Any]]] = {}
-        for attrs in self.attributes(fetched):
+        groups: dict[str, list[tuple[Mapping[str, Any], Mapping[str, Any] | None]]] = {}
+        for attrs, shape in self.features(fetched):
             pid = _text(self._get(attrs, "parcel_id"))
             if pid is not None:
-                groups.setdefault(norm_parcel_id(cfg.parcel_id_prefix + pid), []).append(attrs)
+                key = norm_parcel_id(cfg.parcel_id_prefix + pid)
+                groups.setdefault(key, []).append((attrs, shape))
         for local_id in sorted(groups):
             # Multipart/duplicate rows: the lowest order_by value wins, deterministically.
-            a = min(
+            a, shape = min(
                 groups[local_id],
-                key=lambda x: (x.get(cfg.order_by) is None, str(x.get(cfg.order_by)).zfill(20)),
+                key=lambda x: (
+                    x[0].get(cfg.order_by) is None,
+                    str(x[0].get(cfg.order_by)).zfill(20),
+                ),
             )
             try:
                 county = self.county_of(a, layer)
@@ -769,6 +806,10 @@ class StateParcelAdapter(ArcGISCountyAdapter):
                            land_use_desc=_text(self._get(a, "land_use_desc")),
                            zoning=_text(self._get(a, "zoning")),
                            **self._building(a, observed))  # fmt: skip
+            loc = self._location(a, shape, [s for _, s in groups[local_id]])
+            if loc is not None:
+                yield ctx.fact("parcel_geometry", parcel_uid=uid, valid_from=observed,
+                               valid_to=None, **loc)  # fmt: skip
             addr = self._address(a)
             if addr is not None:
                 yield NormalizedRow("address", addr)
@@ -817,6 +858,43 @@ class StateParcelAdapter(ArcGISCountyAdapter):
             roll_year=year or observed.year,
             **{f"{c}_raw": self._get(a, c) for c in BUILDING_COLUMNS},
         )
+
+    def features(
+        self, fetched: Fetched
+    ) -> list[tuple[Mapping[str, Any], Mapping[str, Any] | None]]:
+        """(attributes, shape) per fetched row; shapes only when the config asks for them and
+        the fetched body carries them (an older body without `shapes` gives no locations)."""
+        attrs = self.attributes(fetched)
+        shapes: list[Any] = []
+        if self.config.location:
+            shapes = json.loads(fetched.content).get("shapes") or []
+            if shapes and len(shapes) != len(attrs):
+                raise ValueError("fetched shapes and attributes differ in length")
+        return [(a, shapes[i] if shapes else None) for i, a in enumerate(attrs)]
+
+    def _location(
+        self,
+        a: Mapping[str, Any],
+        shape: Mapping[str, Any] | None,
+        group: list[Mapping[str, Any] | None],
+    ) -> dict[str, Any] | None:
+        """parcel_geometry columns for one parcel (adapters/parcel_location.py), or None."""
+        cfg = self.config
+        fields = cfg.fields
+        if "lat" in fields:
+            return location("source_point", point_of(self._get(a, "lon"), self._get(a, "lat")))
+        if "point" in fields:
+            return location("source_point", parse_point(self._get(a, "point")))
+        if cfg.location == "server_centroid" and shape and "centroid" in shape:
+            return location("server_centroid", point_of(*shape["centroid"][:2]))
+        if cfg.location == "point" and shape and "point" in shape:
+            return location("source_point", point_of(*shape["point"][:2]))
+        if cfg.location == "rings":
+            rings = [r for s in group if s and "rings" in s for r in s["rings"]]
+            if rings:
+                kept = rings if cfg.keep_polygon else None
+                return location("ring_centroid", ring_centroid(rings), kept)
+        return None
 
     def _deed(self, a: Mapping[str, Any]) -> tuple[str | None, str | None]:
         book, page = _text(self._get(a, "deed_book")), _text(self._get(a, "deed_page"))
@@ -937,6 +1015,38 @@ def adapter_for(cfg: StateConfig) -> type[StateParcelAdapter]:
             "__module__": __name__,
         },
     )
+
+
+def county_from_spec(state: str, spec: Mapping[str, Any], attrs: Mapping[str, Any]) -> County:
+    """The county a row of a parcel layer is in, read the way the layer's config `county`
+    spec says (constant, fips3 / fips5 / int, name or code_map). KeyError when the field is
+    empty or its code is not mapped."""
+    if "constant" in spec:
+        return county_by_fips(state, str(spec["constant"]))
+    text = _text(attrs.get(str(spec["field"])))
+    if text is None:
+        raise KeyError("county field is empty")
+    fmt = spec["format"]
+    if fmt in ("fips3", "fips5", "int"):
+        return county_by_fips(state, text.split(".")[0])
+    if fmt == "name":
+        return county_by_name(state, text)
+    if fmt == "code_map":
+        code_map = {str(k): str(v) for k, v in spec["code_map"].items()}
+        if text not in code_map:
+            raise KeyError(f"county code {text!r} not in code_map")
+        return county_by_fips(state, code_map[text])
+    raise StateConfigError(f"unknown county format {fmt!r}")
+
+
+@cache
+def parcel_config(source_id: str) -> StateConfig:
+    """The parcel layer config (config/states or config/counties) whose source_id this is."""
+    for path in config_paths():
+        cfg = load_config(path)
+        if cfg.source_id == source_id:
+            return cfg
+    raise StateConfigError(f"no parcel layer config has source_id {source_id!r}")
 
 
 def config_paths(*dirs: Path) -> list[Path]:

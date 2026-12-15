@@ -102,6 +102,9 @@ def test_parse_and_helpers() -> None:
     cfg = load_config()
     assert {t.doc_type for t in cfg.types.values()} <= set(DOC_TYPES)
     assert cfg.types["REL"].frm == "lender" and cfg.types["D/T"].frm == "borrower"
+    # The clerk indexes an abstract creditor-first (Grantor = judgment creditor).
+    aj = cfg.types["A/J"]
+    assert (aj.doc_type, aj.frm, aj.to) == ("ABSTRACT_OF_JUDGMENT", "creditor", "debtor")
 
 
 def test_normalize() -> None:

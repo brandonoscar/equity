@@ -10,6 +10,7 @@ state: LA
 # Property_Location likewise lists several addresses ('212 GOODIE RD,,214 GOODIE RD,').
 layer_url: https://maps.lafayettela.gov/arcgis/rest/services/BaseLayers/LCG_Parcels_with_CAMA_Data_View/FeatureServer/0
 order_by: OBJECTID
+location: server_centroid   # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000
 min_interval_s: 1.0
 county: {constant: "055"}

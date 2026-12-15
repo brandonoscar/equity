@@ -4,6 +4,7 @@ state: PA
 # republished on PASDA ('Berks County - Parcels 202601'; DATADATE 2026-01-09 on every row).
 layer_url: https://mapservices.pasda.psu.edu/server/rest/services/pasda/BerksCounty/MapServer/6
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "011"}

@@ -5,6 +5,7 @@ state: MO
 # are skipped): owner name(s), mailing address, site address, property type, last-sale deed.
 layer_url: https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/Parcels/FeatureServer/2
 order_by: OBJECTID
+location: rings             # parcel point: docs/sources/parcel-geometry.md
 page_size: 2000          # maxRecordCount 2000; supportsPagination true
 min_interval_s: 1.0
 county: {constant: "183"}

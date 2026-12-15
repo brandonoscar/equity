@@ -1,0 +1,29 @@
+source_id: va.spotsylvania.last_sale
+state: VA
+county_fips: "51177"
+# Spotsylvania County VA parcel layer (the layer va.spotsylvania.parcels reads; 69,550 rows,
+# 69,550 with TRANSFERDATE on 2026-12-10): each parcel's latest sale as the layer carries it.
+# TRANSFERDATE is MM/DD/YYYY text, SALEPRICE text, BOOKNUM / PAGE the deed book and page (blank
+# on instrument-numbered deeds). No seller or buyer is published. One DEED instrument per
+# parcel and sale date, no parties, the price as consideration (0 or blank = none), linked to
+# 51177-<GPIN>: the va.spotsylvania.parcels key.
+api: arcgis
+layer_url: https://gis.spotsylvania.va.us/arcgis/rest/services/GeoHub/GeoHub/FeatureServer/45
+order_by: [OBJECTID]
+select: [OBJECTID, GPIN, TRANSFERDATE, SALEPRICE, BOOKNUM, PAGE]
+date_field: TRANSFERDATE
+date_format: {TRANSFERDATE: mdy}
+partition: year
+first_year: 1901     # 1899-12-30 / 1900-01-01 placeholders are not read
+uid: [GPIN, TRANSFERDATE]
+doc_type: DEED
+doc_type_raw: Spotsylvania County VA assessor last sale
+consideration: SALEPRICE
+parties: []   # the layer names the current owner, not the parties to the sale
+parcel: {kind: pin, field: GPIN, county_fips: "51177"}   # = va.spotsylvania.parcels parcel_id
+terms:
+  url: https://www.arcgis.com/home/item.html?id=386eb3a1f21e4a238f608ecf3322ae24
+  summary: "Spotsylvania County GIS (copyrightText 'Spotsylvania GIS') GeoHub map/feature service on the county's own server gis.spotsylvania.va.us, layer 'Parcel View', no login, token or fee; the service exists to feed the county GeoHub open-data downloads. The county's ArcGIS Online copy of the same layer (item 'Parcel View Web', owner Spotsy_SiteAdmin, modified 2026-11-05) has empty licenseInfo, accessInformation and description (read 2026-11-24); no resale, redistribution or mailing-list clause found. gis.spotsylvania.va.us/robots.txt answers 404 (no rules)."
+  checked_on: 2026-11-24
+  robots_checked_on: 2026-11-24
+  cost_model: free
