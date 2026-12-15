@@ -193,6 +193,11 @@ Facts and how each is computed (days are calendar days, later date minus earlier
                              name, itself included
   instrument_unmatched       per debt instrument: yes when no instrument_parcel row and no
                              match (any rule, any decision) ties it to a parcel
+  mortgage_same_day_as_deed_to_borrower  per lien_status mortgage and DEED recorded the same
+                             day on one of its lots to a grantee with the name (person
+                             name_key, organization name) of one of its borrowers: yes; the
+                             deed related, citations the mortgage, the deed, the lot. The
+                             record's pattern of a loan that paid for the land; no row otherwise
   release_matches_no_lien    per RELEASE instrument of the run's debt and mortgage sources
                              that is the matched release of no lien_status row and of no debt
                              (instrument_ref releases, claim events): yes, one row per
@@ -729,6 +734,33 @@ SELECT 'derived_facts.new_mortgage_after_deed_out.' || f.link AS rule_id,
        f.parcel_uid AS related_id, 'new_mortgage_after_deed_out' AS fact,
        l.lenders AS value_text, [f.debt_uid, f.deed_uid, f.mortgage_uid] AS citations
 FROM first f JOIN lender l ON l.instrument_uid = f.mortgage_uid;
+"""
+
+# A mortgage recorded the same day as a deed on its lot into one of its borrowers: the
+# printed pattern of a purchase-money loan. Names compare like every deed fact (df_who).
+SAME_DAY_DEED_SQL = """
+INSERT INTO df_rows BY NAME
+WITH mort AS (
+    SELECT DISTINCT l.lien_uid, l.parcel_uid, i.recorded_on
+    FROM lien_status l
+    JOIN (SELECT instrument_uid, min(recorded_on) AS recorded_on FROM m_inst GROUP BY 1) i
+      ON i.instrument_uid = l.lien_uid
+    WHERE l.legal_form = 'recorded_mortgage' AND i.recorded_on IS NOT NULL
+), borrower AS (
+    SELECT DISTINCT ip.instrument_uid,
+           df_who(p.party_kind, name_key(p.raw_name), p.org_name_norm) AS who
+    FROM m_ip ip JOIN m_party p ON p.party_id = ip.party_id
+    WHERE ip.role = 'borrower' AND ip.instrument_uid IN (SELECT lien_uid FROM mort)
+)
+SELECT 'derived_facts.mortgage_same_day_as_deed_to_borrower' AS rule_id,
+       'instrument' AS subject_kind, m.lien_uid AS subject_id, 'instrument' AS related_kind,
+       n.deed_uid AS related_id, 'mortgage_same_day_as_deed_to_borrower' AS fact,
+       true AS value_bool, [m.lien_uid, n.deed_uid, m.parcel_uid] AS citations
+FROM mort m JOIN df_deed d ON d.deed_on = m.recorded_on
+JOIN df_deed_name n ON n.deed_uid = d.deed_uid AND n.parcel_uid = m.parcel_uid
+                   AND n.role = 'grantee'
+JOIN borrower b ON b.instrument_uid = m.lien_uid AND b.who = n.who
+QUALIFY row_number() OVER (PARTITION BY m.lien_uid, n.deed_uid ORDER BY m.parcel_uid) = 1;
 """
 
 LIEN_SQL = """
@@ -1730,6 +1762,7 @@ def compute(
         if mortgages:
             con.execute(NEW_MORTGAGE_SQL)
             con.execute(LENDER_TOOK_TITLE_SQL)
+            con.execute(SAME_DAY_DEED_SQL)
     if (registry_sources and _table_exists(con, "company_people")
             and _table_exists(con, "debtor_companies")):  # fmt: skip
         if not deeds:
